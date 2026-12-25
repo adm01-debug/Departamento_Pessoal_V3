@@ -677,7 +677,7 @@ export default function ObrigacoesFiscaisPage() {
                   </div>
                 ) : (
                   certificados.map((c) => (
-                    <Card key={c.id} className="border-border/30 overflow-hidden">
+                    <Card key={c.id} className="overflow-hidden">
                       <CardContent className="p-4 flex items-center justify-between">
                         <div className="flex gap-4">
                           <div
@@ -723,7 +723,7 @@ export default function ObrigacoesFiscaisPage() {
                   simulacoes.map((s) => {
                     const resumo = resumoSimulacao(s.resultado);
                     return (
-                      <Card key={s.id} className="border-border/30 hover:border-primary/30 transition-colors">
+                      <Card key={s.id} className="hover:border-primary/30 transition-colors">
                         <CardContent className="p-4 flex items-center justify-between">
                           <div>
                             <h4 className="font-semibold">{s.titulo}</h4>

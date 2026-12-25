@@ -163,8 +163,8 @@ export const TIPO_BADGE: Record<string, string> = {
   justa_causa: VERMELHO_VIVO_FORTE,
   pedido_demissao: 'bg-warning/10 text-warning border-warning/20',
   acordo: 'bg-info/10 text-info border-info/20',
-  fim_contrato: 'bg-muted text-muted-foreground border-border/30',
-  falecimento: 'bg-muted/60 text-muted-foreground border-border/40',
+  fim_contrato: 'bg-muted text-muted-foreground border-border',
+  falecimento: 'bg-muted/60 text-muted-foreground border-border',
 };
 
 /* ─── Próxima ação por etapa (orientação de processo, não dado do banco) ───── */

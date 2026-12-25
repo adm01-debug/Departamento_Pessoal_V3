@@ -352,7 +352,7 @@ export default function LGPDPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border-border/30 rounded-2xl overflow-hidden">
+              <Card className="rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                 <CardContent className="p-3 flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
@@ -407,7 +407,7 @@ export default function LGPDPage() {
                 <Spinner size="lg" />
               </div>
             ) : (
-              <Card className="rounded-2xl border-border/30 overflow-hidden">
+              <Card className="rounded-2xl overflow-hidden">
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-muted/30">
@@ -452,7 +452,7 @@ export default function LGPDPage() {
                             {c.aceito && (
                               <ConfirmDialog
                                 trigger={
-                                  <Button size="sm" variant="ghost" className="text-destructive text-xs h-7 rounded-lg">
+                                  <Button size="sm" variant="ghost" className="text-destructive text-xs  rounded-lg">
                                     Revogar
                                   </Button>
                                 }
@@ -489,7 +489,7 @@ export default function LGPDPage() {
                 <Spinner size="lg" />
               </div>
             ) : (
-              <Card className="rounded-2xl border-border/30 overflow-hidden">
+              <Card className="rounded-2xl overflow-hidden">
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-muted/30">
@@ -547,7 +547,7 @@ export default function LGPDPage() {
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="text-xs h-7 rounded-lg"
+                                  className="text-xs  rounded-lg"
                                   onClick={() => concluirSol.mutate(s.id)}
                                 >
                                   Concluir
@@ -581,7 +581,7 @@ export default function LGPDPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
                 >
-                  <Card className="border-border/30 rounded-2xl overflow-hidden">
+                  <Card className="rounded-2xl overflow-hidden">
                     <div className="h-[2px] bg-gradient-to-r from-primary to-info" />
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
@@ -624,7 +624,7 @@ export default function LGPDPage() {
           {/* Conformidade - NEW */}
           <TabsContent value="conformidade">
             <div className="space-y-4">
-              <Card className="rounded-2xl border-border/30">
+              <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <Eye className="h-4 w-4 text-primary" />
@@ -705,7 +705,7 @@ export default function LGPDPage() {
                   })()}
                 </CardContent>
               </Card>
-              <Card className="rounded-2xl border-border/30">
+              <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <Download className="h-4 w-4 text-primary" />

@@ -194,7 +194,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     <div className="flex items-center gap-1 px-2 pb-1">
       <Select value={tipoEnvio} onValueChange={setTipoEnvio}>
         <SelectTrigger
-          className="h-7 w-auto gap-1 rounded-lg border-dashed px-2 text-[11px]"
+          className="w-auto gap-1 rounded-lg border-dashed px-2 text-[11px]"
           aria-label="Tipo do documento"
         >
           <SelectValue />
@@ -220,7 +220,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       <Button
         variant="outline"
         size="sm"
-        className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+        className="gap-1 rounded-lg px-2 text-[11px]"
         disabled={enviando}
         onClick={() => inputArquivo.current?.click()}
       >
@@ -257,7 +257,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <Button
           variant="outline"
           size="sm"
-          className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+          className="gap-1 rounded-lg px-2 text-[11px]"
           onClick={() => void refetch()}
         >
           Tentar de novo
@@ -277,7 +277,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
 
   return (
     <div className="space-y-1">
-      <ul className="divide-y divide-border/60">
+      <ul className="divide-y divide-border">
         {ordenados.map((arquivo) => {
           const tamanho = formatarTamanho(arquivo.tamanho_bytes);
           const substituido = Boolean(arquivo.substituido_em);
@@ -304,14 +304,14 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                     href={linkBloqueado.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-7 rounded-lg px-2 text-[11px] font-medium leading-7 text-primary underline"
+                    className="rounded-lg px-2 text-[11px] font-medium leading-7 text-primary underline"
                   >
                     Abrir arquivo
                   </a>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+                    className="shrink-0 gap-1 rounded-lg px-2 text-[11px]"
                     disabled={abrindoId === arquivo.id}
                     onClick={() => void renovarLink(arquivo)}
                   >
@@ -327,7 +327,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={cn('h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
+                  className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
                   disabled={abrindoId === arquivo.id}
                   onClick={() => void abrir(arquivo)}
                 >

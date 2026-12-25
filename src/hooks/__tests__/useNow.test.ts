@@ -75,10 +75,14 @@ describe('useNow', () => {
     const { result } = renderHook(() => useNow(10_000));
     const initial = result.current;
 
-    act(() => { vi.advanceTimersByTime(10_000); });
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
     const after1 = result.current;
 
-    act(() => { vi.advanceTimersByTime(10_000); });
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
     const after2 = result.current;
 
     expect(after1).toBeGreaterThan(initial);

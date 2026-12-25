@@ -31,7 +31,7 @@ describe('pontoIntegracaoUtils.intervalToDecimal', () => {
   });
 
   it('parses seconds correctly', () => {
-    expect(pontoIntegracaoUtils.intervalToDecimal('01:00:30')).toBeCloseTo(1 + 30/3600, 5);
+    expect(pontoIntegracaoUtils.intervalToDecimal('01:00:30')).toBeCloseTo(1 + 30 / 3600, 5);
   });
 
   it('parses object with hours and minutes', () => {
@@ -39,7 +39,7 @@ describe('pontoIntegracaoUtils.intervalToDecimal', () => {
   });
 
   it('parses object with all fields', () => {
-    expect(pontoIntegracaoUtils.intervalToDecimal({ hours: 1, minutes: 0, seconds: 30 })).toBeCloseTo(1 + 30/3600, 5);
+    expect(pontoIntegracaoUtils.intervalToDecimal({ hours: 1, minutes: 0, seconds: 30 })).toBeCloseTo(1 + 30 / 3600, 5);
   });
 
   it('parses object with missing fields defaulting to 0', () => {

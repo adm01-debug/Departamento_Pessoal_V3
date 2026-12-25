@@ -87,7 +87,7 @@ function EstruturaCardShell({
       // Fim da entrada deste card = evento real do Framer Motion (mesmo nó que
       // anima `hidden → visible`), não uma estimativa de tempo.
       onAnimationComplete={aoConcluirEntrada}
-      className="lg:col-span-4 border border-border/30 rounded-2xl overflow-hidden flex flex-col"
+      className="lg:col-span-4 border border-border rounded-2xl overflow-hidden flex flex-col"
     >
       {/* Ícone sólido, arredondado (era `rounded-lg`, mais quadrado) + fora do
           CardTitle, ao lado do bloco título+subtítulo. */}
@@ -122,7 +122,7 @@ export function MapaEstruturaCard({ dados, isLoading, slotCascata }: MapaEstrutu
             <div
               key={i}
               aria-hidden
-              className="rounded-xl border border-border/30 bg-background/50 p-3 flex flex-col justify-center min-w-0"
+              className="rounded-xl border border-border bg-background/50 p-3 flex flex-col justify-center min-w-0"
             >
               <div className="flex items-center gap-2">
                 <div className="h-8 w-8 rounded-lg bg-muted/60 animate-pulse" />
@@ -162,7 +162,7 @@ export function MapaEstruturaCard({ dados, isLoading, slotCascata }: MapaEstrutu
               delay: movimentoReduzido ? 0 : i * ESTRUTURA_MAPA_CARD.intervaloS,
               ease: ESTRUTURA_MAPA_CARD.curva,
             }}
-            className="rounded-xl border border-border/30 bg-background/50 p-3 flex flex-col justify-center min-w-0"
+            className="rounded-xl border border-border bg-background/50 p-3 flex flex-col justify-center min-w-0"
           >
             <div className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-success/15 flex items-center justify-center shrink-0">
