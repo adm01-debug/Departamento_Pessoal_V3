@@ -172,7 +172,6 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
                     <TableHead className="h-[1.35rem] px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
-                    <TableHead className="px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                     <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground hidden md:table-cell">
                     <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                     <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
@@ -196,6 +195,8 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
                     </TableHead>
                     <TableHead className="h-[1.35rem] pl-2 pr-3 text-overline font-body text-muted-foreground text-right">
                   <TableRow className="border-border/40 hover:bg-transparent">
+                    <TableHead className="px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
+                    <TableHead className="px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                       Colaborador
                     </TableHead>
                       Data
