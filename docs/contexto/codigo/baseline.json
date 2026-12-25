@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c95db0161d514a55d1ab58c0f705453ec5c2903d",
+  "commit": "7ff0f70ea83e1f1b4ee5569c5d90727240d890b3",
   "branch": "main",
-  "data_commit": "2026-12-25T08:15:48Z",
+  "data_commit": "2026-12-25T09:48:06-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7ff0f70",
+    "data": "2026-12-25",
+    "assunto": "fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)"
+   },
    {
     "sha": "c95db01",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "314a1d7",
     "data": "2026-12-22",
     "assunto": "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)"
-   },
-   {
-    "sha": "05fcde7",
-    "data": "2026-12-22",
-    "assunto": "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)"
    }
   ],
-  "arquivos_mudados_7d": 803,
+  "arquivos_mudados_7d": 791,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,6 +145,10 @@
    },
    {
     "pasta": "src/components/ui",
+    "mudancas": 145
+   },
+   {
+    "pasta": "src/components/avaliacao",
     "mudancas": 141
    },
    {
@@ -152,28 +156,24 @@
     "mudancas": 136
    },
    {
-    "pasta": "src/components/avaliacao",
-    "mudancas": 133
+    "pasta": "src/components/ponto",
+    "mudancas": 131
+   },
+   {
+    "pasta": "src/components/colaborador-detalhes",
+    "mudancas": 127
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 124
    },
    {
-    "pasta": "src/components/ponto",
-    "mudancas": 122
-   },
-   {
-    "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 116
+    "pasta": "src/components/treinamentos",
+    "mudancas": 109
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 102
-   },
-   {
-    "pasta": "src/components/treinamentos",
-    "mudancas": 102
+    "mudancas": 108
    },
    {
     "pasta": "src/pages/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 62
+    "mudancas": 65
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 55
+    "mudancas": 57
    },
    {
     "pasta": "src/components/turnos",
-    "mudancas": 49
+    "mudancas": 55
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "package.json",
@@ -270,6 +270,14 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/ColaboradorFormPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/ColaboradoresPage.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/FolhaPagamentoPage.tsx",
     "mudancas": 6
    },
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/ruleset-sync.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5524,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 593646,
+  "linhas_codigo": 593644,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1335,
-   "linhas": 257392
+   "linhas": 257385
   },
   "src/constants": {
    "arquivos": 11,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65764
+   "linhas": 65769
   },
   "src/providers": {
    "arquivos": 6,

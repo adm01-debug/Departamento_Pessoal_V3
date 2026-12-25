@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c95db0161d514a55d1ab58c0f705453ec5c2903d",
+  "sha": "7ff0f70ea83e1f1b4ee5569c5d90727240d890b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 09:14 UTC",
+  "generated_at": "2026-12-25 12:55 UTC",
   "files_total": 5542,
   "code_files": 4795,
-  "code_lines": 709156
+  "code_lines": 709154
  },
  "version": "1.3.2",
- "facts_hash": "aa466dff2743b37c",
+ "facts_hash": "8a2b8a7c6cfbf89c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -119403,7 +119403,7 @@
   {
    "module": "src/components",
    "files": 1335,
-   "lines": 257392,
+   "lines": 257385,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -120209,7 +120209,7 @@
   {
    "module": "src/pages",
    "files": 192,
-   "lines": 65764,
+   "lines": 65769,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -344303,7 +344303,7 @@
   },
   "src/components/desligamentos/GestaoDesligamentos.tsx": {
    "path": "src/components/desligamentos/GestaoDesligamentos.tsx",
-   "lines": 893,
+   "lines": 889,
    "exports": [
     "type GestaoVisualizacao",
     "function GestaoDesligamentos"
@@ -349690,7 +349690,7 @@
   },
   "src/components/ponto/CentralAjustesBuscaFiltros.tsx": {
    "path": "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
-   "lines": 186,
+   "lines": 183,
    "exports": [
     "function CentralAjustesBuscaFiltros"
    ]
@@ -376205,7 +376205,7 @@
   },
   "src/pages/PesquisasClimaPage.tsx": {
    "path": "src/pages/PesquisasClimaPage.tsx",
-   "lines": 977,
+   "lines": 982,
    "exports": [
     "function PesquisasClimaPage"
    ],
@@ -417572,10 +417572,129 @@
   }
  },
  "git": {
-  "sha": "c95db0161d514a55d1ab58c0f705453ec5c2903d",
+  "sha": "7ff0f70ea83e1f1b4ee5569c5d90727240d890b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "7ff0f70",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)",
+    "files": [
+     "src/components/RouteErrorBoundary.tsx",
+     "src/components/admissoes/AdmissoesDashboard.tsx",
+     "src/components/admissoes/ArquivosAdmissaoLista.tsx",
+     "src/components/admissoes/GestaoCandidatos.tsx",
+     "src/components/admissoes/KanbanCard.tsx",
+     "src/components/admissoes/OnboardingCard.tsx",
+     "src/components/afastamentos/AfastamentoTable.tsx",
+     "src/components/avaliacao/AnaliticosDesempenho.tsx",
+     "src/components/avaliacao/AuditoriaDetalheDialog.tsx",
+     "src/components/avaliacao/CancelamentoFeedbackResumo.tsx",
+     "src/components/avaliacao/CartaoFeedbackCanonico.tsx",
+     "src/components/avaliacao/MetaCard.tsx",
+     "src/components/avaliacao/NovaMetaDialog.tsx",
+     "src/components/avaliacao/NovoCicloDialog.tsx",
+     "src/components/avaliacao/NovoPdiDialog.tsx",
+     "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
+     "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
+     "src/components/colaborador-detalhes/FinanceiroResumoCards.tsx",
+     "src/components/colaborador-detalhes/JornadaPontoTab.tsx",
+     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
+     "src/components/colaborador-detalhes/desenvolvimento/FormacaoQualificacoesCard.tsx",
+     "src/components/colaborador-detalhes/desenvolvimento/JornadaInternaCard.tsx",
+     "src/components/colaborador-detalhes/desenvolvimento/TreinamentosCard.tsx",
+     "src/components/colaborador-detalhes/documentos/AnotacoesInternasCard.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
+     "src/components/colaborador-detalhes/historico/HistoryEventRow.tsx",
+     "src/components/colaboradores/ColaboradorActiveFilterChips.tsx",
+     "src/components/colaboradores/ColaboradorDirectoryGrid.tsx",
+     "src/components/contratos/ContratosAssinaturaKPICard.tsx",
+     "src/components/dashboard/EventTimeline.tsx",
+     "src/components/dashboard/SystemStatusCard.tsx",
+     "src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
+     "src/components/desligamentos/GestaoDesligamentos.tsx",
+     "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
+     "src/components/epis/EpiCatalogoTable.tsx",
+     "src/components/epis/EpiEntregasTable.tsx",
+     "src/components/esocial/tabs.tsx",
+     "src/components/exames/ExameTable.tsx",
+     "src/components/ferias/FeriasActions.tsx",
+     "src/components/ferias/FeriasInsights.tsx",
+     "src/components/ferias/programacao/CardProgramacao.tsx",
+     "src/components/filtros/SavedFiltersDropdown.tsx",
+     "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
+     "src/components/folha/RelatorioContabilDialog.tsx",
+     "src/components/horas-extras/AprovacoesPendentes.tsx",
+     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+     "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+     "src/components/medidas-disciplinares/MedidasTable.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/components/onboarding/GuidedTour.tsx",
+     "src/components/pesquisas/CardPesquisa.tsx",
+     "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
+     "src/components/ponto/CentralAjustesPaginacao.tsx",
+     "src/components/ponto/CentralAjustesPainel.tsx",
+     "src/components/ponto/CentralAuditoriaDetalhes.tsx",
+     "src/components/ponto/CentralAuditoriaTimeline.tsx",
+     "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
+     "src/components/ponto/PontoClockRegister.tsx",
+     "src/components/ponto/PontoInconsistencyPanel.tsx",
+     "src/components/ponto/PontoTodayCard.tsx",
+     "src/components/portal/PortalDocumentosTab.tsx",
+     "src/components/premiacoes/AuditoriaTab.tsx",
+     "src/components/premiacoes/CampaignWizard.tsx",
+     "src/components/premiacoes/CampanhaTabela.tsx",
+     "src/components/premiacoes/PagamentosTabela.tsx",
+     "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
+     "src/components/recrutamento/CandidatosPainel.tsx",
+     "src/components/recrutamento/PipelineCard.tsx",
+     "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+     "src/components/recrutamento/VagasPainel.tsx",
+     "src/components/recrutamento/analyticsVisual.ts",
+     "src/components/settings/CamposCustomizadosTab.tsx",
+     "src/components/settings/ComissaoConfigTab.tsx",
+     "src/components/settings/ConfiguracoesGeraisTab.tsx",
+     "src/components/settings/IPBlockingTab.tsx",
+     "src/components/settings/InlineTabs.tsx",
+     "src/components/treinamentos/AgendaSemanal.tsx",
+     "src/components/treinamentos/CertificadosFiltros.tsx",
+     "src/components/treinamentos/InscricoesFiltros.tsx",
+     "src/components/treinamentos/TreinamentosCatalogoFiltros.tsx",
+     "src/components/treinamentos/TreinamentosFiltros.tsx",
+     "src/components/treinamentos/TurmaCard.tsx",
+     "src/components/treinamentos/TurmasFiltros.tsx",
+     "src/components/turnos/BarraFiltrosEscalas.tsx",
+     "src/components/turnos/DialogoConflitos.tsx",
+     "src/components/turnos/DialogoDetalhesEscala.tsx",
+     "src/components/turnos/DialogoGerenciarTurnos.tsx",
+     "src/components/turnos/DialogoNovaEscala.tsx",
+     "src/components/turnos/DialogoTurno.tsx",
+     "src/components/ui/app-pagination.tsx",
+     "src/components/ui/data-table-toolbar.tsx",
+     "src/components/ui/notification-center.tsx",
+     "src/components/ui/search-input.tsx",
+     "src/components/workflows/NodeInspector.tsx",
+     "src/components/workflows/WorkflowDesigner.tsx",
+     "src/pages/AssistenteIAPage.tsx",
+     "src/pages/ColaboradorFormPage.tsx",
+     "src/pages/ColaboradoresPage.tsx",
+     "src/pages/ComunicacaoInternaPage.tsx",
+     "src/pages/ContratacaoPage.tsx",
+     "src/pages/DepartamentosPage.tsx",
+     "src/pages/FaltasPage.tsx",
+     "src/pages/FinanceiroBancarioPage.tsx",
+     "src/pages/LoginPage.tsx",
+     "src/pages/PesquisasClimaPage.tsx",
+     "src/pages/PlanosSaudePage.tsx",
+     "src/pages/PremiacoesPage.tsx",
+     "src/pages/RubricasPage.tsx",
+     "src/pages/SegurancaPage.tsx",
+     "src/pages/WorkflowsPage.tsx"
+    ]
+   },
    {
     "sha": "c95db01",
     "date": "2026-12-25",
@@ -418607,17 +418726,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "faa65b6",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
-     "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -418630,76 +418738,76 @@
     4
    ],
    [
+    "src/components/admissoes/KanbanCard.tsx",
+    3
+   ],
+   [
+    "src/components/afastamentos/AfastamentoTable.tsx",
+    3
+   ],
+   [
+    "src/components/colaboradores/ColaboradorDirectoryGrid.tsx",
+    3
+   ],
+   [
+    "src/components/horas-extras/AprovacoesPendentes.tsx",
+    3
+   ],
+   [
+    "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    3
+   ],
+   [
+    "src/components/onboarding/GuidedTour.tsx",
+    3
+   ],
+   [
+    "src/components/ponto/CentralAuditoriaTimeline.tsx",
+    3
+   ],
+   [
+    "src/components/ponto/PontoClockRegister.tsx",
+    3
+   ],
+   [
+    "src/components/turnos/DialogoNovaEscala.tsx",
+    3
+   ],
+   [
+    "src/components/turnos/DialogoTurno.tsx",
+    3
+   ],
+   [
+    "src/components/ui/data-table-toolbar.tsx",
+    3
+   ],
+   [
+    "src/pages/ColaboradorFormPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ColaboradoresPage.tsx",
+    3
+   ],
+   [
+    "src/pages/FaltasPage.tsx",
+    3
+   ],
+   [
+    "src/pages/LoginPage.tsx",
+    3
+   ],
+   [
+    "src/pages/PesquisasClimaPage.tsx",
+    3
+   ],
+   [
     "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
     3
    ],
    [
     "src/index.css",
     3
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "src/components/ProtectedRoute.tsx",
-    2
-   ],
-   [
-    "src/components/__tests__/OrganogramaStats.test.tsx",
-    2
-   ],
-   [
-    "src/components/admissoes/KanbanCard.tsx",
-    2
-   ],
-   [
-    "src/components/afastamentos/AfastamentoStats.tsx",
-    2
-   ],
-   [
-    "src/components/afastamentos/AfastamentoTable.tsx",
-    2
-   ],
-   [
-    "src/components/banco-horas/ExtratoBancoHoras.tsx",
-    2
-   ],
-   [
-    "src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
-    2
-   ],
-   [
-    "src/components/colaboradores/ColaboradorDirectoryGrid.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/QuickActionsGrid.tsx",
-    2
-   ],
-   [
-    "src/components/desligamentos/DesligamentoKPIs.tsx",
-    2
-   ],
-   [
-    "src/components/folha/FolhaPipeline.tsx",
-    2
-   ],
-   [
-    "src/components/horas-extras/AprovacoesPendentes.tsx",
-    2
-   ],
-   [
-    "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-    2
-   ],
-   [
-    "src/components/layout/MobileBottomNav.tsx",
-    2
    ]
   ]
  }

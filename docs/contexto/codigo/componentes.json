@@ -3579,7 +3579,7 @@
     "GestaoVisualizacao"
    ],
    "export_default": null,
-   "linhas": 893,
+   "linhas": 889,
    "dominio": "components/desligamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -6112,7 +6112,7 @@
     "CentralAjustesBuscaFiltros"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 183,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -11986,7 +11986,7 @@
     "PesquisasClimaPage"
    ],
    "export_default": "PesquisasClimaPage",
-   "linhas": 977,
+   "linhas": 982,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
