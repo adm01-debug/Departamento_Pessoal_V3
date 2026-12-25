@@ -57,7 +57,7 @@ export function SSTNRsTab() {
       </p>
 
       {isLoading && (
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardContent className="p-4 text-sm text-muted-foreground font-body">Lendo os dados da empresa…</CardContent>
         </Card>
       )}
@@ -88,7 +88,7 @@ export function SSTNRsTab() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all">
+            <Card className="rounded-2xl hover:shadow-elevated transition-all">
               <CardContent className="p-4 flex items-center gap-4">
                 <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
                   <FileText className="h-4 w-4 text-primary-foreground" />

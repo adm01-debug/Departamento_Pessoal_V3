@@ -127,7 +127,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
         )}
 
         {/* Descrição da medida */}
-        <div className="rounded-md border border-border/40 bg-muted/20 p-3">
+        <div className="rounded-md border border-border bg-muted/20 p-3">
           <p className="text-xs text-muted-foreground mb-1">Descrição da ocorrência</p>
           <p className="text-sm">{medida.descricao}</p>
         </div>
@@ -201,7 +201,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
                 <button
                   key={a.id}
                   onClick={() => baixarAnexo(a.storage_path)}
-                  className="w-full flex items-center gap-2 rounded-md border border-border/40 hover:bg-muted/30 px-2 py-1.5 text-left transition-colors"
+                  className="w-full flex items-center gap-2 rounded-md border border-border hover:bg-muted/30 px-2 py-1.5 text-left transition-colors"
                 >
                   <FileText className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm flex-1 truncate">{a.nome_arquivo}</span>

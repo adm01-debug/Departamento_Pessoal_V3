@@ -12,7 +12,7 @@
  *     uma linha e a seguinte, sem cara de card independente);
  *   • o único estado pintado é o HOVER, em cinza-azulado (`muted/70`), igual em
  *     todas as linhas, em 200 ms e só com `background-color` animado;
- *   • o fio entre linhas é hairline (`border-border/25`);
+ *   • o fio entre linhas é hairline (`border-border`);
  *   • checkbox marcado é lime preenchido com check ESCURO
  *     (`data-[state=checked]:bg-primary` + `:text-primary-foreground`);
  *   • cores semânticas de badges (risco e status), selo Portaria 671 e avatar
@@ -145,7 +145,7 @@ describe('CentralAjustesTabela — aparência da linha', () => {
 
     ['Ana Beatriz Souza', 'Carlos Eduardo Lima', 'Fernanda Costa Ribeiro'].forEach((nome) => {
       const linha = linhaDe(container, nome);
-      expect(linha).toHaveClass('border-border/25');
+      expect(linha).toHaveClass('border-border');
       expect(linha.className).not.toMatch(/border-[xy](?:-|$)/);
       expect(linha.className).not.toMatch(/border-(?:l|r|t)-/);
     });
