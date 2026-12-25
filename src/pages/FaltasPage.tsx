@@ -15,6 +15,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { faltasService } from '@/services';
+import { formatDate } from '@/utils/format';
 import type { Insertable } from '@/integrations/supabase/database.types';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
@@ -427,10 +428,12 @@ export default function FaltasPage() {
               <TableBody>
                 {filtered.map((f) => (
                   <TableRow key={f.id} className="hover:bg-accent/30 transition-colors">
-                    <TableCell className="font-body font-medium">{f.colaborador?.nome_completo || '—'}</TableCell>
-                    <TableCell className="font-body text-sm">
-                      {f.data}
-                      {f.data_fim ? ` → ${f.data_fim}` : ''}
+                    <TableCell className="font-body font-medium max-w-[160px] truncate" title={f.colaborador?.nome_completo}>
+                      {f.colaborador?.nome_completo || '—'}
+                    </TableCell>
+                    <TableCell className="font-body text-sm whitespace-nowrap tabular-nums">
+                      {formatDate(f.data)}
+                      {f.data_fim && f.data_fim !== f.data ? ` a ${formatDate(f.data_fim)}` : ''}
                     </TableCell>
                     <TableCell className="font-body text-right tabular-nums">{f.dias_total || 1}</TableCell>
                     <TableCell>
@@ -443,8 +446,10 @@ export default function FaltasPage() {
                         {(f.status && statusLabels[f.status]) || f.status || 'Registrada'}
                       </Badge>
                     </TableCell>
-                    <TableCell className="font-body text-sm">{f.cid || '—'}</TableCell>
-                    <TableCell className="max-w-[150px] truncate font-body text-sm">{f.motivo || '—'}</TableCell>
+                    <TableCell className="font-body text-sm whitespace-nowrap">{f.cid || '—'}</TableCell>
+                    <TableCell className="max-w-[120px] truncate font-body text-sm" title={f.motivo || undefined}>
+                      {f.motivo || '—'}
+                    </TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-1">
                         {(!f.status || f.status === STATUS_PENDENTE) && (
