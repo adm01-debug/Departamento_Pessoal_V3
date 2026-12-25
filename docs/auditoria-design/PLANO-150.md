@@ -643,19 +643,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [x]
 
-### E043 — Criar as 8 cores próprias para texto, legíveis nos dois temas
-
-- **Onda:** 2 Fundação
-- **Tipo:** Correção
-- **Problema:** Texto em limão tem contraste de 1,25:1 no tema claro e texto em vermelho tem 1,99:1 no escuro, quando o mínimo é 4,5:1.
-- **Usuário percebe:** Links, valores e avisos coloridos quase somem: o limão no fundo branco e o vermelho no fundo escuro.
-- **Evidência:** `tailwind.config.js:23`; `tailwind.config.js:26`; `src/index.css:85`; `src/index.css:241`; `src/index.css:112`; `src/pages/LoginPage.tsx:248` (trecho da primeira: `primary: { DEFAULT: 'hsl(var(--primary))', foreground:`). Contagem: Usos em src, fora dos testes e contando hover: primary 872, destructive 544, success 505, warning 364, info 298, xp 26, streak 1, coins 0
-- **Mudança:** 1) src/index.css, no `:root`: `--primary-text: 68 100% 22%; --success-text: 142 71% 27%; --warning-text: 38 92% 29%; --info-text: 199 89% 33%; --destructive-text: 0 72% 46%; --coins-text: 45 93% 26%; --streak-text: 24 95% 35%; --xp-text: 262 83% 58%;`. 2) No `.dark` (L219): `--destructive-text: 0 84% 63%; --xp-text: 262 83% 69%;` e as outras 6 apontando para a cor base, ex.: `--primary-text: var(--primary);`. 3) tailwind.config.js, em `theme.extend`, ao lado da L8: `textColor` com as 8 chaves no formato `primary: { DEFAULT: 'hsl(var(--primary-text))' }`. As classes `text-*` das telas não mudam. `bg-*`, `border-*`, `text-*-foreground`, `text-primary-glow` e `text-destructive-vivid` continuam iguais (conferido em compilação isolada). 4) Fundos sempre escuros precisam da cor clara mesmo no tema claro: acrescentar a classe `dark` em src/pages/LoginPage.tsx L214 (painel esquerdo), src/components/treinamentos/TurmaCard.tsx L122 (selo sobre a capa), src/components/treinamentos/TrainingCover.tsx L233 e src/components/treinamentos/TrilhaBanner.tsx L144. Em src/components/ponto/PontoClockRegister.tsx L466: `text-primary/20` → `text-primary-glow/20`. Não editar arquivo de /avaliacao: muda só pelo token.
-- **Arquivos:** src/index.css; tailwind.config.js; src/pages/LoginPage.tsx; src/components/treinamentos/TurmaCard.tsx; src/components/treinamentos/TrainingCover.tsx; src/components/treinamentos/TrilhaBanner.tsx; src/components/ponto/PontoClockRegister.tsx
-- **Aceite:** `rg -c -- '--(primary|success|warning|info|destructive|coins|streak|xp)-text:' src/index.css` = 16 (hoje sem resultado). `rg -c 'textColor' tailwind.config.js` = 1 (hoje sem resultado). `rg -c 'text-primary/20' src/components/ponto/PontoClockRegister.tsx` sem resultado (hoje 1). Em 1366x768, nos temas claro e escuro, em /dashboard, /colaboradores e /ponto: texto com text-primary, text-success, text-warning, text-info e text-destructive mede 4,5:1 ou mais sobre o fundo do cartão. O botão limão continua com a cor de hoje. No tema claro, "Departamento Pessoal" no painel escuro do /login e os selos sobre capas em /treinamentos seguem claros. npm run verificar:layout e npm run verificar:tipografia passam.
-- **Impacto:** A · **Esforço:** M · **Risco:** M
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
 
@@ -2387,19 +2375,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** E055, E076, E077, E148
 - **Status:** [ ]
 
-### E150 — Atualizar a vitrine /design-system para os tokens em vigor
-
-- **Onda:** 10 Blindagem
-- **Tipo:** Padronização
-- **Problema:** A referência visual tem 2 títulos principais, amostras de 30 e 36 px que o sistema não usa e o nome de outro produto.
-- **Usuário percebe:** Quem abre a página de referência vê "Task Gifts" e aprende tamanhos de letra que nenhuma tela deveria usar.
-- **Evidência:** `src/pages/DesignSystemPage.tsx:81`; `src/pages/DesignSystemPage.tsx:82`; `src/pages/DesignSystemPage.tsx:134`; `src/pages/DesignSystemPage.tsx:135`; `src/components/ui/button.tsx:24` (trecho da primeira: `text-3xl font-display font-bold tracking-tight">Design System`). Contagem: 4 linhas fora do padrão na vitrine (81, 82, 134, 135), 2 h1 no conteúdo e 1 variante de botão com o token de texto errado, usada também em 2 janelas.
-- **Mudança:** 1) Linha 81: h1 com className="text-h1". 2) Linha 82: "Departamento Pessoal: guia visual". 3) Dentro do CardContent da seção Tipografia (linhas 132 a 147): apagar os dois blocos de exemplo, Display e Body, e pôr uma amostra por papel, todas em <p>, cada uma com nome, tamanho e uso em português: text-display (30 px, só vitrine e login), text-h1 (24), text-h3 (18), text-heading (16), text-body (14), text-control (14), text-caption (12), text-label (12), text-overline (12), text-badge (12), text-data (24). Usar frase em português no lugar de "The quick brown fox". 4) button.tsx:24, variante gradient-success: text-success-foreground → text-primary-foreground, porque o fundo é o limão da marca. Depois da E053 os dois tokens têm a mesma cor, então o visual não muda: é só o token certo para o fundo. O nome da variante não muda. Conferir as 2 janelas que a usam: CentralAjustesDetalhesDialog:287 e PendenciasDetailDialog:171. As amostras de sombra inexistente já saem na E048.
-- **Arquivos:** src/pages/DesignSystemPage.tsx, src/components/ui/button.tsx
-- **Aceite:** rg -n 'text-3xl|text-4xl|Task Gifts' src/pages/DesignSystemPage.tsx = 0 (hoje 4). rg -n 'to-primary-glow text-success-foreground' src/components/ui/button.tsx = 0 (hoje 1). npm run verificar:layout e npm run verificar:tipografia passam. Em 1366x768, /design-system tem 1 só h1 dentro do main, e o botão Gradient Success tem contraste de pelo menos 4,5:1 nos dois temas. Em 375 não há rolagem lateral.
-- **Impacto:** B · **Esforço:** P · **Risco:** B
-- **Depende de:** E044, E046, E048, E053
-- **Status:** [ ]
+[x] [ ]
 
 ---
 
