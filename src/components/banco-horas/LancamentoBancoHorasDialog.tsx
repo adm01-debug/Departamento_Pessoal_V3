@@ -67,7 +67,7 @@ export function LancamentoBancoHorasDialog({ registrar, pendente }: LancamentoBa
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="rounded-lg text-control">
+        <Button size="sm" className="rounded-[10px] text-[12px] font-medium">
           <Plus className="mr-1 h-4 w-4" />
           Lançar horas
         </Button>

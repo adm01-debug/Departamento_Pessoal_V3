@@ -64,7 +64,7 @@ export function DataTableToolbar({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className=" w-7 rounded-lg hover:bg-muted"
+                  className="w-7 rounded-lg hover:bg-muted"
                   onClick={() => onSearchChange?.('')}
                   aria-label="Limpar pesquisa"
                 >
@@ -173,7 +173,7 @@ export function DataTableToolbar({
               <Button
                 size="sm"
                 onClick={onAdd}
-                className="rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
+                className="rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
               >
                 <Plus className="h-4 w-4" />
                 <span>{addLabel}</span>

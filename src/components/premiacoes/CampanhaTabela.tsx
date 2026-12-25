@@ -431,7 +431,7 @@ function LinhaCampanha({
                 variant="ghost"
                 size="icon"
                 aria-label={`Mais ações de ${campanha.nome}`}
-                className=" w-6 text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="h-6 w-6 text-muted-foreground hover:bg-accent hover:text-foreground"
               >
                 <MoreVertical className="h-3.5 w-3.5" />
               </Button>

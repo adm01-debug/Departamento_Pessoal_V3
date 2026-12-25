@@ -114,7 +114,7 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
             variant="ghost"
             size="icon"
             aria-label={`Ações de ${nome}`}
-            className=" w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+            className="w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
           >
             <MoreVertical className="h-4 w-4" />
           </Button>

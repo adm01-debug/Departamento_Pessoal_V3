@@ -344,7 +344,7 @@ export default function ColaboradoresPage() {
 
             <Button
               onClick={() => navigate('/colaboradores/novo')}
-              className="rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
+              className="rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
             >
               <Users className="h-4 w-4" />
               Novo Colaborador

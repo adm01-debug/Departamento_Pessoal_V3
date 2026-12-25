@@ -70,7 +70,7 @@ export function CabecalhoTurnos({
         className="flex flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
+          <span className="grid w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow-sm">
             <CalendarClock className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0">
@@ -89,7 +89,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-              className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
               onClick={onAnterior}
               aria-label="Período anterior"
             >
@@ -101,7 +101,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-              className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
               onClick={onProximo}
               aria-label="Próximo período"
             >
@@ -146,7 +146,7 @@ export function CabecalhoTurnos({
             <>
               {/* AÇÃO PRIMÁRIA — lime sólido, texto escuro, hover luminoso. */}
               <Button
-                className="gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow transition-all duration-base"
+                className="gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow-sm transition-all duration-200 hover:shadow-glow"
                 onClick={onNovaEscala}
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden />

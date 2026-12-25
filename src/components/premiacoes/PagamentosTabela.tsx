@@ -532,7 +532,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
           <Button
             size="sm"
             variant="outline"
-            className={cn(' min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
+            className={cn('h-7 min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
             title={acao.label}
             onClick={() => onAcaoPrincipal(linha, acao.tipo)}
           >
@@ -544,7 +544,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
               <Button
                 size="icon"
                 variant="ghost"
-                className=" w-6 shrink-0 rounded-lg text-muted-foreground"
+                className="w-6 shrink-0 rounded-lg text-muted-foreground"
                 aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
               >
                 <MoreVertical className="h-4 w-4" />

@@ -443,7 +443,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
             onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
@@ -461,7 +461,7 @@ function PaginacaoAuditoria({
                 variant={item === paginaAtual ? 'default' : 'ghost'}
                 size="icon"
                 className={cn(
-                  ' w-7 rounded-lg text-[10px] tabular-nums',
+                  'h-7 w-7 rounded-lg text-[10px] tabular-nums',
                   item === paginaAtual
                     ? 'bg-primary text-primary-foreground hover:bg-primary/90'
                     : 'text-muted-foreground hover:bg-accent'
@@ -477,7 +477,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
             onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
@@ -625,7 +625,7 @@ export function AuditoriaTab({
               <Button
                 variant="outline"
                 size="sm"
-                className=" border-warning/40 bg-transparent text-[10px] text-warning"
+                className="border-warning/40 bg-transparent text-[10px] text-warning"
                 onClick={onTentarNovamente}
               >
                 Tentar novamente

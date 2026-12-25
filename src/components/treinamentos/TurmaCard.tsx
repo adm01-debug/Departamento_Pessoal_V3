@@ -256,7 +256,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
             variant="outline"
             onClick={() => onAbrir(turma)}
             aria-label={`Ver turma ${turma.cursoNome}`}
-            className=" min-w-0 flex-1 gap-1.5 rounded-lg border-[hsl(var(--info)/0.3)] bg-[hsl(var(--info)/0.06)] px-3 text-[11.5px] font-semibold text-foreground transition-colors hover:border-[hsl(var(--info)/0.55)] hover:bg-[hsl(var(--info)/0.12)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-[34px] min-w-0 flex-1 gap-1.5 rounded-lg border-[hsl(var(--info)/0.3)] bg-[hsl(var(--info)/0.06)] px-3 text-[11.5px] font-semibold text-foreground transition-colors hover:border-[hsl(var(--info)/0.55)] hover:bg-[hsl(var(--info)/0.12)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="truncate">Ver turma</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -269,7 +269,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
                   variant="ghost"
                   size="icon"
                   aria-label={`Ações da turma ${turma.cursoNome}`}
-                  className=" w-[34px] shrink-0 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+                  className="h-[34px] w-[34px] shrink-0 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
                 >
                   <MoreVertical className="h-4 w-4" />
                 </Button>
