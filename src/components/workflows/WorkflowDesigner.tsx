@@ -344,7 +344,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
 
   if (disabled) {
     return (
-      <Card className="rounded-2xl border-border/30">
+      <Card className="rounded-2xl">
         <CardContent className="p-8 text-center text-muted-foreground">
           <AlertTriangle className="mx-auto h-8 w-8 mb-2 opacity-40" />
           <p className="font-body text-sm">Workflow Designer requer desktop</p>
@@ -356,8 +356,8 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
   return (
     <div className="flex gap-4 h-[600px]">
       {/* ── Toolbar / sidebar ─────────────────────────────── */}
-      <Card className="w-56 flex-shrink-0 rounded-2xl border-border/30 overflow-hidden">
-        <div className="bg-muted/30 px-3 py-2 border-b border-border/30">
+      <Card className="w-56 flex-shrink-0 rounded-2xl overflow-hidden">
+        <div className="bg-muted/30 px-3 py-2 border-b border-border">
           <p className="text-xs font-bold font-display text-muted-foreground uppercase tracking-wide">Elementos</p>
         </div>
         <CardContent className="p-2 space-y-1 overflow-y-auto">
@@ -387,7 +387,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
             );
           })}
 
-          <div className="border-t border-border/30 my-2" />
+          <div className="border-t border-border my-2" />
 
           {/* Zoom controls */}
           <div className="flex items-center gap-1 px-1">
@@ -396,7 +396,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               size="sm"
               aria-label="Afastar (diminuir zoom)"
               title="Afastar (diminuir zoom)"
-              className="h-7 flex-1 rounded-lg"
+              className=" flex-1 rounded-lg"
               onClick={zoomOut}
             >
               <ZoomOut className="h-3 w-3" aria-hidden="true" />
@@ -407,7 +407,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               size="sm"
               aria-label="Aproximar (aumentar zoom)"
               title="Aproximar (aumentar zoom)"
-              className="h-7 flex-1 rounded-lg"
+              className=" flex-1 rounded-lg"
               onClick={zoomIn}
             >
               <ZoomIn className="h-3 w-3" aria-hidden="true" />
@@ -417,7 +417,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
           <Button
             variant="ghost"
             size="sm"
-            className="w-full h-7 rounded-lg text-xs text-destructive"
+            className="w-full  rounded-lg text-xs text-destructive"
             onClick={() => {
               setNodes([]);
               setConnections([]);
@@ -433,7 +433,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
       </Card>
 
       {/* ── Canvas ───────────────────────────────────────── */}
-      <div className="flex-1 relative rounded-2xl border border-border/30 overflow-hidden bg-muted/10">
+      <div className="flex-1 relative rounded-2xl border border-border overflow-hidden bg-muted/10">
         <div
           ref={canvasRef}
           className="w-full h-full overflow-hidden"

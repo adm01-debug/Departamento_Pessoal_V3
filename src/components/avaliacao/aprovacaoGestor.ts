@@ -74,14 +74,14 @@ export const ROTULO_STATUS_APROVACAO: Record<StatusAprovacaoLido, string> = {
  * Nenhuma cor nova entra no Design System.
  */
 export const TOM_STATUS_APROVACAO: Record<StatusAprovacaoLido, string> = {
-  em_preparacao: 'border-border/50 bg-muted/40 text-muted-foreground',
+  em_preparacao: 'border-border bg-muted/40 text-muted-foreground',
   sem_gestor: 'border-warning/45 bg-warning/20 text-warning',
   aguardando_gestor: 'border-warning/45 bg-warning/20 text-warning',
   devolvida: 'border-destructive-vivid/45 bg-destructive-vivid/20 text-destructive-vivid',
   aprovada_gestor: 'border-info/45 bg-info/20 text-info',
   aguardando_rh: 'border-info/45 bg-info/20 text-info',
   concluida_validada: 'border-success/45 bg-success/20 text-success',
-  desconhecido: 'border-border/50 bg-muted/40 text-muted-foreground',
+  desconhecido: 'border-border bg-muted/40 text-muted-foreground',
 };
 
 /** Ordem de urgência da fila (o que exige ação aparece primeiro). */

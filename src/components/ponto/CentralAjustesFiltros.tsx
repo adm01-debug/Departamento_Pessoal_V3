@@ -111,7 +111,7 @@ export function CentralAjustesFiltros({ contagem, status, onStatus, periodo, onP
       <Select value={periodo} onValueChange={(valor) => onPeriodo(valor as PeriodoAjustes)}>
         <SelectTrigger
           aria-label="Período das solicitações"
-          className="h-[30px] w-[176px] shrink-0 gap-2 rounded-[10px] border-border/60 bg-background/70 px-3 text-[11px] font-medium"
+          className="h-[30px] w-[176px] shrink-0 gap-2 rounded-[10px] border-border bg-background/70 px-3 text-[11px] font-medium"
         >
           <div className="flex min-w-0 items-center gap-2">
             <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />

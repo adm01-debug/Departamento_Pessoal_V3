@@ -58,7 +58,7 @@ export function AnotacoesInternasDialog({ open, onOpenChange, anotacoes }: Anota
         const tipo = a.tipo ?? '';
         const tone = TIPO_TONE[tipo] ?? 'info';
         return (
-          <div key={a.id} className="rounded-xl border border-border/30 p-3.5 space-y-2">
+          <div key={a.id} className="rounded-xl border border-border p-3.5 space-y-2">
             <div className="flex items-center gap-2.5">
               <span className="text-sm font-semibold flex-1 min-w-0 truncate">{a.titulo}</span>
               <Badge variant={tone} size="sm" className="shrink-0">

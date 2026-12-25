@@ -82,7 +82,7 @@ export function ExameKPIs({ data }: ExameKPIsProps) {
       icon: Clock,
       color: 'text-muted-foreground',
       bg: 'bg-muted/50',
-      border: 'border-border/40',
+      border: 'border-border',
       tooltip: 'Exames sem resultado registrado',
     },
     {

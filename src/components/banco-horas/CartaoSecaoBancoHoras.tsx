@@ -4,7 +4,7 @@
  *
  * A rosca de situação, as barras de totais, o alerta de saldo negativo e o
  * gráfico de evolução são quatro cards irmãos: mesma superfície (`rounded-[11px]`,
- * `border-border/50`, `bg-card`), mesmo cabeçalho (bloco de ícone de 28 px +
+ * `border-border`, `bg-card`), mesmo cabeçalho (bloco de ícone de 28 px +
  * título de 14 px + subtítulo de 11 px) e mesmo respiro interno. Se cada um
  * repetisse as classes, o primeiro ajuste de espaçamento deixaria um deles
  * diferente — a moldura mora aqui, o conteúdo mora no card.
@@ -82,7 +82,7 @@ export function CartaoSecaoBancoHoras({
           {...propsEntradaGlobal(index, entradaConteudoGlobal)}
           onAnimationComplete={aoConcluirEntrada}
           data-entrada="cascata"
-          className={cn('rounded-[11px] border-border/50', esticar && 'flex min-h-0 flex-1 flex-col', className)}
+          className={cn('rounded-[11px] border-border', esticar && 'flex min-h-0 flex-1 flex-col', className)}
         >
           {/*
             CABEÇALHO EM DUAS LINHAS CURTAS — título e acessório dividem a
@@ -91,7 +91,7 @@ export function CartaoSecaoBancoHoras({
             segunda. Três linhas (título / subtítulo / acessório) davam 83 px de
             cabeçalho em cada card.
           */}
-          <div className="border-b border-border/40 px-[12px] pb-[5px] pt-[7px]">
+          <div className="border-b border-border px-[12px] pb-[5px] pt-[7px]">
             <div className="flex min-w-0 items-center gap-[9px]">
               <span className={cn('grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[8px]', tom)}>
                 <Icone className="h-[14px] w-[14px]" aria-hidden />

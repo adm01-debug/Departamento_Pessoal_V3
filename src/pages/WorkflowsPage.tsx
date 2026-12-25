@@ -196,7 +196,7 @@ export default function WorkflowsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border-border/30 rounded-2xl">
+              <Card className="rounded-2xl">
                 <CardContent className="p-3 flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
@@ -312,7 +312,7 @@ export default function WorkflowsPage() {
                     <div className="flex items-center gap-2 flex-wrap" id={`cadeia-de-aprova-o-label-${uid}`}>
                       {form.etapas.map((etapa, i) => (
                         <div key={i} className="flex items-center gap-2">
-                          <div className="bg-background rounded-lg p-2 border border-border/40 text-center min-w-[100px]">
+                          <div className="bg-background rounded-lg p-2 border border-border text-center min-w-[100px]">
                             <p className="text-xs font-display font-semibold">{etapa.nome}</p>
                             <p className="text-[10px] text-muted-foreground font-body flex items-center justify-center gap-1">
                               <Timer className="h-3 w-3" />
@@ -358,7 +358,7 @@ export default function WorkflowsPage() {
                 <Spinner size="lg" />
               </div>
             ) : definicoes.length === 0 ? (
-              <Card className="rounded-2xl border-border/30">
+              <Card className="rounded-2xl">
                 <CardContent className="py-12 text-center text-muted-foreground">
                   <Workflow className="mx-auto h-12 w-12 mb-4 opacity-30" />
                   <p className="font-body">Nenhum workflow configurado</p>
@@ -374,7 +374,7 @@ export default function WorkflowsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all overflow-hidden">
+                    <Card className="rounded-2xl hover:shadow-elevated transition-all overflow-hidden">
                       <div className="h-[2px] bg-gradient-to-r from-info to-primary" />
                       <CardHeader className="pb-2">
                         <div className="flex justify-between items-start">
@@ -401,7 +401,7 @@ export default function WorkflowsPage() {
                           </Badge>
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="text-destructive h-7 text-xs rounded-lg">
+                              <Button size="sm" variant="ghost" className="text-destructive  text-xs rounded-lg">
                                 <Trash2 className="h-3 w-3 mr-1" />
                                 Excluir
                               </Button>
@@ -426,7 +426,7 @@ export default function WorkflowsPage() {
                 <Spinner size="lg" />
               </div>
             ) : (
-              <Card className="rounded-2xl border-border/30 overflow-hidden">
+              <Card className="rounded-2xl overflow-hidden">
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-muted/30">
@@ -512,7 +512,7 @@ export default function WorkflowsPage() {
                                   <Button
                                     size="sm"
                                     variant="outline"
-                                    className="h-7 text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
+                                    className=" text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
                                     onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       aprovar.mutate(e.id);
@@ -524,7 +524,7 @@ export default function WorkflowsPage() {
                                   <Button
                                     size="sm"
                                     variant="outline"
-                                    className="h-7 text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
+                                    className=" text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
                                     onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       rejeitar.mutate(e.id);
@@ -566,7 +566,7 @@ export default function WorkflowsPage() {
                     </div>
                     <div className="space-y-2">
                       {items.length === 0 ? (
-                        <Card className="border-dashed border-border/30 rounded-xl">
+                        <Card className="border-dashed rounded-xl">
                           <CardContent className="p-4 text-center text-xs text-muted-foreground font-body">
                             Vazio
                           </CardContent>
@@ -574,7 +574,7 @@ export default function WorkflowsPage() {
                       ) : (
                         items.map((e) => (
                           <motion.div key={e.id} layout>
-                            <Card className="border-border/30 rounded-xl hover:shadow-elevated transition-all">
+                            <Card className="rounded-xl hover:shadow-elevated transition-all">
                               <CardContent className="p-3">
                                 <p className="text-xs font-body font-medium">{e.workflow?.nome || 'Workflow'}</p>
                                 <div className="flex items-center justify-between mt-1">
@@ -659,8 +659,8 @@ export default function WorkflowsPage() {
 
         {/* Audit Log Modal */}
         <Dialog open={showLog} onOpenChange={setShowLog}>
-          <DialogContent className="max-w-2xl rounded-2xl overflow-hidden p-0 gap-0 border-border/40">
-            <div className="bg-muted/30 p-6 border-b border-border/40">
+          <DialogContent className="max-w-2xl rounded-2xl overflow-hidden p-0 gap-0 border-border">
+            <div className="bg-muted/30 p-6 border-b border-border">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-display font-bold flex items-center gap-2">
@@ -691,7 +691,7 @@ export default function WorkflowsPage() {
                         <div className="absolute left-0 top-1 p-1 rounded-full bg-primary text-white shadow-xs ring-4 ring-background">
                           <Play className="h-3 w-3" />
                         </div>
-                        <div className="bg-muted/10 p-3 rounded-xl border border-border/30">
+                        <div className="bg-muted/10 p-3 rounded-xl border border-border">
                           <p className="text-xs font-bold font-display">{ev.titulo}</p>
                           {ev.message && (
                             <p className="text-[10px] text-muted-foreground font-body mt-1">{ev.message}</p>
@@ -707,7 +707,7 @@ export default function WorkflowsPage() {
               </div>
             </div>
 
-            <DialogFooter className="p-6 bg-muted/30 border-t border-border/40">
+            <DialogFooter className="p-6 bg-muted/30 border-t border-border">
               <Button variant="outline" className="rounded-xl font-body" onClick={() => setShowLog(false)}>
                 Fechar Rastro
               </Button>

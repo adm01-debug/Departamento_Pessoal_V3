@@ -94,7 +94,7 @@ export default function AssinaturasPage(): React.ReactElement {
                 <s.icon className={cn('w-8 h-8', s.color)} />
                 <div>
                   {isLoading ? (
-                    <Skeleton className="h-7 w-10" />
+                    <Skeleton className="w-10" />
                   ) : (
                     <p className="text-2xl font-bold text-foreground">{s.value}</p>
                   )}

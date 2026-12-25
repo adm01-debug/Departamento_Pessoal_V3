@@ -205,9 +205,9 @@ const TOM_RISCO_BAIXO: TomRisco = {
  * algo que o dado não diz (ver `riscoDoAjuste`).
  */
 const TOM_RISCO_SEM_PARECER: TomRisco = {
-  caixa: 'border-border/50 bg-muted/20',
+  caixa: 'border-border bg-muted/20',
   titulo: 'text-muted-foreground',
-  selo: 'border-border/50 bg-muted/20 text-muted-foreground',
+  selo: 'border-border bg-muted/20 text-muted-foreground',
   descricao: 'text-muted-foreground',
 };
 
@@ -257,8 +257,8 @@ export function CentralAjustesPainel({
 
   if (!solicitacao) {
     return (
-      <Card className="flex h-full min-h-[220px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 bg-card/60 px-4 py-10 text-center">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+      <Card className="flex h-full min-h-[220px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-card/60 px-4 py-10 text-center">
+        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
           <ShieldQuestion className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-xs font-medium">Selecione uma solicitação</p>
@@ -284,10 +284,10 @@ export function CentralAjustesPainel({
     // `h-full` + corpo rolável: o painel é o vizinho que ocupa as linhas 2–5 do
     // grid, então ele estica até a BASE da paginação e as ações (Aprovar /
     // Rejeitar) caem sempre no rodapé — sem `sticky`, sem `absolute`.
-    <Card className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border/60 bg-card">
+    <Card className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
       {/* A. CABEÇALHO — ícone, título da seção e o X de fechar à direita. */}
-      <div className="flex items-center gap-2 border-b border-border/50 px-3 py-2">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+        <span className="grid w-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
           <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="min-w-0 flex-1 truncate text-xs font-semibold">Detalhes da Solicitação</p>
@@ -439,7 +439,7 @@ export function CentralAjustesPainel({
         {/* Decisão já registrada pelo gestor — cartão NEUTRO: não é dado do
             colaborador nem parecer da IA, é o desfecho da solicitação. */}
         {solicitacao.observacoes_gestor && (
-          <section className={cn(CARTAO, 'border-border/40 bg-muted/20')}>
+          <section className={cn(CARTAO, 'border-border bg-muted/20')}>
             <h4 className={cn(TITULO_SECAO, 'text-muted-foreground')}>Decisão registrada</h4>
             <p className="mt-1.5 text-[10.5px] leading-relaxed break-words text-muted-foreground">
               {solicitacao.observacoes_gestor}
@@ -454,7 +454,7 @@ export function CentralAjustesPainel({
           (`gradient-success` + `text-success-foreground`, texto quase branco)
           ficava ilegível sobre o lime. O hover sobe um degrau de luminosidade
           (`primary-glow`), sem trocar a cor do texto. */}
-      <div className="shrink-0 space-y-1.5 border-t border-border/50 px-3 py-2">
+      <div className="shrink-0 space-y-1.5 border-t border-border px-3 py-2">
         {pendente ? (
           <div className="grid grid-cols-2 gap-2">
             <Button
@@ -481,7 +481,7 @@ export function CentralAjustesPainel({
         <Button
           size="sm"
           variant="ghost"
-          className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+          className="w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
           onClick={() => onVerCompleto(solicitacao)}
         >
           <FileText className="h-3.5 w-3.5" /> Detalhes completos
