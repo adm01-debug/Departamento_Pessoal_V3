@@ -43,6 +43,7 @@
   "supabase/functions/_shared/csrf.ts",
   "supabase/functions/_shared/db-write.test.ts",
   "supabase/functions/_shared/db-write.ts",
+  "supabase/functions/_shared/documentos.ts",
   "supabase/functions/_shared/duplicidade.test.ts",
   "supabase/functions/_shared/duplicidade.ts",
   "supabase/functions/_shared/escape.test.ts",

@@ -726,11 +726,12 @@
    "exports": [
     "normalizarCPF",
     "somenteDigitos",
+    "validarCNPJ",
     "validarCPF",
     "validarPIS"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 87,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -739,7 +740,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admissoes",
     "pages",
@@ -748,7 +749,7 @@
     "services",
     "utils/importacao"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1659,7 +1660,7 @@
     "webhookSchema"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 106,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1770,7 +1771,7 @@
     "empresaSchema"
    ],
    "export_default": null,
-   "linhas": 19,
+   "linhas": 24,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

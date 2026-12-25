@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57255436d5` · branch `main` · 2026-12-25 14:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c178747bce` · branch `main` · 2026-12-25 16:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2161,8 +2161,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **cnpjSchema** (`src/schemas/common.ts`, z.object):
   ```ts
-  { cnpj: z.string().regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido'), }
+  { // Espelha supabase/functions/_shared/schemas/common.ts: o regex confere a // forma, o refine confere o dígito verificador. cnpj: z .string() .regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido') .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), }
   ```
+  - Regras cruzadas (refine): “CNPJ inválido (dígito verificador não confere)”
 - **holeriteSchema** (`src/schemas/common.ts`, z.object):
   ```ts
   { colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }
@@ -2210,8 +2211,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **empresaSchema** (`src/schemas/empresa.ts`, z.object):
   ```ts
-  { razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), cnpj: z.string().min(14, 'CNPJ inválido'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }
+  { razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), // `min(14)` só contava caracteres: CNPJ com dígito verificador errado entrava // no cadastro e só era recusado depois, no eSocial/DCTFWeb. Mesmo tratamento // que `colaborador.ts` já dá a CPF e PIS (etapa 139). cnpj: z.string().refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }
   ```
+  - Regras cruzadas (refine): “CNPJ inválido (dígito verificador não confere)”
 - **feriasSchemaBase** (`src/schemas/ferias.ts`, z.object):
   ```ts
   { colaborador_id: uuidPg('Colaborador obrigatório'), periodo_aquisitivo_id: uuidPg('Período aquisitivo obrigatório').optional(), data_inicio: z.string().min(1, 'Data de início obrigatória'), data_fim: z.string().min(1, 'Data de fim obrigatória'), dias_gozo: z.number().min(5, 'Mínimo de 5 dias por período (Art. 134 §1º CLT)').max(30, 'Máximo de 30 dias'), dias_abono: z.number().min(0).max(10, 'Abono pecuniário máximo: 10 dias (Art. 143 CLT)').default(0), observacoes: z.string().optional(), empresa_id: uuidPg().optional(), }
@@ -2373,8 +2375,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **cnpjSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object):
   ```ts
-  { cnpj: z.string().regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido'), }
+  { // O regex só conferia a FORMA. CNPJ com dígito verificador errado passava e // só era recusado depois, no eSocial/DCTFWeb — ou gastava uma consulta // externa à toa em `consultarCNPJ`. Mesmo tratamento que CPF e PIS já têm. cnpj: z .string() .regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido') .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), }
   ```
+  - Regras cruzadas (refine): “CNPJ inválido (dígito verificador não confere)”
 - **holeriteSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object):
   ```ts
   { colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }
@@ -3889,6 +3892,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const limpo = somenteDigitos(pis); if (limpo.length !== 11 || /^(\d)\1{10}$/.test(limpo)) return false; const pesos = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let soma = 0; for (let i = 0; i < 10; i++) soma += parseInt(limpo[i], 10) * pesos[i]; const resto = soma % 11; const digito = resto < 2 ? 0 : 11 - resto; return digito === parseInt(limpo[10], 10);
   ```
+- **validarCNPJ(cnpj: string | null | undefined)** — `src/lib/documentos.ts`
+  ```
+  const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\d)\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { // Pesos descem de 9 até 2 e recomeçam em 9 — para 12 dígitos dá // 5,4,3,2,9,8,7,6,5,4,3,2; para 13, 6,5,4,3,2,9,8,7,6,5,4,3,2. let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if …
+  ```
 - **validateCPF(cpf: string)** — `src/lib/masks.ts`
   ```
   const cleaned = cpf.replace(/\D/g, ''); if (cleaned.length !== 11 || /^(\d)\1{10}$/.test(cleaned)) return false; let sum = 0; for (let i = 0; i < 9; i++) sum += parseInt(cleaned.charAt(i), 10) * (10 - i); let rest = 11 - (sum % 11); if (rest === 10 || rest === 11) rest = 0; if (rest !== parseInt(cleaned.charAt(9), 10)) return false; sum = 0; for (let i = 0; i < 10; i++) sum += parseInt(cleaned.charAt(i), 10) * (11 - i); rest = 11 - (sum % 11); if (rest === 10 || rest === 11) rest = 0; return res …
@@ -4628,6 +4635,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **generateCsrfToken()** — `supabase/functions/_shared/csrf.ts`
   ```
   const buf = new Uint8Array(32); crypto.getRandomValues(buf); return btoa(String.fromCharCode(...buf)) .replace(/\+/g, '-') .replace(/\//g, '_') .replace(/=+$/, '');
+  ```
+- **validarCNPJ(cnpj: string | null | undefined)** — `supabase/functions/_shared/documentos.ts`
+  ```
+  const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\d)\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if (digitoVerificador(limpo.slice(0, 12)) !== parseInt(limpo[12], 10)) return false; return digitoVerificador(limpo.slice(0, 13)) = …
   ```
 - **calcularINSSCents(baseCents: bigint, referencia: string)** — `supabase/functions/_shared/inss.ts`
   ```
@@ -6242,7 +6253,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13210 testes em 1163 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13218 testes em 1164 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6479,6 +6490,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/inscricoesDerivacoes.test.ts` | 15 | montarInscricoes · faz join de colaborador, curso e certificado sem inventar dados · preserva o status original e não exibe underscore no rótulo · usa Não informado quando datas não existem e nunca transforma status em progresso … |
 | `src/hooks/__tests__/useGrupo.test.tsx` | 15 | useGrupo · initial state: isLoading=true, empty arrays · returns all empresas after query resolves · empresasAtivas only includes ativa=true entries … |
 | `src/hooks/__tests__/useServerValidation.test.ts` | 15 | useServerValidation · returns handleServerError function · shows generic toast for unknown error · handles VALIDATION_ERROR with field errors … |
+| `src/lib/__tests__/documentos.test.ts` | 15 | validarCPF (Etapa 139) · aceita CPF com dígitos verificadores corretos, com e sem máscara · rejeita CPF com todos os dígitos iguais · rejeita CPF com dígito verificador errado e com tamanho diferente de 11 … |
 | `src/lib/__tests__/queryClient.test.ts` | 15 | queryClient · is a QueryClient instance · has staleTime of 5 minutes · has gcTime of 30 minutes … |
 | `src/lib/__tests__/zappWeb.test.ts` | 15 | zappBaseUrl · cai no endereço de produção sem VITE_ZAPP_URL · normalizarTelefoneZapp · celular de 11 dígitos ganha o 55 … |
 | `src/services/__tests__/consignadoService.test.ts` | 15 | consignadoService · lista os consignados da empresa com o nome do colaborador · colaborador sem nome não esconde o contrato · propaga erro de leitura em vez de devolver lista vazia … |
@@ -6545,8 +6557,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
 | `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
 | `src/utils/__tests__/feriasPDF.test.ts` | 13 | feriasPDF.gerarRecibo · creates a jsPDF document · saves the PDF file · includes colaborador name in text calls … |
-| `src/utils/importacao/__tests__/excelDownload.test.ts` | 13 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +863 linhas — lista completa em `context.json` | | |
+| … +864 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6922,4 +6933,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * CANCELADO É SOMENTE LEITURA. A edição demonstrativa não pode “reabrir por | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1543 linhas — lista completa em `context.json` | |
+| … +1544 linhas — lista completa em `context.json` | |

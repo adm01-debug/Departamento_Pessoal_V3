@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "57255436d54722bb1f94117b49d628e36ff0b154",
+  "sha": "c178747bceb2c0d47c0ae0ae1af8a5e7261eec12",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 14:35 UTC",
-  "files_total": 5543,
-  "code_files": 4796,
-  "code_lines": 709253
+  "generated_at": "2026-12-25 16:59 UTC",
+  "files_total": 5545,
+  "code_files": 4798,
+  "code_lines": 709433
  },
  "version": "1.3.2",
- "facts_hash": "6dd128fa17240f3b",
+ "facts_hash": "42ce19018b6dfc33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1712,
-   ".ts": 1431,
+   ".ts": 1433,
    ".tsx": 1331,
    ".mjs": 289,
    ".js": 15,
@@ -103686,7 +103686,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -105260,7 +105260,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -106054,7 +106054,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 214
    },
    {
     "path": "",
@@ -111681,7 +111681,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 280
+    "deps_count": 281
    },
    {
     "path": "",
@@ -112212,7 +112212,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 297
+    "deps_count": 298
    },
    {
     "path": "",
@@ -112515,7 +112515,7 @@
      "sec_verify_seals_admin",
      "set_own_default_empresa"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -113936,7 +113936,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "/auth/callback",
@@ -120029,8 +120029,8 @@
   },
   {
    "module": "src/lib",
-   "files": 50,
-   "lines": 4864,
+   "files": 51,
+   "lines": 4987,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -120039,7 +120039,7 @@
     "csrf.ts: CSRF_COOKIE_NAME, CSRF_HEADER_NAME, getCsrfToken, csrfHeaders",
     "cursor.ts: CursorParams, CursorResult, encodeCursor, parseCursor, buildCursorQuery, extractNextCursor",
     "detectorReactDuplicado.ts: ModuloReactCarregado, AnaliseModulosReact, RelatorioReact, nomeDoModuloReact, analisarModulosReact, montarRelatorio",
-    "documentos.ts: somenteDigitos, validarCPF, validarPIS, normalizarCPF",
+    "documentos.ts: somenteDigitos, validarCPF, validarPIS, validarCNPJ, normalizarCPF",
     "e2eBypassMfa.ts: bypassMfaAtivo, decidirBypass, bypassMfaInvalidoEmProducao, decidirInvalido, avisarBypassMfaInvalido",
     "encargosPatronais.ts: EncargosEmpresa, AliquotasPatronais, aliquotasPatronais",
     "functionsUrl.ts: ABSOLUTE_FUNCTIONS_BASE, FUNCTIONS_BASE, functionUrl, rewriteFunctionsUrl",
@@ -120122,6 +120122,7 @@
     "src/lib/zappWeb.ts",
     "src/lib/__tests__/circuitBreaker.test.ts",
     "src/lib/__tests__/csrf.test.ts",
+    "src/lib/__tests__/documentos-paridade.test.ts",
     "src/lib/__tests__/documentos.test.ts",
     "src/lib/__tests__/e2eBypassMfa.test.ts",
     "src/lib/__tests__/helloWeb.test.ts",
@@ -120501,7 +120502,7 @@
   {
    "module": "src/schemas",
    "files": 43,
-   "lines": 10625,
+   "lines": 10636,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -121317,8 +121318,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 358,
-   "lines": 47052,
+   "files": 359,
+   "lines": 47098,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -121451,6 +121452,7 @@
     "contract.ts: StandardErrorResponse, AmbienteCors, ehAmbienteLocal, origensExtrasPermitidas, securityHeaders, getCorsHeaders",
     "csrf.ts: CsrfResult, CSRF_COOKIE_NAME, CSRF_HEADER_NAME, isCsrfEnforced, hasValidServiceSecret, verifyCsrf",
     "db-write.ts: WriteResult, mustWrite, tryWrite",
+    "documentos.ts: somenteDigitos, validarCNPJ",
     "duplicidade.ts: UNIQUE_VIOLATION, ehViolacaoDeUnicidade",
     "escape.ts: escapeHtml, escapeCsvField",
     "folhaIntegrity.ts: FINANCIAL_TOLERANCE, IntegrityFolha, IntegrityCheck, verifyFolhaIntegrity",
@@ -121475,8 +121477,7 @@
     "sentry.ts: SentryContext, captureException, withSentry",
     "ssrf-guard.ts: UnsafeUrlError, assertPublicHttpsUrl",
     "timestamp.ts: TimestampSeparado, separarTimestampDataHora, ehDataISO",
-    "trace.ts: TraceContext, getOrCreateTraceId, getTraceContext",
-    "webPush.ts: RS_RECORD, b64uParaBytes, bytesParaB64u, VapidConfig, vapidDoAmbiente, gerarParVapid"
+    "trace.ts: TraceContext, getOrCreateTraceId, getTraceContext"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -121526,6 +121527,7 @@
     "supabase/functions/_shared/csrf.ts",
     "supabase/functions/_shared/db-write.test.ts",
     "supabase/functions/_shared/db-write.ts",
+    "supabase/functions/_shared/documentos.ts",
     "supabase/functions/_shared/duplicidade.test.ts",
     "supabase/functions/_shared/duplicidade.ts",
     "supabase/functions/_shared/escape.test.ts",
@@ -121576,8 +121578,7 @@
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/promo-tarefas/banco.ts",
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts"
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts"
    ]
   },
   {
@@ -130616,8 +130617,10 @@
     "file": "src/schemas/common.ts",
     "name": "cnpjSchema",
     "kind": "object",
-    "body": "{ cnpj: z.string().regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido'), }",
-    "refines": [],
+    "body": "{ // Espelha supabase/functions/_shared/schemas/common.ts: o regex confere a // forma, o refine confere o dígito verificador. cnpj: z .string() .regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido') .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), }",
+    "refines": [
+     "CNPJ inválido (dígito verificador não confere)"
+    ],
     "chain": []
    },
    {
@@ -130714,8 +130717,10 @@
     "file": "src/schemas/empresa.ts",
     "name": "empresaSchema",
     "kind": "object",
-    "body": "{ razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), cnpj: z.string().min(14, 'CNPJ inválido'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }",
-    "refines": [],
+    "body": "{ razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), // `min(14)` só contava caracteres: CNPJ com dígito verificador errado entrava // no cadastro e só era recusado depois, no eSocial/DCTFWeb. Mesmo tratamento // que `colaborador.ts` já dá a CPF e PIS (etapa 139). cnpj: z.string().refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }",
+    "refines": [
+     "CNPJ inválido (dígito verificador não confere)"
+    ],
     "chain": []
    },
    {
@@ -131055,8 +131060,10 @@
     "file": "supabase/functions/_shared/schemas/common.ts",
     "name": "cnpjSchema",
     "kind": "object",
-    "body": "{ cnpj: z.string().regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido'), }",
-    "refines": [],
+    "body": "{ // O regex só conferia a FORMA. CNPJ com dígito verificador errado passava e // só era recusado depois, no eSocial/DCTFWeb — ou gastava uma consulta // externa à toa em `consultarCNPJ`. Mesmo tratamento que CPF e PIS já têm. cnpj: z .string() .regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido') .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), }",
+    "refines": [
+     "CNPJ inválido (dígito verificador não confere)"
+    ],
     "chain": []
    },
    {
@@ -143229,6 +143236,10 @@
    {
     "file": "src/lib/detectorReactDuplicado.ts",
     "text": "* Comando que o usuário deve rodar quando a duplicata vem do cache em disco. */"
+   },
+   {
+    "file": "src/lib/documentos.ts",
+    "text": "* Antes não havia validação de dígito em lugar nenhum: `src/schemas/empresa.ts`"
    },
    {
     "file": "src/lib/documentos.ts",
@@ -193031,6 +193042,12 @@
     "body": "const limpo = somenteDigitos(pis); if (limpo.length !== 11 || /^(\\d)\\1{10}$/.test(limpo)) return false; const pesos = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let soma = 0; for (let i = 0; i < 10; i++) soma += parseInt(limpo[i], 10) * pesos[i]; const resto = soma % 11; const digito = resto < 2 ? 0 : 11 - resto; return digito === parseInt(limpo[10], 10);"
    },
    {
+    "file": "src/lib/documentos.ts",
+    "name": "validarCNPJ",
+    "params": "cnpj: string | null | undefined",
+    "body": "const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\\d)\\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { // Pesos descem de 9 até 2 e recomeçam em 9 — para 12 dígitos dá // 5,4,3,2,9,8,7,6,5,4,3,2; para 13, 6,5,4,3,2,9,8,7,6,5,4,3,2. let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if …"
+   },
+   {
     "file": "src/lib/masks.ts",
     "name": "validateCPF",
     "params": "cpf: string",
@@ -194139,6 +194156,12 @@
     "name": "generateCsrfToken",
     "params": "",
     "body": "const buf = new Uint8Array(32); crypto.getRandomValues(buf); return btoa(String.fromCharCode(...buf)) .replace(/\\+/g, '-') .replace(/\\//g, '_') .replace(/=+$/, '');"
+   },
+   {
+    "file": "supabase/functions/_shared/documentos.ts",
+    "name": "validarCNPJ",
+    "params": "cnpj: string | null | undefined",
+    "body": "const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\\d)\\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if (digitoVerificador(limpo.slice(0, 12)) !== parseInt(limpo[12], 10)) return false; return digitoVerificador(limpo.slice(0, 13)) = …"
    },
    {
     "file": "supabase/functions/_shared/inss.ts",
@@ -229243,6 +229266,18 @@
     "name": "devolve o header x-csrf-token igual ao cookie"
    },
    {
+    "file": "src/lib/__tests__/documentos-paridade.test.ts",
+    "name": "paridade validarCNPJ front × edge"
+   },
+   {
+    "file": "src/lib/__tests__/documentos-paridade.test.ts",
+    "name": "null e undefined decidem igual nos dois lados"
+   },
+   {
+    "file": "src/lib/__tests__/documentos-paridade.test.ts",
+    "name": "somenteDigitos normaliza igual nos dois lados"
+   },
+   {
     "file": "src/lib/__tests__/documentos.test.ts",
     "name": "validarCPF (Etapa 139)"
    },
@@ -229281,6 +229316,26 @@
    {
     "file": "src/lib/__tests__/documentos.test.ts",
     "name": "somenteDigitos remove máscara"
+   },
+   {
+    "file": "src/lib/__tests__/documentos.test.ts",
+    "name": "validarCNPJ"
+   },
+   {
+    "file": "src/lib/__tests__/documentos.test.ts",
+    "name": "aceita CNPJ real com os dois dígitos corretos, com ou sem máscara"
+   },
+   {
+    "file": "src/lib/__tests__/documentos.test.ts",
+    "name": "rejeita dígito verificador errado"
+   },
+   {
+    "file": "src/lib/__tests__/documentos.test.ts",
+    "name": "rejeita comprimento errado, repetição e entrada vazia"
+   },
+   {
+    "file": "src/lib/__tests__/documentos.test.ts",
+    "name": "rejeita CNPJ alfanumérico enquanto a base for numérica"
    },
    {
     "file": "src/lib/__tests__/e2eBypassMfa.test.ts",
@@ -368060,14 +368115,16 @@
   },
   "src/lib/documentos.ts": {
    "path": "src/lib/documentos.ts",
-   "lines": 52,
+   "lines": 87,
    "exports": [
     "function somenteDigitos",
     "function validarCPF",
     "function validarPIS",
+    "function validarCNPJ",
     "function normalizarCPF"
    ],
    "rule_comments": [
+    "* Antes não havia validação de dígito em lugar nenhum: `src/schemas/empresa.ts`",
     "Mantém o comportamento do importador, que já usava esta regra em produção."
    ],
    "doc": "Etapa 139 do QA: um único validador de dígito verificador para CPF e PIS/PASEP. Antes o repositório tinha quatro implementações (uma morta em src/hooks/validators.ts) e o PIS não era validado em lugar nenhum — CPF/PIS inválidos só eram recusados meses depois, no CNAB ou no eSocial. Importação, CNAB, …",
@@ -368081,6 +368138,11 @@
      "name": "validarPIS",
      "params": "pis: string | null | undefined",
      "body": "const limpo = somenteDigitos(pis); if (limpo.length !== 11 || /^(\\d)\\1{10}$/.test(limpo)) return false; const pesos = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let soma = 0; for (let i = 0; i < 10; i++) soma += parseInt(limpo[i], 10) * pesos[i]; const resto = soma % 11; const digito = resto < 2 ? 0 : 11 - resto; return digito === parseInt(limpo[10], 10);"
+    },
+    {
+     "name": "validarCNPJ",
+     "params": "cnpj: string | null | undefined",
+     "body": "const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\\d)\\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { // Pesos descem de 9 até 2 e recomeçam em 9 — para 12 dígitos dá // 5,4,3,2,9,8,7,6,5,4,3,2; para 13, 6,5,4,3,2,9,8,7,6,5,4,3,2. let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if …"
     }
    ]
   },
@@ -368595,9 +368657,23 @@
     "devolve o header x-csrf-token igual ao cookie"
    ]
   },
+  "src/lib/__tests__/documentos-paridade.test.ts": {
+   "path": "src/lib/__tests__/documentos-paridade.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "rule_comments": [
+    "// O repositório já teve QUATRO implementações de validação de CPF até a etapa"
+   ],
+   "doc": "Guarda contra a segunda implementação divergente de validador de documento. O repositório já teve QUATRO implementações de validação de CPF até a etapa 139 juntá-las em src/lib/documentos.ts. O CNPJ agora existe nos dois lados — src/lib/documentos.ts (front) e supabase/functions/_shared/documentos.t …",
+   "tests": [
+    "paridade validarCNPJ front × edge",
+    "null e undefined decidem igual nos dois lados",
+    "somenteDigitos normaliza igual nos dois lados"
+   ]
+  },
   "src/lib/__tests__/documentos.test.ts": {
    "path": "src/lib/__tests__/documentos.test.ts",
-   "lines": 49,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "validarCPF (Etapa 139)",
@@ -368609,7 +368685,12 @@
     "rejeita PIS com dígito errado, repetido ou incompleto",
     "normalizarCPF",
     "devolve 11 dígitos preservando zero à esquerda perdido pela planilha",
-    "somenteDigitos remove máscara"
+    "somenteDigitos remove máscara",
+    "validarCNPJ",
+    "aceita CNPJ real com os dois dígitos corretos, com ou sem máscara",
+    "rejeita dígito verificador errado",
+    "rejeita comprimento errado, repetição e entrada vazia",
+    "rejeita CNPJ alfanumérico enquanto a base for numérica"
    ]
   },
   "src/lib/__tests__/e2eBypassMfa.test.ts": {
@@ -379395,7 +379476,7 @@
   },
   "src/schemas/common.ts": {
    "path": "src/schemas/common.ts",
-   "lines": 100,
+   "lines": 106,
    "exports": [
     "const uuidPg",
     "const metricasSchema",
@@ -379440,8 +379521,10 @@
     {
      "name": "cnpjSchema",
      "kind": "object",
-     "body": "{ cnpj: z.string().regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido'), }",
-     "refines": [],
+     "body": "{ // Espelha supabase/functions/_shared/schemas/common.ts: o regex confere a // forma, o refine confere o dígito verificador. cnpj: z .string() .regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido') .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), }",
+     "refines": [
+      "CNPJ inválido (dígito verificador não confere)"
+     ],
      "chain": []
     },
     {
@@ -379560,7 +379643,7 @@
   },
   "src/schemas/empresa.ts": {
    "path": "src/schemas/empresa.ts",
-   "lines": 19,
+   "lines": 24,
    "exports": [
     "const empresaSchema",
     "type EmpresaSchema",
@@ -379570,8 +379653,10 @@
     {
      "name": "empresaSchema",
      "kind": "object",
-     "body": "{ razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), cnpj: z.string().min(14, 'CNPJ inválido'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }",
-     "refines": [],
+     "body": "{ razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), // `min(14)` só contava caracteres: CNPJ com dígito verificador errado entrava // no cadastro e só era recusado depois, no eSocial/DCTFWeb. Mesmo tratamento // que `colaborador.ts` já dá a CPF e PIS (etapa 139). cnpj: z.string().refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }",
+     "refines": [
+      "CNPJ inválido (dígito verificador não confere)"
+     ],
      "chain": []
     }
    ]
@@ -397015,6 +397100,22 @@
    ],
    "doc": "@fileoverview Escrita obrigatória para Edge Functions (Etapa 189 / ER-13). O supabase-js não lança em erro de escrita: devolve `{ data, error }`. Sem destructurar e checar `error`, toda falha (RLS, coluna, permissão) vira sucesso silencioso — foi o que acontecia nas cinco auditorias \"bloqueantes\" qu …"
   },
+  "supabase/functions/_shared/documentos.ts": {
+   "path": "supabase/functions/_shared/documentos.ts",
+   "lines": 39,
+   "exports": [
+    "function somenteDigitos",
+    "function validarCNPJ"
+   ],
+   "doc": "Espelho de `src/lib/documentos.ts` para as Edge Functions. POR QUE DUPLICAR: as edges não importam VALOR de `src/` — só tipo (`import type { Database }`). Trazer `src/lib/documentos.ts` para cá por caminho relativo acoplaria o `deno check` ao tsconfig do front. A convenção do repo para lógica compar …",
+   "calc_fns": [
+    {
+     "name": "validarCNPJ",
+     "params": "cnpj: string | null | undefined",
+     "body": "const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\\d)\\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if (digitoVerificador(limpo.slice(0, 12)) !== parseInt(limpo[12], 10)) return false; return digitoVerificador(limpo.slice(0, 13)) = …"
+    }
+   ]
+  },
   "supabase/functions/_shared/duplicidade.test.ts": {
    "path": "supabase/functions/_shared/duplicidade.test.ts",
    "lines": 29,
@@ -398932,7 +399033,7 @@
   },
   "supabase/functions/_shared/schemas/common.ts": {
    "path": "supabase/functions/_shared/schemas/common.ts",
-   "lines": 93,
+   "lines": 100,
    "exports": [
     "const uuidPg",
     "const metricasSchema",
@@ -398977,8 +399078,10 @@
     {
      "name": "cnpjSchema",
      "kind": "object",
-     "body": "{ cnpj: z.string().regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido'), }",
-     "refines": [],
+     "body": "{ // O regex só conferia a FORMA. CNPJ com dígito verificador errado passava e // só era recusado depois, no eSocial/DCTFWeb — ou gastava uma consulta // externa à toa em `consultarCNPJ`. Mesmo tratamento que CPF e PIS já têm. cnpj: z .string() .regex(/^\\d{2}\\.?\\d{3}\\.?\\d{3}\\/?\\d{4}-?\\d{2}$/, 'CNPJ inválido') .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), }",
+     "refines": [
+      "CNPJ inválido (dígito verificador não confere)"
+     ],
      "chain": []
     },
     {
@@ -417616,10 +417719,25 @@
   }
  },
  "git": {
-  "sha": "57255436d54722bb1f94117b49d628e36ff0b154",
+  "sha": "c178747bceb2c0d47c0ae0ae1af8a5e7261eec12",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c178747",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)",
+    "files": [
+     "src/lib/__tests__/documentos-paridade.test.ts",
+     "src/lib/__tests__/documentos.test.ts",
+     "src/lib/documentos.ts",
+     "src/schemas/common.ts",
+     "src/schemas/empresa.ts",
+     "supabase/functions/_shared/documentos.ts",
+     "supabase/functions/_shared/schemas/common.ts"
+    ]
+   },
    {
     "sha": "5725543",
     "date": "2026-12-25",
@@ -418860,17 +418978,6 @@
     "files": [
      "package-lock.json",
      "package.json"
-    ]
-   },
-   {
-    "sha": "c39b6f2",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)",
-    "files": [
-     ".github/workflows/ossf-scorecard.yml",
-     ".github/workflows/security.yml",
-     "infra/github/action-pins.json"
     ]
    }
   ],

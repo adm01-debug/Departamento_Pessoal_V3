@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1213,
+ "total": 1214,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1163
+  "unit": 1164
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 985
+   "arquivos": 986
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7422,13 +7422,23 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/documentos-paridade.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/lib/documentos.ts",
+    "supabase/functions/_shared/documentos.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/documentos.test.ts",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 81,
    "testa": [
     "src/lib/documentos.ts"
    ],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "src/lib/__tests__/e2eBypassMfa.test.ts",
@@ -11998,7 +12008,7 @@
   "src/lib/csrf.ts": 1,
   "src/lib/cursor.ts": 3,
   "src/lib/detectorReactDuplicado.ts": 1,
-  "src/lib/documentos.ts": 1,
+  "src/lib/documentos.ts": 2,
   "src/lib/e2eBypassMfa.ts": 1,
   "src/lib/helloWeb.ts": 1,
   "src/lib/masks.ts": 1,
@@ -12271,6 +12281,7 @@
   "supabase/functions/_shared/contract.ts": 2,
   "supabase/functions/_shared/csrf.ts": 1,
   "supabase/functions/_shared/db-write.ts": 3,
+  "supabase/functions/_shared/documentos.ts": 1,
   "supabase/functions/_shared/duplicidade.ts": 1,
   "supabase/functions/_shared/escape.ts": 1,
   "supabase/functions/_shared/idempotency.ts": 1,

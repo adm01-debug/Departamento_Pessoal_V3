@@ -9431,6 +9431,9 @@
   "src/schemas/colaboradorDetalhes.ts": [
    "src/schemas/common.ts"
   ],
+  "src/schemas/common.ts": [
+   "src/lib/documentos.ts"
+  ],
   "src/schemas/cursos.ts": [
    "src/schemas/common.ts"
   ],
@@ -9439,6 +9442,9 @@
   ],
   "src/schemas/documento.ts": [
    "src/schemas/common.ts"
+  ],
+  "src/schemas/empresa.ts": [
+   "src/lib/documentos.ts"
   ],
   "src/schemas/esocial/helpers.ts": [
    "src/lib/documentos.ts"
@@ -10389,6 +10395,9 @@
   ],
   "supabase/functions/_shared/safe-fetch.ts": [
    "supabase/functions/_shared/ssrf-guard.ts"
+  ],
+  "supabase/functions/_shared/schemas/common.ts": [
+   "supabase/functions/_shared/documentos.ts"
   ],
   "supabase/functions/_shared/sentry.ts": [
    "supabase/functions/_shared/safe-fetch.ts"

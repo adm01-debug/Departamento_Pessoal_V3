@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57255436d54722bb1f94117b49d628e36ff0b154",
+  "commit": "c178747bceb2c0d47c0ae0ae1af8a5e7261eec12",
   "branch": "main",
-  "data_commit": "2026-12-25T11:29:39-03:00",
+  "data_commit": "2026-12-25T16:49:54Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c178747",
+    "data": "2026-12-25",
+    "assunto": "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)"
+   },
    {
     "sha": "5725543",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "8060320",
     "data": "2026-12-22",
     "assunto": "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)"
-   },
-   {
-    "sha": "9f41469",
-    "data": "2026-12-22",
-    "assunto": "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)"
    }
   ],
-  "arquivos_mudados_7d": 810,
+  "arquivos_mudados_7d": 817,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 424
+    "mudancas": 423
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 124
+    "mudancas": 126
    },
    {
     "pasta": "src/components/recrutamento",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5525,
-  "arquivos_codigo": 3086,
-  "linhas_codigo": 593743,
+  "arquivos_total": 5527,
+  "arquivos_codigo": 3088,
+  "linhas_codigo": 593923,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 456,
   "migrations": 1628,
   "cron_jobs": 45,
-  "testes": 1213,
+  "testes": 1214,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1351,8 +1351,8 @@
    "linhas": 28328
   },
   "src/lib": {
-   "arquivos": 50,
-   "linhas": 4864
+   "arquivos": 51,
+   "linhas": 4987
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1372,7 +1372,7 @@
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10625
+   "linhas": 10636
   },
   "src/services": {
    "arquivos": 250,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 358,
-   "linhas": 47052
+   "arquivos": 359,
+   "linhas": 47098
   },
   "supabase/tests": {
    "arquivos": 3,
