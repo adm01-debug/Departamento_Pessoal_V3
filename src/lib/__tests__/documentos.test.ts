@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizarCPF, somenteDigitos, validarCPF, validarPIS } from '@/lib/documentos';
+import { normalizarCPF, somenteDigitos, validarCNPJ, validarCPF, validarPIS } from '@/lib/documentos';
 
 describe('validarCPF (Etapa 139)', () => {
   it('aceita CPF com dígitos verificadores corretos, com e sem máscara', () => {
@@ -45,4 +45,36 @@ describe('normalizarCPF', () => {
 
 it('somenteDigitos remove máscara', () => {
   expect(somenteDigitos('529.982.247-25')).toBe('52998224725');
+});
+
+describe('validarCNPJ', () => {
+  it('aceita CNPJ real com os dois dígitos corretos, com ou sem máscara', () => {
+    // Banco do Brasil, Correios e um CNPJ de teste clássico.
+    expect(validarCNPJ('00000000000191')).toBe(true);
+    expect(validarCNPJ('34028316000103')).toBe(true);
+    expect(validarCNPJ('11222333000181')).toBe(true);
+    expect(validarCNPJ('11.222.333/0001-81')).toBe(true);
+  });
+
+  it('rejeita dígito verificador errado', () => {
+    // Só o último dígito muda em relação ao válido acima.
+    expect(validarCNPJ('11222333000182')).toBe(false);
+    // Só o primeiro dígito verificador muda.
+    expect(validarCNPJ('11222333000171')).toBe(false);
+  });
+
+  it('rejeita comprimento errado, repetição e entrada vazia', () => {
+    expect(validarCNPJ('1122233300018')).toBe(false);
+    expect(validarCNPJ('112223330001811')).toBe(false);
+    expect(validarCNPJ('11111111111111')).toBe(false);
+    expect(validarCNPJ('00000000000000')).toBe(false);
+    expect(validarCNPJ('')).toBe(false);
+    expect(validarCNPJ(null)).toBe(false);
+    expect(validarCNPJ(undefined)).toBe(false);
+  });
+
+  it('rejeita CNPJ alfanumérico enquanto a base for numérica', () => {
+    // Nota Técnica RFB 2025.001 — ver comentário em validarCNPJ.
+    expect(validarCNPJ('12ABC34501DE35')).toBe(false);
+  });
 });

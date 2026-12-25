@@ -7,6 +7,7 @@ import { construirEvolucao, type PontoEvolucao } from './analyticsComum';
 import { AnalyticsPainel } from './AnalyticsPainel';
 import { CLASSE_ENTRADA_TOOLTIP, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { ClipRevelacaoGrafico } from '@/components/ui/revelacaoGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 /**
  * EVOLUÇÃO DE CANDIDATURAS — área (candidaturas) + linha (contratações).
@@ -118,20 +119,8 @@ export function AnalyticsEvolucao({
                 <ClipRevelacaoGrafico id="recrutamento-evolucao-reveal-clip" chave={serie.length} />
               </defs>
               <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="hsl(var(--border))" />
-              <XAxis
-                dataKey="rotulo"
-                tickLine={false}
-                axisLine={false}
-                dy={5}
-                tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-              />
-              <YAxis
-                tickLine={false}
-                axisLine={false}
-                width={30}
-                allowDecimals={false}
-                tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-              />
+              <XAxis dataKey="rotulo" tickLine={false} axisLine={false} dy={5} tick={EIXO_GRAFICO} />
+              <YAxis tickLine={false} axisLine={false} width={30} allowDecimals={false} tick={EIXO_GRAFICO} />
               <TooltipGrafico
                 cursor={{ stroke: 'hsl(var(--info))', strokeDasharray: '4 4', strokeOpacity: 0.6 }}
                 content={<TooltipEvolucao />}
