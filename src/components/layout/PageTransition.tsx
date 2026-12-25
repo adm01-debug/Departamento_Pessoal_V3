@@ -172,7 +172,7 @@ function getRouteIndex(path: string): number {
 interface PageTransitionProps {
   /**
    * Conteudo a animar. Sem `children`, a transicao resolve a rota ativa
-   * (`useOutlet`) FORA do `<motion.div key={location.key}>` — ver o
+   * (`useOutlet`) FORA do `<motion.div key={location.pathname}>` — ver o
    * comentario de `conteudo` em `PageTransition`.
    */
   children?: ReactNode;
@@ -233,7 +233,7 @@ export function PageTransition({ children, config }: PageTransitionProps) {
   return (
     <AnimatePresence mode="popLayout" initial={false}>
       <motion.div
-        key={location.key}
+        key={location.pathname}
         variants={variants}
         initial="enter"
         animate="center"
