@@ -155,11 +155,8 @@
     --font-codigo: 'JetBrains Mono', ui-monospace, monospace;
 
     /* ─── SPACING TOKENS ─── */
-    --space-page: 1.5rem;
-    --space-section: 1.5rem;
+    --space-page: 1rem;
     --space-card: 1rem;
-    --space-element: 0.75rem;
-    --space-compact: 0.5rem;
 
     /* ─── ORGANOGRAMA — linhas de conexão ───
        Fonte única de espessura e tinta de TODA linha da árvore (moldura de cada
@@ -308,6 +305,13 @@
     --sidebar-ring: 68 100% 48%;
 
     /* Tinta do valor numerico em destaque (.text-data). */
+  }
+}
+/* E056: 24 px de margem lateral só a partir de 768 px. Em 375 px a margem
+   fixa de 24 px consumia 48 px (13% da tela). */
+@media (min-width: 768px) {
+  :root {
+    --space-page: 1.5rem;
   }
 }
 
