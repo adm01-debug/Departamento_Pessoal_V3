@@ -1,7 +1,6 @@
 // Cálculos base: INSS, IRRF, FGTS
+import type { FAIXAS_INSS_2026, FAIXAS_IRRF_2026 } from './tabelas';
 import {
-  FAIXAS_INSS_2026,
-  FAIXAS_IRRF_2026,
   DEDUCAO_DEPENDENTE_IRRF,
   ALIQUOTA_FGTS,
   TETO_INSS_2026,
