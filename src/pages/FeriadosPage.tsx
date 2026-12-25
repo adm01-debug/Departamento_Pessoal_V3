@@ -178,7 +178,7 @@ export default function FeriadosPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+            className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
             <Table>
               <TableHeader>

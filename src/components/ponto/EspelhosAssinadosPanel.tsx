@@ -145,7 +145,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
   const colaboradorSelecionado = (colaboradores.data ?? []).find((c) => c.id === colaboradorId);
 
   return (
-    <Card className="rounded-2xl border border-border/30">
+    <Card className="rounded-2xl border">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
         <div>
           <CardTitle className="flex items-center gap-2 font-display">

@@ -55,7 +55,12 @@ const buttons = [
   { tipo: 'entrada' as const, label: 'Entrada', icon: LogIn, gradient: 'from-primary to-primary-glow' },
   { tipo: 'saida_almoco' as const, label: 'Saída Almoço', icon: Coffee, gradient: 'from-primary-glow to-primary' },
   { tipo: 'retorno_almoco' as const, label: 'Retorno Almoço', icon: Coffee, gradient: 'from-primary to-primary-glow' },
-  { tipo: 'saida' as const, label: 'Saída', icon: LogOut, gradient: 'from-destructive to-destructive/70/70' },
+  {
+    tipo: 'saida' as const,
+    label: 'Saída',
+    icon: LogOut,
+    gradient: 'from-destructive to-destructive text-destructive-foreground',
+  },
 ];
 
 export function PontoClockRegister({
@@ -243,7 +248,10 @@ export function PontoClockRegister({
       // Ponto é sempre registrado (não bloqueamos a jornada por falha de
       // biometria — risco trabalhista), mas a foto só é gravada e a tela
       // nunca afirma identidade confirmada (QA-043).
-      await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      const resultado = await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      // A página devolve `undefined` quando a batida não foi gravada (o erro
+      // já saiu em toast): a tela não comemora um ponto que não existe.
+      if (!resultado) return;
       setScanProgress(100);
       // QA-043: nao existe mais resultado confirmado — nenhuma comparacao
       // automatica de rostos acontece; a foto fica para conferencia humana.
@@ -287,7 +295,7 @@ export function PontoClockRegister({
 
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
         <CardHeader>
           <CardTitle className="flex items-center gap-2.5 font-display">
@@ -309,7 +317,7 @@ export function PontoClockRegister({
                 title="Sincronizar registros pendentes"
                 variant="ghost"
                 size="icon"
-                className="h-6 w-6 ml-1"
+                className="w-6 ml-1"
                 onClick={handleSync}
                 disabled={isSyncing}
               >
@@ -340,7 +348,7 @@ export function PontoClockRegister({
                   onClick={() => startScan(tipo)}
                   disabled={loading !== null}
                   className={cn(
-                    'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
+                    ' rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
                     gradient
                   )}
                 >
@@ -401,7 +409,7 @@ export function PontoClockRegister({
           </AnimatePresence>
 
           {ultimoRegistro && (
-            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
+            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-full bg-success/20 text-success">
                   <CheckCircle2 className="h-3.5 w-3.5" />

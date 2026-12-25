@@ -135,11 +135,11 @@ export function PagamentosLateral({
   onVerAtividade,
 }: PagamentosLateralProps) {
   return (
-    <div className="flex h-full min-w-0 flex-col gap-4 xl:min-h-0">
+    <div className="flex h-full min-w-0 flex-col gap-4 2xl:min-h-0">
       {/* 1 · Resumo Financeiro */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 0))}
-        className="flex shrink-0 flex-col rounded-[14px] border border-border/50 bg-card/60 p-3"
+        className="flex shrink-0 flex-col rounded-[14px] border border-border bg-card/60 p-3"
       >
         <h3 className="text-[11px] font-semibold uppercase text-muted-foreground">Resumo Financeiro</h3>
         <p className="mb-1 truncate text-[11px] leading-[15px] text-muted-foreground/80" title={periodoLabel}>
@@ -170,7 +170,7 @@ export function PagamentosLateral({
       {/* 2 · Próximas ações */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 1))}
-        className="flex shrink-0 flex-col rounded-[14px] border border-border/50 bg-card/60 p-3"
+        className="flex shrink-0 flex-col rounded-[14px] border border-border bg-card/60 p-3"
       >
         <div className="mb-2 flex items-center justify-between gap-2">
           <h3 className="text-[11px] font-semibold uppercase text-muted-foreground">Próximas ações</h3>
@@ -270,7 +270,7 @@ export function PagamentosLateral({
           Tudo continua com o mesmo número de registros e a mesma tipografia. */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 5))}
-        className="flex shrink-0 flex-col rounded-[14px] border border-border/50 bg-card/60 p-2.5"
+        className="flex shrink-0 flex-col rounded-[14px] border border-border bg-card/60 p-2.5"
       >
         <div className="mb-2 flex items-center justify-between gap-2">
           <h3 className="text-[11px] font-semibold uppercase text-muted-foreground">Atividade recente</h3>
