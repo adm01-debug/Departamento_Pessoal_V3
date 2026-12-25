@@ -130,7 +130,7 @@
     --status-aprovada: 142 71% 38%;
     --status-rejeitada: 0 72% 51%;
     --border: 240 8% 87%;
-    --input: 240 8% 87%;
+    --input: 240 8% 57%;
     --ring: 68 100% 48%;
     --radius: 0.75rem;
 
@@ -269,7 +269,7 @@
     --status-aprovada: 142 76% 40%;
     --status-rejeitada: 0 84% 60%;
     --border: 216 37% 16%;
-    --input: 216 37% 16%;
+    --input: 216 20% 43%;
     --ring: 68 100% 48%;
     --chart-1: 68 100% 48%;
     --chart-2: 160 60% 45%;
