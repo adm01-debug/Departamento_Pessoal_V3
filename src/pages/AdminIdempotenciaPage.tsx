@@ -171,7 +171,7 @@ function StatCard({
         <div className="rounded-lg bg-muted p-2">{icon}</div>
         <div className="flex-1">
           <p className="text-xs text-muted-foreground">{label}</p>
-          {loading ? <Skeleton className="mt-1 h-6 w-20" /> : <p className="text-xl font-semibold">{value}</p>}
+          {loading ? <Skeleton className="mt-1 h-6 w-20" /> : <p className="text-data">{value}</p>}
         </div>
       </CardContent>
     </Card>
