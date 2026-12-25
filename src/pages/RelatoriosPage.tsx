@@ -564,14 +564,14 @@ export default function RelatoriosPage() {
       >
         <Tabs defaultValue="analytics">
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
-            <TabsList className="rounded-xl">
-              <TabsTrigger value="analytics" className="rounded-lg font-body">
+            <TabsList>
+              <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
-              <TabsTrigger value="exportar" className="rounded-lg font-body">
+              <TabsTrigger value="exportar" className="font-body">
                 📥 Exportar
               </TabsTrigger>
-              <TabsTrigger value="agendados" className="rounded-lg font-body">
+              <TabsTrigger value="agendados" className="font-body">
                 ⏰ Agendamentos
               </TabsTrigger>
             </TabsList>

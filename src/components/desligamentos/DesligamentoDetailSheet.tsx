@@ -439,19 +439,19 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
             <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border bg-card/40 p-1">
               <TabsTrigger
                 value="detalhes"
-                className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 Detalhes
               </TabsTrigger>
               <TabsTrigger
                 value="checklist"
-                className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 Checklist
               </TabsTrigger>
               <TabsTrigger
                 value="rescisao"
-                className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 Rescisão
               </TabsTrigger>

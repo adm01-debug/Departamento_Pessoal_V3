@@ -377,13 +377,9 @@ export default function GovernancaDadosPage() {
       )}
 
       <Tabs defaultValue="catalogo" className="space-y-4">
-        <TabsList className="bg-muted/50 p-1">
-          <TabsTrigger value="catalogo" className="rounded-lg">
-            Catálogo de dados pessoais
-          </TabsTrigger>
-          <TabsTrigger value="auditoria" className="rounded-lg">
-            Política de auditoria
-          </TabsTrigger>
+        <TabsList className="p-1">
+          <TabsTrigger value="catalogo">Catálogo de dados pessoais</TabsTrigger>
+          <TabsTrigger value="auditoria">Política de auditoria</TabsTrigger>
         </TabsList>
 
         <TabsContent value="catalogo" className="mt-0 space-y-4">

@@ -193,13 +193,9 @@ export default function ProvisoesPage() {
         }
       >
         <Tabs defaultValue="relatorio" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="relatorio" className="rounded-lg">
-              Relatório Consolidado
-            </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg">
-              Logs e Auditoria
-            </TabsTrigger>
+          <TabsList className="p-1">
+            <TabsTrigger value="relatorio">Relatório Consolidado</TabsTrigger>
+            <TabsTrigger value="auditoria">Logs e Auditoria</TabsTrigger>
           </TabsList>
 
           <TabsContent value="relatorio" className="space-y-6">

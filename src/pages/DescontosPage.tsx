@@ -185,7 +185,7 @@ export default function DescontosPage() {
               <TabsTrigger value="emprestimos" className="rounded-lg gap-2">
                 <Landmark className="h-4 w-4" /> Empréstimos
               </TabsTrigger>
-              <TabsTrigger value="adiantamentos" className="rounded-lg gap-2">
+              <TabsTrigger value="adiantamentos" className="gap-2">
                 <Wallet className="h-4 w-4" /> Adiantamentos
               </TabsTrigger>
             </TabsList>

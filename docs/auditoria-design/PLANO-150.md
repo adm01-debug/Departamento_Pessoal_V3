@@ -1377,7 +1377,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU '<TabsList\b[^>]*(rounded-|[" ]h-\d|bg-)' src -g '*.tsx' -g '!*.test.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' | rg -c '<TabsList'` dá 9, só as exceções citadas (hoje 38). `rg -nU '<TabsTrigger\b(?:[^>]|=>)*?[" ]rounded-(sm|md|lg|xl|full|2xl|xs)' src -g '*.tsx' -g '!*.test.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' | wc -l` dá 0 (hoje 115). Em 1366x768, as abas de /ferias, /faltas e /admissoes medem 40px, com raio de 12px na barra e 8px na aba. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E002, E039
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E081 — Tabela base com linha de 48px e cabeçalho de 40px, fixo nas listas
 

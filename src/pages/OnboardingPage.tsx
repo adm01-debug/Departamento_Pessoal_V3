@@ -771,13 +771,13 @@ export default function OnboardingPage() {
                     <SlidingIndicator atual={activeTab === 'concluidos' ? 1 : 0} />
                     <TabsTrigger
                       value="ativos"
-                      className="relative z-10 gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                      className="relative z-10 gap-1.5 border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
                     >
                       <Clock className="h-3.5 w-3.5" /> Em andamento ({resumo.emAndamento})
                     </TabsTrigger>
                     <TabsTrigger
                       value="concluidos"
-                      className="relative z-10 gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                      className="relative z-10 gap-1.5 border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" /> Concluídos ({resumo.concluidos})
                     </TabsTrigger>
