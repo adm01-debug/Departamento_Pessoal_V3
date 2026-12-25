@@ -100,7 +100,7 @@ export function DataTableToolbar({
                 variant="ghost"
                 size="sm"
                 onClick={onClearFilters}
-                className="rounded-xl px-4 text-muted-foreground hover:text-foreground"
+                className="h-9  rounded-xl px-4 text-muted-foreground hover:text-foreground"
               >
                 <X className="h-4 w-4 mr-2" />
                 Limpar
@@ -110,7 +110,7 @@ export function DataTableToolbar({
             {filters && filters.length > 0 && (
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" className="w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
+                  <Button variant="outline" className="h-9  w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
                     <SlidersHorizontal className="h-4 w-4" />
                   </Button>
                 </SheetTrigger>
@@ -150,7 +150,7 @@ export function DataTableToolbar({
                 size="sm"
                 onClick={onRefresh}
                 disabled={isRefreshing}
-                className="w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
+                className="h-9  w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
                 title="Atualizar dados"
               >
                 <RefreshCw className={cn('h-4 w-4', isRefreshing && 'animate-spin')} />
@@ -162,7 +162,7 @@ export function DataTableToolbar({
                 variant="outline"
                 size="sm"
                 onClick={onExport}
-                className="rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
+                className="h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
               >
                 <Download className="h-4 w-4" />
                 <span className="hidden lg:inline">Exportar</span>

@@ -416,7 +416,7 @@ export function MetabaseEmbed({
               <p className="text-sm font-medium text-red-500">Erro ao carregar dashboard</p>
               <p className="text-xs text-muted-foreground mt-0.5">{error.message}</p>
             </div>
-            <Button variant="outline" size="sm" onClick={() => refetch()} className=" text-xs">
+            <Button variant="outline" size="sm" onClick={() => refetch()} className="text-xs">
               Tentar novamente
             </Button>
           </CardContent>

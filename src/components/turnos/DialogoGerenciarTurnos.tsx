@@ -201,7 +201,7 @@ export function DialogoGerenciarTurnos({
                              azul translúcido, como nas demais tabelas. */
                           <Button
                             variant="ghost"
-                            className="h-[26px] gap-1.5 rounded-lg px-2 text-[10px] font-medium text-info transition-colors hover:bg-info/12 hover:text-info"
+                            className="gap-1.5 rounded-lg px-2 text-[10px] font-medium text-info transition-colors hover:bg-info/12 hover:text-info"
                             onClick={() => onEditar(turno)}
                           >
                             <Pencil className="h-3 w-3" aria-hidden />
@@ -227,7 +227,7 @@ export function DialogoGerenciarTurnos({
           </span>
           <Button
             variant="ghost"
-            className="h-[32px] rounded-lg px-3 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            className="rounded-lg px-3 text-[11px] font-medium text-muted-foreground hover:text-foreground"
             onClick={() => onOpenChange(false)}
           >
             Fechar

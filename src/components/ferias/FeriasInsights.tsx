@@ -173,7 +173,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className=" px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                        className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         onClick={() => {
                           handleLink('solicitacoes');
                           toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');

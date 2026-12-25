@@ -320,7 +320,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="secondary"
-                      className=" text-[9px] px-2 gap-1 rounded-lg"
+                      className="text-[9px] px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -331,7 +331,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="outline"
-                      className=" text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
+                      className="text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
@@ -344,7 +344,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     size="icon"
                     aria-label="Ocultar"
                     title="Ocultar desta lista (não grava nada)"
-                    className=" w-7 rounded-lg hover:bg-muted"
+                    className="w-7 rounded-lg hover:bg-muted"
                     onClick={() => handleOcultar(inc.id)}
                   >
                     <EyeOff className="h-3 w-3" />
@@ -364,7 +364,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <Button
                 variant="link"
                 size="sm"
-                className=" text-[10px] p-0 hovre:no-underline"
+                className="text-[10px] p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa

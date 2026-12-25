@@ -171,7 +171,7 @@ export function JornadaPontoTab({ colaboradorId }: { colaboradorId: string }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className=" w-7 shrink-0 text-muted-foreground hover:text-foreground"
+                    className="w-7 shrink-0 text-muted-foreground hover:text-foreground"
                     aria-label="Editar escala"
                     onClick={kpi.onEdit}
                   >

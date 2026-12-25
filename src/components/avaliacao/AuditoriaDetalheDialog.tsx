@@ -83,7 +83,7 @@ function BotaoCopiarId({ id }: { id: string }) {
       size="icon"
       aria-label="Copiar ID do registro"
       onClick={copiar}
-      className=" w-6 shrink-0 text-muted-foreground hover:text-foreground"
+      className="w-6 shrink-0 text-muted-foreground hover:text-foreground"
     >
       {copiado ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
     </Button>

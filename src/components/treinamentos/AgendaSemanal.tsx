@@ -104,7 +104,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
             size="icon"
             aria-label="Semana anterior"
             onClick={() => setSemana((atual) => somarDias(atual, -7))}
-            className="h-6 w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+            className="w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </Button>
@@ -114,7 +114,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
             size="icon"
             aria-label="Próxima semana"
             onClick={() => setSemana((atual) => somarDias(atual, 7))}
-            className="h-6 w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+            className="w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </Button>
