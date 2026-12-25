@@ -472,7 +472,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       <Button
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
-                        className="px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
                       >
                         {saveDados.isPending ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
                         Próxima Etapa <ArrowRight className="w-5 h-5 ml-2" />
@@ -609,7 +609,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       <Button
                         onClick={() => markDocsUploaded.mutate()}
                         disabled={markDocsUploaded.isPending}
-                        className="px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
                       >
                         Tudo Pronto <ArrowRight className="w-5 h-5 ml-2" />
                       </Button>
@@ -664,8 +664,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(
-                          ' px-10 rounded-2xl text-lg font-bold transition-all',
-                          signature
+'px-10 rounded-2xl text-lg font-bold transition-all',                           signature
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
                             : 'bg-muted text-muted-foreground'
                         )}

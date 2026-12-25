@@ -719,7 +719,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'flex justify-between pt-6' src/pages/ContratacaoPage.tsx` sem resultado (hoje 2). `rg -c 'px-10 rounded-2xl text-lg' src/pages/ContratacaoPage.tsx` sem resultado (hoje 3). Em /contratacao com link válido, etapas de documentos e de assinatura, 375: os 2 botões inteiros, empilhados, com 12px entre eles e o principal em cima. Em 1366x768: Voltar à esquerda e principal à direita, como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E007
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E041 — Dar 8px entre os botões do rodapé das janelas em qualquer largura
 
