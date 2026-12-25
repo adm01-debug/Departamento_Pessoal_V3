@@ -266,7 +266,7 @@ export function MFASetup() {
         <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-info to-info/70" />
           <CardHeader>
-            <CardTitle className="font-display text-base">Dicas de Segurança</CardTitle>
+            <CardTitle className="text-heading font-display">Dicas de Segurança</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 font-body text-sm text-muted-foreground">

@@ -113,7 +113,7 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Campos Customizados</CardTitle>
+        <CardTitle className="text-heading">Campos Customizados</CardTitle>
         <Button size="sm" onClick={handleSalvar} disabled={pendentes.length === 0 || salvar.isPending}>
           {salvar.isPending ? 'Salvando...' : 'Salvar'}
         </Button>

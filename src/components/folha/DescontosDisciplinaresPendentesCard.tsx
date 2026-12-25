@@ -124,7 +124,7 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
   return (
     <Card className="border rounded-2xl" data-testid="descontos-disciplinares-card">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-sm">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Gavel className="h-4 w-4 text-warning" />
           Descontos disciplinares pendentes
         </CardTitle>

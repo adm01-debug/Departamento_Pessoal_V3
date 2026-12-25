@@ -45,7 +45,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <Card className="rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">ASOs por Tipo</CardTitle>
+            <CardTitle className="text-heading font-display">ASOs por Tipo</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={200}>
@@ -72,7 +72,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
         </Card>
         <Card className="rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">ASOs por Departamento</CardTitle>
+            <CardTitle className="text-heading font-display">ASOs por Departamento</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={200}>

@@ -773,7 +773,7 @@ export default function ESocialPage() {
 
             <Card className="border rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+                <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                   Status do Webservice
                 </CardTitle>
               </CardHeader>

@@ -127,7 +127,7 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Contas Bancárias</CardTitle>
+        <CardTitle className="text-heading">Contas Bancárias</CardTitle>
         <Dialog open={open} onOpenChange={(aberto) => (aberto ? setOpen(true) : fechar())}>
           <DialogTrigger asChild>
             <Button size="sm">

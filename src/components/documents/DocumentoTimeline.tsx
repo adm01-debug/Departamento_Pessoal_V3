@@ -33,7 +33,7 @@ export function DocumentoTimeline({ documentoId }: DocumentoTimelineProps) {
   return (
     <Card className="border-none shadow-none bg-transparent">
       <CardHeader className="px-0 pt-0 pb-4">
-        <CardTitle className="text-sm font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <History className="h-4 w-4 text-primary" />
           Histórico de Versões
         </CardTitle>

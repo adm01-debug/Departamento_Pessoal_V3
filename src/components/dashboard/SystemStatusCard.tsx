@@ -157,7 +157,7 @@ export function SystemStatusCard() {
     <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-1.5 space-y-0">
         <div className="flex items-center justify-between gap-2">
-          <CardTitle className="flex items-center gap-1.5 whitespace-nowrap text-base">
+          <CardTitle className="text-heading flex items-center gap-1.5 whitespace-nowrap">
             <Activity
               className={cn(
                 'h-3.5 w-3.5 shrink-0',

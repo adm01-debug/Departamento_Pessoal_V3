@@ -25,7 +25,7 @@ const kpis = [
     icon: AlertTriangle,
     color: 'text-foreground',
     bgColor: 'bg-muted/50',
-    borderColor:'border-border', tooltip:'Total de medidas disciplinares registradas', },   {
+    borderColor:'border-border', tooltip:'Total de medidas disciplinares registradas', }, {
     key: 'advertenciasVerbais' as const,
     label: 'Adv. Verbais',
     icon: FileWarning,

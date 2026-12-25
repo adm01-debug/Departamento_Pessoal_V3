@@ -348,7 +348,7 @@ const AdminRegimentoInternoPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground">Vigente</CardTitle>
+            <p className="text-label text-muted-foreground">Vigente</p>
           </CardHeader>
           <CardContent>
             <div className="text-lg font-semibold truncate">{dash?.documento?.titulo ?? '—'}</div>
@@ -357,9 +357,9 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <Users className="h-4 w-4" /> Colaboradores Ativos
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{dash?.total_colaboradores ?? 0}</div>
@@ -367,9 +367,9 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" /> Assinaram
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{dash?.assinados ?? 0}</div>
@@ -377,7 +377,7 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground">Adesão</CardTitle>
+            <p className="text-label text-muted-foreground">Adesão</p>
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="text-data">{dash?.adesao_pct ?? 0}%</div>

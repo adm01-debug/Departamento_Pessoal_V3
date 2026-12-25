@@ -380,7 +380,7 @@ export default function WorkflowsPage() {
                         <div className="flex justify-between items-start">
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{tipoIcons[w.tipo] || '⚙️'}</span>
-                            <CardTitle className="text-sm font-display">{w.nome}</CardTitle>
+                            <CardTitle className="text-heading font-display">{w.nome}</CardTitle>
                           </div>
                           <Badge
                             className={

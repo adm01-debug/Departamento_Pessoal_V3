@@ -91,7 +91,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
       {entregas.length > 0 && (
         <Card className="rounded-2xl overflow-hidden mt-4">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Últimas Entregas</CardTitle>
+            <CardTitle className="text-heading font-display">Últimas Entregas</CardTitle>
           </CardHeader>
           <Table>
             <TableHeader>

@@ -420,7 +420,7 @@ export function AlertasKpiTab() {
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <CardTitle className="font-display text-xl flex items-center gap-2">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Bell className="h-5 w-5 text-warning" /> Monitoramento de Indicadores
               </CardTitle>
               <CardDescription className="font-body text-sm mt-1">
@@ -603,7 +603,7 @@ export function IntegracoesTab() {
           <div className="h-[2px] bg-gradient-to-r from-success to-success/60" />
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-display flex items-center gap-2">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <div className="w-6 h-6 rounded bg-success/10 flex items-center justify-center">
                   <Plug className="w-3.5 h-3.5 text-success" />
                 </div>
@@ -654,7 +654,7 @@ export function IntegracoesTab() {
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display text-xl flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Plug className="h-5 w-5 text-primary" /> Atividade de Integração
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -755,7 +755,7 @@ export function WebhooksLogsTab() {
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display text-xl flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Webhook className="h-5 w-5 text-primary" /> Atividade de Webhooks
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">

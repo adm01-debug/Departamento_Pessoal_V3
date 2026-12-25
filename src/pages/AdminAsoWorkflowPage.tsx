@@ -173,7 +173,7 @@ export default function AdminAsoWorkflowPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total</CardTitle>
+            <p className="text-label text-muted-foreground">Total</p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.total}</div>
@@ -181,10 +181,10 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <Clock className="h-4 w-4" />
               Aguardando RH
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.pendentes_rh}</div>
@@ -192,10 +192,10 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <Inbox className="h-4 w-4" />
               Para validar
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.recebidos}</div>
@@ -203,10 +203,10 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" />
               Validados
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.validados}</div>

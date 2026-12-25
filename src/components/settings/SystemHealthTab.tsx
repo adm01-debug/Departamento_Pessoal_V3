@@ -157,7 +157,7 @@ export function SystemHealthTab() {
               <Zap className="h-5 w-5" />
             </div>
             <div>
-              <CardTitle className="font-display text-xl">Console de Manutenção</CardTitle>
+              <CardTitle className="text-heading font-display">Console de Manutenção</CardTitle>
               <CardDescription className="font-body text-sm">
                 Ações manuais para diagnóstico e otimização do sistema
               </CardDescription>

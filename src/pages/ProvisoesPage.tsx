@@ -312,7 +312,7 @@ export default function ProvisoesPage() {
             {trendData && trendData.length > 1 && (
               <Card className="border rounded-2xl overflow-hidden shadow-xs bg-muted/10">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-xs font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+                  <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                     <BarChart3 className="h-3.5 w-3.5" /> Tendência de Provisões (Últimos Meses)
                   </CardTitle>
                 </CardHeader>
@@ -413,7 +413,7 @@ export default function ProvisoesPage() {
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
-                <CardTitle className="text-sm font-display flex items-center gap-2">
+                <CardTitle className="text-heading font-display flex items-center gap-2">
                   <History className="h-4 w-4 text-primary" /> Histórico de Execuções (Edge Function)
                 </CardTitle>
               </CardHeader>
