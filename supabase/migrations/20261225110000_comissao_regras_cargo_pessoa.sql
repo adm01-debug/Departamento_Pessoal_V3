@@ -36,11 +36,13 @@ DROP POLICY IF EXISTS parametros_comissao_sem_insert_direto ON public.parametros
 CREATE POLICY parametros_comissao_sem_insert_direto ON public.parametros_sistema
   AS RESTRICTIVE FOR INSERT TO authenticated
   WITH CHECK (nome NOT LIKE 'comissao.%');
+-- audit-migration-style: allow-silent-drop recriado logo abaixo nesta migration; DROP e idempotencia do re-run.
 DROP POLICY IF EXISTS parametros_comissao_sem_update_direto ON public.parametros_sistema;
 CREATE POLICY parametros_comissao_sem_update_direto ON public.parametros_sistema
   AS RESTRICTIVE FOR UPDATE TO authenticated
   USING (nome NOT LIKE 'comissao.%')
   WITH CHECK (nome NOT LIKE 'comissao.%');
+-- audit-migration-style: allow-silent-drop recriado logo abaixo nesta migration; DROP e idempotencia do re-run.
 DROP POLICY IF EXISTS parametros_comissao_sem_delete_direto ON public.parametros_sistema;
 CREATE POLICY parametros_comissao_sem_delete_direto ON public.parametros_sistema
   AS RESTRICTIVE FOR DELETE TO authenticated
@@ -127,6 +129,7 @@ DROP TRIGGER IF EXISTS tr_comissao_regras_protege ON public.comissao_regras;
 CREATE TRIGGER tr_comissao_regras_protege
   BEFORE UPDATE OR DELETE ON public.comissao_regras
   FOR EACH ROW EXECUTE FUNCTION public.comissao_regras_protege();
+-- audit-migration-style: allow-silent-drop recriado logo abaixo nesta migration; DROP e idempotencia do re-run.
 DROP TRIGGER IF EXISTS tr_comissao_regras_protege_truncate ON public.comissao_regras;
 CREATE TRIGGER tr_comissao_regras_protege_truncate
   BEFORE TRUNCATE ON public.comissao_regras

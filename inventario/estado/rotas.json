@@ -6705,7 +6705,7 @@
           "rotulo": "Comissões"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6717,7 +6717,7 @@
         },
         {
           "nome": "useComissaoPorColaborador",
-          "arquivo": "src/components/comissoes/ComissaoPorColaboradorCard.tsx"
+          "arquivo": "src/components/comissoes/useComissaoPorColaborador.ts"
         },
         {
           "nome": "useEmpresas",
@@ -21920,7 +21920,7 @@
       ]
     },
     "useComissaoPorColaborador": {
-      "arquivo": "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+      "arquivo": "src/components/comissoes/useComissaoPorColaborador.ts",
       "telas": [
         "src/pages/ComissoesPage.tsx"
       ]
