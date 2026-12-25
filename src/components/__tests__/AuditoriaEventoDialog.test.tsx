@@ -160,7 +160,7 @@ describe('AuditoriaEventoDialog — mesma moldura do modal de Pendências', () =
       'max-h-[88vh]',
       'max-w-2xl',
       'overflow-y-auto',
-      'border-border/60',
+      'border-border',
       'bg-card',
       'sm:rounded-xl',
     ]) {

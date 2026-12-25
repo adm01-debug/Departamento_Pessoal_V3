@@ -76,7 +76,7 @@ export default function IntegracoesPage() {
       >
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-success to-success/60" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
@@ -110,7 +110,7 @@ export default function IntegracoesPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-success to-success/60" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
@@ -132,13 +132,13 @@ export default function IntegracoesPage() {
                   <DialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full rounded-xl border-border/40 hover:bg-muted font-body transition-colors"
+                      className="w-full rounded-xl border-border hover:bg-muted font-body transition-colors"
                     >
                       Configurar Integração
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden rounded-2xl">
-                    <DialogHeader className="p-6 bg-muted/20 border-b border-border/10">
+                    <DialogHeader className="p-6 bg-muted/20 border-b border-border">
                       <DialogTitle className="font-display">Integração WhatsApp — Evolution API</DialogTitle>
                     </DialogHeader>
                     <WhatsAppConfigPanel />
@@ -149,7 +149,7 @@ export default function IntegracoesPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
@@ -190,7 +190,7 @@ export default function IntegracoesPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/80 to-primary" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
@@ -240,7 +240,7 @@ export default function IntegracoesPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: (i + 1) * 0.08 }}
               >
-                <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+                <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
                   <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r', integ.gradient)} />
                   <CardHeader className="pb-2">
                     <div className="flex items-start justify-between">

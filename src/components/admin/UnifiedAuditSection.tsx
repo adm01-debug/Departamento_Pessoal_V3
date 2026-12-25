@@ -62,7 +62,7 @@ export function UnifiedAuditSection() {
   const noTeto = (audit.data?.length ?? 0) >= AUDIT_UNIFIED_LIMIT;
 
   return (
-    <Card className="border-border/60">
+    <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
         <CardTitle className="flex items-center gap-2 text-base font-semibold">
           <ScrollText className="h-4 w-4 text-primary" />
@@ -137,7 +137,7 @@ export function UnifiedAuditSection() {
             )}
             <div className="space-y-2 max-h-[500px] overflow-y-auto" data-testid="audit-list">
               {audit.data.map((r) => (
-                <div key={r.id} className="p-3 rounded-md border border-border/50 text-sm">
+                <div key={r.id} className="p-3 rounded-md border border-border text-sm">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Badge variant="outline" className="font-mono text-[10px]">
                       {r.source_table}

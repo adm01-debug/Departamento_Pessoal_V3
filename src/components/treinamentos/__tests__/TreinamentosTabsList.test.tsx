@@ -70,7 +70,7 @@ describe('TreinamentosTabsList', () => {
       'justify-start',
       'sm:grid-cols-3',
       'border-b',
-      'border-border/30',
+      'border-border',
       'bg-transparent',
       'rounded-none',
       'xl:grid-cols-6'

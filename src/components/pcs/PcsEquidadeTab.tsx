@@ -90,7 +90,7 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
 
   return (
     <div className="space-y-4">
-      <Card className="border-border/30 rounded-2xl bg-card/50">
+      <Card className="rounded-2xl bg-card/50">
         <CardContent className="flex flex-col gap-3 p-4 md:flex-row md:items-end">
           <div className="space-y-1.5">
             <Label htmlFor="pcs-encargos">Encargos sobre a folha (%)</Label>
@@ -133,7 +133,7 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-border/30">
+      <div className="overflow-hidden rounded-2xl border border-border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -151,7 +151,7 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
             {linhas.map((l) => {
               const situacao = situacaoDe(l.situacao);
               return (
-                <TableRow key={l.colaborador_id} className="border-b border-border/10 last:border-0">
+                <TableRow key={l.colaborador_id} className="border-b border-border last:border-0">
                   <TableCell className="py-3 pl-6 text-sm font-bold">{l.colaborador_nome}</TableCell>
                   <TableCell className="text-xs text-muted-foreground">{l.cargo_nome}</TableCell>
                   <TableCell>
@@ -192,7 +192,7 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
 
 function Stat({ titulo, valor, destaque = false }: { titulo: string; valor: string; destaque?: boolean }) {
   return (
-    <Card className="border-border/30 rounded-2xl bg-card/50">
+    <Card className="rounded-2xl bg-card/50">
       <CardContent className="p-4">
         <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{titulo}</p>
         <h3 className={`font-display text-xl font-bold ${destaque ? 'text-primary' : ''}`}>{valor}</h3>

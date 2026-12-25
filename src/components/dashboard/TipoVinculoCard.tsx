@@ -83,14 +83,14 @@ function TipoVinculoCardShell({
       // Fim da entrada deste card = evento real do Framer Motion (mesmo nó que
       // anima `hidden → visible`), não uma estimativa de tempo.
       onAnimationComplete={aoConcluirEntrada}
-      className="border border-border/30 rounded-2xl overflow-hidden"
+      className="border border-border rounded-2xl overflow-hidden"
     >
       {/* Ícone fora do CardTitle (mesmo ajuste dos outros cards desta linha). Tom
           `xp` (roxo): no dark mode `--accent` é um cinza quase idêntico ao fundo
           do card — o badge ficava praticamente invisível — e o padrão do resto
           do sistema é o badge "chapado" (`bg-{cor}/10 text-{cor}`). */}
       <CardHeader className="p-3 pb-2 flex flex-row items-start gap-2">
-        <div className="h-7 w-7 rounded-lg bg-[hsl(var(--xp))]/10 text-[hsl(var(--xp))] flex items-center justify-center shrink-0">
+        <div className="w-7 rounded-lg bg-[hsl(var(--xp))]/10 text-[hsl(var(--xp))] flex items-center justify-center shrink-0">
           <Briefcase className="h-4 w-4" />
         </div>
         <div>
@@ -151,7 +151,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
         />
         {/* `divide-y`: uma linha fina separando cada item da legenda. Percentual
             antes da contagem — só a contagem não diz a fatia relativa. */}
-        <ul className="min-w-0 flex-1 divide-y divide-border/70">
+        <ul className="min-w-0 flex-1 divide-y divide-border">
           {dados.map((v, i) => (
             // `motion.li` renderiza o MESMO `<li>` (o `divide-y` continua
             // funcionando): muda só a entrada — slide-in de 20px + fade, 400 ms,
