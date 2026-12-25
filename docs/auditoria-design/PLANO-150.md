@@ -1464,7 +1464,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'opacity-40 group-hover' src/components/colaboradores/ColaboradorTable.tsx` não acha nada (hoje 1). `rg -nP '"w-\[1[48]0px\]' src/components/colaboradores/ColaboradorFilters.tsx | wc -l` dá 0 (hoje 3). Em 1366x768: a primeira pessoa começa até y=425, a linha mede até 57px, aparecem pelo menos 6 pessoas e os botões são legíveis sem passar o mouse. Em 375 os seletores ocupam a largura toda e nenhum indicador fica sozinho.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E014, E075, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E086 — Ajustar resumo, títulos e números da ficha do colaborador
 
