@@ -10,9 +10,9 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 const CHART_COLORS = [
   'hsl(var(--success))',
   'hsl(var(--warning))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
   'hsl(var(--info))',
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
 ];
 
 interface SSTExamesTabProps {

@@ -340,7 +340,7 @@ export default function ProvisoesPage() {
                         />
                         <Bar
                           dataKey="valor_total_provisionado"
-                          fill="hsl(var(--primary))"
+                          fill="hsl(var(--chart-1))"
                           radius={[4, 4, 0, 0]}
                           barSize={40}
                         >

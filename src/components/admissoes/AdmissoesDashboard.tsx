@@ -1109,8 +1109,8 @@ export function AdmissoesDashboard({
                     <AreaChart data={serieTempo} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                       <defs>
                         <linearGradient id="adm-tempo-fill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.32} />
-                          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                          <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.32} />
+                          <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                         </linearGradient>
                         {/* Clip-path animado (Framer Motion, não a animação nativa do
                           Recharts): a linha e a área ficam escondidas além do limite
@@ -1160,7 +1160,7 @@ export function AdmissoesDashboard({
                       <Area
                         type="monotone"
                         dataKey="days"
-                        stroke="hsl(var(--primary))"
+                        stroke="hsl(var(--chart-1))"
                         strokeWidth={2}
                         fill="url(#adm-tempo-fill)"
                         dot={{ r: 2.5, fill: 'hsl(var(--primary))', strokeWidth: 0 }}
