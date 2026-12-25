@@ -257,7 +257,7 @@ export default function AdminEpisFichasPage() {
           <Card key={k.label}>
             <CardContent className="p-4">
               <div className="text-xs text-muted-foreground">{k.label}</div>
-              <div className={`text-3xl font-bold ${k.cls}`}>{k.v}</div>
+              <div className={`text-data ${k.cls}`}>{k.v}</div>
             </CardContent>
           </Card>
         ))}

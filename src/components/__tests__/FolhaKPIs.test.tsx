@@ -39,7 +39,7 @@ describe('FolhaKPIs', () => {
   it('shows skeleton cards when loading', () => {
     render(<FolhaKPIs resumo={undefined} isLoading={true} />);
     const skeletons = screen.getAllByTestId('kpi-skeleton');
-    expect(skeletons.length).toBe(6);
+    expect(skeletons.length).toBe(7);
   });
 
   it('renders Colaboradores label', () => {
