@@ -60,14 +60,14 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30 hover:bg-muted/30">
-            <TableHead className="font-display font-semibold">Colaborador</TableHead>
-            <TableHead className="font-display font-semibold">Período</TableHead>
-            <TableHead className="font-display font-semibold text-center">Dias</TableHead>
-            <TableHead className="font-display font-semibold">Status</TableHead>
-            <TableHead className="font-display font-semibold">Auditoria</TableHead>
-            <TableHead className="font-display font-semibold">Workflow</TableHead>
-            <TableHead className="font-display font-semibold">Abono/13°</TableHead>
-            <TableHead className="w-[160px] font-display font-semibold text-right">Ações</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Colaborador</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Período</TableHead>
+            <TableHead className="px-3 text-right font-display font-semibold tabular-nums">Dias</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Status</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Auditoria</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Workflow</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Abono/13°</TableHead>
+            <TableHead className="w-[160px] px-3 text-right font-display font-semibold">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -79,7 +79,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               transition={{ delay: i * 0.02 }}
               className="hover:bg-accent/30 transition-colors border-b border-border"
             >
-              <TableCell className="font-body font-medium">
+              <TableCell className="px-3 py-1 font-body font-medium">
                 <div className="flex items-center gap-3">
                   <Avatar className="h-8 w-8 border border-border">
                     <AvatarImage src={s.colaborador?.foto_url ?? undefined} />
@@ -92,13 +92,18 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                         .toUpperCase() || <User className="h-3 w-3" />}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="flex flex-col">
-                    <span className="text-sm font-bold">{s.colaborador?.nome_completo || '-'}</span>
+                  <div className="flex min-w-0 flex-col">
+                    <span
+                      className="block max-w-[160px] truncate text-body font-medium"
+                      title={s.colaborador?.nome_completo || undefined}
+                    >
+                      {s.colaborador?.nome_completo || '-'}
+                    </span>
                     <span className="text-[10px] text-muted-foreground">{s.colaborador?.cargo || 'Colaborador'}</span>
                   </div>
                 </div>
               </TableCell>
-              <TableCell className="font-body text-sm text-muted-foreground">
+              <TableCell className="px-3 py-1 font-body text-sm text-muted-foreground">
                 <div className="flex flex-col">
                   <span>{format(new Date(s.data_inicio), 'dd/MM/yyyy')}</span>
                   <span className="text-[10px] opacity-70">até {format(new Date(s.data_fim), 'dd/MM/yyyy')}</span>
@@ -106,17 +111,17 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               </TableCell>
               <TableCell className="text-center">
                 <span className="inline-flex items-center justify-center w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
-                  {s.dias_gozo || s.dias_ferias || '-'}
+                  {s.dias_gozo || s.dias_ferias ||'-'}
                 </span>
               </TableCell>
-              <TableCell>
-                <div className="flex flex-col gap-1">
+              <TableCell className="px-3 py-1">
+                <div className="flex flex-col items-start">
                   {s.cancelado ? (
-                    <Badge variant="destructive" className="text-xs w-fit">
+                    <Badge variant="destructive" size="sm" className="w-fit">
                       Cancelada
                     </Badge>
                   ) : (
-                    <StatusBadge status={s.status} />
+                    <StatusBadge status={s.status} size="sm" />
                   )}
                   {(() => {
                     const sev = calcularSeveridadePagamento(s);
@@ -124,7 +129,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                     return (
                       <Badge
                         variant="outline"
-                        className={`text-[10px] gap-1 w-fit font-body ${sev.className}`}
+                        className={`whitespace-nowrap py-0 gap-1 w-fit font-body text-[10px] ${sev.className}`}
                         title="Art. 145 CLT — pagamento devido até 2 dias antes do início"
                       >
                         <AlertTriangle className="h-3 w-3" />

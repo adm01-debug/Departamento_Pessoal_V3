@@ -167,14 +167,14 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1 pt-2 border-t border-current/5">
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                        className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         onClick={() => {
                           handleLink('solicitacoes');
                           toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');

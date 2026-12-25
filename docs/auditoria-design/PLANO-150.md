@@ -1672,7 +1672,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'grid grid-cols-3' src/components/ferias/FeriasAlertasCriticosCard.tsx` = 0 (hoje 1). `rg -n 'py-6 px-8' src/components/ferias/GerenciamentoPeriodos.tsx` = 0 (hoje 1). `rg -n '#e2e8f0' src/components/ferias/FeriasDashboard.tsx` = 0 (hoje 1). Em 1366x768: linhas da aba Solicitações com até 48px, tabela sem rolagem lateral e botões do insight dentro do cartão. Em 375: 'Confirmar pagamento' inteiro e cada selo em 1 linha. Testes FeriasTable e FeriasInsights passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E020, E042, E044, E055, E075, E076, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E096 — Subir a lista de Afastamentos e trocar as cores soltas por cores do sistema
 

@@ -79,18 +79,20 @@ export function FeriasAlertasPagamentoCard() {
             {data.map((row) => {
               const meta = severidadeMeta[row.severidade];
               return (
-                <li key={row.id} className="py-3 flex items-center justify-between gap-3">
+                <li key={row.id} className="py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <meta.Icon className="w-4 h-4" aria-hidden />
-                      <Badge variant={meta.variant}>{meta.label}</Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <meta.Icon className="h-4 w-4 shrink-0" aria-hidden />
+                      <Badge variant={meta.variant} className="whitespace-nowrap">
+                        {meta.label}
+                      </Badge>
                       <span className="text-sm text-muted-foreground">
                         Início {new Date(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground truncate mt-1">Colaborador: {row.colaborador_id}</p>
                   </div>
-                  <Button size="sm" variant="secondary" onClick={() => setAlvo(row)}>
+                  <Button size="sm" variant="secondary" className="shrink-0" onClick={() => setAlvo(row)}>
                     Confirmar pagamento
                   </Button>
                 </li>
