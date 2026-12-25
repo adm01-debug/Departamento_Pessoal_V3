@@ -14,6 +14,11 @@
  */
 
 const PADROES: Array<[RegExp, string]> = [
+  // Link público: o código no endereço dá acesso ao documento ou à página.
+  [
+    /(\/(?:assinar-contrato|ciencia-medida|verificar-ciencia|verificar-contrato|aprovacao|aprovar|revista-publica|r)\/)[^\s/?#"')\]]+/g,
+    '$1[codigo]',
+  ],
   // Detalhe do Postgres com a linha inteira: `Failing row contains (…).`
   [/Failing row contains \([\s\S]*\)/g, 'Failing row contains ([valor])'],
   // Nome de arquivo no Storage costuma levar nome de cliente ou de pessoa.
@@ -82,12 +87,15 @@ const ATRIBUTOS_DE_ENDERECO = /(^|\.)(url|full|target|route|path|name|descriptio
  * `beforeSend` dos erros, então precisam de limpeza própria.
  */
 export function limparSpan<T extends { name: string; attributes: Record<string, unknown> }>(span: T): T {
-  span.name = mascararTexto(span.name.replace(/[?#]\S*/g, ''));
+  // Span de clique leva o rótulo do elemento, que pode ter nome de pessoa.
+  span.name = mascararTexto(semTextoDeTela(span.name).replace(/[?#]\S*/g, ''));
   const atributos: Record<string, unknown> = {};
   for (const [chave, valor] of Object.entries(span.attributes ?? {})) {
-    if (ATRIBUTOS_DESCARTADOS.test(chave)) continue;
+    // Do usuário, o span só leva o id (o SDK copia e-mail e nome do escopo).
+    if (ATRIBUTOS_DESCARTADOS.test(chave) || /^user\.(?!id$)/.test(chave)) continue;
     if (typeof valor === 'string') {
-      atributos[chave] = mascararTexto(ATRIBUTOS_DE_ENDERECO.test(chave) ? valor.replace(/[?#]\S*/g, '') : valor);
+      const texto = semTextoDeTela(valor);
+      atributos[chave] = mascararTexto(ATRIBUTOS_DE_ENDERECO.test(chave) ? texto.replace(/[?#]\S*/g, '') : texto);
     } else {
       atributos[chave] = mascararValor(valor);
     }
@@ -145,4 +153,15 @@ export function criarTetoPorSessao(
  */
 export function semTextoDeTela(seletor: string): string {
   return seletor.replace(/\[(?:aria-label|title|alt|name)="[\s\S]*?"\](?=\[|$| > )/g, '');
+}
+
+/**
+ * Objeto lançado que não é `Error` (comum no erro do banco) é copiado inteiro
+ * pelo SDK em `extra.__serialized__`, com nomes que a máscara não reconhece.
+ * Ficam só o código e a mensagem.
+ */
+export function cortarObjetoCopiado(extra: Record<string, unknown>): Record<string, unknown> {
+  const copia = extra.__serialized__ as Record<string, unknown> | undefined;
+  if (!copia) return extra;
+  return { ...extra, __serialized__: { code: copia.code, message: copia.message } };
 }

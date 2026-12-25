@@ -7,6 +7,7 @@ import {
   mascararValor,
   semQueryString,
   semTextoDeTela,
+  cortarObjetoCopiado,
 } from '@/lib/sentryPrivacidade';
 
 const dois = (n: number) => String(n).padStart(2, '0');
@@ -239,5 +240,32 @@ describe('textos que o SDK e o banco levam junto', () => {
   it('esconde a linha inteira do erro do Postgres e o nome do arquivo', () => {
     expect(mascararTexto('Failing row contains (1, Maria da Silva, 3000).')).toBe('Failing row contains ([valor]).');
     expect(mascararTexto('/storage/v1/object/sign/docs/atestado-maria.pdf?token=x')).toContain('/docs/[arquivo]');
+  });
+});
+
+describe('o que o SDK copia sozinho', () => {
+  it('do usuário, o span leva só o id', () => {
+    const span = limparSpan({
+      name: 'ui.click button[aria-label="Maria da Silva"]',
+      attributes: { 'user.id': 'u1', 'user.email': 'a@b.com', 'user.name': 'Maria' },
+    });
+    expect(span.attributes).toEqual({ 'user.id': 'u1' });
+    expect(span.name).toBe('ui.click button');
+  });
+  it('do objeto lançado, ficam só código e mensagem', () => {
+    const extra = cortarObjetoCopiado({
+      __serialized__: { code: '23505', message: 'dup', nome: 'Maria' },
+    });
+    expect(extra.__serialized__).toEqual({ code: '23505', message: 'dup' });
+  });
+});
+
+describe('link público', () => {
+  it('não leva o código de acesso do endereço', () => {
+    expect(mascararTexto('https://x.app/assinar-contrato/abc123def?x=1')).toBe(
+      'https://x.app/assinar-contrato/[codigo]?x=1'
+    );
+    expect(mascararTexto('/revista-publica/9f8e7d')).toBe('/revista-publica/[codigo]');
+    expect(mascararTexto('/produtos/caneca-azul')).toBe('/produtos/caneca-azul');
   });
 });
