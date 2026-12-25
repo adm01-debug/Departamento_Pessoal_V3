@@ -173,7 +173,7 @@ export function CamposCustomizadosTab() {
             }}
           >
             <DialogTrigger asChild>
-              <Button size="sm" className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+              <Button size="sm" className="rounded-xl font-body">
                 <Plus className="h-4 w-4 mr-1" />
                 Novo Campo
               </Button>
@@ -256,7 +256,7 @@ export function CamposCustomizadosTab() {
                   />
                 </div>
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                   onClick={() => salvar.mutate()}
                   disabled={!form.nome || salvar.isPending}
                 >

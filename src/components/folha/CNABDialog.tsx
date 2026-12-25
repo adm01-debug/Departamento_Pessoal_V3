@@ -463,7 +463,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
           <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
             <Button
               onClick={() => handleGenerate('240')}
-              className="rounded-xl gap-2  shadow-lg bg-gradient-to-r from-primary to-primary-glow"
+              className="h-12 rounded-xl gap-2  shadow-lg bg-gradient-to-r from-primary to-primary-glow"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}

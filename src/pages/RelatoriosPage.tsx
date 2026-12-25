@@ -637,7 +637,7 @@ export default function RelatoriosPage() {
               <Button
                 onClick={handleSendEmail}
                 disabled={sendingEmail || !emailTo.trim()}
-                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                className="w-full rounded-xl font-body"
               >
                 {sendingEmail ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
                 {sendingEmail ? 'Enviando...' : 'Enviar por Email'}

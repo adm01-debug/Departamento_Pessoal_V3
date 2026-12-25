@@ -453,7 +453,7 @@ export default function GeradorDocumentosPage() {
               <Button
                 onClick={() => handleGenerate('download')}
                 disabled={generating || !selectedColaborador}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                className="rounded-xl font-body"
               >
                 {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Download className="h-4 w-4 mr-2" />}
                 Gerar PDF
