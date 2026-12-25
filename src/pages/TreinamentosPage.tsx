@@ -812,7 +812,7 @@ export default function TreinamentosPage() {
                 onClick={() => setOpenTrein(true)}
                 className={`${ACAO_CABECALHO_CLASS}${
                   tab === 'catalogo'
-                    ? ' border-border/60 bg-card/60 text-foreground hover:bg-card/80 hover:text-foreground'
+                    ? ' border-border bg-card/60 text-foreground hover:bg-card/80 hover:text-foreground'
                     : ''
                 }`}
               >
@@ -1126,7 +1126,7 @@ export default function TreinamentosPage() {
                 {loadTrilhas ? (
                   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-hidden>
                     {[0, 1, 2].map((i) => (
-                      <div key={i} className="h-[372px] animate-pulse rounded-2xl border border-border/60 bg-card" />
+                      <div key={i} className="h-[372px] animate-pulse rounded-2xl border border-border bg-card" />
                     ))}
                   </div>
                 ) : erroTrilhas ? (
@@ -1145,15 +1145,15 @@ export default function TreinamentosPage() {
                       type="button"
                       variant="outline"
                       onClick={() => void recarregarTrilhas()}
-                      className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
+                      className="mt-4 gap-2 rounded-lg px-3.5 text-[11.5px]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden />
                       Tentar novamente
                     </Button>
                   </div>
                 ) : trilhas.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border/70 bg-card/40 px-4 py-16 text-center">
-                    <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+                  <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border bg-card/40 px-4 py-16 text-center">
+                    <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
                       <Layers className="h-5 w-5" />
                     </span>
                     <p className="text-sm font-medium text-foreground">Nenhuma trilha cadastrada</p>
@@ -1166,8 +1166,8 @@ export default function TreinamentosPage() {
                     </Button>
                   </div>
                 ) : trilhasFiltradas.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border/70 bg-card/40 px-4 py-12 text-center">
-                    <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+                  <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border bg-card/40 px-4 py-12 text-center">
+                    <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
                       <Search className="h-5 w-5" />
                     </span>
                     <p className="text-sm font-medium text-foreground">Nenhuma trilha encontrada</p>

@@ -59,7 +59,7 @@ export function PagamentosFluxo({ etapas, etapaSelecionada, onSelecionar }: Paga
   return (
     <motion.section
       {...entradaCard(indiceEntrada('kpis', 4))}
-      className="flex min-w-0 flex-col gap-2.5 rounded-xl border border-border/50 bg-card/60 px-4 py-[18px] lg:flex-row lg:items-center lg:gap-5"
+      className="flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-card/60 px-4 py-[18px] lg:flex-row lg:items-center lg:gap-5"
     >
       {/* Região A — título e subtítulo, à esquerda e centrados verticalmente com as
           etapas (largura reservada de ~195px; o subtítulo fica em UMA linha, como na

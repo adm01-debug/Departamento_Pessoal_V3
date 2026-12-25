@@ -17,8 +17,9 @@ import { cn } from '@/lib/utils';
  *
  * O QUE NÃO MUDA: geometria, tipografia, peso, posicionamento, fundo e
  * comportamento. A base abaixo é EXATAMENTE o className que os três já tinham
- * (`h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-[10px]`) — `h-6`,
- * `rounded-lg`, `px-2`, `font-body` e `text-[10px]` continuam vindo daqui (a
+ * (`h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-[10px]`). O `h-6` saiu (E075):
+ * a altura agora vem do `size="sm"` do `<Button>` (32 px); `rounded-lg`, `px-2`,
+ * `font-body` e `text-[10px]` continuam vindo daqui (a
  * escala de 125% do `<html>` só os converte em 30px / 15px / 10px / 12,5px na
  * tela), então nenhum botão troca de tamanho, de peso, de fonte ou de lugar na
  * linha do título. `bg-transparent` só torna explícito o repouso que o
@@ -60,7 +61,6 @@ import { cn } from '@/lib/utils';
  * continua garantindo rótulo em uma linha.
  */
 const BASE_ACAO_CARD = cn(
-  'h-6',
   'shrink-0',
   'gap-1',
   'rounded-lg',

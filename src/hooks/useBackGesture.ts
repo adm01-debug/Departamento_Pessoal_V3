@@ -29,7 +29,7 @@ export function useBackGesture() {
 
       const touchEndX = e.changedTouches[0].clientX;
       const touchEndY = e.changedTouches[0].clientY;
-      
+
       const deltaX = touchEndX - touchStartX.current;
       const deltaY = Math.abs(touchEndY - touchStartY.current);
 

@@ -144,7 +144,7 @@ function Registro({
   ano?: string | number | null;
 }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_130px_70px] items-center gap-3 rounded-xl border-2 border-border/60 p-3 mb-2 last:mb-0">
+    <div className="grid grid-cols-[minmax(0,1fr)_130px_70px] items-center gap-3 rounded-xl border-2 border-border p-3 mb-2 last:mb-0">
       <div className="min-w-0">
         <p className="text-xs font-medium truncate">{titulo}</p>
         {subtitulo && <p className="text-[11px] text-muted-foreground truncate mt-0.5">{subtitulo}</p>}
@@ -219,7 +219,7 @@ export function FormacaoQualificacoesCard({
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated flex flex-col"
+      className="border border-border rounded-2xl shadow-elevated flex flex-col"
       style={matchHeight ? { height: matchHeight } : undefined}
     >
       <CardContent className="p-4 flex flex-col flex-1 min-h-0">
@@ -237,12 +237,12 @@ export function FormacaoQualificacoesCard({
             <Button
               variant="outline"
               size="sm"
-              className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary"
+              className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary"
               onClick={() => setEditDialogOpen(true)}
             >
               <Edit className="h-3 w-3 mr-1" /> Gerenciar
             </Button>
-            <Button size="sm" className="h-7 px-3 text-[11px]" onClick={() => setAddDialogOpen(true)}>
+            <Button size="sm" className="px-3 text-[11px]" onClick={() => setAddDialogOpen(true)}>
               <Plus className="mr-1 h-3 w-3" />
               Adicionar
             </Button>
