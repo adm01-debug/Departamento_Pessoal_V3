@@ -9,10 +9,10 @@
  * é ele que define "o hover de card do Dashboard Principal". O que ele faz:
  *
  *   elevação : −2px em Y, 250ms (`whileHover` da Motion)
- *   borda    : `border-border/60` → `primary/40` a 500ms (`duration-slower`,
+ *   borda    : `border-border` → `primary/40` a 500ms (`duration-slower`,
  *              o passo do `@theme` para transição de componente) — a MESMA
  *              transição que suaviza fundo e cor
- *   ícone    : o chip escala 1.05 em 360ms (`duration-slow`) via `group-hover`
+ *   ícone    : o chip escala 1.05 em 200ms (`duration-base`) via `group-hover`
  *   sombra   : NENHUMA mudança — o card mantém o `shadow-card` do repouso
  *   cursor   : só vira `pointer` quando o card realmente navega
  *
@@ -66,12 +66,12 @@ export const CONFIG_INTERACAO_CARD = {
 
 /**
  * Classes do CONTAINER do card. Entram em `cn(...)` junto do resto do desenho:
- * a borda de repouso (`border-border/XX`) continua sendo do call site — o que
+ * a borda de repouso (`border-border`) continua sendo do call site — o que
  * esta constante soma é a TRANSIÇÃO + a elevação (`.card-interacao`) e o
  * destino da borda no hover (`hover:border-primary/40`).
  *
  * `hover:border-primary/40` fica como UTILITY (e não dentro da classe de CSS)
- * porque a borda de repouso também é utility (`border-border/55`): as duas
+ * porque a borda de repouso também é utility (`border-border`): as duas
  * disputam na mesma camada e a pseudo-classe (`:hover`, especificidade 0,2,0)
  * vence a de repouso (0,1,0), independente da ordem no `className`.
  */
@@ -84,7 +84,7 @@ export const CARD_INTERACAO = 'card-interacao hover:border-primary/40';
  * Não é um efeito novo: é o mesmo do `MetricCard`, e existe para o card ganhar
  * um ponto de vida sem animar número, texto ou gráfico.
  */
-export const CARD_INTERACAO_ICONE = 'transition-transform duration-slow group-hover:scale-105';
+export const CARD_INTERACAO_ICONE = 'transition-transform duration-base group-hover:scale-105';
 
 /* ──────────────────────────────────────────────────────────────────────────
  * PERFIL ESTÁTICO — o OPT-OUT da régua, decidido pela ÁREA, não pelo sistema

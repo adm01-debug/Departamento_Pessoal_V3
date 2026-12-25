@@ -297,13 +297,13 @@ export default function DocumentosPage() {
               placeholder="Buscar documento pelo nome..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 rounded-xl border-border/40 focus:ring-primary/20"
+              className="pl-9 rounded-xl border-border focus:ring-primary/20"
             />
           </div>
           <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">
             <Filter className="h-4 w-4 text-muted-foreground hidden sm:block" />
             <Select value={tipoFilter} onValueChange={setTipoFilter}>
-              <SelectTrigger className="w-[150px] rounded-xl border-border/40">
+              <SelectTrigger className="w-[150px] rounded-xl border-border">
                 <SelectValue placeholder="Tipo" />
               </SelectTrigger>
               <SelectContent>
@@ -317,7 +317,7 @@ export default function DocumentosPage() {
             </Select>
 
             <Select value={colaboradorFilter} onValueChange={setColaboradorFilter}>
-              <SelectTrigger className="w-[180px] rounded-xl border-border/40">
+              <SelectTrigger className="w-[180px] rounded-xl border-border">
                 <SelectValue placeholder="Colaborador" />
               </SelectTrigger>
               <SelectContent>
@@ -355,7 +355,7 @@ export default function DocumentosPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+            className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
             <Table>
               <TableHeader>
@@ -507,7 +507,7 @@ export default function DocumentosPage() {
                   </div>
                   <div className="space-y-2">
                     {Object.entries(ocrResult.data || {}).map(([key, value]) => (
-                      <div key={key} className="flex justify-between border-b border-border/10 py-1.5 text-xs">
+                      <div key={key} className="flex justify-between border-b border-border py-1.5 text-xs">
                         <span className="text-muted-foreground capitalize">{key.replace(/_/g, ' ')}:</span>
                         <span className="font-mono font-medium">{String(value)}</span>
                       </div>
@@ -626,7 +626,7 @@ export default function DocumentosPage() {
                 </Label>
                 <div
                   onClick={() => fileRef.current?.click()}
-                  className="border-2 border-dashed border-border/50 rounded-xl p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
+                  className="border-2 border-dashed border-border rounded-xl p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
                   id={`arquivo-label-${uid}`}
                 >
                   {file ? (

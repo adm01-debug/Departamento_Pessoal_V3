@@ -804,7 +804,7 @@ describe('GestaoCandidatos', () => {
     const ordenacao = within(cabecalho).getByRole('combobox');
 
     // ── Altura EXTERNA = a moldura do grupo, não a dos botões internos. ──
-    expect(ordenacao).toHaveClass('h-[42px]', 'rounded-lg', 'border-border/40');
+    expect(ordenacao).toHaveClass('h-[42px]', 'rounded-lg', 'border-border');
     // ...e NÃO o volume antigo (`h-9`/`w-[176px]`) nem a altura só dos botões.
     expect(ordenacao).not.toHaveClass('h-9', 'h-8', 'w-[176px]');
     // Largura reduzida, fixa e curta: o controle não encolhe ao trocar a ordem.
@@ -820,7 +820,7 @@ describe('GestaoCandidatos', () => {
     within(grupo)
       .getAllByRole('button')
       .forEach((botao) => expect(botao).toHaveClass('h-8'));
-    expect(grupo).toHaveClass('rounded-xl', 'border', 'border-border/40', 'p-1');
+    expect(grupo).toHaveClass('rounded-xl', 'border', 'border-border', 'p-1');
     // …e 42px é exatamente essa moldura (4 + 1 + 32 + 1 + 4): os DOIS blocos têm
     // a mesma altura externa e, como o pai é `items-center`, o mesmo centro Y.
     expect(ordenacao).toHaveClass('h-[42px]');
@@ -900,9 +900,9 @@ describe('GestaoCandidatos', () => {
 
     // ── Nenhum filtro ativo: o estilo neutro de sempre, desabilitado. ──
     expect(botao()).toHaveClass('h-10', 'gap-2', 'rounded-lg', 'border', 'text-xs', 'shadow-xs');
-    expect(botao()).toHaveClass('border-border/60', 'bg-muted/60', 'text-foreground');
+    expect(botao()).toHaveClass('border-border', 'bg-muted/60', 'text-foreground');
     expect(botao()).toHaveClass('hover:bg-muted', 'hover:border-border');
-    expect(botao()).toHaveClass('disabled:bg-muted/30', 'disabled:border-border/30');
+    expect(botao()).toHaveClass('disabled:bg-muted/30', 'disabled:border-border');
     expect(botao()).not.toHaveClass('bg-primary');
     expect(botao()).toBeDisabled();
 

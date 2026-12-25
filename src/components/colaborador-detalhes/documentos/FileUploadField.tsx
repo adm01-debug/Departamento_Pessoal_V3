@@ -73,7 +73,7 @@ export function FileUploadField({
 
   if (file) {
     return (
-      <div className={cn('rounded-xl border border-border/40 bg-muted/10 p-3', className)}>
+      <div className={cn('rounded-xl border border-border bg-muted/10 p-3', className)}>
         <div className="flex items-center gap-2.5">
           <FileTypeIcon url={file.name} mimeType={file.type} className="h-6 w-6 shrink-0" />
           <div className="min-w-0 flex-1">
@@ -119,7 +119,7 @@ export function FileUploadField({
         onDrop={handleDrop}
         className={cn(
           'rounded-xl border border-dashed p-5 text-center transition-colors cursor-pointer',
-          dragActive ? 'border-primary bg-primary/5' : 'border-border/50 hover:border-primary/40',
+          dragActive ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40',
           disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
           className
         )}

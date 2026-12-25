@@ -76,7 +76,7 @@ export function ColaboradorKpiCards({
               'rounded-2xl border overflow-hidden text-left h-full transition-colors',
               isActive
                 ? 'border-primary bg-primary/5 shadow-xs'
-                : 'border-border/30 bg-card/50 hover:border-primary/20 hover:bg-card'
+                : 'border-border bg-card/50 hover:border-primary/20 hover:bg-card'
             )}
           >
             <div className="flex h-full items-center gap-2.5 p-3">

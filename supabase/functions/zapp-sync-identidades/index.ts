@@ -28,7 +28,7 @@ import {
 } from './payload.ts';
 
 const COLUNAS_COLABORADOR =
-  'id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone, situacao, desligado';
+  'id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone, status, data_desligamento';
 
 function json(body: unknown, status: number, req: Request): Response {
   return new Response(JSON.stringify(body), {
