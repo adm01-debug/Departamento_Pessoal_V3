@@ -272,9 +272,23 @@ export default function App() {
         />
 
         {/* Operacional */}
-        <Route path="admissoes" element={<LazyPage Component={AdmissoesPage} />} />
+        <Route
+          path="admissoes"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={AdmissoesPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="afastamentos" element={<LazyPage Component={AfastamentosPage} />} />
-        <Route path="desligamentos" element={<LazyPage Component={DesligamentosPage} />} />
+        <Route
+          path="desligamentos"
+          element={
+            <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
+              <LazyPage Component={DesligamentosPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="ferias" element={<LazyPage Component={FeriasPage} />} />
         <Route path="ferias/programacao" element={<LazyPage Component={FeriasProgramacaoPage} />} />
         <Route path="ponto" element={<LazyPage Component={PontoPage} />} />
@@ -284,20 +298,107 @@ export default function App() {
         <Route path="beneficios/:id/editar" element={<LazyPage Component={BeneficioFormPage} />} />
 
         {/* Folha e Financeiro */}
-        <Route path="folha" element={<LazyPage Component={FolhaPage} />} />
-        <Route path="folha/calcular" element={<LazyPage Component={FolhaPagamentoPage} />} />
-        <Route path="folha/compliance" element={<LazyPage Component={FolhaCompliancePage} />} />
-        <Route path="rubricas" element={<LazyPage Component={RubricasPage} />} />
-        <Route path="provisoes" element={<LazyPage Component={ProvisoesPage} />} />
-        <Route path="passivo-trabalhista" element={<LazyPage Component={PassivoTrabalhistaPage} />} />
-        <Route path="financeiro-bancario" element={<LazyPage Component={FinanceiroBancarioPage} />} />
-        <Route path="contabilidade" element={<LazyPage Component={ContabilidadePage} />} />
-        <Route path="contabilidade/canal" element={<LazyPage Component={CanalContabilidadePage} />} />
+        {/* `auditoria.read` e a permissao que so admin, gestor e rh tem (mesmo
+            criterio de holerites e despesas). `folha.read` ainda esta liberada
+            ao papel comum na matriz de producao. */}
+        <Route
+          path="folha"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FolhaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/calcular"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FolhaPagamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/compliance"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FolhaCompliancePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="rubricas"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={RubricasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="provisoes"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ProvisoesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="passivo-trabalhista"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={PassivoTrabalhistaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="financeiro-bancario"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FinanceiroBancarioPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="contabilidade"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ContabilidadePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="contabilidade/canal"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={CanalContabilidadePage} />
+            </PermissionRoute>
+          }
+        />
 
         {/* Estrutura */}
-        <Route path="empresas" element={<LazyPage Component={EmpresasPage} />} />
-        <Route path="empresas/novo" element={<LazyPage Component={EmpresaFormPage} />} />
-        <Route path="empresas/editar/:id" element={<LazyPage Component={EmpresaFormPage} />} />
+        <Route
+          path="empresas"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={EmpresasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="empresas/novo"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={EmpresaFormPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="empresas/editar/:id"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={EmpresaFormPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="cargos" element={<LazyPage Component={CargosPage} />} />
         <Route path="cargos-salarios" element={<LazyPage Component={PlanoCargosSalariosPage} />} />
 
@@ -316,16 +417,44 @@ export default function App() {
           <Route path="avaliacao/ninebox-preview" element={<LazyPage Component={NineBoxPreviewPage} />} />
         )}
         <Route path="treinamentos" element={<LazyPage Component={TreinamentosPage} />} />
-        <Route path="recrutamento" element={<LazyPage Component={RecrutamentoPage} />} />
-        <Route path="onboarding" element={<LazyPage Component={OnboardingPage} />} />
+        <Route
+          path="recrutamento"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={RecrutamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="onboarding"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={OnboardingPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="pesquisas-clima" element={<LazyPage Component={PesquisasClimaPage} />} />
 
         {/* Documentos e Compliance */}
         <Route path="documentos" element={<LazyPage Component={DocumentosPage} />} />
         <Route path="gerador-documentos" element={<LazyPage Component={GeradorDocumentosPage} />} />
         <Route path="assinaturas" element={<LazyPage Component={AssinaturasPage} />} />
-        <Route path="esocial" element={<LazyPage Component={ESocialPage} />} />
-        <Route path="obrigacoes-fiscais" element={<LazyPage Component={ObrigacoesFiscaisPage} />} />
+        <Route
+          path="esocial"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ESocialPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="obrigacoes-fiscais"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ObrigacoesFiscaisPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="sst" element={<LazyPage Component={SSTPage} />} />
         <Route path="epis" element={<LazyPage Component={EPIsPage} />} />
         {/*
@@ -369,8 +498,22 @@ export default function App() {
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
-        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
-        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
+        <Route
+          path="calculadora-rescisao"
+          element={
+            <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
+              <LazyPage Component={CalculadoraRescisaoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="importacao"
+          element={
+            <PermissionRoute permission="colaboradores.create" exigirMfa={false}>
+              <LazyPage Component={ImportacaoPage} />
+            </PermissionRoute>
+          }
+        />
         <Route
           path="backup"
           element={

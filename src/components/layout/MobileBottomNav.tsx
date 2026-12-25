@@ -1,10 +1,14 @@
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
+import { usePermissions } from '@/hooks/usePermissions';
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { MobileQuickActions } from './MobileQuickActions';
 import { Home, Users, FileText, MoreHorizontal, LayoutGrid, Scale } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+/** Rotas do rodapé que só abrem para quem tem `auditoria.read` (mesma guarda do App.tsx). */
+const ROTAS_RESTRITAS = ['/passivo-trabalhista', '/folha'];
 
 const mobileItems = [
   { path: '/dashboard', label: 'Home', icon: Home, color: 'from-primary to-primary-glow' },
@@ -18,9 +22,13 @@ const mobileItems = [
 export function MobileBottomNav() {
   const location = useLocation();
   const { isAdmin } = useAuth();
+  const { pode } = usePermissions();
   const [quickActionsOpen, setQuickActionsOpen] = useState(false);
 
-  const items = isAdmin ? mobileItems : mobileItems.filter((i) => i.path !== '/configuracoes');
+  const podeRestritas = pode('auditoria', 'read');
+  const items = isAdmin
+    ? mobileItems
+    : mobileItems.filter((i) => i.path !== '/configuracoes' && (podeRestritas || !ROTAS_RESTRITAS.includes(i.path)));
 
   return (
     <>

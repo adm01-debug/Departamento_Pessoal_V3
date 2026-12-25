@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 const mockLocation = { pathname: '/dashboard' };
@@ -20,6 +20,9 @@ vi.mock('react-router-dom', () => ({
 vi.mock('@/hooks/useAuth', () => ({
   useAuth: vi.fn(() => ({ isAdmin: true })),
 }));
+
+const mockPode = vi.fn((_recurso: string, _acao: string) => true);
+vi.mock('@/hooks/usePermissions', () => ({ usePermissions: () => ({ pode: mockPode }) }));
 
 vi.mock('@/lib/utils', () => ({ cn: (...c: unknown[]) => c.filter(Boolean).join(' ') }));
 
@@ -126,5 +129,28 @@ describe('MobileBottomNav', () => {
     expect(qa.getAttribute('data-open')).toBe('true');
     fireEvent.click(screen.getByText('Close'));
     expect(qa.getAttribute('data-open')).toBe('false');
+  });
+});
+
+describe('MobileBottomNav — rotas restritas', () => {
+  afterEach(() => {
+    vi.mocked(useAuth).mockReturnValue({ isAdmin: true } as ReturnType<typeof useAuth>);
+    mockPode.mockReturnValue(true);
+  });
+
+  it('usuário comum não vê Folha nem Riscos', () => {
+    vi.mocked(useAuth).mockReturnValue({ isAdmin: false } as ReturnType<typeof useAuth>);
+    mockPode.mockReturnValue(false);
+    const { container } = render(<MobileBottomNav />);
+    expect(container.querySelector('a[href="/dashboard"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/folha"]')).toBeNull();
+    expect(container.querySelector('a[href="/passivo-trabalhista"]')).toBeNull();
+  });
+
+  it('RH (auditoria.read) vê Folha e Riscos', () => {
+    vi.mocked(useAuth).mockReturnValue({ isAdmin: false } as ReturnType<typeof useAuth>);
+    const { container } = render(<MobileBottomNav />);
+    expect(container.querySelector('a[href="/folha"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/passivo-trabalhista"]')).not.toBeNull();
   });
 });
