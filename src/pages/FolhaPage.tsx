@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { PageLayout } from '@/components/layout';
@@ -39,7 +40,7 @@ import {
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 
 function formatCurrency(value: number): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 }).format(value);
+  return formatCurrency(value);
 }
 
 export default function FolhaPage() {
@@ -161,7 +162,7 @@ export default function FolhaPage() {
                     </div>
                     <p className="text-lg font-display font-bold">
                       {kpi.isCurrency ? (
-                        <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                        <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                       ) : (
                         <AnimatedNumber value={kpi.value} />
                       )}

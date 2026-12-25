@@ -264,7 +264,7 @@ export default function ProvisoesPage() {
                           </div>
                         </div>
                         <p className="text-data">
-                          <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                          <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
                       </CardContent>

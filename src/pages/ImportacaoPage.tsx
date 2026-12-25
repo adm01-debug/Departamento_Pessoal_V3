@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useRef } from 'react';
 import { PageLayout } from '@/components/layout';
@@ -212,7 +213,7 @@ export default function ImportacaoPage() {
                       <TableCell className="font-body text-xs">{row.cargo || '—'}</TableCell>
                       <TableCell className="font-body text-xs">{row.departamento || '—'}</TableCell>
                       <TableCell className="font-body text-xs">
-                        {row.salario_base ? `R$ ${Number(row.salario_base).toLocaleString('pt-BR')}` : '—'}
+                        {formatCurrency(row.salario_base)}
                       </TableCell>
                       <TableCell className="text-[10px] text-destructive font-body">{row.erros.join(', ')}</TableCell>
                     </TableRow>
