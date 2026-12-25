@@ -32,7 +32,7 @@ export function AfastamentoStats({ stats }: AfastamentoStatsProps) {
   ];
 
   return (
-    <div className="space-y-6 mb-8">
+    <div className="space-y-4 mb-8">
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         {kpis.map((kpi, i) => (
           <motion.div
@@ -42,14 +42,14 @@ export function AfastamentoStats({ stats }: AfastamentoStatsProps) {
             transition={{ delay: i * 0.05 }}
           >
             <Card className="border-none shadow-xs hover:shadow-md transition-all duration-300 rounded-2xl overflow-hidden group">
-              <CardContent className="p-5 flex flex-col items-center text-center relative">
-                <div className={cn('p-3 rounded-xl mb-3 transition-transform group-hover:scale-110', kpi.bg)}>
-                  <kpi.icon className={cn('h-6 w-6', kpi.color)} />
+              <CardContent className="flex items-center gap-3 p-4 text-left">
+                <div className={cn('shrink-0 rounded-xl p-2', kpi.bg)}>
+                  <kpi.icon className={cn('h-5 w-5', kpi.color)} />
                 </div>
-                <p className={cn('text-2xl font-display font-bold', kpi.color)}>{kpi.value}</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1">
-                  {kpi.label}
-                </p>
+                <div className="min-w-0">
+                  <p className="text-data font-display font-semibold tabular-nums text-foreground">{kpi.value}</p>
+                  <p className="truncate text-caption text-muted-foreground">{kpi.label}</p>
+                </div>
               </CardContent>
             </Card>
           </motion.div>
@@ -58,7 +58,7 @@ export function AfastamentoStats({ stats }: AfastamentoStatsProps) {
 
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
         <Card className="bg-card/50 backdrop-blur-xs shadow-xs">
-          <CardContent className="p-6">
+          <CardContent className="p-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 flex-1">
                 <div className="flex items-center gap-2">
