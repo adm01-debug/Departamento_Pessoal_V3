@@ -17,27 +17,51 @@ import './index.css';
 // O erro de boot continua coberto: quem executa ANTES deste import falha
 // dentro do `main.tsx`, que o relatório do GitHub Actions/vite já registra.
 if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
-  void import('@sentry/react')
-    .then((Sentry) => {
+  void Promise.all([import('@sentry/react'), import('@/lib/sentryPrivacidade')])
+    .then(([Sentry, { criarTetoPorSessao, mascararTexto, mascararValor }]) => {
+      const cabeNoTetoDaSessao = criarTetoPorSessao();
       Sentry.init({
         dsn: import.meta.env.VITE_SENTRY_DSN,
         // P3-053: release tracking + source maps upload
         release: import.meta.env.VITE_SENTRY_RELEASE ?? 'dp-v2@unknown',
         environment: import.meta.env.MODE,
-        // QA-047: mascara explicita. O padrao do SDK depende da versao instalada
-        // (@sentry/react 11.13.0); explicito e verificavel, herdado nao. As telas
-        // deste produto mostram CPF, salario e dados bancarios.
-        integrations: [
-          Sentry.browserTracingIntegration(),
-          Sentry.replayIntegration({
-            maskAllText: true,
-            maskAllInputs: true,
-            blockAllMedia: true,
-          }),
-        ],
+        // Decisão do dono (25/12/2026): Sentry online, organização `promobrindes`,
+        // dados na Europa, e NENHUMA informação de pessoa sai do sistema. As telas
+        // deste produto mostram CPF, salário e dados bancários, então não há
+        // gravação de tela: a integração de replay não é carregada e as taxas
+        // ficam em 0 por garantia.
+        integrations: [Sentry.browserTracingIntegration()],
         tracesSampleRate: 0.1,
-        replaysSessionSampleRate: 0.1,
-        replaysOnErrorSampleRate: 1.0,
+        replaysSessionSampleRate: 0,
+        replaysOnErrorSampleRate: 0,
+        // GUARD: a partir do SDK 11 a coleta vem LIGADA por padrão (IP do usuário,
+        // cookies, cabeçalhos, corpo e query string das requisições). Aqui cada
+        // categoria é desligada às claras. Não remover.
+        dataCollection: {
+          userInfo: false,
+          cookies: false,
+          httpHeaders: false,
+          httpBodies: [],
+          urlQueryParams: false,
+          graphQL: { document: false, variables: false },
+          genAI: { inputs: false, outputs: false },
+          mcp: { inputs: false, outputs: false },
+          databaseQueryData: false,
+          queues: false,
+          stackFrameVariables: false,
+        },
+        // O que foi escrito no console pode trazer nome ou documento de
+        // colaborador: essa trilha não sai. As demais passam pela máscara.
+        beforeBreadcrumb(breadcrumb) {
+          if (breadcrumb.category === 'console') return null;
+          if (typeof breadcrumb.message === 'string') {
+            breadcrumb.message = mascararTexto(breadcrumb.message);
+          }
+          if (breadcrumb.data) {
+            breadcrumb.data = mascararValor(breadcrumb.data) as typeof breadcrumb.data;
+          }
+          return breadcrumb;
+        },
         // P3-053: beforeSend — filtra erros de bots e browsers de teste antes do capture
         beforeSend(event) {
           // Erros de bots, scrapers e browsers headless que enviam eventos falsos
@@ -52,7 +76,11 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
           const reqUrl = event.request?.url ?? '';
           if (chromeExtPatterns.some((p: string) => reqUrl.includes(p))) return null;
           // Eventos sem exception values (podem ser eventos de rede ou custom)
-          if (!event.exception?.values?.length) return event;
+          if (!event.exception?.values?.length) {
+            if (typeof event.message === 'string') event.message = mascararTexto(event.message);
+            if (event.extra) event.extra = mascararValor(event.extra) as typeof event.extra;
+            return event;
+          }
           // Erros de extensões Chrome/Firefox/Safari: filtra via frames
           // Exception.stack não existe no tipo — o caminho correto é stacktrace.frames
           const firstExc = event.exception.values[0];
@@ -63,8 +91,23 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
               f?.filename?.includes('moz-extension')
           );
           if (extFrames?.length) return null;
-          return event;
+          // Máscara de e-mail, CPF, telefone e token em todo texto livre.
+          if (typeof event.message === 'string') event.message = mascararTexto(event.message);
+          for (const exc of event.exception.values) {
+            if (typeof exc.value === 'string') exc.value = mascararTexto(exc.value);
+          }
+          if (event.extra) event.extra = mascararValor(event.extra) as typeof event.extra;
+          if (event.contexts) {
+            event.contexts = mascararValor(event.contexts) as typeof event.contexts;
+          }
+          if (event.user) event.user = event.user.id === undefined ? {} : { id: event.user.id };
+          // Teto por carregamento de página: o plano gratuito aceita 5.000 erros
+          // por mês somando todos os sistemas e não tem limite de taxa por projeto.
+          const assinatura = `${firstExc?.type ?? ''}|${firstExc?.value ?? ''}`.slice(0, 300);
+          return cabeNoTetoDaSessao(assinatura) ? event : null;
         },
+        // Erro que nasce em extensão do navegador não é defeito nosso.
+        denyUrls: [/^chrome-extension:\/\//, /^moz-extension:\/\//, /^safari(-web)?-extension:\/\//],
         // Tags globais para filtragem no dashboard Sentry
         initialScope: {
           tags: {
