@@ -79,7 +79,7 @@ function TreinamentoKpiCard({
 
           <div className="mt-1 flex min-w-0 items-center gap-1.5">
             <span
-              className={cn('truncate text-data', disponivel ?'text-foreground':'text-muted-foreground/60')}
+              className={cn('truncate text-data', disponivel ? 'text-foreground' : 'text-muted-foreground/60')}
               title={disponivel ? undefined : (tooltip ?? 'Sem dados suficientes para calcular este indicador.')}
             >
               {disponivel ? <AnimatedNumber value={value} format={sufixo ? (n) => `${n}${sufixo}` : undefined} /> : '—'}
