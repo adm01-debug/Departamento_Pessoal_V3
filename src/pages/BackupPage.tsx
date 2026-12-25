@@ -125,7 +125,7 @@ export default function BackupPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="border border-border/30 rounded-2xl overflow-hidden relative">
+              <Card className="border rounded-2xl overflow-hidden relative">
                 <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r', stat.gradient)} />
                 <CardContent className="p-4 flex items-center gap-3">
                   <div className={cn('p-2.5 rounded-xl bg-gradient-to-br', stat.gradient)}>
@@ -141,7 +141,7 @@ export default function BackupPage() {
           ))}
         </div>
 
-        <Card className="border border-border/30 rounded-2xl shadow-elevated">
+        <Card className="border rounded-2xl shadow-elevated">
           <CardHeader>
             <CardTitle className="font-display">Histórico de Backups (Sessão Atual)</CardTitle>
           </CardHeader>

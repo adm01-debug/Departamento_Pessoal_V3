@@ -164,7 +164,7 @@ export const APARENCIA_STATUS: Record<string, { label: string; badge: string; po
   rascunho: { label: 'Rascunho', badge: 'bg-warning/15 text-warning border-warning/30', ponto: 'bg-warning' },
   suspenso: {
     label: 'Suspensa',
-    badge: 'bg-muted text-muted-foreground border-border/60',
+    badge: 'bg-muted text-muted-foreground border-border',
     ponto: 'bg-muted-foreground',
   },
 };
@@ -172,7 +172,7 @@ export const APARENCIA_STATUS: Record<string, { label: string; badge: string; po
 /** Aparência neutra para status desconhecido (nunca inventa rótulo bonito). */
 export const APARENCIA_STATUS_PADRAO = {
   label: 'Indefinida',
-  badge: 'bg-muted text-muted-foreground border-border/60',
+  badge: 'bg-muted text-muted-foreground border-border',
   ponto: 'bg-muted-foreground',
 };
 
@@ -216,7 +216,7 @@ export const ROTULO_STATUS_PAGAMENTO: Record<string, string> = {
 export const APARENCIA_CONCILIACAO: Record<string, string> = {
   conciliado: 'bg-success/15 text-success border-success/30',
   divergente: 'bg-warning/15 text-warning border-warning/30',
-  pendente: 'bg-muted/60 text-muted-foreground border-border/60',
+  pendente: 'bg-muted/60 text-muted-foreground border-border',
 };
 
 /* ─── Utilidades ───────────────────────────────────────────────────────────── */

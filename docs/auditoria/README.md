@@ -1,5 +1,7 @@
 # Auditoria Exaustiva do Sistema — Departamento Pessoal v2
 
+> **Auditoria técnica vigente (25/12/2026, nota 5,7/10):** [`AUDITORIA_TECNICA_2026-11-28.md`](./AUDITORIA_TECNICA_2026-11-28.md), atualizada no mesmo arquivo: 20 dimensões, scorecard, Top 10 e roadmap. Detalhe em [`anexos-tecnica-2026-12-25/`](./anexos-tecnica-2026-12-25/README.md).
+
 > **Plano de workflows de 14/10/2026:** [`PLANO_100_WORKFLOWS_2026-10-14.md`](./PLANO_100_WORKFLOWS_2026-10-14.md) — auditoria dos 11 workflows, ruleset, environments, secrets e histórico real de runs; 28 achados (D1–D28) e 100 etapas (W01–W100). Sucede `PLANO_100_WORKFLOWS_2026-09-27.md`; **só plano, nada executado.**
 
 > **Levantamento de pendências de 12/10/2026:** [`LEVANTAMENTO_PENDENCIAS_2026-10-12.md`](./LEVANTAMENTO_PENDENCIAS_2026-10-12.md) consolida tudo o que foi planejado (planos, docs, tabelas, telas, edge functions) e não foi executado, ou foi só parcialmente ou de forma simulada, conferido contra o código de `bb6756cb5` e o banco de produção. Evidência completa nos anexos em [`LEVANTAMENTO_PENDENCIAS_2026-10-12/`](./LEVANTAMENTO_PENDENCIAS_2026-10-12/).

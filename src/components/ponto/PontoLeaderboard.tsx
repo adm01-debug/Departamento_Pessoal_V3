@@ -118,7 +118,7 @@ export function PontoLeaderboard() {
                           'flex items-center justify-between p-2.5 rounded-xl border transition-all group',
                           souEu
                             ? 'bg-primary/10 border-primary/40'
-                            : 'bg-background/50 border-border/40 hover:border-primary/20',
+                            : 'bg-background/50 border-border hover:border-primary/20',
                         ].join(' ')}
                         aria-current={souEu ? 'true' : undefined}
                       >

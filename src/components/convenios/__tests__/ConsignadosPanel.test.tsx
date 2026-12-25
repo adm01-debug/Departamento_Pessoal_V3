@@ -177,9 +177,43 @@ describe('ConsignadosPanel', () => {
         taxaJurosMensal: 1.8,
         prazoMeses: 24,
         observacoes: undefined,
+        // A chave é gerada por intenção (uuid normalizado), então o valor muda
+        // a cada execução; o que importa é o contrato de formato do helper
+        // server-side (_shared/idempotency.ts: 16..128 de [A-Za-z0-9._~:-]).
+        // Sem ela, a RPC só tem advisory lock contra pedidos SIMULTÂNEOS e um
+        // retry pós-commit contrataria um segundo empréstimo.
+        idempotencyKey: expect.stringMatching(/^[A-Za-z0-9._~:-]{16,128}$/),
       })
     );
     expect(toastSuccess).toHaveBeenCalledWith(expect.stringContaining('250,00'));
+  });
+
+  it('dois cliques em Contratar mandam a MESMA chave de idempotência', async () => {
+    // É o caso que a edge precisa distinguir: o segundo clique não pode virar
+    // um segundo empréstimo. Mesma intenção (formulário intocado) = mesma chave.
+    const user = userEvent.setup();
+    contratarConsignado.mockImplementation(
+      () => new Promise((resolve) => setTimeout(() => resolve({ id: 'e1', parcela_centavos: 25000 }), 20))
+    );
+    renderPanel();
+
+    await user.click(await screen.findByTestId('novo-consignado'));
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Ana Souza' })).toBeInTheDocument());
+    await user.selectOptions(screen.getByLabelText('Colaborador'), 'colab-1');
+    await user.type(screen.getByLabelText('Instituição financeira'), 'Banco Y');
+    await user.type(screen.getByLabelText('Valor (R$)'), '5.000,00');
+    await user.type(screen.getByLabelText('Taxa % / mês'), '1,8');
+    await user.type(screen.getByLabelText('Prazo (meses)'), '24');
+
+    const botao = screen.getByTestId('confirmar-consignado');
+    await user.click(botao);
+    await user.click(botao);
+
+    await waitFor(() => expect(contratarConsignado).toHaveBeenCalled());
+    const chaves = contratarConsignado.mock.calls.map(
+      (c: unknown[]) => (c[0] as { idempotencyKey: string }).idempotencyKey
+    );
+    expect(new Set(chaves).size).toBe(1);
   });
 
   it('mostra a margem comprometida do colaborador escolhido', async () => {

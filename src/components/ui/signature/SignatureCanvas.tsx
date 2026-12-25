@@ -91,7 +91,7 @@ export function SignatureCanvas({ onSave, onCancel, className, disabled }: Signa
 
   return (
     <div className={cn('space-y-4', className)}>
-      <div className="relative border-2 border-dashed border-border/50 rounded-xl bg-white overflow-hidden touch-none h-48 sm:h-64">
+      <div className="relative border-2 border-dashed border-border rounded-xl bg-white overflow-hidden touch-none h-48 sm:h-64">
         <canvas
           ref={canvasRef}
           onMouseDown={startDrawing}

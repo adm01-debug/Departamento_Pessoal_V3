@@ -103,7 +103,7 @@ serve(async (req: Request): Promise<Response> => {
       const hashHex = Array.from(new Uint8Array(hashBuffer))
         .map((b) => b.toString(16).padStart(2, '0')).join('');
 
-      // IP real do cliente: último elemento de XFF (anexado pelo gateway).
+      // IP real do cliente (ver _shared/clientIp.ts).
       // body.ipAddress é auto-reportado e forjável — nunca entra como evidência.
       const clientIp = getClientIp(req);
 
