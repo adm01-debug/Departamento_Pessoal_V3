@@ -29,7 +29,7 @@ export function ProximosEventosDialog({ open, onOpenChange, eventos }: ProximosE
       titleIcon={Calendar}
       emptyMessage="Nenhum evento futuro identificado."
       items={eventos.map((e, i) => (
-        <div key={i} className="rounded-xl border border-border/30 p-3.5 space-y-2.5">
+        <div key={i} className="rounded-xl border border-border p-3.5 space-y-2.5">
           <div className="flex items-center gap-3">
             <e.icon className="h-4 w-4 shrink-0 text-primary" />
             <span className="text-sm font-semibold flex-1 min-w-0">{e.titulo}</span>

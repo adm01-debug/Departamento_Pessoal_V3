@@ -96,7 +96,7 @@ export function FolhaComposicao({
   ].filter((item) => item.value > 0 || ['Salário Base + Adicionais', 'FGTS (Patronal)'].includes(item.label));
 
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden">
+    <Card className="border rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">

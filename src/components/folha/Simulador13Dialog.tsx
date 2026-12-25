@@ -98,7 +98,7 @@ export function Simulador13Dialog() {
             Calcular 13º
           </Button>
           {resultado && (
-            <Card className="border border-border/30 rounded-xl">
+            <Card className="border rounded-xl">
               <CardContent className="p-4 space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Avos:</span>
@@ -124,7 +124,7 @@ export function Simulador13Dialog() {
                     </span>
                   </div>
                 )}
-                <div className="border-t border-border/30 pt-2 flex justify-between text-base font-bold">
+                <div className="border-t border-border pt-2 flex justify-between text-base font-bold">
                   <span>Líquido:</span>
                   <span className="text-primary">{formatCurrency(resultado.liquido)}</span>
                 </div>

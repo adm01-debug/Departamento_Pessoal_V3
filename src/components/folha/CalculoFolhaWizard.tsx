@@ -232,7 +232,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                <div className="flex items-center gap-3 p-4 bg-muted/30 rounded-2xl border border-border/30">
+                <div className="flex items-center gap-3 p-4 bg-muted/30 rounded-2xl border border-border">
                   <div
                     className={cn(
                       'p-2 rounded-xl',
@@ -251,7 +251,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-border/30 text-sm space-y-2">
+                <div className="p-4 rounded-2xl border border-border text-sm space-y-2">
                   <p className="font-semibold">O que será verificado:</p>
                   <ul className="space-y-1 text-xs text-muted-foreground">
                     <li className="flex items-center gap-2">
@@ -285,14 +285,14 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                <div className="p-4 rounded-2xl border border-border/30 bg-muted/20 space-y-3">
+                <div className="p-4 rounded-2xl border border-border bg-muted/20 space-y-3">
                   <p className="text-sm font-bold">Verbas Variáveis e Eventos</p>
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 bg-card rounded-xl border border-border/30">
+                    <div className="p-3 bg-card rounded-xl border border-border">
                       <p className="text-[10px] uppercase font-bold text-muted-foreground">Horas Extras (Estimadas)</p>
                       <p className="text-lg font-display font-bold text-success">Calculado</p>
                     </div>
-                    <div className="p-3 bg-card rounded-xl border border-border/30">
+                    <div className="p-3 bg-card rounded-xl border border-border">
                       <p className="text-[10px] uppercase font-bold text-muted-foreground">DSR sobre Variáveis</p>
                       <p className="text-lg font-display font-bold text-success">Automático</p>
                     </div>

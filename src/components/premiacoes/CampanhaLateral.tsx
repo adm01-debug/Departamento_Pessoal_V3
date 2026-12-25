@@ -115,12 +115,12 @@ export function CampanhaLateral({
   const podeExpandir = !erroAcoes && acoes.length > LIMITE_ACOES;
 
   return (
-    <div className="flex h-full min-w-0 flex-col gap-3.5 xl:min-h-0">
+    <div className="flex h-full min-w-0 flex-col gap-3.5 2xl:min-h-0">
       {/* 1 · Próximas ações — altura NATURAL (é o bloco de pendências; não
           absorve folga, quem absorve é a Atividade recente). */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 0))}
-        className="flex shrink-0 flex-col rounded-[14px] border border-border/50 bg-card/60 p-4"
+        className="flex shrink-0 flex-col rounded-[14px] border border-border bg-card/60 p-4"
       >
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -193,7 +193,7 @@ export function CampanhaLateral({
         )}
 
         {podeExpandir && (
-          <motion.div {...entradaCard(acoesVisiveis.length)} className="mt-1.5 border-t border-border/30 pt-2">
+          <motion.div {...entradaCard(acoesVisiveis.length)} className="mt-1.5 border-t border-border pt-2">
             <BotaoCabecalho onClick={() => setDetalheAberto(true)}>Ver todas as ações</BotaoCabecalho>
           </motion.div>
         )}
@@ -204,7 +204,7 @@ export function CampanhaLateral({
           os registros e terminando na MESMA linha da borda inferior da tabela. */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 5))}
-        className="flex flex-1 flex-col rounded-[14px] border border-border/50 bg-card/60 p-4 xl:min-h-0"
+        className="flex flex-1 flex-col rounded-[14px] border border-border bg-card/60 p-4 2xl:min-h-0"
       >
         {/* O link do cabeçalho entra na MESMA cascata da coluna, como os
             registros logo abaixo: em "Próximas ações" os itens já nasciam
@@ -226,7 +226,7 @@ export function CampanhaLateral({
         ) : eventos.length === 0 ? (
           <p className="px-1 py-2 text-[11px] text-muted-foreground">Sem eventos registrados na trilha de auditoria.</p>
         ) : (
-          <ul className="flex min-h-0 flex-col gap-0.5 xl:flex-1 xl:overflow-y-auto xl:pr-1">
+          <ul className="flex min-h-0 flex-col gap-0.5 2xl:flex-1 2xl:overflow-y-auto 2xl:pr-1">
             {eventos.map((evento, indiceEvento) => {
               const quando = tempoRelativo(evento.quando);
               return (
@@ -244,12 +244,12 @@ export function CampanhaLateral({
                   {evento.responsavel ? (
                     <span
                       title={evento.responsavel}
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary"
+                      className="flex w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary"
                     >
                       {iniciaisDe(evento.responsavel)}
                     </span>
                   ) : (
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+                    <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
                       <History className="h-4 w-4" />
                     </span>
                   )}
@@ -295,7 +295,7 @@ export function CampanhaLateral({
             const aparencia = APARENCIA_ACAO[acao.tipo];
             const desde = tempoRelativo(acao.desde);
             return (
-              <div key={acao.id} className="space-y-2.5 rounded-xl border border-border/30 p-3.5">
+              <div key={acao.id} className="space-y-2.5 rounded-xl border border-border p-3.5">
                 <div className="flex items-center gap-3">
                   <span
                     className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full', aparencia.caixa)}

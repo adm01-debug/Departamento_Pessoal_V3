@@ -431,7 +431,7 @@ export function RelogiosPanel({
 }) {
   const { isAdmin } = useAuth();
   return (
-    <Card className="border border-border/30 rounded-2xl" data-testid="relogios-panel">
+    <Card className="border rounded-2xl" data-testid="relogios-panel">
       <CardHeader className="pb-2">
         <CardTitle className="font-display text-base flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" /> Relógios de ponto

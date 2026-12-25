@@ -80,7 +80,7 @@ function topoDoEixo(maiorValor: number): number {
 /**
  * Conteúdo da dica — MESMAS informações de antes (faixa, registros e
  * percentual do total), no mesmo acabamento dos outros tooltips do sistema
- * (`bg-popover`, `border-border/60`, textos de 10px).
+ * (`bg-popover`, `border-border`, textos de 10px).
  *
  * A entrada é fade + 4 px de subida em 150 ms (`easeOut`), a régua dos tooltips
  * de gráfico do projeto; a SAÍDA repete o fade pelo `AnimatePresence` do pai. A
@@ -109,7 +109,7 @@ function DicaFaixa({
       // a caixa nunca intercepta o ponteiro — o hover continua sendo da coluna,
       // que é quem sabe qual barra está ativa.
       style={{ left: posicao.esquerda, top: posicao.topo }}
-      className="pointer-events-none absolute left-0 top-0 z-10 w-[136px] rounded-lg border border-border/60 bg-popover px-2 py-1.5 shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
+      className="pointer-events-none absolute left-0 top-0 z-10 w-[136px] rounded-lg border border-border bg-popover px-2 py-1.5 shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
     >
       <p className="text-[10px] font-semibold leading-none text-foreground">{faixa.rotulo}</p>
       <div className="mt-1 flex items-center justify-between gap-2 text-[10px] leading-none text-muted-foreground">
@@ -197,8 +197,8 @@ export function PontoGeoDistancia({ faixas, total, reduzido, className }: PontoG
   }, [indiceAtivo, faixas]);
 
   return (
-    <Card className={cn('overflow-hidden rounded-2xl border border-border/40 shadow-xs', className)}>
-      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-border/40 bg-muted/30 px-4 py-2.5">
+    <Card className={cn('overflow-hidden rounded-2xl border border-border shadow-xs', className)}>
+      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-border bg-muted/30 px-4 py-2.5">
         <CardTitle className="flex min-w-0 items-center gap-2 text-sm font-display">
           <BarChart3 className="h-4 w-4 shrink-0 text-primary" />
           <span className="truncate">Distribuição por Distância</span>

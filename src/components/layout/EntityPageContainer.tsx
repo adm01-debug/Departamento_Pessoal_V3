@@ -118,7 +118,7 @@ export function EntityPageContainer<T extends { id: string | number }>({
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated bg-card relative"
+              className="rounded-2xl border border-border overflow-hidden shadow-elevated bg-card relative"
             >
               {isFetching && !isLoading && (
                 <div className="absolute inset-0 bg-background/50 backdrop-blur-[1px] flex items-center justify-center z-10">
@@ -134,7 +134,7 @@ export function EntityPageContainer<T extends { id: string | number }>({
               {renderBody ?? (
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/20">
+                    <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
                       {columns.map((col, idx) => (
                         <TableHead
                           key={idx}

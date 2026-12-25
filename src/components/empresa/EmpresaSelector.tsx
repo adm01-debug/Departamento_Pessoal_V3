@@ -56,7 +56,7 @@ export const EmpresaSelector = memo(function EmpresaSelector() {
 
   if (empresasVisiveis.length === 1 && empresaAtual) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border/50">
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border">
         <Building2 className="h-4 w-4 text-primary" />
         <span className="text-sm font-medium truncate max-w-[150px]">
           {empresaAtual.nome_fantasia || empresaAtual.razao_social}

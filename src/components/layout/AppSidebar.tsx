@@ -850,7 +850,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
                   location.pathname === '/perfil' ? 'bg-sidebar-accent' : 'hover:bg-sidebar-accent/50'
                 )}
               >
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center ring-2 ring-primary/20">
+                <div className="w-9 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center ring-2 ring-primary/20">
                   <span className="text-caption font-medium text-primary">
                     {user?.name ? getInitials(user.name) : '??'}
                   </span>

@@ -201,7 +201,7 @@ export function NovoFeedbackDialog({
                 animate="open"
                 exit="closed"
               >
-                <DialogPrimitive.Close className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>
@@ -245,7 +245,7 @@ export function NovoFeedbackDialog({
                         Avaliado
                       </Label>
                       <Select value={avaliadoId} onValueChange={setAvaliadoId}>
-                        <SelectTrigger id="feedback-avaliado" aria-label="Avaliado" className="h-9 rounded-lg">
+                        <SelectTrigger id="feedback-avaliado" aria-label="Avaliado" className="rounded-lg">
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -266,7 +266,7 @@ export function NovoFeedbackDialog({
                         <SelectTrigger
                           id="feedback-avaliador"
                           aria-label="Avaliador do feedback"
-                          className="h-9 rounded-lg"
+                          className="rounded-lg"
                         >
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
@@ -285,7 +285,7 @@ export function NovoFeedbackDialog({
                         Tipo
                       </Label>
                       <Select value={tipo} onValueChange={(v) => setTipo(v as TipoFeedback)}>
-                        <SelectTrigger id="feedback-tipo" aria-label="Tipo de feedback" className="h-9 rounded-lg">
+                        <SelectTrigger id="feedback-tipo" aria-label="Tipo de feedback" className="rounded-lg">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -303,7 +303,7 @@ export function NovoFeedbackDialog({
                         Ciclo
                       </Label>
                       <Select value={cicloId || '__vazio'} onValueChange={(v) => setCicloId(v === '__vazio' ? '' : v)}>
-                        <SelectTrigger id="feedback-ciclo" aria-label="Ciclo do feedback" className="h-9 rounded-lg">
+                        <SelectTrigger id="feedback-ciclo" aria-label="Ciclo do feedback" className="rounded-lg">
                           <SelectValue placeholder="Sem ciclo" />
                         </SelectTrigger>
                         <SelectContent>
@@ -328,7 +328,7 @@ export function NovoFeedbackDialog({
                         id="feedback-nota"
                         value={nota}
                         onChange={(e) => setNota(e.target.value)}
-                        className="h-9"
+                        className=""
                       />
                     </div>
 
@@ -343,7 +343,7 @@ export function NovoFeedbackDialog({
                         id="feedback-potencial"
                         value={potencial}
                         onChange={(e) => setPotencial(e.target.value)}
-                        className="h-9"
+                        className=""
                       />
                     </div>
                   </motion.div>
@@ -386,12 +386,12 @@ export function NovoFeedbackDialog({
 
                   <motion.div variants={cascadeItemVariants}>
                     <DialogFooter>
-                      <Button variant="outline" size="sm" className="h-9" onClick={() => onOpenChange(false)}>
+                      <Button variant="outline" size="sm" className="" onClick={() => onOpenChange(false)}>
                         Cancelar
                       </Button>
                       <Button
                         size="sm"
-                        className="h-9"
+                        className=""
                         onClick={enviar}
                         disabled={!podeSalvar}
                         title={bloqueioEdicao ?? undefined}
