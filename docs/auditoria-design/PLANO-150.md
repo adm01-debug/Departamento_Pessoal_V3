@@ -277,7 +277,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-5|text-\[10px\] shrink-0|ChevronRight' src/components/folha/FolhaPipeline.tsx` = 0 (hoje 4). Em /folha/calcular, a 1366x768 e a 1920 px, as 5 etapas mostram nome, descrição e selo inteiros, sem texto sobre texto, e cada etapa tem `scrollWidth <= clientWidth`. Em 1024 e 375 px as etapas aparecem em lista, sem corte. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E012 — Mostrar colaboradores como número e o valor inteiro nos 7 indicadores da folha
 
