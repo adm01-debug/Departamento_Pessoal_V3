@@ -45,7 +45,7 @@ describe('barreiras do seed E2E', () => {
     for (const arquivo of [CLEANUP, FIXTURES]) {
       const codigo = semComentarios(ler(arquivo));
       expect(codigo, `${arquivo} não pode ler SUPABASE_SERVICE_ROLE_KEY`).not.toMatch(
-        /process\.env\.SUPABASE_SERVICE_ROLE_KEY/,
+        /process\.env\.SUPABASE_SERVICE_ROLE_KEY/
       );
       expect(codigo, `${arquivo} não pode instanciar client com service_role`).not.toMatch(/['"]service_role['"]/);
     }
@@ -54,7 +54,10 @@ describe('barreiras do seed E2E', () => {
   it('filtra todo delete do cleanup por empresa_id da empresa sintética', () => {
     const codigo = semComentarios(ler(CLEANUP));
     const deletes = [...codigo.matchAll(/\.delete\(\)/g)];
-    expect(deletes.length, 'o cleanup precisa deletar folhas/colaboradores (senão o spec deixou de limpar)').toBeGreaterThan(0);
+    expect(
+      deletes.length,
+      'o cleanup precisa deletar folhas/colaboradores (senão o spec deixou de limpar)'
+    ).toBeGreaterThan(0);
 
     for (const ocorrencia of deletes) {
       const inicio = ocorrencia.index ?? 0;

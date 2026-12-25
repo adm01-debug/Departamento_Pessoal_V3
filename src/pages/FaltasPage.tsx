@@ -208,7 +208,7 @@ export default function FaltasPage() {
       >
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
+            <Card className="border shadow-elevated rounded-2xl">
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground font-body">Total</p>
@@ -216,7 +216,7 @@ export default function FaltasPage() {
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
+            <Card className="border shadow-elevated rounded-2xl">
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-success">{stats.justificadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Justificadas</p>
@@ -224,7 +224,7 @@ export default function FaltasPage() {
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
+            <Card className="border shadow-elevated rounded-2xl">
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-destructive">{stats.injustificadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Injustificadas</p>
@@ -232,7 +232,7 @@ export default function FaltasPage() {
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
+            <Card className="border shadow-elevated rounded-2xl">
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-warning">{stats.pendentes}</p>
                 <p className="text-sm text-muted-foreground font-body">Pendentes</p>
@@ -240,7 +240,7 @@ export default function FaltasPage() {
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
+            <Card className="border shadow-elevated rounded-2xl">
               <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-info">{stats.descontadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Descontadas</p>
@@ -249,7 +249,7 @@ export default function FaltasPage() {
           </motion.div>
         </div>
 
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70/70" />
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
@@ -349,7 +349,7 @@ export default function FaltasPage() {
                     </div>
 
                     {needsMedicalInfo && (
-                      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
+                      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border">
                         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                           <Stethoscope className="h-4 w-4" /> Dados Médicos
                         </div>
@@ -453,7 +453,7 @@ export default function FaltasPage() {
                               size="icon"
                               variant="ghost"
                               aria-label="Aprovar"
-                              className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
+                              className=" w-7 rounded-lg hover:bg-success/10 text-success"
                               onClick={() => aprovar.mutate(f.id)}
                               title="Aprovar"
                             >
@@ -463,7 +463,7 @@ export default function FaltasPage() {
                               size="icon"
                               variant="ghost"
                               aria-label="Rejeitar"
-                              className="h-7 w-7 rounded-lg hover:bg-destructive/10 text-destructive"
+                              className=" w-7 rounded-lg hover:bg-destructive/10 text-destructive"
                               onClick={() => rejeitar.mutate(f.id)}
                               title="Rejeitar"
                             >
@@ -476,7 +476,7 @@ export default function FaltasPage() {
                             size="icon"
                             variant="ghost"
                             aria-label="Aplicar desconto"
-                            className="h-7 w-7 rounded-lg hover:bg-warning/10 text-warning"
+                            className=" w-7 rounded-lg hover:bg-warning/10 text-warning"
                             onClick={() => marcarDesconto.mutate(f.id)}
                             title="Aplicar desconto"
                           >
@@ -485,7 +485,7 @@ export default function FaltasPage() {
                         )}
                         <ConfirmDialog
                           trigger={
-                            <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 rounded-lg">
+                            <Button size="icon" variant="ghost" aria-label="Excluir" className=" w-7 rounded-lg">
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
                           }

@@ -38,7 +38,7 @@ export function SelosIntegridadePanel() {
 
   if (isLoading) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="py-12 flex justify-center">
           <Spinner />
         </CardContent>
@@ -48,7 +48,7 @@ export function SelosIntegridadePanel() {
 
   if (error) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="py-12 text-center text-sm text-muted-foreground italic">
           Verificação de selos disponível apenas para administradores.
         </CardContent>
@@ -61,7 +61,7 @@ export function SelosIntegridadePanel() {
   const intacto = resumo.divergentes === 0;
 
   return (
-    <Card className="border-border/30">
+    <Card className="">
       <CardHeader>
         <CardTitle className="text-lg font-display flex items-center gap-2">
           {intacto ? (

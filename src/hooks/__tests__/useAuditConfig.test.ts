@@ -64,7 +64,6 @@ async function montar() {
   return result;
 }
 
-
 /**
  * `expect(promessa).rejects.toThrow(<string>)` do vitest 5 nao compara a mensagem
  * (o recebido sai vazio) e por isso falhava aqui. Este helper espera a rejeicao e
@@ -132,17 +131,23 @@ describe('useAuditConfig', () => {
   it('recusa política ativa que não audita leitura, escrita nem DDL', async () => {
     const result = await montar();
 
-    await rejeitarCom(result.current.atualizar({
+    await rejeitarCom(
+      result.current.atualizar({
         id: 'ac-1',
         valores: { ...VALORES_BASE, audit_reads: false, audit_writes: false, audit_ddl: false },
-      }), ERRO_POLITICA_AUDITORIA_VAZIA);
+      }),
+      ERRO_POLITICA_AUDITORIA_VAZIA
+    );
     expect(updateMock).not.toHaveBeenCalled();
   });
 
   it('inclui tabela existente na política e recusa tabela que não existe no banco', async () => {
     const result = await montar();
 
-    await rejeitarCom(result.current.criar({ ...VALORES_BASE, table_name: 'test_trigger_table' }), ERRO_TABELA_INEXISTENTE);
+    await rejeitarCom(
+      result.current.criar({ ...VALORES_BASE, table_name: 'test_trigger_table' }),
+      ERRO_TABELA_INEXISTENTE
+    );
     expect(insertMock).not.toHaveBeenCalled();
 
     await result.current.criar({ ...VALORES_BASE, table_name: 'colaboradores' });

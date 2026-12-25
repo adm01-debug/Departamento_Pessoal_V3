@@ -94,7 +94,7 @@ function Item({
   acao?: ReactNode;
 }) {
   return (
-    <div className="rounded-md border border-border/40 p-3 space-y-1.5">
+    <div className="rounded-md border border-border p-3 space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2 text-sm font-medium">
           <Icon className="h-4 w-4 text-muted-foreground" />
@@ -166,7 +166,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
 
   if (!integraFolha && !eventoEsperado) {
     return (
-      <Card className="border border-border/30">
+      <Card className="border">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm">Integrações</CardTitle>
         </CardHeader>
@@ -184,7 +184,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
       <Button
         size="sm"
         variant="outline"
-        className="mt-1 h-7 rounded-lg text-xs"
+        className="mt-1  rounded-lg text-xs"
         disabled={!decisaoFolha.permitido || integrarFolha.isPending}
         title={decisaoFolha.motivo}
         onClick={() => integrarFolha.mutate()}
@@ -205,7 +205,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
     <Button
       size="sm"
       variant="outline"
-      className="mt-1 h-7 rounded-lg text-xs"
+      className="mt-1  rounded-lg text-xs"
       disabled={!decisaoESocial.permitido || enfileirar.isPending}
       title={decisaoESocial.motivo}
       onClick={() => enfileirar.mutate()}
@@ -222,14 +222,14 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
   ) : null;
 
   return (
-    <Card className="border border-border/30">
+    <Card className="border">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center justify-between gap-2 text-sm">
           <span>Integrações</span>
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 rounded-lg text-xs"
+            className=" rounded-lg text-xs"
             onClick={() => {
               void qc.invalidateQueries({ queryKey: chaveIntegracao(medida.id) });
               void qc.invalidateQueries({ queryKey: chaveEventoESocial(medida.id, empresaId) });

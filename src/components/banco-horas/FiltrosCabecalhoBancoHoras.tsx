@@ -119,7 +119,7 @@ const CLASSE_MAIS_FILTROS = cn(
 const CLASSE_MAIS_FILTROS_ATIVO = 'border-primary/50 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary';
 
 /** Geometria do `DatePicker` dentro dos painéis (mesma régua dos gatilhos). */
-const CLASSE_CAMPO_DATA = 'h-[31px] rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
+const CLASSE_CAMPO_DATA = 'h-8 rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
 
 /**
  * Atalhos do seletor. `personalizado` não é uma janela fixa: ele abre o painel
@@ -440,7 +440,7 @@ export function BotaoMaisFiltros({
 
         <CamposPeriodo periodo={periodo} onPeriodoChange={onPeriodoChange} />
 
-        <label className="mt-[10px] flex cursor-pointer items-center gap-[8px] rounded-[9px] border border-border/60 bg-secondary/30 px-[9px] py-[7px]">
+        <label className="mt-[10px] flex cursor-pointer items-center gap-[8px] rounded-[9px] border border-border bg-secondary/30 px-[9px] py-[7px]">
           <Checkbox
             checked={filtros.tipo === 'negativos'}
             onCheckedChange={(marcado) => onFiltrosChange({ ...filtros, tipo: marcado ? 'negativos' : 'todos' })}

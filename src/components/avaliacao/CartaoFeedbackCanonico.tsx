@@ -83,8 +83,8 @@ const ICONE_ACAO: Partial<Record<AcaoFeedbackId, React.ReactNode>> = {
 /** Pele do botão de cada ação (tokens já usados pelo módulo). */
 const CLASSE_ACAO: Partial<Record<AcaoFeedbackId, string>> = {
   editar:
-    'group h-8 gap-1.5 rounded-lg border-border/60 bg-secondary/30 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary',
-  ver: 'group h-8 gap-1.5 rounded-lg border-border/60 bg-secondary/30 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary',
+    'group h-8 gap-1.5 rounded-lg border-border bg-secondary/30 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary',
+  ver: 'group h-8 gap-1.5 rounded-lg border-border bg-secondary/30 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary',
   enviar: 'h-8 gap-1.5 text-xs',
   devolver: 'h-8 gap-1.5 text-xs',
   aprovar: 'h-8 gap-1.5 border-success/45 bg-success/15 text-xs text-success hover:bg-success/25 hover:text-success',
@@ -130,11 +130,11 @@ function PreviaTextos({ item }: { item: FeedbackCanonico }) {
   ];
 
   return (
-    <div className="min-w-0 space-y-1 rounded-lg border border-border/50 bg-background/40 px-2.5 py-1.5">
+    <div className="min-w-0 space-y-1 rounded-lg border border-border bg-background/40 px-2.5 py-1.5">
       {relatos.map((relato, indice) => (
         <div
           key={`${relato.id}-${indice}`}
-          className={cn('min-w-0 space-y-0.5', indice > 0 && 'border-t border-border/30 pt-1')}
+          className={cn('min-w-0 space-y-0.5', indice > 0 && 'border-t border-border pt-1')}
         >
           {multiplos && (
             <p
@@ -238,7 +238,7 @@ export function CartaoFeedbackCanonico({
   return (
     <Card
       data-testid="cartao-feedback"
-      className="flex flex-col gap-3 rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-all hover:border-primary/30 hover:shadow-lg"
+      className="flex flex-col gap-3 rounded-xl border-border bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-all hover:border-primary/30 hover:shadow-lg"
       title={titulo}
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-5">
@@ -264,12 +264,12 @@ export function CartaoFeedbackCanonico({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex h-6 items-center gap-1 rounded-md border border-border/60 bg-muted/40 px-2 text-[10px] font-medium text-muted-foreground">
+              <span className="inline-flex h-6 items-center gap-1 rounded-md border border-border bg-muted/40 px-2 text-[10px] font-medium text-muted-foreground">
                 <Calendar className="h-3 w-3 shrink-0" />
                 {textoDoCampo(item.cicloNome)}
               </span>
               {item.pdi.estado === 'informado' && (
-                <span className="inline-flex h-6 items-center gap-1 rounded-md border border-border/60 bg-muted/40 px-2 text-[10px] font-medium text-muted-foreground">
+                <span className="inline-flex h-6 items-center gap-1 rounded-md border border-border bg-muted/40 px-2 text-[10px] font-medium text-muted-foreground">
                   <Target className="h-3 w-3 shrink-0" />
                   {textoDoCampo(item.pdi)}
                 </span>
@@ -289,7 +289,7 @@ export function CartaoFeedbackCanonico({
 
             {/* Citação (lista) — texto REAL do registro, sem reticências forçadas. */}
             {contexto === 'lista' && (
-              <blockquote className="border-l-2 border-border/60 pl-2.5 text-[11px] italic leading-snug text-muted-foreground">
+              <blockquote className="border-l-2 border-border pl-2.5 text-[11px] italic leading-snug text-muted-foreground">
                 “{textoDoCampo(item.conteudo.comentarios, 'Sem texto registrado.')}”
               </blockquote>
             )}
@@ -304,7 +304,7 @@ export function CartaoFeedbackCanonico({
         </div>
 
         {/* ── (B) Responsáveis: gestor (vínculo) · avaliador · tipo · data ─────── */}
-        <div className="flex min-w-0 shrink-0 flex-row items-end justify-between gap-3 border-t border-border/20 pt-2.5 lg:w-[216px] lg:flex-col lg:items-start lg:justify-start lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+        <div className="flex min-w-0 shrink-0 flex-row items-end justify-between gap-3 border-t border-border pt-2.5 lg:w-[216px] lg:flex-col lg:items-start lg:justify-start lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
           <div className="min-w-0 space-y-1 lg:w-full">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Gestor responsável</p>
             <div className="flex min-w-0 items-center gap-2">
@@ -372,7 +372,7 @@ export function CartaoFeedbackCanonico({
         </div>
 
         {/* ── (C) Resultados — números com largura fixa, alinhados à direita ──── */}
-        <div className="flex shrink-0 flex-col gap-2 border-t border-border/20 pt-2.5 lg:w-[230px] lg:items-end lg:justify-center lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+        <div className="flex shrink-0 flex-col gap-2 border-t border-border pt-2.5 lg:w-[230px] lg:items-end lg:justify-center lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
           <div className="flex flex-wrap items-start justify-end gap-3">
             <div className="flex flex-col items-end gap-1 text-right">
               <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Desempenho</p>
@@ -433,7 +433,7 @@ export function CartaoFeedbackCanonico({
           A linha ocupa a largura do card (nunca é espremida pela coluna de
           resultados) e quebra em duas linhas em telas estreitas. Os botões
           permanecem SEMPRE visíveis; `disabled` + `title` explicam a restrição. */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/20 pt-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
         <span role="status" className={cn(BADGE_STATUS, item.aprovacao.tom)}>
           <ShieldCheck className="mr-1 h-3 w-3" />
           {item.aprovacao.rotulo}
@@ -469,7 +469,7 @@ export function CartaoFeedbackCanonico({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 shrink-0 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className=" w-7 shrink-0 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   aria-label={`Ações do feedback de ${item.avaliado}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />
