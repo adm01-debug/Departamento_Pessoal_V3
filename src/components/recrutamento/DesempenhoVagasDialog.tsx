@@ -91,8 +91,8 @@ const BLOCOS_CASCATA = 5;
 const TOM_SITUACAO: Record<SituacaoVaga, string> = {
   aberta: 'border-success/30 bg-success/12 text-success',
   pausada: 'border-warning/30 bg-warning/12 text-warning',
-  encerrada: 'border-border/60 bg-muted/40 text-muted-foreground',
-  indefinida: 'border-border/60 bg-muted/40 text-muted-foreground',
+  encerrada: 'border-border bg-muted/40 text-muted-foreground',
+  indefinida: 'border-border bg-muted/40 text-muted-foreground',
 };
 
 /** Ponto de status da coluna "Vaga" — o mesmo desenho do card de origem. */
@@ -110,7 +110,7 @@ const PONTO_SITUACAO: Record<SituacaoVaga, string> = {
  * `SelectTrigger` (`h-9`/`text-control`) porque vêm depois na string.
  */
 const CAMPO_FILTRO =
-  'h-8 w-auto min-w-[136px] justify-between gap-1.5 rounded-lg border-border/50 bg-[hsl(var(--foreground)/0.045)] px-2.5 py-0 text-[11.5px] text-foreground/85 transition-colors hover:border-border hover:bg-[hsl(var(--foreground)/0.075)] focus:ring-2 focus:ring-ring/50';
+  'h-8 w-auto min-w-[136px] justify-between gap-1.5 rounded-lg border-border bg-[hsl(var(--foreground)/0.045)] px-2.5 py-0 text-[11.5px] text-foreground/85 transition-colors hover:border-border hover:bg-[hsl(var(--foreground)/0.075)] focus:ring-2 focus:ring-ring/50';
 
 /** Célula numérica: alinhada à direita e com números tabulares em todas as linhas. */
 const CELULA_NUMERO = 'px-2 py-2.5 text-right align-middle text-[12px] tabular-nums';
@@ -253,7 +253,7 @@ function PainelDetalheVaga({ vaga, variantes }: { vaga: DetalheVaga; variantes: 
             <motion.li
               key={etapa.id}
               variants={variantes.etapa}
-              className="rounded-lg border border-border/40 bg-[hsl(var(--foreground)/0.025)] px-2 py-1.5"
+              className="rounded-lg border border-border bg-[hsl(var(--foreground)/0.025)] px-2 py-1.5"
             >
               <span
                 aria-hidden
@@ -346,8 +346,8 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
       /* Largura máxima de 1000px e altura de 85dvh (a régua pedida). O casco é
          `flex-col`: cabeçalho, KPIs, filtros e rodapé são `shrink-0` e só a
          faixa da tabela rola. `bg-card` é o navy dos containers do sistema e a
-         borda fica discreta (`border-border/40`), sem brilho nem sombra colorida. */
-      className="flex max-h-[85dvh] w-[calc(100vw-1.25rem)] max-w-[1000px] flex-col rounded-2xl border-border/40 bg-card shadow-2xl"
+         borda fica discreta (`border-border`), sem brilho nem sombra colorida. */
+      className="flex max-h-[85dvh] w-[calc(100vw-1.25rem)] max-w-[1000px] flex-col rounded-2xl border-border bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       <div data-desempenho-vagas className="flex min-h-0 flex-col">
@@ -356,7 +356,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="cabecalho"
-          className="flex shrink-0 items-start gap-2.5 border-b border-border/40 px-5 pb-3.5 pr-12 pt-4 sm:px-6 sm:pr-14"
+          className="flex shrink-0 items-start gap-2.5 border-b border-border px-5 pb-3.5 pr-12 pt-4 sm:px-6 sm:pr-14"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] border border-success/25 bg-success/10 text-success">
             <Briefcase className="h-4 w-4" aria-hidden />
@@ -377,7 +377,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="indicadores"
-          className="shrink-0 border-b border-border/30 px-5 py-3 sm:px-6"
+          className="shrink-0 border-b border-border px-5 py-3 sm:px-6"
         >
           <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
             <KpiDesempenho
@@ -421,7 +421,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="filtros"
-          className="shrink-0 border-b border-border/30 px-5 py-2.5 sm:px-6"
+          className="shrink-0 border-b border-border px-5 py-2.5 sm:px-6"
         >
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative min-w-[180px] flex-1">
@@ -434,7 +434,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 onChange={(evento) => setBusca(evento.target.value)}
                 placeholder="Buscar por vaga ou departamento..."
                 aria-label="Buscar vaga"
-                className="h-8 rounded-lg border-border/50 bg-[hsl(var(--foreground)/0.045)] pl-9 pr-3 text-[11.5px]"
+                className="h-8 rounded-lg border-border bg-[hsl(var(--foreground)/0.045)] pl-9 pr-3 text-[11.5px]"
               />
             </div>
 
@@ -497,7 +497,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 'h-8 shrink-0 gap-1.5 rounded-lg border px-2.5 text-[11px]',
                 filtrando
                   ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
-                  : 'border-border/60 bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground disabled:border-border/30 disabled:bg-muted/20 disabled:text-muted-foreground/70'
+                  : 'border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground disabled:border-border disabled:bg-muted/20 disabled:text-muted-foreground/70'
               )}
             >
               <FilterX className="h-3.5 w-3.5" aria-hidden />
@@ -550,43 +550,43 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 <tr className="text-[9.5px] uppercase tracking-widest text-muted-foreground">
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-left font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-left font-semibold"
                   >
                     Vaga
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-left font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-left font-semibold"
                   >
                     Status
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-right font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-right font-semibold"
                   >
                     Candidatos
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-right font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-right font-semibold"
                   >
                     Em processo
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-right font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-right font-semibold"
                   >
                     Contratados
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-left font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-left font-semibold"
                   >
                     Conversão
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap border-b border-border/40 px-2 py-2 text-right font-semibold"
+                    className="whitespace-nowrap border-b border-border px-2 py-2 text-right font-semibold"
                   >
                     <span className="sr-only">Ações</span>
                   </th>
@@ -598,7 +598,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                   const token = tokenDaConversao(vaga.conversao);
                   return (
                     <Fragment key={vaga.id}>
-                      <tr className="border-b border-border/25 transition-colors duration-200 hover:bg-[hsl(var(--background)/0.45)]">
+                      <tr className="border-b border-border transition-colors duration-200 hover:bg-[hsl(var(--background)/0.45)]">
                         {/* 1 · VAGA — nome + departamento (o texto completo vive
                             no `title`; nenhuma linha é cortada em duas colunas). */}
                         <td className="px-2 py-2.5 align-middle">
@@ -730,7 +730,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="rodape"
-          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border/40 bg-muted/20 px-5 py-2.5 sm:px-6"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/20 px-5 py-2.5 sm:px-6"
         >
           <p className="text-[10.5px] tabular-nums text-muted-foreground" aria-live="polite">
             {visiveis.length === detalhes.length

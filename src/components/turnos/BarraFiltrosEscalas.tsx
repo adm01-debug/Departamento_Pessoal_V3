@@ -98,7 +98,7 @@ export function BarraFiltrosEscalas({
   const rotuloStatus = filtros.status === 'todos' ? 'Todos' : filtros.status;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/40 bg-card/40 p-2">
+    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card/40 p-2">
       <SearchInput
         value={filtros.busca}
         onChange={(valor) => atualizar({ busca: valor })}
@@ -152,7 +152,7 @@ export function BarraFiltrosEscalas({
         {/*
           PAINEL "MAIS FILTROS" — cabeçalho, duas seções e rodapé, na régua do
           Design System: 20 px de padding (`p-4`), 15 px entre seções
-          (`space-y-3`), divisórias discretas (`border-border/40`) e controles
+          (`space-y-3`), divisórias discretas (`border-border`) e controles
           de 40 px renderizados (`h-[32px]`).
 
           O dropdown é o `Select` do sistema com o MESMO conteúdo dos filtros da
@@ -164,7 +164,7 @@ export function BarraFiltrosEscalas({
           linha inteira é a área clicável, o texto fica à esquerda e o controle à
           direita, alinhados na vertical.
         */}
-        <PopoverContent align="end" className="w-[20rem] max-w-[calc(100vw-2rem)] rounded-xl border-border/60 p-4">
+        <PopoverContent align="end" className="w-[20rem] max-w-[calc(100vw-2rem)] rounded-xl border-border p-4">
           {/* O respiro entre seções vive NESTE div: o `PopoverContent` do DS
               embrulha os filhos num `motion.div`, então `space-y-*` no conteúdo
               alcançaria só o wrapper e as seções ficariam coladas. */}
@@ -183,7 +183,7 @@ export function BarraFiltrosEscalas({
               )}
             </div>
 
-            <div className="space-y-2 border-t border-border/40 pt-3">
+            <div className="space-y-2 border-t border-border pt-3">
               <label className="block text-[11px] font-medium text-foreground" id="rotulo-status-escala">
                 Status da escala
               </label>
@@ -206,9 +206,9 @@ export function BarraFiltrosEscalas({
               </Select>
             </div>
 
-            <div className="space-y-2 border-t border-border/40 pt-3">
+            <div className="space-y-2 border-t border-border pt-3">
               <p className="text-[11px] font-medium text-foreground">Exibição</p>
-              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border/50 bg-secondary/30 px-3 py-2.5 transition-colors hover:border-primary/35 hover:bg-secondary/50">
+              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-secondary/30 px-3 py-2.5 transition-colors hover:border-primary/35 hover:bg-secondary/50">
                 <span className="min-w-0 text-[11px] text-muted-foreground">Só quem tem escala no período</span>
                 <Checkbox
                   checked={filtros.somenteComEscala}
@@ -219,11 +219,11 @@ export function BarraFiltrosEscalas({
               </label>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-3">
+            <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
               <p className="text-[10px] text-muted-foreground">{totalLinhas} colaborador(es)</p>
               <Button
                 variant="ghost"
-                className="h-[28px] gap-1 rounded-lg px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                className="gap-1 rounded-lg px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
                 onClick={() => onFiltros({ ...FILTROS_ESCALAS_INICIAIS })}
               >
                 <X className="h-3 w-3" aria-hidden />

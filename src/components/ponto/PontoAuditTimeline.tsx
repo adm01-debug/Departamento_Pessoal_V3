@@ -58,7 +58,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden mt-6">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden mt-6">
       <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="font-display flex items-center gap-2">
@@ -135,7 +135,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                           )}
                         </div>
                         <div className="flex flex-col items-end gap-1">
-                          <span className="text-[10px] font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded border border-border/30">
+                          <span className="text-[10px] font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded border border-border">
                             REF: {(log.registro_id || '—').slice(0, 8)}
                           </span>
                           <div className="flex items-center gap-1 text-[8px] text-success font-bold">
@@ -144,7 +144,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-gradient-to-br from-muted/30 to-background border border-border/40 group-hover:border-primary/30 transition-all group-hover:shadow-md">
+                      <div className="p-4 rounded-2xl bg-gradient-to-br from-muted/30 to-background border border-border group-hover:border-primary/30 transition-all group-hover:shadow-md">
                         <div className="flex items-center gap-2 mb-2">
                           <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center">
                             <User className="h-3 w-3 text-primary" />
@@ -166,7 +166,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
 
                         <div className="flex items-center justify-between">
                           <div className="flex flex-wrap gap-2 text-[10px]">
-                            <span className="flex items-center gap-1 text-muted-foreground bg-muted/40 px-2 py-0.5 rounded-full border border-border/20">
+                            <span className="flex items-center gap-1 text-muted-foreground bg-muted/40 px-2 py-0.5 rounded-full border border-border">
                               <Tag className="h-3 w-3" /> Entidade: {log.tabela}
                             </span>
                           </div>

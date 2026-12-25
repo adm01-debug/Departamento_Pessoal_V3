@@ -47,19 +47,13 @@ describe('PolicyAuditPanel', () => {
     expect(await screen.findByText('cnab_itens')).toBeInTheDocument();
     expect(screen.getByText('itens_publicos')).toBeInTheDocument();
     // Não pode exibir a mensagem de "tudo certo" havendo achados.
-    expect(
-      screen.queryByText(/Nenhuma política sem escopo de empresa detectada/i)
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma política sem escopo de empresa detectada/i)).not.toBeInTheDocument();
   });
 
   it('não finge segurança quando o usuário não tem permissão de auditoria', async () => {
     mockRpc.mockResolvedValue({ data: null, error: { message: 'permission denied' } });
     renderPanel();
-    expect(
-      await screen.findByText(/disponível apenas para administradores/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/Nenhuma política sem escopo de empresa detectada/i)
-    ).not.toBeInTheDocument();
+    expect(await screen.findByText(/disponível apenas para administradores/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma política sem escopo de empresa detectada/i)).not.toBeInTheDocument();
   });
 });

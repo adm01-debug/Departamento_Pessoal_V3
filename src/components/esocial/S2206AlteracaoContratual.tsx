@@ -26,7 +26,7 @@ export function S2206AlteracaoContratual({ dados }: { dados: Record<string, unkn
   return (
     <div className="space-y-4 font-body">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-border/30 shadow-xs bg-muted/5">
+        <Card className="shadow-xs bg-muted/5">
           <CardContent className="p-4 flex items-start gap-3">
             <User className="h-4 w-4 text-primary mt-1" />
             <div>

@@ -114,7 +114,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
   });
 
   return (
-    <Card className="rounded-2xl border-border/30 shadow-elevated" data-testid="competencias-tab">
+    <Card className="rounded-2xl border-border shadow-elevated" data-testid="competencias-tab">
       <CardHeader className="flex flex-row items-start justify-between gap-3">
         <div>
           <CardTitle className="flex items-center gap-2 font-display text-base">

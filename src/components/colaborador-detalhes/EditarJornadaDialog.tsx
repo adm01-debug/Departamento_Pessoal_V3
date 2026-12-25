@@ -213,7 +213,7 @@ function EscalaDoDiaSection({ colaboradorId, empresaId }: { colaboradorId: strin
   });
 
   return (
-    <section className="space-y-3 border-t border-border/50 pt-4">
+    <section className="space-y-3 border-t border-border pt-4">
       <h3 className="text-sm font-semibold">Escala do dia</h3>
 
       <div>
