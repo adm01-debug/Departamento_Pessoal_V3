@@ -8,6 +8,7 @@ export default {
       padding: { page: 'var(--space-page)' },
 
 
+
       // Escala de texto colorido (etapa E043): `text-primary` pinta com a cor
       // legivel sobre fundo claro/escuro, sem mexer no `bg-primary` do botao.
       textColor: {
@@ -22,6 +23,7 @@ export default {
       },
 
 
+
       fontFamily: {
         // E046: `display` e `body` entregavam a familia um do outro. Agora cada
         // classe le o token do src/index.css, entao o nome da classe (usado em
@@ -31,6 +33,18 @@ export default {
         body: ['var(--font-interface)'],
         sans: ['var(--font-interface)'],
         mono: ['var(--font-codigo)'],
+      },
+      // E043: `text-primary` e afins passam a ler a variante legível para
+      // texto. `bg-*`/`border-*` continuam no mapa `colors` abaixo.
+      textColor: {
+        primary: { DEFAULT: 'hsl(var(--primary-text))' },
+        success: { DEFAULT: 'hsl(var(--success-text))' },
+        warning: { DEFAULT: 'hsl(var(--warning-text))' },
+        info: { DEFAULT: 'hsl(var(--info-text))' },
+        destructive: { DEFAULT: 'hsl(var(--destructive-text))' },
+        coins: { DEFAULT: 'hsl(var(--coins-text))' },
+        streak: { DEFAULT: 'hsl(var(--streak-text))' },
+        xp: { DEFAULT: 'hsl(var(--xp-text))' },
       },
       colors: {
         border: 'hsl(var(--border))',
