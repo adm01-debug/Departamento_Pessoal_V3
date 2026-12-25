@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -245,13 +246,15 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                 <Button variant="outline" onClick={() => setOpen(false)} className="rounded-xl">
                   Cancelar
                 </Button>
-                <Button
+                <MutationButton
+                  mutation={criar}
                   onClick={() => criar.mutate(form)}
                   disabled={!form.nome || !form.email_destinatario}
                   className="rounded-xl bg-primary shadow-glow"
+                  pendingLabel="Agendando…"
                 >
                   Agendar
-                </Button>
+                </MutationButton>
               </DialogFooter>
             </div>
           </DialogContent>

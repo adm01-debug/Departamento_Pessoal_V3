@@ -24,6 +24,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { medidasDisciplinaresService } from '@/services';
 import { colaboradorService } from '@/services';
@@ -247,7 +248,8 @@ export default function MedidasDisciplinaresPage() {
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
-                <Button
+                <MutationButton
+                  mutation={criar}
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
                   disabled={
@@ -258,7 +260,7 @@ export default function MedidasDisciplinaresPage() {
                   }
                 >
                   Registrar Medida Disciplinar
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>

@@ -8,6 +8,7 @@ import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { EpiKPIs, EpiCategoryChart, EpiCatalogoTable, EpiEntregasTable } from '@/components/epis';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -467,13 +468,15 @@ export default function EPIsPage() {
                         id={idCampo11}
                       />
                     </div>
-                    <Button
+                    <MutationButton
+                      mutation={criarEntrega}
                       className="w-full rounded-xl"
                       onClick={() => criarEntrega.mutate(formEntrega)}
                       disabled={!formEntrega.epi_id || !formEntrega.colaborador_id || !formEntrega.data_entrega}
+                      pendingLabel="Registrando…"
                     >
                       Registrar Entrega
-                    </Button>
+                    </MutationButton>
                   </div>
                 </DialogContent>
               </Dialog>

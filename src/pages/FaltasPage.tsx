@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -401,13 +402,15 @@ export default function FaltasPage() {
                         id={idCampo10}
                       />
                     </div>
-                    <Button
+                    <MutationButton
+                      mutation={criar}
                       className="w-full rounded-xl"
                       onClick={() => criar.mutate(form)}
                       disabled={!form.colaborador_id || !form.data}
+                      pendingLabel="Salvando…"
                     >
                       Salvar
-                    </Button>
+                    </MutationButton>
                   </div>
                 </DialogContent>
               </Dialog>
@@ -463,6 +466,7 @@ export default function FaltasPage() {
                               aria-label="Aprovar"
                               className="w-7 rounded-lg hover:bg-success/10 text-success"
                               onClick={() => aprovar.mutate(f.id)}
+                              disabled={aprovar.isPending && aprovar.variables === f.id}
                               title="Aprovar"
                             >
                               <Check className="h-3.5 w-3.5" />
@@ -473,6 +477,7 @@ export default function FaltasPage() {
                               aria-label="Rejeitar"
                               className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
                               onClick={() => rejeitar.mutate(f.id)}
+                              disabled={rejeitar.isPending && rejeitar.variables === f.id}
                               title="Rejeitar"
                             >
                               <X className="h-3.5 w-3.5" />
@@ -486,6 +491,7 @@ export default function FaltasPage() {
                             aria-label="Aplicar desconto"
                             className="w-7 rounded-lg hover:bg-warning/10 text-warning"
                             onClick={() => marcarDesconto.mutate(f.id)}
+                            disabled={marcarDesconto.isPending && marcarDesconto.variables === f.id}
                             title="Aplicar desconto"
                           >
                             <FileText className="h-3.5 w-3.5" />

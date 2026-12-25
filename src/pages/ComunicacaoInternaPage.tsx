@@ -245,6 +245,7 @@ export default function ComunicacaoInternaPage() {
                       size="sm"
                       className="text-[11px] rounded-lg text-primary"
                       onClick={() => marcarLido.mutate(c.id)}
+                      disabled={marcarLido.isPending && marcarLido.variables === c.id}
                     >
                       <Eye className="h-3 w-3 mr-1" />
                       Marcar como lido

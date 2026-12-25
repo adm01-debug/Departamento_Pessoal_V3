@@ -268,6 +268,7 @@ export function IPBlockingTab() {
                           aria-label="Remover"
                           className="w-7 text-success"
                           onClick={() => desbloquear.mutate(ip.id)}
+                          disabled={desbloquear.isPending && desbloquear.variables === ip.id}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
