@@ -298,11 +298,7 @@ export default function ESocialPage() {
                   <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                     <CardContent className="pt-6">
-                      {isLoading ? (
-                        <Skeleton className="h-8 w-16" />
-                      ) : (
-                        <div className="text-3xl font-display font-bold">{value}</div>
-                      )}
+                      {isLoading ? <Skeleton className="h-8 w-16" /> : <div className="text-data">{value}</div>}
                       <p className="text-xs text-muted-foreground font-body mt-1">{label}</p>
                     </CardContent>
                   </Card>
@@ -723,7 +719,7 @@ export default function ESocialPage() {
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
-                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70/70 hover:opacity-90 text-primary-foreground font-body h-8"
+                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive hover:opacity-90 text-destructive-foreground font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
