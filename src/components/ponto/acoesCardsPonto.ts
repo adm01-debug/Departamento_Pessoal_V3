@@ -60,13 +60,13 @@ import { cn } from '@/lib/utils';
  * continua garantindo rótulo em uma linha.
  */
 const BASE_ACAO_CARD = cn(
-  'h-6',
+  'h-8',
   'shrink-0',
   'gap-1',
   'rounded-lg',
   'px-2',
   'font-body',
-  'text-control',
+  'text-[10px]',
   // Fundo transparente no repouso — requisito do pedido e comportamento que o
   // `variant="ghost"` já tinha.
   'bg-transparent'
