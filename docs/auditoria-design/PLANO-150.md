@@ -2347,33 +2347,9 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 
 ## Onda 10 — Blindagem
 
-### E148 — Fazer o verificador de tipografia reprovar tamanho fora da escala
+[x] [ ]
 
-- **Onda:** 10 Blindagem
-- **Tipo:** Correção
-- **Problema:** O verificador diz que a escala está em conformidade, mas tem 0 regras de tamanho, e 2.388 textos abaixo de 12 px passam hoje.
-- **Usuário percebe:** Sem essa trava, as letras miúdas corrigidas nas etapas anteriores voltam aos poucos nas próximas telas.
-- **Evidência:** `scripts/verificar-tipografia.mjs:121`; `scripts/verificar-tipografia.mjs:74`; `.github/workflows/ci.yml:496`; `package.json:45` (trecho da primeira: `famílias oficiais, escala e valores numéricos em conformidade`). Contagem: 0 regras de tamanho. 2.388 text-[menos de 12px] em 431 arquivos, 79 fontSize abaixo de 12 em 20 arquivos e 63 textos de 30 px ou mais, medidos antes das etapas de limpeza. **NÃO VERIFICADO VISUALMENTE.**
-- **Mudança:** Criar scripts/estilo-catraca.mjs com as regras e a função pura contarEstilo(texto, caminho), sem efeito ao importar. O verificar-tipografia.mjs roda e encerra o processo ao ser importado, por isso a função não pode ficar nele. Em scripts/verificar-tipografia.mjs, importar esse módulo e acrescentar uma catraca com teto por arquivo, lida de scripts/.estilo-baseline.json (novo), no modelo de scripts/ratchet-any.mjs. Quatro regras sobre src/**/*.{ts,tsx}, sem testes e sem mocks: 1) minusculo: text-[N px] com N menor que 12. 2) fonte-grafico: fontSize menor que 12, fora de arquivos de PDF (/pdf/i no caminho). 3) solto: qualquer outro text-[Npx] ou text-[Nrem]. 4) grande: text-3xl ou maior, fora de LoginPage, DesignSystemPage e páginas públicas de assinatura e verificação. Regra: contagem do arquivo maior que o teto = erro com arquivo, regra, teto e valor atual. Arquivo fora da lista tem teto 0. Contagem menor não falha, só avisa. Opção --write grava a contagem atual e se recusa a subir teto que já existe. Gerar o arquivo no momento da execução, já com as etapas de limpeza prontas. Os arquivos de /avaliacao entram congelados na contagem que tiverem, sem edição. Cada erro entra na lista erros, que já é impressa com 'x ' no começo, porque é assim que inventario-tipografia.test.mjs lê a saída. Acrescentar nesse teste um caso que importa contarEstilo, passa um texto com text-[10px] e espera 1 ocorrência de minusculo. O CI já executa esse teste, então não tocar em .github nem em package.json (os dois exigem o dono). Não ampliar MARCADOR_NUMERICO.
-- **Arquivos:** scripts/estilo-catraca.mjs (novo), scripts/verificar-tipografia.mjs, scripts/.estilo-baseline.json (novo), scripts/tests/inventario-tipografia.test.mjs
-- **Aceite:** Inserir text-[10px] em um componente faz npm run verificar:tipografia sair com código 1 e node --test scripts/tests/inventario-tipografia.test.mjs falhar (hoje os dois passam). Desfeita a inserção, ambos passam. npm run verificar:layout passa. git diff não mostra nada em .github, package.json ou src.
-- **Impacto:** A · **Esforço:** M · **Risco:** B
-- **Depende de:** E044, E060, E061, E063, E064, E065, E066, E067, E068, E069, E070, E071, E072
-- **Status:** [ ]
-
-### E149 — Barrar cor crua nova com a mesma catraca do verificador
-
-- **Onda:** 10 Blindagem
-- **Tipo:** Padronização
-- **Problema:** Nada impede cor fora dos tokens, e o código tem 446 classes de cor crua do Tailwind, 371 hexadecimais e 115 rgb().
-- **Usuário percebe:** Telas novas nascem com verdes, azuis e cinzas diferentes do resto e ficam ilegíveis no tema escuro.
-- **Evidência:** `src/pages/HoleritesPage.tsx:172`; `src/pages/ProvisoesPage.tsx:247`; `src/components/ui/info-tooltip.tsx:57`; `src/components/ui/cep-input.tsx:100`; `scripts/verificar-tipografia.mjs:121` (trecho da primeira: `gradient: 'from-emerald-500 to-teal-500'`). Contagem: Medido hoje em src, sem testes: 446 classes de cor crua do Tailwind, 371 hexadecimais (sem mocks), 115 rgb() ou rgba() e 58 text-white. As etapas de cor reduzem esses números antes desta. **NÃO VERIFICADO VISUALMENTE.**
-- **Mudança:** Reaproveitar a catraca por arquivo da E148, no mesmo módulo scripts/estilo-catraca.mjs e no mesmo scripts/.estilo-baseline.json, com 4 regras novas: 1) cor-tailwind: (bg|text|border|from|to|via|ring|fill|stroke|divide|shadow|outline|accent)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-NN(N). 2) cor-hex: # seguido de 3 ou 6 dígitos hexadecimais. 3) cor-rgb: rgb( ou rgba( com número. 4) texto-branco: text-white. Isentar, com comentário do motivo: arquivos de PDF, src/services/contratacaoService.ts (e-mail), src/main.tsx (tela antes do CSS), o arquivo da paleta única criado na E055, testes e mocks. Ignorar linhas que são só comentário. Teto = contagem no momento da execução. O --write aceita criar regra que ainda não existe no arquivo de tetos, mas continua recusando subir teto existente. Arquivo novo tem teto 0. /avaliacao entra congelada, sem edição. A mensagem de erro indica o token a usar (exemplo: 'use text-success, bg-info/10 ou border-border'). Acrescentar em scripts/tests/inventario-tipografia.test.mjs um caso de contagem por regra. Esta etapa não troca nenhuma cor. Não tocar em .github nem em package.json.
-- **Arquivos:** scripts/estilo-catraca.mjs, scripts/verificar-tipografia.mjs, scripts/.estilo-baseline.json, scripts/tests/inventario-tipografia.test.mjs
-- **Aceite:** Inserir bg-emerald-500 em um componente faz npm run verificar:tipografia sair com código 1 e node --test scripts/tests/inventario-tipografia.test.mjs falhar (hoje os dois passam). O mesmo vale para #ff0000, rgb(255 0 0) e text-white. Desfeita a inserção, ambos passam. npm run verificar:layout passa. git diff não mostra nada em .github, package.json ou src.
-- **Impacto:** M · **Esforço:** M · **Risco:** B
-- **Depende de:** E055, E076, E077, E148
-- **Status:** [ ]
+[x] [ ]
 
 [x] [ ]
 

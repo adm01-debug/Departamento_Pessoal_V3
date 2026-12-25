@@ -1,0 +1,1410 @@
+{
+  "src/components/admin/BackupHealthSection.tsx": {
+    "minusculo": 1
+  },
+  "src/components/admin/HealthTrendCard.tsx": {
+    "cor-tailwind": 6
+  },
+  "src/components/admin/telemetry/TelemetryStatsCards.tsx": {
+    "minusculo": 4,
+    "cor-tailwind": 2
+  },
+  "src/components/admin/telemetry/TelemetryTable.tsx": {
+    "minusculo": 5,
+    "cor-tailwind": 4
+  },
+  "src/components/admin/telemetry/TelemetryTopOffenders.tsx": {
+    "minusculo": 1
+  },
+  "src/components/admin/UnifiedAuditSection.tsx": {
+    "minusculo": 3
+  },
+  "src/components/admissao/SignaturePad.tsx": {
+    "minusculo": 1,
+    "cor-hex": 1
+  },
+  "src/components/admissoes/AdmissoesDashboard.tsx": {
+    "minusculo": 1
+  },
+  "src/components/admissoes/ArquivosAdmissaoLista.tsx": {
+    "minusculo": 6
+  },
+  "src/components/admissoes/AuditoriaAdmissoesContent.tsx": {
+    "minusculo": 10,
+    "solto": 9
+  },
+  "src/components/admissoes/DetalhesAdmissaoDialog.tsx": {
+    "minusculo": 1,
+    "solto": 1,
+    "texto-branco": 1
+  },
+  "src/components/admissoes/GestaoCandidatos.tsx": {
+    "minusculo": 3,
+    "solto": 1
+  },
+  "src/components/admissoes/GestaoKits.tsx": {
+    "solto": 6
+  },
+  "src/components/admissoes/KanbanCard.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/admissoes/KanbanColumn.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/admissoes/KitOnboardingDialog.tsx": {
+    "solto": 1
+  },
+  "src/components/admissoes/OnboardingCard.tsx": {
+    "minusculo": 1,
+    "solto": 2
+  },
+  "src/components/admissoes/OnboardingDetalheDialog.tsx": {
+    "minusculo": 1,
+    "solto": 4,
+    "texto-branco": 1
+  },
+  "src/components/afastamentos/AfastamentoDocumentManager.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 1
+  },
+  "src/components/afastamentos/AfastamentoForm.tsx": {
+    "minusculo": 7,
+    "cor-tailwind": 6
+  },
+  "src/components/afastamentos/AfastamentoStats.tsx": {
+    "minusculo": 1
+  },
+  "src/components/afastamentos/AfastamentoTable.tsx": {
+    "minusculo": 1
+  },
+  "src/components/afastamentos/AfastamentoTimeline.tsx": {
+    "minusculo": 19,
+    "cor-tailwind": 47,
+    "texto-branco": 1
+  },
+  "src/components/auditoria/AtividadeUsuarioPanel.tsx": {
+    "minusculo": 3
+  },
+  "src/components/avaliacao/AlertasDesempenho.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/avaliacao/AnaliticosDesempenho.tsx": {
+    "minusculo": 10
+  },
+  "src/components/avaliacao/AuditoriaDetalheDialog.tsx": {
+    "minusculo": 7,
+    "solto": 4
+  },
+  "src/components/avaliacao/AuditoriaEvento.tsx": {
+    "minusculo": 9,
+    "solto": 2
+  },
+  "src/components/avaliacao/AuditoriaFiltros.tsx": {
+    "minusculo": 3,
+    "solto": 6
+  },
+  "src/components/avaliacao/CancelamentoFeedbackResumo.tsx": {
+    "minusculo": 4
+  },
+  "src/components/avaliacao/CartaoFeedbackCanonico.tsx": {
+    "minusculo": 23,
+    "solto": 3
+  },
+  "src/components/avaliacao/CicloAtivoPanel.tsx": {
+    "minusculo": 9,
+    "grande": 1
+  },
+  "src/components/avaliacao/ColoredFilterChip.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/avaliacao/DialogoDevolucao.tsx": {
+    "minusculo": 3
+  },
+  "src/components/avaliacao/FeedbackAcoesRodape.tsx": {
+    "minusculo": 7
+  },
+  "src/components/avaliacao/FeedbackDetalheDialog.tsx": {
+    "minusculo": 14,
+    "solto": 5
+  },
+  "src/components/avaliacao/FeedbacksFiltros.tsx": {
+    "minusculo": 2,
+    "solto": 3
+  },
+  "src/components/avaliacao/FeedbacksFocoBanner.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/avaliacao/FeedbacksResumo.tsx": {
+    "minusculo": 9,
+    "solto": 3
+  },
+  "src/components/avaliacao/FeedbacksTimeline.tsx": {
+    "minusculo": 2,
+    "solto": 2
+  },
+  "src/components/avaliacao/HistoricoFeedbackDialog.tsx": {
+    "minusculo": 7,
+    "solto": 1
+  },
+  "src/components/avaliacao/IndicadorEvolucao.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/avaliacao/MetaCard.tsx": {
+    "minusculo": 6,
+    "solto": 2
+  },
+  "src/components/avaliacao/metasComum.ts": {
+    "minusculo": 1
+  },
+  "src/components/avaliacao/MetasCriticasBanner.tsx": {
+    "minusculo": 3,
+    "solto": 2
+  },
+  "src/components/avaliacao/MetasFiltros.tsx": {
+    "minusculo": 2,
+    "solto": 2
+  },
+  "src/components/avaliacao/MetasOKRsTab.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/avaliacao/NineBoxFiltros.tsx": {
+    "minusculo": 1,
+    "solto": 5
+  },
+  "src/components/avaliacao/NineBoxFocoBanner.tsx": {
+    "minusculo": 5,
+    "solto": 1
+  },
+  "src/components/avaliacao/NineBoxKpis.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/avaliacao/NineBoxLateral.tsx": {
+    "minusculo": 13,
+    "solto": 3
+  },
+  "src/components/avaliacao/NineBoxMatriz.tsx": {
+    "minusculo": 5,
+    "solto": 1
+  },
+  "src/components/avaliacao/NineBoxQuadrante.tsx": {
+    "minusculo": 5,
+    "solto": 1
+  },
+  "src/components/avaliacao/NineBoxQuadranteDialog.tsx": {
+    "minusculo": 6,
+    "solto": 2
+  },
+  "src/components/avaliacao/NineBoxTalentosDialog.tsx": {
+    "minusculo": 4,
+    "solto": 1
+  },
+  "src/components/avaliacao/NovoFeedbackDialog.tsx": {
+    "minusculo": 10
+  },
+  "src/components/avaliacao/OrigemHomologacao.tsx": {
+    "minusculo": 5
+  },
+  "src/components/avaliacao/PdiCard.tsx": {
+    "minusculo": 14,
+    "solto": 2
+  },
+  "src/components/avaliacao/pdiComum.ts": {
+    "minusculo": 1
+  },
+  "src/components/avaliacao/PdiDetalheDialog.tsx": {
+    "minusculo": 5,
+    "solto": 4
+  },
+  "src/components/avaliacao/PdiFiltros.tsx": {
+    "minusculo": 3,
+    "solto": 2
+  },
+  "src/components/avaliacao/PdiFocoBanner.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/avaliacao/PdiTab.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/avaliacao/PendenciasAprovacao.tsx": {
+    "minusculo": 3,
+    "solto": 1
+  },
+  "src/components/avaliacao/PerformanceAuditTimeline.tsx": {
+    "minusculo": 3,
+    "solto": 1
+  },
+  "src/components/avaliacao/ProgressoDonut.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/avaliacao/TextoExpansivel.tsx": {
+    "minusculo": 2
+  },
+  "src/components/avaliacao/TodosCiclosTable.tsx": {
+    "minusculo": 9,
+    "solto": 1,
+    "texto-branco": 1
+  },
+  "src/components/banco-horas/AlertaSaldoNegativoCard.tsx": {
+    "minusculo": 2
+  },
+  "src/components/banco-horas/BancoHorasKpis.tsx": {
+    "minusculo": 2
+  },
+  "src/components/banco-horas/CartaoSecaoBancoHoras.tsx": {
+    "solto": 1
+  },
+  "src/components/banco-horas/EvolucaoSaldoCard.tsx": {
+    "minusculo": 2,
+    "solto": 2
+  },
+  "src/components/banco-horas/ExtratoBancoHoras.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/banco-horas/LancamentoBancoHorasDialog.tsx": {
+    "solto": 1
+  },
+  "src/components/banco-horas/SituacaoSaldosCard.tsx": {
+    "minusculo": 1,
+    "solto": 2
+  },
+  "src/components/banco-horas/TotaisHorasCard.tsx": {
+    "minusculo": 1,
+    "solto": 2
+  },
+  "src/components/beneficios/AdesoesBeneficioDialog.tsx": {
+    "minusculo": 2
+  },
+  "src/components/beneficios/BeneficioHistorico.tsx": {
+    "minusculo": 6
+  },
+  "src/components/calculadoraRescisao/ResultadoRescisao.tsx": {
+    "minusculo": 4,
+    "solto": 2
+  },
+  "src/components/colaborador-detalhes/ContasBancariasTab.tsx": {
+    "texto-branco": 1
+  },
+  "src/components/colaborador-detalhes/desenvolvimento/FormacaoQualificacoesCard.tsx": {
+    "minusculo": 2
+  },
+  "src/components/colaborador-detalhes/desenvolvimento/JornadaInternaCard.tsx": {
+    "minusculo": 1
+  },
+  "src/components/colaborador-detalhes/desenvolvimento/TreinamentosCard.tsx": {
+    "minusculo": 1
+  },
+  "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx": {
+    "minusculo": 6
+  },
+  "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx": {
+    "minusculo": 7
+  },
+  "src/components/colaborador-detalhes/DocumentosComplianceResumoTab.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/colaborador-detalhes/FeriasResumoTab.tsx": {
+    "cor-tailwind": 3
+  },
+  "src/components/colaborador-detalhes/FinanceiroResumoCards.tsx": {
+    "minusculo": 9
+  },
+  "src/components/colaborador-detalhes/historico/HistoryEventRow.tsx": {
+    "solto": 1
+  },
+  "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx": {
+    "minusculo": 3,
+    "cor-tailwind": 24
+  },
+  "src/components/contratacao/TokenInput.tsx": {
+    "grande": 1
+  },
+  "src/components/contratos/ContratosAssinaturaKPICard.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 8
+  },
+  "src/components/contratos/ContratosVencendoPanel.tsx": {
+    "cor-tailwind": 4
+  },
+  "src/components/contratos/ContratoTokenTimelineDialog.tsx": {
+    "minusculo": 2,
+    "cor-tailwind": 4
+  },
+  "src/components/dashboard/analytics/PendenciasDetailDialog.tsx": {
+    "minusculo": 1,
+    "texto-branco": 4
+  },
+  "src/components/dashboard/analytics/widgets.tsx": {
+    "minusculo": 3,
+    "texto-branco": 1
+  },
+  "src/components/dashboard/AnalyticsSection.tsx": {
+    "minusculo": 1,
+    "texto-branco": 6
+  },
+  "src/components/dashboard/MorningBriefing.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 1
+  },
+  "src/components/dashboard/WorkforceHealthScore.tsx": {
+    "minusculo": 2
+  },
+  "src/components/descontos/AdiantamentosTable.tsx": {
+    "minusculo": 1
+  },
+  "src/components/descontos/EmprestimosTable.tsx": {
+    "minusculo": 1
+  },
+  "src/components/descontos/MargemConsignavelPainel.tsx": {
+    "minusculo": 4
+  },
+  "src/components/descontos/NewLoanDialog.tsx": {
+    "minusculo": 1
+  },
+  "src/components/desligamentos/AssinaturaRescisao.tsx": {
+    "minusculo": 1
+  },
+  "src/components/desligamentos/DesligamentoAtencaoBanner.tsx": {
+    "solto": 1
+  },
+  "src/components/desligamentos/DesligamentoChecklist.tsx": {
+    "minusculo": 1
+  },
+  "src/components/desligamentos/DesligamentoDetailSheet.tsx": {
+    "minusculo": 4
+  },
+  "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx": {
+    "minusculo": 7,
+    "solto": 9
+  },
+  "src/components/desligamentos/TurnoverChart.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/documents/DocumentoTimeline.tsx": {
+    "minusculo": 4
+  },
+  "src/components/empresa/EmpresaSelector.tsx": {
+    "minusculo": 2
+  },
+  "src/components/epis/EpiCatalogoTable.tsx": {
+    "minusculo": 10
+  },
+  "src/components/epis/EpiCategoryChart.tsx": {
+    "minusculo": 1
+  },
+  "src/components/epis/EpiEntregasTable.tsx": {
+    "minusculo": 7
+  },
+  "src/components/esocial/ESocialComplianceScore.tsx": {
+    "minusculo": 2
+  },
+  "src/components/esocial/ESocialPendenciasCard.tsx": {
+    "minusculo": 2
+  },
+  "src/components/esocial/Periodicos.tsx": {
+    "minusculo": 5
+  },
+  "src/components/exames/ExameTable.tsx": {
+    "minusculo": 8
+  },
+  "src/components/ferias/FeriasAuditTimeline.tsx": {
+    "minusculo": 7,
+    "cor-tailwind": 4
+  },
+  "src/components/ferias/FeriasColetivasTab.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 3
+  },
+  "src/components/ferias/FeriasDashboard.tsx": {
+    "minusculo": 1,
+    "cor-rgb": 4
+  },
+  "src/components/ferias/FeriasForm.tsx": {
+    "minusculo": 2
+  },
+  "src/components/ferias/FeriasInsights.tsx": {
+    "minusculo": 9,
+    "cor-tailwind": 9
+  },
+  "src/components/ferias/FeriasKPIs.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 10
+  },
+  "src/components/ferias/FeriasReconciliacaoHistoricoCard.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/ferias/FeriasRelatorioDialog.tsx": {
+    "minusculo": 4
+  },
+  "src/components/ferias/FeriasSaldoReport.tsx": {
+    "minusculo": 9
+  },
+  "src/components/ferias/FeriasTable.tsx": {
+    "minusculo": 5,
+    "cor-tailwind": 8
+  },
+  "src/components/ferias/GerenciamentoPeriodos.tsx": {
+    "minusculo": 2,
+    "cor-tailwind": 2
+  },
+  "src/components/ferias/programacao/CardProgramacao.tsx": {
+    "minusculo": 3,
+    "cor-tailwind": 4
+  },
+  "src/components/ferias/programacao/KanbanMes.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/filtros/SavedFiltersDropdown.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/folha/CalculoFolhaWizard.tsx": {
+    "minusculo": 2
+  },
+  "src/components/folha/CNABDialog.tsx": {
+    "cor-tailwind": 4
+  },
+  "src/components/folha/FGTSDigitalDashboard.tsx": {
+    "minusculo": 3
+  },
+  "src/components/folha/FolhaAuditoriaTable.tsx": {
+    "cor-tailwind": 7
+  },
+  "src/components/folha/FolhaAuditTimeline.tsx": {
+    "minusculo": 3
+  },
+  "src/components/folha/FolhaComposicao.tsx": {
+    "cor-tailwind": 3
+  },
+  "src/components/folha/FolhaDashboard.tsx": {
+    "cor-hex": 3,
+    "cor-rgb": 2
+  },
+  "src/components/folha/FolhaKPIs.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/folha/MetricasFolhaDashboard.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/folha/PagamentoBancarioWizard.tsx": {
+    "cor-tailwind": 5,
+    "texto-branco": 1
+  },
+  "src/components/horas-extras/AprovacoesPendentes.tsx": {
+    "solto": 3
+  },
+  "src/components/horas-extras/HistoricoSolicitacoes.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/horas-extras/HorasExtrasKpis.tsx": {
+    "minusculo": 2
+  },
+  "src/components/horas-extras/SolicitacaoDetalhesDialog.tsx": {
+    "minusculo": 1,
+    "solto": 3
+  },
+  "src/components/integracoes/ConfigPanels.tsx": {
+    "minusculo": 1,
+    "texto-branco": 1
+  },
+  "src/components/layout/MobileQuickActions.tsx": {
+    "texto-branco": 1
+  },
+  "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx": {
+    "minusculo": 1
+  },
+  "src/components/medidas-disciplinares/MedidaFormFields.tsx": {
+    "minusculo": 1
+  },
+  "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx": {
+    "minusculo": 1
+  },
+  "src/components/medidas-disciplinares/MedidasGravityScale.tsx": {
+    "minusculo": 2
+  },
+  "src/components/medidas-disciplinares/MedidasKanban.tsx": {
+    "minusculo": 2,
+    "cor-tailwind": 3
+  },
+  "src/components/medidas-disciplinares/MedidasTable.tsx": {
+    "minusculo": 10
+  },
+  "src/components/medidas-disciplinares/MedidasTimeline.tsx": {
+    "minusculo": 5
+  },
+  "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": {
+    "minusculo": 2
+  },
+  "src/components/metabase/MetabaseEmbed.tsx": {
+    "cor-tailwind": 10
+  },
+  "src/components/notifications/NotificationBell.tsx": {
+    "minusculo": 3
+  },
+  "src/components/obrigacoes/DarfTab.tsx": {
+    "minusculo": 1
+  },
+  "src/components/onboarding/GuidedTour.tsx": {
+    "grande": 1
+  },
+  "src/components/organograma/DepartmentRow.tsx": {
+    "minusculo": 2,
+    "solto": 2
+  },
+  "src/components/organograma/EmployeeRow.tsx": {
+    "minusculo": 4,
+    "solto": 1
+  },
+  "src/components/organograma/OrganogramaNode.tsx": {
+    "minusculo": 1
+  },
+  "src/components/organograma/OrganogramaStats.tsx": {
+    "minusculo": 1
+  },
+  "src/components/organograma/OrganogramaTree.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/pcs/PcsAvaliacaoTab.tsx": {
+    "minusculo": 3
+  },
+  "src/components/pcs/PcsBenchmarkTab.tsx": {
+    "minusculo": 1
+  },
+  "src/components/pcs/PcsEquidadeTab.tsx": {
+    "minusculo": 4
+  },
+  "src/components/pcs/PcsFatoresTab.tsx": {
+    "minusculo": 2
+  },
+  "src/components/pcs/PcsGradesTab.tsx": {
+    "minusculo": 3
+  },
+  "src/components/pcs/PcsPlanoHeader.tsx": {
+    "minusculo": 5
+  },
+  "src/components/pesquisas/CardPesquisa.tsx": {
+    "minusculo": 11,
+    "solto": 8
+  },
+  "src/components/pesquisas/IndicadorPesquisa.tsx": {
+    "minusculo": 1
+  },
+  "src/components/pesquisas/PilulaFiltroPesquisa.tsx": {
+    "minusculo": 1,
+    "solto": 1
+  },
+  "src/components/pesquisas/ResultadosPesquisa.tsx": {
+    "minusculo": 8
+  },
+  "src/components/ponto/acoesCardsPonto.ts": {
+    "minusculo": 1
+  },
+  "src/components/ponto/CentralAjustesBuscaFiltros.tsx": {
+    "minusculo": 4
+  },
+  "src/components/ponto/CentralAjustesFiltros.tsx": {
+    "minusculo": 1
+  },
+  "src/components/ponto/CentralAjustesPaginacao.tsx": {
+    "minusculo": 1
+  },
+  "src/components/ponto/CentralAjustesPainel.tsx": {
+    "minusculo": 1,
+    "solto": 1,
+    "cor-hex": 39
+  },
+  "src/components/ponto/CentralAuditoriaCabecalho.tsx": {
+    "minusculo": 4,
+    "solto": 1
+  },
+  "src/components/ponto/CentralAuditoriaDetalhes.tsx": {
+    "minusculo": 4,
+    "solto": 2,
+    "cor-hex": 18
+  },
+  "src/components/ponto/CentralAuditoriaFiltros.tsx": {
+    "minusculo": 3
+  },
+  "src/components/ponto/CentralAuditoriaTimeline.tsx": {
+    "minusculo": 4,
+    "solto": 2
+  },
+  "src/components/ponto/GestaoPontoAnalytics.tsx": {
+    "minusculo": 3,
+    "cor-tailwind": 1
+  },
+  "src/components/ponto/GestaoRegistrosPonto.tsx": {
+    "minusculo": 3,
+    "cor-tailwind": 2
+  },
+  "src/components/ponto/jornadaEtapas.ts": {
+    "cor-hex": 4,
+    "cor-rgb": 20
+  },
+  "src/components/ponto/PontoAuditTimeline.tsx": {
+    "minusculo": 2
+  },
+  "src/components/ponto/PontoBancoHorasCard.tsx": {
+    "solto": 4
+  },
+  "src/components/ponto/PontoClockRegister.tsx": {
+    "cor-tailwind": 4,
+    "texto-branco": 1
+  },
+  "src/components/ponto/PontoEquipeStatusCard.tsx": {
+    "minusculo": 3,
+    "solto": 2,
+    "cor-hex": 32
+  },
+  "src/components/ponto/PontoFechamentoCard.tsx": {
+    "solto": 2
+  },
+  "src/components/ponto/PontoGeoAnalytics.tsx": {
+    "minusculo": 5
+  },
+  "src/components/ponto/PontoGeofencingPainel.tsx": {
+    "minusculo": 4
+  },
+  "src/components/ponto/PontoGeoMapa.tsx": {
+    "minusculo": 1
+  },
+  "src/components/ponto/PontoGeoRegistros.tsx": {
+    "minusculo": 9
+  },
+  "src/components/ponto/PontoHorasSemanaCard.tsx": {
+    "minusculo": 1,
+    "solto": 2
+  },
+  "src/components/ponto/PontoInconsistencyPanel.tsx": {
+    "minusculo": 5
+  },
+  "src/components/ponto/PontoPendenciasCard.tsx": {
+    "solto": 1
+  },
+  "src/components/ponto/PontoStreakCard.tsx": {
+    "minusculo": 1
+  },
+  "src/components/ponto/PontoTodayCard.tsx": {
+    "cor-tailwind": 3
+  },
+  "src/components/ponto/PontoUltimasBatidasCard.tsx": {
+    "minusculo": 7,
+    "solto": 1
+  },
+  "src/components/ponto/relogio/VinculosRelogioTab.tsx": {
+    "cor-tailwind": 1
+  },
+  "src/components/ponto/vermelhoVibrante.ts": {
+    "cor-hex": 5,
+    "cor-rgb": 4
+  },
+  "src/components/portal/PortalDocumentosTab.tsx": {
+    "minusculo": 4
+  },
+  "src/components/portal/PortalFinanceiroTab.tsx": {
+    "minusculo": 2
+  },
+  "src/components/portal/PortalMeusDadosTab.tsx": {
+    "minusculo": 3
+  },
+  "src/components/portal/PortalOverviewTab.tsx": {
+    "minusculo": 6
+  },
+  "src/components/premiacoes/AuditoriaEventoDialog.tsx": {
+    "minusculo": 18
+  },
+  "src/components/premiacoes/AuditoriaTab.tsx": {
+    "minusculo": 40,
+    "solto": 8
+  },
+  "src/components/premiacoes/CampaignWizard.tsx": {
+    "minusculo": 3
+  },
+  "src/components/premiacoes/CampanhaDetalhesDialog.tsx": {
+    "minusculo": 9
+  },
+  "src/components/premiacoes/CampanhaLateral.tsx": {
+    "minusculo": 17,
+    "solto": 1
+  },
+  "src/components/premiacoes/CampanhaTabela.tsx": {
+    "minusculo": 22
+  },
+  "src/components/premiacoes/IndicadorPremiacoes.tsx": {
+    "minusculo": 2
+  },
+  "src/components/premiacoes/PagamentosDialogs.tsx": {
+    "minusculo": 8
+  },
+  "src/components/premiacoes/PagamentosFluxo.tsx": {
+    "minusculo": 2,
+    "solto": 3
+  },
+  "src/components/premiacoes/PagamentosLateral.tsx": {
+    "minusculo": 14,
+    "solto": 1
+  },
+  "src/components/premiacoes/PagamentosTab.tsx": {
+    "minusculo": 4,
+    "solto": 6
+  },
+  "src/components/premiacoes/PagamentosTabela.tsx": {
+    "minusculo": 3,
+    "solto": 9
+  },
+  "src/components/premiacoes/PainelAuditoriaRoi.tsx": {
+    "minusculo": 15,
+    "cor-tailwind": 2
+  },
+  "src/components/premiacoes/RewardsSimulator.tsx": {
+    "minusculo": 32,
+    "solto": 5
+  },
+  "src/components/premiacoes/ScenarioParameterCard.tsx": {
+    "minusculo": 7
+  },
+  "src/components/recrutamento/AnalyticsAtencao.tsx": {
+    "minusculo": 4,
+    "solto": 1
+  },
+  "src/components/recrutamento/AnalyticsBarraFiltros.tsx": {
+    "minusculo": 1,
+    "solto": 3
+  },
+  "src/components/recrutamento/AnalyticsEvolucao.tsx": {
+    "minusculo": 6,
+    "solto": 1
+  },
+  "src/components/recrutamento/AnalyticsFunil.tsx": {
+    "minusculo": 16,
+    "solto": 2
+  },
+  "src/components/recrutamento/AnalyticsIndicadores.tsx": {
+    "minusculo": 2
+  },
+  "src/components/recrutamento/AnalyticsOrigens.tsx": {
+    "minusculo": 5,
+    "solto": 1
+  },
+  "src/components/recrutamento/AnalyticsPainel.tsx": {
+    "minusculo": 2
+  },
+  "src/components/recrutamento/AnalyticsRecrutamento.tsx": {
+    "minusculo": 6,
+    "solto": 4
+  },
+  "src/components/recrutamento/AnalyticsTempo.tsx": {
+    "minusculo": 10,
+    "solto": 2
+  },
+  "src/components/recrutamento/AnalyticsVagas.tsx": {
+    "minusculo": 5,
+    "solto": 1
+  },
+  "src/components/recrutamento/AnalyticsVariacao.tsx": {
+    "minusculo": 2
+  },
+  "src/components/recrutamento/analyticsVisual.ts": {
+    "minusculo": 3,
+    "solto": 1,
+    "cor-hex": 10
+  },
+  "src/components/recrutamento/CandidatoDetalhesDialog.tsx": {
+    "minusculo": 7,
+    "solto": 2
+  },
+  "src/components/recrutamento/CandidatosPainel.tsx": {
+    "minusculo": 21,
+    "solto": 2
+  },
+  "src/components/recrutamento/CandidatoTimeline.tsx": {
+    "minusculo": 6,
+    "solto": 2,
+    "cor-tailwind": 9
+  },
+  "src/components/recrutamento/competenciasComum.ts": {
+    "cor-hex": 45
+  },
+  "src/components/recrutamento/DesempenhoVagasDialog.tsx": {
+    "minusculo": 16,
+    "solto": 9
+  },
+  "src/components/recrutamento/NovaVagaDialog.tsx": {
+    "minusculo": 27,
+    "solto": 9
+  },
+  "src/components/recrutamento/PipelineBoard.tsx": {
+    "minusculo": 3,
+    "solto": 1
+  },
+  "src/components/recrutamento/PipelineCard.tsx": {
+    "minusculo": 15,
+    "solto": 1
+  },
+  "src/components/recrutamento/PipelineColumn.tsx": {
+    "minusculo": 4,
+    "solto": 1
+  },
+  "src/components/recrutamento/RegistrarEventoHistorico.tsx": {
+    "minusculo": 2,
+    "solto": 2
+  },
+  "src/components/recrutamento/TabelaCandidatos.tsx": {
+    "minusculo": 15,
+    "solto": 1
+  },
+  "src/components/recrutamento/VagaCard.tsx": {
+    "minusculo": 13,
+    "solto": 2,
+    "cor-hex": 5
+  },
+  "src/components/recrutamento/vagasGradients.ts": {
+    "cor-hex": 10,
+    "cor-rgb": 50
+  },
+  "src/components/recrutamento/VagasPainel.tsx": {
+    "minusculo": 5
+  },
+  "src/components/relatorios/RelatoriosAnalyticsTab.tsx": {
+    "minusculo": 1
+  },
+  "src/components/RouteErrorBoundary.tsx": {
+    "minusculo": 1
+  },
+  "src/components/seguranca/PolicyAuditPanel.tsx": {
+    "minusculo": 2
+  },
+  "src/components/seguranca/RegressoesRlsPanel.tsx": {
+    "cor-tailwind": 1
+  },
+  "src/components/seguranca/SaudeSistemaPanel.tsx": {
+    "minusculo": 1
+  },
+  "src/components/seguranca/SelosIntegridadePanel.tsx": {
+    "minusculo": 2
+  },
+  "src/components/settings/ConfiguracoesGeraisTab.tsx": {
+    "minusculo": 5
+  },
+  "src/components/settings/GlobalAuditLogTab.tsx": {
+    "minusculo": 5
+  },
+  "src/components/settings/InlineTabs.tsx": {
+    "minusculo": 7
+  },
+  "src/components/settings/IPBlockingTab.tsx": {
+    "minusculo": 1
+  },
+  "src/components/settings/SystemHealthTab.tsx": {
+    "minusculo": 4,
+    "cor-tailwind": 14
+  },
+  "src/components/settings/UserRolesTab.tsx": {
+    "minusculo": 2
+  },
+  "src/components/sst/GerarPgrButton.tsx": {
+    "minusculo": 1
+  },
+  "src/components/sst/SignaturePad.tsx": {
+    "cor-hex": 1
+  },
+  "src/components/sst/SSTEPIsTab.tsx": {
+    "minusculo": 3
+  },
+  "src/components/sst/SSTIncidentesTab.tsx": {
+    "minusculo": 1
+  },
+  "src/components/sst/SSTKPIs.tsx": {
+    "minusculo": 5,
+    "cor-tailwind": 24,
+    "texto-branco": 1
+  },
+  "src/components/sst/SSTNRsTab.tsx": {
+    "minusculo": 4
+  },
+  "src/components/sst/SSTProgramasTab.tsx": {
+    "minusculo": 13
+  },
+  "src/components/sst/SSTRiscosTab.tsx": {
+    "minusculo": 4
+  },
+  "src/components/treinamentos/AgendaSemanal.tsx": {
+    "minusculo": 7,
+    "solto": 2
+  },
+  "src/components/treinamentos/CabecalhoColunaTurma.tsx": {
+    "minusculo": 2,
+    "solto": 1
+  },
+  "src/components/treinamentos/CalendarioTurmasDialog.tsx": {
+    "minusculo": 11,
+    "solto": 2
+  },
+  "src/components/treinamentos/CertificadoCard.tsx": {
+    "minusculo": 11,
+    "solto": 4
+  },
+  "src/components/treinamentos/CertificadoDetalheDialog.tsx": {
+    "minusculo": 15,
+    "solto": 5,
+    "texto-branco": 1
+  },
+  "src/components/treinamentos/CertificadosFiltros.tsx": {
+    "solto": 2
+  },
+  "src/components/treinamentos/CertificadosPainel.tsx": {
+    "minusculo": 2
+  },
+  "src/components/treinamentos/CertificadosSegmentos.tsx": {
+    "minusculo": 2
+  },
+  "src/components/treinamentos/CertificadoStatusBadge.tsx": {
+    "minusculo": 1
+  },
+  "src/components/treinamentos/InscricaoStatusBadge.tsx": {
+    "minusculo": 1
+  },
+  "src/components/treinamentos/InscricoesFiltros.tsx": {
+    "solto": 2
+  },
+  "src/components/treinamentos/InscricoesPainel.tsx": {
+    "minusculo": 16,
+    "solto": 4
+  },
+  "src/components/treinamentos/InscricoesSegmentos.tsx": {
+    "minusculo": 2
+  },
+  "src/components/treinamentos/MaisTurmasCard.tsx": {
+    "solto": 3
+  },
+  "src/components/treinamentos/NovaTurmaDialog.tsx": {
+    "minusculo": 5
+  },
+  "src/components/treinamentos/TrainingCover.tsx": {
+    "minusculo": 3,
+    "cor-rgb": 3,
+    "texto-branco": 4
+  },
+  "src/components/treinamentos/TreinamentoBadges.tsx": {
+    "minusculo": 2
+  },
+  "src/components/treinamentos/TreinamentoCursoCard.tsx": {
+    "minusculo": 14,
+    "solto": 3
+  },
+  "src/components/treinamentos/TreinamentoParticipantes.tsx": {
+    "minusculo": 4
+  },
+  "src/components/treinamentos/TreinamentosCatalogo.tsx": {
+    "minusculo": 2
+  },
+  "src/components/treinamentos/TreinamentosCatalogoFiltros.tsx": {
+    "solto": 2
+  },
+  "src/components/treinamentos/TreinamentosFiltros.tsx": {
+    "solto": 2
+  },
+  "src/components/treinamentos/treinamentosFiltrosComum.tsx": {
+    "minusculo": 1,
+    "solto": 2
+  },
+  "src/components/treinamentos/TreinamentosKpis.tsx": {
+    "minusculo": 3
+  },
+  "src/components/treinamentos/TreinamentosTabela.tsx": {
+    "minusculo": 7,
+    "solto": 4
+  },
+  "src/components/treinamentos/TreinamentosTabsList.tsx": {
+    "solto": 1
+  },
+  "src/components/treinamentos/TrilhaBanner.tsx": {
+    "minusculo": 2,
+    "solto": 1,
+    "texto-branco": 2
+  },
+  "src/components/treinamentos/TrilhaCard.tsx": {
+    "minusculo": 6,
+    "texto-branco": 2
+  },
+  "src/components/treinamentos/TrilhaCursosSection.tsx": {
+    "minusculo": 2,
+    "solto": 2
+  },
+  "src/components/treinamentos/TrilhaDetalheDialog.tsx": {
+    "minusculo": 2,
+    "solto": 4
+  },
+  "src/components/treinamentos/TrilhaSequencia.tsx": {
+    "minusculo": 3,
+    "solto": 1
+  },
+  "src/components/treinamentos/TrilhasFiltros.tsx": {
+    "minusculo": 1,
+    "solto": 3
+  },
+  "src/components/treinamentos/TurmaCard.tsx": {
+    "minusculo": 12,
+    "solto": 1,
+    "texto-branco": 2
+  },
+  "src/components/treinamentos/TurmaDetalheDialog.tsx": {
+    "minusculo": 6,
+    "solto": 2
+  },
+  "src/components/treinamentos/TurmasDoDiaPopover.tsx": {
+    "minusculo": 4
+  },
+  "src/components/treinamentos/TurmasFiltros.tsx": {
+    "solto": 2
+  },
+  "src/components/treinamentos/TurmasPainel.tsx": {
+    "minusculo": 4,
+    "solto": 2
+  },
+  "src/components/turnos/BarraFiltrosEscalas.tsx": {
+    "minusculo": 12,
+    "solto": 1
+  },
+  "src/components/turnos/CabecalhoTurnos.tsx": {
+    "minusculo": 5
+  },
+  "src/components/turnos/CalendarioMensal.tsx": {
+    "minusculo": 4
+  },
+  "src/components/turnos/CalendarioSemanal.tsx": {
+    "minusculo": 15,
+    "solto": 1
+  },
+  "src/components/turnos/ColunaLateralTurnos.tsx": {
+    "minusculo": 7,
+    "solto": 4
+  },
+  "src/components/turnos/DialogoConflitos.tsx": {
+    "minusculo": 4,
+    "solto": 2
+  },
+  "src/components/turnos/DialogoDetalhesEscala.tsx": {
+    "minusculo": 9,
+    "solto": 2
+  },
+  "src/components/turnos/DialogoDiaEscalas.tsx": {
+    "minusculo": 3,
+    "solto": 2
+  },
+  "src/components/turnos/DialogoGerenciarTurnos.tsx": {
+    "minusculo": 12,
+    "solto": 6
+  },
+  "src/components/turnos/DialogoNovaEscala.tsx": {
+    "minusculo": 8,
+    "solto": 1
+  },
+  "src/components/turnos/DialogoProximasEscalas.tsx": {
+    "minusculo": 5,
+    "solto": 2
+  },
+  "src/components/turnos/DialogoTurno.tsx": {
+    "minusculo": 6,
+    "solto": 1,
+    "cor-hex": 1
+  },
+  "src/components/turnos/ListaEscalas.tsx": {
+    "minusculo": 6,
+    "solto": 4
+  },
+  "src/components/turnos/SeletorCor.tsx": {
+    "minusculo": 5,
+    "cor-hex": 21
+  },
+  "src/components/turnos/turnosCores.ts": {
+    "cor-hex": 1
+  },
+  "src/components/turnos/TurnosKpiCards.tsx": {
+    "minusculo": 5
+  },
+  "src/components/ui/calendar.tsx": {
+    "solto": 5
+  },
+  "src/components/ui/cep-input.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/ui/cnpj-input.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/components/ui/command-palette.tsx": {
+    "minusculo": 5
+  },
+  "src/components/ui/date-picker.tsx": {
+    "solto": 1
+  },
+  "src/components/ui/filter-chip.tsx": {
+    "cor-tailwind": 18
+  },
+  "src/components/ui/info-tooltip.tsx": {
+    "cor-tailwind": 3
+  },
+  "src/components/ui/signature/SignatureCanvas.tsx": {
+    "cor-hex": 1
+  },
+  "src/components/ui/status-badge.tsx": {
+    "minusculo": 1
+  },
+  "src/components/ui/toast.tsx": {
+    "cor-tailwind": 3
+  },
+  "src/components/ui/user-profile-menu.tsx": {
+    "minusculo": 1
+  },
+  "src/components/workflows/NodeInspector.tsx": {
+    "minusculo": 1
+  },
+  "src/components/workflows/WorkflowDesigner.tsx": {
+    "minusculo": 1,
+    "fonte-grafico": 5,
+    "cor-hex": 27,
+    "cor-rgb": 9,
+    "texto-branco": 3
+  },
+  "src/hooks/usePDFExport.ts": {
+    "fonte-grafico": 1
+  },
+  "src/lib/bankBrand.ts": {
+    "cor-tailwind": 13,
+    "cor-hex": 1
+  },
+  "src/main.tsx": {
+    "cor-hex": 1,
+    "cor-rgb": 1
+  },
+  "src/pages/AdminCatPage.tsx": {
+    "grande": 1
+  },
+  "src/pages/AdminDiagnosticoMigracaoPage.tsx": {
+    "cor-tailwind": 13
+  },
+  "src/pages/AdminExtintoresPage.tsx": {
+    "grande": 1,
+    "cor-tailwind": 4
+  },
+  "src/pages/AdminIdempotenciaPage.tsx": {
+    "cor-tailwind": 4
+  },
+  "src/pages/AdministracaoPapeisPage.tsx": {
+    "minusculo": 5,
+    "cor-tailwind": 2,
+    "texto-branco": 1
+  },
+  "src/pages/AdminManutencaoObservabilidadePage.tsx": {
+    "minusculo": 3
+  },
+  "src/pages/AdminOperacaoPage.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 1
+  },
+  "src/pages/AdminPontoDivergenciasPage.tsx": {
+    "grande": 1
+  },
+  "src/pages/AdminSecurityPage.tsx": {
+    "cor-tailwind": 3,
+    "texto-branco": 1
+  },
+  "src/pages/AdminSstDashboardPage.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/pages/AdminTelemetriaPage.tsx": {
+    "fonte-grafico": 1
+  },
+  "src/pages/AfastamentosPage.tsx": {
+    "minusculo": 5,
+    "cor-tailwind": 2,
+    "cor-hex": 1,
+    "cor-rgb": 1,
+    "texto-branco": 1
+  },
+  "src/pages/AssinarContratoPage.tsx": {
+    "minusculo": 2,
+    "cor-tailwind": 4
+  },
+  "src/pages/AssistenteIAPage.tsx": {
+    "minusculo": 1
+  },
+  "src/pages/AuditoriaPage.tsx": {
+    "minusculo": 9
+  },
+  "src/pages/AvaliacaoPage.tsx": {
+    "minusculo": 1,
+    "texto-branco": 2
+  },
+  "src/pages/BeneficiosPage.tsx": {
+    "minusculo": 3
+  },
+  "src/pages/CalculadoraRescisaoPage.tsx": {
+    "minusculo": 5,
+    "cor-hex": 1
+  },
+  "src/pages/CargosPage.tsx": {
+    "minusculo": 7
+  },
+  "src/pages/CienciaMedidaPage.tsx": {
+    "minusculo": 1
+  },
+  "src/pages/ColaboradorDetalhesPage.tsx": {
+    "minusculo": 5
+  },
+  "src/pages/ComunicacaoInternaPage.tsx": {
+    "minusculo": 9
+  },
+  "src/pages/ContabilidadePage.tsx": {
+    "cor-tailwind": 2
+  },
+  "src/pages/ContratacaoPage.tsx": {
+    "minusculo": 6,
+    "grande": 1
+  },
+  "src/pages/ContratosGeradosPage.tsx": {
+    "minusculo": 4
+  },
+  "src/pages/DashboardPage.tsx": {
+    "cor-hex": 1
+  },
+  "src/pages/DepartamentosPage.tsx": {
+    "minusculo": 7
+  },
+  "src/pages/DesignSystemPage.tsx": {
+    "minusculo": 2
+  },
+  "src/pages/DesligamentosPage.tsx": {
+    "cor-hex": 1
+  },
+  "src/pages/DocumentosPage.tsx": {
+    "minusculo": 3
+  },
+  "src/pages/EmpresaFormPage.tsx": {
+    "minusculo": 4
+  },
+  "src/pages/ESocialPage.tsx": {
+    "minusculo": 1
+  },
+  "src/pages/FeriasPage.tsx": {
+    "texto-branco": 1
+  },
+  "src/pages/FolhaCompliancePage.tsx": {
+    "cor-tailwind": 7
+  },
+  "src/pages/GeradorDocumentosPage.tsx": {
+    "minusculo": 1
+  },
+  "src/pages/GovernancaDadosPage.tsx": {
+    "cor-tailwind": 2,
+    "texto-branco": 1
+  },
+  "src/pages/HoleritesPage.tsx": {
+    "minusculo": 1,
+    "cor-tailwind": 2,
+    "texto-branco": 1
+  },
+  "src/pages/ImportacaoPage.tsx": {
+    "minusculo": 10
+  },
+  "src/pages/IntegracoesPage.tsx": {
+    "minusculo": 5
+  },
+  "src/pages/LGPDPage.tsx": {
+    "minusculo": 4
+  },
+  "src/pages/LocaisTrabalhoPage.tsx": {
+    "minusculo": 2
+  },
+  "src/pages/LoginPage.tsx": {
+    "cor-tailwind": 1,
+    "cor-hex": 4,
+    "texto-branco": 7
+  },
+  "src/pages/MedidasAnalyticsPage.tsx": {
+    "minusculo": 6
+  },
+  "src/pages/NineBoxPreviewPage.tsx": {
+    "minusculo": 12,
+    "solto": 1
+  },
+  "src/pages/NotFoundPage.tsx": {
+    "grande": 1
+  },
+  "src/pages/OnboardingPage.tsx": {
+    "solto": 1,
+    "cor-tailwind": 4
+  },
+  "src/pages/PesquisasClimaPage.tsx": {
+    "minusculo": 14,
+    "solto": 8
+  },
+  "src/pages/PontoKioskPage.tsx": {
+    "grande": 4,
+    "cor-tailwind": 2
+  },
+  "src/pages/PremiacoesPage.tsx": {
+    "minusculo": 9,
+    "solto": 4,
+    "cor-tailwind": 5
+  },
+  "src/pages/ProvisoesPage.tsx": {
+    "minusculo": 2,
+    "cor-tailwind": 6
+  },
+  "src/pages/RecrutamentoPage.tsx": {
+    "minusculo": 7
+  },
+  "src/pages/SegurancaPage.tsx": {
+    "minusculo": 3
+  },
+  "src/pages/TreinamentosPage.tsx": {
+    "minusculo": 1
+  },
+  "src/pages/VerificarContratoPage.tsx": {
+    "minusculo": 2
+  },
+  "src/pages/WorkflowsPage.tsx": {
+    "minusculo": 10,
+    "texto-branco": 1
+  },
+  "src/services/contratacaoService.ts": {
+    "cor-hex": 17,
+    "cor-rgb": 1
+  },
+  "src/services/exportService.ts": {
+    "fonte-grafico": 5
+  },
+  "src/services/folhaPagamentoService.ts": {
+    "fonte-grafico": 2
+  },
+  "src/utils/afastamentoPDF.ts": {
+    "fonte-grafico": 1
+  },
+  "src/utils/avisoFeriasPDF.ts": {
+    "fonte-grafico": 3
+  },
+  "src/utils/feriasPDF.ts": {
+    "fonte-grafico": 3
+  },
+  "src/utils/rescisaoPDF.ts": {
+    "fonte-grafico": 1
+  }
+}

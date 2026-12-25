@@ -27,6 +27,9 @@ import { join, relative } from 'node:path';
 
 import { arquivoValeParaCatraca, compararComTetos, contarEstilo, descreverFalha } from './estilo-catraca.mjs';
 
+const RAIZ = process.cwd();
+const SRC = join(RAIZ, 'src');
+
 const CAMINHO_TETOS = join(RAIZ, 'scripts/.estilo-baseline.json');
 const ESCREVER_TETOS = process.argv.includes('--write');
 /** Teto usado quando o arquivo de tetos ainda não existe. */
@@ -37,9 +40,6 @@ const carregarTetos = () => {
     return {};
   }
 };
-
-const RAIZ = process.cwd();
-const SRC = join(RAIZ, 'src');
 
 const EXCECOES_FONT_FAMILY = new Set([
   // HTML de e-mail transacional (fora da aplicação; Arial por compatibilidade).
