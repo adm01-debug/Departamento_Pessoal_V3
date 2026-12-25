@@ -22,7 +22,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
               Gestão centralizada e analítica do seu capital humano
             </span>
             <span aria-label="Competência exibida" className="text-caption text-muted-foreground">
-              Competência {format(new Date(), 'MM/yyyy')}
+              Competência {format(new Date(),'MM/yyyy')}
             </span>
           </p>
         </div>

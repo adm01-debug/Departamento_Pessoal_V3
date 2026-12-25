@@ -114,7 +114,7 @@ export function QuickStat({
         <Icon className="h-4 w-4 text-primary-foreground" />
       </div>
       <div>
-        <p className="text-h2 font-display font-bold">
+        <p className="text-data">
           <AnimatedNumber value={value} />
         </p>
         <p className="text-caption text-muted-foreground font-body">{label}</p>

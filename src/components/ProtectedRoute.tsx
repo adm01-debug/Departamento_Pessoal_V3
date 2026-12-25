@@ -213,7 +213,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
           <ShieldCheck className="h-10 w-10 text-primary" />
         </div>
         <div className="space-y-2 max-w-sm">
-          <h2 className="text-h2 font-display text-foreground">Verificação em Dois Fatores</h2>
+          <h2 className="text-h3 font-display text-foreground">Verificação em Dois Fatores</h2>
           <p className="text-body text-muted-foreground">
             Sua conta possui autenticação de dois fatores ativa. Informe o código de 6 dígitos do seu app TOTP para
             continuar.

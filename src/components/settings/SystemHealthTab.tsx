@@ -273,7 +273,7 @@ export function SystemHealthTab() {
               ))}
               <div className="pt-4 mt-2 flex justify-between items-center border-t border-border">
                 <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Total Removido</span>
-                <span className="text-2xl font-display font-black text-primary">{cleanupResult.total_cleaned}</span>
+                <span className="text-2xl font-display font-bold text-primary">{cleanupResult.total_cleaned}</span>
               </div>
             </CardContent>
           </Card>
@@ -293,7 +293,7 @@ export function SystemHealthTab() {
                 {Object.entries(backupResult.counts || {}).map(([table, count]) => (
                   <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border flex flex-col gap-1">
                     <span className="text-[10px] font-bold text-muted-foreground truncate uppercase">{table}</span>
-                    <span className="text-sm font-mono font-bold">{count}</span>
+                    <span className="text-sm text-numeric font-bold">{count}</span>
                   </div>
                 ))}
               </div>
