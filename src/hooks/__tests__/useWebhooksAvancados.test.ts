@@ -25,7 +25,9 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe('useWebhooksAvancados', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns webhooks array', async () => {
     const { result } = renderHook(() => useWebhooksAvancados(), { wrapper });
@@ -42,7 +44,9 @@ describe('useWebhooksAvancados', () => {
 });
 
 describe('useWebhookLogs', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('fetches logs for a given webhookId', async () => {
     const { result } = renderHook(() => useWebhookLogs('w1'), { wrapper });

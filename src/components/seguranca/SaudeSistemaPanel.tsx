@@ -40,7 +40,7 @@ function Indicador({
   tom: 'ok' | 'alerta';
 }) {
   return (
-    <div className="rounded-xl border border-border/30 bg-muted/20 p-4">
+    <div className="rounded-xl border border-border bg-muted/20 p-4">
       <div className="flex items-start justify-between gap-2">
         <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</span>
         <Badge
@@ -67,7 +67,7 @@ export function SaudeSistemaPanel() {
 
   if (isLoading) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="flex justify-center py-12">
           <Spinner />
         </CardContent>
@@ -77,7 +77,7 @@ export function SaudeSistemaPanel() {
 
   if (error || !data) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="py-10 text-center font-body text-sm italic text-muted-foreground">
           Retrato de saúde do sistema disponível apenas para administradores. Isto NÃO significa que esteja tudo em
           ordem.
@@ -89,7 +89,7 @@ export function SaudeSistemaPanel() {
   const saude = avaliarSaude(data, new Date());
 
   return (
-    <Card className="border-border/30">
+    <Card className="">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 font-display text-lg">
           <Activity className="h-5 w-5 text-primary" />

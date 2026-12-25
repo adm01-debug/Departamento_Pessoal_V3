@@ -117,7 +117,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
       <div className="space-y-4 font-body">
         {/* ── Cabeçalho da seção ─────────────────────────────────────────── */}
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <span className="flex w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
             <ListChecks className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
               Conclua as etapas operacionais do processo.
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-border/40 bg-card/60 px-2.5 py-1 font-display text-xs font-semibold tabular-nums text-foreground">
+          <span className="shrink-0 rounded-full border border-border bg-card/60 px-2.5 py-1 font-display text-xs font-semibold tabular-nums text-foreground">
             {`${completed}/${total}`}
           </span>
         </div>
@@ -139,7 +139,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
           tarefa ficam de fora de propósito: ao marcar uma tarefa ela troca de
           grupo (remonta) e a entrada tocaria de novo a cada clique — o que a
           regra de "entrada única por apresentação" proíbe. */}
-        <motion.div {...entradaCard(0)} className="rounded-2xl border border-border/40 bg-card/50 p-3.5">
+        <motion.div {...entradaCard(0)} className="rounded-2xl border border-border bg-card/50 p-3.5">
           <div className="mb-2 flex items-baseline justify-between gap-2">
             <span className="font-display text-xs font-medium text-foreground">Progresso geral</span>
             <span className="text-[10px] text-muted-foreground">
@@ -158,7 +158,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
         </motion.div>
 
         {/* ── Filtros ────────────────────────────────────────────────────── */}
-        <div className="flex items-center gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-border bg-card/40 p-1">
           {filtros.map((f) => {
             const ativo = filtro === f.value;
             return (
@@ -200,7 +200,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
           )}
 
           {!mostrarPendentes && !mostrarConcluidas && (
-            <p className="rounded-xl border border-border/40 bg-card/40 p-4 text-center text-[11px] text-muted-foreground">
+            <p className="rounded-xl border border-border bg-card/40 p-4 text-center text-[11px] text-muted-foreground">
               Nenhuma tarefa neste filtro.
             </p>
           )}
@@ -209,7 +209,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
         {/* ── Ação de fechamento ─────────────────────────────────────────── */}
         <motion.div
           {...entradaCard(3)}
-          className="flex items-center justify-between gap-3 rounded-2xl border border-border/40 bg-card/40 p-3"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card/40 p-3"
         >
           <p className="min-w-0 text-[10px] leading-snug text-muted-foreground">
             {pendentes.length > 0
@@ -267,7 +267,7 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
         'group flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors',
         item.concluida
           ? 'border-success/25 bg-success/5'
-          : 'border-border/40 bg-card/40 hover:border-primary/30 hover:bg-primary/5',
+          : 'border-border bg-card/40 hover:border-primary/30 hover:bg-primary/5',
         readOnly && 'cursor-not-allowed opacity-70'
       )}
     >
@@ -276,7 +276,7 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
           'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors',
           item.concluida
             ? 'border-success bg-success text-success-foreground'
-            : 'border-border/60 text-muted-foreground group-hover:border-primary group-hover:text-primary'
+            : 'border-border text-muted-foreground group-hover:border-primary group-hover:text-primary'
         )}
       >
         {item.concluida ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-2 w-2" />}
@@ -292,7 +292,7 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
           className={cn(
             'mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors',
             item.concluida
-              ? 'border-border/50 text-muted-foreground group-hover:border-warning/40 group-hover:text-warning'
+              ? 'border-border text-muted-foreground group-hover:border-warning/40 group-hover:text-warning'
               : 'border-primary/30 text-primary group-hover:bg-primary/15'
           )}
         >
