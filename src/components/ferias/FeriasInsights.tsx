@@ -93,7 +93,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
   };
 
   return (
-    <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5 h-full">
+    <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5">
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
         <CardTitle className="text-xs font-display font-bold flex items-center justify-between text-primary uppercase tracking-widest">
           <div className="flex items-center gap-2">
@@ -111,23 +111,24 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
             <p className="text-xs text-muted-foreground font-body">Inicie a gestão para gerar novos insights.</p>
           </div>
         ) : (
-          insights.map((insight, i) => (
-            <motion.div
-              key={insight.title}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className={`flex flex-col gap-3 p-4 rounded-xl ${insight.bgColor} border ${insight.borderColor} hover:shadow-md transition-all group`}
-            >
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-background shadow-xs shrink-0">
-                  <insight.icon className={`h-4 w-4 ${insight.color}`} />
+          <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+            {insights.map((insight, i) => (
+              <motion.div
+                key={insight.title}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className={`flex flex-col gap-3 p-4 rounded-xl ${insight.bgColor} border ${insight.borderColor} hover:shadow-md transition-all group`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-background shadow-xs shrink-0">
+                    <insight.icon className={`h-4 w-4 ${insight.color}`} />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className={`text-sm font-bold font-display ${insight.color}`}>{insight.title}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed font-body">{insight.description}</p>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <h4 className={`text-sm font-bold font-display ${insight.color}`}>{insight.title}</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-body">{insight.description}</p>
-                </div>
-              </div>
 
               <div className="bg-background/40 rounded-lg p-3 space-y-2 border border-current/5">
                 <div className="flex items-center gap-1.5">
@@ -144,12 +145,12 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     variant="outline"
                     className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
                   >
-                    KPI Base:{' '}
-                    {insight.type === 'critical'
-                      ? 'Taxa de Vencimento'
-                      : insight.type === 'warning'
-                        ? 'SLA de Aprovação'
-                        : 'Adesão ao Abono'}
+                    KPI Base:{''}
+                    {insight.type ==='critical'
+                      ?'Taxa de Vencimento'
+                      : insight.type ==='warning'
+                        ?'SLA de Aprovação'
+                        :'Adesão ao Abono'}
                   </Badge>
                   <Badge
                     variant="outline"

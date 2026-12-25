@@ -439,7 +439,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "mb-8" src/components/ferias/FeriasKPIs.tsx` e `rg -n "lg:grid-cols-4 gap-6 mb-8" src/pages/FeriasPage.tsx` retornam 0 linhas (hoje 1 em cada). Em 1366x768 a barra de abas começa em y até 400, o vão entre indicadores e abas é de 24 px e a aba Solicitações mostra pelo menos 2 linhas inteiras sem rolar. Em 1920 não há faixa vazia ao lado dos indicadores. Nas 5 abas o cartão de Insights aparece abaixo do conteúdo e ocupa a largura toda. `npx vitest run src/components/__tests__/FeriasKPIs.test.tsx src/components/__tests__/FeriasInsights.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E021 — Impedir que as abas do Plano de Cargos cubram o conteúdo no celular
 
