@@ -99419,9 +99419,13 @@
             {
               "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.notificar_backup_parado"
@@ -111884,9 +111888,17 @@
             {
               "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.verify.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
+              "hits": 9
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -111923,9 +111935,17 @@
             {
               "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.verify.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
+              "hits": 9
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -112009,9 +112029,13 @@
             {
               "file": "supabase/migrations/20261114000100_notificar_ferias_d5_ignora_usuarios_apagados.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
