@@ -16,8 +16,8 @@ describe('ColaboradorDetalhesPage — abas do dossiê', () => {
   const fonte = readFileSync('src/pages/ColaboradorDetalhesPage.tsx', 'utf8');
 
   it('usa o indicador deslizante compartilhado, não TabsList cru', () => {
-    expect(fonte).toContain("from '@/components/ui/animated-tabs'");
-    expect(fonte).toContain('<AnimatedTabsList');
+    expect(fonte).toContain("from '@/components/colaboradores/AnimatedDossieTabs'");
+    expect(fonte).toContain('<AnimatedDossieTabsList');
     // a faixa MESTRA não pode mais ser TabsList cru
     expect(fonte).not.toContain(
       '<TabsList className="bg-muted/50 rounded-xl p-1 border border-border w-full justify-start overflow-x-auto no-scrollbar">'
@@ -25,7 +25,7 @@ describe('ColaboradorDetalhesPage — abas do dossiê', () => {
   });
 
   it('mantém as 9 abas do dossiê, com os mesmos valores', () => {
-    const valores = [...fonte.matchAll(/<AnimatedTabsTrigger value="([^"]+)"/g)].map((m) => m[1]);
+    const valores = [...fonte.matchAll(/<AnimatedDossieTabsTrigger value="([^"]+)"/g)].map((m) => m[1]);
     expect(valores).toEqual([
       'geral',
       'pessoal',
