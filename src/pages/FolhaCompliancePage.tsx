@@ -152,7 +152,6 @@ export default function FolhaCompliancePage() {
       description="Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256."
       icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
     >
-
       <div className="mb-6">
         <MetricasFolhaDashboard />
       </div>

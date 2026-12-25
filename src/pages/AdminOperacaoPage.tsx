@@ -193,7 +193,6 @@ export default function AdminOperacaoPage() {
         </Button>
       }
     >
-
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>

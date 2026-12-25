@@ -428,7 +428,10 @@ export default function FaltasPage() {
               <TableBody>
                 {filtered.map((f) => (
                   <TableRow key={f.id} className="hover:bg-accent/30 transition-colors">
-                    <TableCell className="font-body font-medium max-w-[160px] truncate" title={f.colaborador?.nome_completo}>
+                    <TableCell
+                      className="font-body font-medium max-w-[160px] truncate"
+                      title={f.colaborador?.nome_completo}
+                    >
                       {f.colaborador?.nome_completo || '—'}
                     </TableCell>
                     <TableCell className="font-body text-sm whitespace-nowrap tabular-nums">

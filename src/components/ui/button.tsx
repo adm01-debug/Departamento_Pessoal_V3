@@ -23,7 +23,7 @@ const buttonVariants = cva(
         'gradient-xp':
           'bg-gradient-to-r from-primary/80 to-primary text-xp-foreground shadow-glow-xp hover:shadow-glow hover:scale-[1.01] active:scale-[0.99] focus-visible:ring-primary-foreground',
         'gradient-success':
-          'bg-gradient-to-r from-primary to-primary-glow text-success-foreground shadow-glow-success hover:shadow-glow hover:scale-[1.01] active:scale-[0.99] focus-visible:ring-primary-foreground',
+          'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-success hover:shadow-glow hover:scale-[1.01] active:scale-[0.99] focus-visible:ring-primary-foreground',
         glass: 'glass hover:bg-card/80 text-foreground',
       },
       size: {
