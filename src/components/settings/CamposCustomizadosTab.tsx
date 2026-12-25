@@ -173,14 +173,14 @@ export function CamposCustomizadosTab() {
             }}
           >
             <DialogTrigger asChild>
-              <Button size="sm" className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+              <Button size="sm" className="rounded-xl font-body">
                 <Plus className="h-4 w-4 mr-1" />
                 Novo Campo
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">{editId ? 'Editar Campo' : 'Novo Campo Customizado'}</DialogTitle>
+                <DialogTitle>{editId ? 'Editar Campo' : 'Novo Campo Customizado'}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -256,7 +256,7 @@ export function CamposCustomizadosTab() {
                   />
                 </div>
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                   onClick={() => salvar.mutate()}
                   disabled={!form.nome || salvar.isPending}
                 >
@@ -300,7 +300,7 @@ export function CamposCustomizadosTab() {
                       {c.obrigatorio ? (
                         <CheckCircle className="h-4 w-4 text-success" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-muted-foreground/40" />
+                        <XCircle className="h-4 w-4 text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell>

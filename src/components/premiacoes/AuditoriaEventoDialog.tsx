@@ -94,7 +94,7 @@ export function AuditoriaEventoDialog({
             </Badge>
             <span className="text-[10px] text-muted-foreground">{formatDateTime(evento.dataIso)}</span>
           </div>
-          <DialogTitle className="text-base">{evento.titulo}</DialogTitle>
+          <DialogTitle>{evento.titulo}</DialogTitle>
           <DialogDescription className="text-[11px] leading-relaxed">{evento.descricao}</DialogDescription>
         </DialogHeader>
       </motion.div>

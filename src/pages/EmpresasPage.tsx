@@ -112,7 +112,7 @@ export default function EmpresasPage() {
                   <Building2 className="h-5 w-5 text-primary-foreground" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <CardTitle className="text-base font-display truncate">
+                  <CardTitle className="text-heading font-display truncate">
                     {empresa.nome_fantasia || empresa.razao_social}
                   </CardTitle>
                   <p className="text-sm text-muted-foreground font-body">{empresa.cnpj || 'CNPJ não informado'}</p>

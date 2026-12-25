@@ -228,7 +228,7 @@ export default function RubricasPage() {
         icon={<Hash className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select
               value={filtroTipo}
               onValueChange={(v) => {
@@ -257,14 +257,14 @@ export default function RubricasPage() {
               }}
             >
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Nova Rubrica
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className="max-w-lg">
                 <DialogHeader>
-                  <DialogTitle className="font-display">{editId ? 'Editar Rubrica' : 'Nova Rubrica'}</DialogTitle>
+                  <DialogTitle>{editId ? 'Editar Rubrica' : 'Nova Rubrica'}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-3">
@@ -368,7 +368,7 @@ export default function RubricasPage() {
                     </div>
                   )}
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                    className="w-full rounded-xl "
                     onClick={() => salvar.mutate()}
                     disabled={!form.codigo || !form.descricao || salvar.isPending}
                   >
@@ -401,13 +401,13 @@ export default function RubricasPage() {
             >
               <Card className="rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
-                <CardContent className="p-3 flex items-center gap-3">
+                <CardContent className="flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
                   <div>
                     <p className="text-lg font-bold font-display">{value}</p>
-                    <p className="text-[10px] text-muted-foreground font-body">{label}</p>
+                    <p className="text-caption text-muted-foreground font-body">{label}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -454,7 +454,7 @@ export default function RubricasPage() {
                       transition={{ delay: i * 0.02 }}
                       className="hover:bg-accent/30 transition-colors border-b border-border"
                     >
-                      <TableCell className="font-mono font-bold text-sm">{r.codigo}</TableCell>
+                      <TableCell className="font-mono font-semibold text-sm">{r.codigo}</TableCell>
                       <TableCell className="font-body font-medium">{r.descricao}</TableCell>
                       <TableCell>
                         <Badge className={cn('font-body text-xs', tc.color)}>
@@ -466,25 +466,25 @@ export default function RubricasPage() {
                         {r.incide_inss ? (
                           <CheckCircle className="h-4 w-4 text-success mx-auto" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-muted-foreground/30 mx-auto" />
+                          <XCircle className="h-4 w-4 text-muted-foreground mx-auto" />
                         )}
                       </TableCell>
                       <TableCell className="text-center">
                         {r.incide_irrf ? (
                           <CheckCircle className="h-4 w-4 text-success mx-auto" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-muted-foreground/30 mx-auto" />
+                          <XCircle className="h-4 w-4 text-muted-foreground mx-auto" />
                         )}
                       </TableCell>
                       <TableCell className="text-center">
                         {r.incide_fgts ? (
                           <CheckCircle className="h-4 w-4 text-success mx-auto" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-muted-foreground/30 mx-auto" />
+                          <XCircle className="h-4 w-4 text-muted-foreground mx-auto" />
                         )}
                       </TableCell>
                       <TableCell className="text-center">
-                        {r.automatico ? <Badge className="bg-info/15 text-info border-0 text-[9px]">Auto</Badge> : '—'}
+                        {r.automatico ? <Badge className="bg-info/15 text-info border-0 text-badge">Auto</Badge> : '—'}
                       </TableCell>
                       <TableCell className="text-center">
                         <Switch

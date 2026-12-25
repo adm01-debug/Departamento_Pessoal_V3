@@ -85,6 +85,7 @@ export default function NotificacoesPage() {
     gerarNotificacoesAutomaticas,
     isGerando,
     limparAntigas,
+    limpandoAntigas,
   } = useNotificacoes();
 
   // Realtime subscription for instant notifications
@@ -204,7 +205,7 @@ export default function NotificacoesPage() {
         icon={<Bell className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary/60 to-primary/90"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -215,10 +216,19 @@ export default function NotificacoesPage() {
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">
-              <Trash2 className="h-4 w-4 mr-1" />
-              Limpar Antigas
-            </Button>
+            <ConfirmDialog
+              trigger={
+                <Button variant="outline" size="sm" className="rounded-xl font-body">
+                  <Trash2 className="h-4 w-4 mr-1" />
+                  Limpar Antigas
+                </Button>
+              }
+              titulo="Apagar as notificações lidas com mais de 30 dias?"
+              descricao="Elas saem da lista e não podem ser recuperadas."
+              textoConfirmar="Apagar"
+              onConfirm={() => limparAntigas()}
+              pendente={limpandoAntigas}
+            />
             {naoLidas > 0 && (
               <Button
                 variant="outline"
@@ -352,14 +362,14 @@ export default function NotificacoesPage() {
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
                                 <p className="font-body font-medium text-sm">{n.titulo}</p>
-                                <Badge variant="outline" className="text-[10px]">
+                                <Badge variant="outline" className="text-badge">
                                   {tipoLabels[n.tipo] || n.tipo}
                                 </Badge>
                               </div>
                               {n.mensagem && (
                                 <p className="text-muted-foreground font-body text-xs mt-0.5">{n.mensagem}</p>
                               )}
-                              <p className="text-muted-foreground/60 font-body text-[11px] mt-1">
+                              <p className="text-muted-foreground/60 font-body text-caption mt-1">
                                 {new Date(n.created_at).toLocaleString('pt-BR')}
                               </p>
                             </div>
@@ -391,7 +401,7 @@ export default function NotificacoesPage() {
                                 titulo="Excluir esta notificação?"
                                 descricao="Sai da lista e não pode ser recuperada. Sem volta."
                                 onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
-                                pendente={excluirNotificacao.isPending}
+                                pendente={excluirNotificacao.isPending && excluirNotificacao.variables === n.id}
                               />
                             </div>
                           </CardContent>

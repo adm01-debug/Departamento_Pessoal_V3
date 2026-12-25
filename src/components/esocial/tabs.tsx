@@ -38,6 +38,7 @@ import {
 import { cn } from '@/lib/utils';
 import { formatDate, formatDateTime } from '@/utils/format';
 import { toast } from 'sonner';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ESocialEventViewer } from '@/components/esocial/ESocialEventViewer';
 import type { ESocialEvento, ESocialConfig } from '@/services/esocialService';
 
@@ -111,20 +112,20 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                               Ver Detalhes
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+                          <DialogContent size="lg" className="max-h-[80vh] overflow-y-auto">
                             <DialogHeader>
                               <DialogTitle>Detalhes da Transmissão</DialogTitle>
                             </DialogHeader>
                             <div className="space-y-6 pt-4">
                               <div>
                                 <h4 className="text-sm font-bold mb-2">Request XML (Envio)</h4>
-                                <pre className="p-3 bg-muted rounded-lg text-[10px] overflow-x-auto border">
+                                <pre className="p-3 bg-muted rounded-lg text-caption overflow-x-auto border">
                                   {log.request_xml}
                                 </pre>
                               </div>
                               <div>
                                 <h4 className="text-sm font-bold mb-2">Response XML (Retorno Governo)</h4>
-                                <pre className="p-3 bg-muted rounded-lg text-[10px] overflow-x-auto border">
+                                <pre className="p-3 bg-muted rounded-lg text-caption overflow-x-auto border">
                                   {log.response_xml}
                                 </pre>
                               </div>
@@ -169,7 +170,7 @@ export interface ESocialConfigTabProps {
   adicionarCertificado: (payload: AdicionarCertificadoPayload) => void;
   /** esocial-fi-0002: feedback de envio e acao de remover certificado. */
   enviandoCertificado?: boolean;
-  excluirCertificado?: (payload: { id: string }) => void;
+  excluirCertificado?: (payload: { id: string }) => void | Promise<void>;
   excluindoCertificado?: boolean;
 }
 
@@ -194,7 +195,7 @@ export function ESocialConfigTab({
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <Card className="border rounded-2xl overflow-hidden">
         <CardHeader>
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Key className="h-5 w-5 text-primary" /> Certificado Digital (A1)
           </CardTitle>
           <CardDescription>Gestão de certificados ICP-Brasil para assinatura</CardDescription>
@@ -224,7 +225,7 @@ export function ESocialConfigTab({
                   </div>
                   <div>
                     <p className="font-bold text-sm">{c.subject}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase">Expira em: {formatDate(c.valid_to)}</p>
+                    <p className="text-overline text-muted-foreground">Expira em: {formatDate(c.valid_to)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -251,8 +252,8 @@ export function ESocialConfigTab({
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label={`Remover certificado ${c.subject ?? ''}`}
-                      className="w-7 rounded-lg text-muted-foreground hover:text-destructive"
+                      aria-label={`Remover certificado ${c.subject ??''}`}
+                      className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
                       disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
                       onClick={() => excluirCertificado({ id: c.id })}
                     >
@@ -317,11 +318,7 @@ export function ESocialConfigTab({
                   <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
                 <p className="text-xs text-muted-foreground">Emissor e validade são lidos direto do arquivo enviado.</p>
-                <Button
-                  type="submit"
-                  disabled={Boolean(enviandoCertificado)}
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
-                >
+                <Button type="submit" disabled={Boolean(enviandoCertificado)} className="w-full rounded-xl ">
                   {enviandoCertificado && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   {enviandoCertificado ? 'Enviando certificado…' : 'Salvar Certificado'}
                 </Button>
@@ -333,7 +330,7 @@ export function ESocialConfigTab({
 
       <Card className="border rounded-2xl overflow-hidden">
         <CardHeader>
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" /> Ambiente de Transmissão
           </CardTitle>
           <CardDescription>Defina para onde os eventos serão enviados</CardDescription>
@@ -432,9 +429,7 @@ export function ESocialEventDetailsDialog({
               <FileCheck className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <DialogTitle className="font-display text-xl">
-                {selectedEvento?.tipo_evento} - Detalhes da Transmissão
-              </DialogTitle>
+              <DialogTitle>{selectedEvento?.tipo_evento} - Detalhes da Transmissão</DialogTitle>
               <DialogDescription className="font-body">Histórico de envio e retorno do eSocial</DialogDescription>
             </div>
           </div>
@@ -444,7 +439,7 @@ export function ESocialEventDetailsDialog({
           <div className="grid grid-cols-2 gap-4 mb-6">
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Status</span>
+                <span className="text-overline text-muted-foreground">Status</span>
                 <StatusBadge
                   status={selectedEvento?.status || 'pendente'}
                   variant={statusVariant(selectedEvento?.status || 'pendente')}
@@ -453,9 +448,7 @@ export function ESocialEventDetailsDialog({
             </Card>
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  Data de Envio
-                </span>
+                <span className="text-overline text-muted-foreground">Data de Envio</span>
                 <span className="text-sm font-medium">
                   {formatDate(selectedEvento?.data_envio || selectedEvento?.created_at)}
                 </span>
@@ -463,17 +456,13 @@ export function ESocialEventDetailsDialog({
             </Card>
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  Recibo / Protocolo
-                </span>
+                <span className="text-overline text-muted-foreground">Recibo / Protocolo</span>
                 <span className="text-sm font-mono">{selectedEvento?.protocolo || 'Aguardando transmissão'}</span>
               </CardContent>
             </Card>
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  Ambiente
-                </span>
+                <span className="text-overline text-muted-foreground">Ambiente</span>
                 <Badge variant="outline" className="w-fit flex gap-1 items-center">
                   <Globe className="h-3 w-3" /> Produção
                 </Badge>
@@ -483,9 +472,7 @@ export function ESocialEventDetailsDialog({
 
           <div className="space-y-4">
             <div className="p-4 bg-background rounded-xl border shadow-xs">
-              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 font-medium">
-                Conteúdo Estruturado
-              </div>
+              <div className="text-overline text-muted-foreground mb-3 font-medium">Conteúdo Estruturado</div>
               <ESocialEventViewer
                 tipo={selectedEvento?.tipo_evento ?? ''}
                 dados={(selectedEvento?.dados || {}) as Record<string, unknown>}
@@ -502,11 +489,9 @@ export function ESocialEventDetailsDialog({
             )}
 
             <div>
-              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 font-medium">
-                Dados do Evento (JSON)
-              </div>
+              <div className="text-overline text-muted-foreground mb-1.5 font-medium">Dados do Evento (JSON)</div>
               <div className="relative group/json">
-                <pre className="text-[10px] p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
+                <pre className="text-caption p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
                 <Button
@@ -527,14 +512,12 @@ export function ESocialEventDetailsDialog({
             {selectedEvento?.xml && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-center justify-between mb-1.5">
-                  <div className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium">
-                    Conteúdo XML Assinado
-                  </div>
-                  <Badge variant="outline" className="text-[9px] h-4 gap-1 border-primary/20 bg-primary/5 text-primary">
+                  <div className="text-overline text-muted-foreground font-medium">Conteúdo XML Assinado</div>
+                  <Badge variant="outline" className="text-badge gap-1 border-primary/20 bg-primary/5 text-primary">
                     <ShieldCheck className="h-2.5 w-2.5" /> SHA-256 Assinado
                   </Badge>
                 </div>
-                <pre className="text-[10px] p-4 bg-primary/5 rounded-xl border border-primary/10 font-mono max-h-[300px] overflow-auto text-primary/80">
+                <pre className="text-caption p-4 bg-primary/5 rounded-xl border border-primary/10 font-mono max-h-[300px] overflow-auto text-primary/80">
                   {selectedEvento.xml}
                 </pre>
               </div>

@@ -196,25 +196,17 @@ export default function SegurancaPage() {
                 </Badge>
               ) : null}
             </TabsTrigger>
-            <TabsTrigger value="logins" className="rounded-lg py-2">
-              Tentativas de Login
-            </TabsTrigger>
-            <TabsTrigger value="firewall" className="rounded-lg py-2">
-              Firewall (IPs)
-            </TabsTrigger>
-            <TabsTrigger value="geo" className="rounded-lg py-2">
-              Geo-Firewall
-            </TabsTrigger>
-            <TabsTrigger value="policies" className="rounded-lg py-2">
-              Políticas RLS e Selos
-            </TabsTrigger>
+            <TabsTrigger value="logins">Tentativas de Login</TabsTrigger>
+            <TabsTrigger value="firewall">Firewall (IPs)</TabsTrigger>
+            <TabsTrigger value="geo">Geo-Firewall</TabsTrigger>
+            <TabsTrigger value="policies">Políticas RLS e Selos</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-destructive" />
                     Alertas Recentes
                   </CardTitle>
@@ -263,7 +255,7 @@ export default function SegurancaPage() {
                   dispositivos sem precisar trocar a senha. */}
               <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <LogOut className="h-5 w-5 text-primary" />
                     Sessões em outros dispositivos
                   </CardTitle>
@@ -319,7 +311,7 @@ export default function SegurancaPage() {
 
               <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <History className="h-5 w-5 text-primary" />
                     Atividade de Login (IPs)
                   </CardTitle>
@@ -531,7 +523,7 @@ export default function SegurancaPage() {
                   ) : (
                     blockedIps?.map((ip) => (
                       <TableRow key={ip.id}>
-                        <TableCell className="font-mono text-sm font-bold">{ip.ip_address}</TableCell>
+                        <TableCell className="font-mono text-sm font-semibold">{ip.ip_address}</TableCell>
                         <TableCell className="text-sm">{ip.reason}</TableCell>
                         <TableCell className="text-xs">{format(new Date(ip.blocked_at), 'dd/MM HH:mm')}</TableCell>
                         <TableCell className="text-xs">

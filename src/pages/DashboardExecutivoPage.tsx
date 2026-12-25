@@ -279,7 +279,7 @@ export default function DashboardExecutivoPage() {
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select value={periodo} onValueChange={setPeriodo}>
               <SelectTrigger className="w-[140px] rounded-xl">
                 <SelectValue />
@@ -329,9 +329,9 @@ export default function DashboardExecutivoPage() {
                     </div>
                     <p className="text-data">{formatValue(kpi.value, kpi.format)}</p>
                     <div className="flex items-center justify-between">
-                      <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
+                      <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                       {kpi.delta !== undefined && (
-                        <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-[9px] px-1.5">
+                        <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-badge px-1.5">
                           {kpi.delta >= 0 ? (
                             <ArrowUpRight className="h-3 w-3" />
                           ) : (
@@ -383,7 +383,7 @@ export default function DashboardExecutivoPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <Card className="border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
+                    <CardTitle className="text-heading font-display">Admissões vs Desligamentos</CardTitle>
                   </CardHeader>
                   <CardContent>
                     {isLoading ? (
@@ -428,7 +428,7 @@ export default function DashboardExecutivoPage() {
 
                 <Card className="border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Turnover Mensal (%)</CardTitle>
+                    <CardTitle className="text-heading font-display">Turnover Mensal (%)</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -468,7 +468,7 @@ export default function DashboardExecutivoPage() {
             <TabsContent value="custos">
               <Card className="border rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display">Evolução de Custos com Pessoal</CardTitle>
+                  <CardTitle className="text-heading font-display">Evolução de Custos com Pessoal</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ResponsiveContainer width="100%" height={350}>
@@ -542,7 +542,7 @@ export default function DashboardExecutivoPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <Card className="border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Distribuição por Departamento</CardTitle>
+                    <CardTitle className="text-heading font-display">Distribuição por Departamento</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -568,7 +568,7 @@ export default function DashboardExecutivoPage() {
 
                 <Card className="border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
+                    <CardTitle className="text-heading font-display">Headcount por Departamento</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -596,7 +596,7 @@ export default function DashboardExecutivoPage() {
                 {/* Personnel Cost Projection */}
                 <Card className="border rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-primary" /> Projeção de Fluxo de Caixa (Pessoal)
                     </CardTitle>
                   </CardHeader>
@@ -637,7 +637,7 @@ export default function DashboardExecutivoPage() {
                     </div>
                     <div className="mt-4 p-3 bg-info/5 rounded-xl border border-info/10 flex items-start gap-2">
                       <AlertTriangle className="h-4 w-4 text-info mt-0.5" />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-caption text-muted-foreground leading-tight">
                         A projeção considera a média das últimas folhas, provisões de férias/13º acumuladas e encargos
                         patronais (27,8%). Não considera admissões futuras não planejadas.
                       </p>
@@ -648,7 +648,7 @@ export default function DashboardExecutivoPage() {
                 {/* Budget vs Actual */}
                 <Card className="border rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Landmark className="h-4 w-4 text-warning" /> Aderência Orçamentária por Depto.
                     </CardTitle>
                   </CardHeader>
@@ -702,7 +702,7 @@ export default function DashboardExecutivoPage() {
                       </ResponsiveContainer>
                     </div>
                     {!strategic?.budgets?.length && (
-                      <p className="mt-2 text-[10px] text-muted-foreground">
+                      <p className="mt-2 text-caption text-muted-foreground">
                         Sem orçamento cadastrado para {new Date().getFullYear()}.
                       </p>
                     )}
@@ -715,11 +715,11 @@ export default function DashboardExecutivoPage() {
                       `0,15 s + índice × 0,1 s` (`ui/progressMotion.ts`). */}
                     <div className="mt-4 space-y-2">
                       {amplitudeLideranca.length === 0 ? (
-                        <p className="text-[10px] text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
+                        <p className="text-caption text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
                       ) : (
                         amplitudeLideranca.map((faixa, i) => (
                           <div key={faixa.nome} className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                            <div className="flex items-center justify-between text-caption text-muted-foreground">
                               <span className="truncate">{faixa.nome}</span>
                               <span className="tabular-nums">
                                 {faixa.liderados} liderado{faixa.liderados === 1 ? '' : 's'}
@@ -745,15 +745,15 @@ export default function DashboardExecutivoPage() {
                       <div className="flex gap-4">
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-success" />
-                          <span className="text-[10px] text-muted-foreground">Em conformidade</span>
+                          <span className="text-caption text-muted-foreground">Em conformidade</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-destructive" />
-                          <span className="text-[10px] text-muted-foreground">Excesso orçamentário</span>
+                          <span className="text-caption text-muted-foreground">Excesso orçamentário</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-warning" />
-                          <span className="text-[10px] text-muted-foreground">Sem orçamento</span>
+                          <span className="text-caption text-muted-foreground">Sem orçamento</span>
                         </div>
                       </div>
                     </div>
@@ -798,7 +798,7 @@ export default function DashboardExecutivoPage() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <Card className="lg:col-span-2 border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Clock className="h-4 w-4" /> Timeline de Auditoria (Real-time)
                     </CardTitle>
                   </CardHeader>
@@ -808,7 +808,7 @@ export default function DashboardExecutivoPage() {
                 </Card>
                 <Card className="border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Ações Rápidas</CardTitle>
+                    <CardTitle className="text-heading font-display">Ações Rápidas</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
                     <Button

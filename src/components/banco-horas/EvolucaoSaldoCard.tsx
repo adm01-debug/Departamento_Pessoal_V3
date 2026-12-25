@@ -76,10 +76,10 @@ function TooltipEvolucaoSaldo({ active, payload }: { active?: boolean; payload?:
         CLASSE_ENTRADA_TOOLTIP
       )}
     >
-      <p className="font-body text-[10px] font-medium leading-none text-muted-foreground">{dataLonga(ponto.data)}</p>
+      <p className="font-body text-caption font-medium leading-none text-muted-foreground">{dataLonga(ponto.data)}</p>
       <div className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap">
         <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-        <span className="font-body text-[10px] leading-none text-muted-foreground">Saldo acumulado</span>
+        <span className="font-body text-caption leading-none text-muted-foreground">Saldo acumulado</span>
         <span className="font-display text-[12px] font-semibold leading-none tabular-nums text-foreground">
           {formatarHorasBanco(ponto.saldo)}
         </span>
@@ -89,8 +89,8 @@ function TooltipEvolucaoSaldo({ active, payload }: { active?: boolean; payload?:
           aria-hidden="true"
           className={cn('h-1.5 w-1.5 shrink-0 rounded-full', ponto.variacao < 0 ? 'bg-destructive' : 'bg-success')}
         />
-        <span className="font-body text-[10px] leading-none text-muted-foreground">Variação do dia</span>
-        <span className="font-display text-[10px] font-medium leading-none tabular-nums text-foreground">
+        <span className="font-body text-caption leading-none text-muted-foreground">Variação do dia</span>
+        <span className="font-display text-body text-numeric font-medium leading-none tabular-nums text-foreground">
           {formatarHorasBanco(ponto.variacao)}
         </span>
       </div>
@@ -127,7 +127,7 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
       aoConcluirEntrada={aoConcluirEntrada}
       acessorio={
         serie.length > 0 ? (
-          <p className="text-[11px] font-medium tabular-nums text-muted-foreground">
+          <p className="text-body text-numeric font-medium tabular-nums text-muted-foreground">
             {serie.length === 1 ? '1 dia' : `${serie.length} dias`}
           </p>
         ) : undefined

@@ -306,7 +306,7 @@ export function PontoClockRegister({
             {offlineQueueSize > 0 && (
               <Badge
                 variant="outline"
-                className="ml-auto text-[10px] bg-warning/10 text-warning border-warning/20 animate-pulse"
+                className="ml-auto text-caption bg-warning/10 text-warning border-warning/20 animate-pulse"
               >
                 <WifiOff className="h-3 w-3 mr-1" /> {offlineQueueSize} pendentes
               </Badge>
@@ -327,7 +327,7 @@ export function PontoClockRegister({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+          <div className="text-data font-display font-bold text-center mb-4 tabular-nums">
             {time.toLocaleTimeString('pt-BR')}
           </div>
           <p className="text-center text-sm text-muted-foreground font-body mb-4">
@@ -399,9 +399,7 @@ export function PontoClockRegister({
                   <Card className="bg-background/90 backdrop-blur-md border-primary/30 p-4 shadow-2xl flex flex-col items-center gap-2">
                     <Sparkles className="h-8 w-8 text-primary animate-bounce" />
                     <p className="font-display font-bold text-primary">Ponto Confirmado!</p>
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">
-                      +50 XP • Assiduidade
-                    </p>
+                    <p className="text-overline text-muted-foreground">+50 XP • Assiduidade</p>
                   </Card>
                 </div>
               </motion.div>
@@ -415,13 +413,13 @@ export function PontoClockRegister({
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </div>
                 <div>
-                  <p className="text-[9px] uppercase font-bold text-muted-foreground">Último Registro</p>
+                  <p className="text-overline text-muted-foreground">Último Registro</p>
                   <p className="text-xs font-bold capitalize">
                     {ultimoRegistro.tipo.replace(/_/g, ' ')} às {ultimoRegistro.hora}
                   </p>
                 </div>
               </div>
-              <Badge variant="outline" className="text-[8px] bg-background">
+              <Badge variant="outline" className="text-badge bg-background">
                 HOJE
               </Badge>
             </div>
@@ -443,7 +441,7 @@ export function PontoClockRegister({
       </Card>
 
       <Dialog open={showFaceScan} onOpenChange={setShowFaceScan}>
-        <DialogContent className="sm:max-w-md bg-slate-900 border-slate-800 text-white">
+        <DialogContent size="sm" className="bg-slate-900 border-slate-800 text-white">
           <DialogHeader>
             <DialogTitle className="text-center flex items-center justify-center gap-2 text-primary-glow">
               <Scan className="h-5 w-5" /> Autenticação Biométrica Facial
@@ -494,7 +492,7 @@ export function PontoClockRegister({
                     ? '⚠️ Ponto registrado — foto em conferência pelo RH'
                     : '✅ Ponto Registrado!'}
               </p>
-              <div className="flex items-center gap-2 justify-center text-[10px] text-slate-400">
+              <div className="flex items-center gap-2 justify-center text-caption text-slate-400">
                 <ShieldCheck className="h-3 w-3" />
                 <span>Protocolo de Segurança MTP 671 Ativo</span>
               </div>

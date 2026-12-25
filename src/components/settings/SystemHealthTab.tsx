@@ -157,7 +157,7 @@ export function SystemHealthTab() {
               <Zap className="h-5 w-5" />
             </div>
             <div>
-              <CardTitle className="font-display text-xl">Console de Manutenção</CardTitle>
+              <CardTitle className="text-heading font-display">Console de Manutenção</CardTitle>
               <CardDescription className="font-body text-sm">
                 Ações manuais para diagnóstico e otimização do sistema
               </CardDescription>
@@ -273,7 +273,7 @@ export function SystemHealthTab() {
               ))}
               <div className="pt-4 mt-2 flex justify-between items-center border-t border-border">
                 <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Total Removido</span>
-                <span className="text-2xl font-display font-black text-primary">{cleanupResult.total_cleaned}</span>
+                <span className="text-2xl font-display font-bold text-primary">{cleanupResult.total_cleaned}</span>
               </div>
             </CardContent>
           </Card>
@@ -293,7 +293,7 @@ export function SystemHealthTab() {
                 {Object.entries(backupResult.counts || {}).map(([table, count]) => (
                   <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border flex flex-col gap-1">
                     <span className="text-[10px] font-bold text-muted-foreground truncate uppercase">{table}</span>
-                    <span className="text-sm font-mono font-bold">{count}</span>
+                    <span className="text-sm text-numeric font-bold">{count}</span>
                   </div>
                 ))}
               </div>

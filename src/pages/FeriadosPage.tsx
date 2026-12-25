@@ -105,16 +105,14 @@ export default function FeriadosPage() {
         actions={
           <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body">
+              <Button className="rounded-xl hover:opacity-90 shadow-lg font-body">
                 <Plus className="h-4 w-4 mr-2" />
                 Novo Feriado
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">
-                  {editandoId ? 'Editar Feriado' : 'Cadastrar Feriado'}
-                </DialogTitle>
+                <DialogTitle>{editandoId ? 'Editar Feriado' : 'Cadastrar Feriado'}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -180,13 +178,13 @@ export default function FeriadosPage() {
             animate={{ opacity: 1 }}
             className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead className="font-display font-semibold">Data</TableHead>
                   <TableHead className="font-display font-semibold">Nome</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
-                  <TableHead className="w-24" />
+                  <TableHead className="w-24 text-right font-display font-semibold">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

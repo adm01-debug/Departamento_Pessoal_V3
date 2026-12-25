@@ -1,4 +1,5 @@
 import type { Tables } from '@/integrations/supabase/types';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -75,7 +76,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
-      <CardContent className="pt-4 px-0">
+      <CardContent className="p-4 px-0">
         <TooltipProvider>
           {/* Desktop */}
           <div className="hidden md:block">
@@ -156,7 +157,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                                 size="icon"
                                 variant="ghost"
                                 aria-label="Excluir"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onExcluir(r.id)}
                               >
                                 <Trash2 className="h-3.5 w-3.5 text-destructive" />
@@ -224,7 +225,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                         size="icon"
                         variant="ghost"
                         aria-label="Excluir"
-                        className="w-7"
+                        className="h-7 w-7"
                         onClick={() => onExcluir(r.id)}
                       >
                         <Trash2 className="h-3.5 w-3.5 text-destructive" />

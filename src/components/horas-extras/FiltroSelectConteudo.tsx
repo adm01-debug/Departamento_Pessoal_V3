@@ -38,8 +38,8 @@ export function ConteudoFiltro({ icone: Icone, rotulo, valor }: { icone: LucideI
     <div className="flex min-w-0 flex-1 items-center gap-[9px]">
       <Icone className="h-[14px] w-[14px] shrink-0 text-muted-foreground" aria-hidden />
       <div className="min-w-0 text-left">
-        <p className="text-[9px] font-medium uppercase leading-none tracking-wide text-muted-foreground">{rotulo}</p>
-        <p className="mt-[4px] truncate text-[11px] font-medium leading-none text-foreground" title={valor}>
+        <p className="text-overline font-medium leading-none text-muted-foreground">{rotulo}</p>
+        <p className="mt-[4px] truncate text-caption font-medium leading-none text-foreground" title={valor}>
           {valor}
         </p>
       </div>

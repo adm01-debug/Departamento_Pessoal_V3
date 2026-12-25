@@ -273,7 +273,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
                 <TableCell className="font-medium">{c.unidade}</TableCell>
                 <TableCell>{c.nome}</TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={cn('text-[11px]', st.className)}>
+                  <Badge variant="outline" className={cn('text-badge', st.className)}>
                     {st.label}
                   </Badge>
                 </TableCell>
@@ -395,7 +395,7 @@ function AbaEnvios({ empresaId }: AbaRelogioProps) {
               <TableCell className="text-right">{l.total_dias}</TableCell>
               <TableCell className="text-right">{l.dias_alterados}</TableCell>
               <TableCell>
-                <Badge variant="outline" className={cn('text-[11px]', st.className)}>
+                <Badge variant="outline" className={cn('text-badge', st.className)}>
                   {st.label}
                 </Badge>
               </TableCell>
@@ -433,7 +433,7 @@ export function RelogiosPanel({
   return (
     <Card className="border rounded-2xl" data-testid="relogios-panel">
       <CardHeader className="pb-2">
-        <CardTitle className="font-display text-base flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" /> Relógios de ponto
         </CardTitle>
       </CardHeader>

@@ -493,12 +493,12 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 <h2 className="font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
                   Trilha de Auditoria
                 </h2>
-                <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
+                <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                   Histórico completo de ações realizadas no módulo de desligamentos.
                 </p>
                 {/* `flex-wrap` (e não `truncate`): com pouca largura a linha de
                   metadados QUEBRA — nenhuma informação secundária é cortada. */}
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] text-muted-foreground/80">
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-caption text-muted-foreground/80">
                   <span>
                     {resumo.total} eventos registrados
                     {/* A tela carrega no maximo PAGINA_TRILHA x PAGINAS_TRILHA
@@ -535,7 +535,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   className="h-10 w-[102px] border-0 bg-transparent px-1 text-xs"
                   aria-label="Data inicial do período"
                 />
-                <span className="text-muted-foreground/60" aria-hidden>
+                <span className="text-muted-foreground" aria-hidden>
                   –
                 </span>
                 <DatePicker
@@ -692,9 +692,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               >
                 <div className="flex flex-wrap items-end gap-3 p-4">
                   <div className="flex w-[210px] flex-col gap-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Tipo de evento
-                    </span>
+                    <span className="text-overline text-muted-foreground">Tipo de evento</span>
                     <Select value={acaoSelecionada} onValueChange={setAcaoSelecionada}>
                       <SelectTrigger className="rounded-xl border-border bg-background/70 text-xs">
                         <SelectValue placeholder="Todas as ações" />
@@ -710,9 +708,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                     </Select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Registro
-                    </span>
+                    <span className="text-overline text-muted-foreground">Registro</span>
                     <Input
                       value={registro}
                       onChange={(e) => setRegistro(e.target.value)}
@@ -721,7 +717,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                       className="w-[220px] rounded-xl border-border bg-background/70 text-xs"
                     />
                   </div>
-                  <p className="max-w-[420px] pb-1 text-[11px] leading-snug text-muted-foreground">
+                  <p className="max-w-[420px] pb-1 text-caption leading-snug text-muted-foreground">
                     Os filtros combinam entre si: categoria, autor, nível, ação e período são aplicados em conjunto.
                   </p>
                 </div>
@@ -793,7 +789,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                             {grupo.rotulo}
                           </h3>
                           <span className="h-px flex-1 bg-border/40" />
-                          <span className="text-[11px] text-muted-foreground/70">
+                          <span className="text-caption text-muted-foreground/70">
                             {grupo.eventos.length} {grupo.eventos.length === 1 ? 'evento' : 'eventos'}
                           </span>
                         </motion.header>
@@ -908,7 +904,7 @@ function LinhaTrilha({ evento, nomePorId, ultimo, atraso, onVerDetalhes }: Linha
       <div className="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 sm:grid-cols-[68px_minmax(0,1fr)] sm:gap-x-4">
         {/* A. TRILHO — horário, marcador colorido por categoria e fio do dia */}
         <div className="relative flex flex-col items-center pt-3.5">
-          <span className="text-[11px] font-semibold tabular-nums text-muted-foreground transition-colors group-hover:text-foreground">
+          <span className="text-body text-numeric font-semibold tabular-nums text-muted-foreground transition-colors group-hover:text-foreground">
             {formatarHora(evento.criadoEm)}
           </span>
           <Tooltip>
@@ -922,7 +918,7 @@ function LinhaTrilha({ evento, nomePorId, ultimo, atraso, onVerDetalhes }: Linha
                 <span className={cn('h-2 w-2 rounded-full', categoria.ponto)} />
               </span>
             </TooltipTrigger>
-            <TooltipContent side="right" className="text-[11px]">
+            <TooltipContent side="right" className="text-caption">
               {categoria.label}
               {nivel ? ` · ${nivel.label}` : ''}
             </TooltipContent>
@@ -981,14 +977,14 @@ function EventoResumo({
             <Icone className="h-4 w-4" />
           </span>
         </TooltipTrigger>
-        <TooltipContent side="top" className="text-[11px]">
+        <TooltipContent side="top" className="text-caption">
           {moldura.titulo}
           {evento.acao ? ` · ${evento.acao}` : ''}
         </TooltipContent>
       </Tooltip>
       <div className="min-w-0">
         <p className="text-[13.5px] font-semibold leading-snug text-foreground">{tituloDoEvento(evento)}</p>
-        <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">{descricaoDoEvento(evento)}</p>
+        <p className="mt-0.5 text-caption leading-snug text-muted-foreground">{descricaoDoEvento(evento)}</p>
       </div>
     </div>
   );
@@ -1016,7 +1012,7 @@ function AutorEvento({
     <div className={cn('flex min-w-0 items-start gap-2.5', className)}>
       <span
         className={cn(
-          'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold',
+          'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-caption font-semibold',
           tintaAvatar(autor.chave)
         )}
         aria-hidden
@@ -1031,12 +1027,12 @@ function AutorEvento({
           {autor.nome}
         </p>
         {autor.email && (
-          <p className="text-[11px] leading-snug text-muted-foreground [overflow-wrap:anywhere]" title={autor.email}>
+          <p className="text-caption leading-snug text-muted-foreground [overflow-wrap:anywhere]" title={autor.email}>
             {autor.email}
           </p>
         )}
         {origem && (
-          <span className="mt-1 inline-flex items-center rounded-full bg-muted/60 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+          <span className="mt-1 inline-flex items-center rounded-full bg-muted/60 px-2 py-0.5 text-caption font-medium text-muted-foreground">
             {origem}
           </span>
         )}
@@ -1062,13 +1058,13 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
     <div className={cn('min-w-0', className)}>
       {meta && (
         <>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">{meta.label}</p>
+          <p className="text-overline text-muted-foreground/70">{meta.label}</p>
           {meta.transicao ? (
             <p className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[12px]">
               <span className="text-muted-foreground">{meta.de}</span>
-              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
+              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
               <span
-                className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium', meta.badge)}
+                className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-badge font-medium', meta.badge)}
               >
                 {meta.valor}
               </span>
@@ -1080,8 +1076,8 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
                 meta.destaque
                   ? 'text-[14px] font-semibold tabular-nums leading-snug text-foreground'
                   : meta.tecnico
-                    ? 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
-                    : 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
+                    ?'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
+                    :'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
               )}
               title={meta.valor}
             >
@@ -1133,7 +1129,7 @@ function AcaoEvento({
       {resultado && (
         <span
           className={cn(
-            'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium',
+            'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-caption font-medium',
             resultado.badge
           )}
         >
@@ -1146,7 +1142,7 @@ function AcaoEvento({
       <button
         type="button"
         onClick={onVerDetalhes}
-        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
+        className="h-9 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
       >
         Ver detalhes
         <ArrowRight className="h-3.5 w-3.5" />
@@ -1191,13 +1187,13 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
           <CampoTrilha rotulo="Data/hora">{formatarDataHora(evento.criadoEm)}</CampoTrilha>
           <CampoTrilha rotulo="ID do log">{evento.id || '—'}</CampoTrilha>
           <CampoTrilha rotulo="Categoria">
-            <span className={cn('inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium', categoria.badge)}>
+            <span className={cn('inline-flex rounded-full px-2 py-0.5 text-badge font-medium', categoria.badge)}>
               {categoria.label}
             </span>
           </CampoTrilha>
           {nivel && (
             <CampoTrilha rotulo="Nível">
-              <span className={cn('inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium', nivel.badge)}>
+              <span className={cn('inline-flex rounded-full px-2 py-0.5 text-badge font-medium', nivel.badge)}>
                 {nivel.label}
               </span>
             </CampoTrilha>
@@ -1209,7 +1205,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
         <div className="flex items-center gap-3">
           <span
             className={cn(
-              'grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-semibold',
+              'grid h-9 w-9 shrink-0 place-items-center rounded-full text-caption font-semibold',
               tintaAvatar(autor.chave)
             )}
           >
@@ -1217,10 +1213,10 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
           </span>
           <div className="min-w-0">
             <p className="truncate text-[13px] font-medium text-foreground">{autor.nome}</p>
-            {autor.email && <p className="truncate text-[11px] text-muted-foreground">{autor.email}</p>}
+            {autor.email && <p className="truncate text-caption text-muted-foreground">{autor.email}</p>}
           </div>
           {origem && (
-            <span className="ml-auto inline-flex shrink-0 items-center rounded-full bg-muted/60 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+            <span className="ml-auto inline-flex shrink-0 items-center rounded-full bg-muted/60 px-2 py-0.5 text-caption font-medium text-muted-foreground">
               {origem}
             </span>
           )}
@@ -1286,7 +1282,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
       titleIcon={evento ? acaoTrilhaMeta(evento.acao).icon : History}
       emptyMessage="Nenhum evento selecionado."
       items={itens}
-      className="max-w-2xl"
+      size="lg"
     />
   );
 }
@@ -1315,7 +1311,7 @@ function BlocoTrilha({
 function CampoTrilha({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</dt>
+      <dt className="text-overline text-muted-foreground">{rotulo}</dt>
       <dd className="break-words text-[12.5px] text-foreground">{children}</dd>
     </div>
   );
@@ -1325,15 +1321,13 @@ function CampoTrilha({ rotulo, children }: { rotulo: string; children: React.Rea
 function JsonTrilha({ titulo, valor }: { titulo: string; valor: Record<string, unknown> | null }) {
   return (
     <div>
-      <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-        {titulo}
-      </span>
+      <span className="mb-1 block text-overline text-muted-foreground">{titulo}</span>
       {valor ? (
         <pre className="max-h-[180px] overflow-auto rounded-lg border border-border bg-muted/40 p-2 font-mono text-[10px] leading-relaxed text-foreground/80">
           {JSON.stringify(valor, null, 2)}
         </pre>
       ) : (
-        <span className="text-[11px] italic text-muted-foreground">Sem dados</span>
+        <span className="text-caption italic text-muted-foreground">Sem dados</span>
       )}
     </div>
   );

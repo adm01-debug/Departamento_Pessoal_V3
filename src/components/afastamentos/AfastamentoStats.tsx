@@ -42,7 +42,7 @@ export function AfastamentoStats({ stats }: AfastamentoStatsProps) {
             transition={{ delay: i * 0.05 }}
           >
             <Card className="border-none shadow-xs hover:shadow-md transition-all duration-300 rounded-2xl overflow-hidden group">
-              <CardContent className="flex items-center gap-3 p-4 text-left">
+              <CardContent className="h-6 flex items-center gap-3 p-4 text-left">
                 <div className={cn('shrink-0 rounded-xl p-2', kpi.bg)}>
                   <kpi.icon className={cn('h-5 w-5', kpi.color)} />
                 </div>

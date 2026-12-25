@@ -561,9 +561,9 @@ export function CommandPalette({
     if (items.length === 0) return null;
     return (
       <>
-        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 font-body">
+        <p className="text-overline text-muted-foreground px-3 py-2 font-body">
           {title}
-          <span className="ml-1.5 text-muted-foreground/40">{items.length}</span>
+          <span className="ml-1.5 text-muted-foreground">{items.length}</span>
         </p>
         {items.map((item) => {
           globalIndex++;
@@ -634,7 +634,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
             placeholder="Buscar por nome, CPF, CNPJ, páginas..."
-            className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground/50"
+            className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground"
           />
           <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border bg-muted px-2 text-[11px] font-mono text-muted-foreground">
             ESC
@@ -646,9 +646,7 @@ export function CommandPalette({
           <AnimatePresence mode="wait">
             {allItems.length === 0 && !query ? (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 py-4">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 font-body">
-                  Buscas Recentes
-                </p>
+                <p className="text-overline text-muted-foreground px-3 font-body">Buscas Recentes</p>
                 {getRecentSearches().length > 0 ? (
                   getRecentSearches().map((term, i) => (
                     <button
@@ -656,13 +654,13 @@ export function CommandPalette({
                       onClick={() => updateQuery(term)}
                       className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left hover:bg-accent/40 group transition-all"
                     >
-                      <Clock className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary transition-colors" />
+                      <Clock className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       <span className="text-sm font-body">{term}</span>
                     </button>
                   ))
                 ) : (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <Zap className="h-10 w-10 text-muted-foreground/20 mb-3" />
+                    <Zap className="h-10 w-10 text-muted-foreground mb-3" />
                     <p className="text-xs text-muted-foreground font-body">
                       Use ⌘K para encontrar pessoas e ferramentas rapidamente
                     </p>
@@ -681,7 +679,7 @@ export function CommandPalette({
                 <p className="text-sm text-muted-foreground font-body">
                   Nenhum resultado para "<span className="text-foreground font-medium">{query}</span>"
                 </p>
-                <p className="text-xs text-muted-foreground/60 font-body mt-1">Tente buscar por nome, CPF ou CNPJ</p>
+                <p className="text-xs text-muted-foreground font-body mt-1">Tente buscar por nome, CPF ou CNPJ</p>
               </motion.div>
             ) : (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-1">
@@ -704,7 +702,7 @@ export function CommandPalette({
               <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↵</kbd> selecionar
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
             <Zap className="h-3 w-3 text-primary" />
             <span className="font-body">Busca Inteligente</span>
           </div>

@@ -1,11 +1,14 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Info, Users, TrendingDown, TrendingUp, DollarSign, Shield, Receipt } from 'lucide-react';
+import { Info, Users, TrendingDown, TrendingUp, DollarSign, Shield, Receipt } from'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { formatNumber } from '@/utils/format';
+
+// grade unica para conteudo e esqueleto: 1 / 2 / 12 colunas (E012)
+const GRADE ='grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12';
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
@@ -19,8 +22,7 @@ function FolhaKPI({
   index,
   tooltip,
   format = formatCurrency,
-  className,
-}: {
+  className, }: {
   title: string;
   value: number;
   icon: React.ElementType;
@@ -48,7 +50,7 @@ function FolhaKPI({
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Info className="h-3 w-3 text-muted-foreground/50" />
+                    <Info className="h-3 w-3 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-[200px] text-xs">{tooltip}</TooltipContent>
                 </Tooltip>

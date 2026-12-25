@@ -85,7 +85,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
               <Plus className="h-4 w-4" /> Vincular Benefício
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]">
+          <DialogContent size="md">
             <DialogHeader>
               <DialogTitle>Vincular Benefício ao Colaborador</DialogTitle>
             </DialogHeader>
@@ -175,7 +175,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                     <TableCell className="font-body text-destructive font-semibold text-sm text-right tabular-nums">
                       {formatCurrency(b.desconto)}
                     </TableCell>
-                    <TableCell className="font-body text-[10px] text-center">
+                    <TableCell className="font-body text-caption text-center">
                       <div className="flex items-center justify-center gap-1 text-muted-foreground">
                         <Calendar className="h-3 w-3" />
                         {b.data_inicio ? new Date(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
@@ -185,8 +185,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                       <Badge
                         className={
                           b.status_vinculo === 'ativo'
-                            ? 'bg-success/15 text-success border-0 text-[10px] rounded-full'
-                            : 'bg-muted text-muted-foreground border-0 text-[10px] rounded-full'
+                            ? 'bg-success/15 text-success border-0 text-caption rounded-full'
+                            : 'bg-muted text-muted-foreground border-0 text-caption rounded-full'
                         }
                       >
                         {b.status_vinculo === 'ativo' ? 'Ativo' : 'Inativo'}

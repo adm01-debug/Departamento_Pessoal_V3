@@ -143,11 +143,7 @@ export default function DesligamentosPage() {
               <Calculator className="h-4 w-4 mr-2" />
               Calculadora
             </Button>
-            <Button
-              size="sm"
-              onClick={() => setShowNovo(true)}
-              className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70 hover:opacity-90 shadow-lg font-body"
-            >
+            <Button size="sm" onClick={() => setShowNovo(true)} className="rounded-xl font-body">
               <Plus className="h-4 w-4 mr-2" />
               Novo Desligamento
             </Button>
@@ -155,11 +151,11 @@ export default function DesligamentosPage() {
         }
       >
         <Tabs defaultValue="lista" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="lista" className="rounded-lg gap-2">
+          <TabsList className="p-1">
+            <TabsTrigger value="lista" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Desligamentos
             </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg gap-2">
+            <TabsTrigger value="auditoria" className="gap-2">
               <History className="h-4 w-4" /> Trilha de Auditoria
             </TabsTrigger>
           </TabsList>

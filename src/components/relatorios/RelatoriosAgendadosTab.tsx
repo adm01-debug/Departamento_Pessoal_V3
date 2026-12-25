@@ -116,14 +116,14 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+            <Button className="rounded-xl font-body">
               <Plus className="mr-2 h-4 w-4" />
               Agendar Novo
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display">Novo Agendamento</DialogTitle>
+              <DialogTitle>Novo Agendamento</DialogTitle>
               <CardDescription>O sistema enviará um CSV automaticamente conforme a frequência.</CardDescription>
             </DialogHeader>
             <div className="space-y-4 pt-2">
@@ -285,10 +285,10 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                     <div>
                       <h3 className="font-display font-bold text-sm">{a.nome}</h3>
                       <div className="flex items-center gap-3 mt-1">
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground flex items-center gap-1">
+                        <span className="text-overline text-muted-foreground flex items-center gap-1">
                           <Calendar className="h-3 w-3" /> {a.frequencia} às {a.hora_envio}
                         </span>
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground flex items-center gap-1">
+                        <span className="text-overline text-muted-foreground flex items-center gap-1">
                           <Mail className="h-3 w-3" /> {a.email_destinatario}
                         </span>
                       </div>
@@ -296,7 +296,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="text-right hidden sm:block">
-                      <p className="text-[10px] text-muted-foreground font-body uppercase">Próximo Envio</p>
+                      <p className="text-overline text-muted-foreground font-body ">Próximo Envio</p>
                       <p className="text-xs font-mono font-medium">
                         {a.proximo_envio ? new Date(a.proximo_envio).toLocaleString('pt-BR') : 'Aguardando...'}
                       </p>
@@ -329,11 +329,11 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
       <Card className="border rounded-2xl overflow-hidden shadow-xs">
         <CardHeader className="bg-muted/20 border-b border-border py-4 px-6 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <History className="h-4 w-4 text-primary" /> Histórico de Entregas Automáticas
             </CardTitle>
           </div>
-          <Badge variant="outline" className="text-[10px]">
+          <Badge variant="outline" className="text-badge">
             Histórico confirmado
           </Badge>
         </CardHeader>
@@ -379,8 +379,8 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                         <Badge
                           className={
                             sucesso
-                              ? 'bg-success/10 text-success border-0 text-[10px] gap-1'
-                              : 'bg-destructive/10 text-destructive border-0 text-[10px] gap-1'
+                              ? 'bg-success/10 text-success border-0 text-caption gap-1'
+                              : 'bg-destructive/10 text-destructive border-0 text-caption gap-1'
                           }
                         >
                           {sucesso ? <CheckCircle2 className="h-3 w-3" /> : <CircleX className="h-3 w-3" />}

@@ -51,11 +51,11 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
     <div className="grid gap-6 md:grid-cols-2">
       <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <Calendar className="h-4 w-4 text-primary" /> Férias nos Últimos 6 Meses
           </CardTitle>
         </CardHeader>
-        <CardContent className="h-[300px] pt-4">
+        <CardContent className="p-4 h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
@@ -84,11 +84,11 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
       <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <AlertCircle className="h-4 w-4 text-primary" /> Distribuição por Status
           </CardTitle>
         </CardHeader>
-        <CardContent className="h-[300px] pt-4">
+        <CardContent className="p-4 h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">
@@ -113,7 +113,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
       <Card className="shadow-xs rounded-2xl md:col-span-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
-          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <User className="h-4 w-4 text-primary" /> Próximos Colaboradores em Gozo
           </CardTitle>
         </CardHeader>

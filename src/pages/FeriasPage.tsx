@@ -171,12 +171,12 @@ export default function FeriasPage() {
         icon={<Calendar className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {podeSolicitar && (
               <>
                 <Button
                   size="sm"
-                  className="rounded-xl gap-1.5 font-body bg-gradient-to-r from-primary-glow to-primary"
+                  className="rounded-xl gap-1.5 font-body "
                   onClick={() => handleOpenSolicitar(true)}
                   disabled={!empresaAtual?.id}
                 >
@@ -213,9 +213,9 @@ export default function FeriasPage() {
                   Simulador
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-md rounded-2xl">
+              <DialogContent className="max-w-md">
                 <DialogHeader>
-                  <DialogTitle className="flex items-center gap-2 font-display">
+                  <DialogTitle className="flex items-center gap-2">
                     <Calculator className="h-5 w-5" /> Simulador de Férias
                   </DialogTitle>
                 </DialogHeader>
@@ -266,7 +266,7 @@ export default function FeriasPage() {
                   <Button
                     onClick={handleCalcFerias}
                     disabled={calcLoading || !calcForm.salario}
-                    className="w-full rounded-xl bg-gradient-to-r from-primary-glow to-primary font-body"
+                    className="w-full rounded-xl font-body"
                   >
                     {calcLoading ? (
                       <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -323,37 +323,30 @@ export default function FeriasPage() {
           </div>
         }
       >
-        <div className="grid lg:grid-cols-4 gap-6 mb-8">
-          <div className="lg:col-span-3">
-            <FeriasKPIs stats={stats} />
-          </div>
-          <div className="lg:col-span-1">
-            <FeriasInsights stats={stats} />
-          </div>
-        </div>
+        <FeriasKPIs stats={stats} />
 
         <Tabs defaultValue="dashboard" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="dashboard" className="rounded-lg gap-2 font-display">
+          <TabsList className="p-1">
+            <TabsTrigger value="dashboard" className="gap-2 font-display">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="solicitacoes" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="solicitacoes" className="gap-2 font-display">
               <List className="h-4 w-4" /> Solicitações
             </TabsTrigger>
-            <TabsTrigger value="calendario" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="calendario" className="gap-2 font-display">
               <CalendarDays className="h-4 w-4" /> Calendário
             </TabsTrigger>
-            <TabsTrigger value="periodos" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="periodos" className="gap-2 font-display">
               <History className="h-4 w-4" /> Períodos Aquisitivos
             </TabsTrigger>
-            <TabsTrigger value="coletivas" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="coletivas" className="gap-2 font-display">
               <FileDown className="h-4 w-4" /> Coletivas
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="dashboard" className="space-y-6">
             <FeriasAlertasCriticosCard />
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <FeriasAlertasPagamentoCard />
               <FeriasReconciliacaoCard />
             </div>
@@ -470,7 +463,7 @@ export default function FeriasPage() {
                                 size="sm"
                                 className={`h-8 w-8 p-0 rounded-lg transition-all font-body ${
                                   page === i
-                                    ? 'shadow-md shadow-primary/20 bg-gradient-to-r from-primary-glow to-primary border-none text-white'
+                                    ? 'shadow-md shadow-primary/20 border-none text-white'
                                     : 'hover:bg-primary/5 hover:text-primary'
                                 }`}
                                 onClick={() => setPage(i)}
@@ -525,6 +518,8 @@ export default function FeriasPage() {
             <FeriasColetivasTab />
           </TabsContent>
         </Tabs>
+
+        <FeriasInsights stats={stats} />
       </PageLayout>
     </>
   );

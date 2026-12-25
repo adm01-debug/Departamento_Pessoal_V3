@@ -141,7 +141,7 @@ function CabecalhoCard({
       <Button
         variant="outline"
         size="sm"
-        className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
         onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
@@ -204,7 +204,7 @@ function LinhaVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-center gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+      <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">{label}</span>
       <span
         title={typeof valor === 'string' ? valor : undefined}
@@ -230,7 +230,7 @@ function CampoVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-start gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0 mt-0.5" />
+      <Icon className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
       <div className="min-w-0 space-y-0.5">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p
@@ -283,7 +283,7 @@ function ItemHistorico({
         </motion.div>
       </div>
       <motion.div {...propsInfoTimeline(true, revealDelay)} className="min-w-0 sm:max-w-[12rem]">
-        <p className="text-[11px] text-muted-foreground">{label}</p>
+        <p className="text-caption text-muted-foreground">{label}</p>
         <div className="text-sm font-semibold mt-0.5 break-words">{valor}</div>
         {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
       </motion.div>
@@ -315,7 +315,7 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
 
   return (
     <div className="flex items-center gap-2">
-      <Network className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+      <Network className="h-4 w-4 text-muted-foreground shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">Lotação</span>
       {isLoading ? (
         <Spinner size="sm" />
@@ -506,7 +506,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
           variants={cardVariants}
           className="border border-border rounded-2xl overflow-hidden shadow-elevated"
         >
-          <CardContent className="pt-4 px-5 pb-5">
+          <CardContent className="p-4">
             <CabecalhoCard
               icon={Network}
               titulo="Hierarquia"
@@ -521,7 +521,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 variants={hierarquiaItemVariants}
                 className="sm:flex-1 rounded-xl border border-border bg-background/70 p-3 min-w-0"
               >
-                <p className="text-[11px] text-muted-foreground mb-2">Gestor direto</p>
+                <p className="text-caption text-muted-foreground mb-2">Gestor direto</p>
                 {gestorDetalhe ? (
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-11 rounded-full bg-muted overflow-hidden shrink-0 border border-border flex items-center justify-center">
@@ -532,7 +532,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <UserIcon className="h-5 w-5 text-muted-foreground/40" />
+                        <UserIcon className="h-5 w-5 text-muted-foreground" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -562,7 +562,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 variants={hierarquiaItemVariants}
                 className="sm:flex-1 rounded-xl border border-violet-500/40 bg-violet-500/5 p-3 min-w-0"
               >
-                <p className="text-[11px] text-violet-400 mb-2">Colaborador atual</p>
+                <p className="text-caption text-violet-400 mb-2">Colaborador atual</p>
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-11 rounded-full bg-violet-500/15 overflow-hidden shrink-0 border border-violet-500/30 flex items-center justify-center">
                     {colaborador?.foto_url ? (
@@ -581,7 +581,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                   </div>
                 </div>
                 {colaborador?.departamento && (
-                  <p className="text-[11px] text-muted-foreground mt-2 flex items-center gap-1">
+                  <p className="text-caption text-muted-foreground mt-2 flex items-center gap-1">
                     <Building2 className="h-3 w-3 shrink-0" /> {colaborador.departamento}
                   </p>
                 )}
@@ -604,10 +604,10 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 variants={hierarquiaItemVariants}
                 className="sm:flex-1 rounded-xl border border-border bg-background/70 p-3 min-w-0 flex flex-col items-center text-center"
               >
-                <p className="text-[11px] text-muted-foreground mb-2">Subordinados diretos</p>
+                <p className="text-caption text-muted-foreground mb-2">Subordinados diretos</p>
                 {qtdSubordinados === 0 ? (
                   <div className="flex flex-col items-center gap-1.5 min-w-0">
-                    <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                    <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
                       <Users className="h-4 w-4 text-muted-foreground/60" />
                     </div>
                     <p className="text-sm font-semibold break-words">
@@ -624,7 +624,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                         type="button"
                         className="flex flex-col items-center gap-1.5 min-w-0 w-full rounded-lg -m-1 p-1 hover:bg-muted/40 transition-colors"
                       >
-                        <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                        <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
                           <Users className="h-4 w-4 text-muted-foreground/60" />
                         </div>
                         <p className="text-sm font-semibold break-words">
@@ -634,7 +634,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                       </button>
                     </PopoverTrigger>
                     <PopoverContent align="center" className="w-64 p-2">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground px-2 pb-2">
+                      <p className="text-overline text-muted-foreground px-2 pb-2">
                         {qtdSubordinados} {qtdSubordinados === 1 ? 'subordinado direto' : 'subordinados diretos'}
                       </p>
                       <div className="space-y-1 max-h-64 overflow-y-auto">
@@ -647,7 +647,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                               {s.foto_url ? (
                                 <img src={s.foto_url} alt={s.nome_completo} className="h-full w-full object-cover" />
                               ) : (
-                                <UserIcon className="h-4 w-4 text-muted-foreground/40" />
+                                <UserIcon className="h-4 w-4 text-muted-foreground" />
                               )}
                             </div>
                             <div className="min-w-0">
@@ -672,7 +672,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
           variants={cardVariants}
           className="border border-border rounded-2xl overflow-hidden shadow-elevated"
         >
-          <CardContent className="pt-4 px-5 pb-5">
+          <CardContent className="p-4">
             <CabecalhoCard
               icon={Briefcase}
               titulo="Vínculo & Alocação"
@@ -720,7 +720,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
         variants={cardVariants}
         className="border border-border rounded-2xl overflow-hidden shadow-elevated"
       >
-        <CardContent className="pt-4 px-5 pb-5">
+        <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3 mb-5">
             <div>
               <div className="flex items-center gap-2 font-display font-medium text-sm">

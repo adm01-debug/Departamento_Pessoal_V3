@@ -20,9 +20,9 @@ export function MedidaIntegracoesDialog({ medida, open, onOpenChange, isRHOrAdmi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-display">Integrações da Medida Disciplinar</DialogTitle>
+          <DialogTitle>Integrações da Medida Disciplinar</DialogTitle>
           <DialogDescription>
             {medida.colaborador?.nome_completo ?? 'Colaborador'} · status{' '}
             <Badge variant="outline" className="ml-1">

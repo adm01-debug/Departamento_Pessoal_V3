@@ -159,7 +159,7 @@ export default function SSTPage() {
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {podeGerirSst && (
               <>
                 <GerarPgrButton />
@@ -168,14 +168,14 @@ export default function SSTPage() {
             )}
             <Dialog open={openIncidente} onOpenChange={setOpenIncidente}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-destructive to-warning font-body">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Registrar Incidente
                 </Button>
               </DialogTrigger>
               <DialogContent className="rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Registrar Incidente / Quase Acidente</DialogTitle>
+                  <DialogTitle>Registrar Incidente / Quase Acidente</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -242,7 +242,7 @@ export default function SSTPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-destructive to-warning"
+                    className="w-full rounded-xl"
                     disabled={registrarIncidente.isPending}
                     onClick={() => registrarIncidente.mutate()}
                   >
@@ -263,26 +263,26 @@ export default function SSTPage() {
         />
 
         <Tabs defaultValue="exames">
-          <TabsList className="rounded-xl mb-4">
-            <TabsTrigger value="exames" className="rounded-lg font-body">
+          <TabsList className="mb-4">
+            <TabsTrigger value="exames" className="font-body">
               🩺 Exames
             </TabsTrigger>
-            <TabsTrigger value="epis" className="rounded-lg font-body">
+            <TabsTrigger value="epis" className="font-body">
               🦺 EPIs
             </TabsTrigger>
-            <TabsTrigger value="programas" className="rounded-lg font-body">
+            <TabsTrigger value="programas" className="font-body">
               📋 Programas
             </TabsTrigger>
-            <TabsTrigger value="riscos" className="rounded-lg font-body">
+            <TabsTrigger value="riscos" className="font-body">
               ⚠️ Riscos
             </TabsTrigger>
-            <TabsTrigger value="nrs" className="rounded-lg font-body">
+            <TabsTrigger value="nrs" className="font-body">
               📑 NRs
             </TabsTrigger>
-            <TabsTrigger value="documentos" className="rounded-lg font-body">
+            <TabsTrigger value="documentos" className="font-body">
               📄 OS e LTCAT
             </TabsTrigger>
-            <TabsTrigger value="incidentes" className="rounded-lg font-body">
+            <TabsTrigger value="incidentes" className="font-body">
               🚨 Incidentes
             </TabsTrigger>
           </TabsList>

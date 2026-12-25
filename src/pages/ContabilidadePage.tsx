@@ -142,13 +142,13 @@ export default function ContabilidadePage() {
         icon={<BookOpen className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
       >
-        <div className="grid gap-6">
-          <div className="flex items-center justify-between">
+        <div className="grid grid-cols-1 gap-6">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="space-y-1">
               <h3 className="text-lg font-display font-semibold">Conciliação Automática</h3>
               <p className="text-sm text-muted-foreground">Converta sua folha em lançamentos contábeis</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
                 <SelectTrigger className="w-[200px] rounded-xl border-border">
                   <SelectValue placeholder="Selecionar Folha" />
@@ -164,7 +164,7 @@ export default function ContabilidadePage() {
               <Button
                 onClick={gerarLancamentos}
                 disabled={processing || !selectedFolha}
-                className="rounded-xl gap-2 bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg hover:opacity-90"
+                className="rounded-xl gap-2 font-body shadow-lg hover:opacity-90"
               >
                 {processing ? (
                   <Loader2 className="h-4 w-4 animate-spin text-primary-foreground" />
@@ -230,7 +230,7 @@ export default function ContabilidadePage() {
               <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <History className="h-4 w-4 text-primary" /> Diário de Lançamentos
                     </CardTitle>
                     <CardDescription>Visualização em tempo real das partidas dobradas</CardDescription>
@@ -311,7 +311,7 @@ export default function ContabilidadePage() {
             <TabsContent value="plano">
               <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <TableIcon className="h-4 w-4 text-primary" /> Estrutura do Plano de Contas
                   </CardTitle>
                   <CardDescription>Capa contábil integrada ao DP</CardDescription>
@@ -329,7 +329,7 @@ export default function ContabilidadePage() {
                     <TableBody>
                       {planoContas.map((p) => (
                         <TableRow key={p.id}>
-                          <TableCell className="font-mono font-bold">{p.codigo}</TableCell>
+                          <TableCell className="font-mono font-semibold">{p.codigo}</TableCell>
                           <TableCell className="font-body">{p.nome}</TableCell>
                           <TableCell className="capitalize font-body text-xs">{p.tipo}</TableCell>
                           <TableCell className="capitalize font-body text-xs">{p.natureza}</TableCell>
@@ -344,7 +344,7 @@ export default function ContabilidadePage() {
             <TabsContent value="provisoes">
               <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     Provisões de 13º e Férias
                   </CardTitle>
                   <CardDescription>

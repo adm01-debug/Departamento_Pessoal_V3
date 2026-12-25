@@ -75,9 +75,9 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
           <FileDown className="h-4 w-4" /> Relatório PDF
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md rounded-2xl">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <FileDown className="h-5 w-5 text-primary" /> Gerar Relatório de Férias
           </DialogTitle>
         </DialogHeader>
@@ -154,7 +154,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
             <Eye className="h-4 w-4 mr-2" /> Visualizar
           </Button>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary font-body flex-1 sm:flex-none"
+            className="rounded-xl font-body flex-1 sm:flex-none"
             onClick={handleDownload}
             disabled={loading || filtered.length === 0}
           >

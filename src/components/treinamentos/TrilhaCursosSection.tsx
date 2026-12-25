@@ -179,7 +179,7 @@ export function TrilhaCursosSection({
       {!isLoading && vinculadosOrdenados.length > 0 && (
         <motion.p
           variants={cascadeItemVariants}
-          className="mt-2 flex items-center gap-1 text-[10.5px] text-muted-foreground/70"
+          className="mt-2 flex items-center gap-1 text-[10.5px] text-muted-foreground"
         >
           <Trash2 className="h-3 w-3 shrink-0" aria-hidden />
           Use o ícone de lixeira na etapa para desvincular o curso.

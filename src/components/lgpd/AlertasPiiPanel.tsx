@@ -46,7 +46,7 @@ export function AlertasPiiPanel({ empresaId }: AlertasPiiPanelProps) {
   return (
     <Card className="rounded-2xl shadow-elevated" data-testid="alertas-pii">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 font-display text-base">
+        <CardTitle className="text-heading flex items-center gap-2 font-display">
           <ShieldAlert className="h-4 w-4 text-destructive" />
           Alertas de acesso a dado pessoal
         </CardTitle>

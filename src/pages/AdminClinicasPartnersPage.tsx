@@ -205,7 +205,7 @@ export default function AdminClinicasPartnersPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
+              <p className="text-label text-muted-foreground">Total</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.total}</p>
@@ -213,7 +213,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Ativas</CardTitle>
+              <p className="text-label text-muted-foreground">Ativas</p>
             </CardHeader>
             <CardContent>
               <p className="text-data text-success">{kpis.ativas}</p>
@@ -221,7 +221,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Cidades cobertas</CardTitle>
+              <p className="text-label text-muted-foreground">Cidades cobertas</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.cidades}</p>
@@ -229,7 +229,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Com geolocalização</CardTitle>
+              <p className="text-label text-muted-foreground">Com geolocalização</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.comGeo}</p>
@@ -265,7 +265,7 @@ export default function AdminClinicasPartnersPage() {
                   <Plus className="mr-2 h-4 w-4" /> Nova clínica
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+              <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{editingId ? 'Editar clínica' : 'Nova clínica credenciada'}</DialogTitle>
                 </DialogHeader>

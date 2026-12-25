@@ -180,12 +180,12 @@ export default function DescontosPage() {
         <FinancialSummaryCards emprestimos={emprestimos} adiantamentos={adiantamentos} fmt={fmt} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <TabsList className="bg-muted/50 p-1 rounded-xl">
               <TabsTrigger value="emprestimos" className="rounded-lg gap-2">
                 <Landmark className="h-4 w-4" /> Empréstimos
               </TabsTrigger>
-              <TabsTrigger value="adiantamentos" className="rounded-lg gap-2">
+              <TabsTrigger value="adiantamentos" className="gap-2">
                 <Wallet className="h-4 w-4" /> Adiantamentos
               </TabsTrigger>
             </TabsList>

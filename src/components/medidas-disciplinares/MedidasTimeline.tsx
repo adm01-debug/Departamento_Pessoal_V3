@@ -43,7 +43,7 @@ export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelinePro
   return (
     <Card className="border shadow-elevated rounded-2xl mb-6">
       <CardHeader className="pb-3">
-        <CardTitle className="text-base font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <Clock className="h-4 w-4 text-muted-foreground" />
           Linha do Tempo — Últimas Ocorrências
         </CardTitle>
@@ -112,7 +112,7 @@ export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelinePro
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5 truncate font-body">{m.descricao}</p>
-                      <span className="text-[10px] text-muted-foreground/70 font-body">
+                      <span className="text-[10px] text-muted-foreground font-body">
                         {formattedDate}
                         {m.artigo_clt && ` · ${m.artigo_clt.replace('_', ' ').replace('art ', 'Art. ')}`}
                       </span>

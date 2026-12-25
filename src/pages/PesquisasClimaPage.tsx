@@ -481,7 +481,7 @@ export default function PesquisasClimaPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar pesquisas..."
                     aria-label="Buscar pesquisas"
-                    className="rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                    className="h-9 rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
                   />
                   {busca ? (
                     <button
@@ -660,7 +660,7 @@ export default function PesquisasClimaPage() {
             else fecharDialogo();
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-lg"
+          size="lg"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
@@ -889,7 +889,7 @@ export default function PesquisasClimaPage() {
             if (!aberto) setResultados(null);
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-md"
+          size="md"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>

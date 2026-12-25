@@ -242,11 +242,11 @@ export default function EPIsPage() {
         <EpiKPIs stats={stats} />
 
         <Tabs defaultValue="epis" className="space-y-4">
-          <TabsList className="rounded-xl">
-            <TabsTrigger value="epis" className="rounded-lg gap-1.5">
+          <TabsList>
+            <TabsTrigger value="epis" className="gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})
             </TabsTrigger>
-            <TabsTrigger value="entregas" className="rounded-lg gap-1.5">
+            <TabsTrigger value="entregas" className="gap-1.5">
               <Package className="h-3.5 w-3.5" /> Entregas ({entregas.length})
             </TabsTrigger>
           </TabsList>
@@ -282,9 +282,7 @@ export default function EPIsPage() {
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle className="font-display">
-                          {editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}
-                        </DialogTitle>
+                        <DialogTitle>{editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
@@ -380,7 +378,7 @@ export default function EPIsPage() {
                 ) : (
                   <EpiCatalogoTable
                     data={filteredEpis}
-                    onExcluir={(id) => excluirEpi.mutate(id)}
+                    onExcluir={(id) => excluirEpi.mutateAsync(id).catch(() => undefined)}
                     onEditar={abrirEdicaoEpi}
                   />
                 )}
@@ -410,7 +408,7 @@ export default function EPIsPage() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle className="font-display">Registrar Entrega de EPI</DialogTitle>
+                    <DialogTitle>Registrar Entrega de EPI</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>

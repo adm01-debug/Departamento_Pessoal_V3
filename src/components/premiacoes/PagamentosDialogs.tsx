@@ -164,9 +164,8 @@ export function PagamentosDialogs({
             <Button
               onClick={() => onConfirmarAprovacao(comentario)}
               disabled={salvando}
-              className={`rounded-xl px-8 ${
-                textos.destrutivo ? 'bg-destructive hover:bg-destructive/90' : 'bg-success hover:bg-success/90'
-              }`}
+              variant={textos.destrutivo ? 'destructive' : 'default'}
+              className="rounded-xl px-8"
             >
               {textos.botao}
             </Button>

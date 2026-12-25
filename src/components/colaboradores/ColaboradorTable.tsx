@@ -75,8 +75,8 @@ function ColaboradorRow({ index, className, onClick, children }: ColaboradorRowP
 // eslint-disable-next-line react-refresh/only-export-components
 export const COLABORADOR_TABLE_COLUMNS = [
   { header: 'Colaborador', className: 'pl-6' },
-  { header: 'Identificação', className: 'hidden sm:table-cell text-center', hidden: 'sm' as const },
-  { header: 'Posição', className: 'hidden md:table-cell text-center', hidden: 'md' as const },
+  { header: 'Identificação', className: 'hidden sm:table-cell', hidden: 'sm' as const },
+  { header: 'Posição', className: 'hidden md:table-cell', hidden: 'md' as const },
   { header: 'Vínculo', className: 'hidden lg:table-cell text-center', hidden: 'lg' as const },
   { header: 'Status', className: 'text-center' },
   { header: 'Ações', className: 'text-center', width: '96px' },
@@ -155,7 +155,7 @@ export function ColaboradorTable({
               {COLABORADOR_TABLE_COLUMNS.map((col) => (
                 <TableHead
                   key={col.header}
-                  className={`font-display font-semibold text-xs py-2.5 ${col.className}`}
+                  className={`font-display font-semibold text-xs ${col.className}`}
                   style={col.width ? { width: col.width } : undefined}
                 >
                   {col.header}
@@ -197,31 +197,27 @@ export function ColaboradorTable({
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="hidden sm:table-cell py-2.5 text-center">
-                    <div className="flex flex-col items-center">
+                  <TableCell className="hidden sm:table-cell py-2.5">
+                    <div className="flex flex-col items-start">
                       <span className="font-body text-xs text-foreground">CPF: {c.cpf ? pii.cpf(c.cpf) : '—'}</span>
-                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+                      <span className="text-overline text-muted-foreground font-medium r">
                         MAT: {c.matricula || 'N/A'}
                       </span>
                     </div>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell py-2.5 text-center">
-                    <div className="flex flex-col items-center">
+                  <TableCell className="hidden md:table-cell py-2.5">
+                    <div className="flex flex-col items-start">
                       <span className="font-body font-medium text-sm">{c.cargo}</span>
-                      <span className="text-[10px] text-primary font-medium uppercase tracking-wider">
-                        {c.departamento}
-                      </span>
+                      <span className="text-overline text-primary font-medium r">{c.departamento}</span>
                     </div>
                   </TableCell>
                   <TableCell className="hidden lg:table-cell py-2.5 text-center">
                     <div className="flex flex-col items-center gap-0.5">
-                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
-                        Admissão
-                      </span>
+                      <span className="text-overline text-muted-foreground font-medium r">Admissão</span>
                       <div className="flex items-center justify-center gap-1.5">
                         <span className="font-body text-xs">{formatAdmissao(c.data_admissao)}</span>
                         {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
-                          <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal">
+                          <Badge variant="secondary" className="text-badge px-1.5 font-normal">
                             {passagensPorId![c.id].quantidadePassagens}ª passagem
                           </Badge>
                         )}
@@ -234,14 +230,14 @@ export function ColaboradorTable({
                     </div>
                   </TableCell>
                   <TableCell className="py-2.5 text-center">
-                    <div className="flex justify-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+                    <div className="flex justify-center gap-1">
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
                             variant="ghost"
                             size="icon"
                             aria-label="Visualizar"
-                            className="h-8 w-8 rounded-lg hover:bg-info/10 text-info"
+                            className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-info/10 hover:text-info"
                             onClick={(e) => {
                               e.stopPropagation();
                               navigate(`/colaboradores/${c.id}`);
@@ -258,7 +254,7 @@ export function ColaboradorTable({
                             variant="ghost"
                             size="icon"
                             aria-label="Editar"
-                            className="h-8 w-8 rounded-lg hover:bg-primary/10 text-primary"
+                            className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary"
                             onClick={(e) => {
                               e.stopPropagation();
                               navigate(`/colaboradores/editar/${c.id}`);
@@ -277,7 +273,7 @@ export function ColaboradorTable({
                                 variant="ghost"
                                 size="icon"
                                 aria-label={rotuloExcluir}
-                                className="h-8 w-8 rounded-lg hover:bg-destructive/10 text-destructive"
+                                className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                                 disabled={!historicoConferido || (motivos?.length ?? 0) > 0 || excluindoId === c.id}
                                 onClick={(e) => {
                                   e.stopPropagation();

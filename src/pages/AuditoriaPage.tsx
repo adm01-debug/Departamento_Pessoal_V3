@@ -278,7 +278,7 @@ export default function AuditoriaPage() {
                   <Shield className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <DialogTitle className="font-display text-xl">Detalhes do Log</DialogTitle>
+                  <DialogTitle>Detalhes do Log</DialogTitle>
                   <DialogDescription className="font-body">
                     Registro de alteração na tabela{' '}
                     <span className="font-semibold text-foreground">{selectedLog?.tabela}</span>

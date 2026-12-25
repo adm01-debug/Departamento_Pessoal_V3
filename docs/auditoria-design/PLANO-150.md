@@ -120,7 +120,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU 'actions=\{\n\s*<div className="flex (items-center )?gap-2">' src/pages/{ColaboradoresPage,ColaboradorFormPage,NotificacoesPage,PassivoTrabalhistaPage,ESocialPage,SSTPage,PontoPage,FeriasPage}.tsx` = 0 blocos (hoje 8). Em 375 px, `main.scrollWidth <= main.clientWidth` em 11 das 12 rotas e todos os botões do topo aparecem inteiros. Em /passivo-trabalhista restam só os valores da Composição (E034). Em 768 e 1024 px, nenhum botão do topo sai da tela e o título de /sst e de /esocial fica em uma linha. A sobra de /colaboradores a 768 px vem dos filtros (E085). Em 1366x768, os botões continuam ao lado do título; a única tela em que descem para a linha de baixo é /folha/calcular, cujo título passa de 2 linhas para 1. `npm run verificar:layout` e `npm run verificar:tipografia` passam, porque /avaliacao usa o PageLayout.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E004 — Corrigir os 7 degradês vermelhos e laranja que somem no meio do botão
 
@@ -439,7 +439,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "mb-8" src/components/ferias/FeriasKPIs.tsx` e `rg -n "lg:grid-cols-4 gap-6 mb-8" src/pages/FeriasPage.tsx` retornam 0 linhas (hoje 1 em cada). Em 1366x768 a barra de abas começa em y até 400, o vão entre indicadores e abas é de 24 px e a aba Solicitações mostra pelo menos 2 linhas inteiras sem rolar. Em 1920 não há faixa vazia ao lado dos indicadores. Nas 5 abas o cartão de Insights aparece abaixo do conteúdo e ocupa a largura toda. `npx vitest run src/components/__tests__/FeriasKPIs.test.tsx src/components/__tests__/FeriasInsights.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E021 — Impedir que as abas do Plano de Cargos cubram o conteúdo no celular
 
@@ -537,7 +537,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '"grid gap-6"|"w-\[2[05]0px\]' src/pages/FinanceiroBancarioPage.tsx src/pages/ContabilidadePage.tsx` retorna 0 linhas (hoje 4). Em 375 o conteúdo principal (elemento main) tem scrollWidth igual a clientWidth nas duas rotas e em todas as abas, e todos os botões aparecem inteiros. O cabeçalho global tem causa própria (E001) e não entra na medida. Em 1366 e 1920 título e ações continuam na mesma linha.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E028 — Mostrar a coluna Ações inteira nas tabelas de Premiações em 1366
 
@@ -719,7 +719,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'flex justify-between pt-6' src/pages/ContratacaoPage.tsx` sem resultado (hoje 2). `rg -c 'px-10 rounded-2xl text-lg' src/pages/ContratacaoPage.tsx` sem resultado (hoje 3). Em /contratacao com link válido, etapas de documentos e de assinatura, 375: os 2 botões inteiros, empilhados, com 12px entre eles e o principal em cima. Em 1366x768: Voltar à esquerda e principal à direita, como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E007
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E041 — Dar 8px entre os botões do rodapé das janelas em qualquer largura
 
@@ -777,7 +777,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '0\.625rem|0\.8125rem' src/index.css` sem resultado (hoje 4). `rg -c '^\s*(\.|@utility )text-data' src/index.css` = 1 (hoje 2). `rg -c '^\s*(\.|@utility )text-numeric' src/index.css` = 1 (hoje 2). `rg -c -- '--data-foreground:' src/index.css` = 2 (hoje 3). `rg 'text-(h2|display-xl|body-sm)\b' src` sem resultado (hoje há usos em 7 telas, mais o CSS). `rg -c '^@utility text-' src/index.css` = 12 (hoje sem resultado). `rg -c '^\s*\.(badge-(xp|coins|streak)|glass-dark|gradient-(lime|coins|info)|hover-(glow|lift|scale)) ' src/index.css` sem resultado (hoje 10). Em /dashboard, 1366x768 e 375: título em 24px, botões em 14px, rótulos em caixa alta em 12px, sem corte. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E045 — Definir 14px como tamanho padrão do texto do sistema
 
@@ -805,7 +805,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "font-family: '(Outfit|Plus Jakarta Sans)'" src/index.css` sem resultado (hoje 19). `rg -c 'wght@300' index.html` sem resultado (hoje 2). `rg 'font-black' src` sem resultado (hoje 2 linhas). `rg 'font-mono.*font-bold|font-bold.*font-mono' src` sem resultado (hoje 10 linhas). No navegador, um elemento .font-display calcula Outfit e um .font-body calcula Plus Jakarta Sans. Conferir /dashboard, /colaboradores, /ponto e /folha em 1366x768 e 375: nenhum título, aba ou botão quebra em linha nova ou fica cortado. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E047 — Criar a sombra shadow-card, que os cartões pedem e não existe
 
@@ -847,7 +847,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'z-\[' src -g '!**/**tests**/**' -g '!**/avaliacao/**' -g '!PontoGeoMapa.tsx' = 0 (hoje 7). rg -c 'z-nav' src/components/layout/MobileBottomNav.tsx = 1 (hoje 0). Em 375: a barra inferior computa z-index 40, a gaveta aberta cobre a barra e um aviso aparece sobre a janela aberta. Em 1366x768: com o mapa de /ponto na tela, uma lista aberta fica por cima dele. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E050 — Dar contraste à borda de campos e caixas de seleção
 
@@ -861,7 +861,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--input: (240 8% 57%|216 20% 43%);' src/index.css = 2 (hoje nenhuma). rg -n 'border border-primary' src/components/ui/checkbox.tsx src/components/ui/radio-group.tsx = 0 (hoje 2). rg -n 'rounded border-border/40' src/pages/ESocialPage.tsx = 0 (hoje 2). Em /esocial a 1366x768, nos dois temas, as caixas da tabela têm borda visível, com 3:1 ou mais. No formulário de /cargos, um campo sem border-border/NN mede o mesmo. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E051 — Escurecer o anel de foco no tema claro
 
@@ -875,7 +875,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** sed -n '/:root {/,/\.dark {/p' src/index.css | rg -c -- '--ring: 68 100% 29%' = 1 (hoje 0). rg -nP 'focus(-visible)?:ring-primary(?!-foreground)' src -g '!**/**tests**/**' -g '!**/avaliacao/**' = 0 (hoje 14). Em /colaboradores a 1366x768, tema claro, a tecla Tab mostra anel verde-oliva visível em cada campo da barra de filtros. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E052 — Escurecer o texto secundário no tema claro
 
@@ -917,7 +917,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -nU '(<(p|span|TableCell|td|label|Label|h[1-6])\b[^>]_|placeholder:)text-muted-foreground/[0-9]' src -g '_.tsx' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' -g '!**/**tests**/**' = 0 (hoje 76 trechos). rg -n 'text-muted-foreground/[0-9]' src/components/recrutamento/PipelineColumn.tsx src/components/admissoes/KanbanColumn.tsx = 0 (hoje 5). Em /recrutamento e /admissoes a 1366x768, o texto de coluna vazia mede 4,5:1 ou mais nos dois temas. Vitest de LoginPageAjustesVisuais passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E052
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E055 — Criar a paleta única de gráficos e tirar as cores que somem
 
@@ -1068,7 +1068,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{ui,layout,notifications} src/pages/NotificacoesPage.tsx src/components/{MfaGate,ProtectedRoute,RouteErrorBoundary}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 53). Em 1366x768, abrir o menu do perfil, o seletor de empresa, a busca rápida e o sino: nenhum texto abaixo de 12 px e nenhum corte. Em 375, os rótulos da barra inferior cabem em uma linha. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E063
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E065 — Eliminar texto abaixo de 12 px no Ponto
 
@@ -1092,7 +1092,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/ponto src/pages/PontoPage.tsx src/pages/PontoKioskPage.tsx -g '!**/_.test._' | wc -l → 0 (hoje 293). Em 1366x768 e em 375, /ponto não tem texto próprio abaixo de 12 px, nem corte, nem rolagem lateral da página. Os testes PontoAcoesCards, PontoAcoesCabecalho e PontoGeoEstrutura passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E066 — Eliminar texto abaixo de 12 px em Admissões, Onboarding e Contratação
 
@@ -1114,7 +1114,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{admissoes,admissao,contratacao} src/pages/{ContratacaoPage,OnboardingPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 125). Em 1366x768, /onboarding mantém 3 cartões por linha sem texto cortado sem title, e /admissoes não tem texto próprio abaixo de 12 px. Em 375, /contratacao não tem rolagem lateral.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E067 — Eliminar texto abaixo de 12 px no eSocial
 
@@ -1135,7 +1135,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/esocial src/pages/ESocialPage.tsx -g '!**/_.test._' | wc -l → 0 (hoje 118). Em 1366x768, percorrer as abas de /esocial: nenhum texto próprio abaixo de 12 px e nenhum selo cortado. Em 375, a página não rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E068 — Eliminar texto abaixo de 12 px em Desligamentos e na Calculadora de Rescisão
 
@@ -1156,7 +1156,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{desligamentos,calculadoraRescisao} src/pages/CalculadoraRescisaoPage.tsx -g '!**/_.test._' | wc -l → 0 (hoje 109). Em 1366x768, /desligamentos (lista, detalhe e trilha) e /calculadora-rescisao não têm texto próprio abaixo de 12 px nem valor cortado. Em 375, a página não rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E069 — Eliminar texto abaixo de 12 px no Banco de Horas e nas Horas Extras
 
@@ -1178,7 +1178,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{banco-horas,horas-extras} -g '!**/_.test._' | wc -l → 0 (hoje 105). Em 1366x768, /banco-horas mostra o extrato inteiro sem rolagem lateral da página, e /horas-extras não corta nome, hora nem botão. Em 375, a página não rola para o lado. Os testes dos dois módulos passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E070 — Eliminar texto abaixo de 12 px na ficha do Colaborador
 
@@ -1200,7 +1200,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{colaborador-detalhes,colaboradores} src/pages/{ColaboradorDetalhesPage,ColaboradorFormPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 104). Em 1366x768, percorrer as abas da ficha e a lista /colaboradores: nenhum texto próprio abaixo de 12 px e nenhum selo cortado. Em 375, a página não rola para o lado. O teste TrabalhoHierarquiaTabTimeline passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E071 — Eliminar texto abaixo de 12 px nos painéis e relatórios
 
@@ -1222,7 +1222,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{dashboard,relatorios} src/pages/{DashboardExecutivoPage,IndicadoresPessoalPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 82). Em 1366x768, /dashboard e /dashboard-executivo não têm nenhum texto abaixo de 12 px nem cartão com texto cortado. Em 375, a página não rola para o lado. O teste MetricCard passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E063, E064
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E072 — Eliminar texto abaixo de 12 px na Folha
 
@@ -1243,7 +1243,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{folha,obrigacoes} src/pages/{FolhaPage,FolhaCompliancePage,FolhaPagamentoPage,ProvisoesPage,HoleritesPage,RubricasPage,PassivoTrabalhistaPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 70). Em 1366x768, /folha/calcular e /provisoes não têm texto próprio abaixo de 12 px, e as colunas de valor em R$ aparecem inteiras. Em 375, a página não rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 4 — Componentes base
 
@@ -1260,7 +1260,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** Devem dar 0: rg 'fixed left-(\[50%\]|1/2)._w-full max-w' src -g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' | wc -l (hoje 8); rg 'text-\[17px\]' src -g '!**/avaliacao/**' | wc -l (hoje 10); rg 'text-\[13px\]' src/components/ui/{dialog,sheet,alert-dialog,animated-cascade-dialog}.tsx | wc -l (hoje 4); rg '<DialogTitle className="[^"]_text-(sm|base|lg|xl|2xl|heading|\[)' src -g '_.tsx' -g '!**/avaliacao/**' | wc -l (hoje 25). Não devem devolver nenhuma linha: rg -U --count-matches --no-filename '<(Alert)?DialogContent[^>]_rounded-' src -g '_.tsx' -g '!**/**tests**/**' -g '!**/avaliacao/**' (hoje soma 44); rg -U --count-matches --no-filename '<(CascadeDialogFrame|AnimatedCascadeDialog|TreinamentosCascadeDialog)\b(?:=>|[^>])_?rounded-' src -g '_.tsx' -g '!**/**tests**/**' -g '!**/avaliacao/**' (hoje soma 21). Em 375x812, /cargos, Novo Cargo: a janela mede 343 px, com 16 px de margem e raio 16. Em 375x500, dá para rolar até Salvar, também em Nova Admissão e no kit de onboarding. Em 1366x768, título com 16 px, descrição com 14 px, e a janela de detalhe de /auditoria continua sem respiro interno extra. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E016, E041, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E074 — Criar 4 larguras nomeadas de janela e migrar as larguras avulsas
 
@@ -1274,7 +1274,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -U --count-matches --no-filename '<(Alert)?DialogContent[^>]_max-w-' src -g '_.tsx' -g '!**/**tests**/**' -g '!**/avaliacao/**' → nenhuma linha (hoje soma 101 em 88 arquivos). rg -U --count-matches --no-filename '<(CascadeDialogFrame|AnimatedCascadeDialog|TreinamentosCascadeDialog)\b(?:=>|[^>])_?max-w-' src -g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' → nenhuma linha (hoje soma 30 em 27). rg 'fixed left-\[50%\].*max-w-(\[|lg)' src/components/admissoes -g '!**/**tests**/**' | wc -l → 0 (hoje 5). Em 1366x768, medir: /financeiro-bancario nova conta 560 px, /premiacoes pagamento 460 px, /recrutamento desempenho de vagas 960 px. Em 375, todas ficam com 343 px. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E073
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E075 — Trazer a altura dos botões para 32, 36 ou 40 px
 
@@ -1307,7 +1307,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -U --count-matches --no-filename '<Button\b(?:[^>]|=>)_?from-primary[^ ]_ to-primary' src -g '*.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' → nenhuma linha (hoje soma 45 em 27 arquivos). Em 1366x768, nos temas claro e escuro, o botão principal de /esocial, /ferias, /lgpd e /backup tem cor lisa igual ao de /cargos, com texto escuro. Nenhum botão muda de tamanho ou de lugar.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E077 — Voltar ao limão os botões de ação pintados com cor de módulo
 
@@ -1327,7 +1327,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -U --count-matches --no-filename '<Button\b(?:[^>]|=>)_?(from-(destructive|warning|info|success|xp|red-600)|\bbg-(info|success) )' src -g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' → nenhuma linha (hoje soma 24 em 18 arquivos). rg 'bg-destructive hover' src/pages/PassivoTrabalhistaPage.tsx | wc -l → 0 (hoje 1). Em 1366x768, nos temas claro e escuro, o botão principal de /afastamentos, /beneficios, /documentos, /desligamentos e /sst é limão liso com texto escuro. Na janela de novo desligamento, o botão de confirmar é vermelho liso.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E007
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E078 — Fixar o padding dos cards em 24px no computador e 16px no celular
 
@@ -1349,7 +1349,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP '<Card(Content|Header|Footer)\b[^>]*[" ](p-3|p-5|pt-4)(?=[" ])' src -g '*.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' -g '!**/__tests__/**' -g '!*.test.tsx' | wc -l` dá 0 (hoje 91). Em 1366x768 o card padrão mede 24px de padding e um card com `p-0` continua em 0. Em 375 o card padrão mede 16px. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** A
 - **Depende de:** E056
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E079 — Fixar o título de card em text-heading (16px, peso 600)
 
@@ -1363,7 +1363,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<CardTitle[^>]*text-(xs|sm|base|lg|xl|h3|\[\d)' src -g '*.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' -g '!**/__tests__/**' -g '!*.test.tsx' | wc -l` dá 0 (hoje 252). Em 1366x768, os títulos de card de /configuracoes, /admissoes, /colaboradores/:id e /backup medem 16px com peso 600. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E060
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E080 — Corrigir raio e altura na base das abas e apagar as sobrescritas
 
@@ -1377,7 +1377,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU '<TabsList\b[^>]*(rounded-|[" ]h-\d|bg-)' src -g '*.tsx' -g '!*.test.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' | rg -c '<TabsList'` dá 9, só as exceções citadas (hoje 38). `rg -nU '<TabsTrigger\b(?:[^>]|=>)*?[" ]rounded-(sm|md|lg|xl|full|2xl|xs)' src -g '*.tsx' -g '!*.test.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' | wc -l` dá 0 (hoje 115). Em 1366x768, as abas de /ferias, /faltas e /admissoes medem 40px, com raio de 12px na barra e 8px na aba. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E002, E039
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E081 — Tabela base com linha de 48px e cabeçalho de 40px, fixo nas listas
 
@@ -1391,7 +1391,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU '<TableHead\b[^>]*[" ]h-' src -g '*.tsx' -g '!**/avaliacao/**' | wc -l` dá 0 (hoje 46). `rg -nU '<TableHead\b[^>]*[" `]py-' src -g '*.tsx' -g '!**/avaliacao/**' | rg -c ' py-'` não acha nada (hoje 7). Em 1366x768, em /centros-custo, /departamentos, /vales, /seguros-vida, /controle-acesso e /feriados: cabeçalho de 40px, linha de 48 ou 49px e pelo menos 8 linhas visíveis quando houver dados. Ao rolar a tabela nas telas com cabeçalho fixo, ele continua visível. Em 375 a tabela rola só dentro dela. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E024, E049
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E082 — Baixar as barras de busca e filtro de tabela de 44 para 36px
 
@@ -1406,7 +1406,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP 'h-11(?! sm:h-9)' src/components/ui/data-table-toolbar.tsx src/components/treinamentos/*Filtros.tsx | wc -l` dá 0 (hoje 21). `rg -n 'rounded-xl' src/components/ui/data-table-toolbar.tsx src/components/treinamentos/*Filtros.tsx | wc -l` dá 0 (hoje 24). Em 1366x768, busca, filtros e botões de /auditoria, /cargos e /treinamentos medem 36px e começam na mesma altura. Em 375 a busca mede 44px. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E083 — Reduzir 13 opacidades de borda a uma só: border-border
 
@@ -1444,7 +1444,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'sm:grid-cols-5|max-w-\[1400px\]|emptySparkline' src/pages/DashboardPage.tsx | wc -l` dá 0 (hoje 8). `rg -n 'text-display' src/components/dashboard src/pages/DashboardPage.tsx | wc -l` dá 0 (hoje 3). `rg -n 'hover:shadow-glow|Ver todas' src/components/dashboard/ProximasAtividadesCard.tsx | wc -l` dá 0 (hoje 2). Em 1366x768: 4 indicadores na largura toda, 8 ações em 2 linhas de 4, competência sem caixa e nota de saúde uma única vez. Em 1920 o conteúdo usa a mesma largura das outras telas. Em 375 os indicadores ficam em 1 coluna.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E010, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E085 — Mostrar mais pessoas por tela e ações sempre visíveis em Colaboradores
 
@@ -1464,7 +1464,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'opacity-40 group-hover' src/components/colaboradores/ColaboradorTable.tsx` não acha nada (hoje 1). `rg -nP '"w-\[1[48]0px\]' src/components/colaboradores/ColaboradorFilters.tsx | wc -l` dá 0 (hoje 3). Em 1366x768: a primeira pessoa começa até y=425, a linha mede até 57px, aparecem pelo menos 6 pessoas e os botões são legíveis sem passar o mouse. Em 375 os seletores ocupam a largura toda e nenhum indicador fica sozinho.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E014, E075, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E086 — Ajustar resumo, títulos e números da ficha do colaborador
 
@@ -1600,7 +1600,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'text-5xl|repeat: Infinity|h-\[1.9rem\]' src/components/ponto/PontoClockRegister.tsx src/components/ponto/PontoStreakCard.tsx src/components/ponto/PontoUltimasBatidasCard.tsx | wc -l` dá 2, só as animações das linhas 374 e 449 do relógio (hoje 6). `rg -c 'mb-6 bg-primary/5' src/pages/PontoPage.tsx` não acha nada (hoje 1). Em 1366x768, em /ponto: abas até y=210 (hoje 256), as três colunas terminam na mesma linha e as linhas da tabela de batidas medem de 44 a 49px. Em 375x812, o relógio e os 4 botões aparecem com até 100px de rolagem e os indicadores vêm depois.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E065, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E092 — Fazer as abas Registros e Ajustes do Ponto abrirem o conteúdo que o nome promete
 
@@ -1672,7 +1672,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'grid grid-cols-3' src/components/ferias/FeriasAlertasCriticosCard.tsx` = 0 (hoje 1). `rg -n 'py-6 px-8' src/components/ferias/GerenciamentoPeriodos.tsx` = 0 (hoje 1). `rg -n '#e2e8f0' src/components/ferias/FeriasDashboard.tsx` = 0 (hoje 1). Em 1366x768: linhas da aba Solicitações com até 48px, tabela sem rolagem lateral e botões do insight dentro do cartão. Em 375: 'Confirmar pagamento' inteiro e cada selo em 1 linha. Testes FeriasTable e FeriasInsights passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E020, E042, E044, E055, E075, E076, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E096 — Subir a lista de Afastamentos e trocar as cores soltas por cores do sistema
 
@@ -1707,7 +1707,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'className="grid gap-4 md:grid-cols-4"|<CardContent className="pt-6">' src/pages/ESocialPage.tsx` = 0 (hoje 2). `rg -n 'font-medium truncate' src/components/esocial/ESocialPendenciasCard.tsx` = 0 (hoje 1). `rg -n 'homologação' src/pages/ESocialPage.tsx` ainda encontra a descrição. Em 1366x768: ao menos 3 eventos inteiros visíveis e, no topo da página e do cartão, só 'Novo Evento' em limão. Em 375: indicadores em 2 colunas. Testes ESocialPageBotaoSST e ESocialPendenciasCard passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E003, E042, E044, E057, E060, E067, E076
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E098 — Dar a largura toda à tabela de Exames e pôr o gráfico em faixa abaixo dela
 
@@ -2003,7 +2003,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'onExcluir=\{\(id\) => excluir(Epi)?\.mutate\(id\)\}|excluir\.mutateAsync\(pesquisa\.id\)|onClick=\{\(\) => (excluirCertificado\(\{ id: c\.id \}\)|onExcluir\(escala\.id\)|limparAntigas\(\))\}' src/pages/MedidasDisciplinaresPage.tsx src/pages/ExamesPage.tsx src/pages/EPIsPage.tsx src/pages/PesquisasClimaPage.tsx src/pages/NotificacoesPage.tsx src/components/esocial/tabs.tsx src/components/turnos/DialogoConflitos.tsx = 0 (hoje 7). Os testes ESocialConfigTab.certificados, useNotificacoes e PesquisasClima passam. Em 1366x768 e 375, nas 7 telas, o primeiro clique mostra a pergunta, com o nome do item nas exclusões individuais por diálogo. Cancelar não grava nada e só um diálogo aparece durante o envio.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E116 — Pedir confirmação antes de desvincular, encerrar ou cancelar
 

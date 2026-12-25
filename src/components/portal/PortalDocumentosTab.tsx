@@ -276,10 +276,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-h3 font-display font-bold">Gestão de Documentos</h2>
-        <Button
-          className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
-          onClick={() => setShowUpload(true)}
-        >
+        <Button className="rounded-xl font-body" onClick={() => setShowUpload(true)}>
           <Upload className="h-4 w-4 mr-2" />
           Enviar Novo
         </Button>
@@ -401,7 +398,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       <Dialog open={showUpload} onOpenChange={setShowUpload}>
         <DialogContent className="rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="font-display">Enviar Documento</DialogTitle>
+            <DialogTitle>Enviar Documento</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
@@ -434,9 +431,9 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                   </div>
                 ) : (
                   <div>
-                    <Upload className="h-8 w-8 mx-auto text-muted-foreground/40 mb-2" />
+                    <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                     <p className="font-body text-sm text-muted-foreground">Clique para selecionar</p>
-                    <p className="font-body text-[10px] text-muted-foreground/60 mt-1">PDF, PNG ou JPG até 10MB</p>
+                    <p className="font-body text-[10px] text-muted-foreground mt-1">PDF, PNG ou JPG até 10MB</p>
                   </div>
                 )}
               </div>
@@ -448,7 +445,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
-              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary  h-9"
+              className="h-11 w-full rounded-xl bg-gradient-to-r from-warning to-primary  h-9"
               onClick={handleUpload}
               disabled={uploading || !file || !tipo}
             >
@@ -461,9 +458,9 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
 
       {/* Signature Dialog */}
       <Dialog open={!!docToSign} onOpenChange={(o) => !o && setDocToSign(null)}>
-        <DialogContent className="sm:max-w-lg rounded-2xl">
+        <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="font-display">Assinatura de Documento</DialogTitle>
+            <DialogTitle>Assinatura de Documento</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <p className="text-sm text-muted-foreground font-body">

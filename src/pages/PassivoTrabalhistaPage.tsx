@@ -248,7 +248,7 @@ export default function PassivoTrabalhistaPage() {
       icon={<Scale className="h-5 w-5 text-destructive-foreground" />}
       gradient="from-destructive to-destructive/70"
       actions={
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs font-mono">
             Competência: {competenciaLabel}
           </Badge>
@@ -258,7 +258,7 @@ export default function PassivoTrabalhistaPage() {
           </Button>
           <Button
             size="sm"
-            className="rounded-xl shadow-lg bg-destructive hover:bg-destructive/90"
+            className="rounded-xl"
             disabled={!data?.riskEmployees?.length}
             onClick={() => {
               const linhas = (data?.riskEmployees ?? []).map((e: RiskEmp) => ({
@@ -390,7 +390,7 @@ export default function PassivoTrabalhistaPage() {
                           : formatCurrency(kpi.value))}
                     </h3>
                     <p className="text-xs font-medium text-foreground/80 mt-1">{kpi.label}</p>
-                    <p className="text-[10px] text-muted-foreground mt-2 flex items-center gap-1">
+                    <p className="text-caption text-muted-foreground mt-2 flex items-center gap-1">
                       <Info className="h-3 w-3" /> {kpi.desc}
                     </p>
                   </CardContent>
@@ -403,7 +403,7 @@ export default function PassivoTrabalhistaPage() {
       {data?.divergencias && data.divergencias.length > 0 && (
         <Card className="mb-6 border border-warning/40 bg-warning/5 rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2 text-warning">
+            <CardTitle className="text-heading font-display flex items-center gap-2 text-warning">
               <AlertTriangle className="h-4 w-4" />
               Divergências de Provisionamento Detectadas ({data.divergencias.length})
             </CardTitle>
@@ -444,7 +444,7 @@ export default function PassivoTrabalhistaPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <Card className="lg:col-span-2 border rounded-2xl shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-destructive" />
               Projeção de Evolução do Passivo (6 Meses)
             </CardTitle>
@@ -501,7 +501,7 @@ export default function PassivoTrabalhistaPage() {
 
         <Card className="border rounded-2xl shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <PieChart className="h-5 w-5 text-primary" />
               Composição do Passivo
             </CardTitle>

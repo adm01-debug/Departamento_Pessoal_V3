@@ -456,7 +456,7 @@ export default function RecrutamentoPage() {
         icon={<UserSearch className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Dialog open={vagaDialogOpen && !!vagaEditandoId} onOpenChange={setVagaDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="rounded-xl shadow-lg" onClick={abrirNovaVaga}>
@@ -464,7 +464,7 @@ export default function RecrutamentoPage() {
                   Nova Vaga
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+              <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{vagaEditandoId ? 'Editar Vaga' : 'Anunciar Nova Vaga'}</DialogTitle>
                 </DialogHeader>
@@ -1003,7 +1003,7 @@ export default function RecrutamentoPage() {
             if (!o) setCandidatoParaVaga(null);
           }}
         >
-          <DialogContent className="max-w-md">
+          <DialogContent size="sm">
             <DialogHeader>
               <DialogTitle>Adicionar {candidatoParaVaga?.nome} a uma vaga</DialogTitle>
             </DialogHeader>

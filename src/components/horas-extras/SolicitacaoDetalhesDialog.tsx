@@ -82,7 +82,7 @@ const BLOCOS_CASCATA_COM_DECISAO = BLOCOS_CASCATA + 1;
 function Fato({ rotulo, valor, className }: { rotulo: string; valor: string; className?: string }) {
   return (
     <div className={cn('min-w-0', className)}>
-      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{rotulo}</p>
+      <p className="text-overline text-muted-foreground">{rotulo}</p>
       <p className="mt-0.5 truncate text-[13px] font-medium text-foreground" title={valor}>
         {valor}
       </p>
@@ -133,7 +133,7 @@ export function SolicitacaoDetalhesDialog({
       // Geometria da janela PRESERVADA sobre a casca compartilhada: o raio
       // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima), a largura
       // (`sm:max-w-[560px]`) e a cor da borda são os do antigo `DialogContent`.
-      className="border-border sm:max-w-[560px] rounded-none sm:rounded-lg"
+      className="border-border sm:max-w-[560px] sm:rounded-lg"
       // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
       contentClassName="grid gap-3 p-5"
     >
@@ -179,7 +179,7 @@ export function SolicitacaoDetalhesDialog({
           {/* BLOCO 4 — motivo informado na solicitação. */}
           <motion.div variants={cascadeItemVariants}>
             <div>
-              <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Motivo</p>
+              <p className="text-overline text-muted-foreground">Motivo</p>
               <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-foreground">
                 {registro.motivo?.trim() || 'Motivo não informado'}
               </p>
@@ -197,7 +197,7 @@ export function SolicitacaoDetalhesDialog({
                   </p>
                 )}
                 {registro.aprovado_em && (
-                  <p className="mt-1 text-[11px] text-muted-foreground">
+                  <p className="mt-1 text-caption text-muted-foreground">
                     Decidida em {formatDate(registro.aprovado_em)}
                   </p>
                 )}

@@ -74,7 +74,7 @@ export default function BackupPage() {
         icon={<Database className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               onClick={() => handleBackup('csv')}
               disabled={!!backing}
@@ -91,7 +91,7 @@ export default function BackupPage() {
             <Button
               onClick={() => handleBackup('json')}
               disabled={!!backing}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body"
+              className="rounded-xl hover:opacity-90 shadow-lg font-body"
             >
               {backing === 'json' ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />

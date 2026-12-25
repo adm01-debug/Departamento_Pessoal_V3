@@ -97,7 +97,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <Card className="rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
+            <CardTitle className="text-heading font-display">Admissões vs Desligamentos</CardTitle>
             <CardDescription className="text-xs font-body">Últimos 6 meses</CardDescription>
           </CardHeader>
           <CardContent>
@@ -132,7 +132,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
 
         <Card className="rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
+            <CardTitle className="text-heading font-display">Headcount por Departamento</CardTitle>
             <CardDescription className="text-xs font-body">Colaboradores ativos</CardDescription>
           </CardHeader>
           <CardContent>
@@ -150,7 +150,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
 
         <Card className="rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Distribuição Salarial</CardTitle>
+            <CardTitle className="text-heading font-display">Distribuição Salarial</CardTitle>
             <CardDescription className="text-xs font-body">Por faixa de salário</CardDescription>
           </CardHeader>
           <CardContent>
@@ -179,7 +179,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
 
         <Card className="rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Projeção de Custos</CardTitle>
+            <CardTitle className="text-heading font-display">Projeção de Custos</CardTitle>
             <CardDescription className="text-xs font-body">Estimativa mensal (salários + encargos)</CardDescription>
           </CardHeader>
           <CardContent>

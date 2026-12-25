@@ -114,7 +114,7 @@ export function QuickStat({
         <Icon className="h-4 w-4 text-primary-foreground" />
       </div>
       <div>
-        <p className="text-h2 font-display font-bold">
+        <p className="text-data">
           <AnimatedNumber value={value} />
         </p>
         <p className="text-caption text-muted-foreground font-body">{label}</p>
@@ -227,7 +227,7 @@ export function AlertasRHWidget() {
           <span className="flex-1 truncate text-body font-body text-xs font-medium">
             {a.titulo || a.mensagem || 'Alerta de sistema'}
           </span>
-          <Badge variant="outline" className="text-[9px] uppercase font-bold tracking-tight opacity-70">
+          <Badge variant="outline" className="text-overline tracking-tight opacity-70">
             {a.tipo || 'Normal'}
           </Badge>
         </motion.div>
@@ -272,7 +272,7 @@ export function CadastroIncompletoWidget() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="truncate text-xs font-semibold font-display">{c.nome_completo || 'Colaborador'}</p>
-            <p className="text-[10px] text-muted-foreground truncate">
+            <p className="text-caption text-muted-foreground truncate">
               {Array.isArray(c.campos_faltantes) ? c.campos_faltantes.join(', ') : 'Dados pendentes'}
             </p>
           </div>
@@ -293,7 +293,7 @@ export function ESocialMonitorWidget() {
           <ShieldCheck className="h-4 w-4 text-success" />
           <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Compliance eSocial</span>
         </div>
-        <Badge variant="outline" className="text-[10px] bg-success/5 text-success border-success/20">
+        <Badge variant="outline" className="text-badge bg-success/5 text-success border-success/20">
           98% Aceitação
         </Badge>
       </div>
@@ -322,7 +322,7 @@ export function ESocialMonitorWidget() {
       <Button
         variant="outline"
         size="sm"
-        className="w-full rounded-xl text-[10px] h-8 gap-1.5"
+        className="w-full rounded-xl text-caption h-8 gap-1.5"
         onClick={() => navigate('/esocial')}
       >
         <ExternalLink className="h-3 w-3" />

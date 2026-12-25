@@ -256,14 +256,14 @@ export default function LGPDPage() {
         actions={
           <Dialog open={openSol} onOpenChange={setOpenSol}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+              <Button className="rounded-xl font-body">
                 <Plus className="mr-2 h-4 w-4" />
                 Nova Solicitação
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">Solicitação LGPD (Art. 18)</DialogTitle>
+                <DialogTitle>Solicitação LGPD (Art. 18)</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -321,7 +321,7 @@ export default function LGPDPage() {
                   </p>
                 </div>
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                   onClick={() => criarSol.mutate()}
                   disabled={!formSol.colaborador_id || criarSol.isPending}
                 >
@@ -354,7 +354,7 @@ export default function LGPDPage() {
             >
               <Card className="rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
-                <CardContent className="p-3 flex items-center gap-3">
+                <CardContent className="flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
@@ -369,32 +369,32 @@ export default function LGPDPage() {
         </div>
 
         <Tabs defaultValue="consentimentos">
-          <TabsList className="rounded-xl mb-4">
-            <TabsTrigger value="consentimentos" className="rounded-lg font-body">
+          <TabsList className="mb-4">
+            <TabsTrigger value="consentimentos" className="font-body">
               <Lock className="mr-1 h-4 w-4" />
               Consentimentos
             </TabsTrigger>
-            <TabsTrigger value="solicitacoes" className="rounded-lg font-body">
+            <TabsTrigger value="solicitacoes" className="font-body">
               <FileSearch className="mr-1 h-4 w-4" />
               Solicitações
             </TabsTrigger>
-            <TabsTrigger value="mapeamento" className="rounded-lg font-body">
+            <TabsTrigger value="mapeamento" className="font-body">
               <Database className="mr-1 h-4 w-4" />
               Mapeamento
             </TabsTrigger>
-            <TabsTrigger value="conformidade" className="rounded-lg font-body">
+            <TabsTrigger value="conformidade" className="font-body">
               <Eye className="mr-1 h-4 w-4" />
               Conformidade
             </TabsTrigger>
-            <TabsTrigger value="retencao" className="rounded-lg font-body">
+            <TabsTrigger value="retencao" className="font-body">
               <Clock className="mr-1 h-4 w-4" />
               Retenção
             </TabsTrigger>
-            <TabsTrigger value="alertas" className="rounded-lg font-body">
+            <TabsTrigger value="alertas" className="font-body">
               <ShieldAlert className="mr-1 h-4 w-4" />
               Alertas de acesso
             </TabsTrigger>
-            <TabsTrigger value="trilha" className="rounded-lg font-body">
+            <TabsTrigger value="trilha" className="font-body">
               <Fingerprint className="mr-1 h-4 w-4" />
               Trilha de acesso
             </TabsTrigger>
@@ -626,7 +626,7 @@ export default function LGPDPage() {
             <div className="space-y-4">
               <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <Eye className="h-4 w-4 text-primary" />
                     Score de Conformidade LGPD
                   </CardTitle>
@@ -707,7 +707,7 @@ export default function LGPDPage() {
               </Card>
               <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <Download className="h-4 w-4 text-primary" />
                     Exportação auditada de dados
                   </CardTitle>

@@ -81,7 +81,7 @@ export default function DepartamentosPage() {
         onAdd={podeGerir ? abrirNovo : undefined}
         addLabel={podeGerir ? 'Novo Departamento' : undefined}
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               className="h-9  rounded-xl font-bold bg-card/50 shadow-xs"
@@ -112,7 +112,7 @@ export default function DepartamentosPage() {
               </div>
             </TableCell>
             <TableCell>
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-muted-foreground bg-muted/40 px-2 py-1 rounded-lg w-fit">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-muted-foreground bg-muted/40 px-2 py-1 rounded-lg w-fit">
                 <Wallet className="h-3 w-3" />
                 {dept.codigo_centro_custo || 'GERAL'}
               </div>

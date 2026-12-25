@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 import {
   CASCADE_SAIDA_PADRAO,
   cascadeContainerVariantsPara,
@@ -50,7 +51,13 @@ export interface CascadeDialogFrameProps {
   onOpenChange: (open: boolean) => void;
   /** Quantos blocos cascateiam (título + seções). */
   blocks: number;
-  /** Classes da CAIXA. O padrão é o da janela compacta (`max-w-[460px]`). */
+  /**
+   * Faixa de largura. Omitida = `max-w-[460px]`, o literal hist?rico que o
+   * teste `NineBoxTalentosDialog` protege; com `size`, a medida vem dos tokens
+   * `--container-modal-*`.
+   */
+  size?: DialogSize;
+  /** Classes da CAIXA (aplicadas depois da faixa, ent?o podem sobrep?r). */
   className?: string;
   /** Classes do corpo interno que orquestra a cascata. */
   contentClassName?: string;
@@ -77,6 +84,7 @@ export function CascadeDialogFrame({
   open,
   onOpenChange,
   blocks,
+  size,
   className,
   contentClassName = 'p-5 space-y-3',
   onCloseAutoFocus,
@@ -100,8 +108,7 @@ export function CascadeDialogFrame({
             <DialogPrimitive.Content asChild forceMount onCloseAutoFocus={onCloseAutoFocus}>
               <motion.div
                 className={cn(
-                  'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background shadow-lg',
-                  className
+'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background shadow-lg', className
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={cascadeShellVariants(blocks, perfilSaida)}
@@ -119,7 +126,7 @@ export function CascadeDialogFrame({
                   initial="closed"
                   animate="open"
                   exit="closed"
-                  className={contentClassName}
+                  className={cn('min-h-0 overflow-y-auto', contentClassName)}
                 >
                   {children}
                 </motion.div>

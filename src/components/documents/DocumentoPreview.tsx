@@ -56,14 +56,14 @@ export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPrevie
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 overflow-hidden rounded-2xl">
+      <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 overflow-hidden">
         <DialogHeader className="p-4 border-b flex flex-row items-center justify-between bg-muted/20">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-primary/10 text-primary">
               <FileText className="h-5 w-5" />
             </div>
             <div>
-              <DialogTitle className="font-display text-base">{documento.nome || documento.nome_arquivo}</DialogTitle>
+              <DialogTitle>{documento.nome || documento.nome_arquivo}</DialogTitle>
               <p className="text-xs text-muted-foreground capitalize">
                 {documento.tipo} • {new Date(documento.created_at ?? '').toLocaleDateString('pt-BR')}
               </p>
@@ -96,7 +96,7 @@ export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPrevie
             <img src={url} alt={documento.nome} className="max-w-full max-h-full object-contain rounded-lg shadow-lg" />
           ) : (
             <div className="text-center space-y-4 p-12 bg-background rounded-3xl border border-dashed shadow-xs">
-              <FileText className="h-16 w-16 mx-auto text-muted-foreground/30" />
+              <FileText className="h-16 w-16 mx-auto text-muted-foreground" />
               <div>
                 <h3 className="font-display font-semibold">Visualização não disponível</h3>
                 <p className="text-sm text-muted-foreground mt-1">

@@ -235,9 +235,9 @@ export default function MedidasDisciplinaresPage() {
                 Nova Medida
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+            <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
+                <DialogTitle>Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
@@ -271,7 +271,7 @@ export default function MedidasDisciplinaresPage() {
               <MedidasTable
                 data={filtered}
                 onMarcarCiencia={(id) => marcarCiencia.mutate(id)}
-                onExcluir={(id) => excluir.mutate(id)}
+                onExcluir={(id) => excluir.mutateAsync(id).catch(() => undefined)}
                 onGerarPDF={(id) => gerarPDF.mutate(id)}
                 onAbrirDocumento={(path) => abrirDocumento.mutate(path)}
                 onAbrirContestacao={(m) => setContestMedida(m)}

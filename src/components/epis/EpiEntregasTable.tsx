@@ -45,7 +45,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-accent via-primary to-accent/50" />
-      <CardContent className="pt-4 px-0">
+      <CardContent className="p-4 px-0">
         <TooltipProvider>
           {/* Desktop */}
           <div className="hidden md:block">

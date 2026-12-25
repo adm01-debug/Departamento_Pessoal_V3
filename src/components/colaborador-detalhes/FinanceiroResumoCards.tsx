@@ -343,7 +343,7 @@ function HoleriteLinhaPreview({
   const descontos = h.total_descontos != null ? Number(h.total_descontos) : Math.max(0, bruto - liquido);
   return (
     <TableRow className="hover:bg-background/70 transition-colors">
-      <TableCell className="px-3 py-2.5 text-[11px] font-medium">
+      <TableCell className="px-3 py-2.5 text-caption font-medium">
         {formatCompetenciaAbrev(h.competencia) ?? h.competencia}
       </TableCell>
       <TableCell className="px-3 py-2.5 text-[11px] text-right tabular-nums">{formatCurrency(bruto)}</TableCell>
@@ -354,7 +354,7 @@ function HoleriteLinhaPreview({
         {formatCurrency(liquido)}
       </TableCell>
       <TableCell className="px-3 py-2.5 text-center">
-        <Badge variant={h.assinado ? 'success' : 'destructive'} size="sm" className="text-[9px] px-1.5 py-0 h-3.5">
+        <Badge variant={h.assinado ? 'success' : 'destructive'} size="sm" className="text-badge px-1.5">
           {h.assinado ? 'Assinado' : 'Pendente'}
         </Badge>
       </TableCell>
@@ -416,7 +416,7 @@ export function HoleritesPreviewCard({
       variants={cardVariants}
       className="border border-border rounded-2xl shadow-elevated h-full"
     >
-      <CardContent className="p-3 flex flex-col h-full">
+      <CardContent className="flex flex-col h-full">
         <div className="flex items-center justify-between gap-2 mb-1.5">
           <div className="flex items-center gap-2 font-display font-medium text-sm">
             <DollarSign className="h-5 w-5 text-primary" /> Holerites recentes

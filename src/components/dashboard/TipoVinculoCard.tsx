@@ -89,13 +89,13 @@ function TipoVinculoCardShell({
           `xp` (roxo): no dark mode `--accent` é um cinza quase idêntico ao fundo
           do card — o badge ficava praticamente invisível — e o padrão do resto
           do sistema é o badge "chapado" (`bg-{cor}/10 text-{cor}`). */}
-      <CardHeader className="p-3 pb-2 flex flex-row items-start gap-2">
+      <CardHeader className="h-7 p-3 pb-2 flex flex-row items-start gap-2">
         <div className="w-7 rounded-lg bg-[hsl(var(--xp))]/10 text-[hsl(var(--xp))] flex items-center justify-center shrink-0">
           <Briefcase className="h-4 w-4" />
         </div>
         <div>
           <CardTitle className="text-sm font-display">Tipo de Vínculo</CardTitle>
-          <p className="text-[11px] text-muted-foreground">Distribuição por regime de contratação</p>
+          <p className="text-caption text-muted-foreground">Distribuição por regime de contratação</p>
         </div>
       </CardHeader>
       {children}
@@ -115,7 +115,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
   if (!entradaConcluida || isLoading || !dados || total === 0) {
     return (
       <TipoVinculoCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
-        <CardContent className="p-3 pt-1 flex items-center gap-3">
+        <CardContent className="p-4 pt-1 flex items-center gap-3">
           <div
             aria-hidden
             className="h-[104px] w-[104px] shrink-0 rounded-full border-[13px] border-muted/40 animate-pulse"
@@ -134,7 +134,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
   // → montagem = arco do zero + cascata da legenda a partir de 0 ms.
   return (
     <TipoVinculoCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
-      <CardContent className="p-3 pt-1 flex items-center gap-3">
+      <CardContent className="p-4 pt-1 flex items-center gap-3">
         <DonutChart
           segments={dados.map((v, i) => ({
             label: v.nome,
@@ -165,7 +165,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
                 delay: movimentoReduzido ? 0 : atrasoLegenda(i),
                 ease: VINCULO_LEGENDA.curva,
               }}
-              className="flex items-center gap-1.5 py-1.5 text-[11px] first:pt-0 last:pb-0"
+              className="flex items-center gap-1.5 py-1.5 text-caption first:pt-0 last:pb-0"
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"

@@ -58,9 +58,9 @@ describe('Login — campos começam vazios e usam placeholder', () => {
     expect(campoSenha).toContain('placeholder="••••••••"');
   });
 
-  it('placeholder em cinza neutro com opacidade reduzida', () => {
-    expect(campoEmail).toContain('placeholder:text-muted-foreground/90');
-    expect(campoSenha).toContain('placeholder:text-muted-foreground/90');
+  it('placeholder em cinza neutro, sem opacidade (E054)', () => {
+    expect(campoEmail).toContain('placeholder:text-muted-foreground');
+    expect(campoSenha).toContain('placeholder:text-muted-foreground');
   });
 
   it('autofill do navegador é neutralizado pela classe `campo-login`', () => {
