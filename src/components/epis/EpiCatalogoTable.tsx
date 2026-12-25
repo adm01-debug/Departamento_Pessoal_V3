@@ -35,9 +35,9 @@ interface EpiCatalogoTableProps {
 
 export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTableProps) {
   return (
-    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
-      <CardContent className="p-4 px-0">
+      <CardContent className="pt-4 px-0">
         <TooltipProvider>
           {/* Desktop */}
           <div className="hidden md:block">
@@ -112,7 +112,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                                 size="icon"
                                 variant="ghost"
                                 aria-label="Editar"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onEditar(e)}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
@@ -206,7 +206,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         size="icon"
                         variant="ghost"
                         aria-label="Editar"
-                        className="w-7"
+                        className="h-7 w-7"
                         onClick={() => onEditar(e)}
                       >
                         <Pencil className="h-3.5 w-3.5" />

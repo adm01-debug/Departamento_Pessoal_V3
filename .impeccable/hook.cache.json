@@ -5,6 +5,7 @@
       "updatedAt": 1798137139275,
       "updatedAt": 1798140725865,
       "updatedAt": 1798132153221,
+      "updatedAt": 1798217582969,
       "files": {
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\copilot-etapas-015-090-261203-1900\\src\\components\\integracoes\\ConfigPanels.tsx": {
           "editCount": 2,
@@ -150,6 +151,25 @@
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\design-e064\\src\\pages\\__tests__\\OrganogramaPage.test.tsx": {
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\design-e064\\src\\pages\\DashboardPage.tsx": {
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\design-e064\\src\\components\\ui\\data-table-toolbar.tsx": {
+          "editCount": 1,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\dashboard\\DashboardHeader.tsx": {
+          "editCount": 2,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\ponto\\acoesCardsPonto.ts": {
+          "editCount": 1,
+          "findings": []
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\premiacoes\\AuditoriaEventoDialog.tsx": {
+          "editCount": 1,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\esocial\\tabs.tsx": {
           "editCount": 1,
           "findings": [],
           "cleanAcked": true

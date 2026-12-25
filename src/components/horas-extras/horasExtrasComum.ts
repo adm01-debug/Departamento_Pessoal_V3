@@ -107,6 +107,7 @@ export function seloStatus(status: string | null | undefined): string {
 export const CLASSE_CONTROLE_SECAO =
   'h-8 shrink-0 gap-[6px] rounded-[9px] border px-[11px] text-[11px] font-medium transition-colors';
   'h-[30px] shrink-0 gap-[6px] rounded-[9px] border px-[11px] text-control font-medium transition-colors';
+  'h-8 shrink-0 gap-[6px] rounded-[9px] border px-[11px] text-control font-medium transition-colors';
 
 /**
  * Classe do BOTÃO SECUNDÁRIO de navegação — o "Ver todas (N)" / "Mostrar menos"
@@ -181,6 +182,7 @@ export const MEDIDA_SELECT_PERIODO = 'sm:min-w-[138px]';
 export const CLASSE_CONTROLE_FILTRO =
   'h-8 w-full justify-between gap-[10px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-left text-[11px] transition-colors hover:border-primary/40 hover:bg-secondary/70 sm:w-auto sm:grow [&>svg]:shrink-0';
   'h-[38px] w-full justify-between gap-[10px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-left text-control transition-colors hover:border-primary/40 hover:bg-secondary/70 sm:w-auto sm:grow [&>svg]:shrink-0';
+  'h-8 w-full justify-between gap-[10px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-left text-control transition-colors hover:border-primary/40 hover:bg-secondary/70 sm:w-auto sm:grow [&>svg]:shrink-0';
 
 /**
  * PISO (e, quando o conteúdo é finito, TETO) de largura por select, em px de
@@ -213,9 +215,13 @@ export const CLASSE_CAMPO_BUSCA =
   'h-8 rounded-[10px] border-border bg-secondary/40 pl-[30px] text-[11px] transition-colors hover:border-primary/40 focus-visible:bg-background';
 const CLASSE_LIMPAR_BASE = 'h-8 shrink-0 gap-[6px] rounded-[10px] px-[12px] text-[11px]';
   'h-[38px] rounded-[10px] border-border bg-secondary/40 pl-[30px] text-control transition-colors hover:border-primary/40 focus-visible:bg-background';
+const CLASSE_LIMPAR_BASE = 'h-[38px] shrink-0 gap-[6px] rounded-[10px] px-[12px] text-control';
+  'h-8 rounded-[10px] border-border bg-secondary/40 pl-[30px] text-control transition-colors hover:border-primary/40 focus-visible:bg-background';
 
 /** Base do botão "Limpar" (largura vem do conteúdo; altura é a dos controles). */
-const CLASSE_LIMPAR_BASE = 'h-[38px] shrink-0 gap-[6px] rounded-[10px] px-[12px] text-control';
+const CLASSE_LIMPAR_BASE = 'h-8 shrink-0 gap-[6px] rounded-[10px] px-[12px] text-control';
+
+/** Base do botão "Limpar" (largura vem do conteúdo; altura é a dos controles). */
 
 /** Base do botão "Limpar" (largura vem do conteúdo; altura é a dos controles). */
 

@@ -43,7 +43,7 @@ function Snapshot({ titulo, dados }: { titulo: string; dados: Record<string, unk
  * (`avaliacao/AuditoriaDetalheDialog.tsx`). Nada de animação nova: os
  * variants/durações vêm de `ui/cascade-motion.ts`.
  *
- * CONTEÚDO/LAYOUT: inalterados. A caixa mantém `max-w-2xl`, `max-h-[88vh]`,
+ * CONTEÚDO/LAYOUT: inalterados. A caixa mantém `max-w-modal-lg`, `max-h-[88vh]`,
  * rolagem interna, `bg-card`, `border-border` e `sm:rounded-xl`; o corpo
  * mantém `p-5` + `grid gap-3`, e cada bloco continua com as MESMAS classes.
  * ============================================================================
@@ -77,6 +77,7 @@ export function AuditoriaEventoDialog({
       className="max-h-[88vh] max-w-2xl overflow-y-auto border-border/60 bg-card sm:rounded-xl"
       size="lg"
       className="max-h-[88vh] overflow-y-auto border-border/60 bg-card rounded-none sm:rounded-xl"
+      className="max-h-[88vh] max-w-modal-lg overflow-y-auto border-border bg-card rounded-2xl"
       contentClassName="grid gap-3 p-5"
       onCloseAutoFocus={
         retornarFocoPara

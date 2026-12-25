@@ -95,9 +95,9 @@ export function MedidasTable({
   };
 
   return (
-    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-destructive via-warning to-primary" />
-      <CardContent className="p-4 px-0">
+      <CardContent className="pt-4 px-0">
         <TooltipProvider>
           {/* Desktop Table */}
           <div className="hidden md:block">
@@ -201,7 +201,7 @@ export function MedidasTable({
                         <Button
                           size="sm"
                           variant="outline"
-                          className="text-[10px] rounded-lg"
+                          className="h-6 text-[10px] rounded-lg"
                           onClick={() => onMarcarCiencia(m.id)}
                         >
                           Registrar
@@ -226,7 +226,7 @@ export function MedidasTable({
                                 title="Ver documento da medida"
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 asChild
                               >
                                 <a href={safeHref(m.documento_url)} target="_blank" rel="noopener noreferrer">
@@ -243,7 +243,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onAbrirDocumento(m.pdf_url as string)}
                                 aria-label="Abrir documento gerado"
                               >
@@ -263,7 +263,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onGerarPDF(m.id)}
                                 disabled={gerandoPDFId === m.id}
                                 aria-label="Gerar documento PDF"
@@ -286,7 +286,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onGerarLinkCiencia(m)}
                                 aria-label="Gerar link de ciência"
                               >
@@ -302,7 +302,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onAbrirContestacao(m)}
                                 aria-label="Contestação"
                               >
@@ -325,7 +325,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onAbrirIntegracoes(m)}
                                 aria-label="Integrações da medida"
                               >
@@ -342,7 +342,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onEditar(m)}
                                 disabled={!podeEditarMedida(m)}
                                 aria-label="Corrigir"
@@ -423,7 +423,7 @@ export function MedidasTable({
                       <Button
                         size="sm"
                         variant="outline"
-                        className="text-[10px] rounded-lg"
+                        className="h-6 text-[10px] rounded-lg"
                         onClick={() => onMarcarCiencia(m.id)}
                       >
                         Ciência
@@ -433,7 +433,7 @@ export function MedidasTable({
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="w-7 rounded-lg"
+                        className="h-7 w-7 rounded-lg"
                         onClick={() => onEditar(m)}
                         disabled={!podeEditarMedida(m)}
                         aria-label="Corrigir"
