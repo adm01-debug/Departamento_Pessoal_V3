@@ -551,7 +551,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP '(?<!2)xl:(grid-cols-\[minmax|contain-size|min-h-0|overflow-y-auto|pr-1)' src/pages/PremiacoesPage.tsx src/components/premiacoes/PagamentosTab.tsx src/components/premiacoes/CampanhaLateral.tsx src/components/premiacoes/PagamentosLateral.tsx` retorna 0 linhas (hoje 8, contando o comentário da L782). Em 1366x768 as tabelas de Campanhas e Pagamentos não têm rolagem horizontal e todos os botões da coluna Ações aparecem inteiros, com o menu de reticências na linha de rascunho. Em 1366 a lateral aparece inteira abaixo da tabela, sem sobreposição. Em 1536 e 1920 ela continua ao lado e as tabelas não rolam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E029 — Colocar editar e excluir lado a lado em Movimentações
 
