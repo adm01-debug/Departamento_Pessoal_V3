@@ -537,7 +537,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '"grid gap-6"|"w-\[2[05]0px\]' src/pages/FinanceiroBancarioPage.tsx src/pages/ContabilidadePage.tsx` retorna 0 linhas (hoje 4). Em 375 o conteúdo principal (elemento main) tem scrollWidth igual a clientWidth nas duas rotas e em todas as abas, e todos os botões aparecem inteiros. O cabeçalho global tem causa própria (E001) e não entra na medida. Em 1366 e 1920 título e ações continuam na mesma linha.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E028 — Mostrar a coluna Ações inteira nas tabelas de Premiações em 1366
 
