@@ -337,7 +337,7 @@ export function CardPesquisa({
             variant="outline"
             size="sm"
             onClick={acaoPrincipal.onClick}
-            className=" gap-1 rounded-lg border-border bg-background/40 px-2.5 text-[11px] font-medium"
+            className="gap-1 rounded-lg border-border bg-background/40 px-2.5 text-[11px] font-medium"
           >
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />

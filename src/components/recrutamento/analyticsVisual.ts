@@ -214,7 +214,7 @@ export const BOTAO_ACAO_SELECT = `${BOTAO_ACAO} [&>svg]:h-[14px] [&>svg]:w-[14px
  * `BOTAO_ACAO` do topo para não competir com ele.
  */
 export const SELECT_PAINEL =
-  'inline-flex h-7 w-auto items-center justify-between gap-1 rounded-lg border border-border bg-[hsl(var(--foreground)/0.045)] px-2 text-[10.5px] font-medium leading-none text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring/50';
+  'inline-flex  h-8  w-auto items-center justify-between gap-1 rounded-lg border border-border bg-[hsl(var(--foreground)/0.045)] px-2 text-[10.5px] font-medium leading-none text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring/50';
 
 /**
  * GEOMETRIA do toggle de lista longa — a mesma em todas as cores.

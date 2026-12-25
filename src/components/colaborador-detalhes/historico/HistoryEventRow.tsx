@@ -146,14 +146,14 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
 
       <div className="flex shrink-0 items-start gap-1 pt-1">
         {hasDetail && (
-          <Button variant="ghost" size="sm" className=" rounded-lg px-2 text-xs" onClick={() => setDetailOpen(true)}>
+          <Button variant="ghost" size="sm" className="rounded-lg px-2 text-xs" onClick={() => setDetailOpen(true)}>
             Ver detalhes
           </Button>
         )}
         {event.onDelete && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className=" w-7 rounded-lg" aria-label="Mais ações">
+              <Button variant="ghost" size="icon" className="w-7 rounded-lg" aria-label="Mais ações">
                 <MoreHorizontal className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>

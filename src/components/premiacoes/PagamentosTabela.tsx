@@ -532,7 +532,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
           <Button
             size="sm"
             variant="outline"
-            className={cn('h-7 min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
+            className={cn(' min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
             title={acao.label}
             onClick={() => onAcaoPrincipal(linha, acao.tipo)}
           >

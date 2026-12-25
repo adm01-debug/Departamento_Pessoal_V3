@@ -22,7 +22,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
           title="Fechar painel de propriedades"
           variant="ghost"
           size="sm"
-          className=" w-6 p-0 rounded-lg"
+          className="w-6 p-0 rounded-lg"
           onClick={onClose}
         >
           <X className="h-3 w-3" />

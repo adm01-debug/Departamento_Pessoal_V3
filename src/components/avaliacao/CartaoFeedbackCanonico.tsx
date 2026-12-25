@@ -469,7 +469,7 @@ export function CartaoFeedbackCanonico({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className=" w-7 shrink-0 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className="w-7 shrink-0 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   aria-label={`Ações do feedback de ${item.avaliado}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />

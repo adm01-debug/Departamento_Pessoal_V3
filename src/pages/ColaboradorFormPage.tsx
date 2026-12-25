@@ -166,7 +166,7 @@ export default function ColaboradorFormPage() {
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
-              className="rounded-xl px-4 shadow-xs bg-card/50"
+              className="h-9  rounded-xl px-4 shadow-xs bg-card/50"
               onClick={() => navigate('/colaboradores')}
             >
               Cancelar
