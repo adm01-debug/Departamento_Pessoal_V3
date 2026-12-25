@@ -338,7 +338,7 @@ export function RubricasDialog() {
                       <Badge
                         variant={rubrica.tipo === 'provento' ? 'outline' : 'destructive'}
                         className={cn(
-                          'capitalize font-body text-[10px]',
+                          'capitalize font-body text-caption',
                           rubrica.tipo === 'provento' && 'bg-success/10 text-success border-success/20'
                         )}
                       >
@@ -369,10 +369,7 @@ export function RubricasDialog() {
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1">
                         {validarRubricaESocial(rubrica).valid ? (
-                          <Badge
-                            variant="outline"
-                            className="text-success border-success/30 bg-success/5 text-[9px] h-5"
-                          >
+                          <Badge variant="outline" className="text-success border-success/30 bg-success/5 text-badge">
                             Conforme
                           </Badge>
                         ) : (

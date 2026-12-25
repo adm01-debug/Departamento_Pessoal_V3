@@ -90,7 +90,7 @@ export function FolhaAuditoriaTable({ folhaId }: FolhaAuditoriaTableProps) {
                             severidadeVariants[(log.severidade ?? 'INFO') as keyof typeof severidadeVariants] ??
                             'secondary'
                           }
-                          className="text-[10px] px-1.5 py-0"
+                          className="text-caption px-1.5 py-0"
                         >
                           {log.severidade}
                         </Badge>

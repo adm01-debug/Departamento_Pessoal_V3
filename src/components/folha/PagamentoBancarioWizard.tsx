@@ -123,7 +123,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       </div>
                       <div>
                         <p className="font-bold">Lote PIX</p>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-caption text-muted-foreground leading-tight">
                           Liquidação instantânea (24/7). Ideal para fintechs e bancos digitais.
                         </p>
                       </div>
@@ -143,7 +143,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       </div>
                       <div>
                         <p className="font-bold">Remessa CNAB</p>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-caption text-muted-foreground leading-tight">
                           Padrão FEBRABAN 240. Ideal para grandes bancos e agendamento.
                         </p>
                       </div>

@@ -390,7 +390,7 @@ export default function PassivoTrabalhistaPage() {
                           : formatCurrency(kpi.value))}
                     </h3>
                     <p className="text-xs font-medium text-foreground/80 mt-1">{kpi.label}</p>
-                    <p className="text-[10px] text-muted-foreground mt-2 flex items-center gap-1">
+                    <p className="text-caption text-muted-foreground mt-2 flex items-center gap-1">
                       <Info className="h-3 w-3" /> {kpi.desc}
                     </p>
                   </CardContent>

@@ -166,10 +166,7 @@ export default function HoleritesPage() {
           {/* Summary KPIs */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              { label: 'Total Proventos', value: totals.proventos, gradient: 'from-emerald-500 to-teal-500' },
-              { label: 'Total Descontos', value: totals.descontos, gradient: 'from-rose-500 to-red-500' },
-              { label: 'Total Líquido', value: totals.liquido, gradient: 'from-blue-500 to-indigo-500' },
-            ].map((kpi, i) => (
+              { label:'Total Proventos', value: totals.proventos, gradient:'from-emerald-500 to-teal-500'}, { label:'Total Descontos', value: totals.descontos, gradient:'from-rose-500 to-red-500'}, { label:'Total Líquido', value: totals.liquido, gradient:'from-blue-500 to-indigo-500'}, ].map((kpi, i) => (
               <motion.div
                 key={kpi.label}
                 initial={{ opacity: 0, y: 10 }}
@@ -244,9 +241,9 @@ export default function HoleritesPage() {
                             >
                               <TableCell>
                                 <div className="flex flex-col">
-                                  <span className="font-bold text-slate-800">{colab?.nome_completo || 'N/A'}</span>
+                                  <span className="font-bold text-slate-800">{colab?.nome_completo ||'N/A'}</span>
                                   <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
-                                    {colab?.cargo || 'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) : '---'}
+                                    {colab?.cargo ||'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) :'---'}
                                   </span>
                                 </div>
                               </TableCell>

@@ -101,7 +101,7 @@ export function FGTSDigitalDashboard({
         <CardTitle className="text-lg font-display flex items-center gap-2">
           <Landmark className="h-5 w-5 text-success" />
           FGTS Digital
-          <Badge variant="outline" className="text-[10px] ml-2 border-primary/20 text-primary">
+          <Badge variant="outline" className="text-badge ml-2 border-primary/20 text-primary">
             Competência {competencia}
           </Badge>
         </CardTitle>
@@ -157,7 +157,7 @@ export function FGTSDigitalDashboard({
               </div>
               <div className="text-xs">
                 <p className="font-medium">Conciliação com a folha</p>
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   {conciliacao
                     ? conciliacao.conciliado
                       ? `Guias FGTS apuradas e FGTS Digital batem em ${competencia}.`
@@ -171,9 +171,9 @@ export function FGTSDigitalDashboard({
               className={
                 conciliacao
                   ? conciliacao.conciliado
-                    ? 'bg-success/10 text-success border-success/20 text-[10px]'
-                    : 'bg-warning/10 text-warning border-warning/20 text-[10px]'
-                  : 'bg-muted text-muted-foreground text-[10px]'
+                    ? 'bg-success/10 text-success border-success/20 text-caption'
+                    : 'bg-warning/10 text-warning border-warning/20 text-caption'
+                  : 'bg-muted text-muted-foreground text-caption'
               }
             >
               {conciliacao ? (conciliacao.conciliado ? 'Conciliado' : 'Divergente') : 'Aguardando guias'}
@@ -189,7 +189,7 @@ export function FGTSDigitalDashboard({
                 <p className="font-medium">
                   {guiaAtual ? `Guia GFD - Competência ${guiaAtual.competencia}` : 'Nenhuma guia GFD nesta competência'}
                 </p>
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   {guiaAtual
                     ? `Registrada em ${formatarData(guiaAtual.gfd_data_geracao)} · Identificador interno ${guiaAtual.gfd_protocolo ? guiaAtual.gfd_protocolo.slice(0, 12) : '—'}`
                     : 'Use "Registrar guia GFD" para lançar a guia desta competência.'}
@@ -201,8 +201,8 @@ export function FGTSDigitalDashboard({
                 variant="outline"
                 className={
                   guiaAtual.status === 'paga'
-                    ? 'bg-success/10 text-success border-success/20 text-[10px]'
-                    : 'bg-info/10 text-info border-info/20 text-[10px]'
+                    ? 'bg-success/10 text-success border-success/20 text-caption'
+                    : 'bg-info/10 text-info border-info/20 text-caption'
                 }
               >
                 {STATUS_LABEL[guiaAtual.status ?? ''] ?? guiaAtual.status ?? 'Pendente'}
