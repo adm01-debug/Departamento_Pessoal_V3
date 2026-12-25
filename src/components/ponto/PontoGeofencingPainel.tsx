@@ -322,7 +322,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
               <Select value={periodo} onValueChange={(valor) => setPeriodo(valor as PeriodoGeo)}>
                 <SelectTrigger
                   aria-label="Período dos registros"
-                  className="w-[184px] shrink-0 gap-2 whitespace-nowrap rounded-lg border-border bg-background/70 px-3.5 text-[11px] font-medium"
+                  className="h-9 w-[184px] shrink-0 gap-2 whitespace-nowrap rounded-lg border-border bg-background/70 px-3.5 text-[11px] font-medium"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
