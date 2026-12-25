@@ -103,7 +103,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
       {/* 1 · Talentos em destaque */}
       <motion.div
         {...entradaCard(indice)}
-        className="flex grow flex-col rounded-xl border border-border/60 bg-gradient-to-b from-card to-card/60 p-2.5 shadow-elevated"
+        className="flex grow flex-col rounded-xl border border-border bg-gradient-to-b from-card to-card/60 p-2.5 shadow-elevated"
       >
         <div className="mb-1 flex items-center justify-between gap-2">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
@@ -114,7 +114,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
             size="sm"
             onClick={() => onVerTodos?.()}
             disabled={ranking.length <= 3}
-            className=" shrink-0 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground disabled:opacity-40"
+            className="shrink-0 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             Ver todos
             <ArrowRight className="h-3 w-3" />
@@ -145,7 +145,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
                   )}
                 >
                   {/* 1 · Avatar */}
-                  <span className="[grid-area:avatar] h-9 w-9 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
+                  <span className="[grid-area:avatar] w-9 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
                     {p.foto ? (
                       <img src={p.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
                     ) : (
@@ -237,7 +237,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
                   'flex items-start gap-2 rounded-lg border px-2.5 py-1 transition-colors duration-[220ms]',
                   principal
                     ? 'border-warning/30 bg-warning/[0.08] hover:bg-background/80'
-                    : 'border-transparent hover:border-border/50 hover:bg-background/80'
+                    : 'border-transparent hover:border-border hover:bg-background/80'
                 )}
               >
                 <span
@@ -273,7 +273,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
         </motion.ul>
         {/* Rodapé: destaque do recorte em bloco próprio (avatar + nome + quadrante). */}
         {ranking.length > 0 && (
-          <div className="relative mt-2 flex items-center gap-2 rounded-lg border border-border/50 bg-background/40 p-1.5 transition-colors duration-[220ms] hover:bg-background/80">
+          <div className="relative mt-2 flex items-center gap-2 rounded-lg border border-border bg-background/40 p-1.5 transition-colors duration-[220ms] hover:bg-background/80">
             <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-warning/25">
               {ranking[0].foto ? (
                 <img src={ranking[0].foto} alt="" loading="lazy" className="h-full w-full object-cover" />

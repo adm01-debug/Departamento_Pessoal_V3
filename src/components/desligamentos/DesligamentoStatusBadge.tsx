@@ -9,7 +9,7 @@ import { STATUS_BADGE, STATUS_LABELS, TIPO_BADGE, TIPO_LABELS } from './desligam
  */
 export function StatusBadge({ status }: { status: string }) {
   const label = STATUS_LABELS[status] || status;
-  const className = STATUS_BADGE[status] || 'bg-muted text-muted-foreground border-border/30';
+  const className = STATUS_BADGE[status] || 'bg-muted text-muted-foreground border-border';
   return (
     <Badge variant="outline" className={cn('whitespace-nowrap text-[10px] font-body', className)}>
       {label}
@@ -19,7 +19,7 @@ export function StatusBadge({ status }: { status: string }) {
 
 export function TipoBadge({ tipo }: { tipo: string }) {
   const label = TIPO_LABELS[tipo] || tipo;
-  const className = TIPO_BADGE[tipo] || 'bg-muted text-muted-foreground border-border/30';
+  const className = TIPO_BADGE[tipo] || 'bg-muted text-muted-foreground border-border';
   return (
     <Badge variant="outline" className={cn('whitespace-nowrap text-[10px] font-body', className)}>
       {label}

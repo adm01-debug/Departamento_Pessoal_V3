@@ -234,7 +234,7 @@ export default function PerfilPage() {
         gradient="from-primary to-primary-glow"
       >
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl space-y-6">
-          <Card className="border border-border/30 rounded-2xl shadow-elevated">
+          <Card className="border rounded-2xl shadow-elevated">
             <CardHeader>
               <CardTitle className="font-display flex items-center gap-2">
                 <Bell className="h-5 w-5 text-primary" />
@@ -242,7 +242,7 @@ export default function PerfilPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 font-body">
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/10">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border">
                 <div className="flex items-center gap-3">
                   <Smartphone className="h-6 w-6 text-primary" />
                   <div>
@@ -271,7 +271,7 @@ export default function PerfilPage() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/10">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border">
                 <div className="flex items-center gap-3">
                   <Monitor className="h-6 w-6 text-info" />
                   <div>
@@ -288,7 +288,7 @@ export default function PerfilPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl shadow-elevated">
+          <Card className="border rounded-2xl shadow-elevated">
             <CardHeader>
               <CardTitle className="font-display flex items-center gap-2">
                 <User className="h-5 w-5" />
@@ -410,7 +410,7 @@ export default function PerfilPage() {
               </Button>
             </CardContent>
           </Card>
-          <Card className="border border-border/30 rounded-2xl shadow-elevated">
+          <Card className="border rounded-2xl shadow-elevated">
             <CardHeader>
               <CardTitle className="font-display flex items-center gap-2">
                 <Lock className="h-5 w-5 text-warning" />
@@ -418,7 +418,7 @@ export default function PerfilPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 font-body">
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/10">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border">
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="h-6 w-6 text-success" />
                   <div>
@@ -443,7 +443,7 @@ export default function PerfilPage() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/10">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border">
                 <div className="flex items-center gap-3">
                   <History className="h-6 w-6 text-info" />
                   <div>

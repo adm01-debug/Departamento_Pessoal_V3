@@ -139,7 +139,7 @@ function KpiCard({
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-full"
+      className="border border-border rounded-2xl shadow-elevated h-full"
     >
       <CardContent className="px-3.5 py-3 h-full flex items-center gap-2.5">
         <div className={cn('h-11 w-11 rounded-full flex items-center justify-center shrink-0', iconClassName)}>
@@ -240,7 +240,7 @@ export function FinanceiroKpiRow({
 
 function LinhaResumo({ label, valor, destaque }: { label: string; valor: ReactNode; destaque?: boolean }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2 border-b border-border/20 last:border-0">
+    <div className="flex items-center justify-between gap-3 py-2 border-b border-border last:border-0">
       <span className="text-xs text-muted-foreground">{label}</span>
       <span className={cn('text-sm text-right', destaque ? 'font-semibold text-success' : 'font-medium')}>{valor}</span>
     </div>
@@ -267,7 +267,7 @@ export function ResumoRemuneracaoCard({
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated"
+      className="border border-border rounded-2xl shadow-elevated"
     >
       <CardContent className="p-4">
         <div className="flex items-center gap-2 font-display font-medium text-sm mb-1">
@@ -363,7 +363,7 @@ function HoleriteLinhaPreview({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-5 rounded-lg"
+            className="w-5 rounded-lg"
             aria-label="Baixar holerite"
             title="Baixar PDF"
             onClick={() => onBaixar(h)}
@@ -372,7 +372,7 @@ function HoleriteLinhaPreview({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className=" w-5 rounded-lg" aria-label="Mais ações">
+              <Button variant="ghost" size="icon" className="w-5 rounded-lg" aria-label="Mais ações">
                 <MoreHorizontal className="h-2.5 w-2.5" />
               </Button>
             </DropdownMenuTrigger>
@@ -414,7 +414,7 @@ export function HoleritesPreviewCard({
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-full"
+      className="border border-border rounded-2xl shadow-elevated h-full"
     >
       <CardContent className="p-3 flex flex-col h-full">
         <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -480,7 +480,7 @@ const TONE_CLASSES: Record<ItemPendencia['tone'], string> = {
 function ItemPendenciaCard({ item }: { item: ItemPendencia }) {
   const Icon = item.icon;
   return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-border/30 bg-background/70 p-3 min-w-0">
+    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/70 p-3 min-w-0">
       <div className={cn('h-8 w-8 rounded-full flex items-center justify-center shrink-0', TONE_CLASSES[item.tone])}>
         <Icon className="h-4 w-4" />
       </div>
@@ -552,7 +552,7 @@ export function FinanceiroPendenciasCard({ colaboradorId }: { colaboradorId: str
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated"
+      className="border border-border rounded-2xl shadow-elevated"
     >
       <CardContent className="p-4">
         <div className="flex items-center gap-2 font-display font-medium text-sm mb-3">
@@ -562,7 +562,7 @@ export function FinanceiroPendenciasCard({ colaboradorId }: { colaboradorId: str
           {itens.map((item, i) => (
             <ItemPendenciaCard key={i} item={item} />
           ))}
-          <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-border/40 bg-background/70 p-3 min-w-0">
+          <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-border bg-background/70 p-3 min-w-0">
             <Lightbulb className="h-4 w-4 text-muted-foreground shrink-0" />
             <p className="text-xs text-muted-foreground">
               Alterações nesta área ficam registradas no histórico de auditoria do sistema.

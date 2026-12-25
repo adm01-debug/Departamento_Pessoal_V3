@@ -111,7 +111,7 @@ function AcaoCard({ rotulo, onClick }: { rotulo: string; onClick?: () => void })
     <Button
       variant="ghost"
       size="sm"
-      className=" gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"
+      className="gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"
       onClick={onClick}
     >
       {rotulo}
@@ -361,7 +361,7 @@ function CardFeedbacksPorStatus({
   const estadoAnimacao: EstadoAnimacaoLegenda = reduzirMovimento ? 'final' : desenhoIniciado ? 'animar' : 'aguardando';
 
   return (
-    <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border/30">
+    <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border">
       <CabecalhoCard
         icone={<BarChart3 className="h-4.5 w-4.5" />}
         corIcone="text-primary"
@@ -478,7 +478,7 @@ function CardFeedbacksPorStatus({
                 indice={2}
                 estado={estadoAnimacao}
               />
-              <div className="border-t border-border/20 pt-1.5">
+              <div className="border-t border-border pt-1.5">
                 <LinhaLegenda
                   cor="bg-muted-foreground/50"
                   rotulo="Total"
@@ -539,7 +539,7 @@ function CardDistribuicaoNotas({
   }));
 
   return (
-    <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border/30">
+    <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border">
       <CabecalhoCard
         icone={<Star className="h-4.5 w-4.5 fill-current" />}
         corIcone="text-warning"
@@ -646,7 +646,7 @@ function CardMetasTop5({
     .slice(0, 5);
 
   return (
-    <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border/30">
+    <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border">
       <CabecalhoCard
         icone={<Target className="h-4.5 w-4.5" />}
         corIcone="text-primary"

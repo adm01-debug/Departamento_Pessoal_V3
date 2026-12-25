@@ -122,7 +122,7 @@ function RechartsFallback({
 
   if (!config) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="p-8 text-center">
           <AlertCircle className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
           <p className="text-body text-muted-foreground">Dashboard {dashboardId} sem dados de fallback disponíveis.</p>
@@ -248,7 +248,7 @@ function RechartsFallback({
   };
 
   return (
-    <Card className="border-border/30 shadow-elevated">
+    <Card className="shadow-elevated">
       <div className="h-[2px] bg-primary/60 rounded-t-2xl" />
       <CardContent className="p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -266,7 +266,7 @@ function RechartsFallback({
 // ── Skeleton de loading ────────────────────────────────────────
 function EmbedSkeleton({ height }: { height: string }) {
   return (
-    <Card className="border-border/30">
+    <Card className="">
       <CardContent className="p-4">
         <Skeleton className="h-4 w-48 mb-4" />
         <Skeleton className="h-full" style={{ height: `calc(${height} - 80px)` }} />
@@ -416,7 +416,7 @@ export function MetabaseEmbed({
               <p className="text-sm font-medium text-red-500">Erro ao carregar dashboard</p>
               <p className="text-xs text-muted-foreground mt-0.5">{error.message}</p>
             </div>
-            <Button variant="outline" size="sm" onClick={() => refetch()} className=" text-xs">
+            <Button variant="outline" size="sm" onClick={() => refetch()} className="text-xs">
               Tentar novamente
             </Button>
           </CardContent>
@@ -431,7 +431,7 @@ export function MetabaseEmbed({
 
       {/* Iframe Metabase */}
       {!isLoading && !isFallbackMode && iframeUrl && (
-        <Card className="border-border/30 shadow-elevated overflow-hidden">
+        <Card className="shadow-elevated overflow-hidden">
           <div className="h-[2px] bg-primary/60" />
           <iframe
             ref={iframeRef}

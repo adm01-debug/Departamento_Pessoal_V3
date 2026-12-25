@@ -119,7 +119,7 @@ export function MetaCard({
   return (
     <MotionCard
       {...entradaCard(indice)}
-      className="flex flex-col gap-2.5 rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-colors hover:border-primary/30"
+      className="flex flex-col gap-2.5 rounded-xl border-border bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-colors hover:border-primary/30"
     >
       {/* ── Região A: cabeçalho — [ícone + tipo] · situação · menu ───────── */}
       <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ export function MetaCard({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className=" w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className="w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   aria-label={`Ações da meta ${meta?.titulo ?? ''}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />
@@ -193,7 +193,7 @@ export function MetaCard({
         <div className="min-w-0 flex-1 space-y-2">
           {/* Subpainel do prazo: superfície interna própria (mais escura que o
               card), como a referência — nada de texto solto sobre o fundo. */}
-          <div className="rounded-lg border border-border/50 bg-background/50 px-2.5 py-1.5">
+          <div className="rounded-lg border border-border bg-background/50 px-2.5 py-1.5">
             <p className={cn('flex items-center gap-1.5 text-[11px] font-medium leading-tight', TINTA_PRAZO[situacao])}>
               <Calendar className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{descricaoPrazo(item)}</span>
@@ -214,9 +214,9 @@ export function MetaCard({
       </div>
 
       {/* ── Região D: responsável + ação real ────────────────────────────── */}
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/20 pt-2.5">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
+          <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
             {iniciais(responsavel)}
           </span>
           <span className="min-w-0">
@@ -231,7 +231,7 @@ export function MetaCard({
           <Button
             variant="outline"
             size="sm"
-            className="group  shrink-0 gap-1 rounded-lg border-border/60 bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+            className="group  shrink-0 gap-1 rounded-lg border-border bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
             onClick={() => onAbrirCiclo?.(cicloId)}
           >
             Ver ciclo

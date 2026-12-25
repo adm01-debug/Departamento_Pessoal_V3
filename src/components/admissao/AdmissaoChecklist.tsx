@@ -26,8 +26,8 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
   const progresso = total > 0 ? (concluidos / total) * 100 : 0;
 
   return (
-    <Card className="border-border/40 shadow-elevated rounded-2xl overflow-hidden bg-card/50 backdrop-blur-xs">
-      <CardHeader className="pb-3 border-b border-border/10">
+    <Card className="shadow-elevated rounded-2xl overflow-hidden bg-card/50 backdrop-blur-xs">
+      <CardHeader className="pb-3 border-b border-border">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-display font-bold flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-primary" />
@@ -47,7 +47,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
         </div>
       </CardHeader>
       <CardContent className="p-0">
-        <div className="divide-y divide-border/5">
+        <div className="divide-y divide-border">
           {documentos.map((doc) => (
             <div
               key={doc.id}

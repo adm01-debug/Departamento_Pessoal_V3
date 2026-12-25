@@ -77,7 +77,7 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
   }
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl bg-gradient-to-br from-background to-muted/20">
+    <Card className="border shadow-elevated rounded-2xl bg-gradient-to-br from-background to-muted/20">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-display flex items-center gap-2 text-primary">
           <Sparkles className="h-4 w-4 fill-primary/20" />
@@ -107,7 +107,7 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="p-3 rounded-xl bg-background border border-border/40 hover:border-primary/30 transition-all group"
+              className="p-3 rounded-xl bg-background border border-border hover:border-primary/30 transition-all group"
             >
               <div className="flex items-start gap-3">
                 <div

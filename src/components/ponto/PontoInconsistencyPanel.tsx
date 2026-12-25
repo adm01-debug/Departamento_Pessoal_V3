@@ -283,7 +283,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95, x: 20 }}
                 key={inc.id}
-                className="group relative bg-background/95 p-3 rounded-xl border border-border/60 shadow-xs hover:shadow-md transition-all duration-300"
+                className="group relative bg-background/95 p-3 rounded-xl border border-border shadow-xs hover:shadow-md transition-all duration-300"
               >
                 <div className="flex items-start gap-3 mb-3">
                   <div
@@ -315,12 +315,12 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
+                <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                   {podeTratar && inc.tipo === 'forgotten_out' && (
                     <Button
                       size="sm"
                       variant="secondary"
-                      className=" text-[9px] px-2 gap-1 rounded-lg"
+                      className="text-[9px] px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -331,7 +331,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="outline"
-                      className=" text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
+                      className="text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
@@ -344,7 +344,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     size="icon"
                     aria-label="Ocultar"
                     title="Ocultar desta lista (não grava nada)"
-                    className=" w-7 rounded-lg hover:bg-muted"
+                    className="w-7 rounded-lg hover:bg-muted"
                     onClick={() => handleOcultar(inc.id)}
                   >
                     <EyeOff className="h-3 w-3" />
@@ -356,7 +356,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
           {inconsistencies.length > 6 && !showAll && (
             <motion.div
               layout
-              className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border/60 bg-muted/5"
+              className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-muted/5"
             >
               <p className="text-[11px] text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
@@ -364,7 +364,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <Button
                 variant="link"
                 size="sm"
-                className=" text-[10px] p-0 hovre:no-underline"
+                className="text-[10px] p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa

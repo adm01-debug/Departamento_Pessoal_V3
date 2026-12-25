@@ -25,7 +25,7 @@ export function ESocialComplianceScore({
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
       <CardHeader className="pb-2">
         <CardTitle className="text-xs font-display font-bold text-muted-foreground uppercase tracking-widest flex items-center justify-between">
           <span>Score de Conformidade Fiscal</span>
@@ -71,11 +71,11 @@ export function ESocialComplianceScore({
           </div>
 
           <div className="grid grid-cols-2 gap-2 w-full">
-            <div className="p-2 rounded-xl bg-background border border-border/40 text-center">
+            <div className="p-2 rounded-xl bg-background border border-border text-center">
               <p className="text-[9px] text-muted-foreground uppercase font-bold">Eventos S-1200</p>
               <p className="text-sm font-bold">{enviados}</p>
             </div>
-            <div className="p-2 rounded-xl bg-background border border-border/40 text-center">
+            <div className="p-2 rounded-xl bg-background border border-border text-center">
               <p className="text-[9px] text-muted-foreground uppercase font-bold">Erros Retornados</p>
               <p className="text-sm font-bold text-destructive">{erros}</p>
             </div>

@@ -151,7 +151,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
   return (
     <form
       data-testid="registro-historico"
-      className="mb-4 space-y-3 rounded-xl border border-border/40 bg-background/40 p-3.5"
+      className="mb-4 space-y-3 rounded-xl border border-border bg-background/40 p-3.5"
       onSubmit={(e) => {
         e.preventDefault();
         if (!incompleto && !registrar.isPending) registrar.mutate();
@@ -198,7 +198,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
                   size="sm"
                   variant={modo === m.id ? 'secondary' : 'outline'}
                   aria-pressed={modo === m.id}
-                  className=" rounded-lg px-2.5 text-[11.5px]"
+                  className="rounded-lg px-2.5 text-[11.5px]"
                   onClick={() => setModo(m.id)}
                 >
                   {m.label}

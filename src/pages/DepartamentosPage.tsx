@@ -84,7 +84,7 @@ export default function DepartamentosPage() {
           <div className="flex gap-2">
             <Button
               variant="outline"
-              className="h-9 rounded-xl font-bold bg-card/50 shadow-xs"
+              className="h-9  rounded-xl font-bold bg-card/50 shadow-xs"
               onClick={() => navigate('/organograma')}
             >
               <GitBranch className="h-4 w-4 mr-2" />
@@ -145,7 +145,7 @@ export default function DepartamentosPage() {
                   onClick={() => abrirEditar(dept)}
                   variant="ghost"
                   size="sm"
-                  className=" text-[10px] font-bold gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="text-[10px] font-bold gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   DETALHES <ArrowRight className="h-3 w-3" />
                 </Button>

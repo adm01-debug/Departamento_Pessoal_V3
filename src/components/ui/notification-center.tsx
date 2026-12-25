@@ -48,9 +48,9 @@ export function NotificationCenter() {
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[380px] p-0 glass border-border/50 rounded-2xl overflow-hidden">
+      <PopoverContent align="end" className="w-[380px] p-0 glass border-border rounded-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border/30">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border">
           <div className="flex items-center gap-2">
             <h3 className="font-display font-semibold text-sm">Notificações</h3>
             {naoLidas > 0 && (
@@ -105,7 +105,7 @@ export function NotificationCenter() {
                         if (!notif.lida) marcarComoLida(notif.id);
                       }}
                       className={cn(
-                        'flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors group border-b border-border/20 last:border-0',
+                        'flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors group border-b border-border last:border-0',
                         !notif.lida ? 'bg-primary/[0.03]' : 'hover:bg-accent/30'
                       )}
                     >
@@ -131,7 +131,7 @@ export function NotificationCenter() {
                           e.stopPropagation();
                           excluirNotificacao(notif.id);
                         }}
-                        className=" w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
+                        className="w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
                         aria-label="Excluir notificação"
                       >
                         <X className="h-3 w-3" />
@@ -145,7 +145,7 @@ export function NotificationCenter() {
         </div>
 
         {/* Porta de entrada para a página completa de notificações */}
-        <div className="border-t border-border/30 px-4 py-2">
+        <div className="border-t border-border px-4 py-2">
           <Button
             variant="ghost"
             size="sm"

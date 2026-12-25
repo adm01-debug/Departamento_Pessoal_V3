@@ -179,7 +179,7 @@ function rotuloQuantidade(qtd: number): string {
  *
  * O botão NÃO é decisão: divide a linha com Aprovar (verde) e Rejeitar
  * (vermelho), então em repouso continua no cinza translúcido de antes —
- * `border-border/60 bg-muted/20`, texto herdado. Só o MOUSE (e o foco por
+ * `border-border bg-muted/20`, texto herdado. Só o MOUSE (e o foco por
  * teclado) acende o lime da marca: texto `text-primary`, borda
  * `border-primary/45` e fundo `bg-primary/10` (10% de alfa, a faixa pedida de
  * 8–12%) — a mesma receita de hover das ações de ícone do sistema
@@ -196,7 +196,7 @@ function rotuloQuantidade(qtd: number): string {
  * `Button`. Aprovar e Rejeitar não são tocados.
  */
 const CLASSE_BOTAO_DETALHES =
-  'h-8 gap-[5px] rounded-[8px] border-border/60 bg-muted/20 px-[6px] text-[11px] font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
+  ' h-8  gap-[5px] rounded-[8px] border-border bg-muted/20 px-[6px] text-[11px] font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
 
 function CartaoPendente({
   solicitacao: s,
@@ -255,7 +255,7 @@ function CartaoPendente({
     <MotionCard
       {...propsEntradaGlobal(entrada.posicao, entrada.variantes)}
       data-entrada="cascata"
-      className="flex min-w-0 flex-col rounded-[11px] border-border/50 p-[15px]"
+      className="flex min-w-0 flex-col rounded-[11px] border-border p-[15px]"
     >
       {/* Bloco 1 — identificação (avatar · nome/departamento · selo) */}
       <div className="flex min-w-0 items-center gap-[10px]">
@@ -281,7 +281,7 @@ function CartaoPendente({
       </div>
 
       {/* Bloco 2 — data da realização | horas solicitadas (linha horizontal) */}
-      <div className="mt-[10px] flex min-w-0 items-center gap-[8px] border-t border-border/40 pt-[10px]">
+      <div className="mt-[10px] flex min-w-0 items-center gap-[8px] border-t border-border pt-[10px]">
         <div className="flex min-w-0 flex-[0_0_45%] items-center gap-[6px]">
           <CalendarDays className="h-[13px] w-[13px] shrink-0 text-muted-foreground" aria-hidden />
           <span className="sr-only">Data da realização:</span>
@@ -330,7 +330,7 @@ function CartaoPendente({
           variant="outline"
           disabled={decidindo !== null}
           onClick={() => decidir('aprovar', onAprovar)}
-          className=" gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-[11px] font-medium text-success hover:bg-success/15 hover:text-success"
+          className="gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-[11px] font-medium text-success hover:bg-success/15 hover:text-success"
         >
           {decidindo === 'aprovar' ? (
             <Spinner size="sm" className="h-[13px] w-[13px] text-success" />
@@ -346,7 +346,7 @@ function CartaoPendente({
           variant="outline"
           disabled={decidindo !== null}
           onClick={() => decidir('rejeitar', onRejeitar)}
-          className=" gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-[11px] font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
+          className="gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-[11px] font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
         >
           {decidindo === 'rejeitar' ? (
             <Spinner size="sm" className="h-[13px] w-[13px] text-danger" />

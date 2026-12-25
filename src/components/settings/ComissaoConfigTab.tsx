@@ -163,7 +163,7 @@ export function ComissaoConfigTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display">Percentual de Comissão</CardTitle>
@@ -194,13 +194,13 @@ export function ComissaoConfigTab() {
             <Button
               onClick={() => salvar.mutate()}
               disabled={salvar.isPending || !empresaId}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-9"
+              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
             >
               {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="h-4 w-4 mr-2" />}
               Salvar percentuais
             </Button>
           ) : (
-            <div className="flex items-start gap-2 rounded-2xl border border-border/20 bg-muted/30 p-4 text-sm text-muted-foreground">
+            <div className="flex items-start gap-2 rounded-2xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
               <ShieldCheck className="h-4 w-4 mt-0.5 shrink-0" />
               <span>
                 Os percentuais estão em modo leitura. Para ajustar, peça ao administrador para liberar seu acesso
@@ -215,7 +215,7 @@ export function ComissaoConfigTab() {
               <p className="text-xs text-muted-foreground">
                 Cada alteração é registrada e não pode ser editada nem apagada.
               </p>
-              <div className="rounded-2xl border border-border/20 overflow-hidden">
+              <div className="rounded-2xl border border-border overflow-hidden">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -245,7 +245,7 @@ export function ComissaoConfigTab() {
           )}
 
           {isAdmin && (
-            <div className="space-y-3 rounded-2xl border border-border/20 bg-muted/30 p-4">
+            <div className="space-y-3 rounded-2xl border border-border bg-muted/30 p-4">
               <div className="flex items-center gap-2">
                 <UserPlus className="h-4 w-4" />
                 <p className="text-sm font-medium font-body">Quem pode ajustar</p>

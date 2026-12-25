@@ -65,8 +65,8 @@ export function PainelAuditoriaRoi({
   onVerHistorico,
 }: PainelAuditoriaRoiProps) {
   return (
-    <Card className="border-border/30 rounded-2xl overflow-hidden shadow-xs">
-      <CardHeader className="bg-muted/30 border-b border-border/10 p-6">
+    <Card className="rounded-2xl overflow-hidden shadow-xs">
+      <CardHeader className="bg-muted/30 border-b border-border p-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <CardTitle className="text-sm font-medium flex items-center gap-2">
@@ -78,7 +78,7 @@ export function PainelAuditoriaRoi({
             </CardDescription>
           </div>
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
-            <div className="flex items-center gap-2 bg-background border border-border/50 rounded-xl px-3 py-1.5">
+            <div className="flex items-center gap-2 bg-background border border-border rounded-xl px-3 py-1.5">
               <Filter className="h-3 w-3 text-muted-foreground" />
               <select
                 aria-label="Filtrar por período"
@@ -94,7 +94,7 @@ export function PainelAuditoriaRoi({
                 ))}
               </select>
             </div>
-            <div className="flex items-center gap-2 bg-background border border-border/50 rounded-xl px-3 py-1.5">
+            <div className="flex items-center gap-2 bg-background border border-border rounded-xl px-3 py-1.5">
               <select
                 aria-label="Filtrar por campanha"
                 className="bg-transparent text-[10px] font-medium outline-hidden border-none"
@@ -109,7 +109,7 @@ export function PainelAuditoriaRoi({
                 ))}
               </select>
             </div>
-            <div className="flex items-center gap-2 bg-background border border-border/50 rounded-xl px-3 py-1.5">
+            <div className="flex items-center gap-2 bg-background border border-border rounded-xl px-3 py-1.5">
               <select
                 aria-label="Filtrar por status"
                 className="bg-transparent text-[10px] font-medium outline-hidden border-none"
@@ -127,7 +127,7 @@ export function PainelAuditoriaRoi({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              className="text-[10px] font-medium uppercase rounded-xl"
               onClick={() => onExportar('csv')}
             >
               <Download className="mr-1 h-3 w-3" /> CSV
@@ -135,7 +135,7 @@ export function PainelAuditoriaRoi({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              className="text-[10px] font-medium uppercase rounded-xl"
               onClick={() => onExportar('pdf')}
             >
               <FileText className="mr-1 h-3 w-3" /> PDF
@@ -147,7 +147,7 @@ export function PainelAuditoriaRoi({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-muted/10 border-b border-border/5">
+              <tr className="bg-muted/10 border-b border-border">
                 <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
                   Colaborador
                 </th>
@@ -168,7 +168,7 @@ export function PainelAuditoriaRoi({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/5">
+            <tbody className="divide-y divide-border">
               {pagamentos.map((p) => (
                 <tr key={p.id} className="hover:bg-accent/5 transition-colors group">
                   <td className="p-4">
@@ -177,7 +177,7 @@ export function PainelAuditoriaRoi({
                     </div>
                   </td>
                   <td className="p-4">
-                    <Badge variant="outline" className="text-[9px] font-medium border-border/50">
+                    <Badge variant="outline" className="text-[9px] font-medium border-border">
                       {p.campanha?.nome}
                     </Badge>
                   </td>
@@ -216,7 +216,7 @@ export function PainelAuditoriaRoi({
                       size="icon"
                       aria-label={`Histórico de ${p.colaborador?.nome_completo ?? 'pagamento'}`}
                       onClick={() => onVerHistorico(p)}
-                      className=" w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="w-7 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <History className="h-3 w-3" />
                     </Button>

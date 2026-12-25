@@ -440,7 +440,7 @@ export function BotaoMaisFiltros({
 
         <CamposPeriodo periodo={periodo} onPeriodoChange={onPeriodoChange} />
 
-        <label className="mt-[10px] flex cursor-pointer items-center gap-[8px] rounded-[9px] border border-border/60 bg-secondary/30 px-[9px] py-[7px]">
+        <label className="mt-[10px] flex cursor-pointer items-center gap-[8px] rounded-[9px] border border-border bg-secondary/30 px-[9px] py-[7px]">
           <Checkbox
             checked={filtros.tipo === 'negativos'}
             onCheckedChange={(marcado) => onFiltrosChange({ ...filtros, tipo: marcado ? 'negativos' : 'todos' })}

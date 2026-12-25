@@ -92,7 +92,7 @@ export function TelemetryTable({ rows, isLoading }: TelemetryTableProps) {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.id} className="border-b border-border/30 hover:bg-muted/20 transition-colors">
+                  <tr key={row.id} className="border-b border-border hover:bg-muted/20 transition-colors">
                     <td className="p-3 text-xs text-muted-foreground whitespace-nowrap font-mono">
                       {formatTime(row.created_at)}
                     </td>

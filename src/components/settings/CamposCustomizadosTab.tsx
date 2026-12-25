@@ -158,7 +158,7 @@ export function CamposCustomizadosTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-info" />
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="font-display">Campos Customizados</CardTitle>
@@ -315,14 +315,14 @@ export function CamposCustomizadosTab() {
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"
-                          className=" w-7"
+                          className="w-7"
                           onClick={() => handleEdit(c)}
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button size="icon" variant="ghost" aria-label="Excluir" className=" w-7 text-destructive">
+                            <Button size="icon" variant="ghost" aria-label="Excluir" className="w-7 text-destructive">
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }

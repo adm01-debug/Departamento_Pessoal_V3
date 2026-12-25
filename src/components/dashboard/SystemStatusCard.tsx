@@ -54,7 +54,7 @@ function StatusRow({
   } as const;
 
   return (
-    <div className="flex flex-1 items-center justify-between gap-2 border-t border-border/30 py-1 first:border-t-0">
+    <div className="flex flex-1 items-center justify-between gap-2 border-t border-border py-1 first:border-t-0">
       <span className="flex min-w-0 items-center gap-2">
         <i className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full', toneStyles[tone])}>
           <Icon className="h-2.5 w-2.5" />
@@ -154,7 +154,7 @@ export function SystemStatusCard() {
   ];
 
   return (
-    <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border border-border/60 rounded-xl">
+    <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-1.5 space-y-0">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-1.5 whitespace-nowrap text-base">
@@ -216,7 +216,7 @@ export function SystemStatusCard() {
         {/* `mt-auto`: mantém a barra de ações colada no rodapé do card —
             redundante com o `flex-1` das 4 linhas acima (que já consomem
             toda a folga), mas serve de rede de segurança. */}
-        <div className="mt-auto flex shrink-0 items-center gap-1 border-t border-border/30 pt-1.5">
+        <div className="mt-auto flex shrink-0 items-center gap-1 border-t border-border pt-1.5">
           {acoes.map((a) => (
             <InfoTooltip key={a.id} content={a.tooltip}>
               <Button
@@ -225,7 +225,7 @@ export function SystemStatusCard() {
                 aria-label={a.label}
                 disabled={!!runningAction}
                 onClick={() => handleAction(a.id, a.run, a.msg)}
-                className=" w-7 rounded-lg text-muted-foreground hover:text-primary"
+                className="w-7 rounded-lg text-muted-foreground hover:text-primary"
               >
                 {runningAction === a.id ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

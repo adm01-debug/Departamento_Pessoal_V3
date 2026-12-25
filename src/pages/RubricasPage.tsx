@@ -399,7 +399,7 @@ export default function RubricasPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border-border/30 rounded-2xl overflow-hidden">
+              <Card className="rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                 <CardContent className="p-3 flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
@@ -420,14 +420,14 @@ export default function RubricasPage() {
             <Spinner size="lg" />
           </div>
         ) : total === 0 ? (
-          <Card className="rounded-2xl border-border/30">
+          <Card className="rounded-2xl">
             <CardContent className="py-12 text-center text-muted-foreground font-body">
               <Hash className="mx-auto h-12 w-12 mb-4 opacity-30" />
               <p>Nenhuma rubrica cadastrada</p>
             </CardContent>
           </Card>
         ) : (
-          <Card className="rounded-2xl border-border/30 overflow-hidden">
+          <Card className="rounded-2xl overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/30">
@@ -452,7 +452,7 @@ export default function RubricasPage() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.02 }}
-                      className="hover:bg-accent/30 transition-colors border-b border-border/10"
+                      className="hover:bg-accent/30 transition-colors border-b border-border"
                     >
                       <TableCell className="font-mono font-bold text-sm">{r.codigo}</TableCell>
                       <TableCell className="font-body font-medium">{r.descricao}</TableCell>
@@ -499,7 +499,7 @@ export default function RubricasPage() {
                             variant="ghost"
                             aria-label={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
                             title={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
-                            className=" w-7 p-0 rounded-lg"
+                            className="w-7 p-0 rounded-lg"
                             onClick={() => openEdit(r)}
                           >
                             <Edit2 className="h-3 w-3" aria-hidden="true" />
@@ -511,7 +511,7 @@ export default function RubricasPage() {
                                 variant="ghost"
                                 aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
                                 title={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
-                                className=" w-7 p-0 rounded-lg text-destructive"
+                                className="w-7 p-0 rounded-lg text-destructive"
                               >
                                 <Trash2 className="h-3 w-3" aria-hidden="true" />
                               </Button>

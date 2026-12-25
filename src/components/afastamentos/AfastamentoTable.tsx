@@ -69,7 +69,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
   };
 
   return (
-    <div className="rounded-xl border border-border/50 overflow-hidden bg-card">
+    <div className="rounded-xl border border-border overflow-hidden bg-card">
       <Table>
         <TableHeader className="bg-muted/50">
           <TableRow>
@@ -146,7 +146,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                       <Button
                         variant="ghost"
                         size="sm"
-                        className=" px-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+                        className="px-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
                         onClick={() => copyToClipboard(af.numero_beneficio!, af.id)}
                       >
                         {copiedId === af.id ? (

@@ -91,7 +91,7 @@ function LinhaTarefa({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-xl border border-border/40 bg-background/40 p-3',
+        'flex items-start gap-3 rounded-xl border border-border bg-background/40 p-3',
         feito && 'opacity-70'
       )}
     >
@@ -130,7 +130,7 @@ function LinhaTarefa({
         <Button
           size="sm"
           variant="ghost"
-          className=" shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
+          className="shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
           disabled={concluindo}
           onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
@@ -150,7 +150,7 @@ function LinhaTarefa({
             <Button
               size="sm"
               variant="ghost"
-              className=" w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+              className="w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
               aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
               disabled={!!excluindo}
             >
@@ -202,7 +202,7 @@ function NovaTarefa({
   return (
     <form
       data-testid="nova-tarefa-jornada"
-      className="mt-1 space-y-2.5 rounded-xl border border-border/40 bg-background/40 p-3"
+      className="mt-1 space-y-2.5 rounded-xl border border-border bg-background/40 p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (!titulo.trim() || pendente) return;
@@ -320,7 +320,7 @@ export function OnboardingDetalheDialog({
 
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card p-0 shadow-2xl"
+                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -337,7 +337,7 @@ export function OnboardingDetalheDialog({
                   {/* HEADER — avatar + identificação + progresso + contadores */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="shrink-0 border-b border-border/30 bg-muted/20 px-5 py-4"
+                    className="shrink-0 border-b border-border bg-muted/20 px-5 py-4"
                   >
                     <DialogPrimitive.Title className="sr-only">Onboarding de {colaborador.nome}</DialogPrimitive.Title>
                     <DialogPrimitive.Description className="sr-only">
@@ -420,25 +420,25 @@ export function OnboardingDetalheDialog({
                   {/* RODAPÉ — e-mail + fechar */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="flex shrink-0 items-center justify-between gap-2 border-t border-border/30 bg-muted/20 px-5 py-3"
+                    className="flex shrink-0 items-center justify-between gap-2 border-t border-border bg-muted/20 px-5 py-3"
                   >
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 gap-2 text-xs"
+                      className="gap-2 text-xs"
                       onClick={() => onCopiarMensagemBoasVindas(colaborador)}
                     >
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
                     <DialogPrimitive.Close asChild>
-                      <Button variant="ghost" size="sm" className="h-9 text-xs">
+                      <Button variant="ghost" size="sm" className="text-xs">
                         Fechar
                       </Button>
                     </DialogPrimitive.Close>
                   </motion.div>
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

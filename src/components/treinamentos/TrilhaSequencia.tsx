@@ -43,7 +43,7 @@ export function TrilhaSequencia({
         {[0, 1].map((i) => (
           <div key={i} className="grid grid-cols-[32px_minmax(0,1fr)] gap-3">
             <span className="mx-auto mt-1 h-8 w-8 animate-pulse rounded-full bg-muted/50" />
-            <span className="block h-[60px] animate-pulse rounded-xl border border-border/40 bg-muted/20" />
+            <span className="block h-[60px] animate-pulse rounded-xl border border-border bg-muted/20" />
           </div>
         ))}
       </motion.div>
@@ -55,7 +55,7 @@ export function TrilhaSequencia({
       <motion.div
         variants={cascadeItemVariants}
         className={cn(
-          'mt-3 rounded-xl border border-dashed border-border/60 bg-muted/10 px-3 py-4 text-center text-[11.5px] text-muted-foreground',
+          'mt-3 rounded-xl border border-dashed border-border bg-muted/10 px-3 py-4 text-center text-[11.5px] text-muted-foreground',
           className
         )}
       >
@@ -93,7 +93,7 @@ export function TrilhaSequencia({
 
             <div
               className={cn(
-                'min-w-0 rounded-xl border border-border/50 bg-muted/20 px-3.5 py-3',
+                'min-w-0 rounded-xl border border-border bg-muted/20 px-3.5 py-3',
                 ultimo ? 'mb-0' : 'mb-2.5'
               )}
             >

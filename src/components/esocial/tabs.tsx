@@ -64,7 +64,7 @@ export interface ESocialLogsTabProps {
 
 export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabProps) {
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-success to-primary-glow" />
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
@@ -192,7 +192,7 @@ export function ESocialConfigTab({
   const [certOpen, setCertOpen] = useState(false);
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="border border-border/30 rounded-2xl overflow-hidden">
+      <Card className="border rounded-2xl overflow-hidden">
         <CardHeader>
           <CardTitle className="text-lg font-display flex items-center gap-2">
             <Key className="h-5 w-5 text-primary" /> Certificado Digital (A1)
@@ -210,7 +210,7 @@ export function ESocialConfigTab({
                 key={c.id}
                 className={cn(
                   'p-4 rounded-xl border flex items-center justify-between transition-all',
-                  config?.certificado_id === c.id ? 'border-primary bg-primary/5 shadow-xs' : 'border-border/20'
+                  config?.certificado_id === c.id ? 'border-primary bg-primary/5 shadow-xs' : 'border-border'
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -252,7 +252,7 @@ export function ESocialConfigTab({
                       variant="ghost"
                       size="icon"
                       aria-label={`Remover certificado ${c.subject ?? ''}`}
-                      className=" w-7 rounded-lg text-muted-foreground hover:text-destructive"
+                      className="w-7 rounded-lg text-muted-foreground hover:text-destructive"
                       disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
                       onClick={() => excluirCertificado({ id: c.id })}
                     >
@@ -331,7 +331,7 @@ export function ESocialConfigTab({
         </CardContent>
       </Card>
 
-      <Card className="border border-border/30 rounded-2xl overflow-hidden">
+      <Card className="border rounded-2xl overflow-hidden">
         <CardHeader>
           <CardTitle className="text-lg font-display flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" /> Ambiente de Transmissão
@@ -354,7 +354,7 @@ export function ESocialConfigTab({
             <div
               className={cn(
                 'flex items-center justify-between p-4 rounded-xl border transition-all cursor-pointer',
-                config?.ambiente === '2' ? 'border-info bg-info/5' : 'border-border/20'
+                config?.ambiente === '2' ? 'border-info bg-info/5' : 'border-border'
               )}
             >
               <div className="flex items-center gap-3">
@@ -372,7 +372,7 @@ export function ESocialConfigTab({
             <div
               className={cn(
                 'flex items-center justify-between p-4 rounded-xl border transition-all cursor-pointer',
-                config?.ambiente === '1' ? 'border-warning bg-warning/5' : 'border-border/20'
+                config?.ambiente === '1' ? 'border-warning bg-warning/5' : 'border-border'
               )}
             >
               <div className="flex items-center gap-3">
@@ -388,7 +388,7 @@ export function ESocialConfigTab({
             </div>
           </RadioGroup>
 
-          <div className="p-4 rounded-xl bg-muted/30 border border-border/10 flex gap-3 text-xs text-muted-foreground">
+          <div className="p-4 rounded-xl bg-muted/30 border border-border flex gap-3 text-xs text-muted-foreground">
             <Info className="h-4 w-4 shrink-0 text-primary" />
             <p>
               A alteração para Produção Real requer que todos os eventos anteriores (S-1000) tenham sido enviados e
@@ -425,7 +425,7 @@ export function ESocialEventDetailsDialog({
         if (!o) onClose();
       }}
     >
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border shadow-elevated rounded-2xl">
         <DialogHeader className="p-6 pb-2">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-primary/10 rounded-xl">
@@ -542,14 +542,14 @@ export function ESocialEventDetailsDialog({
           </div>
         </ScrollArea>
 
-        <div className="p-4 bg-muted/20 border-t border-border/20 flex justify-between items-center">
+        <div className="p-4 bg-muted/20 border-t border-border flex justify-between items-center">
           <div className="flex gap-2">
             {selectedEvento?.xml && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => onExportXML(selectedEvento)}
-                className="rounded-xl h-9 gap-2"
+                className="rounded-xl gap-2"
               >
                 <Download className="h-4 w-4" /> Exportar XML
               </Button>
@@ -559,13 +559,13 @@ export function ESocialEventDetailsDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => onValidar(selectedEvento)}
-                className="rounded-xl h-9 gap-2"
+                className="rounded-xl gap-2"
               >
                 <ShieldCheck className="h-4 w-4" /> Validar Agora
               </Button>
             )}
           </div>
-          <Button variant="default" onClick={onClose} className="rounded-xl h-9 px-6">
+          <Button variant="default" onClick={onClose} className="rounded-xl px-6">
             Fechar
           </Button>
         </div>

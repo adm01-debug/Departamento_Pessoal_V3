@@ -34,7 +34,7 @@ interface EpiCatalogoTableProps {
 
 export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTableProps) {
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
       <CardContent className="pt-4 px-0">
         <TooltipProvider>
@@ -58,7 +58,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: i * 0.02 }}
-                    className="border-b border-border/20 hover:bg-accent/20 transition-colors"
+                    className="border-b border-border hover:bg-accent/20 transition-colors"
                   >
                     <TableCell className="font-body font-medium text-sm pl-6">{e.nome}</TableCell>
                     <TableCell>
@@ -111,7 +111,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                                 size="icon"
                                 variant="ghost"
                                 aria-label="Editar"
-                                className=" w-7 rounded-lg"
+                                className="w-7 rounded-lg"
                                 onClick={() => onEditar(e)}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
@@ -126,7 +126,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                               size="icon"
                               variant="ghost"
                               aria-label="Excluir"
-                              className=" w-7 rounded-lg"
+                              className="w-7 rounded-lg"
                               onClick={() => onExcluir(e.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
@@ -161,7 +161,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}
-                className="p-3 rounded-xl border border-border/30 bg-card space-y-2"
+                className="p-3 rounded-xl border border-border bg-card space-y-2"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex flex-col gap-1">
@@ -195,7 +195,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         size="icon"
                         variant="ghost"
                         aria-label="Editar"
-                        className=" w-7"
+                        className="w-7"
                         onClick={() => onEditar(e)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                       size="icon"
                       variant="ghost"
                       aria-label="Excluir"
-                      className=" w-7"
+                      className="w-7"
                       onClick={() => onExcluir(e.id)}
                     >
                       <Trash2 className="h-3.5 w-3.5 text-destructive" />

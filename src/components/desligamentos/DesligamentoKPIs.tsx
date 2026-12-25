@@ -60,7 +60,7 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
           transition={{ delay: i * 0.06, type: 'spring', stiffness: 300, damping: 24 }}
           whileHover={{ y: -2, transition: { duration: 0.2 } }}
         >
-          <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all duration-base">
+          <Card className="border-border rounded-2xl hover:shadow-elevated transition-all duration-base">
             <CardContent className="p-4 flex items-center gap-3">
               <motion.div
                 className={`rounded-xl p-2.5 ${kpi.bg}`}

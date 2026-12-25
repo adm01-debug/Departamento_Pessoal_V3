@@ -123,7 +123,7 @@ export function AppPagination({
               <SelectTrigger
                 aria-label={linhasPorPaginaLabel}
                 disabled={isLoading}
-                className="h-7 w-[64px] rounded-lg border-border/40 bg-background text-xs tabular-nums"
+                className="h-7 w-[64px] rounded-lg border-border bg-background text-xs tabular-nums"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -145,7 +145,7 @@ export function AppPagination({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => onPageChange(paginaAtual - 1)}
             disabled={isLoading || paginaAtual <= 1}
             aria-label="Página anterior"
@@ -164,7 +164,7 @@ export function AppPagination({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => onPageChange(paginaAtual + 1)}
             disabled={isLoading || paginaAtual >= totalPaginas}
             aria-label="Próxima página"

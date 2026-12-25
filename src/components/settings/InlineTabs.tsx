@@ -58,7 +58,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display">Preferências de Interface</CardTitle>
@@ -74,7 +74,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
               placeholder="Usuário"
               className="max-w-md"
             />
-            <div className="flex flex-col gap-4 p-4 rounded-2xl bg-muted/30 border border-border/20">
+            <div className="flex flex-col gap-4 p-4 rounded-2xl bg-muted/30 border border-border">
               <FormSwitch
                 label="Modo Escuro"
                 description="Alternar entre tema claro e escuro (aplicado na hora, neste navegador)"
@@ -84,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-9"
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8  h-9"
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -99,7 +99,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
 export function NotificacoesTab() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display">Notificações</CardTitle>
@@ -171,7 +171,7 @@ export function FolhaConfigTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader>
           <CardTitle className="font-display">Parâmetros de Folha</CardTitle>
@@ -196,7 +196,7 @@ export function FolhaConfigTab() {
               }
             />
           </div>
-          <div className="p-4 rounded-2xl bg-muted/30 border border-border/20">
+          <div className="p-4 rounded-2xl bg-muted/30 border border-border">
             <FormSwitch
               label="Cálculo Automático"
               description="Processar rubricas básicas no dia do fechamento"
@@ -207,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-9"
+            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -295,7 +295,7 @@ export function PontoConfigTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
         <CardHeader>
           <CardTitle className="font-display">Compliance de Jornada</CardTitle>
@@ -311,7 +311,7 @@ export function PontoConfigTab() {
                 setDraft((d) => ({ ...d, tolerancia_minutos: e.target.value }))
               }
             />
-            <div className="space-y-4 p-4 rounded-2xl bg-muted/30 border border-border/20">
+            <div className="space-y-4 p-4 rounded-2xl bg-muted/30 border border-border">
               <FormSwitch
                 label="Exigir Geolocalização"
                 description="Obriga o uso de GPS para bater ponto"
@@ -349,7 +349,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-9"
+            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8  h-9"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -415,7 +415,7 @@ export function AlertasKpiTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-warning to-destructive" />
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -449,7 +449,7 @@ export function AlertasKpiTab() {
                       value={form.tipo}
                       onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
                       placeholder="E: turnover, absenteismo, horas_extras"
-                      className="rounded-xl border-border/40"
+                      className="rounded-xl border-border"
                       id={idCampo1}
                     />
                   </div>
@@ -466,7 +466,7 @@ export function AlertasKpiTab() {
                         value={form.limite_atencao}
                         onChange={(e) => setForm((p) => ({ ...p, limite_atencao: e.target.value }))}
                         placeholder="E: 10"
-                        className="rounded-xl border-border/40"
+                        className="rounded-xl border-border"
                         id={idCampo2}
                       />
                     </div>
@@ -482,7 +482,7 @@ export function AlertasKpiTab() {
                         value={form.limite_critico}
                         onChange={(e) => setForm((p) => ({ ...p, limite_critico: e.target.value }))}
                         placeholder="E: 20"
-                        className="rounded-xl border-border/40"
+                        className="rounded-xl border-border"
                         id={idCampo3}
                       />
                     </div>
@@ -490,7 +490,7 @@ export function AlertasKpiTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-9 mt-2"
+                    className="w-full rounded-xl shadow-glow  h-9  mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Configuração
@@ -509,7 +509,7 @@ export function AlertasKpiTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
+                  <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Tipo de Indicador</TableHead>
                     <TableHead className="font-display font-semibold">Limite Atenção</TableHead>
                     <TableHead className="font-display font-semibold">Limite Crítico</TableHead>
@@ -599,7 +599,7 @@ export function IntegracoesTab() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">
+        <Card className="border rounded-2xl overflow-hidden shadow-elevated bg-card">
           <div className="h-[2px] bg-gradient-to-r from-success to-success/60" />
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
@@ -625,7 +625,7 @@ export function IntegracoesTab() {
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-success/5 hover:border-success/30 transition-all"
+                className="rounded-xl gap-2 font-body text-xs justify-start hover:bg-success/5 hover:border-success/30 transition-all"
                 onClick={() => navigate('/colaboradores')}
               >
                 <Plug className="h-3.5 w-3.5" /> Abrir Colaboradores
@@ -633,7 +633,7 @@ export function IntegracoesTab() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
+                className="rounded-xl gap-2 font-body text-xs justify-start"
                 onClick={() => navigate('/importacao')}
               >
                 <Settings className="h-3.5 w-3.5" /> Importar Planilha
@@ -641,7 +641,7 @@ export function IntegracoesTab() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
+                className="rounded-xl gap-2 font-body text-xs justify-start"
                 onClick={() => navigate('/integracoes')}
               >
                 <Settings className="h-3.5 w-3.5" /> Webhook de Mudanças
@@ -651,7 +651,7 @@ export function IntegracoesTab() {
         </Card>
       </div>
 
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
           <CardTitle className="font-display text-xl flex items-center gap-2">
@@ -670,7 +670,7 @@ export function IntegracoesTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
+                  <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Nome</TableHead>
                     <TableHead className="font-display font-semibold">Tipo de Conector</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
@@ -752,7 +752,7 @@ export function WebhooksLogsTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader className="pb-4 px-6 pt-6">
           <CardTitle className="font-display text-xl flex items-center gap-2">
@@ -771,7 +771,7 @@ export function WebhooksLogsTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
+                  <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Endpoint/URL</TableHead>
                     <TableHead className="font-display font-semibold">Evento</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
