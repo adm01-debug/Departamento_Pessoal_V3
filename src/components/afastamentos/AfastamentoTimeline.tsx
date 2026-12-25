@@ -38,7 +38,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
           <div className="absolute -left-[25px] top-1 h-4 w-4 rounded-full border-2 border-primary bg-background flex items-center justify-center">
             <div className="h-1.5 w-1.5 rounded-full bg-primary" />
           </div>
-          <Card className="border-border/50 shadow-xs">
+          <Card className="shadow-xs">
             <CardHeader className="py-3 px-4 bg-muted/30">
               <div className="flex justify-between items-center">
                 <Badge variant="outline" className="text-[10px] uppercase font-bold">

@@ -88,7 +88,6 @@ async function montar() {
   return result;
 }
 
-
 /**
  * `expect(promessa).rejects.toThrow(<string>)` do vitest 5 nao compara a mensagem
  * (o recebido sai vazio) e por isso falhava aqui. Este helper espera a rejeicao e
@@ -172,8 +171,14 @@ describe('useDataCatalog', () => {
   it('recusa dado sensível ou crítico sem base legal', async () => {
     const result = await montar();
 
-    await rejeitarCom(result.current.criar({ ...VALORES_BASE, sensitivity: 'sensivel', legal_basis: '' }), ERRO_BASE_LEGAL_OBRIGATORIA);
-    await rejeitarCom(result.current.criar({ ...VALORES_BASE, sensitivity: 'critico', legal_basis: '' }), ERRO_BASE_LEGAL_OBRIGATORIA);
+    await rejeitarCom(
+      result.current.criar({ ...VALORES_BASE, sensitivity: 'sensivel', legal_basis: '' }),
+      ERRO_BASE_LEGAL_OBRIGATORIA
+    );
+    await rejeitarCom(
+      result.current.criar({ ...VALORES_BASE, sensitivity: 'critico', legal_basis: '' }),
+      ERRO_BASE_LEGAL_OBRIGATORIA
+    );
     expect(insertMock).not.toHaveBeenCalled();
   });
 
@@ -193,7 +198,10 @@ describe('useDataCatalog', () => {
     const edicao = { ...VALORES_BASE, retention_days: 90, retention_days_anterior: 730, justificativa: '' };
 
     await rejeitarCom(result.current.atualizar({ id: 'cat-1', valores: edicao }), ERRO_JUSTIFICATIVA_REDUCAO);
-    await rejeitarCom(result.current.atualizar({ id: 'cat-1', valores: { ...edicao, justificativa: 'curta' } }), ERRO_JUSTIFICATIVA_REDUCAO);
+    await rejeitarCom(
+      result.current.atualizar({ id: 'cat-1', valores: { ...edicao, justificativa: 'curta' } }),
+      ERRO_JUSTIFICATIVA_REDUCAO
+    );
     expect(updateMock).not.toHaveBeenCalled();
 
     await result.current.atualizar({

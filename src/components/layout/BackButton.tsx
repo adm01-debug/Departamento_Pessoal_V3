@@ -12,7 +12,7 @@ interface BackButtonProps {
 export function BackButton({ className, fallbackPath = '/dashboard' }: BackButtonProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  
+
   // Define as rotas raiz onde o botão não deve aparecer
   const rootPaths = ['/', '/dashboard', '/login', '/auth/callback'];
   const isRootPath = rootPaths.includes(location.pathname);
@@ -41,7 +41,7 @@ export function BackButton({ className, fallbackPath = '/dashboard' }: BackButto
           size="sm"
           onClick={handleBack}
           className={cn(
-            "flex items-center gap-1.5 px-2 h-9 text-muted-foreground hover:text-foreground hover:bg-accent/50 group transition-all rounded-lg",
+            'flex items-center gap-1.5 px-2 h-9 text-muted-foreground hover:text-foreground hover:bg-accent/50 group transition-all rounded-lg',
             className
           )}
           aria-label="Voltar para a tela anterior"

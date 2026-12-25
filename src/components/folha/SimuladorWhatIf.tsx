@@ -243,9 +243,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                     <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                       Custo Total Mensal (Aprox.)
                     </p>
-                    <p className="text-3xl font-display font-bold text-primary">
-                      {formatCurrency(resultado.custoTotal)}
-                    </p>
+                    <p className="text-data text-primary">{formatCurrency(resultado.custoTotal)}</p>
                     <p className="text-xs text-primary/70 mt-1 font-medium">
                       Equivale a {resultado.multiplicador}x o salário nominal
                     </p>
@@ -286,7 +284,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 </CardContent>
               </Card>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-border/40 rounded-2xl bg-muted/20">
+              <div className="h-full flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-border rounded-2xl bg-muted/20">
                 <PieChart className="h-12 w-12 text-muted-foreground/30 mb-3" />
                 <p className="text-sm text-muted-foreground font-body">
                   Preencha os parâmetros e clique em calcular para visualizar o impacto fiscal detalhado.

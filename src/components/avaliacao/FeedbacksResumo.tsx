@@ -41,7 +41,7 @@ function CardResumo({
   return (
     <MotionCard
       {...entradaCard(indice)}
-      className="rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 p-4 shadow-elevated"
+      className="rounded-xl border-border bg-gradient-to-b from-card to-card/60 p-4 shadow-elevated"
     >
       <h3 className="flex items-center gap-2 font-display text-[12px] font-semibold tracking-tight">
         <span className="text-muted-foreground">{icone}</span>
@@ -204,7 +204,7 @@ export function FeedbacksResumo({
           ))}
         </div>
 
-        <div className="mt-3 flex items-end justify-between gap-3 border-t border-border/30 pt-2.5">
+        <div className="mt-3 flex items-end justify-between gap-3 border-t border-border pt-2.5">
           <div>
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Nota média</p>
             <p className="font-display text-xl font-semibold leading-none tabular-nums">
