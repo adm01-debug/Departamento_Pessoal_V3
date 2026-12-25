@@ -30,8 +30,8 @@ describe('GuiasTable', () => {
 
   it('renders competencia values', () => {
     render(<GuiasTable guias={GUIAS} tabela="guias_fgts" emptyMessage="Nenhuma guia" onMarcarPaga={vi.fn()} />);
-    expect(screen.getByText('2024-06')).toBeInTheDocument();
-    expect(screen.getByText('2024-05')).toBeInTheDocument();
+    expect(screen.getByText('06/2024')).toBeInTheDocument();
+    expect(screen.getByText('05/2024')).toBeInTheDocument();
   });
 
   it('renders Gerada badge', () => {

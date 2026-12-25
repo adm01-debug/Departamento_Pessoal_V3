@@ -28,8 +28,8 @@ describe('DctfTable', () => {
 
   it('renders competencias', () => {
     render(<DctfTable data={DCTF_DATA} />);
-    expect(screen.getByText('2024-06')).toBeInTheDocument();
-    expect(screen.getByText('2024-07')).toBeInTheDocument();
+    expect(screen.getByText('06/2024')).toBeInTheDocument();
+    expect(screen.getByText('07/2024')).toBeInTheDocument();
   });
 
   it('renders status badges', () => {
@@ -59,7 +59,7 @@ describe('SefipTable', () => {
 
   it('renders competencias', () => {
     render(<SefipTable data={SEFIP_DATA} />);
-    expect(screen.getByText('2024-06')).toBeInTheDocument();
+    expect(screen.getByText('06/2024')).toBeInTheDocument();
   });
 
   it('shows disponível icon for records with arquivo_url', () => {
