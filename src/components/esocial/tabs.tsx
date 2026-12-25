@@ -261,8 +261,10 @@ export function ESocialConfigTab({
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       }
-                      titulo={`Remover o certificado ${c.subject ?? ''}?`}
-                      descricao="O certificado sai da lista e não pode ser recuperado."
+                      titulo={`Remover o certificado ${c.subject ?? 'selecionado'}?`}
+                      descricao="O certificado é apagado e não pode ser recuperado. Para voltar a usar, envie o arquivo de novo."
+                      textoConfirmar="Remover"
+                      pendente={Boolean(excluindoCertificado)}
                       onConfirm={() => excluirCertificado({ id: c.id })}
                     />
                   )}
