@@ -26,6 +26,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { MetricCard, cardVariants } from '@/components/dashboard/MetricCard';
 import { DonutChart } from '@/components/dashboard/DonutChart';
 import { donutColors } from '@/components/dashboard/analytics/widgets';
@@ -510,7 +511,7 @@ function PanelAction({ label, onClick }: { label: string; onClick?: () => void }
       variant="ghost"
       size="sm"
       onClick={onClick}
-      className="h-6 gap-1 rounded-lg px-1.5 text-caption font-body text-primary hover:bg-primary/10 hover:text-primary"
+      className="gap-1 rounded-lg px-1.5 text-caption font-body text-primary hover:bg-primary/10 hover:text-primary"
     >
       {label}
       <ChevronRight className="h-3 w-3" />
@@ -539,7 +540,7 @@ function PeriodoSelector({
           variant="outline"
           size="sm"
           aria-label={label}
-          className="h-7 gap-1.5 rounded-lg border-border/50 bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
+          className="gap-1.5 rounded-lg border-border bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
         >
           <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>
@@ -591,7 +592,7 @@ function WidgetRow({ icon: Icon, tone, children }: { icon: React.ElementType; to
 /** Estado vazio discreto dos painéis (mesma linguagem em todos). */
 function PanelEmpty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border/50 px-4 py-8 text-center">
+    <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border px-4 py-8 text-center">
       <p className="text-caption font-body text-muted-foreground">{children}</p>
     </div>
   );
@@ -1131,20 +1132,8 @@ export function AdmissoesDashboard({
                         </clipPath>
                       </defs>
                       <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="hsl(var(--border))" />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        dy={4}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                      />
-                      <YAxis
-                        tickLine={false}
-                        axisLine={false}
-                        width={34}
-                        allowDecimals={false}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                      />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} dy={4} tick={EIXO_GRAFICO} />
+                      <YAxis tickLine={false} axisLine={false} width={34} allowDecimals={false} tick={EIXO_GRAFICO} />
                       <TooltipGrafico
                         cursor={{ stroke: 'hsl(var(--primary))', strokeDasharray: '4 4' }}
                         contentStyle={{
@@ -1290,7 +1279,7 @@ export function AdmissoesDashboard({
                     key={String(admissao.id ?? admissao.nome)}
                     className={cn('flex items-center gap-2 rounded-xl px-2 py-1 transition-colors', HOVER_LINHA_WIDGET)}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
+                    <span className="grid w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
                       {iniciais(admissao.nome)}
                     </span>
                     <div className="min-w-0 flex-1">

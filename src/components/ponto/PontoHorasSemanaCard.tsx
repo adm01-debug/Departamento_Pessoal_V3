@@ -52,6 +52,7 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { formatarMinutosDuracao, horasDecimaisDeMinutos, minutosDeDuracao } from '@/utils/pontoDuracao';
 import { ACOES_CARDS_PONTO } from './acoesCardsPonto';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 /** Posição deste card na fila de entrada (o MESMO número do `custom`). */
 const SLOT_ENTRADA_CARD = 10;
@@ -157,7 +158,7 @@ function TooltipHorasTrabalhadas({ active, payload }: { active?: boolean; payloa
   return (
     <div
       className={cn(
-        'rounded-[0.5rem] border border-border/70 bg-background px-2.5 py-2 shadow-lg',
+        'rounded-[0.5rem] border border-border bg-background px-2.5 py-2 shadow-lg',
         CLASSE_ENTRADA_TOOLTIP
       )}
     >
@@ -228,7 +229,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
       onAnimationComplete={aoConcluirEntrada}
       className="h-full"
     >
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3 flex flex-1 flex-col gap-1">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
@@ -264,9 +265,9 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={serie} margin={{ top: 12, right: 4, left: -18, bottom: 0 }} barCategoryGap="18%">
                   <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-muted" />
-                  <XAxis dataKey="eixo" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} interval={0} />
+                  <XAxis dataKey="eixo" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} interval={0} />
                   <YAxis
-                    tick={{ fontSize: 9 }}
+                    tick={EIXO_GRAFICO}
                     tickLine={false}
                     axisLine={false}
                     width={40}
@@ -281,7 +282,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
                     label={{
                       value: `Meta (${META_HORAS}h)`,
                       position: 'insideTopRight',
-                      fontSize: 9,
+                      fontSize: 12,
                       fill: 'hsl(var(--muted-foreground))',
                     }}
                   />
@@ -313,7 +314,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="mt-1 flex h-[145px] items-center justify-center rounded-lg border border-dashed border-border/60">
+            <div className="mt-1 flex h-[145px] items-center justify-center rounded-lg border border-dashed border-border">
               <p className="text-[11px] text-muted-foreground font-body">Sem registros nos últimos 7 dias.</p>
             </div>
           )}

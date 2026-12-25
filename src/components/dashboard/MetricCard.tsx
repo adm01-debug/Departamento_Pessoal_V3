@@ -181,7 +181,7 @@ export function MetricCard({
         animate="visible"
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         className={cn(
-          'group relative h-full min-h-[62px] overflow-hidden border border-border/60 hover:border-primary/40',
+          'group relative h-full min-h-[62px] overflow-hidden border border-border hover:border-primary/40',
           'transition-all duration-500 rounded-xl',
           target && 'cursor-pointer',
           className
@@ -227,9 +227,9 @@ export function MetricCard({
                 </span>
               )}
             </div>
-            {/* Valor em destaque (21 px) em UMA linha: `leading-none` mantém a
-                faixa em 62 px mesmo com o selo ao lado do título. */}
-            <div className="mt-0.5 text-[21px] leading-none font-semibold tracking-tight text-foreground tabular-nums">
+            {/* Valor em destaque pelo token `text-data` (24 px, leading-none) em
+                UMA linha: a faixa fica estável mesmo com o selo ao lado do título. */}
+            <div className="mt-0.5 text-data">
               {rawValue !== undefined ? (
                 <AnimatedNumber
                   value={rawValue}
@@ -262,7 +262,7 @@ export function MetricCard({
       animate="visible"
       whileHover={{ y: -2, transition: { duration: 0.2 } }}
       className={cn(
-        'group relative h-full overflow-hidden border border-border/60 hover:border-primary/40',
+        'group relative h-full overflow-hidden border border-border hover:border-primary/40',
         'transition-all duration-500 rounded-xl',
         target && 'cursor-pointer',
         className

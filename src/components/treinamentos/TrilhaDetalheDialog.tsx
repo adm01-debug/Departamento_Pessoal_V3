@@ -103,9 +103,7 @@ export function TrilhaDetalheDialog({ trilha, cursos, inscricoes, onClose }: Tri
               <Route className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <DialogTitle className="line-clamp-2 text-left text-[18px] font-semibold leading-snug sm:text-[19px]">
-                {titulo}
-              </DialogTitle>
+              <DialogTitle className="line-clamp-2 text-left text-heading">{titulo}</DialogTitle>
               <DialogDescription className="mt-1 line-clamp-2 text-left text-[12.5px] leading-relaxed">
                 {subtitulo}
               </DialogDescription>
@@ -125,7 +123,7 @@ export function TrilhaDetalheDialog({ trilha, cursos, inscricoes, onClose }: Tri
           </span>
           <span
             title="Soma da carga horária dos cursos vinculados"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border/60 bg-muted/30 px-3 text-[12px] font-medium text-foreground/85"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-muted/30 px-3 text-[12px] font-medium text-foreground/85"
           >
             <Clock className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
             {rotuloHoras(metricas)}
@@ -143,7 +141,7 @@ export function TrilhaDetalheDialog({ trilha, cursos, inscricoes, onClose }: Tri
       <TrilhaCursosSection trilhaId={exibida.id} cursos={cursos} categoriaPorCurso={categoriaPorCurso} />
 
       <TreinamentosCascadeItem>
-        <div className="rounded-xl border border-border/50 bg-muted/20 p-3">
+        <div className="rounded-xl border border-border bg-muted/20 p-3">
           <div className="flex items-start gap-2">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-info" aria-hidden />
             <div className="min-w-0">

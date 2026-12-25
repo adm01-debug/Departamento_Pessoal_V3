@@ -34,7 +34,7 @@ const TOM_STATUS: Record<TomStatusTreinamento, string> = {
   warning: 'border-warning/20 bg-warning/[0.08] text-warning',
   // “Concluído”: teal/verde-petróleo (`aqua`) — positivo e estável, sem cinza.
   teal: 'border-[hsl(var(--aqua)/0.2)] bg-[hsl(var(--aqua)/0.08)] text-[hsl(var(--aqua))]',
-  neutral: 'border-border/70 bg-muted/30 text-muted-foreground',
+  neutral: 'border-border bg-muted/30 text-muted-foreground',
   danger: 'border-destructive/25 bg-destructive/[0.08] text-destructive',
 };
 
@@ -124,8 +124,8 @@ const CIANO: FamiliaCategoria = {
 
 /** Sem categoria: permanece neutro (sem identidade inventada). */
 const CATEGORIA_NEUTRA: EstiloCategoriaTreinamento = {
-  badge: 'border-border/70 bg-muted/50 text-muted-foreground',
-  tile: 'border-border/70 bg-muted/50 text-muted-foreground',
+  badge: 'border-border bg-muted/50 text-muted-foreground',
+  tile: 'border-border bg-muted/50 text-muted-foreground',
   capa: 'bg-[radial-gradient(120%_120%_at_12%_0%,hsl(var(--muted)/0.9),transparent_62%),linear-gradient(155deg,hsl(var(--muted)/0.6),hsl(var(--background))_82%)]',
   capaTexto: 'text-muted-foreground',
   icone: GraduationCap,

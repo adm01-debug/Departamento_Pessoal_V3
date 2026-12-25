@@ -5,6 +5,7 @@ import { Gift, Users, Wallet, TrendingUp, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Tables } from '@/integrations/supabase/types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export type BeneficioComAdesao = Tables<'beneficios'> & { beneficios_colaboradores?: { count: number }[] | null };
 
@@ -62,7 +63,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border border-border/30 rounded-2xl overflow-hidden">
+            <Card className="border rounded-2xl overflow-hidden">
               <div className={`h-[2px] bg-gradient-to-r ${kpi.gradient}`} />
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
@@ -70,7 +71,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     <kpi.icon className="h-3 w-3 text-primary-foreground" />
                   </div>
                 </div>
-                <p className="text-xl font-display font-bold">{kpi.value}</p>
+                <p className="text-data">{kpi.value}</p>
                 <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
               </CardContent>
             </Card>
@@ -79,7 +80,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+        <Card className="border rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-primary" /> Adesão por Tipo de Benefício
@@ -103,14 +104,18 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     ))}
                   </Pie>
                   <TooltipGrafico formatter={(v) => [`${v} adisões`, 'Total']} />
-                  <Legend />
+                  <Legend
+                    wrapperStyle={LEGENDA_GRAFICO}
+                    iconSize={8}
+                    formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+        <Card className="border rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Wallet className="h-4 w-4 text-info" /> Custo Mensal por Benefício (Top 5)
@@ -122,7 +127,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                 <BarChart data={stats.costData} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="hsl(var(--muted))" />
                   <XAxis type="number" hide />
-                  <YAxis dataKey="name" type="category" fontSize={10} width={100} />
+                  <YAxis dataKey="name" type="category" tick={EIXO_GRAFICO} width={100} />
                   <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
                   <Bar dataKey="custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                 </BarChart>
@@ -138,7 +143,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
             <Info className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-info-foreground">Inteligência de Benefícios</p>
+            <p className="text-sm font-bold text-foreground">Inteligência de Benefícios</p>
             <p className="text-xs text-muted-foreground">
               O custo total de benefícios representa aproximadamente 12% da folha bruta total. Considere revisar o plano
               de saúde para otimizar custos no próximo semestre.

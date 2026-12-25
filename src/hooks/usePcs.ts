@@ -162,7 +162,6 @@ export function usePcsGrades(planoId: string | null) {
   };
 }
 
-
 export function usePcsEquidade(planoId: string | null, encargosPct: number) {
   const enquadramento = useQuery({
     queryKey: ['pcs', 'enquadramento', planoId],

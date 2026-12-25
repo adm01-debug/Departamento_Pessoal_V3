@@ -106,7 +106,7 @@ const GRADE =
  * `flex-1` e sem quinta faixa: a altura do card passa a ser o conteúdo + o
  * padding (121 px renderizados — eram 197 px na faixa anterior).
  */
-const CARTAO = 'min-w-0 overflow-hidden rounded-[11px] border-border/50 bg-card';
+const CARTAO = 'min-w-0 overflow-hidden rounded-[11px] border-border bg-card';
 const LINHA_CARTAO = 'flex items-center gap-[10px] border p-[13px]';
 const COLUNA_TEXTO = 'flex min-w-0 flex-1 flex-col items-start gap-[3px]';
 const BLOCO_ICONE = 'grid h-[32px] w-[32px] shrink-0 place-items-center rounded-[10px]';
@@ -117,7 +117,7 @@ const ICONE = 'h-[15px] w-[15px]';
  * negativos usa as duas linhas, os de uma palavra só deixam a segunda livre.
  */
 const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
-const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-[20px] font-semibold leading-none tabular-nums text-foreground';
+const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-data';
 
 /** `+14h15` para crédito e `-3h45` para débito (o formatador segue o do sistema). */
 function horasComSinalTexto(horas: number): string {
@@ -247,7 +247,7 @@ function CartaoSecundario({
     <MotionCard
       {...propsEntradaGlobal(index, entradaKpiGlobal)}
       data-entrada="cascata"
-      className={cn(CARTAO, LINHA_CARTAO, destaque ? 'border-warning/30' : 'border-border/50')}
+      className={cn(CARTAO, LINHA_CARTAO, destaque ? 'border-warning/30' : 'border-border')}
     >
       <span className={cn(BLOCO_ICONE, tom)}>
         <Icone className={ICONE} aria-hidden />
@@ -326,7 +326,7 @@ export function BancoHorasKpis({
 
             <p
               className={cn(
-                'max-w-full truncate text-[23px] font-semibold leading-none tracking-tight tabular-nums',
+                'max-w-full truncate text-datang-tight tabular-nums',
                 saldoPositivo ? 'text-foreground' : 'text-destructive'
               )}
             >
@@ -393,7 +393,7 @@ export function BancoHorasKpis({
               variant="outline"
               onClick={onVerSaldosNegativos}
               disabled={!onVerSaldosNegativos || situacao.negativos === 0}
-              className="ml-auto h-[20px] shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
+              className="ml-auto  shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
             >
               Ver lista
               <ArrowRight className="h-[10px] w-[10px]" aria-hidden />
