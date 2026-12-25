@@ -439,7 +439,7 @@ export default function AdminExtintoresPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {kpis.map((k) => (
           <Card key={k.label}>
-            <CardContent className="pt-4">
+            <CardContent className="p-4">
               <div className="flex items-center gap-2">
                 <k.icon className={`h-5 w-5 shrink-0 ${k.color}`} />
                 <span className="text-xs text-muted-foreground">{k.label}</span>

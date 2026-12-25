@@ -178,7 +178,7 @@ export function SystemStatusCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex min-h-0 flex-1 flex-col p-3 pt-0">
+      <CardContent className="flex min-h-0 flex-1 flex-col p-4 pt-0">
         {/* `flex flex-1 flex-col`: as 4 linhas dividem igualmente o espaço
             vertical disponível (cada `StatusRow` também ganhou `flex-1`),
             em vez de empilharem compactas no topo e sobrar um vão vazio

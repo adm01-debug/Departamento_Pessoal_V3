@@ -129,7 +129,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
         </Badge>
       </CardHeader>
 
-      <CardContent className="grid min-h-0 flex-1 grid-cols-1 gap-3 p-3 pt-0 xl:grid-cols-[minmax(0,1fr)_150px]">
+      <CardContent className="grid min-h-0 flex-1 grid-cols-1 gap-3 p-4 pt-0 xl:grid-cols-[minmax(0,1fr)_150px]">
         <div className="flex min-h-0 min-w-0 flex-col">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-overline text-muted-foreground normal-case tracking-normal">
             <span className="flex items-center gap-1.5">

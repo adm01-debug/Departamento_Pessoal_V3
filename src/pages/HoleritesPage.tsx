@@ -293,7 +293,7 @@ export default function HoleritesPage() {
                 >
                   <Card className="border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
                     <div className={cn('h-1 bg-gradient-to-r', kpi.gradient)} />
-                    <CardContent className="p-5">
+                    <CardContent className="">
                       <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
                       <p className="text-2xl font-display font-bold tabular-nums">
                         <AnimatedNumber value={kpi.value} format={formatCurrency} />

@@ -238,7 +238,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
           <div className="space-y-4">
             {resultado ? (
               <Card className="border-primary/20 bg-primary/5 rounded-2xl overflow-hidden">
-                <CardContent className="p-5 space-y-4">
+                <CardContent className="space-y-4">
                   <div className="text-center pb-2 border-b border-primary/10">
                     <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                       Custo Total Mensal (Aprox.)
