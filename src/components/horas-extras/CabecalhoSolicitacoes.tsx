@@ -61,7 +61,7 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
           <div className="min-w-0">
             {/* MESMA receita do `<h1>` do `PageLayout` (cabeçalho padrão do
                 sistema, usado por "Controle de Ponto"): `text-2xl` +
-                `font-display` (Plus Jakarta Sans) + `font-medium` +
+                `font-display` (Outfit, família de título desde a E046) + `font-medium` +
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
             <h1 className="text-2xl font-display font-medium tracking-tight">Solicitações de Hora Extra</h1>

@@ -329,7 +329,7 @@ export default function ContabilidadePage() {
                     <TableBody>
                       {planoContas.map((p) => (
                         <TableRow key={p.id}>
-                          <TableCell className="font-mono font-bold">{p.codigo}</TableCell>
+                          <TableCell className="font-mono font-semibold">{p.codigo}</TableCell>
                           <TableCell className="font-body">{p.nome}</TableCell>
                           <TableCell className="capitalize font-body text-xs">{p.tipo}</TableCell>
                           <TableCell className="capitalize font-body text-xs">{p.natureza}</TableCell>
