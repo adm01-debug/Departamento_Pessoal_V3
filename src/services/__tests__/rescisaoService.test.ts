@@ -384,10 +384,38 @@ describe('rescisaoService', () => {
       const result = await rescisaoService.processarPagamento('d1', EMP, 'https://x/c.pdf');
       expect(result.status).toBe('pago');
       expect(rpcMock).toHaveBeenCalledWith('pagar-desligamento', {
+        headers: { 'Idempotency-Key': 'pagar-desligamento:d1' },
         body: { empresaId: EMP, desligamentoId: 'd1', comprovanteUrl: 'https://x/c.pdf' },
       });
       // nunca chama a RPC direto do navegador (EXECUTE revogado de authenticated)
       expect(supabase.rpc).not.toHaveBeenCalledWith('pagar_desligamento', expect.anything());
+    });
+
+    it('a chave de idempotência é determinística pelo desligamento e respeita o formato do helper', async () => {
+      // Determinística: clique duplo, retry de rede e reenvio pós-timeout
+      // chegam com a MESMA chave, e a edge reapresenta em vez de pagar de novo.
+      // Os mocks acumulam chamadas entre as invocações, então cada asserção lê
+      // a ÚLTIMA chamada registrada, não a primeira.
+      const ultimaChave = (m: { mock: { calls: unknown[][] } }) =>
+        (m.mock.calls.at(-1)![1] as { headers: Record<string, string> }).headers['Idempotency-Key'];
+
+      const { rpcMock } = mockPagamentoCalls();
+      await rescisaoService.processarPagamento('d1', EMP, 'https://x/c.pdf');
+      const primeira = ultimaChave(rpcMock);
+
+      const { rpcMock: rpc2 } = mockPagamentoCalls();
+      await rescisaoService.processarPagamento('d1', EMP, 'https://x/c.pdf');
+      expect(ultimaChave(rpc2)).toBe(primeira);
+
+      // Desligamento diferente, chave diferente.
+      const { rpcMock: rpc3 } = mockPagamentoCalls();
+      await rescisaoService.processarPagamento('d2', EMP, 'https://x/c.pdf');
+      expect(ultimaChave(rpc3)).not.toBe(primeira);
+
+      // Contrato de _shared/idempotency.ts: 16..128 de [A-Za-z0-9._~:-].
+      // Com um id curto, concatenar só o id cairia abaixo de 16 e a edge
+      // responderia 400 IDEMPOTENCY_KEY_INVALID em vez de pagar.
+      expect(primeira).toMatch(/^[A-Za-z0-9._~:-]{16,128}$/);
     });
 
     it('resposta sem desligamento não é tratada como pagamento', async () => {

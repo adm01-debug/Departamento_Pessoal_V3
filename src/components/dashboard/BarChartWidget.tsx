@@ -48,7 +48,7 @@ export const BarChartWidget = memo(function BarChartWidget({
               className={cn(
                 'w-full rounded-t-lg min-h-[4px] transition-all duration-200 group-hover:opacity-100',
                 item.color || 'bg-gradient-to-t from-primary to-primary-glow',
-                'opacity-80 group-hover:shadow-glow-sm'
+                'opacity-80 group-hover:shadow-glow'
               )}
             />
             <span className="text-[9px] text-muted-foreground font-body truncate w-full text-center">{item.label}</span>

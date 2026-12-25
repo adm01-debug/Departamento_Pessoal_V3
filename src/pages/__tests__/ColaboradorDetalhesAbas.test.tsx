@@ -20,7 +20,7 @@ describe('ColaboradorDetalhesPage — abas do dossiê', () => {
     expect(fonte).toContain('<AnimatedTabsList');
     // a faixa MESTRA não pode mais ser TabsList cru
     expect(fonte).not.toContain(
-      '<TabsList className="bg-muted/50 rounded-xl p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">'
+      '<TabsList className="bg-muted/50 rounded-xl p-1 border border-border w-full justify-start overflow-x-auto no-scrollbar">'
     );
   });
 
