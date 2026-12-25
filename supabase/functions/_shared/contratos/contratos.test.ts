@@ -14,6 +14,7 @@ import {
   CONTRATOS,
   TABELAS_DO_REGISTRO,
 } from './registro.ts';
+import { avaliarVersao } from '../../webhook/versionamento.ts';
 
 const RAIZ = new URL('../../', import.meta.url);
 
@@ -183,7 +184,7 @@ Deno.test({
     assertEquals(corpo.version, 'v1');
     assertEquals(Object.keys(corpo).sort(), ['aviso', 'data', 'event_id', 'processed', 'status', 'success', 'version']);
     assert(res.headers.get('Deprecation')?.startsWith('@'), 'v1 precisa avisar a descontinuação');
-    assertEquals(res.headers.get('Sunset'), null);
+    assertEquals(res.headers.get('Sunset'), 'Tue, 01 Jan 2999 00:00:00 GMT');
 
     const explicito = await chamarWebhook({ ...V1, version: 'v1' });
     assertEquals(explicito.corpo, corpo);
@@ -205,14 +206,9 @@ Deno.test({
   ...semSanitizer,
   fn: async () => {
     try {
-      Deno.env.set('WEBHOOK_V1_SUNSET', '2999-01-01');
       const antes = await chamarWebhook(V1);
       assertEquals(antes.res.status, 202);
       assertEquals(antes.res.headers.get('Sunset'), 'Tue, 01 Jan 2999 00:00:00 GMT');
-
-      // Data digitada errado não pode derrubar quem ainda usa a v1.
-      Deno.env.set('WEBHOOK_V1_SUNSET', 'amanhã');
-      assertEquals((await chamarWebhook(V1)).res.status, 202);
 
       Deno.env.set('WEBHOOK_V1_SUNSET', '2020-01-01');
       const depois = await chamarWebhook(V1);
@@ -220,9 +216,18 @@ Deno.test({
       const v2 = await chamarWebhook({ ...V1, version: 'v2', timestamp: '2026-05-04T08:00:00Z' });
       assertEquals(v2.res.status, 202);
     } finally {
-      Deno.env.delete('WEBHOOK_V1_SUNSET');
+      Deno.env.set('WEBHOOK_V1_SUNSET', AMBIENTE_DO_REGISTRO.WEBHOOK_V1_SUNSET);
     }
   },
+});
+
+Deno.test('webhook v1: vale até o fim de 31/03/2027 em Brasília, mesmo com a variável ilegível', () => {
+  const ultimoInstante = Date.parse('2027-03-31T23:59:59-03:00');
+  for (const sunset of [undefined, '', 'amanhã']) {
+    const antes = avaliarVersao('v1', sunset, ultimoInstante);
+    assertEquals([antes.encerrada, antes.headers.Sunset], [false, 'Thu, 01 Apr 2027 03:00:00 GMT']);
+    assertEquals(avaliarVersao('v1', sunset, ultimoInstante + 1000).encerrada, true);
+  }
 });
 
 Deno.test('webhook: assinatura é conferida antes do contrato', async () => {
