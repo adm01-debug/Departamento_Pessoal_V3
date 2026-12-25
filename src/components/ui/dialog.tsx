@@ -28,6 +28,7 @@ const DialogContent = React.forwardRef<
       className={cn(
 
 
+
         // A janela é centrada com translate -50%, então conteúdo mais alto que a
         // viewport vazava pelos DOIS lados: sumiam o título em cima e o rodapé
         // (Salvar/Cancelar) embaixo, sem scroll para alcançá-los. O teto e o
@@ -35,6 +36,7 @@ const DialogContent = React.forwardRef<
         // usa tailwind-merge, então quem já passa `max-h` próprio continua
         // mandando (48 arquivos faziam esse contorno à mão).
         'fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100vh-2rem)] w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 overflow-y-auto border bg-background p-5 shadow-lg sm:rounded-lg',
+
 
 
         className
@@ -56,7 +58,7 @@ const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 );
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 mt-1', className)} {...props} />
+  <div className={cn('flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-1', className)} {...props} />
 );
 
 const DialogTitle = React.forwardRef<
