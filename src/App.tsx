@@ -274,6 +274,7 @@ export default function App() {
         />
 
         {/* Operacional */}
+<<<<<<< HEAD
         <Route
           path="admissoes"
           element={
@@ -282,6 +283,18 @@ export default function App() {
             </PermissionRoute>
           }
         />
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+        <Route path="admissoes" element={<LazyPage Component={AdmissoesPage} />} />
+=======
+        <Route
+          path="admissoes"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={AdmissoesPage} />
+            </PermissionRoute>
+          }
+        />
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
         <Route path="afastamentos" element={<LazyPage Component={AfastamentosPage} />} />
         <Route
           path="desligamentos"
@@ -300,6 +313,7 @@ export default function App() {
         <Route path="beneficios/:id/editar" element={<LazyPage Component={BeneficioFormPage} />} />
 
         {/* Folha e Financeiro */}
+<<<<<<< HEAD
         {/* `auditoria.read` e a permissao que so admin, gestor e rh tem (mesmo
             criterio de holerites e despesas). `folha.read` ainda esta liberada
             ao papel comum na matriz de producao. */}
@@ -375,6 +389,93 @@ export default function App() {
             </PermissionRoute>
           }
         />
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+        <Route path="folha" element={<LazyPage Component={FolhaPage} />} />
+        <Route path="folha/calcular" element={<LazyPage Component={FolhaPagamentoPage} />} />
+        <Route path="folha/compliance" element={<LazyPage Component={FolhaCompliancePage} />} />
+        <Route path="rubricas" element={<LazyPage Component={RubricasPage} />} />
+        <Route path="provisoes" element={<LazyPage Component={ProvisoesPage} />} />
+        <Route path="passivo-trabalhista" element={<LazyPage Component={PassivoTrabalhistaPage} />} />
+        <Route path="financeiro-bancario" element={<LazyPage Component={FinanceiroBancarioPage} />} />
+        <Route path="contabilidade" element={<LazyPage Component={ContabilidadePage} />} />
+        <Route path="contabilidade/canal" element={<LazyPage Component={CanalContabilidadePage} />} />
+=======
+        {/* `auditoria.read` e a permissao que so admin, gestor e rh tem (mesmo
+            criterio de holerites e despesas). `folha.read` ainda esta liberada
+            ao papel comum na matriz de producao. */}
+        <Route
+          path="folha"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FolhaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/calcular"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FolhaPagamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/compliance"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FolhaCompliancePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="rubricas"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={RubricasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="provisoes"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ProvisoesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="passivo-trabalhista"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={PassivoTrabalhistaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="financeiro-bancario"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={FinanceiroBancarioPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="contabilidade"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ContabilidadePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="contabilidade/canal"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={CanalContabilidadePage} />
+            </PermissionRoute>
+          }
+        />
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
 
         {/* Estrutura */}
         <Route
@@ -441,6 +542,7 @@ export default function App() {
         <Route path="documentos" element={<LazyPage Component={DocumentosPage} />} />
         <Route path="gerador-documentos" element={<LazyPage Component={GeradorDocumentosPage} />} />
         <Route path="assinaturas" element={<LazyPage Component={AssinaturasPage} />} />
+<<<<<<< HEAD
         <Route
           path="esocial"
           element={
@@ -457,6 +559,27 @@ export default function App() {
             </PermissionRoute>
           }
         />
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+        <Route path="esocial" element={<LazyPage Component={ESocialPage} />} />
+        <Route path="obrigacoes-fiscais" element={<LazyPage Component={ObrigacoesFiscaisPage} />} />
+=======
+        <Route
+          path="esocial"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ESocialPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="obrigacoes-fiscais"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={ObrigacoesFiscaisPage} />
+            </PermissionRoute>
+          }
+        />
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
         <Route path="sst" element={<LazyPage Component={SSTPage} />} />
         <Route path="epis" element={<LazyPage Component={EPIsPage} />} />
         {/*

@@ -133,7 +133,7 @@ export const menuGroups: MenuGroup[] = [
     icon: Briefcase,
     color: 'text-success',
     items: [
-      { icon: UserPlus, label: 'Admissões', path: '/admissoes', color: 'text-success', permissao: 'admissoes.read' },
+      { icon: UserPlus, label: 'Admissões', path: '/admissoes', color: 'text-success', permissao: 'auditoria.read' },
       { icon: UserPlus, label: 'Onboarding', path: '/onboarding', color: 'text-info', permissao: 'auditoria.read' },
       {
         icon: UserMinus,
@@ -209,7 +209,7 @@ export const menuGroups: MenuGroup[] = [
     icon: Wallet,
     color: 'text-success',
     items: [
-      { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'folha.read' },
+      { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'auditoria.read' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
       {
         icon: Percent,
@@ -244,8 +244,8 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'folha.read',
       },
       { icon: FileText, label: 'Holerites', path: '/holerites', color: 'text-info' },
-      { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info', permissao: 'folha.read' },
-      { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning', permissao: 'folha.read' },
+      { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info', permissao: 'auditoria.read' },
+      { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning', permissao: 'auditoria.read' },
       {
         icon: ShieldCheck,
         label: 'Compliance Folha',
@@ -292,7 +292,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
       { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
-      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'auditoria.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
