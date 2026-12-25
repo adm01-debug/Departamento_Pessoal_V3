@@ -114,7 +114,7 @@ export function RetencaoLogsPanel() {
     <div className="space-y-4" data-testid="painel-retencao-logs">
       <Card className="rounded-2xl">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-base font-heading">
+          <CardTitle className="flex items-center gap-2 text-base">
             <Clock className="h-4 w-4" />
             Prazos de expurgo de log
           </CardTitle>

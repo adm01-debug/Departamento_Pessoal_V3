@@ -89,7 +89,7 @@ export function EmpresaSelector({
         aria-expanded={menuOpen}
         aria-label={`Empresa: ${empresaNome}`}
         className={cn(
-          'flex items-center rounded-xl transition-all duration-200 bg-sidebar-accent/60 hover:bg-sidebar-accent border border-border/20',
+          'flex items-center rounded-xl transition-all duration-200 bg-sidebar-accent/60 hover:bg-sidebar-accent border border-border',
           noHeader ? 'gap-2 px-2 py-1 max-w-[10rem]' : 'w-full gap-2.5 px-3 py-2.5',
           temMultiplasEmpresas && 'cursor-pointer'
         )}
@@ -131,14 +131,14 @@ export function EmpresaSelector({
             transition={{ duration: DROPDOWN_MOTION.openDurationMs / 1000, ease: 'easeOut' }}
             className={cn(
               'overflow-hidden',
-              noHeader && 'absolute top-full left-0 z-50 w-56 rounded-xl border border-border/20 bg-popover shadow-lg'
+              noHeader && 'absolute top-full left-0 z-50 w-56 rounded-xl border border-border bg-popover shadow-lg'
             )}
           >
             {/* Overlay já tem a moldura do container: o miolo traz só o padding. */}
             <div
               className={cn(
                 'p-1',
-                !noHeader && 'mt-1 rounded-xl border border-border/20 bg-sidebar-accent/40',
+                !noHeader && 'mt-1 rounded-xl border border-border bg-sidebar-accent/40',
                 noHeader && 'mt-1'
               )}
             >

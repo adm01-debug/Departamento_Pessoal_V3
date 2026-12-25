@@ -81,7 +81,7 @@ const BASE_COMUM = [
   'border',
   'shadow-xs', // degrau de onde o halo parte
   'transition-all',
-  'duration-fast', // 220ms (faixa pedida: 200–250ms)
+  'duration-base', // 200ms (faixa pedida: 200–250ms)
   'hover:-translate-y-0.5', // -2px, o máximo permitido
   'active:translate-y-0',
   'active:scale-[0.98]',

@@ -160,7 +160,7 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
                     onChange={(v) => editar(campo.id, v)}
                   />
                 ) : campo.tipo === 'checkbox' ? (
-                  <div className="flex h-9 items-center">
+                  <div className="flex items-center">
                     <Checkbox
                       id={`campo-${campo.id}`}
                       checked={valorAtual(campo.id) === 'true'}

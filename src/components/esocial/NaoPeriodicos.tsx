@@ -30,7 +30,7 @@ export function S2200Admissao({ dados }: { dados: Record<string, unknown> }) {
   return (
     <div className="space-y-4 font-body">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-border/30 shadow-xs bg-muted/5">
+        <Card className="shadow-xs bg-muted/5">
           <CardContent className="p-4 flex items-start gap-3">
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
@@ -135,7 +135,7 @@ export function S2230Afastamento({ dados }: { dados: Record<string, unknown> }) 
   return (
     <div className="space-y-4 font-body">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-border/30 shadow-xs bg-muted/5">
+        <Card className="shadow-xs bg-muted/5">
           <CardContent className="p-4 flex items-start gap-3">
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
@@ -186,7 +186,7 @@ export function S2230Afastamento({ dados }: { dados: Record<string, unknown> }) 
           </p>
         </div>
 
-        <div className="p-4 bg-muted/20 border border-border/30 rounded-2xl flex flex-col items-center justify-center text-center shadow-xs">
+        <div className="p-4 bg-muted/20 border border-border rounded-2xl flex flex-col items-center justify-center text-center shadow-xs">
           <Clock className="h-5 w-5 text-muted-foreground mb-1.5" />
           <Label
             className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"

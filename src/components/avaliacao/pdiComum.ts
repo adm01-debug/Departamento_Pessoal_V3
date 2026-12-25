@@ -172,7 +172,7 @@ export const ETIQUETA_BASE =
   'inline-flex h-6 min-w-0 items-center gap-1.5 rounded-md border px-2 text-[10px] font-medium uppercase tracking-wide';
 
 /** Etiqueta neutra: sem categoria/status reconhecido. */
-export const CLASSE_NEUTRA = 'border-border/60 bg-muted/40 text-muted-foreground';
+export const CLASSE_NEUTRA = 'border-border bg-muted/40 text-muted-foreground';
 
 /** Pele da etiqueta de STATUS — uma família de cor por categoria, a MESMA dos chips. */
 export const CLASSE_STATUS: Record<CategoriaPdi, string> = {

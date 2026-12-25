@@ -112,7 +112,7 @@ describe('Recrutamento — TabList padronizada com a de Admissões', () => {
     const listaPagina = tablist(container);
     const listaReferencia = tablist(referencia);
 
-    // Container: mesma skin (`bg-muted/50 rounded-xl p-1 border border-border/30`).
+    // Container: mesma skin (`bg-muted/50 rounded-xl p-1 border border-border`).
     expect(listaPagina.parentElement?.className).toBe(listaReferencia.parentElement?.className);
     // `<div role="tablist">`: mesmo layout (`flex w-full items-stretch`).
     expect(listaPagina.className).toBe(listaReferencia.className);
@@ -143,7 +143,7 @@ describe('Recrutamento — TabList padronizada com a de Admissões', () => {
     // `grid-cols-*` — todos eram exclusivos desta área.
     expect(lista.parentElement?.className).toContain('bg-muted/50');
     expect(lista.parentElement?.className).toContain('rounded-xl');
-    expect(lista.parentElement?.className).toContain('border-border/30');
+    expect(lista.parentElement?.className).toContain('border-border');
     expect(lista.parentElement?.className).not.toContain('bg-card/35');
     expect(lista.parentElement?.className).not.toContain('p-1.5');
     expect(lista.className).not.toContain('grid-cols');

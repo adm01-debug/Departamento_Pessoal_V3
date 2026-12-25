@@ -212,7 +212,7 @@ export function SSTProgramasTab() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.06 }}
             >
-              <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all overflow-hidden">
+              <Card className="rounded-2xl hover:shadow-elevated transition-all overflow-hidden">
                 <div className="h-[2px] bg-gradient-to-r from-success to-info" />
                 <CardContent className="p-4">
                   <div className="flex items-center gap-3 mb-3">
@@ -252,11 +252,11 @@ export function SSTProgramasTab() {
                       </Badge>
                     </div>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-border/20 flex gap-2">
+                  <div className="mt-3 pt-3 border-t border-border flex gap-2">
                     <Button
                       size="sm"
                       variant="outline"
-                      className="flex-1 text-[10px] h-7 rounded-lg font-body"
+                      className="flex-1 text-[10px]  rounded-lg font-body"
                       onClick={() => prog.arquivo_url && window.open(safeHref(prog.arquivo_url), '_blank', 'noopener')}
                     >
                       Visualizar
@@ -266,7 +266,7 @@ export function SSTProgramasTab() {
                         size="sm"
                         variant="ghost"
                         disabled
-                        className="text-[10px] h-7 rounded-lg font-body text-muted-foreground"
+                        className="text-[10px]  rounded-lg font-body text-muted-foreground"
                         title="Laudo gerado pelo próprio sistema: não é editável nem excluível, por rastreabilidade."
                       >
                         Gerado pelo sistema
@@ -276,7 +276,7 @@ export function SSTProgramasTab() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="text-[10px] h-7 rounded-lg font-body"
+                          className="text-[10px]  rounded-lg font-body"
                           aria-label={`Editar ${prog.titulo}`}
                           onClick={() => abrirEdicao(prog)}
                         >
@@ -285,7 +285,7 @@ export function SSTProgramasTab() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="text-[10px] h-7 rounded-lg font-body text-destructive"
+                          className="text-[10px]  rounded-lg font-body text-destructive"
                           aria-label={`Excluir ${prog.titulo}`}
                           onClick={() => setExcluindoId(prog.id)}
                         >
@@ -302,7 +302,7 @@ export function SSTProgramasTab() {
       </div>
 
       {/* Risk Matrix */}
-      <Card className="rounded-2xl border-border/30">
+      <Card className="rounded-2xl">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-display flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-warning" />
