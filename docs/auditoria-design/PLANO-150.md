@@ -1707,7 +1707,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'className="grid gap-4 md:grid-cols-4"|<CardContent className="pt-6">' src/pages/ESocialPage.tsx` = 0 (hoje 2). `rg -n 'font-medium truncate' src/components/esocial/ESocialPendenciasCard.tsx` = 0 (hoje 1). `rg -n 'homologação' src/pages/ESocialPage.tsx` ainda encontra a descrição. Em 1366x768: ao menos 3 eventos inteiros visíveis e, no topo da página e do cartão, só 'Novo Evento' em limão. Em 375: indicadores em 2 colunas. Testes ESocialPageBotaoSST e ESocialPendenciasCard passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E003, E042, E044, E057, E060, E067, E076
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E098 — Dar a largura toda à tabela de Exames e pôr o gráfico em faixa abaixo dela
 
