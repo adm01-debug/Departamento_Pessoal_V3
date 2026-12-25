@@ -597,28 +597,30 @@ export default function MovimentacoesPage() {
                   <TableBody>
                     {transferencias.map((t) => (
                       <TableRow key={t.id}>
-                        <TableCell>{t.colaborador?.nome_completo || '—'}</TableCell>
-                        <TableCell>{t.departamento_anterior?.nome || '—'}</TableCell>
-                        <TableCell>{t.departamento_novo?.nome || '—'}</TableCell>
-                        <TableCell>{t.data_vigencia}</TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="py-2">{t.colaborador?.nome_completo || '—'}</TableCell>
+                        <TableCell className="py-2">{t.departamento_anterior?.nome || '—'}</TableCell>
+                        <TableCell className="py-2">{t.departamento_novo?.nome || '—'}</TableCell>
+                        <TableCell className="py-2">{t.data_vigencia}</TableCell>
+                        <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon" className="h-8 w-8"
-                            aria-label="Editar transferência"
-                            onClick={() => editarTransf(t)}
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon" className="h-8 w-8"
-                            aria-label="Excluir transferência"
-                            onClick={() => setExcluirAlvo({ tabela: 'transferencias', id: t.id })}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Editar transferência"
+                              onClick={() => editarTransf(t)}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Excluir transferência"
+                              onClick={() => setExcluirAlvo({ tabela: 'transferencias', id: t.id })}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
                           </div>
                         </TableCell>
                       </TableRow>
@@ -777,31 +779,33 @@ export default function MovimentacoesPage() {
                   <TableBody>
                     {promocoes.map((p) => (
                       <TableRow key={p.id}>
-                        <TableCell>{p.colaborador?.nome_completo || '—'}</TableCell>
-                        <TableCell>{p.cargo_anterior?.nome || '—'}</TableCell>
-                        <TableCell className="font-medium">{p.cargo_novo?.nome || '—'}</TableCell>
-                        <TableCell>
+                        <TableCell className="py-2">{p.colaborador?.nome_completo || '—'}</TableCell>
+                        <TableCell className="py-2">{p.cargo_anterior?.nome || '—'}</TableCell>
+                        <TableCell className="font-medium py-2">{p.cargo_novo?.nome || '—'}</TableCell>
+                        <TableCell className="py-2">
                           {p.salario_novo ? `R$ ${Number(p.salario_novo).toLocaleString('pt-BR')}` : '—'}
                         </TableCell>
-                        <TableCell>{p.data_vigencia}</TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="py-2">{p.data_vigencia}</TableCell>
+                        <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon" className="h-8 w-8"
-                            aria-label="Editar promoção"
-                            onClick={() => editarPromo(p)}
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon" className="h-8 w-8"
-                            aria-label="Excluir promoção"
-                            onClick={() => setExcluirAlvo({ tabela: 'promocoes', id: p.id })}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Editar promoção"
+                              onClick={() => editarPromo(p)}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Excluir promoção"
+                              onClick={() => setExcluirAlvo({ tabela: 'promocoes', id: p.id })}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
                           </div>
                         </TableCell>
                       </TableRow>
