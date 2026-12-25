@@ -294,7 +294,7 @@ export function CentralAjustesPainel({
         <Button
           variant="ghost"
           size="icon"
-          className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+          className="w-6 shrink-0 text-muted-foreground hover:text-foreground"
           onClick={onFechar}
           aria-label="Fechar detalhes da solicitação"
         >

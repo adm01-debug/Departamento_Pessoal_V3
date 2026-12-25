@@ -817,7 +817,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
         <Button
           variant="ghost"
           size="icon"
-          className=" w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
           disabled={enviando}
           aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
         >
@@ -1040,7 +1040,7 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className=" gap-1.5 rounded-lg border-border px-2 text-xs"
+                  className="gap-1.5 rounded-lg border-border px-2 text-xs"
                   disabled={enviando}
                   onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
@@ -1050,7 +1050,7 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className=" gap-1.5 rounded-lg border-border px-2 text-xs"
+                  className="gap-1.5 rounded-lg border-border px-2 text-xs"
                   aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
                   onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >

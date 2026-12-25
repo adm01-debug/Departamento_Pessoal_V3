@@ -396,7 +396,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               size="sm"
               aria-label="Afastar (diminuir zoom)"
               title="Afastar (diminuir zoom)"
-              className=" flex-1 rounded-lg"
+              className="flex-1 rounded-lg"
               onClick={zoomOut}
             >
               <ZoomOut className="h-3 w-3" aria-hidden="true" />
@@ -407,7 +407,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               size="sm"
               aria-label="Aproximar (aumentar zoom)"
               title="Aproximar (aumentar zoom)"
-              className=" flex-1 rounded-lg"
+              className="flex-1 rounded-lg"
               onClick={zoomIn}
             >
               <ZoomIn className="h-3 w-3" aria-hidden="true" />

@@ -396,7 +396,7 @@ export default function FinanceiroBancarioPage() {
                 <Button
                   onClick={generateCNAB}
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body"
+                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body  h-9"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -425,7 +425,7 @@ export default function FinanceiroBancarioPage() {
                   onClick={generatePix}
                   variant="outline"
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body"
+                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body  h-9"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -460,7 +460,7 @@ export default function FinanceiroBancarioPage() {
                   />
                   <Button
                     variant="outline"
-                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body pointer-events-none"
+                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body  h-9  pointer-events-none"
                   >
                     {processingRetorno ? (
                       <Loader2 className="h-5 w-5 animate-spin" />

@@ -145,7 +145,7 @@ export function MetaCard({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className=" w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className="w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   aria-label={`Ações da meta ${meta?.titulo ?? ''}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />

@@ -223,7 +223,7 @@ export function BarraFiltrosEscalas({
               <p className="text-[10px] text-muted-foreground">{totalLinhas} colaborador(es)</p>
               <Button
                 variant="ghost"
-                className=" gap-1 rounded-lg px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                className="gap-1 rounded-lg px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
                 onClick={() => onFiltros({ ...FILTROS_ESCALAS_INICIAIS })}
               >
                 <X className="h-3 w-3" aria-hidden />

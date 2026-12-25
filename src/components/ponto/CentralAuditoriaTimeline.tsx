@@ -212,7 +212,7 @@ export function CentralAuditoriaTimeline({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1 || carregando}
             aria-label="Página anterior"
@@ -247,7 +247,7 @@ export function CentralAuditoriaTimeline({
           <Button
             variant="ghost"
             size="icon"
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas || carregando}
             aria-label="Próxima página"

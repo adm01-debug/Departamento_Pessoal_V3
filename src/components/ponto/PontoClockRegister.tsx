@@ -312,7 +312,7 @@ export function PontoClockRegister({
                 title="Sincronizar registros pendentes"
                 variant="ghost"
                 size="icon"
-                className=" w-6 ml-1"
+                className="w-6 ml-1"
                 onClick={handleSync}
                 disabled={isSyncing}
               >
