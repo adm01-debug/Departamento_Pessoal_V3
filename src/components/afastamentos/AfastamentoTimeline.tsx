@@ -27,8 +27,8 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-primary font-semibold mb-2">
-        <History className="h-5 w-5" />
+      <div className="flex items-center gap-2 font-semibold mb-2">
+        <History className="h-5 w-5 text-primary" />
         <h3>Linha do Tempo do Afastamento</h3>
       </div>
 
@@ -41,11 +41,11 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
           <Card className="shadow-xs">
             <CardHeader className="py-3 px-4 bg-muted/30">
               <div className="flex justify-between items-center">
-                <Badge variant="outline" className="text-[10px] uppercase font-bold">
+                <Badge variant="outline" className="font-bold">
                   Registro Inicial
                 </Badge>
                 {afastamento?.created_at && (
-                  <span className="text-[10px] text-muted-foreground italic">
+                  <span className="text-caption text-muted-foreground italic">
                     {format(new Date(afastamento.created_at), "dd 'de' MMMM, yyyy", { locale: ptBR })}
                   </span>
                 )}
@@ -54,14 +54,14 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
             <CardContent className="py-3 px-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] text-muted-foreground uppercase font-semibold">Início</span>
+                  <span className="text-caption text-muted-foreground font-semibold">Início</span>
                   <div className="flex items-center gap-1.5 text-sm font-medium">
                     <Calendar className="h-3 w-3 text-muted-foreground" />
                     {afastamento?.data_inicio ? format(new Date(afastamento.data_inicio), 'dd/MM/yyyy') : '-'}
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] text-muted-foreground uppercase font-semibold">Fim Original</span>
+                  <span className="text-caption text-muted-foreground font-semibold">Fim Original</span>
                   <div className="flex items-center gap-1.5 text-sm font-medium">
                     <Clock className="h-3 w-3 text-muted-foreground" />
                     {afastamento?.data_fim_prevista
@@ -78,26 +78,24 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
         {Array.isArray(prorrogacoes) &&
           prorrogacoes.map((prorr, index) => (
             <div key={prorr.id} className="relative">
-              <div className="absolute -left-[25px] top-1 h-4 w-4 rounded-full border-2 border-orange-500 bg-background flex items-center justify-center">
-                <div className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+              <div className="absolute -left-[25px] top-1 h-4 w-4 rounded-full border-2 border-warning bg-background flex items-center justify-center">
+                <div className="h-1.5 w-1.5 rounded-full bg-warning" />
               </div>
-              <Card className="border-orange-100 shadow-xs">
-                <CardHeader className="py-3 px-4 bg-orange-50/50">
+              <Card className="shadow-xs">
+                <CardHeader className="py-3 px-4 bg-warning/10">
                   <div className="flex justify-between items-center">
-                    <Badge className="bg-orange-100 text-orange-700 hover:bg-orange-100 border-none text-[10px] uppercase font-bold">
+                    <Badge variant="outline" className="border-transparent bg-warning/15 font-bold">
                       Prorrogação #{(prorrogacoes?.length || 0) - index}
                     </Badge>
-                    <span className="text-[10px] text-muted-foreground italic">
+                    <span className="text-caption text-muted-foreground italic">
                       {format(new Date(prorr.created_at), "dd 'de' MMMM, yyyy", { locale: ptBR })}
                     </span>
                   </div>
                 </CardHeader>
                 <CardContent className="py-4 px-4 space-y-4">
-                  <div className="flex flex-col md:flex-row items-center gap-4 justify-between p-4 bg-orange-50/50 rounded-xl border border-orange-100/50">
+                  <div className="flex flex-col md:flex-row items-center gap-4 justify-between p-4 bg-warning/10 rounded-xl border border-border">
                     <div className="flex-1 text-center md:text-left">
-                      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-1">
-                        Período Anterior
-                      </p>
+                      <p className="text-caption text-muted-foreground font-bold mb-1">Período Anterior</p>
                       <div className="flex items-center justify-center md:justify-start gap-2">
                         <Calendar className="h-4 w-4 text-muted-foreground" />
                         <span className="text-sm font-medium line-through opacity-60">
@@ -106,47 +104,45 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                       </div>
                     </div>
 
-                    <div className="bg-orange-200/50 p-2 rounded-full hidden md:block">
-                      <ArrowRight className="h-4 w-4 text-orange-600" />
+                    <div className="bg-warning/15 p-2 rounded-full hidden md:block">
+                      <ArrowRight className="h-4 w-4 text-warning" />
                     </div>
-                    <div className="bg-orange-200/50 p-2 rounded-full block md:hidden">
-                      <History className="h-4 w-4 text-orange-600" />
+                    <div className="bg-warning/15 p-2 rounded-full block md:hidden">
+                      <History className="h-4 w-4 text-warning" />
                     </div>
 
                     <div className="flex-1 text-center md:text-right">
-                      <p className="text-[10px] text-orange-600 uppercase font-bold tracking-wider mb-1">
-                        Novo Período
-                      </p>
+                      <p className="text-caption text-muted-foreground font-bold mb-1">Novo Período</p>
                       <div className="flex items-center justify-center md:justify-end gap-2">
-                        <span className="text-base font-bold text-orange-700">
+                        <span className="text-base font-bold text-foreground">
                           Até {prorr.data_fim_nova ? format(new Date(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
                         </span>
-                        <Badge className="bg-orange-500 text-white border-none text-[10px] h-5">EXTENDIDO</Badge>
+                        <Badge className="border-transparent bg-warning text-warning-foreground">Estendido</Badge>
                       </div>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="flex items-center gap-3 p-3 bg-white border border-orange-100 rounded-lg shadow-xs">
-                      <div className="h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
+                    <div className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg shadow-xs">
+                      <div className="h-8 w-8 rounded-full bg-warning/15 flex items-center justify-center text-warning">
                         <Plus className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-[9px] text-muted-foreground uppercase font-bold">Dias Adicionais</p>
-                        <p className="text-sm font-bold text-orange-700">
+                        <p className="text-caption text-muted-foreground font-bold">Dias Adicionais</p>
+                        <p className="text-sm font-bold text-foreground">
                           +{afastamentoService.calcularDias(prorr.data_fim_anterior, prorr.data_fim_nova) - 1} dias de
                           afastamento
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-white border border-orange-100 rounded-lg shadow-xs">
-                      <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                    <div className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg shadow-xs">
+                      <div className="h-8 w-8 rounded-full bg-info/15 flex items-center justify-center text-info">
                         <Clock className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-[9px] text-muted-foreground uppercase font-bold">Total Acumulado</p>
-                        <p className="text-sm font-bold text-blue-700">
+                        <p className="text-caption text-muted-foreground font-bold">Total Acumulado</p>
+                        <p className="text-sm font-bold text-foreground">
                           {afastamentoService.calcularDias(afastamento?.data_inicio ?? '', prorr.data_fim_nova)} dias
                           totais
                         </p>
@@ -157,18 +153,16 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   {prorr.motivo && (
                     <div className="space-y-2 pt-2">
                       <div className="flex items-center gap-2">
-                        <AlertCircle className="h-3.5 w-3.5 text-orange-500" />
-                        <span className="text-[10px] text-muted-foreground uppercase font-semibold">
-                          Justificativa Médica
-                        </span>
+                        <AlertCircle className="h-3.5 w-3.5 text-warning" />
+                        <span className="text-caption text-muted-foreground font-semibold">Justificativa Médica</span>
                       </div>
-                      <p className="text-xs text-foreground bg-muted/30 p-3 rounded-lg border-l-4 border-orange-400 italic">
+                      <p className="text-xs text-foreground bg-muted/30 p-3 rounded-lg border-l-4 border-warning italic">
                         "{prorr.motivo}"
                       </p>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-[10px]">
+                  <div className="flex items-center justify-between text-caption">
                     <div className="flex items-center gap-1.5 text-muted-foreground">
                       <FileText className="h-3 w-3" />
                       <span>Doc vinculado: Nenhum</span>
@@ -182,52 +176,52 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
         {/* Eventos Futuros / Perícias Agendadas */}
         {afastamento?.data_pericia && (
           <div className="relative">
-            <div className="absolute -left-[25px] top-1 h-4 w-4 rounded-full border-2 border-blue-500 bg-background flex items-center justify-center">
-              <Stethoscope className="h-2.5 w-2.5 text-blue-500" />
+            <div className="absolute -left-[25px] top-1 h-4 w-4 rounded-full border-2 border-info bg-background flex items-center justify-center">
+              <Stethoscope className="h-2.5 w-2.5 text-info" />
             </div>
-            <Card className="border-blue-100 bg-blue-50/20 shadow-xs">
-              <CardHeader className="py-3 px-4 bg-blue-50/40">
+            <Card className="shadow-xs">
+              <CardHeader className="py-3 px-4 bg-info/10">
                 <div className="flex justify-between items-center">
-                  <Badge className="bg-blue-100 text-blue-700 border-none text-[10px] uppercase font-bold">
+                  <Badge variant="outline" className="border-transparent bg-info/15 font-bold">
                     Perícia Médica Agendada
                   </Badge>
-                  <span className="text-[10px] text-blue-600 font-semibold">AGENDADO</span>
+                  <span className="text-caption text-muted-foreground font-semibold">Agendado</span>
                 </div>
               </CardHeader>
               <CardContent className="py-4 px-4">
                 <div className="flex items-start gap-4">
-                  <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                  <div className="h-10 w-10 rounded-full bg-info/15 flex items-center justify-center text-info shrink-0">
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-sm font-bold text-blue-900">
+                      <p className="text-sm font-bold text-foreground">
                         {format(new Date(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
                       </p>
                       <div className="flex flex-wrap gap-2 mt-1.5">
-                        <Badge variant="outline" className="text-[9px] bg-blue-100/50 border-blue-200 text-blue-700">
+                        <Badge variant="outline" className="border-transparent bg-info/15">
                           Protocolo: {afastamento.numero_beneficio || 'Pendente'}
                         </Badge>
                       </div>
                     </div>
 
-                    <div className="p-2 bg-white rounded border border-blue-100 text-[11px] shadow-xs">
-                      <span className="font-bold text-blue-800 uppercase block mb-1 flex items-center gap-1">
+                    <div className="p-2 bg-card rounded border border-border text-caption shadow-xs">
+                      <span className="font-bold text-foreground block mb-1 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" />
                         Local da Perícia:
                       </span>
-                      <span className="text-blue-700 leading-tight block">
+                      <span className="text-foreground leading-tight block">
                         {afastamento.local_pericia || 'Local a ser confirmado pelo INSS / Ver no site Meu INSS'}
                       </span>
                     </div>
 
                     {afastamento.data_fim_prevista && (
-                      <div className="bg-blue-600/5 p-2 rounded-lg border border-blue-200/50">
-                        <div className="text-[10px] text-blue-800 flex items-center gap-1.5">
+                      <div className="bg-info/10 p-2 rounded-lg border border-border">
+                        <div className="text-caption text-foreground flex items-center gap-1.5">
                           <Clock className="h-3 w-3" />
                           <span className="font-semibold">Cálculo de Dias Adicionais:</span>
                         </div>
-                        <p className="text-[11px] text-blue-700 mt-1">
+                        <p className="text-caption text-foreground mt-1">
                           Se a perícia confirmar a incapacidade, a prorrogação estimada será de
                           <span className="font-bold ml-1">
                             +{afastamentoService.calcularDias(afastamento.data_fim_prevista, afastamento.data_pericia)}{' '}
