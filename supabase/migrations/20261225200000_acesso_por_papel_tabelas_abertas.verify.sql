@@ -1,5 +1,6 @@
 -- Sidecar de 20261225200000_acesso_por_papel_tabelas_abertas.sql
--- So leitura. Uma linha 'ok' quando o estado esta certo, zero linhas quando nao.
+-- So leitura. Uma linha: 'ok' quando o estado esta certo, 'FALHOU: ...' quando nao
+-- (o canonical-migrations.yml so reprova linha com FALHOU; saida vazia passaria).
 --
 -- Prova, tabela a tabela e comando a comando:
 --   1. a policy existe, e RESTRICTIVE e vale so para authenticated;
@@ -175,8 +176,7 @@ conferido AS (
    AND p.cmd = e.cmd
    AND p.policyname = 'acesso_por_papel_' || lower(e.cmd)
 )
-SELECT 'ok'
-WHERE NOT EXISTS (
+SELECT CASE WHEN NOT EXISTS (
   SELECT 1 FROM conferido
   WHERE CASE
     WHEN nivel = 'aberto' THEN existe
@@ -197,4 +197,5 @@ WHERE NOT EXISTS (
 AND NOT EXISTS (
   SELECT 1 FROM public.permissions
   WHERE role = 'user' AND action = 'read' AND resource IN ('folha', 'admissoes') AND allowed
-);
+)
+THEN 'ok' ELSE 'FALHOU: trava por papel ausente, incompleta ou com regra errada' END;

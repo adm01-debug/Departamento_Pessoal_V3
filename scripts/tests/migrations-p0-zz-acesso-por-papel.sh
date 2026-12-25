@@ -107,7 +107,7 @@ confere 'bug: comum apagava pensoes de todos' 2 "$(apagar "$COMUM" pensoes)"
 
 docker cp "$BASE.sql" "$NAME":/tmp/m.sql
 docker cp "$BASE.verify.sql" "$NAME":/tmp/v.sql
-confere 'sidecar reprova antes da migration' '' "$(run_psql -qAt -f /tmp/v.sql)"
+confere 'sidecar reprova antes da migration' 'FALHOU: trava por papel ausente, incompleta ou com regra errada' "$(run_psql -qAt -f /tmp/v.sql)"
 run_psql -q -1 -f /tmp/m.sql >/dev/null 2>&1
 run_psql -q -1 -f /tmp/m.sql >/dev/null 2>&1 # reaplicar nao pode quebrar
 confere 'sidecar aprova depois (e a migration reaplica)' ok "$(run_psql -qAt -f /tmp/v.sql)"
@@ -139,6 +139,6 @@ confere 'cadastro: gestor altera escalas' 2 "$(alterar "$GESTOR" escalas)"
 confere 'matriz: so o papel comum perde folha' 'rh' "$(run_psql -qAt -c "SELECT string_agg(role::text, ',') FROM public.permissions WHERE allowed")"
 
 run_psql -q -c 'DROP POLICY acesso_por_papel_delete ON public.pdis' >/dev/null
-confere 'sidecar pega uma policy faltando' '' "$(run_psql -qAt -f /tmp/v.sql)"
+confere 'sidecar pega uma policy faltando' 'FALHOU: trava por papel ausente, incompleta ou com regra errada' "$(run_psql -qAt -f /tmp/v.sql)"
 
 echo "P0_ACESSO_POR_PAPEL_OK: $TOTAL tabelas com trava por papel."
