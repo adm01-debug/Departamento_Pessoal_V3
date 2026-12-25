@@ -24,6 +24,7 @@ import { ptBR } from 'date-fns/locale';
 import { safeHref } from '@/utils/safeUrl';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { motivoBloqueioEdicao, podeEditarMedida } from './medidaEdicao';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Adv. Verbal',
@@ -31,6 +32,9 @@ const tipoLabels: Record<string, string> = {
   suspensao: 'Suspensão',
   justa_causa: 'Justa Causa',
 };
+
+const rotuloTipoMedida = (m: MedidaDisciplinarComColaborador) =>
+  (tipoLabels[m.tipo] ?? m.tipo ?? 'medida').toLowerCase();
 
 const gravidade: Record<string, 'secondary' | 'default' | 'destructive'> = {
   advertencia_verbal: 'secondary',
@@ -350,20 +354,23 @@ export function MedidasTable({
                           </Tooltip>
                         )}
 
-                        <Tooltip>
-                          <TooltipTrigger asChild>
+                        <ConfirmDialog
+                          trigger={
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="w-7 rounded-lg"
+                              className="h-7 w-7 rounded-lg"
                               onClick={() => onExcluir(m.id)}
                               aria-label="Excluir"
+                              title="Excluir registro"
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>Excluir registro</TooltipContent>
-                        </Tooltip>
+                          }
+                          titulo={`Excluir a ${rotuloTipoMedida(m)} de ${m.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(m.data_ocorrencia)}?`}
+                          descricao="O registro sai da lista e não pode ser recuperado."
+                          onConfirm={() => onExcluir(m.id)}
+                        />
                       </div>
                     </TableCell>
                   </motion.tr>
@@ -436,7 +443,7 @@ export function MedidasTable({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="w-7 rounded-lg"
+                      className="h-7 w-7 rounded-lg"
                       onClick={() => onExcluir(m.id)}
                       aria-label="Excluir"
                     >
