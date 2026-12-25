@@ -74,6 +74,8 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
                 {dm.infoPerApur?.ideEstabLot?.[0]?.detVerbas?.map((v, vIdx) => (
                   <TableRow key={vIdx} className="hover:bg-muted/10 border-border">
                     <TableCell className="py-2 text-[11px] font-mono font-bold text-primary">{v.codRubr}</TableCell>
+                  <TableRow key={vIdx} className="hover:bg-muted/10 border-border/10">
+                    <TableCell className="py-2 text-[11px] font-mono font-semibold text-primary">{v.codRubr}</TableCell>
                     <TableCell className="py-2 text-[11px] text-right font-display font-bold">
                   <TableRow key={vIdx} className="hover:bg-muted/10 border-border/10">
                     <TableCell className="py-2 text-body text-numeric font-mono font-bold text-primary">

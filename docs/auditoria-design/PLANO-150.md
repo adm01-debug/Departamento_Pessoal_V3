@@ -805,7 +805,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "font-family: '(Outfit|Plus Jakarta Sans)'" src/index.css` sem resultado (hoje 19). `rg -c 'wght@300' index.html` sem resultado (hoje 2). `rg 'font-black' src` sem resultado (hoje 2 linhas). `rg 'font-mono.*font-bold|font-bold.*font-mono' src` sem resultado (hoje 10 linhas). No navegador, um elemento .font-display calcula Outfit e um .font-body calcula Plus Jakarta Sans. Conferir /dashboard, /colaboradores, /ponto e /folha em 1366x768 e 375: nenhum título, aba ou botão quebra em linha nova ou fica cortado. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E047 — Criar a sombra shadow-card, que os cartões pedem e não existe
 
