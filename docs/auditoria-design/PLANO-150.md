@@ -1724,7 +1724,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-4|lg:col-span-3|sm:items-center justify-between' src/pages/ExamesPage.tsx` = 0 (hoje 3). `rg -n "'bg-accent'" src/components/exames/ExameTipoChart.tsx` = 0 (hoje 1). Em 1366x768: tabela com cerca de 1062px e sem rolagem lateral, linhas de até 48px, ao menos 6 exames visíveis, busca com o texto inteiro e o topo de 'Novo Exame' igual ao dos filtros. Em 1920 não sobra coluna vazia. Em 375 os cartões seguem iguais. Testes ExameTable e ExameTipoChart passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E042, E075, E081, E082
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E099 — Mostrar mais colaboradores por tela em Provisões
 
