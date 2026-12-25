@@ -18,7 +18,7 @@ import './index.css';
 // dentro do `main.tsx`, que o relatório do GitHub Actions/vite já registra.
 if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
   void Promise.all([import('@sentry/react'), import('@/lib/sentryPrivacidade')])
-    .then(([Sentry, { criarTetoPorSessao, mascararTexto, mascararValor }]) => {
+    .then(([Sentry, { criarTetoPorSessao, mascararTexto, mascararValor, semQueryString }]) => {
       const cabeNoTetoDaSessao = criarTetoPorSessao();
       Sentry.init({
         dsn: import.meta.env.VITE_SENTRY_DSN,
@@ -30,8 +30,13 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
         // deste produto mostram CPF, salário e dados bancários, então não há
         // gravação de tela: a integração de replay não é carregada e as taxas
         // ficam em 0 por garantia.
-        integrations: [Sentry.browserTracingIntegration()],
-        tracesSampleRate: 0.1,
+        //
+        // Medição de desempenho desligada: os spans levam o caminho de cada
+        // chamada, e aqui o caminho pode trazer nome de arquivo de colaborador
+        // (holerite, atestado). `tracesSampleRate` fica no código porque é o
+        // marcador que scripts/healthcheck.sh procura no bundle publicado.
+        integrations: [],
+        tracesSampleRate: 0,
         replaysSessionSampleRate: 0,
         replaysOnErrorSampleRate: 0,
         // GUARD: a partir do SDK 11 a coleta vem LIGADA por padrão (IP do usuário,
@@ -40,7 +45,8 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
         dataCollection: {
           userInfo: false,
           cookies: false,
-          httpHeaders: false,
+          // Só o navegador e o sistema de quem teve o erro (ajuda a reproduzir).
+          httpHeaders: { allow: ['user-agent'] },
           httpBodies: [],
           urlQueryParams: false,
           graphQL: { document: false, variables: false },
@@ -59,6 +65,12 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
           }
           if (breadcrumb.data) {
             breadcrumb.data = mascararValor(breadcrumb.data) as typeof breadcrumb.data;
+            // O filtro das chamadas ao banco e a busca das telas vão na query
+            // (`?nome=ilike.*maria*`): o trecho inteiro sai.
+            for (const chave of ['url', 'to', 'from']) {
+              const valor = breadcrumb.data[chave];
+              if (typeof valor === 'string') breadcrumb.data[chave] = semQueryString(valor);
+            }
           }
           return breadcrumb;
         },
@@ -74,6 +86,8 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
             'webkit-masked-url',
           ];
           const reqUrl = event.request?.url ?? '';
+          if (event.request?.url) event.request.url = semQueryString(event.request.url);
+          if (event.request?.query_string) delete event.request.query_string;
           if (chromeExtPatterns.some((p: string) => reqUrl.includes(p))) return null;
           // Eventos sem exception values (podem ser eventos de rede ou custom)
           if (!event.exception?.values?.length) {
@@ -95,6 +109,9 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
           if (typeof event.message === 'string') event.message = mascararTexto(event.message);
           for (const exc of event.exception.values) {
             if (typeof exc.value === 'string') exc.value = mascararTexto(exc.value);
+            if (exc.mechanism?.data) {
+              exc.mechanism.data = mascararValor(exc.mechanism.data) as typeof exc.mechanism.data;
+            }
           }
           if (event.extra) event.extra = mascararValor(event.extra) as typeof event.extra;
           if (event.contexts) {
