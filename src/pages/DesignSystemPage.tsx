@@ -175,11 +175,7 @@ export default function DesignSystemPage() {
             </div>
             <div className="border-t border-border/30 pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-<<<<<<< HEAD
-                Body — Plus Jakarta Sans
-=======
                 Texto — Plus Jakarta Sans (font-body / font-sans)
->>>>>>> c68ba32dc64b4cf1dc9ad924fbf101795c919361
               </p>
               <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
               <p className="text-base font-body font-medium">
@@ -348,12 +344,6 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
-<<<<<<< HEAD
-=======
-            { name: 'glow-sm', class: 'shadow-glow-sm' },
-            { name: 'glow-lg', class: 'shadow-glow-lg' },
-            { name: 'elegant', class: 'shadow-elegant' },
->>>>>>> c68ba32dc64b4cf1dc9ad924fbf101795c919361
           ].map((s) => (
             <div
               key={s.name}
@@ -374,14 +364,6 @@ export default function DesignSystemPage() {
           {[
             { name: 'fade-in', class: 'animate-fade-in' },
             { name: 'scale-in', class: 'animate-scale-in' },
-<<<<<<< HEAD
-=======
-            { name: 'bounce-in', class: 'animate-bounce-in' },
-            { name: 'float', class: 'animate-float' },
-            { name: 'glow-pulse', class: 'animate-glow-pulse' },
-            { name: 'pop', class: 'animate-pop' },
-            { name: 'wiggle', class: 'animate-wiggle' },
->>>>>>> c68ba32dc64b4cf1dc9ad924fbf101795c919361
           ].map((a) => (
             <div
               key={a.name}
