@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)",
    "fix(banco): cron de ASO e de backup parado volta a rodar (#1892)",
    "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)",
    "chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)",
-   "fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)",
-   "chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)"
+   "fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

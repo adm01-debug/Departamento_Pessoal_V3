@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8831240c7ff83c5bf73f1094f2ba4bfa9c5ff879",
+  "commit": "4ef18eff9cf18138c76b132cef7e1c0d5229f638",
   "branch": "main",
-  "data_commit": "2026-12-25T17:54:50Z",
+  "data_commit": "2026-12-25T20:44:16Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4ef18ef",
+    "data": "2026-12-25",
+    "assunto": "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)"
+   },
    {
     "sha": "8831240",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "493c050",
     "data": "2026-12-23",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1862)"
-   },
-   {
-    "sha": "7f7b80b",
-    "data": "2026-12-23",
-    "assunto": "chore: auditoria de design e plano de 150 etapas de refinamento (#1861)"
    }
   ],
   "arquivos_mudados_7d": 819,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "package.json",

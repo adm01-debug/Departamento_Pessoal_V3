@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8831240c7ff83c5bf73f1094f2ba4bfa9c5ff879",
+  "sha": "4ef18eff9cf18138c76b132cef7e1c0d5229f638",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 18:08 UTC",
+  "generated_at": "2026-12-25 21:15 UTC",
   "files_total": 5547,
   "code_files": 4800,
   "code_lines": 709759
@@ -417797,10 +417797,17 @@
   }
  },
  "git": {
-  "sha": "8831240c7ff83c5bf73f1094f2ba4bfa9c5ff879",
+  "sha": "4ef18eff9cf18138c76b132cef7e1c0d5229f638",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4ef18ef",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)",
+    "files": []
+   },
    {
     "sha": "8831240",
     "date": "2026-12-25",
@@ -419041,21 +419048,6 @@
      "scripts/tests/migrations-resgate-audit-triggers.sh",
      "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.sql",
      "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.verify.sql"
-    ]
-   },
-   {
-    "sha": "892f215",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/components/__tests__/OrganogramaNode.test.tsx",
-     "src/components/__tests__/OrganogramaStats.test.tsx",
-     "src/components/__tests__/OrganogramaToolbar.test.tsx",
-     "src/components/__tests__/PontoCardsMotion.test.tsx",
-     "src/pages/__tests__/OrganogramaPage.test.tsx"
     ]
    }
   ],
