@@ -159,7 +159,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-[300px] flex flex-col"
+      className="border border-border rounded-2xl shadow-elevated h-[300px] flex flex-col"
     >
       <CardContent className="p-4 flex-1 flex flex-col min-h-0">
         <div className="flex items-start justify-between gap-2 mb-3">
@@ -172,7 +172,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               </p>
             </div>
           </div>
-          <Button size="sm" className="h-7 px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
+          <Button size="sm" className="px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-3 w-3" />
             Novo documento
           </Button>
@@ -270,7 +270,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               </TableHeader>
               <TableBody>
                 {documentos.map((doc) => (
-                  <TableRow key={doc.id} className="group border-border/20">
+                  <TableRow key={doc.id} className="group border-border">
                     <TableCell className="px-2 py-2.5">
                       <div className="flex items-center gap-2 min-w-0">
                         <FileTypeIcon url={doc.url} tipo={doc.tipo} className="h-5 w-5 shrink-0" />
@@ -306,7 +306,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-6 w-6"
+                            className="w-6"
                             aria-label="Abrir em nova aba"
                             onClick={() => handleAbrir(doc)}
                           >
@@ -315,7 +315,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                         )}
                         <ConfirmDialog
                           trigger={
-                            <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Excluir">
+                            <Button variant="ghost" size="icon" className="w-6" aria-label="Excluir">
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
                           }

@@ -49,7 +49,7 @@ export function ESocialTimeline({ eventos }: ESocialTimelineProps) {
 
   if (timelineItems.length === 0) {
     return (
-      <Card className="border border-border/30 rounded-2xl overflow-hidden p-12 text-center text-muted-foreground">
+      <Card className="border rounded-2xl overflow-hidden p-12 text-center text-muted-foreground">
         <Clock className="h-12 w-12 mx-auto mb-4 opacity-20" />
         <p className="font-bold">Sem histórico recente</p>
         <p className="text-sm">Gere ou envie eventos para ver a timeline.</p>
@@ -75,7 +75,7 @@ export function ESocialTimeline({ eventos }: ESocialTimelineProps) {
                   ? 'bg-success/10 border-success/30 text-success'
                   : item.status === 'erro'
                     ? 'bg-destructive/10 border-destructive/30 text-destructive'
-                    : 'bg-muted border-border/50 text-muted-foreground'
+                    : 'bg-muted border-border text-muted-foreground'
               )}
             >
               {item.status === 'enviado' ? (

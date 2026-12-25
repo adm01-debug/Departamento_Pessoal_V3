@@ -47,16 +47,15 @@ export interface ComunicadoResult {
 async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const buf = await crypto.subtle.digest(
     'SHA-256',
-    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer,
+    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
   );
   return Array.from(new Uint8Array(buf))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
 }
 
-const fmtDate = (d: string | Date) => format(new Date(d), "dd/MM/yyyy", { locale: ptBR });
-const empresaNome = (e: ComunicadoColetivasInput['empresa']) =>
-  e.razao_social || e.nome || '—';
+const fmtDate = (d: string | Date) => format(new Date(d), 'dd/MM/yyyy', { locale: ptBR });
+const empresaNome = (e: ComunicadoColetivasInput['empresa']) => e.razao_social || e.nome || '—';
 
 function baseDoc() {
   return new jsPDF({ unit: 'mm', format: 'a4' });
@@ -120,9 +119,7 @@ export async function gerarComunicadoMTE(input: ComunicadoColetivasInput): Promi
     coletiva.departamentos && coletiva.departamentos.length
       ? `• Setores/estabelecimentos: ${coletiva.departamentos.join(', ')}.`
       : `• Abrangência: todos os setores da empresa.`,
-    coletiva.justificativa
-      ? `• Justificativa: ${coletiva.justificativa}.`
-      : '',
+    coletiva.justificativa ? `• Justificativa: ${coletiva.justificativa}.` : '',
     ``,
     `Informamos que, nos termos do art. 141 da CLT, os empregados serão notificados ` +
       `por escrito com antecedência mínima de 30 (trinta) dias e o pagamento das férias ` +
@@ -156,7 +153,7 @@ export async function gerarComunicadoMTE(input: ComunicadoColetivasInput): Promi
     `Documento gerado eletronicamente em ${format(new Date(), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })} — coletiva #${coletiva.id.slice(0, 8)}`,
     105,
     287,
-    { align: 'center' },
+    { align: 'center' }
   );
 
   const filename = `mte_${coletiva.id}_${format(new Date(), 'yyyyMMddHHmm')}.pdf`;
@@ -187,11 +184,9 @@ export async function gerarComunicadoSindicato(input: ComunicadoColetivasInput):
   if (sindicato.cnpj) doc.text(`CNPJ: ${sindicato.cnpj}`, 20, 87);
 
   doc.setFont('helvetica', 'bold').text('Assunto:', 20, 97);
-  doc.setFont('helvetica', 'normal').text(
-    'Comunicação de concessão de férias coletivas aos empregados representados',
-    42,
-    97,
-  );
+  doc
+    .setFont('helvetica', 'normal')
+    .text('Comunicação de concessão de férias coletivas aos empregados representados', 42, 97);
 
   const dataLimite = subDays(new Date(coletiva.data_inicio), 15);
 
@@ -214,8 +209,7 @@ export async function gerarComunicadoSindicato(input: ComunicadoColetivasInput):
       `legislação vigente. O pagamento das férias e do terço constitucional será ` +
       `realizado até 2 (dois) dias antes do início do período (art. 145 da CLT).`,
     ``,
-    `Solicitamos o de acordo dessa entidade sindical e nos colocamos à disposição ` +
-      `para eventuais esclarecimentos.`,
+    `Solicitamos o de acordo dessa entidade sindical e nos colocamos à disposição ` + `para eventuais esclarecimentos.`,
     ``,
     `Atenciosamente,`,
   ];
@@ -248,7 +242,7 @@ export async function gerarComunicadoSindicato(input: ComunicadoColetivasInput):
     `Documento gerado eletronicamente em ${format(new Date(), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })} — coletiva #${coletiva.id.slice(0, 8)}`,
     105,
     287,
-    { align: 'center' },
+    { align: 'center' }
   );
 
   const filename = `sindicato_${coletiva.id}_${format(new Date(), 'yyyyMMddHHmm')}.pdf`;

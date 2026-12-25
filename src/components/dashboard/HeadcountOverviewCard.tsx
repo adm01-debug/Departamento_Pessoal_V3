@@ -52,7 +52,7 @@ function StatLine({
   } as const;
 
   return (
-    <div className="flex items-center gap-3 py-2 border-b border-border/30 last:border-0">
+    <div className="flex items-center gap-3 py-2 border-b border-border last:border-0">
       <div className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-full', toneStyles[tone])}>
         <Icon className="h-4 w-4" />
       </div>
@@ -101,7 +101,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
   // página que cabe quase inteira num viewport) — 400px deixava o
   // gráfico com muito espaço morto acima/abaixo da linha de dados.
   return (
-    <Card className="flex h-[250px] flex-col overflow-hidden border border-border/60 rounded-xl">
+    <Card className="flex h-[250px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="flex flex-row items-start justify-between gap-3 p-3 pb-1.5 space-y-0">
         <div className="min-w-0">
           {/* `text-base` (não `.text-heading`): `CardTitle` já injeta `text-2xl`
@@ -259,7 +259,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
           </div>
         </div>
 
-        <div className="hidden min-w-0 flex-col justify-center border-l border-border/30 pl-3 xl:flex">
+        <div className="hidden min-w-0 flex-col justify-center border-l border-border pl-3 xl:flex">
           <StatLine
             icon={Users}
             label="Colaboradores"

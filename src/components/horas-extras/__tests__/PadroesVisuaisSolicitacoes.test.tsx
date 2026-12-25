@@ -114,8 +114,8 @@ describe('Cabeçalho — mesma tipografia de "Controle de Ponto"', () => {
 
     // O que NÃO podia mudar: ícone (mesma caixa, mesmo lime) e subtítulo.
     const caixaIcone = container.querySelector('header span');
-    expect(caixaIcone?.className).toContain('h-[34px]');
-    expect(caixaIcone?.className).toContain('w-[34px]');
+    expect(caixaIcone?.className).toContain('h-10');
+    expect(caixaIcone?.className).toContain('w-10');
     expect(caixaIcone?.className).toContain('from-primary');
     expect(caixaIcone?.querySelector('svg')).not.toBeNull();
 

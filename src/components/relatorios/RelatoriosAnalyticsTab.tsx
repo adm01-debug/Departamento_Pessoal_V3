@@ -79,14 +79,14 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border-border/30 rounded-2xl">
+            <Card className="rounded-2xl">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
                 </div>
-                <p className="text-xl font-bold font-display">{value}</p>
+                <p className="text-data">{value}</p>
                 <p className="text-[10px] text-muted-foreground font-body">{label}</p>
               </CardContent>
             </Card>
@@ -95,7 +95,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
             <CardDescription className="text-xs font-body">Últimos 6 meses</CardDescription>
@@ -130,7 +130,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
           </CardContent>
         </Card>
 
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
             <CardDescription className="text-xs font-body">Colaboradores ativos</CardDescription>
@@ -148,7 +148,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
           </CardContent>
         </Card>
 
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">Distribuição Salarial</CardTitle>
             <CardDescription className="text-xs font-body">Por faixa de salário</CardDescription>
@@ -177,7 +177,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
           </CardContent>
         </Card>
 
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">Projeção de Custos</CardTitle>
             <CardDescription className="text-xs font-body">Estimativa mensal (salários + encargos)</CardDescription>

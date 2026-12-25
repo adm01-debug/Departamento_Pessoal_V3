@@ -30,7 +30,7 @@ function TooltipEvolucao({ active, label, payload }: { active?: boolean; label?:
   if (!active || !payload || payload.length === 0) return null;
   return (
     <div
-      className={`rounded-xl border border-border/60 bg-popover px-3 py-2 text-popover-foreground shadow-xl ${CLASSE_ENTRADA_TOOLTIP}`}
+      className={`rounded-xl border border-border bg-popover px-3 py-2 text-popover-foreground shadow-xl ${CLASSE_ENTRADA_TOOLTIP}`}
     >
       <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
       {payload.map((item) => (
@@ -85,7 +85,7 @@ export function AnalyticsEvolucao({
         <Select value={String(meses)} onValueChange={(valor) => setMeses(Number(valor))}>
           <SelectTrigger
             aria-label="Período da evolução de candidaturas"
-            className="h-6 w-[88px] rounded-lg border-border/40 bg-background/40 px-2 text-[10px] text-muted-foreground hover:text-foreground"
+            className="h-6 w-[88px] rounded-lg border-border bg-background/40 px-2 text-[10px] text-muted-foreground hover:text-foreground"
           >
             <SelectValue />
           </SelectTrigger>
@@ -100,7 +100,7 @@ export function AnalyticsEvolucao({
       </div>
 
       {!temDados ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-8 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-background/30 px-4 py-8 text-center">
           <ChartNoAxesCombined className="h-5 w-5 text-muted-foreground/40" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Sem movimentações no período</p>
           <p className="max-w-[240px] text-[10.5px] leading-snug text-muted-foreground">

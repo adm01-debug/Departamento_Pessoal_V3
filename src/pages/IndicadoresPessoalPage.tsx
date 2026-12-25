@@ -220,7 +220,7 @@ export default function IndicadoresPessoalPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Card className="border border-border/30 rounded-2xl overflow-hidden h-full">
+                  <Card className="border rounded-2xl overflow-hidden h-full">
                     <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-2">
@@ -229,7 +229,7 @@ export default function IndicadoresPessoalPage() {
                         </div>
                         {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                       </div>
-                      <p className="text-xl font-display font-bold">{kpi.value}</p>
+                      <p className="text-data">{kpi.value}</p>
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
                         {kpi.delta !== undefined && (
@@ -251,7 +251,7 @@ export default function IndicadoresPessoalPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Efetivo e movimentação</CardTitle>
             </CardHeader>
@@ -301,7 +301,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Turnover mensal (%)</CardTitle>
             </CardHeader>
@@ -324,7 +324,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Afastamentos por tipo (12 meses)</CardTitle>
             </CardHeader>
@@ -349,7 +349,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Cadastros por departamento</CardTitle>
             </CardHeader>
@@ -403,7 +403,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl lg:col-span-2">
+          <Card className="border rounded-2xl lg:col-span-2">
             <CardHeader>
               <CardTitle className="text-sm font-display">Maiores saldos de férias</CardTitle>
             </CardHeader>
@@ -415,7 +415,7 @@ export default function IndicadoresPessoalPage() {
                   Nenhum colaborador ativo com saldo apurado.
                 </p>
               ) : (
-                <div className="divide-y divide-border/40" data-testid="ferias-lista">
+                <div className="divide-y divide-border" data-testid="ferias-lista">
                   {topFerias.map((colaborador) => (
                     <div key={colaborador.colaborador_id} className="flex items-center justify-between py-2 gap-3">
                       <div className="min-w-0">

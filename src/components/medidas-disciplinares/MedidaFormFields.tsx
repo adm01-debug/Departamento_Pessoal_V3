@@ -145,7 +145,7 @@ export function MedidaFormFields({
         </div>
       )}
 
-      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
+      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border">
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Scale className="h-4 w-4" /> Embasamento Legal
         </div>
@@ -166,7 +166,7 @@ export function MedidaFormFields({
         </div>
       </div>
 
-      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
+      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border">
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Users className="h-4 w-4" /> Testemunhas
         </div>

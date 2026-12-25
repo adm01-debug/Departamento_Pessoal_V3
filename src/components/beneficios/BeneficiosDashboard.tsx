@@ -63,7 +63,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border border-border/30 rounded-2xl overflow-hidden">
+            <Card className="border rounded-2xl overflow-hidden">
               <div className={`h-[2px] bg-gradient-to-r ${kpi.gradient}`} />
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
@@ -71,7 +71,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     <kpi.icon className="h-3 w-3 text-primary-foreground" />
                   </div>
                 </div>
-                <p className="text-xl font-display font-bold">{kpi.value}</p>
+                <p className="text-data">{kpi.value}</p>
                 <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
               </CardContent>
             </Card>
@@ -80,7 +80,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+        <Card className="border rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-primary" /> Adesão por Tipo de Benefício
@@ -115,7 +115,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
           </CardContent>
         </Card>
 
-        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+        <Card className="border rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Wallet className="h-4 w-4 text-info" /> Custo Mensal por Benefício (Top 5)
@@ -143,7 +143,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
             <Info className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-info-foreground">Inteligência de Benefícios</p>
+            <p className="text-sm font-bold text-foreground">Inteligência de Benefícios</p>
             <p className="text-xs text-muted-foreground">
               O custo total de benefícios representa aproximadamente 12% da folha bruta total. Considere revisar o plano
               de saúde para otimizar custos no próximo semestre.

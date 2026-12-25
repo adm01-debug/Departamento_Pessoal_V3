@@ -62,7 +62,7 @@ export function Indicador({
             // `--destructive` é o token de perigo do tema (no noturno ele já é o
             // vermelho profundo), então o tom acompanha claro/escuro sozinho.
             'border-destructive/30 bg-gradient-to-br from-destructive/25 to-destructive/[0.15]'
-          : 'border-border/50 bg-gradient-to-b from-card to-card/60'
+          : 'border-border bg-gradient-to-b from-card to-card/60'
       )}
     >
       <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', caixa)}>
@@ -72,7 +72,7 @@ export function Indicador({
         <p className="truncate text-[11px] font-medium leading-[17px] text-muted-foreground" title={titulo}>
           {titulo}
         </p>
-        <p className="text-[24px] font-semibold leading-6 tracking-tight text-foreground">{valor}</p>
+        <p className="text-data">{valor}</p>
         {rodape && (
           // Linha de apoio com a MESMA estrutura do `MetricCard` de Desligamentos
           // (wrapper flex + span de 10px), o que reproduz também a altura exata da

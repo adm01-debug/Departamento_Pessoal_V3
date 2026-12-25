@@ -88,7 +88,7 @@ export function TreinamentoParticipantes({
         )}
         title="Nenhum registro em treinamento_participantes para este treinamento."
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border/70 text-muted-foreground/70">
+        <span className="flex w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
           <UserRound className="h-3.5 w-3.5" />
         </span>
         <span>Sem participantes</span>
@@ -113,7 +113,7 @@ export function TreinamentoParticipantes({
           ))}
         </div>
         {excedente > 0 && (
-          <span className="ml-1.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full border border-border/60 bg-muted/50 px-1 text-[10px] font-semibold tabular-nums text-muted-foreground">
+          <span className="ml-1.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full border border-border bg-muted/50 px-1 text-[10px] font-semibold tabular-nums text-muted-foreground">
             +{excedente}
           </span>
         )}
