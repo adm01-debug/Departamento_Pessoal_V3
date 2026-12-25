@@ -425,9 +425,17 @@
     {
       "id": "legacy-audit-branch-resgate",
       "kind": "legacy",
-      "files": ["scripts/audit-branch-resgate.mjs", "scripts/tests/audit-branch-resgate.test.mjs"],
-      "manual": ["node", "scripts/audit-branch-resgate.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/audit-branch-resgate.mjs",
+        "scripts/tests/audit-branch-resgate.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/audit-branch-resgate.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Rede de seguranca contra o prune: compara blob SHA de cada branch remota contra origin/main, as tags arquivo/* e as branches com PR aberta. Nasceu depois que a #1650 foi fechada afirmando cobertura que nao existia (3 migrations viviam so naquela branch). Roda por npm run audit:branch-resgate (--orfas para a rotina diaria) e o teste roda no job de scripts. So le git e chama gh pr list: nao altera branch, tag nem remoto."
     },
     {
@@ -2566,9 +2574,16 @@
     {
       "id": "legacy-6c334819984ce37e",
       "kind": "legacy",
-      "files": ["scripts/tests/migrations-resgate-audit-triggers.sh"],
-      "manual": ["sh", "scripts/tests/migrations-resgate-audit-triggers.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/migrations-resgate-audit-triggers.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-resgate-audit-triggers.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Teste em PostgreSQL descartavel dos 15 gatilhos de auditoria resgatados do dump Docker (#1829; migration 20261222153000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
@@ -3226,9 +3241,16 @@
     {
       "id": "legacy-8f4c1d0a72b59e63",
       "kind": "legacy",
-      "files": ["scripts/tests/migrations-p0-zz-user-empresas-rls.sh"],
-      "manual": ["sh", "scripts/tests/migrations-p0-zz-user-empresas-rls.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/migrations-p0-zz-user-empresas-rls.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-p0-zz-user-empresas-rls.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.user_empresas (migration 20261216092000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
@@ -3592,6 +3614,22 @@
         "manual"
       ],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.query_telemetry (migration 20261216091000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-gate-caminhos-protegidos",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/gate-caminhos-protegidos.mjs",
+        "scripts/tests/gate-caminhos-protegidos.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/gate-caminhos-protegidos.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate de caminhos do CODEOWNERS: chamada literal em .github/workflows/gate-caminhos-protegidos.yml (node scripts/ci/gate-caminhos-protegidos.mjs --pr N) e o teste em npm run test:gate-caminhos, dentro de ci:verify. O dispatcher nao executa esta operacao — ela depende do contexto da PR (numero, autor, rotulos, reviews)."
     }
   ],
   "ci": [

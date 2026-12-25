@@ -54,7 +54,7 @@
     "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
     "audit:edge-syntax": "node scripts/audit-edge-syntax.mjs",
     "typecheck:edge": "bash scripts/typecheck-edge.sh",
-    "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run test:secdef-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage",
+    "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run test:secdef-gate && npm run test:gate-caminhos && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage",
     "test": "vitest",
     "graph:update": "graphify update .",
     "graph:rebuild": "graphify update . --force",
@@ -95,7 +95,9 @@
     "automation:status": "node scripts/automation.mjs graph status",
     "automation:install-hooks": "node scripts/automation.mjs install-hooks",
     "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
-    "audit:branch-resgate": "node scripts/audit-branch-resgate.mjs"
+    "audit:branch-resgate": "node scripts/audit-branch-resgate.mjs",
+    "test:gate-caminhos": "node --test scripts/tests/gate-caminhos-protegidos.test.mjs",
+    "gate:caminhos": "node scripts/ci/gate-caminhos-protegidos.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",

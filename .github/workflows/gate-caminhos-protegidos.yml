@@ -1,0 +1,72 @@
+name: Caminhos protegidos (CODEOWNERS)
+
+# A revisão que o .github/CODEOWNERS promete e o ruleset não entrega.
+#
+# O ruleset vivo tem `required_approving_review_count: 0` junto de
+# `require_code_owner_review: true`. Com a contagem em 0 não existe aprovação
+# para o GitHub cobrar: medido em 24/12/2026, a #1892 (supabase/migrations/) e
+# a #1890 (supabase/functions/_shared/) chegaram a `mergeable_state: clean`
+# com ZERO reviews.
+#
+# Subir a contagem para 1 NÃO resolve: o repositório tem uma identidade só —
+# 91 das 95 PRs abertas são do próprio @adm01-debug, que é o único code owner
+# e é conta de usuário. Ninguém aprova a própria PR, então exigir 1 aprovação
+# tornaria essas 91 PRs permanentemente immergíveis.
+#
+# Este gate troca "quem aprovou" por "houve decisão deliberada": a PR que toca
+# caminho do CODEOWNERS precisa de aprovação de um code owner que não seja o
+# autor OU do rótulo `owner-ok`, posto a mão. Simulado contra as 97 PRs
+# abertas em 24/12: 88 passam intactas, 9 param — as que mexem em
+# .github/, infra/, migrations, _shared/, bridge e package.json.
+#
+# AINDA NÃO É OBRIGATÓRIO. Entra em infra/github/ruleset-main.json
+# (required_status_checks) só depois de rodar em PRs de verdade — adicionar um
+# check obrigatório antes de ele existir na main deixaria toda PR aberta
+# travada esperando um status que nunca chega.
+
+on:
+  pull_request:
+    # `labeled`/`unlabeled` são obrigatórios: sem eles o rótulo de liberação
+    # não reavalia nada e a PR fica vermelha para sempre.
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  pull_request_review:
+    # `dismiss_stale_reviews_on_push: true` derruba a aprovação a cada push;
+    # sem reavaliar em review, aprovar não destravaria.
+    types: [submitted, dismissed]
+  workflow_dispatch:
+
+# Sem filtro de `paths`: o gate decide sozinho se a PR toca caminho protegido.
+# Um check obrigatório com filtro de caminho fica "expected" para sempre nas
+# PRs que o filtro exclui, travando o merge delas.
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: gate-caminhos-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Caminhos protegidos (CODEOWNERS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Avaliar a PR contra o CODEOWNERS
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMERO: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PR_NUMERO:-}" ]; then
+            echo "Sem PR no contexto (provavelmente workflow_dispatch) — nada a avaliar."
+            exit 0
+          fi
+          node scripts/ci/gate-caminhos-protegidos.mjs --pr "$PR_NUMERO"
