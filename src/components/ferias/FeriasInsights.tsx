@@ -156,7 +156,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1 pt-2 border-t border-current/5">
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
