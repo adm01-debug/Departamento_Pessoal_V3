@@ -523,7 +523,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "md:grid-cols-5|text-\[10px\]" src/components/obrigacoes/ObrigacoesKPIs.tsx` retorna 0 linhas (hoje 2). Em 375, 'R$ 65.937,00' aparece inteiro e nenhum cartão fica sozinho com espaço vazio ao lado. Em 768 e 1024 os 5 valores cabem. Em 1366, 'R$ 123.456.789,00' cabe em uma linha e os 5 cartões têm a mesma altura. `npx vitest run src/components/__tests__/ObrigacoesKPIs.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E027 — Impedir que Bancário e Contabilidade passem da largura do celular
 
