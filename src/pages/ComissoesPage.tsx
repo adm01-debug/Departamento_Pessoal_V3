@@ -28,7 +28,7 @@ function ComissoesConteudo() {
 
   if (!empresaId)
     return <EmptyState title="Nenhuma empresa selecionada" description="Escolha a empresa no topo da tela." />;
-  if (acesso.error)
+  if (acesso.isError)
     return <SyncErrorState error={acesso.error} onRetry={() => void acesso.refetch()} entityName="a permissão" />;
   if (acesso.data === undefined) return <Spinner />;
   if (!acesso.data) return <AcessoRestrito />;
