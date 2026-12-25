@@ -74,17 +74,13 @@ const ATRIBUTOS_DE_ENDERECO = /(^|\.)(url|full|target|route|path|name|descriptio
  * atributos de endereço e passa a máscara no resto. Spans não passam pelo
  * `beforeSend` dos erros, então precisam de limpeza própria.
  */
-export function limparSpan<T extends { name: string; attributes: Record<string, unknown> }>(
-  span: T,
-): T {
+export function limparSpan<T extends { name: string; attributes: Record<string, unknown> }>(span: T): T {
   span.name = mascararTexto(span.name.replace(/[?#]\S*/g, ''));
   const atributos: Record<string, unknown> = {};
   for (const [chave, valor] of Object.entries(span.attributes ?? {})) {
     if (ATRIBUTOS_DESCARTADOS.test(chave)) continue;
     if (typeof valor === 'string') {
-      atributos[chave] = mascararTexto(
-        ATRIBUTOS_DE_ENDERECO.test(chave) ? valor.replace(/[?#]\S*/g, '') : valor,
-      );
+      atributos[chave] = mascararTexto(ATRIBUTOS_DE_ENDERECO.test(chave) ? valor.replace(/[?#]\S*/g, '') : valor);
     } else {
       atributos[chave] = mascararValor(valor);
     }
@@ -115,7 +111,7 @@ export function criarTetoPorSessao(
   tetoTotal = TETO_EVENTOS_POR_JANELA,
   tetoRepeticao = TETO_REPETICAO_POR_ABA,
   janelaMs = JANELA_DO_TETO_MS,
-  agora: () => number = Date.now,
+  agora: () => number = Date.now
 ): (assinatura: string) => boolean {
   let inicioDaJanela = agora();
   let enviadosNaJanela = 0;
