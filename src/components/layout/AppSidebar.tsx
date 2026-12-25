@@ -122,6 +122,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-destructive',
         permissao: 'folha.read',
       },
+        permissao: 'auditoria.read',
       { icon: Users, label: 'Colaboradores', path: '/colaboradores', color: 'text-info' },
       { icon: Network, label: 'Organograma', path: '/organograma', color: 'text-info' },
       { icon: Bot, label: 'Assistente IA', path: '/assistente-ia', color: 'text-primary' },
@@ -142,6 +143,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-destructive',
         permissao: 'desligamentos.read',
       },
+      { icon: UserPlus, label: 'Admissões', path: '/admissoes', color: 'text-success', permissao: 'auditoria.read' },
       { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
       { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
@@ -154,6 +156,7 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'auditoria.read',
       },
       { icon: ClipboardList, label: 'Pesquisas de Clima', path: '/pesquisas-clima', color: 'text-info' },
+      { icon: ClipboardList, label: 'Pesquisas Clima', path: '/pesquisas-clima', color: 'text-info' },
       { icon: ShieldAlert, label: 'Medidas Disciplinares', path: '/medidas-disciplinares', color: 'text-destructive' },
       {
         icon: Repeat,
@@ -210,6 +213,7 @@ export const menuGroups: MenuGroup[] = [
     color: 'text-success',
     items: [
       { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'folha.read' },
+      { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'auditoria.read' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
       {
         icon: Percent,
@@ -243,6 +247,9 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-primary',
         permissao: 'folha.read',
       },
+        permissao: 'auditoria.read',
+        permissao: 'auditoria.read',
+        permissao: 'auditoria.read',
       { icon: FileText, label: 'Holerites', path: '/holerites', color: 'text-info' },
       { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info', permissao: 'folha.read' },
       { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning', permissao: 'folha.read' },
@@ -253,6 +260,9 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-success',
         permissao: 'folha.read',
       },
+      { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info', permissao: 'auditoria.read' },
+      { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning', permissao: 'auditoria.read' },
+        permissao: 'auditoria.read',
       // `/obrigacoes-fiscais` (ObrigacoesFiscaisPage, 506 linhas) idem:
       // registrada em App.tsx:266, sem caminho de navegacao.
       {
@@ -262,6 +272,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-info',
         permissao: 'folha.read',
       },
+        permissao: 'auditoria.read',
       { icon: Landmark, label: 'Convênios', path: '/convenios', color: 'text-info' },
       { icon: Gift, label: 'Vales', path: '/vales', color: 'text-warning' },
       { icon: Heart, label: 'Planos de Saúde', path: '/planos-saude', color: 'text-destructive' },
@@ -294,6 +305,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'auditoria.read' },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
@@ -392,6 +404,7 @@ export const menuGroups: MenuGroup[] = [
       },
       { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info', permissao: 'colaboradores.create' },
       { icon: Megaphone, label: 'Comunicação Interna', path: '/comunicacao-interna', color: 'text-warning' },
+      { icon: Megaphone, label: 'Comunicação', path: '/comunicacao-interna', color: 'text-warning' },
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
         icon: UserCog,
@@ -474,6 +487,8 @@ export function filtrarMenu(
     .filter((group) => group.items.length > 0);
 }
 
+  pode: (resource: string, action: string) => boolean
+        if (item.adminOnly) return false;
 const portalItem: MenuItem = { icon: UserCircle, label: 'Meu Portal', path: '/portal', color: 'text-success' };
 
 interface AppSidebarProps {
@@ -753,6 +768,7 @@ export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed 
   const { pode } = usePermissions();
   const veComissao = useVeComissao(!!user && !isAdmin && !pode('folha', 'read'));
   const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode, veComissao), [isAdmin, pode, veComissao]);
+  const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode), [isAdmin, pode]);
   const { isInstallable, installApp } = usePWA();
 
   const handleLogout = async () => {

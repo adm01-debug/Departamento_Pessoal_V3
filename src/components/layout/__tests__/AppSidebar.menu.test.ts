@@ -95,3 +95,7 @@ describe('AppSidebar — menu por papel', () => {
     }
   });
 });
+  const caminhos = (isAdmin: boolean, permitidas: string[]) =>
+    filtrarMenu(menuGroups, isAdmin, (r, a) => permitidas.includes(`${r}.${a}`)).flatMap((g) =>
+    const vistos = caminhos(false, ['auditoria.read', 'desligamentos.read']);
+    expect(vistos).toEqual(expect.arrayContaining(['/folha', '/auditoria', '/desligamentos']));
