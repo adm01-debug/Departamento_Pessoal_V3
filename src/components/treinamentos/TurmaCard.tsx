@@ -119,7 +119,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
 
         <TreinamentoStatusBadge
           status={turma.status}
-          className="absolute left-2.5 top-2.5 border-white/15 bg-[hsl(216_48%_9%)]/75 shadow-sm backdrop-blur-md"
+          className="dark absolute left-2.5 top-2.5 border-white/15 bg-[hsl(216_48%_9%)]/75 shadow-sm backdrop-blur-md"
         />
 
         <div className="absolute inset-x-3 bottom-2 min-w-0">
