@@ -97,6 +97,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contrato_token_eventos](tables/public/contrato_token_eventos.md) | table | sim | 1 | 10 | não |  |
 | [public.contratos](tables/public/contratos.md) | table | sim | 1 | 10 | não |  |
 | [public.contratos_gerados](tables/public/contratos_gerados.md) | table | sim | 2 | 21 | não |  |
+| [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 0 | 5 | não |  |
 | [public.controle_acesso](tables/public/controle_acesso.md) | table | sim | 1 | 13 | não |  |
 | [public.convenios](tables/public/convenios.md) | table | sim | 4 | 7 | não |  |
 | [public.convenios_colaboradores](tables/public/convenios_colaboradores.md) | table | sim | 1 | 7 | não |  |
@@ -152,7 +153,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.etnias](tables/public/etnias.md) | table | sim | 1 | 4 | não |  |
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
 | [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
-| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 7 | não |  |
+| [public.evento_inbox_erros](tables/public/evento_inbox_erros.md) | table | sim | 0 | 7 | não |  |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não |  |
 | [public.eventos_variaveis](tables/public/eventos_variaveis.md) | table | sim | 1 | 11 | não |  |
 | [public.exames](tables/public/exames.md) | table | sim | 2 | 10 | não |  |
 | [public.exames_agendamentos](tables/public/exames_agendamentos.md) | table | sim | 1 | 15 | não |  |

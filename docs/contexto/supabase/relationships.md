@@ -219,6 +219,7 @@
 | public.esocial_eventos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.esocial_lotes | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.esocial_transmissao_logs | evento_id | public.esocial_eventos | id | CASCADE | NO ACTION |
+| public.evento_inbox_erros | evento_id | public.evento_inbox | evento_id | CASCADE | NO ACTION |
 | public.eventos_variaveis | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.eventos_variaveis | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.eventos_variaveis | origem_ferias_id | public.ferias | id | CASCADE | NO ACTION |

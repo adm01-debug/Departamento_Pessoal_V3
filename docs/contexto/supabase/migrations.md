@@ -1334,3 +1334,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261220180000 | [fix_ferias_evento_sem_coluna_tipo](migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql) | 1 |
 | 20261221110000 | [secdef_rpc_prova_autorizacao](migrations/20261221110000_secdef_rpc_prova_autorizacao.sql) | 1 |
 | 20261222153000 | [rls_audit_delete_triggers_tenants](migrations/20261222153000_rls_audit_delete_triggers_tenants.sql) | 1 |
+| 20261224200000 | [promo_eventos_kit_0201](migrations/20261224200000_promo_eventos_kit_0201.sql) | 1 |

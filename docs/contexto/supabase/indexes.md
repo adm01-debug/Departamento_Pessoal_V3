@@ -371,6 +371,7 @@ Uso e tamanho em `stats.md`.
 | public.contratos_gerados | idx_contratos_gerados_template_id | btree | template_id | não | sim |  |
 | public.contratos_gerados | idx_contratos_gerados_template_id_fk | btree | template_id | não | sim |  |
 | public.contratos_gerados | idx_contratos_gerados_vencimento | btree | data_fim | não | sim | `((data_fim IS NOT NULL) AND (status = ANY (ARRAY['gerado'::text, 'enviado'::text, 'assinado'::text])))` |
+| public.contratos_produzidos | contratos_produzidos_pkey | btree | tipo | sim | sim |  |
 | public.controle_acesso | controle_acesso_pkey | btree | id | sim | sim |  |
 | public.controle_acesso | idx_controle_acesso_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.controle_acesso | idx_controle_acesso_empresa_id | btree | empresa_id | não | sim |  |
@@ -608,6 +609,9 @@ Uso e tamanho em `stats.md`.
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
+| public.evento_inbox_erros | evento_inbox_erros_pkey | btree | evento_id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
 | public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.eventos_variaveis | eventos_variaveis_pkey | btree | id | sim | sim |  |
@@ -987,6 +991,7 @@ Uso e tamanho em `stats.md`.
 | public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
 | public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
 | public.outbox_entregas | idx_outbox_entregas_destino_fk | btree | destino | não | sim |  |
+| public.outbox_entregas | outbox_entregas_destino_idx | btree | destino | não | sim |  |
 | public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
 | public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.paises | paises_nome_key | btree | nome | sim | sim |  |

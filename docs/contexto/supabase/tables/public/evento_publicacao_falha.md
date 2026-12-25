@@ -10,7 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.evento_fila_saude |
+| usada por views | public.evento_fila_motivos, public.evento_fila_saude |
 
 
 ## Colunas
@@ -24,6 +24,10 @@
 | 5 | `origem` | `text` | sim |  |  |  |
 | 6 | `motivo` | `text` | não |  |  |  |
 | 7 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `versao` | `integer` | sim |  |  |  |
+| 9 | `dados` | `jsonb` | sim |  |  |  |
+| 10 | `ids` | `jsonb` | sim |  |  |  |
+| 11 | `republicado_em` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
@@ -37,6 +41,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` | `CREATE INDEX evento_publicacao_falha_aberta_idx ON public.evento_publicacao_falha USING btree (tipo, id) WHERE (republicado_em IS NULL)` |
 | evento_publicacao_falha_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX evento_publicacao_falha_pkey ON public.evento_publicacao_falha USING btree (id)` |
 | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  | `CREATE INDEX evento_publicacao_falha_vez_idx ON public.evento_publicacao_falha USING btree (criado_em DESC)` |
 
