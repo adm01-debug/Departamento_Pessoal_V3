@@ -196,7 +196,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'slate-|bg-white|text-white|amber-' src/pages/ContratacaoPage.tsx src/components/contratacao` = 0 (hoje 42 linhas). Em /contratacao, a 1366x768 e a 375 px, no tema escuro, a página, o topo e o cartão ficam escuros e os títulos das 4 etapas têm contraste de 4,5:1 ou mais. No tema claro a tela continua clara. A área de assinatura é branca nos dois temas e o traço aparece. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E008 — Mostrar os ícones de relógio e calendário dos campos de hora e mês no tema escuro
 
