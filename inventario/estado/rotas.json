@@ -1762,7 +1762,7 @@
           "rotulo": "ASO Workflow"
         }
       ],
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2028,7 +2028,7 @@
           "rotulo": "Fichas de EPI"
         }
       ],
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2071,7 +2071,7 @@
           "rotulo": "Extintores (NR-23)"
         }
       ],
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3138,7 +3138,7 @@
         "/assinar-contrato/:token"
       ],
       "menu": [],
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useNoReferrer",
@@ -4700,7 +4700,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6317,7 +6317,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 41,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8263,7 +8263,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 74,
+      "arquivos_lidos": 75,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8429,7 +8429,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 69,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -8537,6 +8537,7 @@
         "get_personnel_cost_projection",
         "log_frontend_error",
         "record_pii_access",
+        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -11526,7 +11527,7 @@
         "/ferias/programacao"
       ],
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12370,7 +12371,7 @@
           "rotulo": "Gerador Docs"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12870,7 +12871,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14804,7 +14805,7 @@
         "/avaliacao/ninebox-preview"
       ],
       "menu": [],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15473,7 +15474,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15544,6 +15545,7 @@
         "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
+        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
