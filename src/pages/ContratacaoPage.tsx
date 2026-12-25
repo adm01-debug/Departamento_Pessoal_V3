@@ -315,7 +315,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
                     <span
                       className={cn(
-'text-[10px] font-bold uppercase tracking-tight hidden sm:block', i <= step ?'text-foreground':'text-muted-foreground'
+<<<MANUAL>>>'text-[10px] font-bold uppercase tracking-tight hidden sm:block', i <= step ?'text-foreground':'text-muted-foreground'
+<<<SEP>>>                        'text-[10px] font-bold uppercase tracking-tight hidden sm:block',
+                        i <= step ? 'text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       {s.label}
@@ -559,7 +561,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                   {status?.status === 'success' && (
                                     <span
                                       className={cn(
-'text-[10px] font-bold uppercase', status.result?.valid ?'text-success':'text-warning'
+<<<MANUAL>>>'text-[10px] font-bold uppercase', status.result?.valid ?'text-success':'text-warning'
+<<<SEP>>>                                        'text-[10px] font-bold uppercase',
+                                        status.result?.valid ? 'text-success' : 'text-warning'
                                       )}
                                     >
                                       {status.result?.valid ? 'Validado' : 'Enviado'}
@@ -660,9 +664,13 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(
-'px-10 rounded-2xl text-lg font-bold transition-all', signature
+<<<MANUAL>>>'px-10 rounded-2xl text-lg font-bold transition-all', signature
                             ?'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
                             :'bg-muted text-muted-foreground'
+<<<SEP>>>                          ' px-10 rounded-2xl text-lg font-bold transition-all',
+                          signature
+                            ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
+                            : 'bg-muted text-muted-foreground'
                         )}
                       >
                         {signContract.isPending ? (

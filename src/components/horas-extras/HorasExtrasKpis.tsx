@@ -87,9 +87,12 @@ const GRADE = 'grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-4';
 const CARTAO = 'flex min-w-0 items-center gap-[10px] rounded-[11px] border-border bg-card p-[15px] text-left';
 const BLOCO_ICONE = 'grid h-[37px] w-[37px] shrink-0 place-items-center rounded-[10px]';
 const ICONE = 'h-[17px] w-[17px]';
-const VALOR ='shrink-0 text-data';
+<<<MANUAL>>>const VALOR ='shrink-0 text-data';
 const ROTULO ='min-w-0 truncate text-[11px] font-medium leading-tight text-muted-foreground';
 const AUXILIAR ='mt-[5px] truncate text-[10px] leading-tight text-muted-foreground';
+<<<SEP>>>const VALOR = 'shrink-0 text-data';
+const ROTULO = 'min-w-0 truncate text-[11px] font-medium leading-tight text-muted-foreground';
+const AUXILIAR = 'mt-[5px] truncate text-[10px] leading-tight text-muted-foreground';
 
 /** Uma superfície: ícone em bloco + valor em destaque + rótulo e texto auxiliar. */
 function Indicador({
