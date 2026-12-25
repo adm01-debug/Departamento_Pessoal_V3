@@ -99,7 +99,7 @@ export function DialogoGerenciarTurnos({
         <div className="flex flex-wrap items-center gap-2">
           <SearchInput value={busca} onChange={setBusca} placeholder="Buscar turno…" className="min-w-[200px] flex-1" />
           {podeGerenciar && (
-            <Button className="h-9 gap-2 rounded-xl px-3.5 text-[13px] font-semibold" onClick={onNovo}>
+            <Button className="gap-2 rounded-xl px-3.5 text-[13px] font-semibold" onClick={onNovo}>
               <Plus className="h-4 w-4" aria-hidden />
               Novo turno
             </Button>

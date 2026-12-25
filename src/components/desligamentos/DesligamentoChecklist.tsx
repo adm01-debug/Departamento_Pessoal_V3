@@ -117,7 +117,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
       <div className="space-y-4 font-body">
         {/* ── Cabeçalho da seção ─────────────────────────────────────────── */}
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <span className="flex w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
             <ListChecks className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">

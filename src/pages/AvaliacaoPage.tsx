@@ -1205,7 +1205,7 @@ export default function AvaliacaoPage() {
                     setSeletorCiclosAberto(false);
                   }}
                 >
-                  <SelectTrigger className="h-11 w-full gap-2 rounded-xl sm:w-[230px]">
+                  <SelectTrigger className="w-full gap-2 rounded-xl sm:w-[230px]">
                     <Calendar className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                     {/* Duas linhas (nome + período do ciclo SELECIONADO, dado
                       real): mesma informação que a área já mostrava, só

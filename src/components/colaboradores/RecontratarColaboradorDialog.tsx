@@ -286,7 +286,7 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
                   value={salarioBase}
                   onChange={setSalarioBase}
                   disabled={recontratar.isPending}
-                  className="h-9"
+                  className=""
                 />
               </div>
             </div>

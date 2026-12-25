@@ -140,7 +140,7 @@ function PageLoader() {
     <div className="flex flex-col space-y-6 p-6 animate-in fade-in duration-500">
       <div className="flex justify-between items-center mb-6">
         <div className="space-y-3">
-          <Skeleton className="h-9 w-64 rounded-xl bg-muted/50" />
+          <Skeleton className="w-64 rounded-xl bg-muted/50" />
           <Skeleton className="h-4 w-40 rounded-lg bg-muted/30" />
         </div>
         <div className="flex gap-3">

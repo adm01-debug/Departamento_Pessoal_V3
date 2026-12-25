@@ -67,7 +67,7 @@ export function OrganogramaStats(props: OrganogramaStatsProps) {
           variants={cardVariants}
           initial="hidden"
           animate="visible"
-          className="flex items-center gap-2.5 h-11 px-3 rounded-lg border border-border bg-card/50 shrink-0"
+          className="flex items-center gap-2.5 px-3 rounded-lg border border-border bg-card/50 shrink-0"
         >
           <span className={cn('w-6 h-6 rounded-md flex items-center justify-center shrink-0', iconClass)}>
             <Icon className="h-3.5 w-3.5" />

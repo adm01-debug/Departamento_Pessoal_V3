@@ -138,7 +138,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
 
       <TreinamentosCascadeItem>
         <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/20 p-3">
-          <Avatar className="h-9 w-9 border border-border">
+          <Avatar className="w-9 border border-border">
             {exibido.colaboradorFoto && <AvatarImage src={exibido.colaboradorFoto} alt={exibido.colaboradorNome} />}
             <AvatarFallback
               className={cn(
@@ -179,7 +179,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
               type="button"
               variant="outline"
               onClick={() => void copiar()}
-              className="h-9 gap-2 rounded-lg px-3 text-[11.5px] font-medium"
+              className="gap-2 rounded-lg px-3 text-[11.5px] font-medium"
             >
               {copiado ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
               {copiado ? 'Código copiado' : 'Copiar código'}
@@ -188,7 +188,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
           <Button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="h-9 rounded-lg px-4 text-[11.5px] font-semibold"
+            className="rounded-lg px-4 text-[11.5px] font-semibold"
           >
             Fechar
           </Button>

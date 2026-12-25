@@ -448,7 +448,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
-              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-9"
+              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary"
               onClick={handleUpload}
               disabled={uploading || !file || !tipo}
             >

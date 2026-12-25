@@ -61,11 +61,7 @@ export function SearchInput({
           <Button
             variant="ghost"
             size="icon"
-<<<<<<< HEAD
-            className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
-=======
-            className="absolute right-1 top-1/2 -translate-y-1/2  w-7"
->>>>>>> tmp-e075
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-7"
             onClick={clear}
             aria-label="Limpar pesquisa"
           >

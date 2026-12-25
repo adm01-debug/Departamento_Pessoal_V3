@@ -177,7 +177,7 @@ export function CandidatosPainel({
         role="alert"
         className="rounded-2xl border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.06)] px-6 py-12 text-center"
       >
-        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.10)] text-[hsl(var(--destructive-vivid))]">
+        <span className="mx-auto mb-3 flex w-11 items-center justify-center rounded-full border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.10)] text-[hsl(var(--destructive-vivid))]">
           <AlertTriangle className="h-5 w-5" aria-hidden />
         </span>
         <p className="text-[12.5px] font-semibold text-foreground">Não foi possível carregar os candidatos</p>
@@ -428,11 +428,7 @@ function MaisFiltros({
           type="button"
           variant="outline"
           className={cn(
-<<<<<<< HEAD
             'h-[46px] gap-1.5 rounded-lg border-border bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
-=======
-            ' gap-1.5 rounded-lg border-border/80 bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
->>>>>>> tmp-e075
             extras > 0 && 'border-primary/50 text-primary'
           )}
         >
@@ -544,11 +540,7 @@ function Paginacao({
             aria-label="Página anterior"
             disabled={paginaAtual <= 1}
             onClick={() => onPagina(paginaAtual - 1)}
-<<<<<<< HEAD
-            className="h-7 w-7 rounded-lg border-border bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
-=======
-            className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
->>>>>>> tmp-e075
+            className="w-7 rounded-lg border-border bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
           </Button>
@@ -584,11 +576,7 @@ function Paginacao({
             aria-label="Próxima página"
             disabled={paginaAtual >= totalPaginas}
             onClick={() => onPagina(paginaAtual + 1)}
-<<<<<<< HEAD
-            className="h-7 w-7 rounded-lg border-border bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
-=======
-            className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
->>>>>>> tmp-e075
+            className="w-7 rounded-lg border-border bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
           </Button>
@@ -599,7 +587,7 @@ function Paginacao({
           <Select value={String(tamanho)} onValueChange={(valor) => onTamanho(Number(valor))}>
             <SelectTrigger
               aria-label="Itens por página"
-              className="h-7 w-[70px] rounded-lg border-border bg-background/50 text-[10px]"
+              className="w-[70px] rounded-lg border-border bg-background/50 text-[10px]"
             >
               <SelectValue />
             </SelectTrigger>
@@ -628,7 +616,7 @@ function EstadoVazio({
 }) {
   return (
     <motion.div {...entradaCard(6)} className="px-6 py-12 text-center">
-      <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-muted/30 text-muted-foreground">
+      <span className="mx-auto mb-3 flex w-11 items-center justify-center rounded-full border border-border bg-muted/30 text-muted-foreground">
         {semDados ? <Users className="h-5 w-5" aria-hidden /> : <Search className="h-5 w-5" aria-hidden />}
       </span>
       <p className="text-[12.5px] font-semibold text-foreground">

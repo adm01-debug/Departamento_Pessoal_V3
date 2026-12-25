@@ -261,7 +261,7 @@ function IdentificacaoCandidato({ cand }: { cand: CandidaturaComRelacoes }) {
     <div className="flex min-w-0 items-center gap-2">
       <span
         aria-hidden
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold"
+        className="flex w-9 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold"
         style={estilo}
       >
         {iniciaisDoNome(nome)}

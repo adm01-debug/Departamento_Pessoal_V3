@@ -549,7 +549,7 @@ export function ESocialEventDetailsDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => onExportXML(selectedEvento)}
-                className="rounded-xl h-9 gap-2"
+                className="rounded-xl gap-2"
               >
                 <Download className="h-4 w-4" /> Exportar XML
               </Button>
@@ -559,13 +559,13 @@ export function ESocialEventDetailsDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => onValidar(selectedEvento)}
-                className="rounded-xl h-9 gap-2"
+                className="rounded-xl gap-2"
               >
                 <ShieldCheck className="h-4 w-4" /> Validar Agora
               </Button>
             )}
           </div>
-          <Button variant="default" onClick={onClose} className="rounded-xl h-9 px-6">
+          <Button variant="default" onClick={onClose} className="rounded-xl px-6">
             Fechar
           </Button>
         </div>

@@ -539,11 +539,7 @@ function PeriodoSelector({
           variant="outline"
           size="sm"
           aria-label={label}
-<<<<<<< HEAD
-          className="h-7 gap-1.5 rounded-lg border-border bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
-=======
-          className=" gap-1.5 rounded-lg border-border/50 bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
->>>>>>> tmp-e075
+          className=" gap-1.5 rounded-lg border-border bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
         >
           <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>
@@ -1294,7 +1290,7 @@ export function AdmissoesDashboard({
                     key={String(admissao.id ?? admissao.nome)}
                     className={cn('flex items-center gap-2 rounded-xl px-2 py-1 transition-colors', HOVER_LINHA_WIDGET)}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
+                    <span className="grid w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
                       {iniciais(admissao.nome)}
                     </span>
                     <div className="min-w-0 flex-1">

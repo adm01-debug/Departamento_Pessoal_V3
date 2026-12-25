@@ -25,11 +25,7 @@ const kpis = [
     icon: AlertTriangle,
     color: 'text-foreground',
     bgColor: 'bg-muted/50',
-<<<<<<< HEAD
     borderColor: 'border-border',
-=======
-    borderColor: 'border-border/40',
->>>>>>> tmp-e075
     tooltip: 'Total de medidas disciplinares registradas',
   },
   {

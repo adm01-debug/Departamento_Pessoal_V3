@@ -852,7 +852,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 shrink-0 gap-2 text-xs"
+                            className="shrink-0 gap-2 text-xs"
                             onClick={handleCopiarLinkPortal}
                             disabled={copiandoLink || terminal}
                             title={
@@ -1401,7 +1401,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                       (`right-3 top-3`, 28px) para o header continuar com a faixa
                       reservada (`ACOES_HEADER`). Fica por último no DOM, como no
                       `DialogContent`, para não mudar a ordem de foco. */}
-                  <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                  <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                     <X className="h-4 w-4" />
                     <span className="sr-only">Fechar</span>
                   </DialogPrimitive.Close>

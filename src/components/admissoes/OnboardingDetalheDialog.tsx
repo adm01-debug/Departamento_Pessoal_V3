@@ -425,20 +425,20 @@ export function OnboardingDetalheDialog({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 gap-2 text-xs"
+                      className="gap-2 text-xs"
                       onClick={() => onCopiarMensagemBoasVindas(colaborador)}
                     >
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
                     <DialogPrimitive.Close asChild>
-                      <Button variant="ghost" size="sm" className="h-9 text-xs">
+                      <Button variant="ghost" size="sm" className="text-xs">
                         Fechar
                       </Button>
                     </DialogPrimitive.Close>
                   </motion.div>
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

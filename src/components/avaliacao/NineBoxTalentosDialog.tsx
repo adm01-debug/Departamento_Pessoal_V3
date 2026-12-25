@@ -65,7 +65,7 @@ export function NineBoxTalentosDialog({ aberto, onOpenChange, ranking }: NineBox
       items={ranking.map((p) => (
         <div key={p.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border p-3">
           {/* Avatar — mesmo tratamento do card e da janela do quadrante. */}
-          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
+          <span className="w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
             {p.foto ? (
               <img src={p.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
             ) : (

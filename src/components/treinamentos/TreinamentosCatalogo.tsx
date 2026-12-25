@@ -76,7 +76,7 @@ function EstadoErroCatalogo({ onTentarNovamente }: { onTentarNovamente?: () => v
       role="alert"
       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-destructive/[0.04] px-4 py-12 text-center"
     >
-      <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+      <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
         <AlertTriangle className="h-5 w-5" aria-hidden />
       </span>
       <p className="text-sm font-medium text-foreground">Não foi possível carregar o catálogo</p>
@@ -101,7 +101,7 @@ function EstadoErroCatalogo({ onTentarNovamente }: { onTentarNovamente?: () => v
 function EstadoVazioCatalogo({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-card/30 px-4 py-14 text-center">
-      <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+      <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
         <Search className="h-5 w-5" />
       </span>
       <p className="text-sm font-medium text-foreground">Nenhum curso encontrado</p>

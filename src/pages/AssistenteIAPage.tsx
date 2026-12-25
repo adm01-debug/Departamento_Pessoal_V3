@@ -222,14 +222,14 @@ export default function AssistenteIAPage() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Pergunte sobre CLT, cálculos, eSocial..."
                   disabled={loading}
-                  className="flex-1 h-11 rounded-xl border-border focus:border-primary/50 font-body"
+                  className="flex-1 rounded-xl border-border focus:border-primary/50 font-body"
                 />
                 <Button
                   aria-label="Enviar mensagem"
                   title="Enviar mensagem"
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-9 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
+                  className="px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </Button>

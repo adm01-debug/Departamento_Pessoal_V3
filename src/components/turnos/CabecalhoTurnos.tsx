@@ -70,7 +70,7 @@ export function CabecalhoTurnos({
         className="flex flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
+          <span className="grid w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
             <CalendarClock className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0">
@@ -85,7 +85,7 @@ export function CabecalhoTurnos({
               visível): antes ele era quase invisível ao lado dos botões. Os
               setas têm 35 px de alvo (h-7 w-7) dentro de um p-1, então o grupo
               inteiro fecha nos 45 px dos demais controles. */}
-          <div className="flex h-9 items-center gap-1 rounded-xl border border-border bg-secondary/40 p-1">
+          <div className="flex items-center gap-1 rounded-xl border border-border bg-secondary/40 p-1">
             <Button
               variant="ghost"
               size="icon"
@@ -111,7 +111,7 @@ export function CabecalhoTurnos({
 
           <Button
             variant="outline"
-            className="h-9 rounded-lg border-border bg-secondary/40 px-3 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/70"
+            className="rounded-lg border-border bg-secondary/40 px-3 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/70"
             onClick={onHoje}
           >
             Hoje
@@ -121,7 +121,7 @@ export function CabecalhoTurnos({
               Ativo em lime (texto) com o contorno lime do indicador; inativo com
               contraste suficiente (`muted-foreground` → `foreground` no hover)
               e `transition-colors` para a troca não "piscar". */}
-          <div className="relative grid h-9 grid-cols-3 rounded-xl border border-border bg-secondary/40 p-1">
+          <div className="relative grid grid-cols-3 rounded-xl border border-border bg-secondary/40 p-1">
             <SlidingIndicator atual={indiceAtivo} total={VISUALIZACOES.length} />
             {VISUALIZACOES.map((item) => {
               const ativo = item.valor === visualizacao;
@@ -146,7 +146,7 @@ export function CabecalhoTurnos({
             <>
               {/* AÇÃO PRIMÁRIA — lime sólido, texto escuro, hover luminoso. */}
               <Button
-                className="h-9 gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow transition-all duration-base"
+                className="gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow transition-all duration-base"
                 onClick={onNovaEscala}
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden />
@@ -157,7 +157,7 @@ export function CabecalhoTurnos({
                   é um segundo botão lime: o lime aqui só acende o contorno. */}
               <Button
                 variant="outline"
-                className="group h-9 gap-2 rounded-lg border-border bg-secondary/50 px-3 text-[11px] font-medium text-foreground shadow-xs transition-all duration-200 hover:border-primary/50 hover:bg-secondary/80 hover:text-foreground hover:shadow-glow"
+                className="group gap-2 rounded-lg border-border bg-secondary/50 px-3 text-[11px] font-medium text-foreground shadow-xs transition-all duration-200 hover:border-primary/50 hover:bg-secondary/80 hover:text-foreground hover:shadow-glow"
                 onClick={onNovoTurno}
               >
                 <Plus

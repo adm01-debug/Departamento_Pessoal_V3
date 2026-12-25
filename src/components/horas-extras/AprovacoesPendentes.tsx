@@ -196,11 +196,7 @@ function rotuloQuantidade(qtd: number): string {
  * `Button`. Aprovar e Rejeitar não são tocados.
  */
 const CLASSE_BOTAO_DETALHES =
-<<<<<<< HEAD
   'h-[31px] gap-[5px] rounded-[8px] border-border bg-muted/20 px-[6px] text-[11px] font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
-=======
-  'h-8 gap-[5px] rounded-[8px] border-border/60 bg-muted/20 px-[6px] text-[11px] font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
->>>>>>> tmp-e075
 
 function CartaoPendente({
   solicitacao: s,

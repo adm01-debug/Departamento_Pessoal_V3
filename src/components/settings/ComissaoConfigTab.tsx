@@ -194,7 +194,7 @@ export function ComissaoConfigTab() {
             <Button
               onClick={() => salvar.mutate()}
               disabled={salvar.isPending || !empresaId}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-9"
+              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8"
             >
               {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="h-4 w-4 mr-2" />}
               Salvar percentuais

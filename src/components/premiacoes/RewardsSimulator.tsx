@@ -803,7 +803,7 @@ export function RewardsSimulator() {
                 >
                   <SelectTrigger
                     aria-label="Cenário de simulação"
-                    className="h-9 w-[180px] rounded-lg border-border bg-background text-label"
+                    className="w-[180px] rounded-lg border-border bg-background text-label"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -953,7 +953,7 @@ export function RewardsSimulator() {
                 <Select value={visao} onValueChange={(v) => setVisao(v as VisaoImpacto)}>
                   <SelectTrigger
                     aria-label="Visão do impacto"
-                    className="h-9 w-[168px] rounded-lg border-border bg-background text-label"
+                    className="w-[168px] rounded-lg border-border bg-background text-label"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -1148,7 +1148,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 w-fit shrink-0 gap-1 rounded-lg border-border bg-background px-2 text-[11px]"
+                      className="w-fit shrink-0 gap-1 rounded-lg border-border bg-background px-2 text-[11px]"
                     >
                       <Scale className="h-3.5 w-3.5" />
                       Selecionar cenários ({selecionados.length})
@@ -1244,7 +1244,7 @@ export function RewardsSimulator() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-9 gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
+                    className="gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
                     onClick={() => setVerTodos((v) => !v)}
                   >
                     <Eye className="h-3.5 w-3.5" />
@@ -1255,7 +1255,7 @@ export function RewardsSimulator() {
               <motion.div {...entradaSimulador(2)}>
                 <Button
                   size="sm"
-                  className="h-9 gap-1.5 rounded-lg px-3 text-[11px]"
+                  className="gap-1.5 rounded-lg px-3 text-[11px]"
                   onClick={saveScenario}
                   disabled={saveMutation.isPending}
                 >
@@ -1367,11 +1367,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-<<<<<<< HEAD
-                      className="mt-1 h-7 gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
-=======
-                      className="mt-1  gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
->>>>>>> tmp-e075
+                      className="mt-1  gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
                       onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente

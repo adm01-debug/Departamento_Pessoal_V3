@@ -378,7 +378,7 @@ export default function ESocialPage() {
                             >
                               <Badge
                                 variant="secondary"
-                                className="rounded-lg h-9 px-3 bg-primary/10 text-primary border-primary/20"
+                                className="rounded-lg px-3 bg-primary/10 text-primary border-primary/20"
                               >
                                 {selectedIds.length} selecionados
                               </Badge>
@@ -398,7 +398,7 @@ export default function ESocialPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-9 w-9 rounded-xl text-muted-foreground hover:text-destructive"
+                                className="w-9 rounded-xl text-muted-foreground hover:text-destructive"
                                 onClick={() => setSelectedIds([])}
                                 aria-label="Limpar seleção"
                               >
@@ -414,21 +414,21 @@ export default function ESocialPage() {
                             type="month"
                             value={selectedCompetencia}
                             onChange={(e) => setSelectedCompetencia(e.target.value)}
-                            className="border-none bg-transparent h-7 w-32 focus-visible:ring-0 text-xs font-bold"
+                            className="border-none bg-transparent w-32 focus-visible:ring-0 text-xs font-bold"
                           />
                         </div>
                         <div className="relative w-full md:w-48">
                           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             placeholder="Buscar evento..."
-                            className="pl-9 rounded-xl h-9 text-xs"
+                            className="pl-9 rounded-xl text-xs"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                           />
                         </div>
 
                         <Select value={filterStatus} onValueChange={setFilterStatus}>
-                          <SelectTrigger className="w-[140px] rounded-xl h-9">
+                          <SelectTrigger className="w-[140px] rounded-xl">
                             <SelectValue placeholder="Status" />
                           </SelectTrigger>
                           <SelectContent>

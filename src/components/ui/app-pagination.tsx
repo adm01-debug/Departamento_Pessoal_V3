@@ -123,7 +123,7 @@ export function AppPagination({
               <SelectTrigger
                 aria-label={linhasPorPaginaLabel}
                 disabled={isLoading}
-                className="h-7 w-[64px] rounded-lg border-border bg-background text-xs tabular-nums"
+                className="w-[64px] rounded-lg border-border bg-background text-xs tabular-nums"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -156,7 +156,7 @@ export function AppPagination({
           <span
             aria-current="page"
             aria-label={`Página ${paginaAtual}`}
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-semibold tabular-nums text-primary-foreground"
+            className="flex w-7 items-center justify-center rounded-lg bg-primary text-xs font-semibold tabular-nums text-primary-foreground"
           >
             {paginaAtual}
           </span>

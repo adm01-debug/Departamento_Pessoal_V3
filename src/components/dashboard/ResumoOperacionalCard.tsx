@@ -70,7 +70,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
       {Array(4)
         .fill(0)
         .map((_, i) => (
-          <CardSkeleton key={i} className="h-9 border-0 p-0" />
+          <CardSkeleton key={i} className="border-0 p-0" />
         ))}
     </div>
   ) : bare ? (

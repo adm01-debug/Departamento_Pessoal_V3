@@ -589,7 +589,7 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
       {/* Rodapé: unidade de referência + legenda (o canto direito é da escala). */}
       <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[500] flex flex-wrap items-end justify-between gap-2 pr-24">
         <div className={cn('pointer-events-auto flex items-center gap-2 px-2.5 py-1.5', PELE_SOBRE_MAPA)}>
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-primary/15 text-primary">
+          <span className="grid w-7 shrink-0 place-items-center rounded-md bg-primary/15 text-primary">
             <Building2 className="h-3.5 w-3.5" />
           </span>
           <span className="min-w-0">

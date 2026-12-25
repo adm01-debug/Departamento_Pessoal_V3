@@ -447,7 +447,7 @@ export default function PremiacoesPage() {
                 {...entradaCard(indiceEntrada('navegacao', 1))}
                 className="flex min-w-0 shrink-0 flex-wrap items-center gap-2"
               >
-                <div className="flex h-11 items-center gap-2 rounded-xl border border-border bg-background px-3">
+                <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3">
                   <Filter className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <select
                     className="bg-transparent text-[11px] font-medium outline-hidden border-none"
@@ -469,14 +469,14 @@ export default function PremiacoesPage() {
                 </div>
                 <Button
                   variant="outline"
-                  className="h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+                  className="gap-2 rounded-xl text-[11px] font-semibold uppercase"
                   onClick={() => handleExport('csv')}
                 >
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
                 <Button
                   variant="outline"
-                  className="h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+                  className="gap-2 rounded-xl text-[11px] font-semibold uppercase"
                   onClick={() => handleExport('pdf')}
                 >
                   <FileText className="h-3.5 w-3.5" /> PDF
@@ -487,7 +487,7 @@ export default function PremiacoesPage() {
                 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
                   <Button
                     onClick={() => setIsWizardOpen(true)}
-                    className="h-9 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
+                    className="w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
                   >
                     <Plus className="h-[18px] w-[18px]" /> Nova Campanha
                   </Button>
@@ -591,7 +591,7 @@ export default function PremiacoesPage() {
                   {...entradaCard(indiceEntrada('kpis', 4))}
                   className="flex min-w-0 items-center gap-2.5 rounded-[14px] border border-border bg-gradient-to-b from-card to-card/60 p-3"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-info/15 text-info">
+                  <span className="flex w-9 shrink-0 items-center justify-center rounded-xl bg-info/15 text-info">
                     <Target className="h-[18px] w-[18px]" />
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">

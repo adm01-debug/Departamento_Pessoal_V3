@@ -327,7 +327,7 @@ function TabelaDesligamentos({
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
-            <TableHead className="h-11 w-10 pr-0">
+            <TableHead className="w-10 pr-0">
               <Checkbox
                 checked={todosMarcados}
                 onCheckedChange={(v) => onToggleTodos(v === true)}
@@ -773,15 +773,11 @@ export function GestaoDesligamentos({
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-<<<<<<< HEAD
                 <Button
                   variant="outline"
                   size="sm"
                   className="h-[34px] gap-2 rounded-lg border-border font-body text-xs"
                 >
-=======
-                <Button variant="outline" size="sm" className=" gap-2 rounded-lg border-border/40 font-body text-xs">
->>>>>>> tmp-e075
                   <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
                   {ORDENACOES.find((o) => o.value === ordenacao)?.label}
                 </Button>

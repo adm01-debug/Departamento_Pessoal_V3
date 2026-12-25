@@ -317,7 +317,7 @@ export function GestaoRegistrosPonto() {
                   placeholder="Buscar colaborador, departamento ou cargo..."
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
-                  className="pl-9 h-9 rounded-xl border-border bg-muted/20 focus:bg-background transition-colors"
+                  className="pl-9 rounded-xl border-border bg-muted/20 focus:bg-background transition-colors"
                 />
               </div>
 
@@ -434,10 +434,10 @@ export function GestaoRegistrosPonto() {
                                     <img
                                       src={r.colaborador.foto_url}
                                       alt=""
-                                      className="h-7 w-7 rounded-full object-cover"
+                                      className="w-7 rounded-full object-cover"
                                     />
                                   ) : (
-                                    <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
+                                    <div className="w-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
                                       {(r.colaborador?.nome_completo || '?')[0]}
                                     </div>
                                   )}

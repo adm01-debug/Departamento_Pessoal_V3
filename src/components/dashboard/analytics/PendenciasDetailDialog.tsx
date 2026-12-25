@@ -130,7 +130,7 @@ export function PendenciasDetailDialog({
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <Input
                 placeholder="Buscar por título ou descrição..."
-                className="pl-10 h-11 rounded-xl bg-muted/40 border-border focus:bg-background transition-all"
+                className="pl-10 rounded-xl bg-muted/40 border-border focus:bg-background transition-all"
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
               />
@@ -142,13 +142,8 @@ export function PendenciasDetailDialog({
                   variant={filterType === type ? 'default' : 'outline'}
                   size="sm"
                   className={cn(
-<<<<<<< HEAD
                     'rounded-lg h-11 px-4 font-medium transition-all text-xs whitespace-nowrap',
                     filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border'
-=======
-                    'rounded-lg h-9 px-4 font-medium transition-all text-xs whitespace-nowrap',
-                    filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border/10'
->>>>>>> tmp-e075
                   )}
                   onClick={() => onFilterTypeChange(type)}
                 >
@@ -174,7 +169,7 @@ export function PendenciasDetailDialog({
                   <Button
                     size="sm"
                     variant="gradient-success"
-                    className="h-9 px-4 gap-2 rounded-lg"
+                    className="px-4 gap-2 rounded-lg"
                     onClick={() => onBatchAction('aprovado')}
                   >
                     <CheckCircle className="h-3.5 w-3.5" /> Aprovar
@@ -182,7 +177,7 @@ export function PendenciasDetailDialog({
                   <Button
                     size="sm"
                     variant="destructive"
-                    className="h-9 px-4 gap-2 rounded-lg"
+                    className="px-4 gap-2 rounded-lg"
                     onClick={() => onBatchAction('recusado')}
                   >
                     <AlertOctagon className="h-3.5 w-3.5" /> Recusar
@@ -493,7 +488,7 @@ export function PendenciasDetailDialog({
                       size="sm"
                       disabled={page === 1}
                       onClick={() => onPageChange(Math.max(1, page - 1))}
-                      className="h-9 w-9 p-0 rounded-lg"
+                      className="w-9 p-0 rounded-lg"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
@@ -516,7 +511,7 @@ export function PendenciasDetailDialog({
                       size="sm"
                       disabled={page === totalPages}
                       onClick={() => onPageChange(Math.min(totalPages, page + 1))}
-                      className="h-9 w-9 p-0 rounded-lg"
+                      className="w-9 p-0 rounded-lg"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </Button>

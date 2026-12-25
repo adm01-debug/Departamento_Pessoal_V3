@@ -294,7 +294,7 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
         <p className="mt-1 text-sm text-muted-foreground">
           Os dados não chegaram, então nada aqui pode ser lido como situação real dos colaboradores.
         </p>
-        <Button variant="outline" size="sm" onClick={onTentarNovamente} className="mt-4 h-9 gap-1.5 rounded-xl text-xs">
+        <Button variant="outline" size="sm" onClick={onTentarNovamente} className="mt-4 gap-1.5 rounded-xl text-xs">
           <RotateCcw className="h-3.5 w-3.5" /> Tentar novamente
         </Button>
       </Card>
@@ -683,7 +683,7 @@ export default function OnboardingPage() {
                     variant="outline"
                     size="sm"
                     onClick={() => setKitsAbertos(false)}
-                    className="h-9 shrink-0 gap-1.5 rounded-xl px-3 text-xs"
+                    className="shrink-0 gap-1.5 rounded-xl px-3 text-xs"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Voltar para Jornada
@@ -1010,7 +1010,7 @@ export default function OnboardingPage() {
                     <Select value={ordem} onValueChange={alterarOrdenacao}>
                       <SelectTrigger
                         aria-label="Ordenar a jornada"
-                        className="h-9 w-[170px] gap-1.5 rounded-xl border-border bg-background/70 text-xs"
+                        className="w-[170px] gap-1.5 rounded-xl border-border bg-background/70 text-xs"
                       >
                         <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         <SelectValue placeholder="Ordenar" />

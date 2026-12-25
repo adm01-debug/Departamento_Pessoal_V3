@@ -127,7 +127,7 @@ export function PainelAuditoriaRoi({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              className="text-[10px] font-medium uppercase rounded-xl"
               onClick={() => onExportar('csv')}
             >
               <Download className="mr-1 h-3 w-3" /> CSV
@@ -135,7 +135,7 @@ export function PainelAuditoriaRoi({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              className="text-[10px] font-medium uppercase rounded-xl"
               onClick={() => onExportar('pdf')}
             >
               <FileText className="mr-1 h-3 w-3" /> PDF

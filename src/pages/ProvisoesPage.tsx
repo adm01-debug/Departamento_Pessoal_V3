@@ -293,7 +293,7 @@ export default function ProvisoesPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-9 gap-1.5 rounded-xl"
+                  className="gap-1.5 rounded-xl"
                   onClick={() => handleExport('csv')}
                 >
                   <FileSpreadsheet className="h-4 w-4" /> CSV
@@ -301,7 +301,7 @@ export default function ProvisoesPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-9 gap-1.5 rounded-xl"
+                  className="gap-1.5 rounded-xl"
                   onClick={() => handleExport('pdf')}
                 >
                   <FileText className="h-4 w-4" /> PDF

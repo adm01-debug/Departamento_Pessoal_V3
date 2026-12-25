@@ -486,7 +486,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
           <div className="grid grid-cols-1 gap-3 border-b border-border px-4 py-3 @min-[1120px]:grid-cols-[minmax(430px,1fr)_auto] @min-[1120px]:items-center @min-[1120px]:gap-3">
             {/* BLOCO A — ícone + título + descrição + métricas */}
             <div className="flex min-w-0 items-start gap-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+              <span className="grid w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                 <History className="h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0">
@@ -526,7 +526,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               inseparável: em telas estreitas eles descem JUNTOS. */}
             <div className="flex min-w-0 flex-wrap items-center gap-2.5 @min-[1120px]:flex-nowrap @min-[1120px]:justify-end">
               {/* Período (De/Até) */}
-              <div className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2">
+              <div className="flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2">
                 <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 <DatePicker
                   value={de}
@@ -556,7 +556,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                     onChange={(e) => setBusca(e.target.value)}
                     placeholder="Buscar na trilha..."
                     aria-label="Buscar na trilha"
-                    className="h-11 w-full rounded-xl border-border bg-background/70 pl-8 text-xs"
+                    className="w-full rounded-xl border-border bg-background/70 pl-8 text-xs"
                   />
                 </div>
 
@@ -564,11 +564,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   variant="outline"
                   size="sm"
                   onClick={handleExportar}
-<<<<<<< HEAD
-                  className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
-=======
-                  className="h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
->>>>>>> tmp-e075
+                  className="shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                 >
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
@@ -665,13 +661,8 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   onClick={() => setPainelAberto((aberto) => !aberto)}
                   aria-expanded={painelAberto}
                   className={cn(
-<<<<<<< HEAD
                     'h-[38px] shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
                     painelAberto ? 'border-primary/40 text-primary' : 'border-border'
-=======
-                    ' shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
-                    painelAberto ? 'border-primary/40 text-primary' : 'border-border/40'
->>>>>>> tmp-e075
                   )}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
@@ -705,7 +696,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                       Tipo de evento
                     </span>
                     <Select value={acaoSelecionada} onValueChange={setAcaoSelecionada}>
-                      <SelectTrigger className="h-9 rounded-xl border-border bg-background/70 text-xs">
+                      <SelectTrigger className="rounded-xl border-border bg-background/70 text-xs">
                         <SelectValue placeholder="Todas as ações" />
                       </SelectTrigger>
                       <SelectContent>
@@ -727,7 +718,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                       onChange={(e) => setRegistro(e.target.value)}
                       placeholder="ID do desligamento..."
                       aria-label="Filtrar por ID do registro"
-                      className="h-9 w-[220px] rounded-xl border-border bg-background/70 text-xs"
+                      className="w-[220px] rounded-xl border-border bg-background/70 text-xs"
                     />
                   </div>
                   <p className="max-w-[420px] pb-1 text-[11px] leading-snug text-muted-foreground">
@@ -1155,7 +1146,7 @@ function AcaoEvento({
       <button
         type="button"
         onClick={onVerDetalhes}
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
+        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
       >
         Ver detalhes
         <ArrowRight className="h-3.5 w-3.5" />

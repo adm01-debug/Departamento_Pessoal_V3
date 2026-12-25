@@ -82,7 +82,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
       className="flex min-w-0 flex-1 flex-col rounded-xl border border-border bg-card/40 p-3"
     >
       <header className="mb-2 flex shrink-0 items-start gap-2">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-info/25 bg-info/10 text-info">
+        <span className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-info/25 bg-info/10 text-info">
           <CalendarDays className="h-3.5 w-3.5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
@@ -218,7 +218,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
             type="button"
             variant="outline"
             onClick={() => onVerCalendarioCompleto(dataCalendario)}
-            className="h-9 w-full justify-center gap-2 rounded-lg border-border bg-background/40 text-[11.5px] font-medium text-foreground/90 hover:border-primary/35 hover:bg-primary/5 hover:text-foreground"
+            className="w-full justify-center gap-2 rounded-lg border-border bg-background/40 text-[11.5px] font-medium text-foreground/90 hover:border-primary/35 hover:bg-primary/5 hover:text-foreground"
           >
             Ver calendário completo
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />

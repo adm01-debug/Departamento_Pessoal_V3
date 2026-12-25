@@ -64,7 +64,7 @@ export function CertificadosFiltros({
             onChange={(event) => onBusca(event.target.value)}
             placeholder="Buscar por colaborador, curso ou código..."
             aria-label="Buscar certificados"
-            className="h-11 rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
+            className="rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
           />
           {busca && (
             <button

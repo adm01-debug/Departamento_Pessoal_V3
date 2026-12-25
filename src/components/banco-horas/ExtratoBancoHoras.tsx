@@ -609,11 +609,7 @@ export function ExtratoBancoHoras({
                           key={registro.id}
                           index={posicao}
                           variants={variantesLinha}
-<<<<<<< HEAD
                           className={cn('border-border', CLASSE_LINHA_HOVER)}
-=======
-                          className={cn('h-12 border-border/30', CLASSE_LINHA_HOVER)}
->>>>>>> tmp-e075
                         >
                           <TableCell className={CLASSE_CELULA}>
                             <div className="flex min-w-0 items-center gap-[7px]">

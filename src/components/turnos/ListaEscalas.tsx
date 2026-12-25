@@ -90,7 +90,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
         // com zero resultado, sem esticar linha nenhuma.
         style={{ contain: 'size' }}
       >
-        <ListX className="h-7 w-7 text-muted-foreground" aria-hidden />
+        <ListX className="w-7 text-muted-foreground" aria-hidden />
         <p className="text-[13px] text-muted-foreground">Nenhuma escala encontrada no período com os filtros atuais.</p>
       </div>
     );

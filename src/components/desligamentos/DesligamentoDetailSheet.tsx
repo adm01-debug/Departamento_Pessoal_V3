@@ -1190,7 +1190,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
                 onClick={onBaixarTRCT}
                 title="Baixar documento"
                 aria-label={`Baixar ${doc.nome}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <Download className="h-3.5 w-3.5" />
               </button>

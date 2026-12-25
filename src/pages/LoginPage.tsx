@@ -225,7 +225,7 @@ export default function LoginPage() {
               transition={{ duration: 0.4 }}
               className="flex items-center gap-3"
             >
-              <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow">
+              <div className="w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow">
                 <Zap className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
@@ -261,7 +261,7 @@ export default function LoginPage() {
                     transition={{ delay: 0.3 + i * 0.1 }}
                     className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.06] hover:border-primary/20 transition-colors"
                   >
-                    <div className="h-9 w-9 rounded-lg bg-primary/15 flex items-center justify-center mb-3">
+                    <div className="w-9 rounded-lg bg-primary/15 flex items-center justify-center mb-3">
                       <Icon className="h-4 w-4 text-primary" />
                     </div>
                     <p className="text-sm font-semibold text-white/90 font-body mb-1">{label}</p>
@@ -327,7 +327,7 @@ export default function LoginPage() {
                   <form onSubmit={handleMfaSubmit} className="space-y-5">
                     <div className="flex justify-center mb-2">
                       <div className="h-14 w-14 rounded-full bg-primary/15 flex items-center justify-center">
-                        <ShieldCheck className="h-7 w-7 text-primary" />
+                        <ShieldCheck className="w-7 text-primary" />
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -346,7 +346,7 @@ export default function LoginPage() {
                         placeholder="000 000"
                         required
                         autoFocus
-                        className="h-11 text-center text-lg tracking-widest rounded-lg border-border focus:border-primary/50 font-mono"
+                        className="text-center text-lg tracking-widest rounded-lg border-border focus:border-primary/50 font-mono"
                       />
                     </div>
                     {error && (
@@ -362,7 +362,7 @@ export default function LoginPage() {
                     )}
                     <Button
                       type="submit"
-                      className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                      className="w-full rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                       disabled={loading || totpCode.replace(/\s/g, '').length !== 6}
                     >
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -407,7 +407,7 @@ export default function LoginPage() {
                           className="text-center space-y-4 py-4"
                         >
                           <div className="h-14 w-14 rounded-full bg-primary/15 flex items-center justify-center mx-auto">
-                            <Mail className="h-7 w-7 text-primary" />
+                            <Mail className="w-7 text-primary" />
                           </div>
                           <div>
                             <p className="font-display font-semibold text-lg">Email enviado!</p>
@@ -441,7 +441,7 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="ti@promobrindes.com.br"
                                 required
-                                className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                                className="pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                               />
                             </div>
                           </div>
@@ -458,7 +458,7 @@ export default function LoginPage() {
                           )}
                           <Button
                             type="submit"
-                            className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                            className="w-full rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                             disabled={loading}
                           >
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -493,7 +493,7 @@ export default function LoginPage() {
                               placeholder="ti@promobrindes.com.br"
                               required
                               autoComplete="username"
-                              className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                           </div>
                         </div>
@@ -523,7 +523,7 @@ export default function LoginPage() {
                               placeholder="••••••••"
                               required
                               autoComplete="current-password"
-                              className="h-11 pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                             <button
                               type="button"
@@ -548,7 +548,7 @@ export default function LoginPage() {
                         )}
                         <Button
                           type="submit"
-                          className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                          className="w-full rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                           disabled={loading || authLoading || lockState.isLocked}
                         >
                           {(loading || authLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -569,11 +569,7 @@ export default function LoginPage() {
                             <Button
                               type="button"
                               variant="outline"
-<<<<<<< HEAD
-                              className="h-11 rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
-=======
-                              className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
->>>>>>> tmp-e075
+                              className="rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
                               onClick={handleGoogleSignIn}
                               disabled={googleLoading}
                             >
@@ -608,11 +604,7 @@ export default function LoginPage() {
                           <Button
                             type="button"
                             variant="outline"
-<<<<<<< HEAD
-                            className="h-11 rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
-=======
-                            className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
->>>>>>> tmp-e075
+                            className="rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
                             onClick={handleGovBrSignIn}
                             disabled={govBrLoading}
                           >

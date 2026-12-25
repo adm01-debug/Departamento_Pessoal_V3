@@ -347,7 +347,7 @@ function DetalheEventoDialog({
                   )}
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>
@@ -672,7 +672,7 @@ export default function AuditoriaAdmissoesContent() {
                     onChange={(e) => atualizar('termo', e.target.value)}
                     placeholder="Buscar por candidato, ação, responsável ou protocolo..."
                     aria-label="Buscar na trilha de auditoria"
-                    className="h-9 w-full rounded-xl border-border bg-background/70 pl-9"
+                    className="w-full rounded-xl border-border bg-background/70 pl-9"
                   />
                 </div>
               </motion.div>
@@ -688,7 +688,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.status || VALOR_TODOS} onValueChange={atualizarDeSelect('status')}>
                   <SelectTrigger
                     aria-label="Filtrar por status"
-                    className="h-9 w-full rounded-xl border-border bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
@@ -711,7 +711,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.etapa || VALOR_TODOS} onValueChange={atualizarDeSelect('etapa')}>
                   <SelectTrigger
                     aria-label="Filtrar por etapa"
-                    className="h-9 w-full rounded-xl border-border bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Etapa" />
                   </SelectTrigger>
@@ -741,7 +741,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.responsavel || VALOR_TODOS} onValueChange={atualizarDeSelect('responsavel')}>
                   <SelectTrigger
                     aria-label="Filtrar por responsável"
-                    className="h-9 w-full rounded-xl border-border bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Responsável" />
                   </SelectTrigger>
@@ -766,7 +766,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.periodo} onValueChange={(v) => atualizar('periodo', v as PeriodoAuditoria)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
-                    className="h-9 w-full rounded-xl border-border bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Período" />
                   </SelectTrigger>
@@ -795,7 +795,7 @@ export default function AuditoriaAdmissoesContent() {
                     size="sm"
                     aria-expanded={painelAberto}
                     onClick={() => setPainelAberto((aberto) => !aberto)}
-                    className="h-9 min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
+                    className="min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
                     <ChevronDown className={cn('h-3 w-3 transition-transform', painelAberto && 'rotate-180')} />
@@ -842,7 +842,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.tipo || VALOR_TODOS} onValueChange={atualizarDeSelect('tipo')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de evento"
-                    className="h-9 rounded-xl border-border bg-background/60"
+                    className="rounded-xl border-border bg-background/60"
                   >
                     <SelectValue placeholder="Todos os tipos" />
                   </SelectTrigger>
@@ -864,7 +864,7 @@ export default function AuditoriaAdmissoesContent() {
                   value={filtros.de}
                   onChange={(e) => atualizar('de', e.target.value)}
                   aria-label="Data inicial"
-                  className="h-9 w-[156px] rounded-xl border-border bg-background/70"
+                  className="w-[156px] rounded-xl border-border bg-background/70"
                 />
               </div>
 
@@ -875,7 +875,7 @@ export default function AuditoriaAdmissoesContent() {
                   value={filtros.ate}
                   onChange={(e) => atualizar('ate', e.target.value)}
                   aria-label="Data final"
-                  className="h-9 w-[156px] rounded-xl border-border bg-background/70"
+                  className="w-[156px] rounded-xl border-border bg-background/70"
                 />
               </div>
 
@@ -884,7 +884,7 @@ export default function AuditoriaAdmissoesContent() {
                 size="sm"
                 aria-pressed={filtros.somenteComProtocolo}
                 onClick={() => atualizar('somenteComProtocolo', !filtros.somenteComProtocolo)}
-                className="h-9 gap-1.5 rounded-xl px-3 text-xs"
+                className="gap-1.5 rounded-xl px-3 text-xs"
               >
                 <FileCheck2 className="h-3.5 w-3.5" /> Somente com recibo eSocial
               </Button>
@@ -936,7 +936,7 @@ export default function AuditoriaAdmissoesContent() {
             {/* Cabeçalho do bloco — ícone + título + subtítulo + "Ordenar por" */}
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border bg-muted/20 p-4">
               <div className="flex min-w-0 items-start gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                <span className="grid w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                   <History className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
@@ -956,7 +956,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={ordem} onValueChange={(v) => setOrdem(v as OrdemAuditoria)}>
                   <SelectTrigger
                     aria-label="Ordenar a trilha de auditoria"
-                    className="h-9 w-[214px] rounded-xl border-border bg-background/60 text-[12px]"
+                    className="w-[214px] rounded-xl border-border bg-background/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -1053,7 +1053,7 @@ export default function AuditoriaAdmissoesContent() {
                         {/* Candidato — avatar + nome + cargo • departamento */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
-                            <AvatarIniciais nome={evento.candidato} className="mt-0.5 h-7 w-7" />
+                            <AvatarIniciais nome={evento.candidato} className="mt-0.5 w-7" />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.candidato || '—'}
@@ -1099,7 +1099,7 @@ export default function AuditoriaAdmissoesContent() {
                         {/* Responsável — avatar + nome + função */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
-                            <AvatarIniciais nome={evento.responsavel} className="mt-0.5 h-7 w-7" />
+                            <AvatarIniciais nome={evento.responsavel} className="mt-0.5 w-7" />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.responsavel || 'Não atribuído'}

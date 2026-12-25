@@ -438,11 +438,11 @@ function PreviaCor({ corAtual }: { corAtual: string }) {
       </p>
       <div className="flex items-center gap-2">
         <span
-          className="h-9 flex-1 rounded-lg border border-border"
+          className="flex-1 rounded-lg border border-border"
           style={{ backgroundColor: corAtual }}
           aria-hidden
         />
-        <span className="grid h-9 shrink-0 place-items-center rounded-lg border border-border bg-secondary/40 px-2.5 text-[11px] font-medium tabular-nums text-foreground">
+        <span className="grid shrink-0 place-items-center rounded-lg border border-border bg-secondary/40 px-2.5 text-[11px] font-medium tabular-nums text-foreground">
           {corAtual}
         </span>
       </div>
@@ -485,7 +485,7 @@ function CampoHex({
         spellCheck={false}
         maxLength={7}
         placeholder="#rrggbb"
-        className="h-9 px-3 text-[11px] tabular-nums"
+        className="px-3 text-[11px] tabular-nums"
       />
     </div>
   );

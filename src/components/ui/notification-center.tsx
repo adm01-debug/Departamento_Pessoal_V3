@@ -64,11 +64,7 @@ export function NotificationCenter() {
               variant="ghost"
               size="sm"
               onClick={() => marcarTodasComoLidas()}
-<<<<<<< HEAD
-              className="text-xs h-7 gap-1 text-muted-foreground hover:text-foreground"
-=======
               className="text-xs  gap-1 text-muted-foreground hover:text-foreground"
->>>>>>> tmp-e075
             >
               <Check className="h-3 w-3" />
               Marcar todas
@@ -135,11 +131,7 @@ export function NotificationCenter() {
                           e.stopPropagation();
                           excluirNotificacao(notif.id);
                         }}
-<<<<<<< HEAD
-                        className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
-=======
                         className=" w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
->>>>>>> tmp-e075
                         aria-label="Excluir notificação"
                       >
                         <X className="h-3 w-3" />

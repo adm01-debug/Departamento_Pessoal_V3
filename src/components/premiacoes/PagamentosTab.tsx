@@ -395,7 +395,7 @@ export function PagamentosTab({
             >
               {ETAPAS_FLUXO.map((etapa) => (
                 <div key={etapa.valor} className="flex items-center gap-2">
-                  <Skeleton className="h-7 w-7 rounded-full" />
+                  <Skeleton className="w-7 rounded-full" />
                   <div className="space-y-1.5">
                     <Skeleton className="h-3 w-24" />
                     <Skeleton className="h-2.5 w-12" />

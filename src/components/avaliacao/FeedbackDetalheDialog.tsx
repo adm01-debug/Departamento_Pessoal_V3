@@ -152,7 +152,7 @@ export function FeedbackDetalheDialog({
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20">
+            <span className="flex w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20">
               {iniciais(item.avaliado)}
             </span>
             <div className="min-w-0 flex-1">
@@ -221,7 +221,7 @@ export function FeedbackDetalheDialog({
       <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-3">
         <Caixa rotulo="Avaliado por">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
+            <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
               {iniciais(item.avaliadorCampo.estado === 'informado' ? item.avaliadorCampo.valor : TEXTO_NAO_INFORMADO)}
             </span>
             <span className="min-w-0">
@@ -237,7 +237,7 @@ export function FeedbackDetalheDialog({
 
         <Caixa rotulo="Gestor responsável">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
+            <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
               <UserCheck className="h-3.5 w-3.5" />
             </span>
             <span className="min-w-0">

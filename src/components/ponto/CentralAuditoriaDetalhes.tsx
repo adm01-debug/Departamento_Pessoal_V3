@@ -171,7 +171,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
   if (!evento) {
     return (
       <Card className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-card/60 px-4 py-10 text-center">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
           <FileText className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-xs font-medium">Nenhum evento selecionado</p>

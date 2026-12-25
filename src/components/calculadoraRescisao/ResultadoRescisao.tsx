@@ -290,7 +290,7 @@ function PainelAguardando() {
               direto no fundo do card. Cor muted segue igual; os espaçamentos
               verticais foram compactados (`p-5`, `mt-3`) para o conteúdo caber
               na régua da seção 1 sem inflar a linha. */}
-          <Calculator className="h-9 w-9 text-muted-foreground" />
+          <Calculator className="w-9 text-muted-foreground" />
           <h3 className="mt-3 font-display text-[15px] font-semibold">Preencha os dados e clique em calcular</h3>
           <p className="mt-1 max-w-md text-pretty text-xs font-body leading-relaxed text-muted-foreground">
             O resultado aparece aqui com o demonstrativo completo das verbas rescisórias, descontos legais e o valor
@@ -621,7 +621,7 @@ export function ResultadoRescisao({
             variant="outline"
             onClick={onSalvar}
             disabled={saving}
-            className="h-9 rounded-xl font-display text-sm"
+            className="rounded-xl font-display text-sm"
           >
             {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
             Salvar simulação
@@ -629,7 +629,7 @@ export function ResultadoRescisao({
           <Button
             type="button"
             onClick={onGerarPDF}
-            className="h-9 rounded-xl bg-primary font-display text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:bg-primary/90"
+            className="rounded-xl bg-primary font-display text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:bg-primary/90"
           >
             <Download className="mr-2 h-4 w-4" />
             Gerar TRCT (PDF)

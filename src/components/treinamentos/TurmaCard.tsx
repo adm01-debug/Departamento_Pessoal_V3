@@ -179,7 +179,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
 
         <div className="flex min-w-0 items-center justify-between gap-2">
           <div data-turma-instrutor className="flex min-w-0 flex-1 items-center gap-2">
-            <Avatar className="h-7 w-7 shrink-0 border border-border">
+            <Avatar className="w-7 shrink-0 border border-border">
               {turma.instrutorFoto && (
                 <AvatarImage src={turma.instrutorFoto} alt={turma.instrutorNome ?? 'Instrutor'} />
               )}

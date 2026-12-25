@@ -110,7 +110,7 @@ export function MetasFiltros({
         />
 
         <Select value={tipo || TODOS} onValueChange={(v) => onTipo(v === TODOS ? '' : v)}>
-          <SelectTrigger aria-label="Tipo" className="h-9 w-full rounded-lg sm:w-[150px]">
+          <SelectTrigger aria-label="Tipo" className="w-full rounded-lg sm:w-[150px]">
             <SelectValue placeholder="Tipo" />
           </SelectTrigger>
           <SelectContent>
@@ -124,7 +124,7 @@ export function MetasFiltros({
         </Select>
 
         <Select value={responsavel || TODOS} onValueChange={(v) => onResponsavel(v === TODOS ? '' : v)}>
-          <SelectTrigger aria-label="Responsável" className="h-9 w-full rounded-lg sm:w-[190px]">
+          <SelectTrigger aria-label="Responsável" className="w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Responsável" />
           </SelectTrigger>
           <SelectContent>
@@ -145,7 +145,7 @@ export function MetasFiltros({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
+              className="shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Mais filtros
@@ -162,7 +162,7 @@ export function MetasFiltros({
                 Ciclo de avaliação
               </p>
               <Select value={cicloId || TODOS} onValueChange={(v) => onCicloId(v === TODOS ? '' : v)}>
-                <SelectTrigger aria-label="Ciclo" className="h-9 rounded-lg">
+                <SelectTrigger aria-label="Ciclo" className="rounded-lg">
                   <SelectValue placeholder="Todos os ciclos" />
                 </SelectTrigger>
                 <SelectContent>
@@ -187,7 +187,7 @@ export function MetasFiltros({
             variant="outline"
             size="sm"
             onClick={onLimpar}
-            className="h-9 shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
+            className="shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
           >
             <FilterX className="h-3.5 w-3.5" />
             Limpar filtros
@@ -198,7 +198,7 @@ export function MetasFiltros({
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">Ordenar por</span>
           <Select value={ordem} onValueChange={(v) => onOrdem(v as CriterioOrdem)}>
-            <SelectTrigger aria-label="Ordenar por" className="h-9 w-full rounded-lg sm:w-[170px]">
+            <SelectTrigger aria-label="Ordenar por" className="w-full rounded-lg sm:w-[170px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

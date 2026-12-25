@@ -456,7 +456,7 @@ function LinhaCampanha({
                   size="sm"
                   disabled={rascunhoOcupado}
                   onClick={() => onExcluirRascunho(campanha.id, campanha.nome)}
-                  className="h-9 whitespace-nowrap rounded-xl border-destructive/40 px-2 text-[10px] font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  className="whitespace-nowrap rounded-xl border-destructive/40 px-2 text-[10px] font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
                 >
                   Excluir rascunho
                 </Button>
@@ -465,7 +465,7 @@ function LinhaCampanha({
                 size="sm"
                 disabled={rascunhoOcupado}
                 onClick={() => onLancarRascunho(campanha.id)}
-                className="h-9 whitespace-nowrap rounded-xl px-3 text-[10px] font-medium"
+                className="whitespace-nowrap rounded-xl px-3 text-[10px] font-medium"
               >
                 Lançar
               </Button>
@@ -582,7 +582,7 @@ export function CampanhaTabela({
                 <div role="row" style={{ gridTemplateColumns: GRID_COLUNAS }} className="grid">
                   <div role="cell" style={{ gridColumn: '1 / -1' }} className="px-4 py-12 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center gap-2">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+                      <span className="flex w-9 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
                         <AlertTriangle className="h-4 w-4" />
                       </span>
                       <p className="text-xs font-medium">Não foi possível carregar as campanhas.</p>
@@ -630,7 +630,7 @@ export function CampanhaTabela({
                 >
                   <div role="cell" style={{ gridColumn: '1 / -1' }} className="px-4 py-12 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center gap-1.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
+                      <span className="flex w-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
                         <Trophy className="h-4 w-4" />
                       </span>
                       <p className="text-xs font-medium">{mensagemVazia}</p>

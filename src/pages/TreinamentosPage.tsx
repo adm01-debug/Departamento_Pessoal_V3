@@ -1145,7 +1145,7 @@ export default function TreinamentosPage() {
                       type="button"
                       variant="outline"
                       onClick={() => void recarregarTrilhas()}
-                      className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
+                      className="mt-4 gap-2 rounded-lg px-3.5 text-[11.5px]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden />
                       Tentar novamente
@@ -1153,7 +1153,7 @@ export default function TreinamentosPage() {
                   </div>
                 ) : trilhas.length === 0 ? (
                   <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border bg-card/40 px-4 py-16 text-center">
-                    <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+                    <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
                       <Layers className="h-5 w-5" />
                     </span>
                     <p className="text-sm font-medium text-foreground">Nenhuma trilha cadastrada</p>
@@ -1167,7 +1167,7 @@ export default function TreinamentosPage() {
                   </div>
                 ) : trilhasFiltradas.length === 0 ? (
                   <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border bg-card/40 px-4 py-12 text-center">
-                    <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+                    <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
                       <Search className="h-5 w-5" />
                     </span>
                     <p className="text-sm font-medium text-foreground">Nenhuma trilha encontrada</p>
