@@ -10,6 +10,7 @@
  * Zod versão Deno: 3.23.8 (pinned para consistência)
  */
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+import { validarCNPJ } from '../documentos.ts';
 
 /**
  * Forma de uuid aceita pelo Postgres — `z.string().uuid()` (zod v4) exige os
@@ -39,7 +40,13 @@ export const cepSchema = z.object({
 });
 
 export const cnpjSchema = z.object({
-  cnpj: z.string().regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido'),
+  // O regex só conferia a FORMA. CNPJ com dígito verificador errado passava e
+  // só era recusado depois, no eSocial/DCTFWeb — ou gastava uma consulta
+  // externa à toa em `consultarCNPJ`. Mesmo tratamento que CPF e PIS já têm.
+  cnpj: z
+    .string()
+    .regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido')
+    .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'),
 });
 
 export const holeriteSchema = z.object({
