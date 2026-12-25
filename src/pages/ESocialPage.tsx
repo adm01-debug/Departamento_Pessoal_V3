@@ -571,8 +571,7 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',
-                                e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
+'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
                               <div className="flex items-center gap-4">

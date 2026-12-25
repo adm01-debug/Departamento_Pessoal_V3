@@ -72,7 +72,7 @@ const ROTULO_OPERACAO: Record<OperacaoAuditoria, string> = {
 };
 
 /** Gatilho de 36 px de todos os controles da barra. */
-const CLASSE_GATILHO = 'h-9 rounded-lg border-border bg-background/70 px-2.5 text-[11.5px] font-medium';
+const CLASSE_GATILHO ='h-9 rounded-lg border-border bg-background/70 px-2.5 text-[11.5px] font-medium';
 
 export function CentralAuditoriaFiltros({
   busca,

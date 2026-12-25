@@ -233,8 +233,7 @@ export function CentralAuditoriaTimeline({
                 aria-current={numero === paginaAtual ? 'page' : undefined}
                 aria-label={`Página ${numero}`}
                 className={cn(
-                  'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',
-                  numero === paginaAtual
+'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',                   numero === paginaAtual
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                 )}

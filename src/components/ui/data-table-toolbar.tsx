@@ -110,11 +110,7 @@ export function DataTableToolbar({
             {filters && filters.length > 0 && (
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className="h-11 h-9  w-11 p-0 rounded-xl sm:hidden"
-                    aria-label="Abrir filtros"
-                  >
+                  <Button variant="outline" className="h-11 h-9  w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
                     <SlidersHorizontal className="h-4 w-4" />
                   </Button>
                 </SheetTrigger>

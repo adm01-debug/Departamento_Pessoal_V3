@@ -31,9 +31,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
     <header
       role="banner"
       className={cn(
-        'flex items-center justify-between h-14 px-4 lg:px-6',
-        'border-b border-border bg-background/80 backdrop-blur-xl',
-        className
+'flex items-center justify-between h-14 px-4 lg:px-6', 'border-b border-border bg-background/80 backdrop-blur-xl',         className
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-4">

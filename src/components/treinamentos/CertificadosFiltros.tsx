@@ -117,8 +117,7 @@ export function CertificadosFiltros({
             onClick={onLimpar}
             aria-label="Limpar filtros"
             className={cn(
-              'col-span-2 h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors @[560px]:col-span-1 @[940px]:w-auto @[940px]:shrink-0',
-              filtroAtivo
+'col-span-2 h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors @[560px]:col-span-1 @[940px]:w-auto @[940px]:shrink-0',               filtroAtivo
                 ? 'border-primary/60 bg-primary/10 text-primary shadow-[0_0_14px_hsl(var(--primary)/0.16)] hover:bg-primary/15 hover:text-primary'
                 : 'border-border bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'
             )}

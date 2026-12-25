@@ -314,8 +314,7 @@ function LinhaMetadado({ icone: Icone, rotulo, valor, mono = false }: LinhaMetad
       <dt className="shrink-0 text-caption text-muted-foreground">{rotulo}</dt>
       <dd
         className={cn(
-          'ml-auto min-w-0 text-right text-[11px] break-words text-foreground/90',
-          mono && 'rounded border border-border bg-muted/30 px-1.5 font-mono text-[10px]'
+'ml-auto min-w-0 text-right text-[11px] break-words text-foreground/90', mono &&'rounded border border-border bg-muted/30 px-1.5 font-mono text-[10px]'
         )}
         title={valor}
       >

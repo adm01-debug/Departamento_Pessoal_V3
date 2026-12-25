@@ -203,7 +203,7 @@ describe('ações secundárias dos cards de Ponto — contrato de código', () =
       // h-8 = 32px (E075: a altura vem do `size="sm"` do Button), rounded-lg = 8px,
       // px-2 = 8px, gap-1 = 4px, 10px, font-body.
       expect(classes(botao.className)).toEqual(
-        expect.arrayContaining(['h-8', 'shrink-0', 'gap-1', 'rounded-lg', 'px-2', 'font-body', 'text-[10px]'])
+        expect.arrayContaining(['h-8','shrink-0','gap-1','rounded-lg','px-2','font-body','text-[10px]'])
       );
       // O peso vem da base do `Button` — continua `font-medium`.
       expect(classes(botao.className)).toContain('font-medium');
