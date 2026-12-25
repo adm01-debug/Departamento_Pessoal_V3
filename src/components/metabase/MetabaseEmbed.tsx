@@ -183,8 +183,22 @@ function RechartsFallback({
                 iconSize={8}
                 formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
               />
-              <Line type="monotone" dataKey="bruto" stroke="hsl(var(--chart-1))" strokeWidth={2} dot={{ r: 4 }} name="Bruto" />
-              <Line type="monotone" dataKey="liquido" stroke="hsl(var(--chart-2))" strokeWidth={2} dot={{ r: 4 }} name="Líquido" />
+              <Line
+                type="monotone"
+                dataKey="bruto"
+                stroke="hsl(var(--chart-1))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Bruto"
+              />
+              <Line
+                type="monotone"
+                dataKey="liquido"
+                stroke="hsl(var(--chart-2))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Líquido"
+              />
             </LineChart>
           </ResponsiveContainer>
         );
