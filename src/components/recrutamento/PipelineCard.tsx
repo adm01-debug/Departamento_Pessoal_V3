@@ -51,7 +51,7 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     <span
       aria-hidden
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full border border-border/40 font-semibold tracking-tight',
+        'flex shrink-0 items-center justify-center rounded-full border border-border font-semibold tracking-tight',
         className
       )}
     >
@@ -112,7 +112,7 @@ function MenuAcoes({
           variant="ghost"
           size="icon"
           aria-label={`Mais ações de ${nome}`}
-          className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
+          className="w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
         >
           <MoreVertical className="h-4 w-4" />
         </Button>
@@ -189,7 +189,7 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
   return (
     <Card
       className={cn(
-        'group cursor-grab space-y-2 rounded-xl border border-border/50 bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
+        'group cursor-grab space-y-2 rounded-xl border border-border bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
         tom.bordaHover,
         dragging && 'rotate-1 border-primary/40 shadow-lg ring-2 ring-primary/30'
       )}
@@ -216,10 +216,10 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
         >
           {status.label}
         </span>
-        <span className="inline-flex h-[18px] max-w-full items-center gap-1 rounded-full border border-border/50 bg-muted/40 px-1.5 text-[9.5px] font-medium leading-none text-muted-foreground">
+        <span className="inline-flex h-[18px] max-w-full items-center gap-1 rounded-full border border-border bg-muted/40 px-1.5 text-[9.5px] font-medium leading-none text-muted-foreground">
           <span className="truncate">{cand.candidato?.origem || 'Direto'}</span>
         </span>
-        <span className="inline-flex h-[18px] items-center gap-1 rounded-full border border-border/50 bg-muted/40 px-1.5 text-[9.5px] leading-none text-muted-foreground">
+        <span className="inline-flex h-[18px] items-center gap-1 rounded-full border border-border bg-muted/40 px-1.5 text-[9.5px] leading-none text-muted-foreground">
           <CalendarDays className="h-2.5 w-2.5 shrink-0" aria-hidden />
           {formatarDataCurta(cand.created_at)}
         </span>
@@ -246,14 +246,14 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
           {habilidades.slice(0, 3).map((habilidade) => (
             <span
               key={habilidade}
-              className="max-w-full truncate rounded-md border border-border/50 bg-muted/40 px-1.5 py-0.5 text-[9.5px] font-medium leading-tight text-muted-foreground"
+              className="max-w-full truncate rounded-md border border-border bg-muted/40 px-1.5 py-0.5 text-[9.5px] font-medium leading-tight text-muted-foreground"
               title={habilidade}
             >
               {habilidade}
             </span>
           ))}
           {habilidades.length > 3 && (
-            <span className="rounded-md border border-border/50 bg-muted/40 px-1.5 py-0.5 text-[9.5px] font-medium leading-tight text-muted-foreground">
+            <span className="rounded-md border border-border bg-muted/40 px-1.5 py-0.5 text-[9.5px] font-medium leading-tight text-muted-foreground">
               +{habilidades.length - 3}
             </span>
           )}
@@ -261,7 +261,7 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
       )}
 
       {/* BLOCO CONTEXTUAL DA ETAPA — rótulo + próxima ação + detalhe */}
-      <div data-pipeline-contexto className="rounded-lg border border-border/40 bg-muted/20 px-2 py-1.5">
+      <div data-pipeline-contexto className="rounded-lg border border-border bg-muted/20 px-2 py-1.5">
         <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">
           {ROTULO_CONTEXTO[etapa.id]}
         </p>
@@ -276,12 +276,12 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
       </div>
 
       {/* RODAPÉ — responsável do processo + prazo da próxima etapa */}
-      <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-1.5">
+      <div className="flex items-center justify-between gap-2 border-t border-border pt-1.5">
         <span className="flex min-w-0 items-center gap-1.5">
           {entrevistador ? (
             <AvatarIniciais nome={entrevistador} className={cn('h-5 w-5 text-[8.5px]', tom.veu)} />
           ) : (
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border/40 bg-muted/60 text-muted-foreground/70">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-muted/60 text-muted-foreground/70">
               <UserRound className="h-3 w-3" aria-hidden />
             </span>
           )}

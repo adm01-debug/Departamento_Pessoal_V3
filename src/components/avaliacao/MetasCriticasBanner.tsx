@@ -53,7 +53,7 @@ export function MetasCriticasBanner({ criticas, indice = 0, onVerCriticas }: Met
     >
       {/* Esquerda — resumo */}
       <div className="flex min-w-0 items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-destructive-vivid/15 text-destructive-vivid">
+        <span className="flex w-9 shrink-0 items-center justify-center rounded-lg bg-destructive-vivid/15 text-destructive-vivid">
           <AlertTriangle className="h-4.5 w-4.5" />
         </span>
         <div className="min-w-0">

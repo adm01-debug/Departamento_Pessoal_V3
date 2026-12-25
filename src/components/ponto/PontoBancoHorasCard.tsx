@@ -99,7 +99,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
 
   return (
     <motion.div custom={7} variants={cardVariants} initial="hidden" animate="visible" className="h-full">
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3.5 flex flex-1 flex-col @container">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
@@ -136,7 +136,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                   ~205px no card largo de 1920px), não pela largura do card —
                   assim o número cresce até 35px reais onde há espaço e nunca
                   encosta nas bordas onde não há. */}
-              <div className="@container flex w-[34%] min-w-0 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-border/60 bg-background/60 px-2 py-3 @[25rem]:w-[36%] lg:py-4">
+              <div className="@container flex w-[34%] min-w-0 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-background/60 px-2 py-3 @[25rem]:w-[36%] lg:py-4">
                 <p
                   className={cn(
                     // O saldo nunca quebra nem trunca — é o dado principal.

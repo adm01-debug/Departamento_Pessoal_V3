@@ -50,7 +50,7 @@ export function TreinamentosTabsList({ value, onValueChange }: TreinamentosTabsL
   return (
     <TabsList
       data-treinamentos-tablist
-      className="mb-4 grid h-auto w-full grid-cols-2 items-stretch justify-start gap-0 rounded-none border-b border-border/30 bg-transparent p-0 text-muted-foreground sm:grid-cols-3 xl:grid-cols-6"
+      className="mb-4 grid h-auto w-full grid-cols-2 items-stretch justify-start gap-0 rounded-none border-b border-border bg-transparent p-0 text-muted-foreground sm:grid-cols-3 xl:grid-cols-6"
     >
       {ABAS_TREINAMENTOS.map(({ value: aba, label, Icon }) => (
         <TabsTrigger key={aba} value={aba} className={ABA_CLASS}>

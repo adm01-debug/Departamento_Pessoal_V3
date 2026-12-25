@@ -71,7 +71,7 @@ function FiltroSelect({
 }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className={`h-10 rounded-lg border-border/40 bg-card px-3 ${className ?? ''}`}>
+      <SelectTrigger className={`h-10 rounded-lg border-border bg-card px-3 ${className ?? ''}`}>
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left [&>span:last-child]:w-full [&>span:last-child]:truncate">
           <span className="text-[10px] uppercase leading-none tracking-wide text-muted-foreground">{label}</span>
           <SelectValue />
@@ -132,7 +132,7 @@ export function DesligamentoFilters({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Buscar por colaborador, cargo, departamento..."
             aria-label="Buscar desligamentos"
-            className="h-10 rounded-lg border-border/40 bg-card pl-9"
+            className="h-10 rounded-lg border-border bg-card pl-9"
           />
         </motion.div>
 
@@ -198,7 +198,7 @@ export function DesligamentoFilters({
               variant="outline"
               size="sm"
               onClick={() => setMaisFiltros((v) => !v)}
-              className="h-10 w-[168px] shrink-0 gap-2 rounded-lg border-border/40 bg-card font-body"
+              className="h-10 w-[168px] shrink-0 gap-2 rounded-lg border-border bg-card font-body"
               aria-expanded={maisFiltros}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -214,7 +214,7 @@ export function DesligamentoFilters({
           animate={{ opacity: 1, height: 'auto' }}
           className="overflow-hidden"
         >
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/30 bg-muted/20 p-2.5">
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/20 p-2.5">
             <FiltroSelect
               label="Período"
               value={periodoFilter}

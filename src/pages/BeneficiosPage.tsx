@@ -142,7 +142,7 @@ export default function BeneficiosPage() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated bg-card"
+                className="rounded-2xl border border-border overflow-hidden shadow-elevated bg-card"
               >
                 <Table>
                   <TableHeader>
@@ -267,7 +267,7 @@ export default function BeneficiosPage() {
           </TabsContent>
 
           <TabsContent value="auditoria" className="space-y-6">
-            <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+            <Card className="border rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
                 <CardTitle className="text-sm font-display flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -276,7 +276,7 @@ export default function BeneficiosPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-[10px] h-7 gap-1"
+                    className="text-[10px]  gap-1"
                     onClick={() => navigate('/auditoria')}
                   >
                     Auditoria Global <ArrowRight className="h-3 w-3" />

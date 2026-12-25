@@ -351,7 +351,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
         </DialogHeader>
 
         <div className="space-y-4 py-4">
-          <Card className="border border-border/30 shadow-none bg-muted/10">
+          <Card className="border shadow-none bg-muted/10">
             <CardContent className="p-4 space-y-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
                 <Settings2 className="h-4 w-4" />
@@ -463,7 +463,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
           <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
             <Button
               onClick={() => handleGenerate('240')}
-              className="rounded-xl gap-2 h-12 shadow-lg bg-gradient-to-r from-primary to-primary-glow"
+              className="rounded-xl gap-2  shadow-lg bg-gradient-to-r from-primary to-primary-glow"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
@@ -475,7 +475,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             <Button
               onClick={() => handleGenerate('400')}
               variant="outline"
-              className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
+              className="rounded-xl gap-2  border-primary/30 hover:bg-primary/5"
               data-testid="gerar-cnab-400"
               title={
                 pagamentoViaEdge
@@ -495,7 +495,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             <Button
               onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
               variant="outline"
-              className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
+              className="rounded-xl gap-2  border-primary/30 hover:bg-primary/5"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
               {loading ? (

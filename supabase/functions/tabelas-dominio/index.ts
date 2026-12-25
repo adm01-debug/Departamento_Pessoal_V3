@@ -105,13 +105,13 @@ serve(async (req) => {
 
   try {
     // Endpoint público — throttle por IP (tabelas de domínio são estáticas;
-    // 120/min por IP é folgado para uso legítimo e barre scraping agressivo).
+    // uma sessão faz ~100/min e o escritório inteiro sai por um IP só).
     const rlAdmin = createClient(supabaseUrl, supabaseKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const rl = await checkRateLimit(rlAdmin as never, {
       key: `tabelas-dominio:${getClientIp(req)}`,
-      limit: 120,
+      limit: 1200,
       windowSec: 60,
     });
     if (!rl.allowed) return rateLimitResponse(rl, req);
