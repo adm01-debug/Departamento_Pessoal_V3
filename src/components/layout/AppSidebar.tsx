@@ -409,12 +409,7 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
       />
       {!collapsed && (
         <>
-          <span
-            className={cn(
-              'text-control leading-snug truncate flex-1',
-              isActive ? 'font-medium' : 'font-normal'
-            )}
-          >
+          <span className={cn('text-control leading-snug truncate flex-1', isActive ? 'font-medium' : 'font-normal')}>
             {item.label}
           </span>
           {item.path === '/colaboradores' && <ColaboradoresCount />}

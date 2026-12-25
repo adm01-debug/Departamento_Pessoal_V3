@@ -649,8 +649,8 @@ export default function RecrutamentoPage() {
             </div>
 
             {activeTab === 'pipeline' && (
-              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
-                <div className="relative min-w-0 md:w-80">
+              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto 2xl:flex-row 2xl:items-center">
+                <div className="relative min-w-0 md:flex-1 2xl:w-80 2xl:flex-none">
                   <Search
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                     aria-hidden
@@ -661,7 +661,7 @@ export default function RecrutamentoPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar candidatos por nome, vaga, habilidade..."
                     aria-label="Buscar candidatos"
-                    className="h-10 rounded-xl pl-9 pr-20 text-xs"
+                    className="h-9 rounded-xl pl-9 pr-20 text-xs"
                   />
                   {busca ? (
                     <button
@@ -678,7 +678,7 @@ export default function RecrutamentoPage() {
                   </kbd>
                 </div>
 
-                <div className="flex items-center gap-2 md:w-64">
+                <div className="flex items-center gap-2 md:w-auto 2xl:w-auto">
                   <Filter className="h-4 w-4 text-muted-foreground" aria-hidden />
                   <Select value={selectedVagaId} onValueChange={setSelectedVagaId}>
                     <SelectTrigger aria-label="Filtrar por vaga" className="rounded-xl">
