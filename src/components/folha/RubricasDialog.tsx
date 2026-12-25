@@ -332,7 +332,7 @@ export function RubricasDialog() {
               ) : (
                 rubricas?.map((rubrica) => (
                   <TableRow key={rubrica.id} className="hover:bg-muted/30 transition-colors group">
-                    <TableCell className="font-mono font-bold text-primary">{rubrica.codigo}</TableCell>
+                    <TableCell className="font-mono font-semibold text-primary">{rubrica.codigo}</TableCell>
                     <TableCell className="font-medium font-body">{rubrica.descricao}</TableCell>
                     <TableCell>
                       <Badge

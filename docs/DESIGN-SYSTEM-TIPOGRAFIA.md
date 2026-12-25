@@ -11,30 +11,42 @@ técnica** (JetBrains Mono), carregadas em `index.html` (Google Fonts, com
 `preconnect` + `preload`) e declaradas em `src/index.css` e
 `tailwind.config.js`:
 
-| Papel              | Família               | Onde é aplicada                                                                                 | Token utilitário              |
-| ------------------ | --------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------- |
-| Títulos e display  | **Outfit**            | `h1`–`h6` (regra base), `.text-display*`, `.text-h1/h2/h3`, `.text-heading`, `.text-data`       | `font-body`*                  |
-| Conteúdo e números | **Plus Jakarta Sans** | `body` (regra base), controles, tabelas, valores, `.text-body*`, `.text-label`, `.text-numeric` | `font-display`* / `font-sans` |
-| Técnico (exceção)  | **JetBrains Mono**    | hashes, códigos, JSON, logs, protocolos, atalhos de teclado                                     | `font-mono`                   |
+| Papel              | Família               | Onde é aplicada                                                                                 | Token utilitário          |
+| ------------------ | --------------------- | ----------------------------------------------------------------------------------------------- | ------------------------- |
+| Títulos e display  | **Outfit**            | `h1`–`h6` (regra base), `.text-display*`, `.text-h1/h2/h3`, `.text-heading`, `.text-data`       | `font-display`            |
+| Conteúdo e números | **Plus Jakarta Sans** | `body` (regra base), controles, tabelas, valores, `.text-body*`, `.text-label`, `.text-numeric` | `font-body` / `font-sans` |
+| Técnico (exceção)  | **JetBrains Mono**    | hashes, códigos, JSON, logs, protocolos, atalhos de teclado                                     | `font-mono`               |
 
-\* Os nomes `font-display`/`font-body` são **históricos** e estão invertidos em
-relação ao papel visual: `font-display` renderiza Plus Jakarta Sans e
-`font-body` renderiza Outfit. **Não renomear**: são ~1.700 usos e o resultado
-renderizado é o aprovado nas telas. Use sempre os tokens semânticos abaixo para
-código novo.
+As três famílias vêm de **variáveis CSS** declaradas no `:root` de
+`src/index.css` e lidas pelo `tailwind.config.js`:
 
-Fallbacks: `sans-serif` (Outfit/Plus Jakarta) e `ui-monospace` (JetBrains Mono).
+| Papel     | Variável CSS       |
+| --------- | ------------------ |
+| Título    | `--font-titulo`    |
+| Interface | `--font-interface` |
+| Código    | `--font-codigo`    |
+
+Os nomes de classe (`font-display`, `font-body`, `font-sans`, `font-mono`) foram
+mantidos para não mexer em ~1.700 usos; desde a E046 cada um entrega a família
+do seu papel (antes `font-display` renderizava Plus Jakarta Sans e `font-body`
+renderizava Outfit). Nenhuma tela precisa ser alterada por causa disso.
+
+Fallbacks: `system-ui, sans-serif` (Outfit/Plus Jakarta) e `ui-monospace` (JetBrains Mono).
 Nenhuma outra família é permitida na interface.
 
 ## 2. Pesos permitidos
 
-| Peso | Uso                                            |
-| ---- | ---------------------------------------------- |
-| 300  | apenas textos de destaque muito grandes (raro) |
-| 400  | corpo, descrições                              |
-| 500  | títulos de card, rótulos, valores numéricos    |
-| 600  | títulos de página/seção, valores em destaque   |
-| 700  | reservado a contadores e ênfases pontuais      |
+| Peso | Uso                                          |
+| ---- | -------------------------------------------- |
+| 400  | corpo, descrições                            |
+| 500  | títulos de card, rótulos, valores numéricos  |
+| 600  | títulos de página/seção, valores em destaque |
+| 700  | reservado a contadores e ênfases pontuais    |
+
+O peso **300 não é carregado** (`index.html` pede 400–700): declará-lo só faz o
+navegador renderizar um falso negrito/leve por síntese. Em contexto técnico
+(`font-mono` com código/hash) use no máximo `font-semibold`; em número de
+interface use `.text-numeric`, nunca `font-mono`.
 
 ## 3. Escala tipográfica (tokens)
 
