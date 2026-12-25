@@ -11,7 +11,7 @@ const mockUpdate = vi.fn();
 const mockDelete = vi.fn();
 const mockEq = vi.fn();
 const mockOrder = vi.fn();
-const mockLimit = vi.fn();
+const mockRange = vi.fn();
 const mockMaybeSingle = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -30,10 +30,10 @@ describe('desligamentoService', () => {
     vi.clearAllMocks();
 
     // Chain setup for listar
-    mockSelect.mockReturnValue({ order: mockOrder });
-    mockOrder.mockReturnValue({ limit: mockLimit });
-    mockLimit.mockReturnValue({ eq: mockEq });
-    mockEq.mockResolvedValue({ data: [], error: null });
+    mockSelect.mockReturnValue({ eq: mockEq });
+    mockEq.mockReturnValue({ order: mockOrder });
+    mockOrder.mockReturnValue({ order: mockOrder, range: mockRange });
+    mockRange.mockResolvedValue({ data: [], error: null });
 
     // Chain for buscarPorId
     mockMaybeSingle.mockResolvedValue({ data: null, error: null });
@@ -43,36 +43,44 @@ describe('desligamentoService', () => {
     const EMPRESA_ID = 'empresa-test-123';
 
     it('should call select with colaborador join', () => {
-      mockEq.mockResolvedValue({ data: [], error: null });
+      mockRange.mockResolvedValue({ data: [], error: null });
       desligamentoService.listar({ filters: { empresa_id: EMPRESA_ID } });
       expect(mockSelect).toHaveBeenCalledWith(
-        '*, colaborador:colaboradores(nome_completo, cpf, cargo, departamento, data_admissao)',
-        { count: 'exact' }
+        '*, colaborador:colaboradores(nome_completo, cpf, cargo, departamento, data_admissao)'
       );
     });
 
-    it('should apply limit of 500', () => {
-      mockEq.mockResolvedValue({ data: [], error: null });
+    it('should order and read by page', () => {
+      mockRange.mockResolvedValue({ data: [], error: null });
       desligamentoService.listar({ filters: { empresa_id: EMPRESA_ID } });
       expect(mockOrder).toHaveBeenCalledWith('data_desligamento', { ascending: false });
-      expect(mockLimit).toHaveBeenCalledWith(500);
+      expect(mockRange).toHaveBeenCalledWith(0, 999);
     });
 
     it('should filter by empresaId when provided', async () => {
-      mockEq.mockResolvedValue({ data: [{ id: '1' }], count: 1, error: null });
+      mockRange.mockResolvedValue({ data: [{ id: '1' }], count: 1, error: null });
       const result = await desligamentoService.listar({ filters: { empresa_id: 'empresa-123' } });
       expect(mockEq).toHaveBeenCalledWith('empresa_id', 'empresa-123');
       expect(result.data).toEqual([{ id: '1' }]);
     });
 
+    it('lê a página seguinte quando a primeira volta cheia', async () => {
+      const cheia = Array.from({ length: 1000 }, (_, i) => ({ id: `d${i}` }));
+      mockRange.mockResolvedValueOnce({ data: cheia, error: null });
+      mockRange.mockResolvedValueOnce({ data: [{ id: 'ultimo' }], error: null });
+      const result = await desligamentoService.listar({ filters: { empresa_id: EMPRESA_ID } });
+      expect(result.total).toBe(1001);
+      expect(mockRange).toHaveBeenLastCalledWith(1000, 1999);
+    });
+
     it('should return empty array when data is null', async () => {
-      mockEq.mockResolvedValue({ data: null, error: null });
+      mockRange.mockResolvedValue({ data: null, error: null });
       const result = await desligamentoService.listar({ filters: { empresa_id: EMPRESA_ID } });
       expect(result.data).toEqual([]);
     });
 
     it('should throw on error', async () => {
-      mockEq.mockResolvedValue({ data: null, error: new Error('DB error') });
+      mockRange.mockResolvedValue({ data: null, error: new Error('DB error') });
       await expect(desligamentoService.listar({ filters: { empresa_id: EMPRESA_ID } })).rejects.toThrow('DB error');
     });
 
