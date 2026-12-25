@@ -78,28 +78,29 @@ export function Breadcrumbs({ className }: { className?: string }) {
 
   if (segments.length <= 1) return null;
 
-  const crumbs = segments.map((seg, i) => {
-    const path = '/' + segments.slice(0, i + 1).join('/');
-    const isLast = i === segments.length - 1;
-    // Detecção de identificadores para breadcrumbs legíveis.
-    // Além de UUID/numérico, tratamos como "Detalhes" qualquer segmento
-    // desconhecido que seja filho de uma rota conhecida (ex.: /colaboradores/col-1),
-    // pois nesses casos o segmento é sempre um ID opaco e nunca um rótulo.
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(seg);
-    const isNumericId = /^\d+$/.test(seg);
-    const parentIsKnownRoute = i > 0 && !!routeLabels[segments[i - 1]];
-    const isOpaqueChildId = parentIsKnownRoute && !routeLabels[seg];
+  const crumbs = segments
+    .map((seg, i) => {
+      const path = '/' + segments.slice(0, i + 1).join('/');
+      const isLast = i === segments.length - 1;
+      // Detecção de identificadores para breadcrumbs legíveis.
+      // Além de UUID/numérico, tratamos como "Detalhes" qualquer segmento
+      // desconhecido que seja filho de uma rota conhecida (ex.: /colaboradores/col-1),
+      // pois nesses casos o segmento é sempre um ID opaco e nunca um rótulo.
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(seg);
+      const isNumericId = /^\d+$/.test(seg);
+      const parentIsKnownRoute = i > 0 && !!routeLabels[segments[i - 1]];
+      const isOpaqueChildId = parentIsKnownRoute && !routeLabels[seg];
 
-    let label: string;
-    if (isUuid || isNumericId || isOpaqueChildId) {
-      label = 'Detalhes';
-    } else {
-      label = routeLabels[seg] || seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ');
-    }
+      let label: string;
+      if (isUuid || isNumericId || isOpaqueChildId) {
+        label = 'Detalhes';
+      } else {
+        label = routeLabels[seg] || seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ');
+      }
 
-
-    return { path, label, isLast };
-  }).filter(c => c.label);
+      return { path, label, isLast };
+    })
+    .filter((c) => c.label);
 
   return (
     <motion.nav
@@ -109,11 +110,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
       className={cn('flex items-center gap-1 text-caption font-body', className)}
       aria-label="Breadcrumb"
     >
-      <Link
-        to="/dashboard"
-        className="text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="Home"
-      >
+      <Link to="/dashboard" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Home">
         <Home className="h-3.5 w-3.5" />
       </Link>
 
@@ -123,10 +120,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
           {crumb.isLast ? (
             <span className="text-foreground font-medium">{crumb.label}</span>
           ) : (
-            <Link
-              to={crumb.path}
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
+            <Link to={crumb.path} className="text-muted-foreground hover:text-foreground transition-colors">
               {crumb.label}
             </Link>
           )}

@@ -1182,7 +1182,7 @@ export default function AvaliacaoPage() {
                 <AnimatedTabsList
                   value={tab}
                   onValueChange={setTab}
-                  containerClassName="h-11 w-full rounded-xl border border-border/30 bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible"
+                  containerClassName="h-11 w-full rounded-xl border border-border bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible"
                   highlightClassName="rounded-lg bg-background shadow-xs"
                   listClassName="flex h-full w-full items-center justify-start gap-1 text-muted-foreground lg:grid lg:grid-cols-7"
                 >

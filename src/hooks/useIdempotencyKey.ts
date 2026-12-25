@@ -25,9 +25,10 @@ export function useIdempotencyKey() {
   const key = useCallback((intent: string): string => {
     const existing = map.current.get(intent);
     if (existing) return existing;
-    const fresh = typeof crypto !== 'undefined' && 'randomUUID' in crypto
-      ? crypto.randomUUID()
-      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    const fresh =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
     // Normaliza para o formato aceito pelo helper server-side (16..128 alfanuméricos)
     const normalized = fresh.replace(/-/g, '').slice(0, 32);
     map.current.set(intent, normalized);

@@ -327,7 +327,7 @@ describe('CardPesquisa — cor da pílula de status', () => {
 
     expect(temClasse(pilula, 'bg-muted/40')).toBe(false);
     expect(temClasse(pilula, 'text-muted-foreground')).toBe(false);
-    expect(temClasse(pilula, 'border-border/60')).toBe(false);
+    expect(temClasse(pilula, 'border-border')).toBe(false);
   });
 
   it('a bolinha do "Encerrada" acompanha o texto (`bg-info`)', () => {

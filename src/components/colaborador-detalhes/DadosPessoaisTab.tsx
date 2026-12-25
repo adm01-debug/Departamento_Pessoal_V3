@@ -54,7 +54,7 @@ export function DadosPessoaisTab({ colaborador }: { colaborador: Colaborador | n
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-display flex items-center gap-2">
             <IdCard className="h-4 w-4 text-primary" /> Identificação Pessoal
@@ -76,7 +76,7 @@ export function DadosPessoaisTab({ colaborador }: { colaborador: Colaborador | n
         </CardContent>
       </Card>
 
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-display flex items-center gap-2">
             <MapPin className="h-4 w-4 text-info" /> Contato e Endereço

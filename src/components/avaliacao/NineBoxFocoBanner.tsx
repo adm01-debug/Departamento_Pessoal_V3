@@ -88,7 +88,7 @@ export function NineBoxFocoBanner({
       className="flex flex-col gap-3 rounded-xl border border-destructive-vivid/30 bg-destructive-vivid/10 px-4 py-3 shadow-[0_0_18px_-12px_hsl(var(--destructive-vivid))] lg:flex-row lg:items-center lg:gap-5"
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-destructive-vivid/15 text-destructive-vivid">
+        <span className="flex w-9 shrink-0 items-center justify-center rounded-full bg-destructive-vivid/15 text-destructive-vivid">
           <AlertTriangle className="h-4.5 w-4.5" />
         </span>
         <div className="min-w-0">

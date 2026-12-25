@@ -62,7 +62,7 @@ export function CentralAjustesPaginacao({
   const quantidade = selecionadas.length;
 
   return (
-    <Card className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-border/60 bg-card px-3 py-1.5">
+    <Card className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border bg-card px-3 py-1.5">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         {quantidade > 0 && (
           <>
@@ -93,7 +93,7 @@ export function CentralAjustesPaginacao({
             >
               Rejeitar em lote
             </MutationButton>
-            <Button size="sm" variant="ghost" className="h-[26px] px-2 text-[10.5px]" onClick={onLimparSelecao}>
+            <Button size="sm" variant="ghost" className="px-2 text-[10.5px]" onClick={onLimparSelecao}>
               Limpar
             </Button>
           </>

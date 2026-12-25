@@ -62,7 +62,7 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
       {simulacoes.map((s) => {
         const resumo = resumoSimulacao(s.resultado);
         return (
-          <li key={s.id} className="flex items-center justify-between gap-4 rounded-xl border border-border/40 p-3">
+          <li key={s.id} className="flex items-center justify-between gap-4 rounded-xl border border-border p-3">
             <div className="min-w-0">
               <p className="font-semibold truncate">{s.titulo}</p>
               <p className="text-xs text-muted-foreground">{formatDateTime(s.created_at)}</p>

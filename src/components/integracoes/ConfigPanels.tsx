@@ -132,7 +132,7 @@ export function CnabConfigPanel() {
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex-1 flex flex-col overflow-hidden">
-      <div className="px-6 border-b border-border/20 bg-muted/20">
+      <div className="px-6 border-b border-border bg-muted/20">
         <TabsList className="h-12 bg-transparent gap-4">
           <TabsTrigger
             value="remessas"
@@ -355,7 +355,7 @@ export function WebhookConfigPanel() {
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex-1 flex flex-col overflow-hidden">
-      <div className="px-6 border-b border-border/20 bg-muted/20">
+      <div className="px-6 border-b border-border bg-muted/20">
         <TabsList className="h-12 bg-transparent gap-4">
           <TabsTrigger
             value="webhooks"
@@ -455,7 +455,7 @@ export function WebhookConfigPanel() {
                 </div>
               ) : (
                 webhooks.map((w) => (
-                  <Card key={w.id} className="border-border/30 overflow-hidden group">
+                  <Card key={w.id} className="overflow-hidden group">
                     <CardContent className="p-4 flex items-center justify-between">
                       <div className="flex items-center gap-4">
                         <div className="p-2 bg-primary/10 rounded-xl">

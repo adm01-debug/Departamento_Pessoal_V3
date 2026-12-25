@@ -151,10 +151,10 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
 
   return (
     <div className="space-y-6">
-      <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
+      <Card className="shadow-xs rounded-2xl overflow-hidden">
         <CardContent className="p-0">
-          <div className="flex flex-col md:flex-row items-stretch border-b border-border/40">
-            <div className="flex-1 p-4 border-b md:border-b-0 md:border-r border-border/40 bg-muted/10">
+          <div className="flex flex-col md:flex-row items-stretch border-b border-border">
+            <div className="flex-1 p-4 border-b md:border-b-0 md:border-r border-border bg-muted/10">
               <div className="space-y-3">
                 <Label
                   htmlFor="ger-periodos-colaborador"
@@ -168,13 +168,13 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                     <Input
                       id="ger-periodos-colaborador"
                       placeholder="Buscar por nome ou CPF..."
-                      className="pl-9 rounded-xl bg-background border-border/40 focus:ring-primary/20"
+                      className="pl-9 rounded-xl bg-background border-border focus:ring-primary/20"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
                   </div>
                   <Select value={selectedColabId} onValueChange={setSelectedColabId}>
-                    <SelectTrigger className="w-[200px] rounded-xl border-border/40">
+                    <SelectTrigger className="w-[200px] rounded-xl border-border">
                       <SelectValue placeholder="Selecionar..." />
                     </SelectTrigger>
                     <SelectContent className="max-h-[300px]">
@@ -207,7 +207,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
         </CardContent>
       </Card>
 
-      <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
+      <Card className="shadow-xs rounded-2xl overflow-hidden">
         <CardHeader className="bg-muted/30 pb-4 flex flex-row items-center justify-between">
           <CardTitle className="text-lg font-display flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
@@ -217,7 +217,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
         <CardContent className="p-0">
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent border-border/40">
+              <TableRow className="hover:bg-transparent border-border">
                 <TableHead className="font-display">Período</TableHead>
                 <TableHead className="font-display">Início</TableHead>
                 <TableHead className="font-display">Fim</TableHead>
@@ -247,7 +247,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                 </TableRow>
               ) : (
                 periodos.map((p) => (
-                  <TableRow key={p.id} className="hover:bg-muted/20 border-border/40 transition-colors group">
+                  <TableRow key={p.id} className="hover:bg-muted/20 border-border transition-colors group">
                     <TableCell className="font-body font-medium">
                       <div className="flex flex-col">
                         <span className="text-sm font-bold">#{p.numero_periodo}</span>
