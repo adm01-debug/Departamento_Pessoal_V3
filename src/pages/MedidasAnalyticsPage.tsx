@@ -510,7 +510,12 @@ export default function MedidasAnalyticsPage() {
                       <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
                       <YAxis type="category" dataKey="setor" width={120} tick={EIXO_GRAFICO} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
-                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} />
+                      <Bar
+                        dataKey="total"
+                        name="Aplicadas"
+                        fill="hsl(var(--destructive-vivid))"
+                        radius={[0, 4, 4, 0]}
+                      />
                       <Bar
                         dataKey="reincidentes"
                         name="Reincidentes"
@@ -541,7 +546,7 @@ export default function MedidasAnalyticsPage() {
                       <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
                       <YAxis type="category" dataKey="gestor_nome" width={120} tick={EIXO_GRAFICO} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
-                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                       <Bar
                         dataKey="reincidentes"
                         name="Reincidentes"

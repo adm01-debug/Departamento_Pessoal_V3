@@ -35,14 +35,14 @@ function getScoreColor(score: number) {
       ring: 'hsl(var(--success))',
     };
   if (score >= 70)
-    return { label: 'Bom', color: 'text-primary', bg: 'from-primary/20 to-primary/5', ring: 'hsl(var(--primary))' };
+    return { label: 'Bom', color: 'text-primary', bg: 'from-primary/20 to-primary/5', ring: 'hsl(var(--chart-1))' };
   if (score >= 50)
     return { label: 'Atenção', color: 'text-warning', bg: 'from-warning/20 to-warning/5', ring: 'hsl(var(--warning))' };
   return {
     label: 'Crítico',
     color: 'text-destructive',
     bg: 'from-destructive/20 to-destructive/5',
-    ring: 'hsl(var(--destructive))',
+    ring: 'hsl(var(--destructive-vivid))',
   };
 }
 
@@ -208,6 +208,8 @@ export function WorkforceHealthScore({
         {/* Metric breakdown — coluna única no modo compacto: a grade de 2
             colunas dividia a largura já estreita da coluna de detalhes
             pela metade, cortando rótulos como "Absenteísmo" em "A...". */}
+
+
 
         <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
           {metrics.map((m, i) => (
