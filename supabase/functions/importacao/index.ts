@@ -3,7 +3,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
-import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
@@ -169,7 +169,7 @@ serve(async (req: Request): Promise<Response> => {
 
     // 4) Tenant scope — obrigatório para tabelas multi-tenant
     if (TENANT_SCOPED_TABLES.has(tabela) && !empresaId && action !== 'template') {
-      return createErrorResponse('empresaId é obrigatório para esta tabela', 400, 'EMPRESA_REQUIRED');
+      return createFieldErrorResponse('empresaId', 'empresaId é obrigatório para esta tabela', req);
     }
     if (empresaId) {
       // Importar grava em massa em tabelas de colaboradores, folha e
@@ -204,7 +204,7 @@ serve(async (req: Request): Promise<Response> => {
     } else if (dados) {
       rows = Array.isArray(dados) ? dados as Record<string, unknown>[] : [dados as Record<string, unknown>];
     } else {
-      return createErrorResponse('Forneça csvContent (csv) ou dados (json)', 400, 'MISSING_PAYLOAD');
+      return createFieldErrorResponse('dados', 'Forneça csvContent (csv) ou dados (json)', req);
     }
 
     if (action === 'validar') {

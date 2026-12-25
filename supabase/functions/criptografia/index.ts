@@ -115,7 +115,13 @@ serve(async (req: Request): Promise<Response> => {
     if (raw.length > MAX_PAYLOAD_BYTES) {
       return createErrorResponse('Payload excede 128KB', 413, 'PAYLOAD_TOO_LARGE', undefined, req);
     }
-    const parsed = BodySchema.safeParse(JSON.parse(raw || '{}'));
+    let corpo: unknown;
+    try {
+      corpo = JSON.parse(raw || '{}');
+    } catch {
+      return createErrorResponse('JSON inválido', 400, 'INVALID_JSON', undefined, req);
+    }
+    const parsed = BodySchema.safeParse(corpo);
     if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const body = parsed.data;
 

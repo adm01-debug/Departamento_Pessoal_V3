@@ -12,6 +12,7 @@ import { z } from 'npm:zod@3.23.8';
 import { assinarXmlSandboxNaoHomologado } from './utils/signer.ts';
 import {
   createErrorResponse,
+  createValidationErrorResponse,
   enforceOrigin,
   getCorsHeaders,
   handlePreflight,
@@ -95,7 +96,7 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) return createErrorResponse('Payload inválido', 422, 'VALIDATION_ERROR', undefined, req);
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { empresaId, eventoId, claimToken } = parsed.data;
 
     const supabase = createClient(supabaseUrl, serviceKey, {

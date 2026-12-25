@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.1';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
+import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { safeFetch, safeGet } from '../_shared/safe-fetch.ts';
 import { cpfDoSub, type GovbrLookups, resolverLogin, validarVinculo } from './govbrIdentity.ts';
 import { validarIdTokenGovBr, type JwkRsa } from './idToken.ts';
@@ -81,9 +81,7 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json(req, { success: false, error: 'Payload inválido' }, 422);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const body = parsed.data;
 
     // JWT é OPCIONAL: o botão "Entrar com gov.br" na tela de login chama
