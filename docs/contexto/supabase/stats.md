@@ -6,32 +6,32 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 177.4 MB |
-| schema public | 93.3 MB |
+| tamanho | 177.8 MB |
+| schema public | 93.4 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.audit_log_unified | ~57.4k | 49.6 MB | 32.4 MB | 16.9 MB | ~50 | ~40 | ~350 | 2026-12-22 |
+| public.audit_log_unified | ~57.4k | 49.7 MB | 32.4 MB | 16.9 MB | ~50 | ~40 | ~350 | 2026-12-22 |
 | public.pii_access_logs | ~9.5k | 5.0 MB | 2.4 MB | 2.5 MB | 0 | ~20 | ~60 | 2026-12-25 |
-| public.query_telemetry | ~9.7k | 4.9 MB | 2.7 MB | 2.2 MB | 0 | ~1.4k | ~145.6k | 2026-12-25 |
+| public.query_telemetry | ~10.3k | 4.9 MB | 2.7 MB | 2.2 MB | 0 | ~1.4k | ~146.3k | 2026-12-25 |
 | public.login_attempts | ~6.5k | 3.4 MB | 752.0 KB | 2.6 MB | 0 | ~200 | ~40 | 2026-12-17 |
 | public.audit_log | ~1.6k | 2.3 MB | 1.3 MB | 752.0 KB | ~140 | ~50 | ~6.9k | 2026-12-17 |
-| public.rate_limits | ~5.5k | 1.9 MB | 824.0 KB | 1.0 MB | ~130 | ~1.4k | ~1.3M | 2026-12-25 |
+| public.rate_limits | ~5.7k | 1.9 MB | 800.0 KB | 1.1 MB | 4 | ~1.4k | ~1.3M | 2026-12-25 |
 | public.auditoria_logs | ~790 | 1.2 MB | 784.0 KB | 280.0 KB | ~20 | ~60 | ~20 |  |
 | public.sec_policy_regressions | ~5.4k | 1.2 MB | 832.0 KB | 344.0 KB | 0 | ~10 | ~20 |  |
 | public.cbo | ~2.7k | 872.0 KB | 672.0 KB | 160.0 KB | 0 | ~30 | ~21.6k | 2026-12-17 |
-| public.colaboradores | ~20 | 488.0 KB | 16.0 KB | 440.0 KB | 7 | ~67.5k | ~88.7k |  |
-| public.notificacoes | ~420 | 472.0 KB | 168.0 KB | 272.0 KB | ~40 | ~3k | ~24.2k |  |
-| public.candidaturas | ~20 | 456.0 KB | 80.0 KB | 80.0 KB | 5 | ~5k | ~11.2k | 2026-12-25 |
+| public.colaboradores | ~20 | 488.0 KB | 16.0 KB | 440.0 KB | 7 | ~67.7k | ~89.1k |  |
+| public.notificacoes | ~420 | 472.0 KB | 168.0 KB | 272.0 KB | ~40 | ~3k | ~24.3k |  |
+| public.candidaturas | ~20 | 456.0 KB | 80.0 KB | 80.0 KB | ~20 | ~5k | ~11.2k | 2026-12-25 |
 | public.cnae | ~1.3k | 448.0 KB | 280.0 KB | 128.0 KB | 0 | ~20 | ~10.7k | 2026-12-17 |
-| public.ferias | ~20 | 240.0 KB | 8.0 KB | 224.0 KB | ~20 | ~2.4k | ~29.9k |  |
+| public.ferias | ~20 | 240.0 KB | 8.0 KB | 224.0 KB | ~20 | ~2.4k | ~30k |  |
 | public.registros_ponto | ~120 | 224.0 KB | 48.0 KB | 144.0 KB | 0 | ~50 | ~3.1k |  |
 | public.batidas_ponto | 1 | 208.0 KB | 8.0 KB | 192.0 KB | 0 | ~3.4k | 0 |  |
 | public.desligamentos | 2 | 208.0 KB | 8.0 KB | 192.0 KB | 4 | ~5.1k | ~8.4k |  |
-| public.folhas_pagamento | 4 | 208.0 KB | 8.0 KB | 160.0 KB | ~30 | ~1.6k | ~10.7k | 2026-12-23 |
+| public.folhas_pagamento | 4 | 208.0 KB | 8.0 KB | 160.0 KB | ~30 | ~1.6k | ~10.8k | 2026-12-23 |
 | public.holerites | ~10 | 208.0 KB | 16.0 KB | 152.0 KB | 0 | ~410 | ~270 | 2026-12-18 |
 | public.dp_audit_log_2026_07 | ~60 | 200.0 KB | 16.0 KB | 152.0 KB | 2 | ~40 | 0 |  |
 | public.asos | 6 | 184.0 KB | 8.0 KB | 168.0 KB | 0 | ~160 | ~1.2k |  |
@@ -46,10 +46,10 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sst_extintores | 5 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~30 | 0 |  |
 | public.contrato_templates | 5 | 144.0 KB | 8.0 KB | 128.0 KB | 0 | ~80 | 0 |  |
 | public.medidas_disciplinares | 0 | 144.0 KB | 0 B | 136.0 KB | 0 | ~310 | 0 |  |
-| public.empresas | 2 | 136.0 KB | 8.0 KB | 88.0 KB | ~40 | ~55.4k | ~460 | 2026-12-21 |
+| public.empresas | 2 | 136.0 KB | 8.0 KB | 88.0 KB | ~40 | ~55.6k | ~460 | 2026-12-21 |
 | public.ferias_programacao | 0 | 136.0 KB | 0 B | 128.0 KB | 0 | ~290 | 0 |  |
 | public.dp_user_roles | 9 | 128.0 KB | 8.0 KB | 96.0 KB | ~20 | ~230 | ~140 | 2026-12-12 |
-| public.feedbacks_360_aprovacoes_gestor | 3 | 128.0 KB | 8.0 KB | 112.0 KB | 0 | ~560 | ~4k |  |
+| public.feedbacks_360_aprovacoes_gestor | 3 | 128.0 KB | 8.0 KB | 112.0 KB | 0 | ~570 | ~4k |  |
 | public.lancamentos_contabeis | 5 | 128.0 KB | 8.0 KB | 112.0 KB | 0 | ~140 | 0 |  |
 | public.onboarding_tarefas | ~30 | 128.0 KB | 16.0 KB | 80.0 KB | ~30 | ~40 | ~70 |  |
 | public.premiacoes_auditoria | ~10 | 128.0 KB | 16.0 KB | 80.0 KB | 3 | ~700 | ~10 |  |
@@ -73,7 +73,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.despesas | 8 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~250 | 2 |  |
 | public.epis_fichas | 1 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~130 | 0 |  |
 | public.exames_agendamentos | 6 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~20 | 2 |  |
-| public.feedbacks_360 | 7 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~590 | ~8.9k |  |
+| public.feedbacks_360 | 7 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~590 | ~9k |  |
 | public.feedbacks_360_operacoes | ~20 | 96.0 KB | 16.0 KB | 48.0 KB | 5 | ~40 | 0 |  |
 | public.folha_itens | ~10 | 96.0 KB | 8.0 KB | 80.0 KB | 7 | ~420 | ~760 |  |
 | public.onboarding_colaborador | 6 | 96.0 KB | 8.0 KB | 80.0 KB | ~40 | ~250 | ~60 |  |
@@ -91,7 +91,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.logs_sistema | ~20 | 88.0 KB | 8.0 KB | 40.0 KB | 1 | ~60 | ~20 | 2026-12-24 |
 | public.onboarding_template_tarefas | ~20 | 88.0 KB | 16.0 KB | 32.0 KB | 0 | ~40 | 0 | 2026-12-13 |
 | public.ponto_rep_funcionarios | 0 | 88.0 KB | 8.0 KB | 72.0 KB | ~10 | ~150 | 0 |  |
-| public.user_empresas | ~20 | 88.0 KB | 8.0 KB | 80.0 KB | ~40 | ~398.8k | ~380 |  |
+| public.user_empresas | ~20 | 88.0 KB | 8.0 KB | 80.0 KB | ~40 | ~400.4k | ~380 |  |
 | public.admissao_tokens | 1 | 80.0 KB | 8.0 KB | 64.0 KB | 3 | ~110 | 4 |  |
 | public.ciencia_rate_limits | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~40 | 0 |  |
 | public.contabilidade_mensagens | 5 | 80.0 KB | 8.0 KB | 64.0 KB | 1 | ~20 | 0 |  |
@@ -103,14 +103,14 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.epis_entregas | 8 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~140 | 0 |  |
 | public.faixas_inss | 8 | 80.0 KB | 8.0 KB | 32.0 KB | 0 | ~1.3k | 8 | 2026-12-17 |
 | public.inscricoes_cursos | 2 | 80.0 KB | 8.0 KB | 64.0 KB | 4 | ~140 | 0 |  |
-| public.login_lockouts | 8 | 80.0 KB | 8.0 KB | 32.0 KB | ~40 | ~4.4k | ~2.1k | 2026-12-25 |
-| public.metas_okrs | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~4.6k | 0 |  |
+| public.login_lockouts | 8 | 80.0 KB | 8.0 KB | 32.0 KB | 0 | ~4.4k | ~2.1k | 2026-12-25 |
+| public.metas_okrs | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~4.7k | 0 |  |
 | public.sst_extintores_inspecoes | 2 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~20 | 0 |  |
 | public.sst_regimento_assinaturas | 1 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~130 | 0 |  |
-| public.esocial_eventos | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~48.7k | 0 |  |
-| public.outbox_entregas | ~20 | 72.0 KB | 8.0 KB | 56.0 KB | ~40 | ~7.1k | ~50 |  |
+| public.esocial_eventos | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~48.9k | 0 |  |
+| public.outbox_entregas | ~20 | 72.0 KB | 8.0 KB | 56.0 KB | ~40 | ~7.2k | ~50 |  |
 | public.pix_lotes | 2 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | ~140 | ~110 |  |
-| public.backup_logs | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~550 | 0 |  |
+| public.backup_logs | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~560 | 0 |  |
 | public.beneficios | 8 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~150 | 2 |  |
 | public.cargos | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~1.2k | 2 |  |
 | public.clinicas_partners_servicos | 9 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~20 | 0 |  |
@@ -118,13 +118,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.dados_estrangeiro | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~140 | 0 |  |
 | public.dp_audit_config | 3 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~50 | 0 |  |
 | public.emprestimos_consignados | 7 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~140 | 0 |  |
-| public.faixas_irrf | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~1.1k | ~10 | 2026-12-17 |
+| public.faixas_irrf | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~1.2k | ~10 | 2026-12-17 |
 | public.feedbacks_360_consolidacoes | 4 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~560 | ~3.9k |  |
 | public.fila_notificacoes | 1 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~930 | 0 |  |
 | public.onboarding_templates | 4 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~50 | 0 |  |
-| public.pdi_plano_desenvolvimento | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~4.6k | 0 |  |
+| public.pdi_plano_desenvolvimento | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~4.7k | 0 |  |
 | public.periodos_aquisitivos | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | ~50 | ~210 | ~2.4k |  |
-| public.permissions | ~40 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~13.3k | 0 |  |
+| public.permissions | ~40 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~13.4k | 0 |  |
 | public.ponto_rep_dispositivos | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~1.2k | 0 |  |
 | public.ponto_rep_justificativas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~20 | 0 |  |
 | public.ponto_rep_lotes | 0 | 64.0 KB | 0 B | 40.0 KB | 0 | ~20 | 0 |  |
@@ -146,12 +146,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.dp_retention_policy | 2 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~120 | 0 |  |
 | public.evento_publicacao_falha | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 4 | ~40 | 1 |  |
 | public.faltas | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~2.5k | 0 |  |
-| public.security_alerts | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~24.4k | 0 |  |
+| public.security_alerts | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~24.5k | 0 |  |
 | public.times_brindes | 1 | 56.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | 0 |  |
 | public.training_images | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | 0 |  |
 | public.trilhas_cursos | 2 | 56.0 KB | 8.0 KB | 48.0 KB | 2 | 8 | 0 |  |
-| public.afdt_divergencias | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~260 | 0 |  |
-| public.candidatos | ~20 | 48.0 KB | 8.0 KB | 32.0 KB | 5 | ~111.4k | 0 |  |
+| public.afdt_divergencias | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~270 | 0 |  |
+| public.candidatos | ~20 | 48.0 KB | 8.0 KB | 32.0 KB | 5 | ~111.8k | 0 |  |
 | public.catalogo_cursos | 3 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~40 | 0 |  |
 | public.ciclos_avaliacao | 5 | 48.0 KB | 8.0 KB | 32.0 KB | ~40 | ~4.5k | 0 |  |
 | public.cid10 | 6 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | 0 |  |
@@ -173,7 +173,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.locais_trabalho | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~1.1k | 0 |  |
 | public.medidas_ciencia_tokens | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~30 | 0 |  |
 | public.medidas_disciplinares_integracao | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~220 | 0 |  |
-| public.metricas_processamento | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~44.5k | ~20.3k |  |
+| public.metricas_processamento | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~44.7k | ~20.3k |  |
 | public.notificacoes_admissao | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 2 | ~10 | 4 |  |
 | public.parametros_sistema | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~30 | ~970 | 0 |  |
 | public.password_reset_requests | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | 0 |  |
@@ -193,7 +193,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.treinamentos | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 4 | ~20 | 0 |  |
 | public.trilhas_aprendizado | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 2 | ~30 | 0 |  |
 | public.turnos | 7 | 48.0 KB | 8.0 KB | 32.0 KB | 9 | ~20 | 0 |  |
-| public.vagas | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~32.1k | 0 |  |
+| public.vagas | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~32.2k | 0 |  |
 | public.webhooks | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~30 | 1 |  |
 | public.workflows_definicoes | 2 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~50 | 4 |  |
 | public.workflows_etapas | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~20 | 0 |  |
@@ -225,12 +225,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.ponto_espelhos_assinados | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~130 | 0 |  |
 | public.promocoes | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~130 | 0 |  |
 | public.provisoes_mensais | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~210 | 0 |  |
-| public.relatorios_agendados | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~920 | 0 |  |
+| public.relatorios_agendados | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~930 | 0 |  |
 | public.saved_filters | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~610 | 0 |  |
 | public.training_image_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.transferencias | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~130 | 0 |  |
 | public.trct | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | 0 |  |
-| public.user_roles | ~10 | 40.0 KB | 8.0 KB | 32.0 KB | 4 | ~2.8M | ~400 |  |
+| public.user_roles | ~10 | 40.0 KB | 8.0 KB | 32.0 KB | 4 | ~2.9M | ~400 |  |
 | public.vaga_entrevistas | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.webhook_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.ajustes_ponto | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~130 | 0 |  |
@@ -305,7 +305,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.valores_campos_customizados | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~130 | 0 |  |
 | public.verbas_rescisorias | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 0 |  |
 | public.verification_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 1 |  |
-| public.versao_banco | 1 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~82.9k | 0 |  |
+| public.versao_banco | 1 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~83.2k | 0 |  |
 | public.webauthn_challenges | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.webauthn_credentials | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 0 |  |
 | public.afd_geracoes | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
@@ -320,7 +320,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.cargo_faixas_salariais | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.categorias_trabalhador | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
 | public.centros_custo | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~70 | 0 |  |
-| public.certificados_digitais | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~1.5k | 0 |  |
+| public.certificados_digitais | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~1.6k | 0 |  |
 | public.comissao_percentual_autorizados | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
 | public.comissao_percentual_historico | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
 | public.competencias_config | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~4.5k | 0 |  |
@@ -369,7 +369,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.paises | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.password_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 1 |  |
 | public.pcs_grades | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
-| public.pendencias | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~870 | 0 |  |
+| public.pendencias | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~880 | 0 |  |
 | public.periodos_experiencia | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~190 | 0 |  |
 | public.periodos_ponto | 3 | 24.0 KB | 8.0 KB | 16.0 KB | 0 | ~10 | 0 |  |
 | public.permissao_perfis | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
@@ -403,7 +403,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.treinamento_participantes | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~120 | 1 |  |
 | public.user_mfa | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.vales_transporte | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~120 | 0 |  |
-| public.vinculos | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~530 | 0 |  |
+| public.vinculos | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~540 | 0 |  |
 | public.webhooks_config | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~30 | 0 |  |
 | public.webhooks_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.whatsapp_config | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~100 | 0 |  |
@@ -416,7 +416,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.comunicados_leituras | 0 | 16.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
 | public.configuracoes_alertas | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
 | public.contratos_produzidos | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 1 | 0 |  |
-| public.geo_blocked_attempts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~210 | 0 |  |
+| public.geo_blocked_attempts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~220 | 0 |  |
 | public.geo_blocking_config | 0 | 16.0 KB | 0 B | 16.0 KB | 0 | 7 | 1 |  |
 | public.health_checks | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~2.3k | 0 |  |
 | public.integracao_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
@@ -463,21 +463,21 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| ci_auditor | ~2.2k | ~6.9M | 3110.25 | `WITH ext AS ( SELECT e.extname, n.nspname AS sch FROM pg_extension e JOIN pg_namespace n ON n.oid = e.extnamespace WHERE n.nspname <> $1 ), ext_fn AS ( SELECT DISTINCT e.extname, e.sch, p.proname, p.oid AS ext_fn_oid FRO` |
-| ci_auditor | ~2.2k | ~174.8k | 79.44 | `WITH pii_tables AS ( -- Codex review (P1, PR #238): information_schema.columns só lista colunas -- de tabelas em que o role atual tem ALGUM privilégio concedido (regra do -- padrão SQL, aplicada pelo Postgres). ci_audito` |
-| ci_auditor | ~2k | ~137.8k | 69.83 | `SELECT p.tablename, p.policyname, p.cmd, array_to_string(p.roles, $1), replace(coalesce(p.qual, $2) \|\| $3 \|\| coalesce(p.with_check, $4), $5, $6) FROM pg_policies p WHERE p.schemaname = $7 ORDER BY p.tablename, p.policyna` |
-| ci_auditor | ~320 | ~100.3k | 318.29 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| ci_auditor | ~2k | ~97.1k | 49.24 | `WITH RECURSIVE alcanca_tenant(oid, profundidade) AS ( -- base: a tabela carrega o próprio tenant SELECT c.oid, $1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_attribute a ON a.attrelid = c.oid AN` |
-| ci_auditor | ~320 | ~45k | 142.95 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| ci_auditor | ~320 | ~44.3k | 140.52 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
-| ci_auditor | ~320 | ~40.3k | 127.89 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| ci_auditor | ~320 | ~34k | 107.97 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
-| ci_auditor | ~320 | ~31.9k | 101.19 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
-| ci_auditor | ~4.2k | ~24.6k | 5.90 | `SELECT p.proname, replace(p.prosrc, $1, $2) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = $3 AND p.prokind = $4` |
-| ci_auditor | ~320 | ~22.3k | 70.88 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
+| ci_auditor | ~2.2k | ~6.9M | 3111.30 | `WITH ext AS ( SELECT e.extname, n.nspname AS sch FROM pg_extension e JOIN pg_namespace n ON n.oid = e.extnamespace WHERE n.nspname <> $1 ), ext_fn AS ( SELECT DISTINCT e.extname, e.sch, p.proname, p.oid AS ext_fn_oid FRO` |
+| ci_auditor | ~2.2k | ~175k | 79.36 | `WITH pii_tables AS ( -- Codex review (P1, PR #238): information_schema.columns só lista colunas -- de tabelas em que o role atual tem ALGUM privilégio concedido (regra do -- padrão SQL, aplicada pelo Postgres). ci_audito` |
+| ci_auditor | ~2k | ~138.2k | 69.83 | `SELECT p.tablename, p.policyname, p.cmd, array_to_string(p.roles, $1), replace(coalesce(p.qual, $2) \|\| $3 \|\| coalesce(p.with_check, $4), $5, $6) FROM pg_policies p WHERE p.schemaname = $7 ORDER BY p.tablename, p.policyna` |
+| ci_auditor | ~320 | ~102.6k | 323.53 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| ci_auditor | ~2k | ~97.3k | 49.26 | `WITH RECURSIVE alcanca_tenant(oid, profundidade) AS ( -- base: a tabela carrega o próprio tenant SELECT c.oid, $1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_attribute a ON a.attrelid = c.oid AN` |
+| ci_auditor | ~320 | ~45.4k | 143.09 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| ci_auditor | ~320 | ~44.6k | 140.64 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| ci_auditor | ~320 | ~40.5k | 127.90 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| ci_auditor | ~320 | ~34.3k | 108.26 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
+| ci_auditor | ~320 | ~32.1k | 101.23 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
+| ci_auditor | ~4.2k | ~24.7k | 5.90 | `SELECT p.proname, replace(p.prosrc, $1, $2) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = $3 AND p.prokind = $4` |
+| ci_auditor | ~320 | ~22.5k | 70.89 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
 | ci_auditor | ~960 | ~18.5k | 19.26 | `SELECT p.proname, p.prosecdef::text, has_function_privilege($1, p.oid, $2)::text, has_function_privilege($3, p.oid, $4)::text, replace(coalesce(p.prosrc, $5), $6, $7) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.prona` |
-| ci_auditor | ~320 | ~15.8k | 50.20 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| ci_auditor | ~320 | ~14.5k | 46.05 | `SELECT schemaname AS schema, tablename AS "table", policyname AS name, permissive, roles, cmd, qual AS "using", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,` |
+| ci_auditor | ~320 | ~15.9k | 50.24 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| ci_auditor | ~320 | ~14.6k | 46.07 | `SELECT schemaname AS schema, tablename AS "table", policyname AS name, permissive, roles, cmd, qual AS "using", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,` |
 
 
 ## Conexões
@@ -488,3 +488,4 @@ _nenhum_
 | pgbouncer |  | 3 |
 | postgres |  | 2 |
 | supabase_admin |  | 3 |
+| supabase_auth_admin |  | 1 |
