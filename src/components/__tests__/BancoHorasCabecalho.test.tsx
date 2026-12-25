@@ -149,14 +149,8 @@ describe('cabeçalho de Banco de Horas — Exportar neutro', () => {
     expect(botao).toHaveClass('hover:bg-muted');
     expect(botao).not.toHaveClass('hover:shadow-glow');
     expect(botao).toHaveClass('active:scale-[0.98]');
-<<<<<<< HEAD
-    // Transição na faixa pedida (200–250 ms) e foco visível na cor do texto.
-    expect(botao).toHaveClass('duration-base');
-    expect(botao).toHaveClass('focus-visible:ring-primary-foreground');
-=======
     expect(botao).toHaveClass('duration-fast');
     expect(botao).toHaveClass('focus-visible:ring-ring');
->>>>>>> origin/main
     // Nada de animação contínua: nenhum `animate-*`.
     expect(botao.className).not.toMatch(/\banimate-/);
   });

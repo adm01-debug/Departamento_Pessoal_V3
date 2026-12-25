@@ -83,32 +83,6 @@ import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
  *     de cor — halo ficou só para o "Mais filtros";
  *   • `active:scale-[0.98]` na pressão (2%, o mesmo passo dos CTAs), sem pulso
  *     contínuo em nenhum estado;
-<<<<<<< HEAD
- *   • foco de teclado com anel INTERNO na cor do texto: o `--ring` do tema
- *     também é lime e desapareceria sobre o fundo lime — quase-preto sobre lime
- *     dá ~15:1 de contraste;
- *   • `duration-base` (200 ms) — a faixa pedida de 200–250 ms e o passo de
- *     micro-interação da régua global de movimento (`docs/motion-regua-global.md`).
- *
- * Altura (34 px de classe, 42,5 px renderizados pela escala de 125%), raio,
- * `px` e `gap` são os mesmos dos outros dois controles: a linha continua
- * alinhada no eixo vertical.
- *
- * POR QUE `variant="outline"` (e não o `default`): o variant `default` traz
- * `hover:shadow-sm`, e `shadow-sm` + `shadow-glow` NÃO se anulam no
- * `tailwind-merge` (o `glow` é um nome do tema, então o merge o lê como COR de
- * sombra e mantém as duas classes) — na cascata o `shadow-sm` vencia e o halo
- * lime não aparecia no hover. O `outline` não declara sombra nenhuma, então o
- * `shadow-xs` do repouso e o `hover:shadow-glow` são os únicos da lista e
- * valem exatamente o que está escrito. Cor, borda e texto continuam todos
- * declarados aqui — nada é herdado do variant.
- */
-const CLASSES_EXPORTAR = cn(
-  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[16px] text-[12px] font-semibold',
-  'border border-primary bg-primary text-primary-foreground',
-  'shadow-xs transition-all duration-base',
-  'hover:border-primary-glow hover:bg-primary-glow hover:text-primary-foreground hover:shadow-glow',
-=======
  *   • foco de teclado com anel INTERNO em `--ring`, o anel padrão do DS (aqui ele
  *     já não conflita com o fundo, que é o do card);
  *   • `duration-fast` (220 ms) — o passo de micro-interação da régua global de
@@ -119,7 +93,6 @@ const CLASSES_EXPORTAR = cn(
   'border border-border bg-transparent text-foreground',
   'transition-all duration-fast',
   'hover:bg-muted',
->>>>>>> origin/main
   'active:scale-[0.98]',
   'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 );
