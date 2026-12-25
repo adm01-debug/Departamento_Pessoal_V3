@@ -256,7 +256,7 @@ describe('cabeçalho de Banco de Horas — "Mais filtros" com halo no hover', ()
 
     expect(botao).toHaveClass('hover:border-primary/40', 'hover:bg-primary/5');
     expect(botao).toHaveClass('hover:shadow-glow');
-    expect(botao).toHaveClass('duration-base');
+    expect(botao).toHaveClass('duration-fast');
     expect(botao.className).not.toMatch(/\banimate-/);
   });
 
