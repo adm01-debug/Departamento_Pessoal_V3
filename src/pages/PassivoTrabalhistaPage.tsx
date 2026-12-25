@@ -31,7 +31,6 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   Cell,
-  Legend,
   PieChart as RePieChart,
   Pie,
   AreaChart,
@@ -511,7 +510,7 @@ export default function PassivoTrabalhistaPage() {
                 card. A caixa do gráfico usa o DIÂMETRO DO ANEL em px inline (2 ×
                 PASSIVO_DONUT_OUTER_RADIUS): a classe em rem mede mais que o anel quando
                 a base do <html> não é 16px e abre vão morto de um lado só. */}
-            <div className="flex w-full items-center justify-center gap-12">
+            <div className="flex w-full flex-col items-center justify-center gap-6 2xl:flex-row">
               <div
                 className="shrink-0"
                 style={{
@@ -535,6 +534,7 @@ export default function PassivoTrabalhistaPage() {
                       ))}
                     </Pie>
                     <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
+<<<<<<< ours
                     <Legend
                       verticalAlign="bottom"
                       height={36}
@@ -542,17 +542,21 @@ export default function PassivoTrabalhistaPage() {
                       iconSize={8}
                       formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
                     />
+=======
+>>>>>>> theirs
                   </RePieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex-1 min-w-0 space-y-3">
+              <div className="w-full flex-1 min-w-0 space-y-3">
                 {data?.distribution.map((item, i) => (
-                  <div key={item.name} className="flex items-center justify-between text-sm">
+                  <div key={item.name} className="flex items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                       <span className="text-muted-foreground">{item.name}</span>
                     </div>
-                    <span className="font-bold">{formatCurrency(item.value)}</span>
+                    <span className="shrink-0 whitespace-nowrap text-right font-semibold tabular-nums">
+                      {formatCurrency(item.value)}
+                    </span>
                   </div>
                 ))}
               </div>

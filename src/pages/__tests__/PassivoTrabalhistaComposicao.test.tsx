@@ -94,7 +94,7 @@ describe('Passivo Trabalhista — card Composição do Passivo (geometria)', () 
     expect(bloco.className).toContain('w-full');
     expect(bloco.className).toContain('justify-center');
     expect(bloco.className).toContain('items-center');
-    expect(bloco.className).toContain('gap-12'); // 3rem = 60px na base de 20px
+    expect(bloco.className).toContain('gap-6'); // 1.5rem = 30px na base de 20px
     // Nada de margem/padding fixo empurrando o conjunto para a direita.
     ['ml-auto', 'mr-auto', 'pl-', 'ml-'].forEach((classe) => {
       expect(bloco.className).not.toContain(classe);

@@ -310,7 +310,7 @@ export default function ColaboradorDetalhesPage() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
-                  <p className="font-display font-semibold">{colaborador.matricula ||'—'}</p>
+                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-overline st text-muted-foreground">Admissão</p>
