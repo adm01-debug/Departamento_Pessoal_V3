@@ -137,7 +137,7 @@ export function ConfiguracoesGeraisTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
           <CardTitle className="font-display flex items-center gap-2 text-xl">
@@ -166,7 +166,7 @@ export function ConfiguracoesGeraisTab() {
                 inputMode="decimal"
                 value={percentualNoturnoForm || String(percentualNoturnoAtual)}
                 onChange={(e) => setPercentualNoturnoForm(e.target.value)}
-                className="rounded-xl border-border/40"
+                className="rounded-xl border-border"
               />
             </div>
             <Button
@@ -194,7 +194,7 @@ export function ConfiguracoesGeraisTab() {
         </CardContent>
       </Card>
 
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -228,7 +228,7 @@ export function ConfiguracoesGeraisTab() {
                       value={form.chave}
                       onChange={(e) => setForm((p) => ({ ...p, chave: e.target.value }))}
                       placeholder="E: app.timezone"
-                      className="rounded-xl border-border/40"
+                      className="rounded-xl border-border"
                       id={idCampo1}
                     />
                   </div>
@@ -243,14 +243,14 @@ export function ConfiguracoesGeraisTab() {
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="E: America/Sao_Paulo"
-                      className="rounded-xl border-border/40"
+                      className="rounded-xl border-border"
                       id={idCampo2}
                     />
                   </div>
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.chave || !form.valor || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 mt-2"
+                    className="w-full rounded-xl shadow-glow  h-9  mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Parâmetro
@@ -270,7 +270,7 @@ export function ConfiguracoesGeraisTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
+                  <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
                     <TableHead className="font-display font-semibold">Valor</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Atualizado em</TableHead>
@@ -286,7 +286,7 @@ export function ConfiguracoesGeraisTab() {
                       <TableCell>
                         <Badge
                           variant="secondary"
-                          className="font-mono text-[10px] bg-muted/50 border-border/40 px-2 py-0.5 rounded-lg font-medium"
+                          className="font-mono text-[10px] bg-muted/50 border-border px-2 py-0.5 rounded-lg font-medium"
                         >
                           {c.valor == null
                             ? '-'
@@ -372,13 +372,13 @@ export function ConfiguracoesGeraisTab() {
                 id={idCampoValorEditado}
                 value={editando?.valor ?? ''}
                 onChange={(e) => setEditando((prev) => (prev ? { ...prev, valor: e.target.value } : prev))}
-                className="rounded-xl border-border/40"
+                className="rounded-xl border-border"
               />
             </div>
             <Button
               onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
               disabled={!editando || !editando.valor.trim() || editar.isPending}
-              className="w-full rounded-xl shadow-glow h-11"
+              className="w-full rounded-xl shadow-glow  h-9"
             >
               {editar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
               Salvar Alteração

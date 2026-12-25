@@ -27,7 +27,7 @@ function FolhaKPI({
 }) {
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.06 }}>
-      <Card className="border border-border/30 rounded-2xl overflow-hidden relative group hover:shadow-elevated transition-all">
+      <Card className="border rounded-2xl overflow-hidden relative group hover:shadow-elevated transition-all">
         <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r', gradient)} />
         <CardContent className="p-4">
           <div className="flex items-center gap-2 mb-2">

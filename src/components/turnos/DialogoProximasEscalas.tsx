@@ -77,8 +77,8 @@ export function DialogoProximasEscalas({ aberto, onOpenChange, grupos, turnos, p
           </div>
         ) : (
           grupos.map((grupo) => (
-            <section key={grupo.chave} className="rounded-xl border border-border/40 bg-muted/20">
-              <header className="flex items-center justify-between gap-2 border-b border-border/40 px-3 py-1.5">
+            <section key={grupo.chave} className="rounded-xl border border-border bg-muted/20">
+              <header className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5">
                 <p className="min-w-0 truncate text-[11px] font-semibold">
                   {rotuloDiaSemanaCompleto(grupo.chave)}, {rotuloDataCompleta(grupo.chave)}
                   <span className="ml-1.5 font-normal text-muted-foreground">{rotuloProximidade(grupo.chave)}</span>
@@ -88,7 +88,7 @@ export function DialogoProximasEscalas({ aberto, onOpenChange, grupos, turnos, p
                 </span>
               </header>
 
-              <ul className="divide-y divide-border/30">
+              <ul className="divide-y divide-border">
                 {grupo.escalas.map((escala) => {
                   const turno = turnosPorId.get(escala.turno_id) ?? null;
                   return (

@@ -147,7 +147,6 @@ function preencher(dataInicio: string, diasGozo = '30', diasAbono = '0') {
 }
 
 describe('FeriasForm', () => {
-
   it('mostra a estimativa do c\u00e1lculo em tempo real com o mesmo motor do envio', () => {
     render(<FeriasForm open onOpenChange={vi.fn()} onSubmit={vi.fn()} />);
 

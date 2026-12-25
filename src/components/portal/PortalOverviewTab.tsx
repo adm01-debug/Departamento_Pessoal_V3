@@ -105,7 +105,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
     <div className="space-y-6">
       {/* Profile + Completude */}
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-        <Card className="border border-border/30 rounded-2xl overflow-hidden">
+        <Card className="border rounded-2xl overflow-hidden">
           <div className="h-[3px] bg-gradient-to-r from-primary to-primary-glow" />
           <CardContent className="p-6 flex flex-col sm:flex-row gap-6 items-center">
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center ring-4 ring-primary/20">
@@ -143,7 +143,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
         {/* Ponto */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full">
             <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
@@ -163,7 +163,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                     <span className="font-semibold">{data.pontoHoje.saida_1 || '—'}</span>
                   </div>
                   {data.pontoHoje.horas_trabalhadas && (
-                    <div className="flex justify-between text-caption font-body pt-1 border-t border-border/30">
+                    <div className="flex justify-between text-caption font-body pt-1 border-t border-border">
                       <span className="text-muted-foreground">Trabalhado</span>
                       <Badge variant="secondary" className="text-[10px]">
                         {String(data.pontoHoje.horas_trabalhadas).slice(0, 5)}
@@ -196,7 +196,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
 
         {/* Notificações */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full">
             <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
@@ -239,7 +239,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
 
         {/* Férias */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full">
             <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
             <CardContent className="p-5">
               <div className="flex items-center gap-3 mb-3">
@@ -280,7 +280,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
       {/* Comunicados */}
       {data?.comunicados && data.comunicados.length > 0 && (
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <Card className="border border-border/30 rounded-2xl overflow-hidden">
+          <Card className="border rounded-2xl overflow-hidden">
             <CardHeader className="pb-2">
               <div className="flex items-center gap-2">
                 <Megaphone className="h-4 w-4 text-primary" />
@@ -320,7 +320,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
               transition={{ delay: 0.25 + i * 0.04 }}
             >
               <Card
-                className="group border border-border/30 hover:border-border/60 shadow-elevated hover:shadow-glow transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden"
+                className="group border hover: shadow-elevated hover:shadow-glow transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden"
                 onClick={() => navigate(path)}
               >
                 <div

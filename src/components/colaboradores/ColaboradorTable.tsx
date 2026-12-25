@@ -141,7 +141,7 @@ export function ColaboradorTable({
       variants={cardVariants}
       initial="hidden"
       animate="visible"
-      className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated bg-card relative"
+      className="rounded-2xl border border-border overflow-hidden shadow-elevated bg-card relative"
     >
       {isFetching && (
         <div className="absolute inset-0 bg-background/50 backdrop-blur-[1px] flex items-center justify-center z-10">
@@ -151,7 +151,7 @@ export function ColaboradorTable({
       <TooltipProvider>
         <Table>
           <TableHeader>
-            <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/20">
+            <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
               {COLABORADOR_TABLE_COLUMNS.map((col) => (
                 <TableHead
                   key={col.header}
@@ -176,7 +176,7 @@ export function ColaboradorTable({
                 <ColaboradorRow
                   key={c.id}
                   index={i}
-                  className="hover:bg-muted/40 border-border/10 last:border-0 cursor-pointer group"
+                  className="hover:bg-muted/40 border-border last:border-0 cursor-pointer group"
                   onClick={() => navigate(`/colaboradores/${c.id}`)}
                 >
                   <TableCell className="py-2.5 pl-6">
