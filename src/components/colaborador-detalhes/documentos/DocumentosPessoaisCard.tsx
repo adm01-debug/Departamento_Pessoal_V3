@@ -303,6 +303,8 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
 
 
 
+
+
                   <TableHead className="px-2 text-[11px] font-medium">Tipo</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Número</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Emissor</TableHead>

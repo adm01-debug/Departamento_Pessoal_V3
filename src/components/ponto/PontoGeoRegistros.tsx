@@ -151,6 +151,8 @@ export function PontoGeoRegistros({
             <TableHeader>
               <TableRow className="hover:bg-transparent">
 
+
+
                 <TableHead className="px-3 text-[9px] uppercase tracking-wide text-muted-foreground">
                   Colaborador
                 </TableHead>
@@ -258,6 +260,8 @@ export function PontoGeoRegistros({
           <Table>
             <TableHeader className="sticky top-0 z-10 bg-card">
               <TableRow className="hover:bg-transparent">
+
+
 
                 <TableHead className="px-3 text-[10px] uppercase tracking-wide text-muted-foreground">
                   Colaborador

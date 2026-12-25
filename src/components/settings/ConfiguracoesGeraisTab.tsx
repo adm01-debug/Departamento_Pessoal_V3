@@ -275,7 +275,9 @@ export function ConfiguracoesGeraisTab() {
 
 
                   <TableRow className="bg-muted/30 border-b border-border">
+
                     <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
+
 
 
                     <TableHead className="font-display font-semibold">Valor</TableHead>

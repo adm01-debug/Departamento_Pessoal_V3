@@ -178,7 +178,9 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
 
 
                   <TableRow className="border-border hover:bg-transparent">
+
                     <TableHead className="h-[1.35rem] px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
+
 
 
                       Colaborador

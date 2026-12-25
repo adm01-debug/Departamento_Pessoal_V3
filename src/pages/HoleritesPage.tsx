@@ -137,6 +137,7 @@ export default function HoleritesPage() {
 
 
 
+
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Filters Sidebar */}
           <Card className="lg:col-span-1 border-border/40 shadow-xs h-fit">
@@ -168,6 +169,7 @@ export default function HoleritesPage() {
                   className="rounded-xl h-11"
                 />
               </div>
+
 
 
 
