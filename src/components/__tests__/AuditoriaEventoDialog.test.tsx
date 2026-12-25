@@ -158,12 +158,11 @@ describe('AuditoriaEventoDialog — mesma moldura do modal de Pendências', () =
     const caixa = porOrigin()!;
     for (const classe of [
       'max-h-[88vh]',
-      'max-w-2xl',
+      'max-w-modal-lg',
       'overflow-y-auto',
       'border-border',
       'bg-card',
-      'rounded-2xl',
-    ]) {
+'rounded-2xl',     ]) {
       expect(caixa.className).toContain(classe);
     }
 

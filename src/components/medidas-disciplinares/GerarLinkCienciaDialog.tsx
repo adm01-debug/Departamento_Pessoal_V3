@@ -80,7 +80,7 @@ export function GerarLinkCienciaDialog({ medidaId, colaboradorNome, open, onOpen
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Link de ciência digital</DialogTitle>
           <DialogDescription>

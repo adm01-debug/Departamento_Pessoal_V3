@@ -69,7 +69,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
           <CalendarClock className="h-4 w-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Grade semanal — {nome}</DialogTitle>
         </DialogHeader>

@@ -342,7 +342,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
           <span className="hidden sm:inline">Exportar Bancário</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Landmark className="h-5 w-5 text-primary" />

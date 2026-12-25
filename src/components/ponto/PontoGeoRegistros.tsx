@@ -199,7 +199,7 @@ export function PontoGeoRegistros({
         onOpenChange={setAberto}
         blocks={3}
         perfilSaida={CASCADE_SAIDA_RAPIDA}
-        className="max-w-[720px]"
+        size="lg"
         contentClassName="flex max-h-[80vh] flex-col gap-3 p-5"
         onCloseAutoFocus={(evento) => {
           evento.preventDefault();

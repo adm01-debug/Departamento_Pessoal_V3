@@ -201,7 +201,8 @@ function CursoDetalhesDialog({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={4}
-      className="max-h-[90dvh] w-[calc(100vw_-_2rem)] max-w-[440px] gap-3.5 overflow-y-auto p-5"
+      size="sm"
+      className="max-h-[90dvh] gap-3.5 overflow-y-auto p-5"
     >
       <TreinamentosCascadeItem>
         <div className="relative">

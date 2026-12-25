@@ -478,7 +478,7 @@ export default function AdministracaoPapeisPage() {
         </Tabs>
 
         <Dialog open={formAberto} onOpenChange={fecharForm}>
-          <DialogContent className="max-w-lg">
+          <DialogContent size="md">
             <DialogHeader>
               <DialogTitle>Conceder papel de acesso</DialogTitle>
             </DialogHeader>
