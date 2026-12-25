@@ -228,7 +228,7 @@ export default function IndicadoresPessoalPage() {
                         </div>
                         {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                       </div>
-                      <p className="text-xl font-display font-bold">{kpi.value}</p>
+                      <p className="text-data">{kpi.value}</p>
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
                         {kpi.delta !== undefined && (

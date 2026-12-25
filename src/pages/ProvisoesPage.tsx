@@ -266,7 +266,7 @@ export default function ProvisoesPage() {
                             <kpi.icon className="h-3 w-3 text-primary-foreground" />
                           </div>
                         </div>
-                        <p className="text-xl font-display font-bold">
+                        <p className="text-data">
                           <AnimatedNumber value={kpi.value} format={formatCurrency} />
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>

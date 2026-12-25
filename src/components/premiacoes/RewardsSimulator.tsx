@@ -292,10 +292,7 @@ function KpiResultado({
         <p className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-muted-foreground">{titulo}</p>
         {tooltip && <InfoTooltip content={tooltip} className="h-3 w-3" />}
       </div>
-      <p
-        data-testid="kpi-valor"
-        className={cn('mt-2 truncate text-[21px] font-semibold leading-none tracking-tight', valorClasse)}
-      >
+      <p data-testid="kpi-valor" className={cn('mt-2 truncate text-data', valorClasse)}>
         <span className="text-numeric">{ouTraco(valor, formato)}</span>
       </p>
       <p className="mt-1.5 line-clamp-2 text-[9.5px] leading-snug text-muted-foreground">{descricao}</p>

@@ -70,7 +70,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     <kpi.icon className="h-3 w-3 text-primary-foreground" />
                   </div>
                 </div>
-                <p className="text-xl font-display font-bold">{kpi.value}</p>
+                <p className="text-data">{kpi.value}</p>
                 <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
               </CardContent>
             </Card>
