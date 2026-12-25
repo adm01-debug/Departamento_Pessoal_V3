@@ -165,7 +165,9 @@ export default function DesignSystemPage() {
         <Card variant="elevated">
           <CardContent className="p-6 space-y-6">
             <div className="space-y-3">
-              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">Display — Outfit</p>
+              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
+                Titulos — Outfit (font-display)
+              </p>
               <h1 className="text-4xl font-display font-bold tracking-tight">Heading 1 — Display Bold</h1>
               <h2 className="text-3xl font-display font-semibold">Heading 2 — Display Semibold</h2>
               <h3 className="text-2xl font-display font-medium">Heading 3 — Display Medium</h3>
@@ -173,7 +175,7 @@ export default function DesignSystemPage() {
             </div>
             <div className="border-t border-border/30 pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-                Body — Plus Jakarta Sans
+                Texto — Plus Jakarta Sans (font-body / font-sans)
               </p>
               <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
               <p className="text-base font-body font-medium">

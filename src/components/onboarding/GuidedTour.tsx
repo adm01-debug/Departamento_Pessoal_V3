@@ -171,7 +171,7 @@ export const GuidedTour = memo(function GuidedTour() {
                       >
                         {step.emoji}
                       </motion.span>
-                      <h3 className="text-h2 font-display font-bold mb-2">{step.title}</h3>
+                      <h3 className="text-h3 font-display font-bold mb-2">{step.title}</h3>
                       <p className="text-body text-muted-foreground font-body leading-relaxed">{step.description}</p>
                     </motion.div>
                   </AnimatePresence>
