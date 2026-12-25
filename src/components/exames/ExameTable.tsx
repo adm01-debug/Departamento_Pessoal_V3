@@ -102,32 +102,36 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                       transition={{ delay: i * 0.02 }}
                       className={`border-b border-border/20 hover:bg-accent/20 transition-colors ${vencido ? 'bg-destructive/5' : ''}`}
                     >
-                      <TableCell className="font-body font-medium text-sm pl-6">
-                        {r.colaborador?.nome_completo || '—'}
+                      <TableCell className="py-1 pl-6 font-body font-medium text-sm">
+                        <span className="block max-w-[200px] truncate" title={r.colaborador?.nome_completo || '—'}>
+                          {r.colaborador?.nome_completo || '—'}
+                        </span>
                       </TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="text-[10px]">
+                      <TableCell className="py-1">
+                        <Badge variant="outline" className="whitespace-nowrap text-[10px]">
                           {tipoLabels[r.tipo] || r.tipo || '—'}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs font-body">{formatDate(r.data_exame)}</TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap py-1 text-xs font-body">
+                        {formatDate(r.data_exame)}
+                      </TableCell>
+                      <TableCell className="py-1">
                         <span
-                          className={`text-xs font-body ${vencido ? 'text-destructive font-medium' : 'text-muted-foreground'}`}
+                          className={`whitespace-nowrap text-xs font-body ${vencido ? 'text-destructive font-medium' : 'text-muted-foreground'}`}
                         >
                           {formatDate(r.data_validade)}
                           {vencido && ' ⚠️'}
                         </span>
                       </TableCell>
-                      <TableCell>{resultadoBadge(r.resultado)}</TableCell>
-                      <TableCell className="text-xs font-body">
+                      <TableCell className="whitespace-nowrap py-1">{resultadoBadge(r.resultado)}</TableCell>
+                      <TableCell className="py-1 text-xs font-body">
                         {r.medico ? (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <span className="cursor-default">{r.medico}</span>
+                              <span className="block max-w-[140px] cursor-default truncate">{r.medico}</span>
                             </TooltipTrigger>
                             <TooltipContent className="text-xs">
-                              {r.crm ? `CRM: ${r.crm}` : 'CRM não informado'}
+                              {r.crm ? `${r.medico}, CRM ${r.crm}` : `${r.medico}, CRM não informado`}
                             </TooltipContent>
                           </Tooltip>
                         ) : (
