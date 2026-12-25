@@ -6,30 +6,32 @@ import {
   mascararTexto,
   mascararValor,
   semQueryString,
+  semTextoDeTela,
 } from '@/lib/sentryPrivacidade';
 
 const dois = (n: number) => String(n).padStart(2, '0');
 
 describe('mascararTexto', () => {
   it('troca e-mail, CPF, telefone e token por marcadores', () => {
-    expect(mascararTexto('falha ao salvar maria.silva@cliente.com.br')).toBe(
-      'falha ao salvar [email]',
-    );
+    expect(mascararTexto('falha ao salvar maria.silva@cliente.com.br')).toBe('falha ao salvar [email]');
     expect(mascararTexto('cpf 123.456.789-09 inválido')).toBe('cpf [cpf] inválido');
     expect(mascararTexto('cpf 12345678909 inválido')).toBe('cpf [cpf] inválido');
     expect(mascararTexto('contato (11) 98765-4321')).toBe('contato [telefone]');
     expect(mascararTexto('whats +55 11 987654321')).toBe('whats [telefone]');
     expect(
-      mascararTexto('Bearer eyJhbGciOiJIUzI1NiIs.eyJzdWIiOiIxMjM0NTY3ODkw.SflKxwRJSMeKKF2QT4'),
+      mascararTexto(
+        // Token de mentira montado em pedaços: escrito inteiro, o gitleaks reprova.
+        `Bearer ${['eyJhbGciOiJIUzI1NiIs', 'eyJzdWIiOiIxMjM0NTY3ODkw', 'SflKxwRJSMeKKF2QT4'].join('.')}`
+      )
     ).toBe('Bearer [token]');
   });
 
   it('esconde o valor da chave em erro do Postgres, qualquer que seja a coluna', () => {
-    expect(
-      mascararTexto('duplicate key: Key (nome)=(Maria da Silva) already exists.'),
-    ).toBe('duplicate key: Key (nome)=([valor]) already exists.');
+    expect(mascararTexto('duplicate key: Key (nome)=(Maria da Silva) already exists.')).toBe(
+      'duplicate key: Key (nome)=([valor]) already exists.'
+    );
     expect(mascararTexto('Key (empresa_id, cpf)=(7, 12345678909) already exists')).toBe(
-      'Key (empresa_id, cpf)=([valor]) already exists',
+      'Key (empresa_id, cpf)=([valor]) already exists'
     );
   });
 });
@@ -101,9 +103,9 @@ describe('bateria de cenários: dado de pessoa nunca passa', () => {
   });
 
   it('vários dados na mesma frase', () => {
-    expect(
-      mascararTexto('cliente ana@x.com, cpf 111.222.333-44, fone (62) 99999-8888, fim'),
-    ).toBe('cliente [email], cpf [cpf], fone [telefone], fim');
+    expect(mascararTexto('cliente ana@x.com, cpf 111.222.333-44, fone (62) 99999-8888, fim')).toBe(
+      'cliente [email], cpf [cpf], fone [telefone], fim'
+    );
   });
 });
 
@@ -125,11 +127,8 @@ describe('bateria de cenários: texto técnico fica intacto', () => {
     'new row violates row-level security policy for table "quotes"',
   ];
   for (let i = 0; i < 100; i += 1) {
-    const h = (n: number, t: number) =>
-      ((i + 1) * n * 2654435761).toString(16).padStart(t, '0').slice(-t);
-    intactos.push(
-      `registro ${h(3, 8)}-${h(5, 4)}-4${h(7, 3)}-a${h(11, 3)}-${h(13, 12)} não existe`,
-    );
+    const h = (n: number, t: number) => ((i + 1) * n * 2654435761).toString(16).padStart(t, '0').slice(-t);
+    intactos.push(`registro ${h(3, 8)}-${h(5, 4)}-4${h(7, 3)}-a${h(11, 3)}-${h(13, 12)} não existe`);
     intactos.push(`item ${i * 977 + 1} do lote ${i + 1}`);
   }
 
@@ -140,9 +139,12 @@ describe('bateria de cenários: texto técnico fica intacto', () => {
 
 describe('mascararValor', () => {
   it('percorre objetos e listas', () => {
-    expect(
-      mascararValor({ a: 'x@y.com', b: [{ c: 'cpf 123.456.789-09' }], d: 7, e: null }),
-    ).toEqual({ a: '[email]', b: [{ c: 'cpf [cpf]' }], d: 7, e: null });
+    expect(mascararValor({ a: 'x@y.com', b: [{ c: 'cpf 123.456.789-09' }], d: 7, e: null })).toEqual({
+      a: '[email]',
+      b: [{ c: 'cpf [cpf]' }],
+      d: 7,
+      e: null,
+    });
   });
 
   it('corta o que está fundo demais em vez de deixar sair sem máscara', () => {
@@ -160,9 +162,9 @@ describe('mascararValor', () => {
 
 describe('semQueryString', () => {
   it('tira o filtro da chamada ao banco, onde vai nome de pessoa', () => {
-    expect(
-      semQueryString('https://p.supabase.co/rest/v1/colaboradores?nome=ilike.*maria*&select=*'),
-    ).toBe('https://p.supabase.co/rest/v1/colaboradores');
+    expect(semQueryString('https://p.supabase.co/rest/v1/colaboradores?nome=ilike.*maria*&select=*')).toBe(
+      'https://p.supabase.co/rest/v1/colaboradores'
+    );
     expect(semQueryString('/clientes#aba=joao')).toBe('/clientes');
     expect(semQueryString('/sem-query')).toBe('/sem-query');
   });
@@ -225,5 +227,17 @@ describe('criarTetoPorSessao', () => {
       for (let i = 0; i < 5; i += 1) if (cabe(`e${minuto}-${i}`)) enviados += 1;
     }
     expect(enviados).toBe(480);
+  });
+});
+
+describe('textos que o SDK e o banco levam junto', () => {
+  it('tira o texto de tela do clique e mantém a estrutura', () => {
+    expect(semTextoDeTela('div.card > button.acao[type="button"][aria-label="Maria da Silva"]')).toBe(
+      'div.card > button.acao[type="button"]'
+    );
+  });
+  it('esconde a linha inteira do erro do Postgres e o nome do arquivo', () => {
+    expect(mascararTexto('Failing row contains (1, Maria da Silva, 3000).')).toBe('Failing row contains ([valor])');
+    expect(mascararTexto('/storage/v1/object/sign/docs/atestado-maria.pdf?token=x')).toContain('/docs/[arquivo]');
   });
 });
