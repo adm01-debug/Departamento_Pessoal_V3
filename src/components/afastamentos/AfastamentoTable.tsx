@@ -69,7 +69,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
   };
 
   return (
-    <div className="rounded-xl border border-border/50 overflow-hidden bg-card">
+    <div className="rounded-xl border border-border overflow-hidden bg-card">
       <Table>
         <TableHeader className="bg-muted/50">
           <TableRow>

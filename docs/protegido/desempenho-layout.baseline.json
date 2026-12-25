@@ -2,8 +2,8 @@
   "versao": 1,
   "area": "GESTAO DE DESEMPENHO",
   "rota": "/avaliacao",
-  "congeladoEm": "2026-10-16",
-  "descricao": "Inventario das ancoras visuais protegidas. Cada 'trecho' e um literal que DEVE existir no arquivo. O verificador (scripts/verificar-layout-protegido.mjs) falha quando um trecho desaparece ou muda. Alteracoes funcionais que preservem todos os trechos sao permitidas. PADRONIZACAO DE 19/10/2026 (autorizada pelo usuario): as ancoras visuais do card passaram a viver em CartaoFeedbackCanonico.tsx, compartilhado pela lista e pela fila.",
+  "congeladoEm": "2026-12-26",
+  "descricao": "Inventario das ancoras visuais protegidas. Cada 'trecho' e um literal que DEVE existir no arquivo. O verificador (scripts/verificar-layout-protegido.mjs) falha quando um trecho desaparece ou muda. Alteracoes funcionais que preservem todos os trechos sao permitidas. PADRONIZACAO DE 19/10/2026 (autorizada pelo usuario): as ancoras visuais do card passaram a viver em CartaoFeedbackCanonico.tsx, compartilhado pela lista e pela fila. PADRONIZACAO DE 26/12/2026 (etapa E083 do plano de design): as bordas com opacidade propria (border-border/NN) foram unificadas em border-border nos trechos congelados; o resto de cada trecho e identico.",
   "arquivos": [
     {
       "caminho": "src/components/avaliacao/FeedbackCard.tsx",
@@ -217,7 +217,7 @@
       "ancoras": [
         {
           "id": "card-resumo",
-          "trecho": "className=\"rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 p-4"
+          "trecho": "className=\"rounded-xl border-border bg-gradient-to-b from-card to-card/60 p-4"
         },
         {
           "id": "titulo-widget",
@@ -413,7 +413,7 @@
         },
         {
           "id": "faixa-de-abas",
-          "trecho": "containerClassName=\"h-11 w-full rounded-xl border border-border/30 bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible\""
+          "trecho": "containerClassName=\"h-11 w-full rounded-xl border border-border bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible\""
         },
         {
           "id": "classe-aba-texto",
@@ -443,7 +443,7 @@
       "ancoras": [
         {
           "id": "card-raiz",
-          "trecho": "className=\"flex flex-col gap-3 rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-all hover:border-primary/30 hover:shadow-lg\""
+          "trecho": "className=\"flex flex-col gap-3 rounded-xl border-border bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-all hover:border-primary/30 hover:shadow-lg\""
         },
         {
           "id": "coluna-a-abre",
@@ -459,11 +459,11 @@
         },
         {
           "id": "citacao",
-          "trecho": "<blockquote className=\"border-l-2 border-border/60 pl-2.5 text-[11px] italic leading-snug text-muted-foreground\">"
+          "trecho": "<blockquote className=\"border-l-2 border-border pl-2.5 text-[11px] italic leading-snug text-muted-foreground\">"
         },
         {
           "id": "coluna-b-largura-fixa",
-          "trecho": "className=\"flex min-w-0 shrink-0 flex-row items-end justify-between gap-3 border-t border-border/20 pt-2.5 lg:w-[216px] lg:flex-col lg:items-start lg:justify-start lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0\""
+          "trecho": "className=\"flex min-w-0 shrink-0 flex-row items-end justify-between gap-3 border-t border-border pt-2.5 lg:w-[216px] lg:flex-col lg:items-start lg:justify-start lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0\""
         },
         {
           "id": "rotulo-gestor",
@@ -479,7 +479,7 @@
         },
         {
           "id": "coluna-c-largura-fixa",
-          "trecho": "className=\"flex shrink-0 flex-col gap-2 border-t border-border/20 pt-2.5 lg:w-[230px] lg:items-end lg:justify-center lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0\""
+          "trecho": "className=\"flex shrink-0 flex-col gap-2 border-t border-border pt-2.5 lg:w-[230px] lg:items-end lg:justify-center lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0\""
         },
         {
           "id": "nota-desempenho",
@@ -507,7 +507,7 @@
         },
         {
           "id": "linha-de-acoes",
-          "trecho": "<div className=\"flex flex-wrap items-center justify-between gap-2 border-t border-border/20 pt-2.5\">"
+          "trecho": "<div className=\"flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5\">"
         },
         {
           "id": "acoes-quebram",

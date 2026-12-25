@@ -117,7 +117,7 @@ export default function DesignSystemPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {colorTokens.map((c) => (
             <div key={c.name} className="space-y-2">
-              <div className={cn('h-20 rounded-2xl shadow-card border border-border/20', c.class)} />
+              <div className={cn('h-20 rounded-2xl shadow-card border border-border', c.class)} />
               <div>
                 <p className="text-sm font-body font-semibold">{c.name}</p>
                 <p className="text-[11px] text-muted-foreground font-mono">{c.var}</p>
@@ -173,7 +173,7 @@ export default function DesignSystemPage() {
               <h3 className="text-2xl font-display font-medium">Heading 3 — Display Medium</h3>
               <h4 className="text-xl font-display font-medium">Heading 4 — Display Medium</h4>
             </div>
-            <div className="border-t border-border/30 pt-4 space-y-2">
+            <div className="border-t border-border pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Texto — Plus Jakarta Sans (font-body / font-sans)
               </p>
@@ -206,7 +206,7 @@ export default function DesignSystemPage() {
                 <Button variant="link">Link</Button>
               </div>
             </div>
-            <div className="border-t border-border/30 pt-4">
+            <div className="border-t border-border pt-4">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Premium Variants</p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="premium">Premium</Button>
@@ -215,7 +215,7 @@ export default function DesignSystemPage() {
                 <Button variant="glass">Glass</Button>
               </div>
             </div>
-            <div className="border-t border-border/30 pt-4">
+            <div className="border-t border-border pt-4">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Sizes</p>
               <div className="flex flex-wrap items-center gap-3">
                 <Button size="sm">Small</Button>
@@ -301,7 +301,7 @@ export default function DesignSystemPage() {
                 <Badge variant="info">Info</Badge>
               </div>
             </div>
-            <div className="border-t border-border/30 pt-4">
+            <div className="border-t border-border pt-4">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Gamification</p>
               <div className="flex flex-wrap gap-2">
                 <Badge variant="xp">+100 XP</Badge>
@@ -311,7 +311,7 @@ export default function DesignSystemPage() {
                 <Badge variant="gradient-xp">Level Up</Badge>
               </div>
             </div>
-            <div className="border-t border-border/30 pt-4">
+            <div className="border-t border-border pt-4">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Sizes</p>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge size="sm">Small</Badge>
@@ -344,30 +344,10 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
-          ].map((s) => (
-            <div
-              key={s.name}
-              className={cn(
-                'h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center',
-                s.class
-              )}
-            >
-              <p className="text-xs font-mono text-muted-foreground">{s.name}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ═══ ANIMATIONS ═══ */}
-      <Section title="Animações" icon={Flame} delay={0.55}>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { name: 'fade-in', class: 'animate-fade-in' },
-            { name: 'scale-in', class: 'animate-scale-in' },
           ].map((a) => (
             <div
               key={a.name}
-              className="h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center"
+              className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />
               <p className="text-[10px] font-mono text-muted-foreground ml-2">{a.name}</p>

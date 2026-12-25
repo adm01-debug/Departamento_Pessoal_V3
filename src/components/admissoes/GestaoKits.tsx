@@ -269,7 +269,7 @@ export function GestaoKits({
         <motion.div custom={revealOffset + SLOT.estadoVazio} variants={cardVariants} initial="hidden" animate="visible">
           <div data-testid="kits-carregando" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: CARTOES_ESQUELETO }, (_, indice) => (
-              <Card key={indice} className="rounded-2xl border-border/40 bg-card/50 p-4">
+              <Card key={indice} className="rounded-2xl bg-card/50 p-4">
                 <Skeleton className="h-10 w-10 rounded-xl" />
                 <Skeleton className="mt-3 h-5 w-2/3" />
                 <Skeleton className="mt-2 h-3 w-1/3" />
@@ -324,7 +324,7 @@ export function GestaoKits({
     return (
       <AnimatePresence>
         <motion.div custom={revealOffset + SLOT.estadoVazio} variants={cardVariants} initial="hidden" animate="visible">
-          <Card className="rounded-2xl border-2 border-dashed border-border/50 p-12 text-center text-muted-foreground">
+          <Card className="rounded-2xl border-2 border-dashed p-12 text-center text-muted-foreground">
             <Package className="mx-auto mb-4 h-12 w-12 opacity-20" />
             <p className="font-display font-medium">Nenhum perfil de kit cadastrado</p>
             <p className="text-sm">Use “Novo Kit” para criar o primeiro — ele passa a aparecer aqui.</p>
@@ -354,7 +354,7 @@ export function GestaoKits({
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar kit por nome, departamento ou item…"
               aria-label="Buscar kit por nome, departamento ou item"
-              className="h-10 rounded-xl border-border/40 bg-background/70 pl-9 text-sm"
+              className="h-10 rounded-xl border-border bg-background/70 pl-9 text-sm"
             />
           </motion.div>
 
@@ -368,7 +368,7 @@ export function GestaoKits({
             <Select value={departamento} onValueChange={setDepartamento}>
               <SelectTrigger
                 aria-label="Filtrar kits por departamento"
-                className="h-10 w-full rounded-xl border-border/40 bg-background/70 text-xs"
+                className="h-10 w-full rounded-xl border-border bg-background/70 text-xs"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -393,7 +393,7 @@ export function GestaoKits({
             <Select value={status} onValueChange={(valor) => setStatus(valor as StatusKit)}>
               <SelectTrigger
                 aria-label="Filtrar kits por status"
-                className="h-10 w-full gap-1.5 rounded-xl border-border/40 bg-background/70 text-xs"
+                className="h-10 w-full gap-1.5 rounded-xl border-border bg-background/70 text-xs"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -415,7 +415,7 @@ export function GestaoKits({
             <Select value={ordem} onValueChange={(valor) => setOrdem(valor as OrdemKit)}>
               <SelectTrigger
                 aria-label="Ordenar kits"
-                className="h-10 w-full gap-1.5 rounded-xl border-border/40 bg-background/70 text-xs"
+                className="h-10 w-full gap-1.5 rounded-xl border-border bg-background/70 text-xs"
               >
                 <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 <SelectValue />
@@ -461,7 +461,7 @@ export function GestaoKits({
             initial="hidden"
             animate="visible"
           >
-            <Card className="rounded-2xl border-2 border-dashed border-border/50 p-12 text-center text-muted-foreground">
+            <Card className="rounded-2xl border-2 border-dashed p-12 text-center text-muted-foreground">
               <Search className="mx-auto mb-4 h-12 w-12 opacity-20" />
               <p className="font-display font-medium">Nenhum kit com os filtros atuais</p>
               <p className="text-sm">Ajuste a busca ou limpe os filtros para ver todos os perfis.</p>
@@ -524,7 +524,7 @@ function KitOnboardingCard({
   const subtitulo = departamentoDoKit(kit.nome, departamentos) ?? dataDeCriacao(kit.created_at);
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden rounded-2xl border-border/40 bg-card/50 transition-colors hover:border-border/70">
+    <Card className="flex h-full flex-col overflow-hidden rounded-2xl bg-card/50 transition-colors hover:">
       {/* CARD-CONTENT — uma coluna: não há imagem do kit (sem coluna no banco),
           então a informação real ocupa a largura inteira do card. */}
       <div className="p-4">
@@ -594,7 +594,7 @@ function KitOnboardingCard({
       {/* CARD-FOOTER — divisória fina + ação principal ("Gerenciar kit →").
           É a ÚNICA ação do card; o antigo menu ⋮ foi removido por duplicar
           exatamente esta mesma edição. */}
-      <div className="mt-auto flex items-center justify-end border-t border-border/40 px-3 py-3">
+      <div className="mt-auto flex items-center justify-end border-t border-border px-3 py-3">
         <Button
           variant="default"
           size="sm"

@@ -90,7 +90,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
           Pagar Salários
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-xl overflow-hidden p-0 gap-0 border-border/40">
+      <DialogContent className="max-w-xl overflow-hidden p-0 gap-0 border-border">
         <div className="bg-gradient-to-r from-success to-primary p-6 text-white">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs">
@@ -117,7 +117,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   <Card
                     className={cn(
                       'cursor-pointer transition-all border-2',
-                      method === 'pix' ? 'border-primary bg-primary/5' : 'border-border/30 hover:border-primary/20'
+                      method === 'pix' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/20'
                     )}
                     onClick={() => setMethod('pix')}
                   >
@@ -137,7 +137,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   <Card
                     className={cn(
                       'cursor-pointer transition-all border-2',
-                      method === 'cnab' ? 'border-primary bg-primary/5' : 'border-border/30 hover:border-primary/20'
+                      method === 'cnab' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/20'
                     )}
                     onClick={() => setMethod('cnab')}
                   >
@@ -155,7 +155,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   </Card>
                 </div>
 
-                <div className="bg-muted/30 p-4 rounded-xl border border-border/30 flex items-start gap-3">
+                <div className="bg-muted/30 p-4 rounded-xl border border-border flex items-start gap-3">
                   <ShieldCheck className="h-5 w-5 text-success mt-0.5" />
                   <p className="text-xs text-muted-foreground italic">
                     Conexão segura via TLS 1.3. Os dados bancários dos colaboradores estão criptografados em

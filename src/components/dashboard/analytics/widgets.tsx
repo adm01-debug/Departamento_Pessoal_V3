@@ -103,7 +103,7 @@ export function QuickStat({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="flex items-center gap-3.5 p-3.5 rounded-xl glass hover:border-border/60 transition-all group"
+      className="flex items-center gap-3.5 p-3.5 rounded-xl glass hover:border-border transition-all group"
     >
       <div
         className={cn(
@@ -298,7 +298,7 @@ export function ESocialMonitorWidget() {
         </Badge>
       </div>
 
-      <div className="p-3 rounded-xl bg-muted/20 border border-border/30 space-y-2">
+      <div className="p-3 rounded-xl bg-muted/20 border border-border space-y-2">
         <div className="flex justify-between text-[11px]">
           <span>Eventos S-1200</span>
           <span className="font-bold">148/150</span>
@@ -309,11 +309,11 @@ export function ESocialMonitorWidget() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-[10px]">
+        <div className="p-2 rounded-lg border border-border bg-background/50 text-[10px]">
           <p className="text-muted-foreground">Certificado</p>
           <p className="font-bold text-success">Válido (224d)</p>
         </div>
-        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-[10px]">
+        <div className="p-2 rounded-lg border border-border bg-background/50 text-[10px]">
           <p className="text-muted-foreground">Último Envio</p>
           <p className="font-bold">Hoje, 14:30</p>
         </div>

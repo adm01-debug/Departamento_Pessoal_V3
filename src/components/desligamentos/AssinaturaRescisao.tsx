@@ -59,7 +59,7 @@ export function AssinaturaRescisao({ desligamentoId, empresaId, assinadoEmpresa,
   );
 
   return (
-    <div className="space-y-2 rounded-md border border-border/60 p-2.5">
+    <div className="space-y-2 rounded-md border border-border p-2.5">
       <p className="text-[11px] font-body text-muted-foreground">
         A rescisão precisa das duas assinaturas digitais antes do pagamento.
       </p>

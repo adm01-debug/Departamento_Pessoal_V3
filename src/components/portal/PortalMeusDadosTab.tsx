@@ -68,7 +68,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
 
   return (
     <div className="max-w-2xl space-y-4">
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader>
           <CardTitle className="text-sm font-display flex items-center gap-2">
             <UserCircle className="h-4 w-4 text-primary" />
@@ -79,7 +79,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
           {campos.map((item) => (
             <div
               key={item.label}
-              className="flex justify-between items-center py-2 border-b border-border/20 last:border-0"
+              className="flex justify-between items-center py-2 border-b border-border last:border-0"
             >
               <span className="text-sm text-muted-foreground font-body">{item.label}</span>
               <span className="text-sm font-body font-medium">{item.value}</span>
@@ -124,7 +124,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
         </CardContent>
       </Card>
 
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader>
           <CardTitle className="text-sm font-display flex items-center gap-2">
             <Shield className="h-4 w-4 text-info" />
@@ -143,7 +143,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
         </CardContent>
       </Card>
 
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader>
           <CardTitle className="text-sm font-display flex items-center gap-2">
             <BellRing className="h-4 w-4 text-warning" />

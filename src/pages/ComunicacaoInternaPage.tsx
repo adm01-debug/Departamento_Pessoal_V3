@@ -214,7 +214,7 @@ export default function ComunicacaoInternaPage() {
       >
         <Card
           className={cn(
-            'border border-border/30 rounded-xl transition-all hover:shadow-elevated group',
+            'border border-border rounded-xl transition-all hover:shadow-elevated group',
             !isLido && 'border-l-4 border-l-primary bg-primary/[0.02]'
           )}
         >
@@ -243,7 +243,7 @@ export default function ComunicacaoInternaPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 text-[11px] rounded-lg text-primary"
+                      className=" text-[11px] rounded-lg text-primary"
                       onClick={() => marcarLido.mutate(c.id)}
                     >
                       <Eye className="h-3 w-3 mr-1" />
@@ -333,7 +333,7 @@ export default function ComunicacaoInternaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border border-border/30 rounded-2xl overflow-hidden">
+              <Card className="border rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', s.gradient)} />
                 <CardContent className="p-4 flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', s.gradient)}>
@@ -484,7 +484,7 @@ export default function ComunicacaoInternaPage() {
                 <Spinner size="lg" />
               </div>
             ) : comunicadosFiltrados.length === 0 ? (
-              <Card className="border border-border/30 rounded-xl">
+              <Card className="border rounded-xl">
                 <CardContent className="py-12 text-center text-muted-foreground">
                   <Megaphone className="mx-auto h-12 w-12 mb-4 opacity-30" />
                   <p className="font-body">Nenhum comunicado encontrado</p>
@@ -553,7 +553,7 @@ export default function ComunicacaoInternaPage() {
             {loadEtica ? (
               <Spinner />
             ) : (
-              <Card className="border border-border/30 rounded-xl">
+              <Card className="border rounded-xl">
                 <Table>
                   <TableHeader>
                     <TableRow>

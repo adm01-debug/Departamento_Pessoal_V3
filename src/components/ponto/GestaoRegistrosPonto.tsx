@@ -210,7 +210,7 @@ export function GestaoRegistrosPonto() {
       transition={{ delay: 0.35 }}
       className="mt-6"
     >
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <div className="flex flex-col gap-4">
@@ -317,7 +317,7 @@ export function GestaoRegistrosPonto() {
                   placeholder="Buscar colaborador, departamento ou cargo..."
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
-                  className="pl-9 h-9 rounded-xl border-border/40 bg-muted/20 focus:bg-background transition-colors"
+                  className="pl-9 rounded-xl border-border bg-muted/20 focus:bg-background transition-colors"
                 />
               </div>
 
@@ -335,7 +335,7 @@ export function GestaoRegistrosPonto() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
+                      className="px-2 text-[10px] text-primary hover:bg-primary/20"
                       disabled={aprovarLote.isPending}
                       onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >
@@ -434,10 +434,10 @@ export function GestaoRegistrosPonto() {
                                     <img
                                       src={r.colaborador.foto_url}
                                       alt=""
-                                      className="h-7 w-7 rounded-full object-cover"
+                                      className="w-7 rounded-full object-cover"
                                     />
                                   ) : (
-                                    <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
+                                    <div className="w-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
                                       {(r.colaborador?.nome_completo || '?')[0]}
                                     </div>
                                   )}
@@ -526,7 +526,7 @@ export function GestaoRegistrosPonto() {
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Histórico"
-                                    className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
+                                    className="w-7 rounded-lg hover:bg-info/10 text-info"
                                     onClick={() =>
                                       setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
                                     }

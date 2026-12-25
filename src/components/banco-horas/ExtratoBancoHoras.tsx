@@ -191,7 +191,7 @@ const POR_PAGINA_PADRAO = 8;
  * 66 px em "Saldo atual" na mesma tabela).
  *
  * O divisor inferior vem do `after` (1 px em `bg-border/40`, o mesmo tom que o
- * `border-border/40` da linha do cabeçalho usava) e não de um `border` na
+ * `border-border` da linha do cabeçalho usava) e não de um `border` na
  * `<tr>`: em `border-collapse` a borda colapsada fica ancorada na GRADE da
  * tabela e sobraria um risco solto no lugar antigo quando o `th` deslizasse.
  */
@@ -471,10 +471,10 @@ export function ExtratoBancoHoras({
           data-entrada="cascata"
           /* `flex-1 min-h-0`: o card ABSORVE a altura que a grade estica nesta
              coluna (ver `GRADE_COLUNAS`) e a reparte nas três faixas abaixo. */
-          className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[11px] border-border/50"
+          className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[11px] border-border"
         >
           {/* ── FAIXA 1: cabeçalho da seção (`shrink-0`: altura do conteúdo) ── */}
-          <div className="flex min-h-[38px] shrink-0 flex-wrap items-center justify-between gap-x-[12px] gap-y-[6px] border-b border-border/40 px-[14px] pb-[8px] pt-[10px]">
+          <div className="flex min-h-[38px] shrink-0 flex-wrap items-center justify-between gap-x-[12px] gap-y-[6px] border-b border-border px-[14px] pb-[8px] pt-[10px]">
             <div className="flex min-w-0 items-center gap-[9px]">
               <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[8px] bg-info/15 text-info">
                 <History className="h-[14px] w-[14px]" aria-hidden />
@@ -609,7 +609,7 @@ export function ExtratoBancoHoras({
                           key={registro.id}
                           index={posicao}
                           variants={variantesLinha}
-                          className={cn('h-12 border-border/30', CLASSE_LINHA_HOVER)}
+                          className={cn('border-border', CLASSE_LINHA_HOVER)}
                         >
                           <TableCell className={CLASSE_CELULA}>
                             <div className="flex min-w-0 items-center gap-[7px]">
@@ -747,7 +747,7 @@ export function ExtratoBancoHoras({
                 label={rotuloPaginacao}
                 /* FAIXA 3: `mt-auto` ancora a paginação na BASE do card, mesmo
                    quando a área da tabela tem sobra de altura. */
-                className="mt-auto shrink-0 border-t border-border/40 px-[14px] py-[4px]"
+                className="mt-auto shrink-0 border-t border-border px-[14px] py-[4px]"
               />
             </>
           )}

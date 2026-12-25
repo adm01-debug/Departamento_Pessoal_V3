@@ -67,7 +67,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated shrink-0 h-[190px] flex flex-col"
+      className="border border-border rounded-2xl shadow-elevated shrink-0 h-[190px] flex flex-col"
     >
       <CardContent className="p-4 flex-1 flex flex-col min-h-0">
         <div className="flex items-start justify-between gap-2 mb-1 shrink-0">
@@ -82,7 +82,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             <Button
               size="icon"
               variant="outline"
-              className="h-7 w-7"
+              className=" w-7"
               aria-label="Nova anotação"
               onClick={() => setFormOpen(true)}
             >
@@ -162,7 +162,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             {recentes.map((a) => (
               <div
                 key={a.id}
-                className="flex items-start gap-2.5 rounded-xl border border-border/30 bg-background/70 p-2.5"
+                className="flex items-start gap-2.5 rounded-xl border border-border bg-background/70 p-2.5"
               >
                 <div className="h-6 w-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-medium shrink-0">
                   {a.titulo?.[0]?.toUpperCase() ?? '?'}

@@ -435,7 +435,11 @@
 
   /* Glassmorphism */
   .glass {
-    @apply bg-card/60 backdrop-blur-[16px] border border-border/50 shadow-glass;
+    @apply bg-card/60 backdrop-blur-[16px] border border-border shadow-glass;
+  }
+
+  .glass-dark {
+    @apply bg-card/30 backdrop-blur-[16px] border border-border shadow-glass;
   }
 
   /* ─── Organograma: linhas de conexão (fonte única) ───

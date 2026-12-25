@@ -105,7 +105,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
       : 0;
 
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+    <Card className="border rounded-2xl overflow-hidden shadow-xs">
       <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
         <CardTitle className="text-h3 font-display flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">
@@ -167,7 +167,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
         <div className="flex gap-2">
           <Button
             variant="outline"
-            className="flex-1 rounded-xl gap-2 font-body text-xs border-info/20 text-info hover:bg-info/5 h-9"
+            className="flex-1 rounded-xl gap-2 font-body text-xs border-info/20 text-info hover:bg-info/5"
             onClick={() => window.open('/esocial', '_blank', 'noopener')}
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
           </Button>
           <Button
             variant="default"
-            className="flex-1 rounded-xl gap-2 font-body text-xs bg-info hover:bg-info/90 h-9"
+            className="flex-1 rounded-xl gap-2 font-body text-xs bg-info hover:bg-info/90"
             onClick={() => setShowConciliation(!showConciliation)}
           >
             <Calculator className="h-3.5 w-3.5" />
@@ -189,7 +189,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-border/20 pt-4"
+              className="overflow-hidden border-t border-border pt-4"
             >
               {/* Os totalizadores S-5001/S-5003 devolvidos pelo eSocial ainda não são importados pelo sistema;
                   sem eles não há base real para apontar divergências ou conciliação. */}

@@ -143,7 +143,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
             return (
               <label
                 key={c.key}
-                className="flex items-start gap-3 rounded-lg border border-border/40 p-3 cursor-pointer hover:bg-muted/30 transition-colors"
+                className="flex items-start gap-3 rounded-lg border border-border p-3 cursor-pointer hover:bg-muted/30 transition-colors"
               >
                 <Checkbox
                   checked={!!selected[c.key]}

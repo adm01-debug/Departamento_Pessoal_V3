@@ -170,8 +170,8 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
 
   if (!evento) {
     return (
-      <Card className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 bg-card/60 px-4 py-10 text-center">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+      <Card className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-card/60 px-4 py-10 text-center">
+        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
           <FileText className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-xs font-medium">Nenhum evento selecionado</p>
@@ -199,8 +199,8 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
   };
 
   return (
-    <Card className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border/60">
-      <div className="flex items-center gap-2 border-b border-border/50 px-3.5 py-2.5">
+    <Card className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border">
+      <div className="flex items-center gap-2 border-b border-border px-3.5 py-2.5">
         <FileText className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <h3 className="truncate text-[13px] leading-tight font-semibold">Detalhes do Evento</h3>
         <Button
@@ -230,7 +230,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
         </div>
 
         {/* Metadados — cada linha com ícone, rótulo e valor alinhado */}
-        <dl className="divide-y divide-border/40">
+        <dl className="divide-y divide-border">
           <LinhaMetadado icone={UserRound} rotulo="Responsável" valor={responsavelDoEvento(evento)} />
           <LinhaMetadado icone={Table2} rotulo="Entidade" valor={evento.tabela} />
           <LinhaMetadado icone={Fingerprint} rotulo="Identificador" valor={evento.registroId ?? '—'} mono />
@@ -262,14 +262,14 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
               {copiado ? 'Copiado' : 'Copiar'}
             </Button>
           </div>
-          <pre className="max-h-[132px] overflow-auto rounded-lg border border-border/40 bg-background/70 p-2.5 font-mono text-[10.5px] leading-relaxed break-words whitespace-pre-wrap text-foreground/90">
+          <pre className="max-h-[132px] overflow-auto rounded-lg border border-border bg-background/70 p-2.5 font-mono text-[10.5px] leading-relaxed break-words whitespace-pre-wrap text-foreground/90">
             {json}
           </pre>
         </section>
       </div>
 
       {/* Integridade da evidência — sempre no pé do painel */}
-      <div className="border-t border-border/50 px-3.5 py-2.5">
+      <div className="border-t border-border px-3.5 py-2.5">
         <div className={cn('flex items-start gap-2 rounded-lg border px-2.5 py-2.5', cartao.caixa)}>
           <span
             className={cn('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md', cartao.iconeCaixa)}
@@ -315,7 +315,7 @@ function LinhaMetadado({ icone: Icone, rotulo, valor, mono = false }: LinhaMetad
       <dd
         className={cn(
           'ml-auto min-w-0 text-right text-[11px] break-words text-foreground/90',
-          mono && 'rounded border border-border/40 bg-muted/30 px-1.5 font-mono text-[10px]'
+          mono && 'rounded border border-border bg-muted/30 px-1.5 font-mono text-[10px]'
         )}
         title={valor}
       >

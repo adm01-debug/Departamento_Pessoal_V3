@@ -152,7 +152,7 @@ function Paginacao({
   onPorPagina: (p: number) => void;
 }) {
   return (
-    <div className="border-t border-border/30 px-4 py-1.5">
+    <div className="border-t border-border px-4 py-1.5">
       <AppPagination
         page={pagina}
         total={total}
@@ -208,7 +208,7 @@ function EtapaPills({
                 'inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-body transition-colors',
                 selecionada
                   ? 'border-primary/40 bg-primary/15 text-primary'
-                  : 'border-border/40 bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'
+                  : 'border-border bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'
               )}
               aria-pressed={selecionada}
             >
@@ -266,7 +266,7 @@ function VisualizacaoToggle({
   };
 
   return (
-    <div className="relative grid grid-cols-2 rounded-xl border border-border/40 bg-card/50 p-1">
+    <div className="relative grid grid-cols-2 rounded-xl border border-border bg-card/50 p-1">
       {/* UM contorno único e permanente — CSS puro, só `transform` (GPU). */}
       <SlidingIndicator atual={visual === 'cards' ? 1 : 0} />
       {opcoes.map(({ value: v, label, icon: Icon }) => {
@@ -326,8 +326,8 @@ function TabelaDesligamentos({
     <div className="overflow-x-auto">
       <Table>
         <TableHeader>
-          <TableRow className="border-border/30 bg-muted/40 hover:bg-muted/40">
-            <TableHead className="h-11 w-10 pr-0">
+          <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
+            <TableHead className="w-10 pr-0">
               <Checkbox
                 checked={todosMarcados}
                 onCheckedChange={(v) => onToggleTodos(v === true)}
@@ -355,7 +355,7 @@ function TabelaDesligamentos({
               <CascadeTableRow
                 key={id}
                 index={i}
-                className="group cursor-pointer border-b border-border/20 transition-colors hover:bg-muted/20"
+                className="group cursor-pointer border-b border-border transition-colors hover:bg-muted/20"
                 onClick={() => acoes.onOpenDetalhes(d)}
               >
                 <TableCell className="py-2.5 pr-0" onClick={(e) => e.stopPropagation()}>
@@ -411,7 +411,7 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Mais opções" className="h-7 w-7 text-muted-foreground">
+        <Button variant="ghost" size="icon" aria-label="Mais opções" className=" w-7 text-muted-foreground">
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
@@ -460,7 +460,7 @@ function CardsDesligamentos({ itens, hojeMs, ...acoes }: { itens: DesligamentoLi
               // remonta quem já está na tela, então a entrada não reinicia.
               {...entradaCard(indice)}
               onClick={() => acoes.onOpenDetalhes(d)}
-              className="cursor-pointer rounded-xl border border-border/40 bg-card/60 p-3 transition-colors hover:border-primary/30 hover:bg-muted/20"
+              className="cursor-pointer rounded-xl border border-border bg-card/60 p-3 transition-colors hover:border-primary/30 hover:bg-muted/20"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
@@ -763,8 +763,8 @@ export function GestaoDesligamentos({
           sequência em que aparecem na tela. `EntradaPresenca` é o que libera o
           keyframe inicial bloqueado pelo `PageTransition`. */}
       <EntradaPresenca>
-        <MotionCard {...entradaCard(7)} className="overflow-hidden rounded-2xl border-border/40 bg-card/60">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/30 px-4 py-3">
+        <MotionCard {...entradaCard(7)} className="overflow-hidden rounded-2xl border-border bg-card/60">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
             <h3 className="flex items-center gap-2 font-display text-sm font-medium text-foreground">
               <List className="h-4 w-4 text-primary" />
               Processos
@@ -776,7 +776,7 @@ export function GestaoDesligamentos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-[34px] gap-2 rounded-lg border-border/40 font-body text-xs"
+                  className="h-[34px] gap-2 rounded-lg border-border font-body text-xs"
                 >
                   <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
                   {ORDENACOES.find((o) => o.value === ordenacao)?.label}
@@ -796,7 +796,7 @@ export function GestaoDesligamentos({
             original sem nenhuma ação ligada a ela. A ação aqui é a exportação
             que a página já oferece — aplicada só ao recorte marcado. */}
           {selecionados.size > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/30 bg-primary/5 px-4 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-primary/5 px-4 py-2">
               <span className="text-xs font-body text-muted-foreground">
                 <span className="font-semibold text-foreground">{selecionados.size}</span>{' '}
                 {selecionados.size === 1 ? 'processo selecionado' : 'processos selecionados'}
@@ -805,7 +805,7 @@ export function GestaoDesligamentos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-2 rounded-lg border-border/40 font-body text-xs"
+                  className="h-8 gap-2 rounded-lg border-border font-body text-xs"
                   onClick={() => onExportarSelecionados(Array.from(selecionados))}
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" />
