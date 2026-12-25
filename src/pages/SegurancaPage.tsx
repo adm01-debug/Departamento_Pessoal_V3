@@ -243,6 +243,9 @@ export default function SegurancaPage() {
                               size="sm"
                               className="text-xs rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+                              disabled={
+                                resolveAlertMutation.isPending && resolveAlertMutation.variables?.id === alert.id
+                              }
                             >
                               Resolver
                             </Button>
@@ -425,6 +428,9 @@ export default function SegurancaPage() {
                               size="sm"
                               className="h-8 rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+                              disabled={
+                                resolveAlertMutation.isPending && resolveAlertMutation.variables?.id === alert.id
+                              }
                             >
                               Marcar Resolvido
                             </Button>
@@ -544,6 +550,7 @@ export default function SegurancaPage() {
                             size="sm"
                             className="h-8 text-success hover:text-success hover:bg-success/10 rounded-lg gap-2"
                             onClick={() => unblockMutation.mutate(ip.id)}
+                            disabled={unblockMutation.isPending && unblockMutation.variables === ip.id}
                           >
                             <Unlock className="h-3 w-3" /> Desbloquear
                           </Button>

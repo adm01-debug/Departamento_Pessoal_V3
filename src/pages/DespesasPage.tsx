@@ -432,6 +432,7 @@ export default function DespesasPage() {
                                 className="text-success h-8 w-8"
                                 title="Aprovar"
                                 onClick={() => aprovar.mutate(d.id)}
+                                disabled={aprovar.isPending && aprovar.variables === d.id}
                               >
                                 <CheckCircle className="h-4 w-4" />
                               </Button>
