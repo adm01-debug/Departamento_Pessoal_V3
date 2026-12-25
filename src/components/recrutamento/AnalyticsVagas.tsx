@@ -79,7 +79,7 @@ export function AnalyticsVagas({
         }
       >
         {vagas.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-7 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-background/30 px-4 py-7 text-center">
             <Briefcase className="h-5 w-5 text-muted-foreground/40" aria-hidden />
             <p className="text-[12px] font-medium text-foreground/80">Nenhuma vaga cadastrada</p>
             <p className="max-w-[210px] text-[10.5px] leading-snug text-muted-foreground">

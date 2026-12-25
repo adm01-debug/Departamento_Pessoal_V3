@@ -84,17 +84,17 @@ export interface EventoDerivado {
 export const OUTROS: ModuloAuditoria = {
   tabela: null,
   rotulo: 'Outros',
-  tinta: 'border-border/50 bg-muted/40 text-muted-foreground',
+  tinta: 'border-border bg-muted/40 text-muted-foreground',
   marcador: 'bg-muted-foreground',
   // "Outros" não vira chip na barra de filtros; o tema só existe para satisfazer
   // o contrato do tipo, no mesmo tom neutro da tinta/marcador.
   tema: {
     ponto: 'bg-muted-foreground',
     texto: 'text-muted-foreground',
-    borda: 'border-border/50',
+    borda: 'border-border',
     fundo: 'bg-muted/30',
     hoverFundo: 'hover:bg-muted/40',
-    hoverBorda: 'hover:border-border/70',
+    hoverBorda: 'hover:border-border',
     hoverTexto: 'hover:text-foreground',
     contador: 'bg-muted/50 text-muted-foreground',
     fundoAtivo: 'bg-muted/50',

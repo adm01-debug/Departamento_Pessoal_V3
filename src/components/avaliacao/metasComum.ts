@@ -141,7 +141,7 @@ export const ETIQUETA_BASE =
  * seja: nenhuma etiqueta de rascunho existe e nenhuma regra nova é criada aqui
  * (um status `rascunho` continua caindo em "Em dia"/"Em risco" pela derivação).
  */
-export const CLASSE_NEUTRA = 'border-border/60 bg-muted/40 text-muted-foreground';
+export const CLASSE_NEUTRA = 'border-border bg-muted/40 text-muted-foreground';
 
 /**
  * Pele por TIPO de meta — DISCRETA de propósito (fundo a 10 %, borda a 25 %,

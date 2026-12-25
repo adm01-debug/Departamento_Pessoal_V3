@@ -43,7 +43,7 @@ const TOM_DETALHE: Record<'a_vencer' | 'vencido', string> = {
  */
 function MiniaturaCertificado({ certificado }: { certificado: Certificado }) {
   return (
-    <div className="relative h-[112px] w-[92px] shrink-0 overflow-hidden rounded-lg border border-border/50">
+    <div className="relative h-[112px] w-[92px] shrink-0 overflow-hidden rounded-lg border border-border">
       <TrainingCover
         tipo="certificate"
         nome={certificado.cursoNome}
@@ -91,7 +91,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
     <article
       data-certificado-card={certificado.id}
       aria-labelledby={`certificado-${certificado.id}`}
-      className="group flex h-full min-w-0 flex-col rounded-xl border border-border/50 bg-card/50 p-3 transition-colors duration-200 hover:border-primary/35 hover:bg-card/80 focus-within:border-primary/40"
+      className="group flex h-full min-w-0 flex-col rounded-xl border border-border bg-card/50 p-3 transition-colors duration-200 hover:border-primary/35 hover:bg-card/80 focus-within:border-primary/40"
     >
       <div className="flex min-w-0 gap-3">
         <MiniaturaCertificado certificado={certificado} />
@@ -123,7 +123,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           </p>
 
           <div className="mt-auto flex min-w-0 items-center gap-2 pt-2">
-            <Avatar className="h-[30px] w-[30px] shrink-0 border border-border/50">
+            <Avatar className="h-[30px] w-[30px] shrink-0 border border-border">
               {certificado.colaboradorFoto && (
                 <AvatarImage src={certificado.colaboradorFoto} alt={certificado.colaboradorNome} />
               )}
@@ -152,7 +152,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
 
       <dl
         data-certificado-metadados
-        className="mt-2.5 grid grid-cols-[minmax(0,0.87fr)_minmax(0,1.12fr)_minmax(0,1.11fr)] items-start gap-x-2.5 rounded-lg border-y border-border/40 px-3 py-3"
+        className="mt-2.5 grid grid-cols-[minmax(0,0.87fr)_minmax(0,1.12fr)_minmax(0,1.11fr)] items-start gap-x-2.5 rounded-lg border-y border-border px-3 py-3"
       >
         <div data-meta="emissao" className="min-w-0">
           <dt className="text-[10px] font-medium uppercase leading-tight tracking-[0.08em] text-muted-foreground">
@@ -216,7 +216,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           variant="outline"
           onClick={() => onVisualizar(certificado)}
           aria-label={`Visualizar certificado de ${certificado.colaboradorNome}`}
-          className="h-9 min-w-0 flex-1 gap-1.5 rounded-lg border-border/60 px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-w-0 flex-1 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="truncate">Visualizar certificado</span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -231,7 +231,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
                 ? `Abrir arquivo do certificado de ${certificado.colaboradorNome}`
                 : `Baixar PDF do certificado de ${certificado.colaboradorNome}`
             }
-            className="h-9 min-w-0 flex-1 gap-1.5 rounded-lg border-border/60 px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-w-0 flex-1 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             {temArquivo ? <ExternalLink className="h-3.5 w-3.5 shrink-0" /> : <Link className="h-3.5 w-3.5 shrink-0" />}
             <span className="truncate">{temArquivo ? 'Abrir arquivo' : 'Baixar PDF'}</span>

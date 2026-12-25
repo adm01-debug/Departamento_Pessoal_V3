@@ -57,7 +57,7 @@ export function FolhaAuditoriaTable({ folhaId }: FolhaAuditoriaTableProps) {
         />
       </div>
 
-      <div className="rounded-xl border border-border/30 overflow-hidden bg-card">
+      <div className="rounded-xl border border-border overflow-hidden bg-card">
         <ScrollArea className="h-[400px]">
           <Table>
             <TableHeader className="bg-muted/50">

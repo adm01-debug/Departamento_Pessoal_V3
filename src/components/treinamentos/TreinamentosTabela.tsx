@@ -50,7 +50,7 @@ function LinhaTreinamento({ treinamento, index, participantes, onExcluir, animar
     <CascadeTableRow
       index={index}
       variants={animar ? linhaTabelaVariants : variantesEstaticas}
-      className="border-b border-border/25 transition-colors duration-200 hover:bg-muted/20"
+      className="border-b border-border transition-colors duration-200 hover:bg-muted/20"
     >
       <TableCell className="py-3.5 pr-3">
         <div className="flex min-w-0 items-center gap-3">
@@ -115,7 +115,7 @@ function CartaoTreinamento({ treinamento, index, participantes, onExcluir, anima
       variants={animar ? linhaTabelaVariants : variantesEstaticas}
       initial="hidden"
       animate="visible"
-      className="origin-center border-b border-border/25 p-4 last:border-0"
+      className="origin-center border-b border-border p-4 last:border-0"
     >
       <div className="flex items-start gap-3">
         <TreinamentoIcone categoria={treinamento.categoria} />
@@ -201,7 +201,7 @@ export function TreinamentosTabela({
 
   return (
     <EntradaPresenca>
-      <motion.div {...entradaCard(6)} className="overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
+      <motion.div {...entradaCard(6)} className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         {/* Desktop: 7 colunas. A rolagem horizontal fica DENTRO do card. */}
         <div className="hidden overflow-x-auto min-[1200px]:block">
           <Table className="w-full min-w-[920px] table-fixed">
@@ -215,7 +215,7 @@ export function TreinamentosTabela({
               <col className="w-[6%]" />
             </colgroup>
             <TableHeader>
-              <TableRow className="border-border/40 bg-muted/30 hover:bg-muted/30">
+              <TableRow className="border-border bg-muted/30 hover:bg-muted/30">
                 <TableHead className={HEAD_CLASS}>Treinamento</TableHead>
                 <TableHead className={cn(HEAD_CLASS, 'text-center')}>Categoria</TableHead>
                 <TableHead className={cn(HEAD_CLASS, 'text-center')}>Data</TableHead>
@@ -260,7 +260,7 @@ export function TreinamentosTabela({
           )}
         </div>
 
-        <div className="border-t border-border/40 px-4 py-2.5">
+        <div className="border-t border-border px-4 py-2.5">
           <AppPagination
             page={pagina.pagina}
             total={pagina.total}
@@ -295,7 +295,7 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
       role="alert"
       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-destructive/[0.04] px-4 py-12 text-center"
     >
-      <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+      <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
         <AlertTriangle className="h-5 w-5" aria-hidden />
       </span>
       <p className="text-sm font-medium text-foreground">Não foi possível carregar os treinamentos</p>
@@ -320,7 +320,7 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
 function EstadoVazio({ filtroAtivo }: { filtroAtivo: boolean }) {
   return (
     <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-12 text-center">
-      <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+      <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
         <Search className="h-5 w-5" />
       </span>
       <p className="text-sm font-medium text-foreground">Nenhum treinamento encontrado</p>
