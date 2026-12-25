@@ -46,7 +46,7 @@ export function CancelamentoFeedbackResumo({
         <Button
           variant="outline"
           size="sm"
-          className=" shrink-0 gap-1 rounded-lg px-2 text-[10px]"
+          className="shrink-0 gap-1 rounded-lg px-2 text-[10px]"
           onClick={onVerHistorico}
         >
           <History className="h-3 w-3" />

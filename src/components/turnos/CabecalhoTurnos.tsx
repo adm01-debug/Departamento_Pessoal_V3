@@ -89,11 +89,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-<<<<<<< HEAD
               className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
-=======
-              className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               onClick={onAnterior}
               aria-label="Período anterior"
             >
@@ -105,11 +101,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-<<<<<<< HEAD
               className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
-=======
-              className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               onClick={onProximo}
               aria-label="Próximo período"
             >

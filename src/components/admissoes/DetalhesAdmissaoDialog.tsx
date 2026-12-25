@@ -1147,11 +1147,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                                   variant="ghost"
                                                   size="icon"
                                                   aria-label="Aprovar"
-<<<<<<< HEAD
                                                   className="w-7 rounded-lg text-success hover:bg-success/10"
-=======
-                                                  className=" w-7 rounded-lg text-success hover:bg-success/10"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                                                   onClick={() => handleValidar(doc.tipo || doc.id, 'validado')}
                                                 >
                                                   <CheckCircle2 className="h-4 w-4" />
@@ -1167,11 +1163,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                                   variant="ghost"
                                                   size="icon"
                                                   aria-label="Rejeitar"
-<<<<<<< HEAD
                                                   className="w-7 rounded-lg text-destructive-vivid hover:bg-destructive-vivid/10"
-=======
-                                                  className=" w-7 rounded-lg text-destructive-vivid hover:bg-destructive-vivid/10"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                                                   onClick={() => handleValidar(doc.tipo || doc.id, 'rejeitado')}
                                                 >
                                                   <XCircle className="h-4 w-4" />

@@ -443,11 +443,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-<<<<<<< HEAD
             className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
-=======
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
@@ -481,11 +477,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-<<<<<<< HEAD
             className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
-=======
-            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
@@ -633,11 +625,7 @@ export function AuditoriaTab({
               <Button
                 variant="outline"
                 size="sm"
-<<<<<<< HEAD
                 className="border-warning/40 bg-transparent text-[10px] text-warning"
-=======
-                className=" border-warning/40 bg-transparent text-[10px] text-warning"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                 onClick={onTentarNovamente}
               >
                 Tentar novamente

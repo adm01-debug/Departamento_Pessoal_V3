@@ -25,11 +25,7 @@ const kpis = [
     icon: AlertTriangle,
     color: 'text-foreground',
     bgColor: 'bg-muted/50',
-<<<<<<< HEAD
     borderColor: 'border-border',
-=======
-    borderColor: 'border-border/40',
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
     tooltip: 'Total de medidas disciplinares registradas',
   },
   {

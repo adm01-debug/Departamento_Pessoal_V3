@@ -362,11 +362,7 @@ export default function LoginPage() {
                     )}
                     <Button
                       type="submit"
-<<<<<<< HEAD
-                      className="w-full rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
-=======
-                      className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+                      className="w-full  h-9  rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                       disabled={loading || totpCode.replace(/\s/g, '').length !== 6}
                     >
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -462,11 +458,7 @@ export default function LoginPage() {
                           )}
                           <Button
                             type="submit"
-<<<<<<< HEAD
-                            className="w-full rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
-=======
-                            className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+                            className="w-full  h-9  rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                             disabled={loading}
                           >
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -556,11 +548,7 @@ export default function LoginPage() {
                         )}
                         <Button
                           type="submit"
-<<<<<<< HEAD
-                          className="w-full rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
-=======
-                          className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+                          className="w-full  h-9  rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                           disabled={loading || authLoading || lockState.isLocked}
                         >
                           {(loading || authLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -581,11 +569,7 @@ export default function LoginPage() {
                             <Button
                               type="button"
                               variant="outline"
-<<<<<<< HEAD
-                              className="rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
-=======
-                              className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+                              className="h-9  rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
                               onClick={handleGoogleSignIn}
                               disabled={googleLoading}
                             >
@@ -620,11 +604,7 @@ export default function LoginPage() {
                           <Button
                             type="button"
                             variant="outline"
-<<<<<<< HEAD
-                            className="rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
-=======
-                            className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+                            className="h-9  rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
                             onClick={handleGovBrSignIn}
                             disabled={govBrLoading}
                           >

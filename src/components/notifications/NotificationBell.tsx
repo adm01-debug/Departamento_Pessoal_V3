@@ -81,11 +81,7 @@ export function NotificationBell() {
           )}
         </ScrollArea>
         {recentes.length > 0 && (
-<<<<<<< HEAD
           <div className="p-2 border-t border-border">
-=======
-          <div className="p-2 border-t border-border/20">
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             <Button
               variant="ghost"
               className="w-full text-xs h-8 rounded-lg font-body"

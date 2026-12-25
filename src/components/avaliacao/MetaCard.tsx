@@ -145,7 +145,7 @@ export function MetaCard({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className=" w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className="w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   aria-label={`Ações da meta ${meta?.titulo ?? ''}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />
@@ -231,11 +231,7 @@ export function MetaCard({
           <Button
             variant="outline"
             size="sm"
-<<<<<<< HEAD
             className="group  shrink-0 gap-1 rounded-lg border-border bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
-=======
-            className="group  shrink-0 gap-1 rounded-lg border-border/60 bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             onClick={() => onAbrirCiclo?.(cicloId)}
           >
             Ver ciclo

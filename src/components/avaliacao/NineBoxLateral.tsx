@@ -114,11 +114,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
             size="sm"
             onClick={() => onVerTodos?.()}
             disabled={ranking.length <= 3}
-<<<<<<< HEAD
             className="shrink-0 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground disabled:opacity-40"
-=======
-            className=" shrink-0 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground disabled:opacity-40"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
           >
             Ver todos
             <ArrowRight className="h-3 w-3" />

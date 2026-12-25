@@ -131,11 +131,7 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
       <DialogTrigger asChild>
         <Button
           size="sm"
-<<<<<<< HEAD
-          className="gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow"
-=======
-          className="h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+          className="h-9  gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
         >
           <Plus className="h-4 w-4" /> Novo Ciclo
         </Button>

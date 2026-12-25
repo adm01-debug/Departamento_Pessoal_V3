@@ -255,7 +255,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
             <Button
               variant="ghost"
               size="sm"
-              className=" gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+              className="gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
               onClick={copiar}
             >
               {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}

@@ -216,11 +216,7 @@ export function PainelAuditoriaRoi({
                       size="icon"
                       aria-label={`Histórico de ${p.colaborador?.nome_completo ?? 'pagamento'}`}
                       onClick={() => onVerHistorico(p)}
-<<<<<<< HEAD
                       className="w-7 opacity-0 group-hover:opacity-100 transition-opacity"
-=======
-                      className=" w-7 opacity-0 group-hover:opacity-100 transition-opacity"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                     >
                       <History className="h-3 w-3" />
                     </Button>

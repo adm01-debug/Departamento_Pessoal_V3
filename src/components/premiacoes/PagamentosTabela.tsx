@@ -544,11 +544,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
               <Button
                 size="icon"
                 variant="ghost"
-<<<<<<< HEAD
                 className="w-6 shrink-0 rounded-lg text-muted-foreground"
-=======
-                className=" w-6 shrink-0 rounded-lg text-muted-foreground"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                 aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
               >
                 <MoreVertical className="h-4 w-4" />

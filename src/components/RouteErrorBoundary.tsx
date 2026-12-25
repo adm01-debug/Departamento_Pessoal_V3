@@ -122,20 +122,12 @@ export class RouteErrorBoundary extends Component<Props, State> {
             )}
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
-<<<<<<< HEAD
-            <Button variant="outline" onClick={this.handleRetry} className="flex-1 rounded-xl gap-2 shadow-xs">
-=======
-            <Button variant="outline" onClick={this.handleRetry} className="flex-1 h-9 rounded-xl gap-2 shadow-xs">
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+            <Button variant="outline" onClick={this.handleRetry} className="flex-1  h-9  rounded-xl gap-2 shadow-xs">
               <RefreshCw className="h-4 w-4" /> Tentar novamente
             </Button>
             <Button
               onClick={this.handleGoHome}
-<<<<<<< HEAD
-              className="flex-1 rounded-xl gap-2 bg-foreground text-background hover:bg-foreground/90"
-=======
-              className="flex-1 h-9 rounded-xl gap-2 bg-foreground text-background hover:bg-foreground/90"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+              className="flex-1  h-9  rounded-xl gap-2 bg-foreground text-background hover:bg-foreground/90"
             >
               <Home className="h-4 w-4" /> Ir ao início
             </Button>

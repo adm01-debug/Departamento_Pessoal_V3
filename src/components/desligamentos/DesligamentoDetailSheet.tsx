@@ -690,11 +690,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     size="sm"
                     variant="ghost"
                     onClick={() => setMostrarBaseCalculo((v) => !v)}
-<<<<<<< HEAD
                     className="shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
-=======
-                    className=" shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   >
                     <Info className="h-3 w-3" />
                     {mostrarBaseCalculo ? 'Ocultar base' : 'Ver base de cálculo'}

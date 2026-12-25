@@ -250,11 +250,7 @@ export function ConfiguracoesGeraisTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.chave || !form.valor || criar.isPending}
-<<<<<<< HEAD
-                    className="w-full rounded-xl shadow-glow mt-2"
-=======
-                    className="w-full rounded-xl shadow-glow h-9 mt-2"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+                    className="w-full rounded-xl shadow-glow  h-9  mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Parâmetro
@@ -382,11 +378,7 @@ export function ConfiguracoesGeraisTab() {
             <Button
               onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
               disabled={!editando || !editando.valor.trim() || editar.isPending}
-<<<<<<< HEAD
-              className="w-full rounded-xl shadow-glow"
-=======
-              className="w-full rounded-xl shadow-glow h-9"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
+              className="w-full rounded-xl shadow-glow  h-9"
             >
               {editar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
               Salvar Alteração

@@ -142,13 +142,8 @@ export function PendenciasDetailDialog({
                   variant={filterType === type ? 'default' : 'outline'}
                   size="sm"
                   className={cn(
-<<<<<<< HEAD
-                    'rounded-lg h-11 px-4 font-medium transition-all text-xs whitespace-nowrap',
+                    'rounded-lg  h-9  px-4 font-medium transition-all text-xs whitespace-nowrap',
                     filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border'
-=======
-                    'rounded-lg h-9 px-4 font-medium transition-all text-xs whitespace-nowrap',
-                    filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border/10'
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   )}
                   onClick={() => onFilterTypeChange(type)}
                 >

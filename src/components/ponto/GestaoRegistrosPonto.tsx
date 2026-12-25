@@ -335,11 +335,7 @@ export function GestaoRegistrosPonto() {
                     <Button
                       variant="ghost"
                       size="sm"
-<<<<<<< HEAD
                       className="px-2 text-[10px] text-primary hover:bg-primary/20"
-=======
-                      className=" px-2 text-[10px] text-primary hover:bg-primary/20"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                       disabled={aprovarLote.isPending}
                       onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >
@@ -530,11 +526,7 @@ export function GestaoRegistrosPonto() {
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Histórico"
-<<<<<<< HEAD
                                     className="w-7 rounded-lg hover:bg-info/10 text-info"
-=======
-                                    className=" w-7 rounded-lg hover:bg-info/10 text-info"
->>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                                     onClick={() =>
                                       setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
                                     }

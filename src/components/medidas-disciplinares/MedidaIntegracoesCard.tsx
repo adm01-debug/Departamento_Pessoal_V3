@@ -229,7 +229,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
           <Button
             size="sm"
             variant="ghost"
-            className=" rounded-lg text-xs"
+            className="rounded-lg text-xs"
             onClick={() => {
               void qc.invalidateQueries({ queryKey: chaveIntegracao(medida.id) });
               void qc.invalidateQueries({ queryKey: chaveEventoESocial(medida.id, empresaId) });
