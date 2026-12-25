@@ -139,7 +139,7 @@ export function IPBlockingTab() {
           <CardTitle className="font-display">IPs Bloqueados</CardTitle>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" className="rounded-xl bg-gradient-to-r from-destructive to-warning font-body">
+              <Button size="sm" className="rounded-xl font-body">
                 <Plus className="h-4 w-4 mr-1" />
                 Bloquear IP
               </Button>
@@ -198,7 +198,8 @@ export function IPBlockingTab() {
                   </div>
                 )}
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-destructive to-warning"
+                  variant="destructive"
+                  className="w-full rounded-xl"
                   onClick={() => bloquear.mutate()}
                   disabled={!form.ip_address || bloquear.isPending}
                 >

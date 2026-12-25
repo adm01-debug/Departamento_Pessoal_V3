@@ -664,9 +664,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(
-'px-10 rounded-2xl text-lg font-bold transition-all',                           signature
-                            ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
-                            : 'bg-muted text-muted-foreground'
+'px-10 rounded-2xl text-lg font-bold transition-all', signature
+                            ?'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
+                            :'bg-muted text-muted-foreground'
                         )}
                       >
                         {signContract.isPending ? (

@@ -143,11 +143,7 @@ export default function DesligamentosPage() {
               <Calculator className="h-4 w-4 mr-2" />
               Calculadora
             </Button>
-            <Button
-              size="sm"
-              onClick={() => setShowNovo(true)}
-              className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70 hover:opacity-90 shadow-lg font-body"
-            >
+            <Button size="sm" onClick={() => setShowNovo(true)} className="rounded-xl font-body">
               <Plus className="h-4 w-4 mr-2" />
               Novo Desligamento
             </Button>

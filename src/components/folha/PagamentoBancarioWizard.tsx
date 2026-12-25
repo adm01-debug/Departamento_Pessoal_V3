@@ -202,7 +202,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       <Button variant="outline" className="rounded-xl flex-1" onClick={() => setCurrentStep(1)}>
                         Voltar
                       </Button>
-                      <Button className="rounded-xl flex-1 bg-success hover:bg-success/90" onClick={handleProcess}>
+                      <Button className="rounded-xl flex-1" onClick={handleProcess}>
                         Gerar Arquivo
                       </Button>
                     </div>

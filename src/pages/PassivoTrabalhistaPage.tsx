@@ -258,7 +258,7 @@ export default function PassivoTrabalhistaPage() {
           </Button>
           <Button
             size="sm"
-            className="rounded-xl shadow-lg bg-destructive hover:bg-destructive/90"
+            className="rounded-xl"
             disabled={!data?.riskEmployees?.length}
             onClick={() => {
               const linhas = (data?.riskEmployees ?? []).map((e: RiskEmp) => ({

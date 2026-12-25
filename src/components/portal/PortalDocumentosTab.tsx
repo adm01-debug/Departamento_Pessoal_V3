@@ -276,10 +276,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-h3 font-display font-bold">Gestão de Documentos</h2>
-        <Button
-          className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
-          onClick={() => setShowUpload(true)}
-        >
+        <Button className="rounded-xl font-body" onClick={() => setShowUpload(true)}>
           <Upload className="h-4 w-4 mr-2" />
           Enviar Novo
         </Button>
@@ -448,7 +445,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
-              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary  h-9"
+              className="h-11 w-full rounded-xl bg-gradient-to-r from-warning to-primary  h-9"
               onClick={handleUpload}
               disabled={uploading || !file || !tipo}
             >
