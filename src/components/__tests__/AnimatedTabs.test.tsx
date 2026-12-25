@@ -87,7 +87,7 @@ function PremiacoesLikeTabs({ initialValue = 'dashboard' }: { initialValue?: str
       <AnimatedTabsList
         value={value}
         onValueChange={setValue}
-        containerClassName="flex w-full items-stretch gap-0 rounded-2xl border border-border/40"
+        containerClassName="flex w-full items-stretch gap-0 rounded-2xl border border-border"
         listClassName="flex w-full items-stretch"
         highlightClassName="rounded-xl bg-gradient-to-b from-primary/15"
       >

@@ -304,7 +304,7 @@ export default function AdminDiagnosticoMigracaoPage() {
                 {grouped[cat].map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-start justify-between gap-3 py-1.5 border-b border-border/40 last:border-0"
+                    className="flex items-start justify-between gap-3 py-1.5 border-b border-border last:border-0"
                   >
                     <div className="flex items-start gap-2 min-w-0">
                       <StatusIcon status={c.status} />
@@ -331,7 +331,7 @@ export default function AdminDiagnosticoMigracaoPage() {
                 return (
                   <div
                     key={k}
-                    className="flex items-center justify-between gap-3 py-1.5 border-b border-border/40 last:border-0"
+                    className="flex items-center justify-between gap-3 py-1.5 border-b border-border last:border-0"
                   >
                     <div className="flex items-center gap-2">
                       <StatusIcon status={tone as Status} />
@@ -406,7 +406,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: 'ok
   const color =
     tone === 'ok' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : tone === 'fail' ? 'text-destructive' : '';
   return (
-    <div className="rounded-lg border border-border/40 p-3">
+    <div className="rounded-lg border border-border p-3">
       <p className="text-xs text-muted-foreground uppercase tracking-wide">{label}</p>
       <p className={`text-lg font-semibold ${color}`}>{value}</p>
     </div>

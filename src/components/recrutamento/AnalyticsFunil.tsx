@@ -103,7 +103,7 @@ export function AnalyticsFunil({
       }
     >
       {total === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-8 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-background/30 px-4 py-8 text-center">
           <p className="text-[12px] font-medium text-foreground/80">Nenhuma candidatura no funil</p>
           <p className="max-w-[260px] text-[10.5px] leading-snug text-muted-foreground">
             Assim que houver candidaturas, o volume e a conversão de cada etapa aparecem aqui.
@@ -166,7 +166,7 @@ export function AnalyticsFunil({
               return (
                 <motion.li
                   key={item.id}
-                  className="flex items-center gap-2 rounded-lg border border-border/40 bg-background/40 px-2.5 py-2"
+                  className="flex items-center gap-2 rounded-lg border border-border bg-background/40 px-2.5 py-2"
                   variants={VARIANTES_DESLIZE}
                   custom={{ deslocamento: DESLOCAMENTO_ETAPA_MOBILE_PX, atraso: atrasoEtapa(indice) }}
                   {...entradaEmCena}
@@ -204,7 +204,7 @@ export function AnalyticsFunil({
                 return (
                   <motion.div
                     key={`${conversao.de}-${conversao.para}`}
-                    className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2 py-1.5"
+                    className="min-w-0 rounded-lg border border-border bg-background/40 px-2 py-1.5"
                     variants={VARIANTES_MINI_CARD}
                     custom={{ atraso: atrasoMiniCard(indice) }}
                     {...entradaEmCena}

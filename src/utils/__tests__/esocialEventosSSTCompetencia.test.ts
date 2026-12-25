@@ -89,7 +89,14 @@ describe('gerarEventosSSTDaCompetencia', () => {
   it('não emite CAT para quase-acidente', async () => {
     montarBanco({
       incidentes: [
-        { id: 'inc-2', colaborador_id: 'col-1', data_hora: '2026-12-05T10:00:00', tipo: 'quase_acidente', local: 'Pátio', descricao: 'x' },
+        {
+          id: 'inc-2',
+          colaborador_id: 'col-1',
+          data_hora: '2026-12-05T10:00:00',
+          tipo: 'quase_acidente',
+          local: 'Pátio',
+          descricao: 'x',
+        },
       ],
       colaboradores: [{ id: 'col-1', cpf: CPF }],
     });
@@ -134,7 +141,17 @@ describe('gerarEventosSSTDaCompetencia', () => {
 
   it('pula o registro cujo evento já existe na competência', async () => {
     montarBanco({
-      asos: [{ id: 'aso-1', colaborador_id: 'col-1', data_exame: '2026-12-10', tipo: 'demissional', resultado: 'apto', medico_nome: null, medico_crm: null }],
+      asos: [
+        {
+          id: 'aso-1',
+          colaborador_id: 'col-1',
+          data_exame: '2026-12-10',
+          tipo: 'demissional',
+          resultado: 'apto',
+          medico_nome: null,
+          medico_crm: null,
+        },
+      ],
       colaboradores: [{ id: 'col-1', cpf: CPF }],
       eventoExistente: { id: 'ev-ja-existe' },
     });
@@ -146,7 +163,16 @@ describe('gerarEventosSSTDaCompetencia', () => {
 
   it('conta como inválido o registro sem CPF do colaborador', async () => {
     montarBanco({
-      incidentes: [{ id: 'inc-3', colaborador_id: 'col-9', data_hora: '2026-12-07T09:00:00', tipo: 'acidente_leve', local: 'Fábrica', descricao: 'corte' }],
+      incidentes: [
+        {
+          id: 'inc-3',
+          colaborador_id: 'col-9',
+          data_hora: '2026-12-07T09:00:00',
+          tipo: 'acidente_leve',
+          local: 'Fábrica',
+          descricao: 'corte',
+        },
+      ],
       colaboradores: [],
     });
 

@@ -26,7 +26,7 @@ export function LogsIntegracoesTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader>
           <CardTitle className="font-display flex items-center gap-2">

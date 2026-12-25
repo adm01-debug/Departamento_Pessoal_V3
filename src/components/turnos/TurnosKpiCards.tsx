@@ -4,7 +4,7 @@
  * ============================================================================
  *
  * Mesmo padrão visual dos KPI Cards do Dashboard Executivo: `Card` do design
- * system com `rounded-2xl`, borda `border-border/30`, ícone em círculo de tinta
+ * system com `rounded-2xl`, borda `border-border`, ícone em círculo de tinta
  * translúcida (`bg-{token}/10 text-{token}`), valor em `text-xl` display e
  * rótulo miúdo. A ENTRADA é a mesma cascata de lá — `MotionCard` +
  * `entradaKpiGlobal` (fila intercalada da régua global: 14px / 520ms / 120ms),
@@ -107,7 +107,7 @@ function KpiCard({ posicao, children }: { posicao: number; children: React.React
       initial="hidden"
       animate="visible"
       variants={entradaKpiGlobal}
-      className="h-full overflow-hidden rounded-2xl border border-border/30"
+      className="h-full overflow-hidden rounded-2xl border border-border"
     >
       <CardContent className="flex h-full flex-col gap-1 px-3 py-2.5">{children}</CardContent>
     </MotionCard>

@@ -64,7 +64,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
       <div className="lg:col-span-2 space-y-6">
-        <Card className="border border-border/40 shadow-xs rounded-2xl overflow-hidden">
+        <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Compass className="h-4 w-4 text-primary" /> Distribuição Geográfica de Batidas
@@ -101,7 +101,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
                     }
                   }
                   return (
-                    <div className="absolute inset-0 overflow-hidden rounded-xl border border-border/30 bg-muted/20">
+                    <div className="absolute inset-0 overflow-hidden rounded-xl border border-border bg-muted/20">
                       <div
                         className="absolute"
                         style={{ width: W, height: H, left: '50%', top: '50%', transform: 'translate(-50%,-50%)' }}
@@ -152,7 +152,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
       </div>
 
       <div className="space-y-6">
-        <Card className="border border-border/40 shadow-xs rounded-2xl overflow-hidden">
+        <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2 text-center">
             <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Índice de Geofencing

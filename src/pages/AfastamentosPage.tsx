@@ -48,6 +48,7 @@ import { Separator } from '@/components/ui/separator';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
@@ -173,7 +174,7 @@ export default function AfastamentosPage() {
               </div>
               <Input
                 placeholder="Filtrar por CID-10..."
-                className="pl-9 bg-card shadow-xs border-orange-200 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all"
+                className="pl-9 bg-card shadow-xs transition-all"
                 value={filtros.cid || ''}
                 onChange={(e) => setFiltros({ ...filtros, cid: e.target.value })}
               />
@@ -196,25 +197,25 @@ export default function AfastamentosPage() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'ativo' })}
-                  className="text-green-600 font-medium"
+                  className="text-success font-medium"
                 >
                   Ativos
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'aguardando_inss' })}
-                  className="text-orange-600 font-medium"
+                  className="text-warning font-medium"
                 >
                   Pendentes (INSS)
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'encerrado' })}
-                  className="text-gray-600 font-medium"
+                  className="text-muted-foreground font-medium"
                 >
                   Finalizados
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'prorrogado' })}
-                  className="text-blue-600 font-medium"
+                  className="text-info font-medium"
                 >
                   Prorrogados
                 </DropdownMenuItem>
@@ -320,7 +321,7 @@ export default function AfastamentosPage() {
             </TabsContent>
 
             <TabsContent value="prorrogacoes" className="mt-0">
-              <Card className="border border-border/50 shadow-xs rounded-xl overflow-hidden">
+              <Card className="border shadow-xs rounded-xl overflow-hidden">
                 <CardHeader className="bg-muted/30 pb-4">
                   <CardTitle className="text-lg font-display">Histórico de Prorrogações</CardTitle>
                 </CardHeader>
@@ -373,7 +374,7 @@ export default function AfastamentosPage() {
           </div>
 
           <div className="space-y-6">
-            <Card className="border border-border/50 shadow-xs rounded-xl">
+            <Card className="border shadow-xs rounded-xl">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
                   <Clock className="h-4 w-4 text-primary" />
@@ -381,11 +382,12 @@ export default function AfastamentosPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ScrollArea className="h-[400px] pr-4">
+                <div className="max-h-[400px] overflow-y-auto pr-4">
                   <div className="space-y-4">
-                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length === 0 ? (
+                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length === 0 && (
                       <p className="text-xs text-muted-foreground text-center py-4">Sem eventos agendados.</p>
-                    ) : (
+                    )}
+                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length > 0 &&
                       afastamentos
                         .filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0)
                         .map((af) => (
@@ -410,14 +412,13 @@ export default function AfastamentosPage() {
                             </div>
                             <Separator className="mt-3 opacity-50" />
                           </div>
-                        ))
-                    )}
+                        ))}
                   </div>
-                </ScrollArea>
+                </div>
               </CardContent>
             </Card>
 
-            <Card className="border border-border/50 shadow-xs rounded-xl bg-card">
+            <Card className="border shadow-xs rounded-xl bg-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                   <TrendingUp className="h-3.5 w-3.5 text-primary" />
@@ -429,25 +430,23 @@ export default function AfastamentosPage() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 9, fill: '#888' }}
-                        interval={1}
-                      />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={EIXO_GRAFICO} interval={1} />
                       <TooltipGrafico
                         contentStyle={{
-                          fontSize: '10px',
+                          fontSize: 12,
                           borderRadius: '8px',
                           border: 'none',
                           boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                         }}
-                        cursor={{ fill: '#f5f5f5' }}
+                        cursor={{ fill: 'hsl(var(--muted))' }}
                       />
                       <Bar dataKey="total" radius={[4, 4, 0, 0]}>
                         {chartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={index === new Date().getMonth() ? '#ef4444' : '#fca5a5'} />
+                          <Cell
+                            key={`cell-${index}`}
+                            fill="hsl(var(--chart-1))"
+                            fillOpacity={index === new Date().getMonth() ? 1 : 0.4}
+                          />
                         ))}
                       </Bar>
                     </BarChart>
@@ -462,7 +461,7 @@ export default function AfastamentosPage() {
                   </div>
                   <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider">
                     <span className="text-muted-foreground">Previdência</span>
-                    <span className="text-orange-600">
+                    <span className="text-foreground">
                       {afastamentos.filter((a) => (a.dias_inss || 0) > 0).length} casos ativos
                     </span>
                   </div>

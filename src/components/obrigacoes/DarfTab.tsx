@@ -39,7 +39,7 @@ export function DarfTab({ totalIrrf, situacao = 'sem_folha', competencia, isLoad
 
   return (
     <div className="space-y-4">
-      <Card className="rounded-2xl border-border/30">
+      <Card className="rounded-2xl">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-display flex items-center gap-2">
             <Shield className="h-4 w-4 text-warning" />
@@ -49,7 +49,7 @@ export function DarfTab({ totalIrrf, situacao = 'sem_folha', competencia, isLoad
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {darfs.map(({ label, value, color, venc }) => (
-              <Card key={label} className="border-border/30 rounded-xl">
+              <Card key={label} className="rounded-xl">
                 <CardContent className="p-4 text-center">
                   <p className="text-xs text-muted-foreground font-body mb-1">{label}</p>
                   <p className={`text-data ${color}`}>{value}</p>

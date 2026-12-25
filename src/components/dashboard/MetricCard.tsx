@@ -181,7 +181,7 @@ export function MetricCard({
         animate="visible"
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         className={cn(
-          'group relative h-full min-h-[62px] overflow-hidden border border-border/60 hover:border-primary/40',
+          'group relative h-full min-h-[62px] overflow-hidden border border-border hover:border-primary/40',
           'transition-all duration-500 rounded-xl',
           target && 'cursor-pointer',
           className
@@ -262,7 +262,7 @@ export function MetricCard({
       animate="visible"
       whileHover={{ y: -2, transition: { duration: 0.2 } }}
       className={cn(
-        'group relative h-full overflow-hidden border border-border/60 hover:border-primary/40',
+        'group relative h-full overflow-hidden border border-border hover:border-primary/40',
         'transition-all duration-500 rounded-xl',
         target && 'cursor-pointer',
         className

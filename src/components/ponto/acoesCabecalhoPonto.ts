@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
  *   • halo é `box-shadow`: NÃO muda o tamanho do botão, NÃO entra no layout e
  *     NÃO empurra vizinho nenhum (diferente de `scale`/`width`);
  *   • some suavemente ao tirar o mouse, porque a transição é a própria
- *     transição da `box-shadow` (`transition-all` + `duration-fast` = 220ms,
+ *     transição da `box-shadow` (`transition-all` + `duration-base` = 200ms,
  *     dentro da faixa pedida de 200–250ms);
  *   • em `prefers-reduced-motion` o deslocamento/escala é zerado por
  *     `src/index.css` (classe-gancho `ponto-acao-cabecalho`) — o halo e a cor
@@ -68,11 +68,11 @@ const BASE_ACAO_CABECALHO = cn(
   // Superfície escura preservada (a MESMA do `variant="outline"`) + a elevação
   // mínima `shadow-xs` do "Exportar", que é o degrau de onde o halo parte.
   'bg-background shadow-xs',
-  // Micro-interação: 220ms (`duration-fast`, o token de hover do sistema),
+  // Micro-interação: 200ms (`duration-base`, o token de hover do sistema),
   // -2px no hover (o máximo pedido) e pressão de 0.98 no clique.
   // `transition-all` leva cor, borda, fundo, sombra e deslocamento numa curva
   // só (`--ease-standard`), sem saltos.
-  'transition-all duration-fast',
+  'transition-all duration-base',
   'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]',
   // Foco de teclado visível — o mesmo anel do `Button`, redeclarado aqui para
   // continuar legível também nos botões coloridos.
@@ -108,7 +108,7 @@ const TOM_ESPELHO_671 = cn(
  */
 const TOM_IMPORTAR = cn(
   'text-foreground/90',
-  'border-border/60',
+  'border-border',
   'hover:text-foreground',
   'hover:bg-accent/60',
   'hover:border-border',
@@ -142,7 +142,7 @@ const TOM_GERAR_AEJ = cn(
  */
 const TOM_MAIS_ACOES = cn(
   'text-foreground/90',
-  'border-border/60',
+  'border-border',
   'hover:text-foreground',
   'hover:bg-accent',
   'hover:border-border',
