@@ -1076,8 +1076,8 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
                 meta.destaque
                   ? 'text-[14px] font-semibold tabular-nums leading-snug text-foreground'
                   : meta.tecnico
-                    ?'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
-                    :'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
+                    ? 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
+                    : 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
               )}
               title={meta.valor}
             >

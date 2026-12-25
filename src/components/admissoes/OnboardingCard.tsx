@@ -147,7 +147,8 @@ function MarcosOnboarding({ estados }: { estados: EstadoMarco[] }) {
           />
           <span
             className={cn(
-'whitespace-nowrap text-caption font-medium leading-none tracking-tight', estados[i] ==='pendente'?'text-muted-foreground/60':'text-muted-foreground'
+              'whitespace-nowrap text-caption font-medium leading-none tracking-tight',
+              estados[i] === 'pendente' ? 'text-muted-foreground/60' : 'text-muted-foreground'
             )}
           >
             {MARCOS_ONBOARDING[i]}
@@ -300,7 +301,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
 
       {/* 3. PRÓXIMA AÇÃO (ou estado concluído) */}
       <div className="mt-2.5">
-        <p className="text-overline text-muted-foreground/70">{concluido || !proxima ?'Status':'Próxima ação'}</p>
+        <p className="text-overline text-muted-foreground/70">{concluido || !proxima ? 'Status' : 'Próxima ação'}</p>
 
         {concluido ? (
           <div className="mt-1 min-w-0 space-y-1.5">

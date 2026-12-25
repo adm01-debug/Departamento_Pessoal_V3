@@ -549,6 +549,7 @@ export default function LGPDPage() {
                                   variant="outline"
                                   className="text-xs  rounded-lg"
                                   onClick={() => concluirSol.mutate(s.id)}
+                                  disabled={concluirSol.isPending && concluirSol.variables === s.id}
                                 >
                                   Concluir
                                 </Button>

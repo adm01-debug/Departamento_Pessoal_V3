@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
@@ -383,6 +384,7 @@ export default function NotificacoesPage() {
                                   size="icon"
                                   className="rounded-lg h-8 w-8"
                                   onClick={() => marcarLida.mutate(n.id)}
+                                  disabled={marcarLida.isPending && marcarLida.variables === n.id}
                                   title="Marcar como lida"
                                 >
                                   <Check className="h-4 w-4" />

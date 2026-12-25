@@ -131,7 +131,7 @@ const ETAPAS: { id: EtapaNovaVaga; titulo: string; resumo: string; tom: Tom; ico
 ];
 
 /** Skin comum dos campos de texto (altura/padding/raio; cor herda do tema). */
-const CAMPO ='h-10 rounded-xl border-border bg-background/60 text-control focus-visible:ring-primary/30';
+const CAMPO = 'h-10 rounded-xl border-border bg-background/60 text-control focus-visible:ring-primary/30';
 
 /** Ícones de cada modalidade (o mesmo trio no seletor e na prévia). */
 const ICONE_MODALIDADE: Record<string, LucideIcon> = {
@@ -826,7 +826,8 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           aria-invalid={erros.descricao ? true : undefined}
           aria-describedby={erros.descricao ? 'vaga-descricao-erro' : undefined}
           className={cn(
-'min-h-[110px] resize-y rounded-xl border-border bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',             erros.descricao && 'border-destructive/60'
+            'min-h-[110px] resize-y rounded-xl border-border bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',
+            erros.descricao && 'border-destructive/60'
           )}
         />
         <div className="flex items-center justify-between gap-2">

@@ -497,7 +497,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 'h-8 shrink-0 gap-1.5 rounded-lg border px-2.5 text-[11px]',
                 filtrando
                   ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
-                  :'border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground disabled:border-border disabled:bg-muted/20 disabled:text-muted-foreground/70'
+                  : 'border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground disabled:border-border disabled:bg-muted/20 disabled:text-muted-foreground/70'
               )}
             >
               <FilterX className="h-3.5 w-3.5" aria-hidden />
