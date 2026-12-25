@@ -340,7 +340,7 @@ export default function ComunicacaoInternaPage() {
                     <s.icon className="h-4 w-4 text-primary-foreground" />
                   </div>
                   <div>
-                    <p className="text-xl font-display font-bold">{s.value}</p>
+                    <p className="text-data">{s.value}</p>
                     <p className="text-[11px] text-muted-foreground font-body">{s.label}</p>
                   </div>
                 </CardContent>
