@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)",
    "chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)",
    "fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)",
    "fix(design): bordas com uma unica opacidade (E083) (#1990)",
-   "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)",
-   "fix: ponto não mostra \"Ponto Confirmado!\" quando a batida falha (#2018)"
+   "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

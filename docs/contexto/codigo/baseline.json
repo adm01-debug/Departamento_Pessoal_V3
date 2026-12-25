@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5fe5820ddc6e6061f8a0ce5927ffc06973415b2",
+  "commit": "c95db0161d514a55d1ab58c0f705453ec5c2903d",
   "branch": "main",
-  "data_commit": "2026-12-25T07:51:08Z",
+  "data_commit": "2026-12-25T08:15:48Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c95db01",
+    "data": "2026-12-25",
+    "assunto": "chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)"
+   },
    {
     "sha": "f5fe582",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "05fcde7",
     "data": "2026-12-22",
     "assunto": "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)"
-   },
-   {
-    "sha": "892f215",
-    "data": "2026-12-22",
-    "assunto": "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)"
    }
   ],
-  "arquivos_mudados_7d": 801,
+  "arquivos_mudados_7d": 803,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -218,11 +218,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 10
    },
    {
@@ -231,14 +231,6 @@
    },
    {
     "arquivo": ".github/workflows/security.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 8
    },
    {
@@ -251,6 +243,14 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5520,
+  "arquivos_total": 5524,
   "arquivos_codigo": 3085,
   "linhas_codigo": 593646,
   "rotas": 125,
@@ -331,7 +331,7 @@
   "testes": 1213,
   "workflows": 23,
   "scripts": 306,
-  "docs_md": 468
+  "docs_md": 470
  },
  "por_pasta": {
   "capacitor.config.ts": {

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5fe5820ddc6e6061f8a0ce5927ffc06973415b2` (2026-12-25T07:51:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c95db0161d514a55d1ab58c0f705453ec5c2903d` (2026-12-25T08:15:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2761), SQL (1712), Markdown (468), JavaScript (316), Shell (71), JSON (64), YAML (58), Python (9)
+- linguagens: TypeScript (2761), SQL (1712), Markdown (470), JavaScript (316), Shell (71), JSON (64), YAML (58), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5520 |
+| arquivos_total | 5524 |
 | arquivos_codigo | 3085 |
 | linhas_codigo | 593646 |
 | rotas | 125 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1213 |
 | workflows | 23 |
 | scripts | 306 |
-| docs_md | 468 |
+| docs_md | 470 |
 
 ## Onde ficam as coisas
 - telas: src/pages (118), src/components (1)
@@ -433,8 +433,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38697 nós · 86041 arestas · 3539 comunidades · grafo do commit `f5fe5820`
-- comunidades maiores: cn (633), @tanstack/react-query (561), canonical_schema.sql (502), ref_node_fs (497), 20260831_corrected_public.sql (492), useEmpresas (488), card.tsx (463), vitest (429), lucide-react (394), contract.ts (324), supabase/types.ts (316), @testing-library/user-event (204)
+- 39065 nós · 86409 arestas · 3594 comunidades · grafo do commit `c95db016`
+- comunidades maiores: @tanstack/react-query (788), react (584), cn (546), lucide-react (532), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (437), App.tsx (437), ref_node_fs (400), contract.ts (314), MetricCard.tsx (274), ref_node_path (240)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -444,15 +444,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (17)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
-- supabase/functions/external-db-bridge/validation.ts (11)
 - .github/workflows/ci.yml (10)
+- supabase/functions/external-db-bridge/validation.ts (10)
 - docs/auditoria-design/PLANO-150.md (9)
 - .github/workflows/security.yml (8)
-- src/integrations/supabase/types.ts (8)
-- src/schemas/tableColumns.ts (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
+- src/integrations/supabase/types.ts (7)
+- src/schemas/tableColumns.ts (7)
 - src/services/edgeFunctionsService.ts (7)
 
 ## Workflows
@@ -712,10 +712,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (113), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/auditoria-design (5), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/bitrix24 (1), docs/contratos (1), docs/protegido (1), docs/resgate-bd-docker (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (113), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/auditoria-design (5), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/plano-execucao-2026-12-25 (2), docs/bitrix24 (1), docs/contratos (1), docs/protegido (1), docs/resgate-bd-docker (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-25 `c95db01` chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)
 - 2026-12-25 `f5fe582` chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)
 - 2026-12-25 `171b09e` fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)
 - 2026-12-25 `110b2a3` fix(design): bordas com uma unica opacidade (E083) (#1990)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `8c0b85e` fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)
 - 2026-12-24 `a39081d` fix(auth): trava de login por IP volta a contar (#1896)
 - 2026-12-23 `308941b` fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)
-- 2026-12-24 `0994298` chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
