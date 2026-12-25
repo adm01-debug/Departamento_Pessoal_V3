@@ -25,10 +25,16 @@ export interface PermissionRouteProps {
    * Sao as colunas `resource`/`action` da matriz `public.permissions`.
    */
   permission: string;
+  /**
+   * `false` so checa a permissao, sem pedir o segundo fator. Para telas do dia
+   * a dia que ja abriam sem ele: exigir de uma vez trancaria quem ainda nao
+   * cadastrou o autenticador.
+   */
+  exigirMfa?: boolean;
   children: React.ReactNode;
 }
 
-export function PermissionRoute({ permission, children }: PermissionRouteProps) {
+export function PermissionRoute({ permission, exigirMfa = true, children }: PermissionRouteProps) {
   const { user, isReady, isAdmin, loading, rolesStatus, rolesError } = useAuth();
   const { pode, carregando, estado, erro } = usePermissions();
   const [resource, action] = permission.split('.');
@@ -52,6 +58,8 @@ export function PermissionRoute({ permission, children }: PermissionRouteProps) 
 
   // 4) Negativa REAL — a verificacao concluiu e a permissao nao esta concedida.
   if (!permitido) return <AcessoRestrito />;
+
+  if (!exigirMfa) return <>{children}</>;
 
   // 5) Autorizado → ainda exige o MFA (mesmo portao do AdminRoute).
   return <MfaGate>{children}</MfaGate>;

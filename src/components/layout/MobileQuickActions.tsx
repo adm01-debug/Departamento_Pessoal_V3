@@ -74,6 +74,7 @@ const actions: QuickAction[] = [
     gradient: 'from-info to-info/70',
     path: '/obrigacoes-fiscais',
     desc: 'S-1000, S-2200, etc',
+    permissao: 'auditoria.read',
   },
   {
     label: 'Relatórios DP',
@@ -95,6 +96,7 @@ const actions: QuickAction[] = [
     gradient: 'from-destructive/80 to-destructive',
     path: '/calculadora-rescisao',
     desc: 'Simulador',
+    permissao: 'desligamentos.read',
   },
   {
     label: 'Configurações',

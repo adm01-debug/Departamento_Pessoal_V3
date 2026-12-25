@@ -2587,6 +2587,21 @@
       "reason": "Teste em PostgreSQL descartavel da RLS de public.faltas (migration 20261215190000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-3e9d5b7a1c8f4260",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/migrations-p0-zz-acesso-por-papel.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-p0-zz-acesso-por-papel.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste em PostgreSQL descartavel da trava por papel (migration 20261225200000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-7c4e21a90d5b3f68",
       "kind": "legacy",
       "files": [

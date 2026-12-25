@@ -35,17 +35,25 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     let cancelled = false;
     supabase.auth.mfa
       .getAuthenticatorAssuranceLevel()
-      .then(async ({ data }) => {
+      .then(async ({ data, error }) => {
+        // O supabase-js devolve a falha em `error`, sem rejeitar a promise.
+        if (error || !data) throw error ?? new Error('AAL sem resposta');
         if (cancelled) return;
         // Already at aal2 → grant access
-        if (!data || data.currentLevel === 'aal2') {
+        if (data.currentLevel === 'aal2') {
           setMfaGate('ok');
           return;
         }
         // Sessão em aal1: só libera se sabidamente não há TOTP inscrito.
-        const { data: factors } = await supabase.auth.mfa.listFactors();
+        const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
         const totp = factors?.totp?.find((f) => f.status === 'verified');
         if (cancelled) return;
+        // A sessão diz que há fator inscrito, mas a lista não veio: não libera.
+        if (factorsError && data.nextLevel === 'aal2') {
+          setMfaGate('indisponivel');
+          loggerService.warn('H19: fator inscrito e lista indisponível — bloqueando', { userId: user.id });
+          return;
+        }
         if (totp) {
           setFactorId(totp.id);
           setMfaGate('pending-challenge');
@@ -204,6 +212,19 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
             Verificando autenticação de dois fatores...
           </p>
         </div>
+      </div>
+    );
+  }
+
+  if (mfaGate === 'indisponivel') {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 p-12 text-center min-h-screen bg-background">
+        <ShieldCheck className="h-16 w-16 text-warning" />
+        <h2 className="text-h2 font-display text-foreground">Não foi possível verificar o segundo fator</h2>
+        <p className="text-body text-muted-foreground max-w-md">
+          Sua conta usa autenticação em dois fatores e a verificação falhou. Confira a conexão e tente novamente.
+        </p>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
       </div>
     );
   }
