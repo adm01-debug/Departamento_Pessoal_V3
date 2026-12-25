@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { uuidPg } from './common';
 import { validarCPF, validarPIS } from '@/lib/documentos';
-import { SALARIO_MINIMO_2026 } from '@/calculators/tabelas';
+import { SALARIO_MINIMO_POR_ANO } from '@/calculators/tabelas';
 import { faixaIdade, idadeNaAdmissao } from '@/lib/regrasTrabalhistas';
 import { ESTADOS_CIVIS_VALORES } from '@/constants/estadosCivis';
 
@@ -12,10 +12,21 @@ import { ESTADOS_CIVIS_VALORES } from '@/constants/estadosCivis';
  */
 const TIPOS_COM_PISO_PROPRIO = new Set(['aprendiz', 'intermitente', 'estagiario']);
 
-function pisoAceito(salario: number, tipoContrato: string, jornadaReduzida?: boolean): boolean {
+/**
+ * Mínimo do ano corrente ou, se a admissão for em ano futuro, o do ano dela.
+ * Exercício ainda sem valor homologado usa o último conhecido: a ficha não pode
+ * ficar impossível de salvar à espera do decreto.
+ */
+function pisoNacional(dataAdmissao: string): number {
+  const ano = Math.max(new Date().getFullYear(), Number(dataAdmissao.slice(0, 4)) || 0);
+  const anos = Object.keys(SALARIO_MINIMO_POR_ANO).map(Number);
+  return SALARIO_MINIMO_POR_ANO[Math.max(...anos.filter((a) => a <= ano))];
+}
+
+function pisoAceito(salario: number, tipoContrato: string, dataAdmissao: string, jornadaReduzida?: boolean): boolean {
   if (tiposDePisoProprio(tipoContrato)) return true;
   if (jornadaReduzida) return true;
-  return salario >= SALARIO_MINIMO_2026;
+  return salario >= pisoNacional(dataAdmissao);
 }
 
 function tiposDePisoProprio(tipoContrato: string): boolean {
@@ -66,9 +77,13 @@ export const colaboradorSchema = z
   })
   // Etapa 140 do QA: bloqueia salario abaixo do piso ja na ficha. Antes o
   // cadastro aceitava R$ 0,01 e o alerta so aparecia na folha, meses depois.
-  .refine((d) => pisoAceito(d.salario_base, d.tipo_contrato, d.jornada_reduzida), {
-    path: ['salario_base'],
-    message: `Salário abaixo do mínimo nacional (R$ ${SALARIO_MINIMO_2026.toFixed(2)}); use jornada reduzida ou tipo de contrato com piso próprio`,
+  .superRefine((d, ctx) => {
+    if (pisoAceito(d.salario_base, d.tipo_contrato, d.data_admissao, d.jornada_reduzida)) return;
+    ctx.addIssue({
+      code: 'custom',
+      path: ['salario_base'],
+      message: `Salário abaixo do mínimo nacional (R$ ${pisoNacional(d.data_admissao).toFixed(2)}); use jornada reduzida ou tipo de contrato com piso próprio`,
+    });
   })
   .refine(
     (d) => {
