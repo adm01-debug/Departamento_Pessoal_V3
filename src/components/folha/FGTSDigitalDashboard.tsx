@@ -95,7 +95,7 @@ export function FGTSDigitalDashboard({
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-success to-primary" />
       <CardHeader className="flex flex-row items-center justify-between py-4 gap-3 flex-wrap">
         <CardTitle className="text-lg font-display flex items-center gap-2">
@@ -129,17 +129,17 @@ export function FGTSDigitalDashboard({
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
+          <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Status Guia GFD</p>
             <p className="font-semibold text-sm mt-1">
               {guiaAtual ? (STATUS_LABEL[guiaAtual.status ?? ''] ?? guiaAtual.status ?? 'Pendente') : 'Não registrada'}
             </p>
           </div>
-          <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
+          <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Vencimento</p>
             <p className="font-semibold text-sm mt-1">{formatarData(guiaAtual?.vencimento ?? null)}</p>
           </div>
-          <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
+          <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">
               Registrado no FGTS Digital
             </p>
@@ -150,7 +150,7 @@ export function FGTSDigitalDashboard({
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/10 border border-border/10 gap-3">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/10 border border-border gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/10 text-primary">
                 <CloudSync className="h-4 w-4" />
@@ -180,7 +180,7 @@ export function FGTSDigitalDashboard({
             </Badge>
           </div>
 
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/10 border border-border/10 gap-3">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/10 border border-border gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/10 text-primary">
                 <FileText className="h-4 w-4" />

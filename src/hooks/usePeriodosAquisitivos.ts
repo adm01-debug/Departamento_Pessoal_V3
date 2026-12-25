@@ -20,6 +20,6 @@ export function usePeriodosAquisitivos(colaboradorId?: string) {
   return {
     periodos: query.data || [],
     isLoading: query.isLoading,
-    refetch: query.refetch
+    refetch: query.refetch,
   };
 }

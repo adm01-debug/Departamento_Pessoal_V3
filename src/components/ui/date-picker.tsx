@@ -80,7 +80,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
               setOpen(false);
             }}
           />
-          <div className="flex items-center justify-between gap-2 border-t border-border/50 px-3 py-2">
+          <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2">
             <button
               type="button"
               onClick={() => {

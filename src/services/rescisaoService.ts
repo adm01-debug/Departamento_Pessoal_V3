@@ -479,7 +479,17 @@ export const rescisaoService = {
       // colaborador 'desligado' + audit_log numa única transação. Antes eram
       // dois writes no cliente e uma falha do segundo deixava o desligamento
       // 'pago' com o colaborador ainda 'ativo'.
+      // Idempotency-Key determinística pelo desligamento: clique duplo, retry
+      // de rede ou reenvio depois de um timeout chegam com a MESMA chave, e a
+      // edge reapresenta a resposta anterior em vez de pagar de novo. Chave
+      // aleatória por sessão não serviria — dois cliques gerariam duas chaves.
+      // O helper exige 16..128 chars de [A-Za-z0-9._~:-]. O prefixo literal já
+      // garante o mínimo sozinho: concatenar só o id (uuid sem hífen daria 43,
+      // mas um id curto cairia abaixo de 16 e viraria 400
+      // IDEMPOTENCY_KEY_INVALID em vez de pagar).
+      const idemKey = `pagar-desligamento:${id}`.slice(0, 128);
       const { data: resp, error } = await supabase.functions.invoke('pagar-desligamento', {
+        headers: { 'Idempotency-Key': idemKey },
         body: { empresaId, desligamentoId: id, comprovanteUrl: comprovanteUrl ?? null },
       });
 

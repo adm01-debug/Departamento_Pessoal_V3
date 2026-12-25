@@ -70,7 +70,7 @@ export function PontoPendenciasCard({
 
   return (
     <motion.div custom={8} variants={cardVariants} initial="hidden" animate="visible" className="h-full">
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3 flex flex-1 flex-col gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span
@@ -102,7 +102,7 @@ export function PontoPendenciasCard({
                   type="button"
                   onClick={() => onRevisar?.(destino)}
                   disabled={!onRevisar}
-                  className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border/40 bg-background/50 px-2 py-1.5 text-left transition-colors hover:bg-accent/40 disabled:cursor-default disabled:hover:bg-background/50"
+                  className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-2 py-1.5 text-left transition-colors hover:bg-accent/40 disabled:cursor-default disabled:hover:bg-background/50"
                 >
                   <span
                     className={cn(

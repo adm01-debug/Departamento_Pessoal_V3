@@ -371,7 +371,7 @@ export default function PontoKioskPage() {
                   className="text-center text-4xl h-16 tracking-[1em]"
                   autoFocus
                 />
-                <Button className="w-full h-14 text-lg font-display rounded-xl" disabled={loading}>
+                <Button className="w-full  text-lg font-display rounded-xl" disabled={loading}>
                   {loading ? 'Verificando...' : 'Confirmar'}
                 </Button>
               </form>
@@ -401,7 +401,7 @@ export default function PontoKioskPage() {
                   autoFocus
                 />
                 <Button
-                  className="w-full h-14 text-lg font-display rounded-xl"
+                  className="w-full  text-lg font-display rounded-xl"
                   disabled={loading || pinSeguranca.length < 4}
                 >
                   {loading ? 'Verificando...' : 'Confirmar PIN'}
