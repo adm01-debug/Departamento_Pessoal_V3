@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ff0f70ea8` · branch `main` · 2026-12-25 12:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57255436d5` · branch `main` · 2026-12-25 14:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5002,6 +5002,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: i * 0.08 }}` | `src/components/folha/FolhaComposicao.tsx` |
 | `transition={{ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.3 + i * 0.08 }}` | `src/components/folha/FolhaComposicao.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/components/folha/FolhaESocialSync.tsx` |
+| `transition={{ delay: index * 0.06 }}` | `src/components/folha/FolhaKPIs.tsx` |
 | `transition={{ delay: index * 0.08 }}` | `src/components/folha/FolhaPipeline.tsx` |
 | `if (resumo.totalDescontos > resumo.totalProventos * 0.4) {` | `src/components/folha/FolhaValidationAlerts.tsx` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/folha/FolhaValidationAlerts.tsx` |
@@ -5141,8 +5142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
 | `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
-| `// Radix em si fica intocado (ref/seleção/teclado/Collection 100% originais)` | `src/components/ui/select.tsx` |
-| … +185 linhas — lista completa em `context.json` | |
+| … +186 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5285,6 +5285,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CARTAO` | `'min-w-0 overflow-hidden rounded-[11px] border-border bg-card'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `LINHA_CARTAO` | `'flex items-center gap-[10px] border p-[13px]'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `COLUNA_TEXTO` | `'flex min-w-0 flex-1 flex-col items-start gap-[3px]'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
+| `VALOR_CARTAO` | `'min-w-0 max-w-full truncate text-data'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `POR_PAGINA_PADRAO` | `8` | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
 | `COLAPSO_SALDO_ANTES` | `'max-2xl:invisible max-2xl:overflow-hidden max-2xl:p-0'` | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
 | `COLAPSO_SALDO_ATUAL` | `'max-md:invisible max-md:overflow-hidden max-md:p-0'` | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
@@ -5352,6 +5353,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `LIMITE_CARTOES` | `3` | `src/components/horas-extras/AprovacoesPendentes.tsx` |
 | `POR_PAGINA_PADRAO` | `10` | `src/components/horas-extras/HistoricoSolicitacoes.tsx` |
 | `GRADE` | `'grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-4'` | `src/components/horas-extras/HorasExtrasKpis.tsx` |
+| `VALOR` | `'shrink-0 text-data'` | `src/components/horas-extras/HorasExtrasKpis.tsx` |
 | `BLOCOS_CASCATA` | `2` | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
 | `BLOCOS_CASCATA` | `5` | `src/components/horas-extras/SolicitacaoDetalhesDialog.tsx` |
 | `MEDIDA_SELECT_PERIODO` | `'sm:min-w-[138px]'` | `src/components/horas-extras/horasExtrasComum.ts` |
@@ -5448,9 +5450,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BLOCOS_CASCATA` | `4` | `src/components/recrutamento/NovaVagaDialog.tsx` |
 | `DEPARTAMENTO_OUTRO` | `'__outro__'` | `src/components/recrutamento/NovaVagaDialog.tsx` |
 | `JANELA_COMPARACAO_DIAS` | `45` | `src/components/recrutamento/analyticsComum.ts` |
-| `DIAS_ALERTA_ETAPA` | `21` | `src/components/recrutamento/analyticsComum.ts` |
-| `DIAS_ALERTA_VAGA` | `15` | `src/components/recrutamento/analyticsComum.ts` |
-| … +481 linhas — lista completa em `context.json` | | |
+| … +485 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

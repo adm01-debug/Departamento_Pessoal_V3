@@ -2714,7 +2714,7 @@
   {
    "arquivo": "src/components/__tests__/FolhaAuditTimeline.test.tsx",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 87,
    "testa": [
     "src/components/folha/FolhaAuditTimeline.tsx"
    ],

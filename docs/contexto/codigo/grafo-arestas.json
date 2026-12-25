@@ -316,6 +316,7 @@
   ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx"
   ],
   "src/components/admin/telemetry/TelemetryFilters.tsx": [
@@ -356,6 +357,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/progressMotion.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts",
@@ -1227,6 +1229,7 @@
   "src/components/banco-horas/EvolucaoSaldoCard.tsx": [
    "src/components/banco-horas/CartaoSecaoBancoHoras.tsx",
    "src/components/banco-horas/bancoHorasComum.ts",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/revelacaoGrafico.tsx",
    "src/components/ui/tooltipGrafico.tsx",
    "src/hooks/useEntradaCardConcluida.ts",
@@ -1325,6 +1328,7 @@
   ],
   "src/components/beneficios/BeneficiosDashboard.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts"
   ],
@@ -2233,6 +2237,7 @@
   "src/components/dashboard/HeadcountOverviewCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/revelacaoGrafico.tsx",
    "src/components/ui/tooltipGrafico.tsx",
@@ -2582,6 +2587,7 @@
    "src/components/desligamentos/desligamentosDerivacoes.ts",
    "src/components/desligamentos/entradaCards.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltipGrafico.tsx",
    "src/lib/motionMode.ts"
@@ -2904,6 +2910,7 @@
   "src/components/ferias/FeriasDashboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/types/entities.ts"
   ],
@@ -3128,6 +3135,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/hooks/useFolhaAuditoria.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/folha/FolhaAuditoriaTable.tsx": [
@@ -3146,6 +3154,7 @@
   "src/components/folha/FolhaDashboard.tsx": [
    "src/components/folha/folhaDashboardData.ts",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/client.ts"
   ],
@@ -3165,7 +3174,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/utils/format.ts"
   ],
   "src/components/folha/FolhaPipeline.tsx": [
    "src/components/ui/badge.tsx",
@@ -3331,7 +3341,6 @@
    "src/components/horas-extras/horasExtrasComum.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/empty-state.tsx",
    "src/components/ui/entrada-cards.tsx",
    "src/components/ui/entradaGlobal.ts",
    "src/components/ui/select.tsx",
@@ -3713,6 +3722,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/client.ts",
@@ -4125,6 +4135,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/crescimentoBarras.ts",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts",
    "src/lib/motionMode.ts",
@@ -4208,6 +4219,7 @@
   ],
   "src/components/ponto/PontoCharts.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/client.ts",
    "src/utils/dateLocal.ts"
@@ -4307,6 +4319,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/crescimentoBarras.ts",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/entradaGlobal.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/hooks/useEntradaCardConcluida.ts",
@@ -4671,6 +4684,7 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/crescimentoBarras.ts",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltipGrafico.tsx",
@@ -4717,6 +4731,7 @@
   "src/components/recrutamento/AnalyticsEvolucao.tsx": [
    "src/components/recrutamento/AnalyticsPainel.tsx",
    "src/components/recrutamento/analyticsComum.ts",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/revelacaoGrafico.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltipGrafico.tsx",
@@ -5001,6 +5016,7 @@
   ],
   "src/components/relatorios/RelatoriosAnalyticsTab.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/lib/utils.ts"
   ],
@@ -5258,6 +5274,7 @@
   "src/components/sst/SSTExamesTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltipGrafico.tsx",
@@ -7340,6 +7357,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -7667,14 +7685,15 @@
    "src/components/colaborador-detalhes/ProximosEventosDialog.tsx",
    "src/components/colaborador-detalhes/destinosDossie.ts",
    "src/components/colaborador-detalhes/index.ts",
+   "src/components/colaboradores/AnimatedDossieTabs.tsx",
    "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
    "src/components/layout/index.ts",
-   "src/components/ui/animated-tabs.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useDataAccessLog.ts",
    "src/hooks/useEmpresas.ts",
@@ -7907,6 +7926,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/entrada-cards.tsx",
    "src/components/ui/entradaGlobal.ts",
    "src/components/ui/module-skeleton.tsx",
@@ -8381,6 +8401,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useEmpresas.ts",
@@ -8427,6 +8448,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/select.tsx",
@@ -8545,6 +8567,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -8701,6 +8724,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/progressMotion.ts",
@@ -8960,6 +8984,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
@@ -9095,6 +9120,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/eixoGrafico.ts",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",

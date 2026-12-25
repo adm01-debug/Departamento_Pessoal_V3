@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ff0f70ea83e1f1b4ee5569c5d90727240d890b3",
+  "sha": "57255436d54722bb1f94117b49d628e36ff0b154",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 12:55 UTC",
-  "files_total": 5542,
-  "code_files": 4795,
-  "code_lines": 709154
+  "generated_at": "2026-12-25 14:35 UTC",
+  "files_total": 5543,
+  "code_files": 4796,
+  "code_lines": 709253
  },
  "version": "1.3.2",
- "facts_hash": "8a2b8a7c6cfbf89c",
+ "facts_hash": "6dd128fa17240f3b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1712,
-   ".ts": 1430,
+   ".ts": 1431,
    ".tsx": 1331,
    ".mjs": 289,
    ".js": 15,
@@ -103386,7 +103386,7 @@
      "dp_telemetria_listar",
      "dp_telemetria_purgar"
     ],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -103650,7 +103650,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 280
+    "deps_count": 281
    },
    {
     "path": "",
@@ -103686,7 +103686,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -104406,7 +104406,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 260
+    "deps_count": 261
    },
    {
     "path": "",
@@ -104620,7 +104620,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "",
@@ -105460,7 +105460,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 346
+    "deps_count": 347
    },
    {
     "path": "",
@@ -106717,7 +106717,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 156
+    "deps_count": 157
    },
    {
     "path": "",
@@ -106986,7 +106986,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 162
+    "deps_count": 163
    },
    {
     "path": "",
@@ -108486,7 +108486,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 226
+    "deps_count": 227
    },
    {
     "path": "",
@@ -108764,7 +108764,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 205
+    "deps_count": 207
    },
    {
     "path": "",
@@ -109046,7 +109046,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -109138,7 +109138,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -109692,7 +109692,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -110434,7 +110434,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -111342,7 +111342,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 340
+    "deps_count": 341
    },
    {
     "path": "",
@@ -111681,7 +111681,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 279
+    "deps_count": 280
    },
    {
     "path": "",
@@ -112013,7 +112013,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 169
+    "deps_count": 170
    },
    {
     "path": "",
@@ -112212,7 +112212,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 296
+    "deps_count": 297
    },
    {
     "path": "",
@@ -112245,7 +112245,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -112477,7 +112477,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -112515,7 +112515,7 @@
      "sec_verify_seals_admin",
      "set_own_default_empresa"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -114023,7 +114023,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 110
+    "deps_count": 111
    }
   ],
   "edge_functions": [
@@ -117483,7 +117483,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1335,
+  "components_count": 1336,
   "hooks": [
    {
     "name": "useContacts",
@@ -118906,7 +118906,7 @@
   {
    "module": "(raiz)",
    "files": 13,
-   "lines": 938,
+   "lines": 939,
    "tables": [],
    "exports": [
     "capacitor.config.ts: capacitorConfig",
@@ -119402,8 +119402,8 @@
   },
   {
    "module": "src/components",
-   "files": 1335,
-   "lines": 257385,
+   "files": 1336,
+   "lines": 257456,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -120209,7 +120209,7 @@
   {
    "module": "src/pages",
    "files": 192,
-   "lines": 65769,
+   "lines": 65796,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -172786,6 +172786,11 @@
     "value": "'flex min-w-0 flex-1 flex-col items-start gap-[3px]'"
    },
    {
+    "file": "src/components/banco-horas/BancoHorasKpis.tsx",
+    "name": "VALOR_CARTAO",
+    "value": "'min-w-0 max-w-full truncate text-data'"
+   },
+   {
     "file": "src/components/banco-horas/ExtratoBancoHoras.tsx",
     "name": "POR_PAGINA_PADRAO",
     "value": "8"
@@ -173119,6 +173124,11 @@
     "file": "src/components/horas-extras/HorasExtrasKpis.tsx",
     "name": "GRADE",
     "value": "'grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-4'"
+   },
+   {
+    "file": "src/components/horas-extras/HorasExtrasKpis.tsx",
+    "name": "VALOR",
+    "value": "'shrink-0 text-data'"
    },
    {
     "file": "src/components/horas-extras/NovaSolicitacaoDialog.tsx",
@@ -174506,6 +174516,11 @@
     "value": "10"
    },
    {
+    "file": "src/pages/ColaboradorDetalhesPage.tsx",
+    "name": "ABA_DOSSIE",
+    "value": "'shrink-0 px-3 data-[state=active]:text-foreground'"
+   },
+   {
     "file": "src/pages/ContratosGeradosPage.tsx",
     "name": "PAGE_SIZE",
     "value": "25"
@@ -174524,6 +174539,11 @@
     "file": "src/pages/FaltasPage.tsx",
     "name": "STATUS_PENDENTE",
     "value": "'pendente'"
+   },
+   {
+    "file": "src/pages/FinanceiroBancarioPage.tsx",
+    "name": "AVISO_SEM_FOLHA",
+    "value": "'Escolha a competência para gerar'"
    },
    {
     "file": "src/pages/GovernancaDadosPage.tsx",
@@ -186091,12 +186111,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/ColaboradorDetalhesPage.tsx",
-    "field": "status",
-    "value": "ativo",
-    "kind": "compara"
-   },
-   {
     "file": "src/pages/ColaboradorFormPage.tsx",
     "field": "status",
     "value": "ativo",
@@ -196161,6 +196175,10 @@
    {
     "file": "src/components/folha/FolhaESocialSync.tsx",
     "line": "transition={{ delay: i * 0.1 }}"
+   },
+   {
+    "file": "src/components/folha/FolhaKPIs.tsx",
+    "line": "transition={{ delay: index * 0.06 }}"
    },
    {
     "file": "src/components/folha/FolhaPipeline.tsx",
@@ -284853,7 +284871,6 @@
       "compara:src/pages/AdminClinicasPartnersPage.tsx",
       "compara:src/pages/AfastamentosPage.tsx",
       "compara:src/pages/AvaliacaoPage.tsx",
-      "compara:src/pages/ColaboradorDetalhesPage.tsx",
       "compara:src/pages/RelatoriosPage.tsx",
       "compara:src/services/consignadoService.ts",
       "compara:src/services/folha/provisoesService.ts",
@@ -318330,7 +318347,7 @@
   },
   "tailwind.config.js": {
    "path": "tailwind.config.js",
-   "lines": 142,
+   "lines": 143,
    "doc": "@type {import('tailwindcss').Config}"
   },
   "vite.analyze.config.ts": {
@@ -331620,7 +331637,7 @@
   },
   "src/components/__tests__/FolhaAuditTimeline.test.tsx": {
    "path": "src/components/__tests__/FolhaAuditTimeline.test.tsx",
-   "lines": 86,
+   "lines": 87,
    "is_test": true,
    "tests": [
     "FolhaAuditTimeline",
@@ -335950,7 +335967,7 @@
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
    "path": "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "lines": 275,
+   "lines": 276,
    "exports": [
     "function TelemetryCharts"
    ],
@@ -336063,7 +336080,7 @@
   },
   "src/components/admissoes/AdmissoesDashboard.tsx": {
    "path": "src/components/admissoes/AdmissoesDashboard.tsx",
-   "lines": 1588,
+   "lines": 1577,
    "exports": [
     "type AbaAdmissoes",
     "function AdmissoesDashboard"
@@ -340621,6 +340638,10 @@
     {
      "name": "COLUNA_TEXTO",
      "value": "'flex min-w-0 flex-1 flex-col items-start gap-[3px]'"
+    },
+    {
+     "name": "VALOR_CARTAO",
+     "value": "'min-w-0 max-w-full truncate text-data'"
     }
    ],
    "percents": [
@@ -340654,7 +340675,7 @@
   },
   "src/components/banco-horas/EvolucaoSaldoCard.tsx": {
    "path": "src/components/banco-horas/EvolucaoSaldoCard.tsx",
-   "lines": 228,
+   "lines": 229,
    "exports": [
     "interface EvolucaoSaldoCardProps",
     "function EvolucaoSaldoCard"
@@ -341112,7 +341133,7 @@
   },
   "src/components/beneficios/BeneficiosDashboard.tsx": {
    "path": "src/components/beneficios/BeneficiosDashboard.tsx",
-   "lines": 152,
+   "lines": 157,
    "exports": [
     "type BeneficioComAdesao",
     "function BeneficiosDashboard"
@@ -341861,7 +341882,7 @@
   },
   "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx": {
    "path": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
-   "lines": 796,
+   "lines": 805,
    "exports": [
     "const hierarquiaItemVariants",
     "function TrabalhoHierarquiaTab"
@@ -343029,7 +343050,7 @@
   },
   "src/components/dashboard/HeadcountOverviewCard.tsx": {
    "path": "src/components/dashboard/HeadcountOverviewCard.tsx",
-   "lines": 299,
+   "lines": 289,
    "exports": [
     "interface EvolucaoPonto",
     "function HeadcountOverviewCard"
@@ -344467,7 +344488,7 @@
   },
   "src/components/desligamentos/TurnoverChart.tsx": {
    "path": "src/components/desligamentos/TurnoverChart.tsx",
-   "lines": 492,
+   "lines": 487,
    "exports": [
     "function TurnoverChart"
    ],
@@ -345136,7 +345157,7 @@
   },
   "src/components/esocial/ESocialComplianceScore.tsx": {
    "path": "src/components/esocial/ESocialComplianceScore.tsx",
-   "lines": 108,
+   "lines": 106,
    "exports": [
     "function ESocialComplianceScore"
    ]
@@ -345703,7 +345724,7 @@
   },
   "src/components/ferias/FeriasDashboard.tsx": {
    "path": "src/components/ferias/FeriasDashboard.tsx",
-   "lines": 161,
+   "lines": 162,
    "exports": [
     "function FeriasDashboard"
    ],
@@ -346324,7 +346345,7 @@
   },
   "src/components/folha/FolhaAuditTimeline.tsx": {
    "path": "src/components/folha/FolhaAuditTimeline.tsx",
-   "lines": 90,
+   "lines": 101,
    "exports": [
     "function FolhaAuditTimeline"
    ],
@@ -346368,7 +346389,7 @@
   },
   "src/components/folha/FolhaDashboard.tsx": {
    "path": "src/components/folha/FolhaDashboard.tsx",
-   "lines": 211,
+   "lines": 217,
    "exports": [
     "function FolhaDashboard"
    ],
@@ -346520,7 +346541,7 @@
   },
   "src/components/folha/FolhaKPIs.tsx": {
    "path": "src/components/folha/FolhaKPIs.tsx",
-   "lines": 148,
+   "lines": 180,
    "exports": [
     "function FolhaKPIs"
    ],
@@ -346530,11 +346551,14 @@
      "params": "value: number",
      "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);"
     }
+   ],
+   "percents": [
+    "transition={{ delay: index * 0.06 }}"
    ]
   },
   "src/components/folha/FolhaPipeline.tsx": {
    "path": "src/components/folha/FolhaPipeline.tsx",
-   "lines": 122,
+   "lines": 102,
    "exports": [
     "function FolhaPipeline"
    ],
@@ -346714,7 +346738,7 @@
   },
   "src/components/folha/PagamentoBancarioWizard.tsx": {
    "path": "src/components/folha/PagamentoBancarioWizard.tsx",
-   "lines": 268,
+   "lines": 264,
    "exports": [
     "function PagamentoBancarioWizard"
    ],
@@ -346862,7 +346886,7 @@
   },
   "src/components/folha/SimuladorWhatIf.tsx": {
    "path": "src/components/folha/SimuladorWhatIf.tsx",
-   "lines": 302,
+   "lines": 300,
    "exports": [
     "function SimuladorWhatIf"
    ],
@@ -347183,7 +347207,7 @@
   },
   "src/components/horas-extras/AprovacoesPendentes.tsx": {
    "path": "src/components/horas-extras/AprovacoesPendentes.tsx",
-   "lines": 490,
+   "lines": 493,
    "exports": [
     "interface AprovacoesPendentesProps",
     "const LIMITE_CARTOES",
@@ -347258,6 +347282,10 @@
     {
      "name": "GRADE",
      "value": "'grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-4'"
+    },
+    {
+     "name": "VALOR",
+     "value": "'shrink-0 text-data'"
     }
    ],
    "rule_comments": [
@@ -348657,7 +348685,7 @@
   },
   "src/components/metabase/MetabaseEmbed.tsx": {
    "path": "src/components/metabase/MetabaseEmbed.tsx",
-   "lines": 468,
+   "lines": 485,
    "exports": [
     "interface DadosFallback",
     "function MetabaseEmbed"
@@ -348891,7 +348919,7 @@
   },
   "src/components/obrigacoes/ObrigacoesKPIs.tsx": {
    "path": "src/components/obrigacoes/ObrigacoesKPIs.tsx",
-   "lines": 49,
+   "lines": 80,
    "exports": [
     "function ObrigacoesKPIs"
    ],
@@ -350040,7 +350068,7 @@
   },
   "src/components/ponto/GestaoPontoAnalytics.tsx": {
    "path": "src/components/ponto/GestaoPontoAnalytics.tsx",
-   "lines": 517,
+   "lines": 522,
    "exports": [
     "function GestaoPontoAnalytics"
    ],
@@ -350201,7 +350229,7 @@
   },
   "src/components/ponto/PontoBancoHorasCard.tsx": {
    "path": "src/components/ponto/PontoBancoHorasCard.tsx",
-   "lines": 222,
+   "lines": 221,
    "exports": [
     "interface BancoHorasResumo",
     "function PontoBancoHorasCard"
@@ -350223,7 +350251,7 @@
   },
   "src/components/ponto/PontoCharts.tsx": {
    "path": "src/components/ponto/PontoCharts.tsx",
-   "lines": 157,
+   "lines": 158,
    "exports": [
     "function PontoCharts"
    ],
@@ -350246,7 +350274,7 @@
   },
   "src/components/ponto/PontoClockRegister.tsx": {
    "path": "src/components/ponto/PontoClockRegister.tsx",
-   "lines": 503,
+   "lines": 508,
    "exports": [
     "function PontoClockRegister"
    ],
@@ -350481,7 +350509,7 @@
   },
   "src/components/ponto/PontoHorasSemanaCard.tsx": {
    "path": "src/components/ponto/PontoHorasSemanaCard.tsx",
-   "lines": 325,
+   "lines": 326,
    "exports": [
     "function PontoHorasSemanaCard"
    ],
@@ -350521,7 +350549,7 @@
   },
   "src/components/ponto/PontoInconsistencyPanel.tsx": {
    "path": "src/components/ponto/PontoInconsistencyPanel.tsx",
-   "lines": 379,
+   "lines": 376,
    "exports": [
     "type RegistroComColaborador",
     "function PontoInconsistencyPanel"
@@ -351887,7 +351915,7 @@
   },
   "src/components/premiacoes/RewardsSimulator.tsx": {
    "path": "src/components/premiacoes/RewardsSimulator.tsx",
-   "lines": 1406,
+   "lines": 1404,
    "exports": [
     "function RewardsSimulator"
    ],
@@ -352650,14 +352678,14 @@
   },
   "src/components/recrutamento/AnalyticsEvolucao.tsx": {
    "path": "src/components/recrutamento/AnalyticsEvolucao.tsx",
-   "lines": 170,
+   "lines": 159,
    "exports": [
     "function AnalyticsEvolucao"
    ]
   },
   "src/components/recrutamento/AnalyticsFunil.tsx": {
    "path": "src/components/recrutamento/AnalyticsFunil.tsx",
-   "lines": 296,
+   "lines": 294,
    "exports": [
     "function AnalyticsFunil"
    ],
@@ -352931,7 +352959,7 @@
   },
   "src/components/recrutamento/CandidatosPainel.tsx": {
    "path": "src/components/recrutamento/CandidatosPainel.tsx",
-   "lines": 644,
+   "lines": 642,
    "exports": [
     "function CandidatosPainel"
    ],
@@ -354637,7 +354665,7 @@
   },
   "src/components/relatorios/RelatoriosAnalyticsTab.tsx": {
    "path": "src/components/relatorios/RelatoriosAnalyticsTab.tsx",
-   "lines": 218,
+   "lines": 219,
    "exports": [
     "function RelatoriosAnalyticsTab"
    ],
@@ -355602,7 +355630,7 @@
   },
   "src/components/sst/SSTExamesTab.tsx": {
    "path": "src/components/sst/SSTExamesTab.tsx",
-   "lines": 165,
+   "lines": 166,
    "exports": [
     "function SSTExamesTab"
    ],
@@ -356376,7 +356404,7 @@
   },
   "src/components/treinamentos/TreinamentosKpis.tsx": {
    "path": "src/components/treinamentos/TreinamentosKpis.tsx",
-   "lines": 195,
+   "lines": 192,
    "exports": [
     "interface TreinamentosKpisProps",
     "function TreinamentosKpis"
@@ -356465,7 +356493,7 @@
   },
   "src/components/treinamentos/TrilhaDetalheDialog.tsx": {
    "path": "src/components/treinamentos/TrilhaDetalheDialog.tsx",
-   "lines": 165,
+   "lines": 163,
    "exports": [
     "interface TrilhaDetalheDialogProps",
     "function TrilhaDetalheDialog"
@@ -358539,6 +358567,15 @@
    "percents": [
     "`select.tsx`, não uma cópia. Content acima continua 100% Radix"
    ]
+  },
+  "src/components/ui/eixoGrafico.ts": {
+   "path": "src/components/ui/eixoGrafico.ts",
+   "lines": 19,
+   "exports": [
+    "const EIXO_GRAFICO",
+    "const LEGENDA_GRAFICO"
+   ],
+   "doc": "EIXO_GRAFICO ? estilo comum dos eixos (X e Y) de todo gr?fico do sistema: 12 px na cor de texto secund?rio. Antes cada tela escolhia um tamanho entre 9 e 11 px, e o mesmo dado aparecia em tamanhos diferentes conforme a p?gina. Fica em arquivo pr?prio (e n?o em tooltipGrafico.tsx) para o react-refres …"
   },
   "src/components/ui/empty-state.tsx": {
    "path": "src/components/ui/empty-state.tsx",
@@ -372768,7 +372805,7 @@
   },
   "src/pages/AfastamentosPage.tsx": {
    "path": "src/pages/AfastamentosPage.tsx",
-   "lines": 523,
+   "lines": 518,
    "exports": [
     "function AfastamentosPage"
    ],
@@ -373490,22 +373527,23 @@
   },
   "src/pages/ColaboradorDetalhesPage.tsx": {
    "path": "src/pages/ColaboradorDetalhesPage.tsx",
-   "lines": 808,
+   "lines": 809,
    "exports": [
     "function ColaboradorDetalhesPage"
    ],
    "navigates": [
     "/colaboradores/editar/"
    ],
+   "params": [
+    {
+     "name": "ABA_DOSSIE",
+     "value": "'shrink-0 px-3 data-[state=active]:text-foreground'"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
      "value": "desligado",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "ativo",
      "kind": "compara"
     }
    ]
@@ -373658,7 +373696,7 @@
   },
   "src/pages/ContratacaoPage.tsx": {
    "path": "src/pages/ContratacaoPage.tsx",
-   "lines": 770,
+   "lines": 772,
    "exports": [
     "function ContratacaoPage"
    ],
@@ -373987,7 +374025,7 @@
   },
   "src/pages/DashboardExecutivoPage.tsx": {
    "path": "src/pages/DashboardExecutivoPage.tsx",
-   "lines": 831,
+   "lines": 846,
    "exports": [
     "function DashboardExecutivoPage"
    ],
@@ -374483,7 +374521,7 @@
   },
   "src/pages/ESocialPage.tsx": {
    "path": "src/pages/ESocialPage.tsx",
-   "lines": 825,
+   "lines": 821,
    "exports": [
     "function ESocialPage"
    ],
@@ -374536,7 +374574,7 @@
   },
   "src/pages/EmpresaFormPage.tsx": {
    "path": "src/pages/EmpresaFormPage.tsx",
-   "lines": 350,
+   "lines": 355,
    "exports": [
     "function EmpresaFormPage"
    ],
@@ -374795,7 +374833,7 @@
   },
   "src/pages/FinanceiroBancarioPage.tsx": {
    "path": "src/pages/FinanceiroBancarioPage.tsx",
-   "lines": 579,
+   "lines": 580,
    "exports": [
     "function FinanceiroBancarioPage"
    ],
@@ -374833,6 +374871,12 @@
     {
      "field": "nome_empresa",
      "rules": "required"
+    }
+   ],
+   "params": [
+    {
+     "name": "AVISO_SEM_FOLHA",
+     "value": "'Escolha a competência para gerar'"
     }
    ],
    "rule_comments": [
@@ -374886,7 +374930,7 @@
   },
   "src/pages/FolhaPagamentoPage.tsx": {
    "path": "src/pages/FolhaPagamentoPage.tsx",
-   "lines": 377,
+   "lines": 374,
    "exports": [
     "function FolhaPagamentoPage"
    ],
@@ -375053,7 +375097,7 @@
   },
   "src/pages/HoleritesPage.tsx": {
    "path": "src/pages/HoleritesPage.tsx",
-   "lines": 293,
+   "lines": 289,
    "exports": [
     "function HoleritesPage"
    ],
@@ -375080,7 +375124,7 @@
   },
   "src/pages/HorasExtrasPage.tsx": {
    "path": "src/pages/HorasExtrasPage.tsx",
-   "lines": 207,
+   "lines": 211,
    "exports": [
     "function HorasExtrasPage"
    ],
@@ -375182,7 +375226,7 @@
   },
   "src/pages/IndicadoresPessoalPage.tsx": {
    "path": "src/pages/IndicadoresPessoalPage.tsx",
-   "lines": 464,
+   "lines": 469,
    "exports": [
     "function IndicadoresPessoalPage"
    ],
@@ -375404,7 +375448,7 @@
   },
   "src/pages/MedidasAnalyticsPage.tsx": {
    "path": "src/pages/MedidasAnalyticsPage.tsx",
-   "lines": 620,
+   "lines": 621,
    "exports": [
     "function MedidasAnalyticsPage"
    ],
@@ -375972,7 +376016,7 @@
   },
   "src/pages/PassivoTrabalhistaPage.tsx": {
    "path": "src/pages/PassivoTrabalhistaPage.tsx",
-   "lines": 648,
+   "lines": 655,
    "exports": [
     "function PassivoTrabalhistaPage"
    ],
@@ -376744,7 +376788,7 @@
   },
   "src/pages/ProvisoesPage.tsx": {
    "path": "src/pages/ProvisoesPage.tsx",
-   "lines": 563,
+   "lines": 560,
    "exports": [
     "function ProvisoesPage"
    ],
@@ -377189,7 +377233,7 @@
   },
   "src/pages/SegurancaPage.tsx": {
    "path": "src/pages/SegurancaPage.tsx",
-   "lines": 613,
+   "lines": 618,
    "exports": [
     "function SegurancaPage"
    ],
@@ -417572,10 +417616,122 @@
   }
  },
  "git": {
-  "sha": "7ff0f70ea83e1f1b4ee5569c5d90727240d890b3",
+  "sha": "57255436d54722bb1f94117b49d628e36ff0b154",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5725543",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/__tests__/FolhaAuditTimeline.test.tsx",
+     "src/components/__tests__/FolhaKPIs.test.tsx",
+     "src/components/__tests__/TooltipGraficoRegua.test.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/admissoes/AdmissoesDashboard.tsx",
+     "src/components/admissoes/KanbanCard.tsx",
+     "src/components/afastamentos/AfastamentoForm.tsx",
+     "src/components/auditoria/AtividadeUsuarioPanel.tsx",
+     "src/components/banco-horas/BancoHorasKpis.tsx",
+     "src/components/banco-horas/EvolucaoSaldoCard.tsx",
+     "src/components/beneficios/BeneficiosDashboard.tsx",
+     "src/components/colaborador-detalhes/BeneficiosTab.tsx",
+     "src/components/colaborador-detalhes/FinanceiroResumoCards.tsx",
+     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
+     "src/components/contratacao/TokenInput.tsx",
+     "src/components/dashboard/AnalyticsSection.tsx",
+     "src/components/dashboard/HeadcountOverviewCard.tsx",
+     "src/components/dashboard/MetricCard.tsx",
+     "src/components/desligamentos/TurnoverChart.tsx",
+     "src/components/esocial/ESocialAuditDialog.tsx",
+     "src/components/esocial/ESocialComplianceScore.tsx",
+     "src/components/ferias/FeriasDashboard.tsx",
+     "src/components/folha/FolhaAuditTimeline.tsx",
+     "src/components/folha/FolhaDashboard.tsx",
+     "src/components/folha/FolhaESocialSync.tsx",
+     "src/components/folha/FolhaKPIs.tsx",
+     "src/components/folha/FolhaPipeline.tsx",
+     "src/components/folha/PagamentoBancarioWizard.tsx",
+     "src/components/folha/SimuladorWhatIf.tsx",
+     "src/components/horas-extras/AprovacoesPendentes.tsx",
+     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+     "src/components/horas-extras/HistoricoSolicitacoes.tsx",
+     "src/components/horas-extras/HorasExtrasKpis.tsx",
+     "src/components/horas-extras/__tests__/PadroesVisuaisSolicitacoes.test.tsx",
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/components/obrigacoes/DarfTab.tsx",
+     "src/components/obrigacoes/ObrigacoesKPIs.tsx",
+     "src/components/pcs/PcsEquidadeTab.tsx",
+     "src/components/ponto/CentralAuditoriaKpis.tsx",
+     "src/components/ponto/GestaoPontoAnalytics.tsx",
+     "src/components/ponto/PontoBancoHorasCard.tsx",
+     "src/components/ponto/PontoCharts.tsx",
+     "src/components/ponto/PontoClockRegister.tsx",
+     "src/components/ponto/PontoEquipeStatusCard.tsx",
+     "src/components/ponto/PontoGeoAnalytics.tsx",
+     "src/components/ponto/PontoHorasSemanaCard.tsx",
+     "src/components/ponto/PontoInconsistencyPanel.tsx",
+     "src/components/ponto/PontoStreakCard.tsx",
+     "src/components/portal/PortalRegimentoCard.tsx",
+     "src/components/premiacoes/CampanhaLateral.tsx",
+     "src/components/premiacoes/IndicadorPremiacoes.tsx",
+     "src/components/premiacoes/PagamentosLateral.tsx",
+     "src/components/premiacoes/PagamentosTab.tsx",
+     "src/components/premiacoes/RewardsSimulator.tsx",
+     "src/components/recrutamento/AnalyticsEvolucao.tsx",
+     "src/components/recrutamento/AnalyticsFunil.tsx",
+     "src/components/recrutamento/CandidatosPainel.tsx",
+     "src/components/recrutamento/TabelaCandidatos.tsx",
+     "src/components/relatorios/RelatoriosAnalyticsTab.tsx",
+     "src/components/settings/SystemHealthTab.tsx",
+     "src/components/sst/SSTExamesTab.tsx",
+     "src/components/treinamentos/TreinamentosKpis.tsx",
+     "src/components/treinamentos/TrilhaDetalheDialog.tsx",
+     "src/components/turnos/TurnosKpiCards.tsx",
+     "src/components/ui/eixoGrafico.ts",
+     "src/components/ui/tooltipGrafico.tsx",
+     "src/pages/AdminAgendamentoExamesPage.tsx",
+     "src/pages/AdminAsoWorkflowPage.tsx",
+     "src/pages/AdminCatPage.tsx",
+     "src/pages/AdminClinicasPartnersPage.tsx",
+     "src/pages/AdminEpisFichasPage.tsx",
+     "src/pages/AdminExtintoresPage.tsx",
+     "src/pages/AdminIdempotenciaPage.tsx",
+     "src/pages/AdminOperacaoPage.tsx",
+     "src/pages/AdminPontoDivergenciasPage.tsx",
+     "src/pages/AdminRegimentoInternoPage.tsx",
+     "src/pages/AdminSecurityPage.tsx",
+     "src/pages/AdminSstDashboardPage.tsx",
+     "src/pages/AfastamentosPage.tsx",
+     "src/pages/ColaboradorDetalhesPage.tsx",
+     "src/pages/ComunicacaoInternaPage.tsx",
+     "src/pages/ConfiguracoesPage.tsx",
+     "src/pages/ContabilidadePage.tsx",
+     "src/pages/ContratacaoPage.tsx",
+     "src/pages/ContratosGeradosPage.tsx",
+     "src/pages/DashboardExecutivoPage.tsx",
+     "src/pages/ESocialPage.tsx",
+     "src/pages/EmpresaFormPage.tsx",
+     "src/pages/FaltasPage.tsx",
+     "src/pages/FinanceiroBancarioPage.tsx",
+     "src/pages/FolhaPagamentoPage.tsx",
+     "src/pages/HoleritesPage.tsx",
+     "src/pages/HorasExtrasPage.tsx",
+     "src/pages/IndicadoresPessoalPage.tsx",
+     "src/pages/MedidasAnalyticsPage.tsx",
+     "src/pages/PassivoTrabalhistaPage.tsx",
+     "src/pages/PremiacoesPage.tsx",
+     "src/pages/ProvisoesPage.tsx",
+     "src/pages/RecrutamentoPage.tsx",
+     "src/pages/SegurancaPage.tsx",
+     "src/pages/__tests__/ColaboradorDetalhesAbas.test.tsx",
+     "tailwind.config.js"
+    ]
+   },
    {
     "sha": "7ff0f70",
     "date": "2026-12-25",
@@ -418716,97 +418872,87 @@
      ".github/workflows/security.yml",
      "infra/github/action-pins.json"
     ]
-   },
-   {
-    "sha": "59da92e",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump react-day-picker (#1809)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    9
-   ],
-   [
-    "package-lock.json",
-    4
+    10
    ],
    [
     "src/components/admissoes/KanbanCard.tsx",
-    3
-   ],
-   [
-    "src/components/afastamentos/AfastamentoTable.tsx",
-    3
-   ],
-   [
-    "src/components/colaboradores/ColaboradorDirectoryGrid.tsx",
-    3
+    4
    ],
    [
     "src/components/horas-extras/AprovacoesPendentes.tsx",
-    3
+    4
    ],
    [
     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-    3
-   ],
-   [
-    "src/components/onboarding/GuidedTour.tsx",
-    3
-   ],
-   [
-    "src/components/ponto/CentralAuditoriaTimeline.tsx",
-    3
+    4
    ],
    [
     "src/components/ponto/PontoClockRegister.tsx",
-    3
-   ],
-   [
-    "src/components/turnos/DialogoNovaEscala.tsx",
-    3
-   ],
-   [
-    "src/components/turnos/DialogoTurno.tsx",
-    3
-   ],
-   [
-    "src/components/ui/data-table-toolbar.tsx",
-    3
-   ],
-   [
-    "src/pages/ColaboradorFormPage.tsx",
-    3
-   ],
-   [
-    "src/pages/ColaboradoresPage.tsx",
-    3
+    4
    ],
    [
     "src/pages/FaltasPage.tsx",
+    4
+   ],
+   [
+    "src/components/admissoes/AdmissoesDashboard.tsx",
     3
    ],
    [
-    "src/pages/LoginPage.tsx",
+    "src/components/colaborador-detalhes/FinanceiroResumoCards.tsx",
     3
    ],
    [
-    "src/pages/PesquisasClimaPage.tsx",
+    "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
     3
    ],
    [
-    "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
+    "src/components/folha/FolhaPipeline.tsx",
     3
    ],
    [
-    "src/index.css",
+    "src/components/layout/MobileBottomNav.tsx",
+    3
+   ],
+   [
+    "src/components/metabase/MetabaseEmbed.tsx",
+    3
+   ],
+   [
+    "src/components/ponto/PontoInconsistencyPanel.tsx",
+    3
+   ],
+   [
+    "src/components/recrutamento/CandidatosPainel.tsx",
+    3
+   ],
+   [
+    "src/pages/AfastamentosPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ComunicacaoInternaPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ContratacaoPage.tsx",
+    3
+   ],
+   [
+    "src/pages/FinanceiroBancarioPage.tsx",
+    3
+   ],
+   [
+    "src/pages/PremiacoesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/RecrutamentoPage.tsx",
     3
    ]
   ]

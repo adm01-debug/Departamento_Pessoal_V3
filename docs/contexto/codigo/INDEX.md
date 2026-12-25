@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ff0f70ea83e1f1b4ee5569c5d90727240d890b3` (2026-12-25T09:48:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57255436d54722bb1f94117b49d628e36ff0b154` (2026-12-25T11:29:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2761), SQL (1712), Markdown (470), JavaScript (316), Shell (71), JSON (64), YAML (58), Python (9)
+- linguagens: TypeScript (2762), SQL (1712), Markdown (470), JavaScript (316), Shell (71), JSON (64), YAML (58), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5524 |
-| arquivos_codigo | 3085 |
-| linhas_codigo | 593644 |
+| arquivos_total | 5525 |
+| arquivos_codigo | 3086 |
+| linhas_codigo | 593743 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -104,7 +104,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/sst | 0 | 0 | 13 | 9 | 4 | 15 |
 | components/treinamentos | 0 | 0 | 47 | 1 | 35 | 88 |
 | components/turnos | 0 | 0 | 22 | 152 | 42 | 138 |
-| components/ui | 0 | 0 | 78 | 15 | 4 | 8 |
+| components/ui | 0 | 0 | 79 | 15 | 4 | 8 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
 | constants | 0 | 0 | 6 | 0 | 0 | 0 |
 | hooks | 0 | 0 | 130 | 251 | 46 | 189 |
@@ -433,27 +433,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39065 nós · 86409 arestas · 3594 comunidades · grafo do commit `7ff0f70e`
-- comunidades maiores: @tanstack/react-query (788), react (584), cn (546), lucide-react (532), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (437), App.tsx (437), ref_node_fs (400), contract.ts (314), MetricCard.tsx (274), ref_node_path (240)
+- 39071 nós · 86472 arestas · 3633 comunidades · grafo do commit `57255436`
+- comunidades maiores: @tanstack/react-query (735), lucide-react (682), react (535), vitest (508), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (436), useEmpresas (415), ref_node_fs (373), contract.ts (299), PremiacoesPage.tsx (244), ref_node_child_process (170)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (60)
-- docs/qa/05-PROGRESSO.md (36)
+- docs/qa/05-PROGRESSO.md (35)
 - package.json (17)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
 - .github/workflows/ci.yml (10)
+- docs/auditoria-design/PLANO-150.md (10)
 - supabase/functions/external-db-bridge/validation.ts (10)
-- docs/auditoria-design/PLANO-150.md (9)
 - .github/workflows/security.yml (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
 - src/integrations/supabase/types.ts (7)
+- src/pages/FolhaPagamentoPage.tsx (7)
 - src/schemas/tableColumns.ts (7)
-- src/services/edgeFunctionsService.ts (7)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-25 `5725543` chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)
 - 2026-12-25 `7ff0f70` fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)
 - 2026-12-25 `c95db01` chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)
 - 2026-12-25 `f5fe582` chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `cb5cc51` fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)
 - 2026-12-24 `9487c84` fix(edge): ajusta os limites por minuto ao uso real do app (#1985)
 - 2026-12-24 `8c0b85e` fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)
-- 2026-12-24 `a39081d` fix(auth): trava de login por IP volta a contar (#1896)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

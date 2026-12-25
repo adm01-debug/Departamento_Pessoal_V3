@@ -149,7 +149,7 @@
     "TelemetryCharts"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 276,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -281,7 +281,7 @@
     "AdmissoesDashboard"
    ],
    "export_default": null,
-   "linhas": 1588,
+   "linhas": 1577,
    "dominio": "components/admissoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -1517,7 +1517,7 @@
     "EvolucaoSaldoCardProps"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 229,
    "dominio": "components/banco-horas",
    "hooks_locais": [
     "useEntradaCardConcluida",
@@ -1654,7 +1654,7 @@
     "BeneficiosDashboard"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 157,
    "dominio": "components/beneficios",
    "hooks_locais": [],
    "tabelas": [],
@@ -2676,7 +2676,7 @@
     "TrabalhoHierarquiaTab"
    ],
    "export_default": null,
-   "linhas": 796,
+   "linhas": 805,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCentrosCusto",
@@ -2706,7 +2706,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3172,7 +3172,7 @@
     "HeadcountOverviewCard"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 289,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -3641,7 +3641,7 @@
     "TurnoverChart"
    ],
    "export_default": null,
-   "linhas": 492,
+   "linhas": 487,
    "dominio": "components/desligamentos",
    "hooks_locais": [
     "useMovimentoReduzido"
@@ -3789,7 +3789,7 @@
     "ESocialComplianceScore"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 106,
    "dominio": "components/esocial",
    "hooks_locais": [],
    "tabelas": [],
@@ -4240,7 +4240,7 @@
     "FeriasDashboard"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 162,
    "dominio": "components/ferias",
    "hooks_locais": [],
    "tabelas": [],
@@ -4595,7 +4595,7 @@
     "FolhaAuditTimeline"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 101,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [
@@ -4625,7 +4625,7 @@
     "FolhaDashboard"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 217,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [
@@ -4657,7 +4657,7 @@
     "FolhaKPIs"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 180,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
@@ -4671,7 +4671,7 @@
     "FolhaPipeline"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 102,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
@@ -4749,7 +4749,7 @@
     "PagamentoBancarioWizard"
    ],
    "export_default": null,
-   "linhas": 268,
+   "linhas": 264,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"
@@ -4832,7 +4832,7 @@
     "SimuladorWhatIf"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 300,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"
@@ -4925,7 +4925,7 @@
     "LIMITE_CARTOES"
    ],
    "export_default": null,
-   "linhas": 490,
+   "linhas": 493,
    "dominio": "components/horas-extras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5545,7 +5545,7 @@
     "MetabaseEmbed"
    ],
    "export_default": null,
-   "linhas": 468,
+   "linhas": 485,
    "dominio": "components/metabase",
    "hooks_locais": [],
    "tabelas": [],
@@ -5711,7 +5711,7 @@
     "ObrigacoesKPIs"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 80,
    "dominio": "components/obrigacoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -6388,7 +6388,7 @@
     "GestaoPontoAnalytics"
    ],
    "export_default": null,
-   "linhas": 517,
+   "linhas": 522,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useCrescimentoBarras",
@@ -6493,7 +6493,7 @@
     "PontoBancoHorasCard"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 221,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -6507,7 +6507,7 @@
     "PontoCharts"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 158,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [
@@ -6523,7 +6523,7 @@
     "PontoClockRegister"
    ],
    "export_default": null,
-   "linhas": 503,
+   "linhas": 508,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useAuth",
@@ -6673,7 +6673,7 @@
     "PontoHorasSemanaCard"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 326,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useCrescimentoBarras",
@@ -6692,7 +6692,7 @@
     "RegistroComColaborador"
    ],
    "export_default": null,
-   "linhas": 379,
+   "linhas": 376,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useAuth"
@@ -7227,7 +7227,7 @@
     "RewardsSimulator"
    ],
    "export_default": null,
-   "linhas": 1406,
+   "linhas": 1404,
    "dominio": "components/premiacoes",
    "hooks_locais": [
     "useCrescimentoBarras",
@@ -7304,7 +7304,7 @@
     "AnalyticsEvolucao"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 159,
    "dominio": "components/recrutamento",
    "hooks_locais": [],
    "tabelas": [],
@@ -7318,7 +7318,7 @@
     "AnalyticsFunil"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 294,
    "dominio": "components/recrutamento",
    "hooks_locais": [
     "useEntradaCardConcluida",
@@ -7485,7 +7485,7 @@
     "CandidatosPainel"
    ],
    "export_default": null,
-   "linhas": 644,
+   "linhas": 642,
    "dominio": "components/recrutamento",
    "hooks_locais": [],
    "tabelas": [],
@@ -7695,7 +7695,7 @@
     "RelatoriosAnalyticsTab"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 219,
    "dominio": "components/relatorios",
    "hooks_locais": [],
    "tabelas": [],
@@ -8120,7 +8120,7 @@
     "SSTExamesTab"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 166,
    "dominio": "components/sst",
    "hooks_locais": [],
    "tabelas": [],
@@ -8638,7 +8638,7 @@
     "TreinamentosKpisProps"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 192,
    "dominio": "components/treinamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -8728,7 +8728,7 @@
     "TrilhaDetalheDialogProps"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 163,
    "dominio": "components/treinamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -9162,7 +9162,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -9549,7 +9549,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -9656,7 +9656,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -9991,7 +9991,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -10612,7 +10612,7 @@
     "AfastamentosPage"
    ],
    "export_default": "AfastamentosPage",
-   "linhas": 523,
+   "linhas": 518,
    "dominio": "pages",
    "hooks_locais": [
     "useAfastamentos",
@@ -10926,7 +10926,7 @@
     "ColaboradorDetalhesPage"
    ],
    "export_default": "ColaboradorDetalhesPage",
-   "linhas": 808,
+   "linhas": 809,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -11041,7 +11041,7 @@
     "ContratacaoPage"
    ],
    "export_default": "ContratacaoPage",
-   "linhas": 770,
+   "linhas": 772,
    "dominio": "pages",
    "hooks_locais": [
     "useDocumentOCR"
@@ -11129,7 +11129,7 @@
     "DashboardExecutivoPage"
    ],
    "export_default": "DashboardExecutivoPage",
-   "linhas": 831,
+   "linhas": 846,
    "dominio": "pages",
    "hooks_locais": [
     "useCargos",
@@ -11291,7 +11291,7 @@
     "EmpresaFormPage"
    ],
    "export_default": "EmpresaFormPage",
-   "linhas": 350,
+   "linhas": 355,
    "dominio": "pages",
    "hooks_locais": [
     "useFormGuard",
@@ -11360,7 +11360,7 @@
     "ESocialPage"
    ],
    "export_default": "ESocialPage",
-   "linhas": 825,
+   "linhas": 821,
    "dominio": "pages",
    "hooks_locais": [
     "useESocial",
@@ -11467,7 +11467,7 @@
     "FinanceiroBancarioPage"
    ],
    "export_default": "FinanceiroBancarioPage",
-   "linhas": 579,
+   "linhas": 580,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -11502,7 +11502,7 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 377,
+   "linhas": 374,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -11577,7 +11577,7 @@
     "HoleritesPage"
    ],
    "export_default": "HoleritesPage",
-   "linhas": 293,
+   "linhas": 289,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -11596,7 +11596,7 @@
     "HorasExtrasPage"
    ],
    "export_default": "HorasExtrasPage",
-   "linhas": 207,
+   "linhas": 211,
    "dominio": "pages",
    "hooks_locais": [
     "useColaboradores",
@@ -11630,7 +11630,7 @@
     "IndicadoresPessoalPage"
    ],
    "export_default": "IndicadoresPessoalPage",
-   "linhas": 464,
+   "linhas": 469,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -11755,7 +11755,7 @@
     "MedidasAnalyticsPage"
    ],
    "export_default": "MedidasAnalyticsPage",
-   "linhas": 620,
+   "linhas": 621,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11926,7 +11926,7 @@
     "PassivoTrabalhistaPage"
    ],
    "export_default": "PassivoTrabalhistaPage",
-   "linhas": 648,
+   "linhas": 655,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12146,7 +12146,7 @@
     "ProvisoesPage"
    ],
    "export_default": "ProvisoesPage",
-   "linhas": 563,
+   "linhas": 560,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12240,7 +12240,7 @@
     "SegurancaPage"
    ],
    "export_default": "SegurancaPage",
-   "linhas": 613,
+   "linhas": 618,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

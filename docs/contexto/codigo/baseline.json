@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ff0f70ea83e1f1b4ee5569c5d90727240d890b3",
+  "commit": "57255436d54722bb1f94117b49d628e36ff0b154",
   "branch": "main",
-  "data_commit": "2026-12-25T09:48:06-03:00",
+  "data_commit": "2026-12-25T11:29:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5725543",
+    "data": "2026-12-25",
+    "assunto": "chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)"
+   },
    {
     "sha": "7ff0f70",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "9f41469",
     "data": "2026-12-22",
     "assunto": "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)"
-   },
-   {
-    "sha": "314a1d7",
-    "data": "2026-12-22",
-    "assunto": "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)"
    }
   ],
-  "arquivos_mudados_7d": 791,
+  "arquivos_mudados_7d": 810,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 422
+    "mudancas": 424
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -145,10 +145,14 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 145
+    "mudancas": 147
    },
    {
     "pasta": "src/components/avaliacao",
+    "mudancas": 141
+   },
+   {
+    "pasta": "src/components/ponto",
     "mudancas": 141
    },
    {
@@ -156,24 +160,20 @@
     "mudancas": 136
    },
    {
-    "pasta": "src/components/ponto",
-    "mudancas": 131
-   },
-   {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 127
+    "mudancas": 130
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 124
    },
    {
-    "pasta": "src/components/treinamentos",
-    "mudancas": 109
+    "pasta": "src/components/recrutamento",
+    "mudancas": 112
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 108
+    "pasta": "src/components/treinamentos",
+    "mudancas": 111
    },
    {
     "pasta": "src/pages/__tests__",
@@ -181,19 +181,19 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 65
+    "mudancas": 68
+   },
+   {
+    "pasta": "src/components/folha",
+    "mudancas": 64
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
     "mudancas": 60
    },
    {
-    "pasta": "src/components/folha",
-    "mudancas": 57
-   },
-   {
     "pasta": "src/components/turnos",
-    "mudancas": 55
+    "mudancas": 56
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "package.json",
@@ -222,12 +222,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 9
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/FolhaPagamentoPage.tsx",
     "mudancas": 7
    },
    {
@@ -274,11 +278,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/ColaboradoresPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/FolhaPagamentoPage.tsx",
+    "arquivo": "src/pages/SegurancaPage.tsx",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5524,
-  "arquivos_codigo": 3085,
-  "linhas_codigo": 593644,
+  "arquivos_total": 5525,
+  "arquivos_codigo": 3086,
+  "linhas_codigo": 593743,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1327,8 +1327,8 @@
    "linhas": 3122
   },
   "src/components": {
-   "arquivos": 1335,
-   "linhas": 257385
+   "arquivos": 1336,
+   "linhas": 257456
   },
   "src/constants": {
    "arquivos": 11,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65769
+   "linhas": 65796
   },
   "src/providers": {
    "arquivos": 6,
@@ -1412,7 +1412,7 @@
   },
   "tailwind.config.js": {
    "arquivos": 1,
-   "linhas": 142
+   "linhas": 143
   },
   "tools/coletor-ponto-atecsoft": {
    "arquivos": 4,
@@ -1474,7 +1474,7 @@
   },
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
-   "linhas": 1588
+   "linhas": 1577
   },
   {
    "arquivo": "src/mocks/layoutMock/dados.ts",
@@ -1486,7 +1486,7 @@
   },
   {
    "arquivo": "src/components/premiacoes/RewardsSimulator.tsx",
-   "linhas": 1406
+   "linhas": 1404
   },
   {
    "arquivo": "src/pages/TreinamentosPage.tsx",
