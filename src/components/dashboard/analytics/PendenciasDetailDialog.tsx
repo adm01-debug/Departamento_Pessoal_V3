@@ -116,7 +116,7 @@ export function PendenciasDetailDialog({
         <DialogHeader className="p-6 pb-4 border-b border-border bg-gradient-to-r from-primary/5 via-transparent to-transparent">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle className="text-2xl font-display font-bold bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+              <DialogTitle className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                 Lista de Pendências
               </DialogTitle>
               <DialogDescription className="text-muted-foreground">

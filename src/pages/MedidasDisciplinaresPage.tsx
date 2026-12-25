@@ -237,7 +237,7 @@ export default function MedidasDisciplinaresPage() {
             </DialogTrigger>
             <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
+                <DialogTitle>Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />

@@ -411,7 +411,7 @@ export default function ObrigacoesFiscaisPage() {
               </DialogTrigger>
               <DialogContent className="rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Gerar Guia de Recolhimento</DialogTitle>
+                  <DialogTitle>Gerar Guia de Recolhimento</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>

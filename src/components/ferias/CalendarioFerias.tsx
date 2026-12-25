@@ -183,9 +183,9 @@ export function CalendarioFerias() {
         </div>
 
         <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 font-display">
+              <DialogTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />
                 Detalhes das Férias
               </DialogTitle>

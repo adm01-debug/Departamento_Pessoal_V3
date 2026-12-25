@@ -145,7 +145,7 @@ export function FeedbackDetalheDialog({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={6}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
+      className="max-w-2xl border-border sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       {/* ── Cabeçalho: colaborador · tipo · status · nota · estrelas · faixa ── */}
@@ -156,7 +156,7 @@ export function FeedbackDetalheDialog({
               {iniciais(item.avaliado)}
             </span>
             <div className="min-w-0 flex-1">
-              <DialogTitle className="truncate font-display text-base">{item.avaliado}</DialogTitle>
+              <DialogTitle className="truncate">{item.avaliado}</DialogTitle>
               <DialogDescription className="truncate text-[11px]">
                 {local || 'Sem cargo e departamento cadastrados'}
               </DialogDescription>
