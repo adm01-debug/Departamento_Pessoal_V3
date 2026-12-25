@@ -5,6 +5,7 @@ import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -125,9 +126,14 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                     </SelectContent>
                   </Select>
                 </div>
-                <Button onClick={() => criar.mutate()} disabled={!form.nome}>
+                <MutationButton
+                  mutation={criar}
+                  onClick={() => criar.mutate()}
+                  disabled={!form.nome}
+                  pendingLabel="Incluindo…"
+                >
                   Incluir
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -634,13 +640,15 @@ export default function PlanosSaudePage() {
                           />
                         </div>
                       </div>
-                      <Button
+                      <MutationButton
+                        mutation={criarSeguro}
                         className="w-full"
                         onClick={() => criarSeguro.mutate(formSeguro)}
                         disabled={!formSeguro.seguradora}
+                        pendingLabel="Salvando…"
                       >
                         Salvar
-                      </Button>
+                      </MutationButton>
                     </div>
                   </DialogContent>
                 </Dialog>
