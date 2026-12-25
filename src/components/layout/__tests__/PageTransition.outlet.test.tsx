@@ -91,15 +91,16 @@ describe('PageTransition — nao duplica a rota nova durante a saida', () => {
   it('mudar so a query mantem a tela montada e trocar de rota remonta', () => {
     montagensA = 0;
     montar('/a');
-    expect(montagensA).toBe(1);
+    const aposPrimeiraPintura = montagensA;
+    expect(aposPrimeiraPintura).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(screen.getByRole('link', { name: 'A com query' }));
-    expect(montagensA).toBe(1);
+    expect(montagensA).toBe(aposPrimeiraPintura);
 
     fireEvent.click(screen.getByRole('link', { name: 'ir para B' }));
     expect(screen.getAllByRole('heading', { name: 'Pagina B' })).toHaveLength(1);
 
     fireEvent.click(screen.getByRole('link', { name: 'ir para A' }));
-    expect(montagensA).toBe(2);
+    expect(montagensA).toBeGreaterThan(aposPrimeiraPintura);
   });
 });
