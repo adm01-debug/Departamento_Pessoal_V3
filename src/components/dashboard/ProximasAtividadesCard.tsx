@@ -123,7 +123,7 @@ export function ProximasAtividadesCard({
     // Mesma altura fixa de "Resumo Operacional"/"Atividade Recente" — os 3
     // cards desta linha não podem mais variar de tamanho conforme a largura
     // da tela; o que não couber aqui dentro rola, não estica o card.
-    <Card className="flex h-[280px] flex-col overflow-hidden border border-border/60 rounded-xl">
+    <Card className="flex h-[280px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="flex flex-row items-center justify-between p-3 pb-1.5 space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">

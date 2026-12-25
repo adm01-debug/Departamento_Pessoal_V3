@@ -59,7 +59,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
   const hoje = new Date();
 
   return (
-    <Card className="rounded-2xl border-border/30 overflow-hidden">
+    <Card className="rounded-2xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">
@@ -129,7 +129,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                         <Button
                           size="sm"
                           variant="outline"
-                          className="rounded-lg text-xs h-7"
+                          className="rounded-lg text-xs "
                           onClick={() => onMarcarPaga(g.id)}
                         >
                           <CheckCircle className="h-3 w-3 mr-1" />

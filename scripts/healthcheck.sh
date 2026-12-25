@@ -118,8 +118,9 @@ check_build_sha() {
 # QA-271: o Sentry de produção está realmente no bundle publicado?
 # Lê o `GET /`, acha o chunk de entrada (`assets/index-*.js`, o mesmo que
 # `src/main.tsx` alimenta) e procura o marcador que SÓ existe quando
-# `VITE_SENTRY_DSN` estava definido no build: o `dsn:` passado ao
-# `Sentry.init` e a `release` padrão. Procurar a string "sentry" não serve —
+# `VITE_SENTRY_DSN` estava definido no build: a opção `tracesSampleRate` do
+# `Sentry.init`. A `release` padrão não serve de marcador: some do bundle
+# quando `VITE_SENTRY_RELEASE` está definida. Procurar "sentry" também não —
 # o `vendor-sentry-*.js` é carregado sob demanda pelo detector de CSP e
 # aparece no HTML mesmo sem DSN, o que daria falso verde (foi o que a
 # inspeção de 19/12/2026 mostrou: 200 no chunk, 0 no init).
@@ -140,7 +141,7 @@ check_sentry() {
     echo "⚠️  sentry → não foi possível baixar $bundle"
     return 0
   fi
-  if printf '%s' "$js" | grep -q 'dp-v2@unknown'; then
+  if printf '%s' "$js" | grep -q 'tracesSampleRate'; then
     echo "✅ sentry → inicializado no bundle publicado ($bundle)"
   elif [[ "$REQUIRE_SENTRY" = "1" ]]; then
     echo "❌ sentry → init ausente em $bundle: VITE_SENTRY_DSN não está definida no build da Vercel (Production). Erros de usuário NÃO são reportados."

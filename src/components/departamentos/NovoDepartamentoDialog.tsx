@@ -98,7 +98,7 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-border/40 p-3">
+          <div className="flex items-center justify-between rounded-xl border border-border p-3">
             <div>
               <Label htmlFor="novo-dep-departamento-ativo" className="font-bold">
                 Departamento ativo
