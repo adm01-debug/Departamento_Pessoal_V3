@@ -25,7 +25,7 @@ function iconBadges(container: HTMLElement): Element[] {
 
 /** O card do indicador em si: o `motion.div` que também carrega a entrada. */
 function cards(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>('.border-border'));
+  return Array.from(container.querySelectorAll<HTMLElement>('.border.border-border'));
 }
 
 describe('OrganogramaStats', () => {

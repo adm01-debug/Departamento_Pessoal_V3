@@ -108,7 +108,7 @@ function renderPage() {
  */
 function headerRevealNodes(container: HTMLElement): HTMLElement[] {
   return [
-    ...Array.from(container.querySelectorAll<HTMLElement>('.border-border')),
+    ...Array.from(container.querySelectorAll<HTMLElement>('.border.border-border.rounded-lg')),
     screen.getByPlaceholderText('Buscar na estrutura...').parentElement as HTMLElement,
     screen.getByRole('button', { name: /expandir tudo/i }).parentElement as HTMLElement,
     screen.getByRole('button', { name: /recolher tudo/i }).parentElement as HTMLElement,
