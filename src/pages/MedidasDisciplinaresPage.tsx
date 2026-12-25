@@ -208,14 +208,19 @@ export default function MedidasDisciplinaresPage() {
       >
         <MedidasKPIs stats={stats} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          <div className="lg:col-span-2">
-            <MedidasTimeline medidas={medidas} onMarcarCiencia={(id) => marcarCiencia.mutate(id)} />
+        {/* Sem registros a grade só desenharia um buraco: a linha do tempo
+            devolve nada e a escala de gravidade mostraria apenas zeros, que os
+            indicadores acima já trazem. */}
+        {medidas.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div className="lg:col-span-2">
+              <MedidasTimeline medidas={medidas} onMarcarCiencia={(id) => marcarCiencia.mutate(id)} />
+            </div>
+            <div>
+              <MedidasGravityScale medidas={medidas} />
+            </div>
           </div>
-          <div>
-            <MedidasGravityScale medidas={medidas} />
-          </div>
-        </div>
+        )}
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
           <DataTableToolbar
