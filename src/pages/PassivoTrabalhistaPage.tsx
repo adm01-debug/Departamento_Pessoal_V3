@@ -362,7 +362,7 @@ export default function PassivoTrabalhistaPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
               >
-                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs h-full">
+                <Card className="border rounded-2xl overflow-hidden shadow-xs h-full">
                   <div className={cn('h-1 bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-3">
@@ -440,7 +440,7 @@ export default function PassivoTrabalhistaPage() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <Card className="lg:col-span-2 border border-border/30 rounded-2xl shadow-xs">
+        <Card className="lg:col-span-2 border rounded-2xl shadow-xs">
           <CardHeader>
             <CardTitle className="text-base font-display flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-destructive" />
@@ -488,7 +488,7 @@ export default function PassivoTrabalhistaPage() {
                 </ResponsiveContainer>
               </div>
             )}
-            <div className="mt-4 p-3 bg-muted/30 rounded-xl border border-border/20">
+            <div className="mt-4 p-3 bg-muted/30 rounded-xl border border-border">
               <p className="text-xs text-muted-foreground flex items-center gap-2">
                 <Info className="h-4 w-4 text-info" />A projeção considera o crescimento natural do passivo (férias e
                 13º) e uma estimativa de 2% de reajustes ou novas admissões mensais.
@@ -497,7 +497,7 @@ export default function PassivoTrabalhistaPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-border/30 rounded-2xl shadow-xs">
+        <Card className="border rounded-2xl shadow-xs">
           <CardHeader>
             <CardTitle className="text-base font-display flex items-center gap-2">
               <PieChart className="h-5 w-5 text-primary" />
@@ -554,8 +554,8 @@ export default function PassivoTrabalhistaPage() {
         </Card>
       </div>
 
-      <Card className="border border-border/30 rounded-2xl shadow-xs overflow-hidden">
-        <CardHeader className="bg-muted/30 border-b border-border/30">
+      <Card className="border rounded-2xl shadow-xs overflow-hidden">
+        <CardHeader className="bg-muted/30 border-b border-border">
           <CardTitle className="text-base font-display flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-warning" />
             Radar de Risco: Férias Próximas ao Dobro
@@ -576,7 +576,7 @@ export default function PassivoTrabalhistaPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-muted/20 text-muted-foreground font-medium border-b border-border/20">
+                  <tr className="bg-muted/20 text-muted-foreground font-medium border-b border-border">
                     <th className="px-4 py-3 text-left">Colaborador</th>
                     <th className="px-4 py-3 text-center">Dias sem Férias</th>
                     <th className="px-4 py-3 text-right">Passivo Estimado</th>
@@ -587,7 +587,7 @@ export default function PassivoTrabalhistaPage() {
                 </thead>
                 <tbody>
                   {data?.riskEmployees.map((emp: RiskEmp) => (
-                    <tr key={emp.id} className="border-b border-border/10 hover:bg-muted/10 transition-colors group">
+                    <tr key={emp.id} className="border-b border-border hover:bg-muted/10 transition-colors group">
                       <td className="px-4 py-3 font-medium">{emp.nome}</td>
                       <td className="px-4 py-2 text-xs text-muted-foreground">{emp.periodoAquisitivo}</td>
                       <td className="px-4 py-3 text-center">

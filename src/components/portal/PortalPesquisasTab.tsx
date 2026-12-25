@@ -84,7 +84,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
           {abertas.map((pesquisa) => {
             const tema = temaTipo(pesquisa.tipo);
             return (
-              <Card key={pesquisa.id} className="rounded-2xl border-border/30 shadow-elevated">
+              <Card key={pesquisa.id} className="rounded-2xl shadow-elevated">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="font-display text-base">{pesquisa.titulo}</CardTitle>

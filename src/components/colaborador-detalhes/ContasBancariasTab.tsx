@@ -46,7 +46,7 @@ function BancoLogo({ codigo, nome }: { codigo?: string | null; nome?: string | n
   if (!brand.isKnown) {
     return (
       <div
-        className="h-9 w-9 shrink-0 rounded-xl flex items-center justify-center bg-muted text-muted-foreground"
+        className="w-9 shrink-0 rounded-xl flex items-center justify-center bg-muted text-muted-foreground"
         title={nome || 'Banco não identificado'}
       >
         <Landmark className="h-4 w-4" />

@@ -446,7 +446,9 @@ Deno.serve(async (req) => {
     return jsonError(401, "UNAUTHORIZED", "Authentication required for this operation");
   }
 
-  // Rate limit — bridge é o endpoint mais genérico: 100 req/min para reads, 30 req/min para writes
+  // Rate limit por minuto. Toda leitura do app passa por aqui: uma sessão navegando
+  // rápido faz ~240 leituras/min (medido no E2E em 24/12/2026).
+  // O teto anônimo é por IP, e o escritório inteiro sai por um IP só.
   if (!serviceKey) {
     // Fail-closed: todas as operações requerem SERVICE_ROLE_KEY para rate limiting.
     // Sem a chave o throttling é impossível — negar (reads incluídos).
@@ -458,12 +460,11 @@ Deno.serve(async (req) => {
   // Hierarquia: user_id (autenticado) > IP (anon).
   // IP entra como segundo fator — evita que um usuário autenticado abuse
   // da cota se compartilhar IP (NAT, VPN compartilhada, escritório).
-  // cf-connecting-ip/x-real-ip são headers que o cliente pode injetar
-  // livremente — usar o IP observado pelo gateway (rightmost XFF).
+  // IP real conforme _shared/clientIp.ts (medição de 23/12/2026).
   const ip = getClientIp(req);
   const rlIdentity = user ? `${user.id}|${ip}` : ip;
   const rlKey = isWrite ? `bridge-write:${rlIdentity}` : `bridge-read:${rlIdentity}`;
-  const rlLimit = isWrite ? 30 : (user ? 100 : 20);
+  const rlLimit = isWrite ? 120 : (user ? 600 : 120);
   const rl = await checkRateLimit(rlClient as any, { key: rlKey, limit: rlLimit, windowSec: 60 });
   if (!rl.allowed) return rateLimitResponse(rl, req);
 
