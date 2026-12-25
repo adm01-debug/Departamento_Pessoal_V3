@@ -116,9 +116,7 @@ const ICONE = 'h-[15px] w-[15px]';
  * valor e o rodapé dos quatro cards caem exatamente na mesma linha — o de
  * negativos usa as duas linhas, os de uma palavra só deixam a segunda livre.
  */
-<<<MANUAL>>>const TITULO_CARTAO ='line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
-const VALOR_CARTAO ='min-w-0 max-w-full truncate text-data';
-<<<SEP>>>const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
+const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
 const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-data';
 
 /** `+14h15` para crédito e `-3h45` para débito (o formatador segue o do sistema). */

@@ -303,7 +303,7 @@ export default function ColaboradorDetalhesPage() {
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
                   <ColaboradorStatus status={colaborador.status} />
-<<<MANUAL>>><<<SEP>>>                </div>
+                </div>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
                   <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
@@ -488,8 +488,7 @@ export default function ColaboradorDetalhesPage() {
                           <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
                             {eventosDetalhados.length > 3
                               ? `Ver todos os ${eventosDetalhados.length} eventos`
-<<<MANUAL>>>                              :'Ver detalhes'}
-<<<SEP>>>                              : 'Ver detalhes'}
+                              : 'Ver detalhes'}
                           </Button>
                         </div>
                       )}

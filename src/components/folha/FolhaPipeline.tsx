@@ -37,8 +37,7 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
       <div className="flex flex-col items-center">
         <div
           className={cn(
-<<<MANUAL>>>'relative p-3 xl:p-2 rounded-2xl border-2 transition-all', isDone ?'bg-success/10 border-success/30':'bg-card border-border', !isDone && index === 0 &&'border-primary/50 shadow-glow-sm'
-<<<SEP>>>            'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
+            'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
             isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
             !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
           )}
@@ -56,16 +55,14 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
         </div>
       </div>
       <div className="min-w-0 flex-1 xl:w-full xl:flex-none">
-<<<MANUAL>>>        <p className={`text-label font-display font-semibold ${isDone ?'text-success':'text-foreground'}`}>
-<<<SEP>>>        <p className={`text-label font-display font-semibold ${isDone ? 'text-success' : 'text-foreground'}`}>
+        <p className={`text-label font-display font-semibold ${isDone ? 'text-success' : 'text-foreground'}`}>
           {step.label}
         </p>
         <p className="text-caption text-muted-foreground font-body">{step.desc}</p>
       </div>
       <Badge
         variant="outline"
-<<<MANUAL>>>        className={cn('shrink-0 rounded-full', isDone ?'bg-success/10 text-success border-success/30':'')}
-<<<SEP>>>        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
+        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
       >
         <span className="text-caption">{st.label}</span>
       </Badge>
