@@ -137,7 +137,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-modal bg-background/80 backdrop-blur-md md:hidden"
           />
 
           {/* Sheet */}
