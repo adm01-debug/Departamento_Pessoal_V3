@@ -211,7 +211,7 @@ export default function LoginPage() {
       <PageTitle title="Login" description="Acesse o Sistema de Departamento Pessoal" />
       <div className="min-h-screen flex bg-background">
         {/* Left Panel - Dark branding */}
-        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[hsl(240,24%,5%)]">
+        <div className="dark hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[hsl(240,24%,5%)]">
           {/* Subtle gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-primary/4" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full -translate-y-1/4 translate-x-1/4" />

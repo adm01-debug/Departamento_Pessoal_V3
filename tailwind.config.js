@@ -9,7 +9,8 @@ export default {
       // Camadas de sobreposicao com nome (E049). A ordem importa: cada uma
       // cobre a anterior. Fora do mapa, `z-sticky` nao existia e nao gerava
       // CSS nenhum, entao a barra inferior do celular ficava sem camada.
-      zIndex: { sticky:'10', nav:'40', modal:'50', toast:'100', tour:'200'},       fontFamily: {
+      zIndex: { sticky: '10', nav: '40', modal: '50', toast: '100', tour: '200' },
+      fontFamily: {
         // E046: `display` e `body` entregavam a familia um do outro. Agora cada
         // classe le o token do src/index.css, entao o nome da classe (usado em
         // ~1.700 lugares) segue intacto e o papel visual e o correto: `display`
@@ -18,6 +19,18 @@ export default {
         body: ['var(--font-interface)'],
         sans: ['var(--font-interface)'],
         mono: ['var(--font-codigo)'],
+      },
+      // E043: `text-primary` e afins passam a ler a variante legível para
+      // texto. `bg-*`/`border-*` continuam no mapa `colors` abaixo.
+      textColor: {
+        primary: { DEFAULT: 'hsl(var(--primary-text))' },
+        success: { DEFAULT: 'hsl(var(--success-text))' },
+        warning: { DEFAULT: 'hsl(var(--warning-text))' },
+        info: { DEFAULT: 'hsl(var(--info-text))' },
+        destructive: { DEFAULT: 'hsl(var(--destructive-text))' },
+        coins: { DEFAULT: 'hsl(var(--coins-text))' },
+        streak: { DEFAULT: 'hsl(var(--streak-text))' },
+        xp: { DEFAULT: 'hsl(var(--xp-text))' },
       },
       colors: {
         border: 'hsl(var(--border))',
