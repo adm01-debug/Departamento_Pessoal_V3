@@ -412,7 +412,6 @@ export default function AfastamentosPage() {
                             <Separator className="mt-3 opacity-50" />
                           </div>
                         ))}
-                    )}
                   </div>
                 </div>
               </CardContent>
