@@ -342,31 +342,6 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
-            { name: 'glow-sm', class: 'shadow-glow' },
-            { name: 'glow-lg', class: 'shadow-glow' },
-            { name: 'elegant', class: 'shadow-elegant' },
-          ].map((s) => (
-            <div
-              key={s.name}
-              className={cn('h-24 rounded-2xl bg-card border border-border flex items-center justify-center', s.class)}
-            >
-              <p className="text-xs font-mono text-muted-foreground">{s.name}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ═══ ANIMATIONS ═══ */}
-      <Section title="Animações" icon={Flame} delay={0.55}>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { name: 'fade-in', class: 'animate-fade-in' },
-            { name: 'scale-in', class: 'animate-scale-in' },
-            { name: 'bounce-in', class: 'animate-bounce-in' },
-            { name: 'float', class: 'animate-float' },
-            { name: 'glow-pulse', class: 'animate-glow-pulse' },
-            { name: 'pop', class: 'animate-pop' },
-            { name: 'wiggle', class: 'animate-wiggle' },
           ].map((a) => (
             <div
               key={a.name}
