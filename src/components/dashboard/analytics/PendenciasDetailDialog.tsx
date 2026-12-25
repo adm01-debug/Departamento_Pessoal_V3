@@ -261,15 +261,10 @@ export function PendenciasDetailDialog({
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 mb-1 flex-wrap">
                               <h4 className="font-display font-bold text-lg leading-tight">{item.titulo}</h4>
-                              <Badge
-                                className={cn(
-                                  'text-[10px] font-bold uppercase tracking-wider py-0.5',
-                                  getPriorityColor(item.prioridade)
-                                )}
-                              >
+                              <Badge className={cn('text-overline r py-0.5', getPriorityColor(item.prioridade))}>
                                 {item.prioridade}
                               </Badge>
-                              <Badge variant="outline" className="text-[10px] opacity-70">
+                              <Badge variant="outline" className="text-badge opacity-70">
                                 {format(new Date(item.criado_at), "dd 'de' MMM, HH:mm", { locale: ptBR })}
                               </Badge>
                             </div>
@@ -346,10 +341,10 @@ export function PendenciasDetailDialog({
                         <div className="mt-2 space-y-4">
                           <Tabs defaultValue="highlights" className="w-full">
                             <TabsList className="grid grid-cols-2 h-8 mb-3 bg-muted/50 p-1">
-                              <TabsTrigger value="highlights" className="text-[10px] py-1">
+                              <TabsTrigger value="highlights" className="text-control py-1">
                                 Destaques Críticos
                               </TabsTrigger>
-                              <TabsTrigger value="history" className="text-[10px] py-1">
+                              <TabsTrigger value="history" className="text-control py-1">
                                 Histórico de Alterações
                               </TabsTrigger>
                             </TabsList>
@@ -358,7 +353,7 @@ export function PendenciasDetailDialog({
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/10 flex items-center gap-2 group/card">
                                   <MapPin className="h-4 w-4 text-primary opacity-70 group-hover/card:scale-110 transition-transform" />
-                                  <div className="text-[10px]">
+                                  <div className="text-caption">
                                     <p className="text-muted-foreground font-bold uppercase">Timezone</p>
                                     <p className="font-semibold text-foreground">
                                       {item.raw.relatorio_conformidade?.timezone || 'America/Sao_Paulo'}
@@ -367,7 +362,7 @@ export function PendenciasDetailDialog({
                                 </div>
                                 <div className="p-3 rounded-xl bg-warning/5 border border-warning/10 flex items-center gap-2 group/card">
                                   <History className="h-4 w-4 text-warning opacity-70 group-hover/card:rotate-[-45deg] transition-transform" />
-                                  <div className="text-[10px]">
+                                  <div className="text-caption">
                                     <p className="text-muted-foreground font-bold uppercase">Hora Original</p>
                                     <p className="font-semibold text-foreground">
                                       {item.raw.hora_original?.substring(0, 5) || 'Não registrada'}
@@ -376,7 +371,7 @@ export function PendenciasDetailDialog({
                                 </div>
                                 <div className="p-3 rounded-xl bg-success/5 border border-success/10 flex items-center gap-2 group/card">
                                   <Shield className="h-4 w-4 text-success opacity-70 group-hover/card:scale-110 transition-transform" />
-                                  <div className="text-[10px]">
+                                  <div className="text-caption">
                                     <p className="text-muted-foreground font-bold uppercase">Geofencing</p>
                                     <p
                                       className={cn(
@@ -404,7 +399,7 @@ export function PendenciasDetailDialog({
                                   </span>
                                 </div>
                                 <div className="space-y-2">
-                                  <div className="flex justify-between text-[11px]">
+                                  <div className="flex justify-between text-caption">
                                     <span className="text-muted-foreground">Hora do Ponto</span>
                                     <span className="font-medium">
                                       <span className="text-destructive line-through opacity-70 mr-2">
@@ -416,15 +411,18 @@ export function PendenciasDetailDialog({
                                       </span>
                                     </span>
                                   </div>
-                                  <div className="flex justify-between text-[11px]">
+                                  <div className="flex justify-between text-caption">
                                     <span className="text-muted-foreground">Minutos de Divergência</span>
                                     <span className="font-medium text-warning">
                                       {item.raw.relatorio_conformidade?.divergencia_minutos || 0} min
                                     </span>
                                   </div>
-                                  <div className="flex justify-between text-[11px]">
+                                  <div className="flex justify-between text-caption">
                                     <span className="text-muted-foreground">Integridade (SHA256)</span>
-                                    <span className="font-mono text-[9px] truncate max-w-[120px] text-muted-foreground">
+                                    <span
+                                      className="font-mono text-caption truncate max-w-[120px] text-muted-foreground"
+                                      title={item.raw.relatorio_conformidade?.sha256_integridade}
+                                    >
                                       {item.raw.relatorio_conformidade?.sha256_integridade?.slice(0, 12)}...
                                     </span>
                                   </div>
@@ -437,7 +435,7 @@ export function PendenciasDetailDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              className="h-8 text-[10px] gap-2 rounded-lg hover:bg-primary/5 transition-colors"
+                              className="h-8 text-caption gap-2 rounded-lg hover:bg-primary/5 transition-colors"
                               onClick={() => {
                                 void registrarAcessoPII('ponto_registros', 'export', {
                                   empresaId: empresaAtual?.id,
@@ -451,7 +449,7 @@ export function PendenciasDetailDialog({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 text-[10px] gap-2 rounded-lg"
+                              className="h-8 text-caption gap-2 rounded-lg"
                               onClick={() => {
                                 void registrarAcessoPII('ponto_registros', 'export', {
                                   empresaId: empresaAtual?.id,
