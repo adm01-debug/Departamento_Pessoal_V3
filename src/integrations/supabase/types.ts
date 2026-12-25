@@ -24629,6 +24629,30 @@ export type Database = {
       }
     }
     Functions: {
+      arquivar_comissao_regra: {
+        Args: { _regra_id: string }
+        Returns: undefined
+      }
+      comissao_percentual_efetivo: {
+        Args: { _empresa_id: string; _colaborador_id: string; _data?: string | null }
+        Returns: Json
+      }
+      comissao_por_colaborador: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      comissao_regras_listar: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      encerrar_comissao_regra: {
+        Args: { _regra_id: string; _fim: string }
+        Returns: undefined
+      }
+      salvar_comissao_regra: {
+        Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
+        Returns: string
+      }
       dp_telemetria_listar: {
         Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
         Returns: {

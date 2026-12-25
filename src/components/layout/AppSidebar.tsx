@@ -56,6 +56,7 @@ import {
   Activity,
   ShieldAlert,
   HardHat,
+  Percent,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
