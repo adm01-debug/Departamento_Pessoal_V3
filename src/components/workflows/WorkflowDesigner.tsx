@@ -374,7 +374,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                   className={cn(
                     'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0',
                     t.color,
-                    'text-white'
+                    t.color === 'bg-destructive' ? 'text-destructive-foreground' : 'text-primary-foreground'
                   )}
                 >
                   <Icon className="h-4 w-4" />
