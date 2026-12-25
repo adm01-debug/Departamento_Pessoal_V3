@@ -258,7 +258,7 @@ export function CentralAjustesPainel({
   if (!solicitacao) {
     return (
       <Card className="flex h-full min-h-[220px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-card/60 px-4 py-10 text-center">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
           <ShieldQuestion className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-xs font-medium">Selecione uma solicitação</p>
@@ -287,7 +287,7 @@ export function CentralAjustesPainel({
     <Card className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
       {/* A. CABEÇALHO — ícone, título da seção e o X de fechar à direita. */}
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+        <span className="grid w-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
           <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="min-w-0 flex-1 truncate text-xs font-semibold">Detalhes da Solicitação</p>
@@ -481,7 +481,7 @@ export function CentralAjustesPainel({
         <Button
           size="sm"
           variant="ghost"
-          className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+          className="w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
           onClick={() => onVerCompleto(solicitacao)}
         >
           <FileText className="h-3.5 w-3.5" /> Detalhes completos

@@ -327,7 +327,7 @@ function TabelaDesligamentos({
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
-            <TableHead className="h-11 w-10 pr-0">
+            <TableHead className="w-10 pr-0">
               <Checkbox
                 checked={todosMarcados}
                 onCheckedChange={(v) => onToggleTodos(v === true)}
@@ -411,7 +411,7 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Mais opções" className="h-7 w-7 text-muted-foreground">
+        <Button variant="ghost" size="icon" aria-label="Mais opções" className=" w-7 text-muted-foreground">
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>

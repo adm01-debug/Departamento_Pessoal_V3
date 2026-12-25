@@ -350,7 +350,7 @@ function OnboardingWizard() {
     >
       <Card className="border border-dashed bg-gradient-to-br from-card to-accent/20 rounded-2xl overflow-hidden relative">
         <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/5 to-transparent rounded-full -translate-y-1/2 translate-x-1/2" />
-        <CardContent className="relative p-section md:p-8 lg:p-12">
+        <CardContent className="relative p-6 md:p-8 lg:p-12">
           <div className="max-w-2xl mx-auto text-center mb-8">
             <motion.div
               initial={{ scale: 0 }}

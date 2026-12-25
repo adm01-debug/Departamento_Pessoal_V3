@@ -156,7 +156,7 @@ export function AuditoriaEvento({ derivado, responsavel, onDetalhes }: Auditoria
 
       {/* 8 · RESPONSÁVEL — avatar + nome + subtítulo */}
       <div className={cn(COLUNA_XL, 'min-w-0 items-center gap-2')}>
-        <Avatar className="h-7 w-7 shrink-0">
+        <Avatar className="w-7 shrink-0">
           {responsavel?.foto ? <AvatarImage src={responsavel.foto} alt={nomeExibido} /> : null}
           <AvatarFallback className="bg-muted text-[10px] font-medium">
             {ehSistema ? 'SYS' : iniciaisDe(identificacao)}

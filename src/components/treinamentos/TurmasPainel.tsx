@@ -213,7 +213,7 @@ function TurmasErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
           type="button"
           variant="outline"
           onClick={onTentarNovamente}
-          className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
+          className="mt-4 gap-2 rounded-lg px-3.5 text-[11.5px]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente

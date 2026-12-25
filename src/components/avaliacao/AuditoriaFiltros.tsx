@@ -31,7 +31,7 @@ const CLASSE_BOTAO_BARRA =
  * "Exportar" — veste a MESMA pele do botão "+ Novo Ciclo" da própria tela
  * (`NovoCicloDialog`): fundo verde-lima fluorescente com o gradiente
  * `from-primary to-primary-glow`, texto/ícone no escuro de `--primary-foreground`
- * e `shadow-glow-sm`. Nenhuma cor é escolhida "à mão" — são os MESMOS tokens do
+ * e `shadow-glow`. Nenhuma cor é escolhida "à mão" — são os MESMOS tokens do
  * Design System, sem alterar o botão de origem. A borda visível (azul/ciano)
  * sai de cena: fica só uma `border border-transparent`, que não pinta nada e
  * preserva a largura exata que a borda de 1px ocupava. A geometria continua a
@@ -41,7 +41,7 @@ const CLASSE_BOTAO_BARRA =
  */
 const CLASSE_BOTAO_EXPORTAR =
   'h-9 shrink-0 gap-1.5 rounded-lg border border-transparent px-3 text-[13px] font-medium ' +
-  'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm';
+  'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow';
 
 interface AuditoriaFiltrosProps {
   indice?: number;
@@ -78,7 +78,7 @@ export function AuditoriaFiltros({
       />
 
       <Select value={filtros.modulo || TODOS} onValueChange={(v) => onFiltros({ modulo: v === TODOS ? '' : v })}>
-        <SelectTrigger aria-label="Módulo" className="h-9 w-full sm:w-[160px]">
+        <SelectTrigger aria-label="Módulo" className="w-full sm:w-[160px]">
           <SelectValue placeholder="Módulo" />
         </SelectTrigger>
         <SelectContent>
@@ -92,7 +92,7 @@ export function AuditoriaFiltros({
       </Select>
 
       <Select value={filtros.acao || TODOS} onValueChange={(v) => onFiltros({ acao: v === TODOS ? '' : v })}>
-        <SelectTrigger aria-label="Ação" className="h-9 w-full sm:w-[140px]">
+        <SelectTrigger aria-label="Ação" className="w-full sm:w-[140px]">
           <SelectValue placeholder="Ação" />
         </SelectTrigger>
         <SelectContent>
@@ -109,7 +109,7 @@ export function AuditoriaFiltros({
         value={filtros.responsavel || TODOS}
         onValueChange={(v) => onFiltros({ responsavel: v === TODOS ? '' : v })}
       >
-        <SelectTrigger aria-label="Responsável" className="h-9 w-full sm:w-[190px]">
+        <SelectTrigger aria-label="Responsável" className="w-full sm:w-[190px]">
           <SelectValue placeholder="Responsável" />
         </SelectTrigger>
         <SelectContent>
@@ -123,7 +123,7 @@ export function AuditoriaFiltros({
       </Select>
 
       <Select value={filtros.periodo} onValueChange={(v) => onFiltros({ periodo: v as FiltrosAuditoria['periodo'] })}>
-        <SelectTrigger aria-label="Período" className="h-9 w-full sm:w-[160px]">
+        <SelectTrigger aria-label="Período" className="w-full sm:w-[160px]">
           <SelectValue placeholder="Período" />
         </SelectTrigger>
         <SelectContent>
@@ -187,7 +187,7 @@ export function AuditoriaFiltros({
           variant="outline"
           size="sm"
           onClick={onLimpar}
-          className="h-9 shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors hover:border-primary/60 hover:bg-primary/20"
+          className="shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors hover:border-primary/60 hover:bg-primary/20"
         >
           <FilterX className="h-3.5 w-3.5" />
           Limpar

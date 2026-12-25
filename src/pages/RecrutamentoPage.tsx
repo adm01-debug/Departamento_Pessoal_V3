@@ -791,7 +791,7 @@ export default function RecrutamentoPage() {
                               <tr key={cand.id} className="hover:bg-primary/[0.02] transition-colors group">
                                 <td className="px-6 py-4">
                                   <div className="flex items-center gap-3">
-                                    <div className="h-9 w-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-bold">
+                                    <div className="w-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-bold">
                                       {cand.nome?.charAt(0)}
                                     </div>
                                     <div>

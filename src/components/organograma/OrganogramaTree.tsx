@@ -38,7 +38,7 @@ export function OrganogramaTree({
     <div className="rounded-xl border border-border bg-card">
       <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-border flex-wrap">
         <div className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
+          <span className="w-7 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
             <Network className="h-4 w-4" />
           </span>
           <div>

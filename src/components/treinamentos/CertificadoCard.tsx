@@ -216,7 +216,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           variant="outline"
           onClick={() => onVisualizar(certificado)}
           aria-label={`Visualizar certificado de ${certificado.colaboradorNome}`}
-          className="h-9 min-w-0 flex-1 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-w-0 flex-1 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="truncate">Visualizar certificado</span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -231,7 +231,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
                 ? `Abrir arquivo do certificado de ${certificado.colaboradorNome}`
                 : `Baixar PDF do certificado de ${certificado.colaboradorNome}`
             }
-            className="h-9 min-w-0 flex-1 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-w-0 flex-1 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             {temArquivo ? <ExternalLink className="h-3.5 w-3.5 shrink-0" /> : <Link className="h-3.5 w-3.5 shrink-0" />}
             <span className="truncate">{temArquivo ? 'Abrir arquivo' : 'Baixar PDF'}</span>

@@ -107,7 +107,7 @@ export function CentralAuditoriaFiltros({
             onChange={(evento) => onBusca(evento.target.value)}
             placeholder="Buscar na trilha..."
             aria-label="Buscar na trilha"
-            className="h-9 w-full rounded-lg border-border bg-background/70 pl-8 text-[11.5px]"
+            className="w-full rounded-lg border-border bg-background/70 pl-8 text-[11.5px]"
           />
         </div>
 
@@ -116,7 +116,7 @@ export function CentralAuditoriaFiltros({
           size="sm"
           onClick={onLimpar}
           disabled={filtrosAtivos === 0}
-          className="h-9 shrink-0 gap-1.5 rounded-lg px-2.5 text-[11.5px] font-medium"
+          className="shrink-0 gap-1.5 rounded-lg px-2.5 text-[11.5px] font-medium"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           Limpar filtros

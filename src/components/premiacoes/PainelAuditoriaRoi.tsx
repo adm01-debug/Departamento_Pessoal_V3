@@ -127,7 +127,7 @@ export function PainelAuditoriaRoi({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              className="text-[10px] font-medium uppercase rounded-xl"
               onClick={() => onExportar('csv')}
             >
               <Download className="mr-1 h-3 w-3" /> CSV
@@ -135,7 +135,7 @@ export function PainelAuditoriaRoi({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              className="text-[10px] font-medium uppercase rounded-xl"
               onClick={() => onExportar('pdf')}
             >
               <FileText className="mr-1 h-3 w-3" /> PDF
@@ -216,7 +216,7 @@ export function PainelAuditoriaRoi({
                       size="icon"
                       aria-label={`Histórico de ${p.colaborador?.nome_completo ?? 'pagamento'}`}
                       onClick={() => onVerHistorico(p)}
-                      className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="w-7 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <History className="h-3 w-3" />
                     </Button>

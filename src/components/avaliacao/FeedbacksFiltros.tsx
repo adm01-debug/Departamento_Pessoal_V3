@@ -130,7 +130,7 @@ export function FeedbacksFiltros({
         />
 
         <Select value={tipo || TODOS} onValueChange={(v) => onTipo(v === TODOS ? '' : v)}>
-          <SelectTrigger aria-label="Tipo" className="h-9 w-full rounded-lg sm:w-[160px]">
+          <SelectTrigger aria-label="Tipo" className="w-full rounded-lg sm:w-[160px]">
             <SelectValue placeholder="Tipo" />
           </SelectTrigger>
           <SelectContent>
@@ -146,7 +146,7 @@ export function FeedbacksFiltros({
         </Select>
 
         <Select value={avaliador || TODOS} onValueChange={(v) => onAvaliador(v === TODOS ? '' : v)}>
-          <SelectTrigger aria-label="Avaliador" className="h-9 w-full rounded-lg sm:w-[190px]">
+          <SelectTrigger aria-label="Avaliador" className="w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Avaliador" />
           </SelectTrigger>
           <SelectContent>
@@ -166,7 +166,7 @@ export function FeedbacksFiltros({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
+              className="shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Mais filtros
@@ -203,7 +203,7 @@ export function FeedbacksFiltros({
             variant="outline"
             size="sm"
             onClick={onLimpar}
-            className="h-9 shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
+            className="shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
           >
             <FilterX className="h-3.5 w-3.5" />
             Limpar filtros
@@ -214,7 +214,7 @@ export function FeedbacksFiltros({
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">Ordenar por</span>
           <Select value={ordem} onValueChange={(v) => onOrdem(v as CriterioOrdemFeedback)}>
-            <SelectTrigger aria-label="Ordenar por" className="h-9 w-full rounded-lg sm:w-[180px]">
+            <SelectTrigger aria-label="Ordenar por" className="w-full rounded-lg sm:w-[180px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

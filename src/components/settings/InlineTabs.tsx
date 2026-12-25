@@ -84,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8"
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -207,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -349,7 +349,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -490,7 +490,7 @@ export function AlertasKpiTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 mt-2"
+                    className="w-full rounded-xl shadow-glow mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Configuração
@@ -625,7 +625,7 @@ export function IntegracoesTab() {
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-success/5 hover:border-success/30 transition-all"
+                className="rounded-xl gap-2 font-body text-xs justify-start hover:bg-success/5 hover:border-success/30 transition-all"
                 onClick={() => navigate('/colaboradores')}
               >
                 <Plug className="h-3.5 w-3.5" /> Abrir Colaboradores
@@ -633,7 +633,7 @@ export function IntegracoesTab() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
+                className="rounded-xl gap-2 font-body text-xs justify-start"
                 onClick={() => navigate('/importacao')}
               >
                 <Settings className="h-3.5 w-3.5" /> Importar Planilha
@@ -641,7 +641,7 @@ export function IntegracoesTab() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
+                className="rounded-xl gap-2 font-body text-xs justify-start"
                 onClick={() => navigate('/integracoes')}
               >
                 <Settings className="h-3.5 w-3.5" /> Webhook de Mudanças

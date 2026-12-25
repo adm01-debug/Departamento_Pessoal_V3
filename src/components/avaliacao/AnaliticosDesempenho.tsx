@@ -111,7 +111,7 @@ function AcaoCard({ rotulo, onClick }: { rotulo: string; onClick?: () => void })
     <Button
       variant="ghost"
       size="sm"
-      className="h-7 gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"
+      className=" gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"
       onClick={onClick}
     >
       {rotulo}

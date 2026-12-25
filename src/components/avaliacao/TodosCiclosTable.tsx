@@ -201,7 +201,7 @@ export function TodosCiclosTable({
                 setPagina(1);
               }}
               placeholder="Buscar ciclos..."
-              className="h-9 w-full pl-9 sm:w-[230px]"
+              className="w-full pl-9 sm:w-[230px]"
             />
           </div>
           <Select
@@ -211,7 +211,7 @@ export function TodosCiclosTable({
               setPagina(1);
             }}
           >
-            <SelectTrigger className="h-9 w-full sm:w-[168px]">
+            <SelectTrigger className="w-full sm:w-[168px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -332,7 +332,7 @@ export function TodosCiclosTable({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-muted-foreground"
+                            className="w-7 text-muted-foreground"
                             aria-label={`Ações do ciclo ${c.nome}`}
                           >
                             <MoreHorizontal className="h-4 w-4" />

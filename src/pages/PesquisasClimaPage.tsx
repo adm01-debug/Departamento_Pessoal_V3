@@ -416,7 +416,7 @@ export default function PesquisasClimaPage() {
               <NotificationCenter />
               <Button
                 onClick={abrirCriacao}
-                className="h-9 shrink-0 gap-2 rounded-xl px-4 text-[13px] font-semibold shadow-glow-sm"
+                className="shrink-0 gap-2 rounded-xl px-4 text-[13px] font-semibold shadow-glow"
               >
                 <Plus className="h-4 w-4" aria-hidden /> Nova Pesquisa
               </Button>
@@ -481,7 +481,7 @@ export default function PesquisasClimaPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar pesquisas..."
                     aria-label="Buscar pesquisas"
-                    className="h-9 rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                    className="rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
                   />
                   {busca ? (
                     <button
@@ -501,7 +501,7 @@ export default function PesquisasClimaPage() {
                 <Select value={tipo} onValueChange={(valor) => setTipo(valor as TipoPesquisa | 'todos')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de pesquisa"
-                    className="h-9 rounded-[10px] border-border bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -520,7 +520,7 @@ export default function PesquisasClimaPage() {
                 >
                   <SelectTrigger
                     aria-label="Filtrar por status"
-                    className="h-9 rounded-[10px] border-border bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -536,7 +536,7 @@ export default function PesquisasClimaPage() {
                 <Select value={periodo} onValueChange={(valor) => setPeriodo(valor as PeriodoFiltro)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
-                    className="h-9 rounded-[10px] border-border bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -557,7 +557,7 @@ export default function PesquisasClimaPage() {
                   <Select value={ordenacao} onValueChange={(valor) => setOrdenacao(valor as Ordenacao)}>
                     <SelectTrigger
                       aria-label="Ordenar pesquisas"
-                      className="h-9 rounded-[10px] border-border bg-card/60 pl-8 text-[12px]"
+                      className="rounded-[10px] border-border bg-card/60 pl-8 text-[12px]"
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -608,12 +608,7 @@ export default function PesquisasClimaPage() {
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={limparFiltros}
-                      className="mt-1 h-7 rounded-lg text-[11px]"
-                    >
+                    <Button variant="outline" size="sm" onClick={limparFiltros} className="mt-1 rounded-lg text-[11px]">
                       Limpar filtros
                     </Button>
                   )}
@@ -777,7 +772,7 @@ export default function PesquisasClimaPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7 shrink-0"
+                                className="w-7 shrink-0"
                                 aria-label={`Remover pergunta ${indice + 1}`}
                                 disabled={removerPergunta.isPending}
                               >

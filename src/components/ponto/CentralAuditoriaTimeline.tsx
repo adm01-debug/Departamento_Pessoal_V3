@@ -212,7 +212,7 @@ export function CentralAuditoriaTimeline({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1 || carregando}
             aria-label="Página anterior"
@@ -233,7 +233,7 @@ export function CentralAuditoriaTimeline({
                 aria-current={numero === paginaAtual ? 'page' : undefined}
                 aria-label={`Página ${numero}`}
                 className={cn(
-                  'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-fast',
+                  'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',
                   numero === paginaAtual
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -247,7 +247,7 @@ export function CentralAuditoriaTimeline({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+            className=" w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas || carregando}
             aria-label="Próxima página"
@@ -382,7 +382,7 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
       <p className="text-xs font-medium">{titulo}</p>
       <p className="max-w-[300px] text-[11px] leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="mt-1 h-7 text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="mt-1  text-[11px]" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}

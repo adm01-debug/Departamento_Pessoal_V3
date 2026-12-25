@@ -167,7 +167,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
         <div className="flex gap-2">
           <Button
             variant="outline"
-            className="flex-1 rounded-xl gap-2 font-body text-xs border-info/20 text-info hover:bg-info/5 h-9"
+            className="flex-1 rounded-xl gap-2 font-body text-xs border-info/20 text-info hover:bg-info/5"
             onClick={() => window.open('/esocial', '_blank', 'noopener')}
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
           </Button>
           <Button
             variant="default"
-            className="flex-1 rounded-xl gap-2 font-body text-xs bg-info hover:bg-info/90 h-9"
+            className="flex-1 rounded-xl gap-2 font-body text-xs bg-info hover:bg-info/90"
             onClick={() => setShowConciliation(!showConciliation)}
           >
             <Calculator className="h-3.5 w-3.5" />

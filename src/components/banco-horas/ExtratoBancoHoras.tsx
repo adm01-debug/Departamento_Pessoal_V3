@@ -344,7 +344,7 @@ function BandaFiltros({
         daquela linha (com teto, para não virar uma caixa desproporcional).
       */}
       <div className="ml-auto flex flex-1 items-center justify-end gap-[8px]">
-        <div className="relative min-w-[104px] max-w-[192px] flex-1">
+        <div className="relative min-w-[180px] max-w-[192px] flex-1">
           <Search
             className="pointer-events-none absolute left-[10px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-muted-foreground"
             aria-hidden
@@ -550,12 +550,13 @@ export function ExtratoBancoHoras({
                   app). Duas regras para mantê-las coerentes:
                    • cada coluna comporta o próprio conteúdo + o rótulo inteiro
                      em uma linha (~largura do texto + 16 px de padding) — é o
-                     piso: Data 76, Tipo 64, Horas 56, Saldo 88, Ações 34;
+                     piso: Data 76, Tipo 64, Horas 56, Saldo 88, Ações 48;
                    • a coluna que está oculta naquele breakpoint fica com `w-0`
                      aqui — assim ela não reserva espaço enquanto o `<td>`/`<th>`
                      correspondente está colapsado.
-                  A soma dá 690 px em `2xl`, 570 px em `lg`, 468 px em `md` e
-                  380 px no piso. Com a faixa mais larga que a soma, o excedente
+                  A soma dá 704 px em `2xl`, 584 px em `lg`, 482 px em `md` e
+                  394 px no piso (Ações cresceu de 34 para 48 para o menu caber
+                  clicável). Com a faixa mais larga que a soma, o excedente
                   é repartido entre as colunas (todas crescem juntas, na mesma
                   proporção) — em 1600 a faixa tem ~694 px e a soma 690, então o
                   cabeçalho fecha em uma linha e nenhum nome corta; em 1440,
@@ -565,7 +566,7 @@ export function ExtratoBancoHoras({
                   em três bolsões medidos: 1024 (faixa 514 px), 1280 (509 px,
                   onde a faixa ENCOLHE ao entrar o grid de `xl`) e 1536-1590.
                 */}
-                <Table className="h-full w-full table-fixed">
+                <Table className="w-full table-fixed">
                   <colgroup>
                     <col className="w-[150px] lg:w-[160px] 2xl:w-[178px]" />
                     <col className="w-[76px]" />
@@ -574,7 +575,7 @@ export function ExtratoBancoHoras({
                     <col className="w-0 2xl:w-[88px]" />
                     <col className="w-0 md:w-[88px]" />
                     <col className="w-0 lg:w-[92px] 2xl:w-[106px]" />
-                    <col className="w-[34px]" />
+                    <col className="w-[48px]" />
                   </colgroup>
                   <TableHeader>
                     {/* Sem `border-b`: o divisor do cabeçalho é o `after` do
@@ -708,7 +709,7 @@ export function ExtratoBancoHoras({
                                 <Button
                                   variant="ghost"
                                   size="icon"
-                                  className="h-[22px] w-[22px] rounded-[6px] text-muted-foreground hover:text-foreground"
+                                  className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
                                   aria-label={`Ações do lançamento de ${nome}`}
                                 >
                                   <MoreHorizontal className="h-[13px] w-[13px]" aria-hidden />

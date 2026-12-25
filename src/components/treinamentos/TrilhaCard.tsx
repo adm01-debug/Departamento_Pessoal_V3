@@ -79,7 +79,7 @@ function corAvatar(id: string): string {
 
 function AvatarInscrito({ colaborador }: { colaborador: ColaboradorTrilha }) {
   return (
-    <Avatar className="h-7 w-7 border-2 border-card ring-1 ring-border/40" title={colaborador.nome}>
+    <Avatar className="w-7 border-2 border-card ring-1 ring-border/40" title={colaborador.nome}>
       {colaborador.fotoUrl && <AvatarImage src={colaborador.fotoUrl} alt={colaborador.nome} />}
       <AvatarFallback className={cn('text-[10px] font-semibold', corAvatar(colaborador.id))}>
         {iniciais(colaborador.nome)}
@@ -114,7 +114,7 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
             variant="ghost"
             size="icon"
             aria-label={`Ações de ${nome}`}
-            className="h-7 w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+            className="w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
           >
             <MoreVertical className="h-4 w-4" />
           </Button>
@@ -258,7 +258,7 @@ export function TrilhaCard({ trilha, index, animar, inscricoes, onExplorar, onEx
               )}
             </div>
           ) : (
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
+            <span className="flex w-7 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
               <Users className="h-3.5 w-3.5" aria-hidden />
             </span>
           )}

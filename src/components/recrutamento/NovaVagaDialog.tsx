@@ -286,7 +286,7 @@ function CampoQuantidade({
         onClick={() => aplicar(valor - 1)}
         disabled={valor <= 1}
         aria-label="Diminuir quantidade de vagas"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
+        className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
       >
         <Minus aria-hidden className="h-3 w-3" />
       </button>
@@ -295,7 +295,7 @@ function CampoQuantidade({
         onClick={() => aplicar(valor + 1)}
         disabled={valor >= 999}
         aria-label="Aumentar quantidade de vagas"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
+        className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
       >
         <Plus aria-hidden className="h-3 w-3" />
       </button>

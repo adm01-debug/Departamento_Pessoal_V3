@@ -190,10 +190,10 @@ export function PdiDetalheDialog({
                         <img
                           src={item.foto}
                           alt=""
-                          className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-inset ring-border/60"
+                          className="w-11 shrink-0 rounded-full object-cover ring-1 ring-inset ring-border/60"
                         />
                       ) : (
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20">
+                        <span className="flex w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20">
                           {iniciais(item.colaborador)}
                         </span>
                       )}

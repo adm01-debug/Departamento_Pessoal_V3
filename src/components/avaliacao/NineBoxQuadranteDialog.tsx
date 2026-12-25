@@ -112,7 +112,7 @@ export function NineBoxQuadranteDialog({ chave, aberto, onOpenChange, pessoas }:
                 animate="open"
                 exit="closed"
               >
-                <DialogPrimitive.Close className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>
@@ -152,7 +152,7 @@ export function NineBoxQuadranteDialog({ chave, aberto, onOpenChange, pessoas }:
                           variants={cascadeItemVariants}
                           className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border bg-background/50 p-2.5"
                         >
-                          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
+                          <span className="w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
                             {p.foto ? (
                               <img src={p.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
                             ) : (

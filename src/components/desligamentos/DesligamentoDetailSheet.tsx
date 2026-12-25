@@ -690,7 +690,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     size="sm"
                     variant="ghost"
                     onClick={() => setMostrarBaseCalculo((v) => !v)}
-                    className="h-7 shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
+                    className="shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
                   >
                     <Info className="h-3 w-3" />
                     {mostrarBaseCalculo ? 'Ocultar base' : 'Ver base de cálculo'}
@@ -1190,7 +1190,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
                 onClick={onBaixarTRCT}
                 title="Baixar documento"
                 aria-label={`Baixar ${doc.nome}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <Download className="h-3.5 w-3.5" />
               </button>

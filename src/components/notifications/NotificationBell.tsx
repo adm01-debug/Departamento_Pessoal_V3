@@ -36,7 +36,7 @@ export function NotificationBell() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-xs h-7 rounded-lg font-body"
+              className="text-xs  rounded-lg font-body"
               onClick={() => marcarTodasComoLidas()}
             >
               <CheckCheck className="h-3.5 w-3.5 mr-1" />

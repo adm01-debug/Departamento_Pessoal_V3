@@ -114,7 +114,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
             size="sm"
             onClick={() => onVerTodos?.()}
             disabled={ranking.length <= 3}
-            className="h-7 shrink-0 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground disabled:opacity-40"
+            className="shrink-0 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             Ver todos
             <ArrowRight className="h-3 w-3" />
@@ -145,7 +145,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
                   )}
                 >
                   {/* 1 · Avatar */}
-                  <span className="[grid-area:avatar] h-9 w-9 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
+                  <span className="[grid-area:avatar] w-9 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
                     {p.foto ? (
                       <img src={p.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
                     ) : (

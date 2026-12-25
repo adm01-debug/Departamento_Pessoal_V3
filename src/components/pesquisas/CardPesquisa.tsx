@@ -135,7 +135,7 @@ function MenuAcoes({
         <Button
           variant="ghost"
           size="icon"
-          className={cn('h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
+          className={cn(' w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
           aria-label={`Ações da pesquisa ${pesquisa.titulo}`}
         >
           <MoreHorizontal className="h-4 w-4" />
@@ -337,7 +337,7 @@ export function CardPesquisa({
             variant="outline"
             size="sm"
             onClick={acaoPrincipal.onClick}
-            className="h-7 gap-1 rounded-lg border-border bg-background/40 px-2.5 text-[11px] font-medium"
+            className=" gap-1 rounded-lg border-border bg-background/40 px-2.5 text-[11px] font-medium"
           >
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />

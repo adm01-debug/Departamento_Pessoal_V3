@@ -107,7 +107,7 @@ export const GuidedTour = memo(function GuidedTour() {
           >
             {completed ? (
               /* Completion screen */
-              <div className="bg-card border border-border rounded-2xl shadow-float p-8 text-center">
+              <div className="bg-card border border-border rounded-2xl shadow-elevated p-8 text-center">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -122,7 +122,7 @@ export const GuidedTour = memo(function GuidedTour() {
                 </p>
               </div>
             ) : (
-              <div className="bg-card border border-border rounded-2xl shadow-float overflow-hidden">
+              <div className="bg-card border border-border rounded-2xl shadow-elevated overflow-hidden">
                 {/* Header */}
                 <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
                   <div className="flex items-center gap-2">
@@ -131,13 +131,7 @@ export const GuidedTour = memo(function GuidedTour() {
                       Passo {currentStep + 1} de {tourSteps.length}
                     </span>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Fechar"
-                    onClick={close}
-                    className="h-7 w-7 rounded-lg"
-                  >
+                  <Button variant="ghost" size="icon" aria-label="Fechar" onClick={close} className=" w-7 rounded-lg">
                     <X className="h-3.5 w-3.5" />
                   </Button>
                 </div>

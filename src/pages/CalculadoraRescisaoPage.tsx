@@ -571,7 +571,7 @@ export default function CalculadoraRescisaoPage() {
                     data-testid="cartao-colaborador-importado"
                     className="mt-2 flex items-center gap-3 rounded-xl border border-border bg-muted/40 px-3 py-2"
                   >
-                    <Avatar className="h-9 w-9">
+                    <Avatar className="w-9">
                       {colabImportado.fotoUrl && <AvatarImage src={colabImportado.fotoUrl} alt="" />}
                       <AvatarFallback className="text-[11px] font-body">
                         {colabImportado.nome

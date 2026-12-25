@@ -80,11 +80,11 @@ function CertificadosSkeleton() {
             </div>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2 border-y border-border py-2">
-            <div className="h-7 rounded bg-muted/30" />
-            <div className="h-7 rounded bg-muted/30" />
-            <div className="h-7 rounded bg-muted/30" />
+            <div className="rounded bg-muted/30" />
+            <div className="rounded bg-muted/30" />
+            <div className="rounded bg-muted/30" />
           </div>
-          <div className="mt-3 h-9 rounded-lg bg-muted/50" />
+          <div className="mt-3 rounded-lg bg-muted/50" />
         </div>
       ))}
     </div>
@@ -94,7 +94,7 @@ function CertificadosSkeleton() {
 function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-destructive/[0.04] px-4 py-12 text-center">
-      <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+      <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
         <AlertTriangle className="h-5 w-5" aria-hidden />
       </span>
       <p className="text-sm font-medium text-foreground">Não foi possível carregar os certificados</p>
@@ -116,7 +116,7 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
 function EstadoVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-card/30 px-4 py-14 text-center">
-      <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
+      <span className="mb-1 flex w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
         {filtroAtivo ? <Search className="h-5 w-5" aria-hidden /> : <Award className="h-5 w-5" aria-hidden />}
       </span>
       <p className="text-sm font-medium text-foreground">

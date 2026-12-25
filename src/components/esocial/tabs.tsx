@@ -234,7 +234,7 @@ export function ESocialConfigTab({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-xs h-7 px-2 rounded-lg"
+                      className="text-xs px-2 rounded-lg"
                       onClick={() =>
                         empresaAtual?.id &&
                         salvarConfig({
@@ -252,7 +252,7 @@ export function ESocialConfigTab({
                       variant="ghost"
                       size="icon"
                       aria-label={`Remover certificado ${c.subject ?? ''}`}
-                      className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
+                      className="w-7 rounded-lg text-muted-foreground hover:text-destructive"
                       disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
                       onClick={() => excluirCertificado({ id: c.id })}
                     >
@@ -513,7 +513,7 @@ export function ESocialEventDetailsDialog({
                   variant="ghost"
                   size="icon"
                   aria-label="Copiar"
-                  className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
                   onClick={() => {
                     void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
                     toast.success('JSON copiado');
@@ -549,7 +549,7 @@ export function ESocialEventDetailsDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => onExportXML(selectedEvento)}
-                className="rounded-xl h-9 gap-2"
+                className="rounded-xl gap-2"
               >
                 <Download className="h-4 w-4" /> Exportar XML
               </Button>
@@ -559,13 +559,13 @@ export function ESocialEventDetailsDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => onValidar(selectedEvento)}
-                className="rounded-xl h-9 gap-2"
+                className="rounded-xl gap-2"
               >
                 <ShieldCheck className="h-4 w-4" /> Validar Agora
               </Button>
             )}
           </div>
-          <Button variant="default" onClick={onClose} className="rounded-xl h-9 px-6">
+          <Button variant="default" onClick={onClose} className="rounded-xl px-6">
             Fechar
           </Button>
         </div>

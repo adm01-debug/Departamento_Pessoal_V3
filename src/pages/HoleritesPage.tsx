@@ -147,7 +147,7 @@ export default function HoleritesPage() {
                   type="month"
                   value={mesFiltro}
                   onChange={(e) => setMesFiltro(e.target.value)}
-                  className="rounded-xl h-11"
+                  className="rounded-xl"
                 />
               </div>
               <div className="space-y-2">
@@ -158,7 +158,7 @@ export default function HoleritesPage() {
                   placeholder="Nome ou CPF..."
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
-                  className="rounded-xl h-11"
+                  className="rounded-xl"
                 />
               </div>
             </CardContent>
@@ -267,7 +267,7 @@ export default function HoleritesPage() {
                                     size="icon"
                                     variant="ghost"
                                     aria-label="Baixar"
-                                    className="h-9 w-9 rounded-xl hover:bg-primary hover:text-white transition-all shadow-xs group-hover:scale-110"
+                                    className="w-9 rounded-xl hover:bg-primary hover:text-white transition-all shadow-xs group-hover:scale-110"
                                     onClick={() => handleDownload(h)}
                                     title="Baixar Holerite PDF"
                                   >

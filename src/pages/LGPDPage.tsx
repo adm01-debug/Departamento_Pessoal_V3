@@ -452,7 +452,7 @@ export default function LGPDPage() {
                             {c.aceito && (
                               <ConfirmDialog
                                 trigger={
-                                  <Button size="sm" variant="ghost" className="text-destructive text-xs h-7 rounded-lg">
+                                  <Button size="sm" variant="ghost" className="text-destructive text-xs  rounded-lg">
                                     Revogar
                                   </Button>
                                 }
@@ -547,7 +547,7 @@ export default function LGPDPage() {
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="text-xs h-7 rounded-lg"
+                                  className="text-xs  rounded-lg"
                                   onClick={() => concluirSol.mutate(s.id)}
                                 >
                                   Concluir

@@ -208,7 +208,7 @@ function EntidadeEvento({ evento }: { evento: EventoAuditoria }) {
   const Icone = ICONE_ENTIDADE[evento.entidadeTipo] ?? FileText;
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground">
+      <span className="flex w-7 shrink-0 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground">
         <Icone className="h-3 w-3" aria-hidden="true" />
       </span>
       <div className="min-w-0">
@@ -230,11 +230,11 @@ function ResponsavelEvento({ evento }: { evento: EventoAuditoria }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
       {evento.responsavel.iniciais ? (
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
+        <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
           {evento.responsavel.iniciais}
         </span>
       ) : (
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground">
+        <span className="flex w-7 shrink-0 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground">
           <UserRound className="h-3 w-3" aria-hidden="true" />
         </span>
       )}
@@ -426,7 +426,7 @@ function PaginacaoAuditoria({
           <Select value={String(porPagina)} onValueChange={(v) => onPorPagina(Number(v))}>
             <SelectTrigger
               aria-label="Itens por página"
-              className="h-7 w-[58px] rounded-lg border-border bg-background text-[10px]"
+              className="w-[58px] rounded-lg border-border bg-background text-[10px]"
             >
               <SelectValue />
             </SelectTrigger>
@@ -443,7 +443,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
             onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
@@ -477,7 +477,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
             onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
@@ -625,7 +625,7 @@ export function AuditoriaTab({
               <Button
                 variant="outline"
                 size="sm"
-                className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+                className="border-warning/40 bg-transparent text-[10px] text-warning"
                 onClick={onTentarNovamente}
               >
                 Tentar novamente
@@ -861,7 +861,7 @@ export function AuditoriaTab({
                         <Skeleton className="h-2.5 w-1/2" />
                       </div>
                       <Skeleton className="h-3 w-20" />
-                      <Skeleton className="h-7 w-24" />
+                      <Skeleton className="w-24" />
                     </div>
                   ))}
                 </div>

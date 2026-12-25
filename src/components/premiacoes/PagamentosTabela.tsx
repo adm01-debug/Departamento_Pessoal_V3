@@ -314,7 +314,7 @@ export function PagamentosTabela({
                 >
                   <div role="cell" style={{ gridColumn: '1 / -1' }} className="px-4 py-12 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center gap-1.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
+                      <span className="flex w-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
                         <Trophy className="h-4 w-4" />
                       </span>
                       <p className="text-xs font-medium">{mensagemVazia}</p>
@@ -544,7 +544,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
               <Button
                 size="icon"
                 variant="ghost"
-                className="h-7 w-6 shrink-0 rounded-lg text-muted-foreground"
+                className="w-6 shrink-0 rounded-lg text-muted-foreground"
                 aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
               >
                 <MoreVertical className="h-4 w-4" />

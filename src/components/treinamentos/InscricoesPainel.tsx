@@ -407,7 +407,7 @@ function CartaoInscricao({
             nome: inscricao.colaboradorNome,
             fotoUrl: inscricao.colaboradorFoto,
           }}
-          className="h-9 w-9 shrink-0 border-0 ring-1 ring-border/50"
+          className="w-9 shrink-0 border-0 ring-1 ring-border/50"
         />
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 text-[12.5px] font-semibold leading-tight text-foreground">
@@ -465,10 +465,10 @@ function CartaoInscricao({
 function InscricoesSkeleton() {
   return (
     <div className="space-y-2.5" aria-busy="true" aria-label="Carregando inscrições">
-      <div className="h-11 rounded-xl border border-border bg-muted/20 motion-safe:animate-pulse" />
+      <div className="rounded-xl border border-border bg-muted/20 motion-safe:animate-pulse" />
       <div className="grid grid-cols-2 gap-2 min-[980px]:grid-cols-5">
         {Array.from({ length: 5 }, (_, indice) => (
-          <div key={indice} className="h-9 rounded-full border border-border bg-muted/20 motion-safe:animate-pulse" />
+          <div key={indice} className="rounded-full border border-border bg-muted/20 motion-safe:animate-pulse" />
         ))}
       </div>
       <div className="overflow-hidden rounded-xl border border-border bg-card/40">
@@ -504,7 +504,7 @@ function InscricoesErro({ onTentarNovamente }: { onTentarNovamente?: () => void 
           type="button"
           variant="outline"
           onClick={onTentarNovamente}
-          className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
+          className="mt-4 gap-2 rounded-lg px-3.5 text-[11.5px]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
@@ -531,7 +531,7 @@ function InscricoesVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLi
           type="button"
           variant="outline"
           onClick={onLimpar}
-          className="mt-4 h-9 rounded-lg border-border px-3.5 text-[11.5px]"
+          className="mt-4 rounded-lg border-border px-3.5 text-[11.5px]"
         >
           Limpar filtros
         </Button>

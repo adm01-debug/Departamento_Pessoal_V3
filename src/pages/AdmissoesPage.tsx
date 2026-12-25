@@ -118,7 +118,7 @@ export default function AdmissoesPage() {
               variant="outline"
               size="sm"
               onClick={() => navigate('/onboarding')}
-              className="h-9 gap-1.5 rounded-xl border-border px-3 text-xs"
+              className="gap-1.5 rounded-xl border-border px-3 text-xs"
             >
               <ExternalLink className="h-3.5 w-3.5" /> Jornada de Onboarding
             </Button>

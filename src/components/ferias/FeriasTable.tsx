@@ -105,7 +105,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                 </div>
               </TableCell>
               <TableCell className="text-center">
-                <span className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
+                <span className="inline-flex items-center justify-center w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
                   {s.dias_gozo || s.dias_ferias || '-'}
                 </span>
               </TableCell>

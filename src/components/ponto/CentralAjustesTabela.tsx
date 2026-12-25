@@ -180,7 +180,7 @@ export function CentralAjustesTabela({
                   <TableRow className="hover:bg-transparent">
                     <TableCell colSpan={8} className="px-4 py-10 text-center">
                       <div className="flex flex-col items-center gap-1.5">
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+                        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
                           <UserRoundX className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <p className="text-xs font-medium">Nenhuma solicitação encontrada</p>

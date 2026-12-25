@@ -351,7 +351,7 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
           <Card variant="flat" className="rounded-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-2 pt-3">
               <div className="flex items-center gap-2.5">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-info/10 text-info">
+                <div className="grid w-9 shrink-0 place-items-center rounded-lg bg-info/10 text-info">
                   <ChartColumn className="h-[18px] w-[18px]" />
                 </div>
                 <div className="min-w-0">

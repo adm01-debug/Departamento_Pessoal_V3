@@ -104,7 +104,7 @@ function MenuAcoes({ item, acoes }: { item: AdmissaoKanban; acoes?: KanbanAcoes 
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
+          className=" w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
           disabled={enviando}
           aria-label={`Mais ações de ${item.nome}`}
         >
@@ -163,10 +163,9 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         // card), como na referência: fica dentro do painel `bg-card` e desce um
         // degrau (`bg-background/85`), com borda e sombra curta por cima.
         //
-        // Sombra: `shadow-sm shadow-black/25` — os tokens do tema só definem
-        // `glow/elevated/glass` (`theme.extend.boxShadow`); `shadow-card` e
-        // `shadow-float` NÃO existem e resolvem para `none`. `shadow-md` no hover
-        // é o default do Tailwind, que continua disponível.
+        // Sombra: `shadow-sm shadow-black/25` — `shadow-card` existe no tema mas é sombra
+        // de cartão parado; aqui o chip precisa da borda escura do `shadow-black`. `shadow-md`
+        // no hover é o default do Tailwind.
         'group cursor-grab space-y-2 rounded-xl border border-border bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
         tom.bordaHover,
         dragging && 'rotate-1 border-primary/40 shadow-lg ring-2 ring-primary/30'

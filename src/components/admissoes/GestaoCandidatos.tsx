@@ -817,7 +817,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+          className=" w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
           disabled={enviando}
           aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
         >
@@ -955,7 +955,7 @@ function CardsCandidatos({
                 tag): a tag nunca é esmagada nem reposicionada. */}
 
             <div className="flex items-start gap-3">
-              <CandidatoAvatar nome={a.nome} className="h-9 w-9 shrink-0" />
+              <CandidatoAvatar nome={a.nome} className="w-9 shrink-0" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <p className="truncate overflow-hidden text-ellipsis whitespace-nowrap text-[15px] font-semibold leading-tight text-foreground">
                   {a.nome || 'Candidato sem nome'}
@@ -1040,7 +1040,7 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 gap-1.5 rounded-lg border-border px-2 text-xs"
+                  className=" gap-1.5 rounded-lg border-border px-2 text-xs"
                   disabled={enviando}
                   onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
@@ -1050,7 +1050,7 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 gap-1.5 rounded-lg border-border px-2 text-xs"
+                  className=" gap-1.5 rounded-lg border-border px-2 text-xs"
                   aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
                   onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >

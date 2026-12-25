@@ -128,7 +128,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
               type="button"
               variant="outline"
               onClick={() => onEditar(exibida)}
-              className="h-9 rounded-lg px-4 text-[11.5px]"
+              className="rounded-lg px-4 text-[11.5px]"
               data-testid="editar-turma"
             >
               <Pencil className="mr-1.5 h-3.5 w-3.5" aria-hidden /> Editar turma

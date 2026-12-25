@@ -55,7 +55,7 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
         <div className="flex min-w-0 items-start gap-[12px] sm:items-center">
           {/* Ícone do módulo — o mesmo `Timer` que a navegação lateral usa para
               "Horas Extras", no bloco de 34 px (42,5 px renderizados). */}
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow-sm">
+          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
             <Timer className="h-[18px] w-[18px]" aria-hidden />
           </span>
           <div className="min-w-0">
@@ -71,10 +71,7 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
           </div>
         </div>
 
-        <Button
-          onClick={onNova}
-          className="h-[31px] shrink-0 gap-[7px] rounded-[10px] px-[14px] text-[11px] font-semibold"
-        >
+        <Button onClick={onNova} className=" shrink-0 gap-[7px] rounded-[10px] px-[14px] text-[11px] font-semibold">
           <Plus className="h-[14px] w-[14px]" aria-hidden />
           Nova Solicitação
         </Button>

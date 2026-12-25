@@ -416,7 +416,7 @@ export function CalendarioSemanal({
 
             {visiveis.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 py-14 text-center">
-                <CalendarX2 className="h-7 w-7 text-muted-foreground" aria-hidden />
+                <CalendarX2 className="w-7 text-muted-foreground" aria-hidden />
                 <p className="text-[13px] text-muted-foreground">Nenhum colaborador para os filtros atuais.</p>
               </div>
             ) : (

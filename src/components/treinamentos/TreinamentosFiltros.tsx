@@ -62,7 +62,7 @@ export function TreinamentosFiltros({
             onChange={(event) => onBusca(event.target.value)}
             placeholder="Buscar treinamentos por nome, descrição ou categoria..."
             aria-label="Buscar treinamentos"
-            className="h-11 rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
+            className="rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
           />
           {busca && (
             <button
