@@ -889,7 +889,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--muted-foreground: 240 10% 44%' src/index.css = 1 (hoje nenhuma). Em /colaboradores a 1366x768, tema claro, um texto secundário sobre fundo muted mede 4,5:1 ou mais. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E053 — Usar texto escuro sobre verde, azul e laranja de premiação
 
@@ -1633,7 +1633,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'h-full w-full table-fixed|min-w-\[104px\]|h-\[22px\] w-\[22px\] rounded|w-\[34px\]" />' src/components/banco-horas/ExtratoBancoHoras.tsx` = 0 (hoje 4). `rg -n 'border-primary bg-primary' src/components/banco-horas/CabecalhoBancoHoras.tsx` = 0 (hoje 1). Em 1366x768: linhas de 48px (as 8 somam 384px, hoje 560px), texto da busca inteiro e só 'Lançar horas' em limão. O teste BancoHorasCabecalho passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E094 — Encurtar o vazio de aprovações e alinhar a tabela de Horas Extras
 
