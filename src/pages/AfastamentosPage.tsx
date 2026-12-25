@@ -173,7 +173,7 @@ export default function AfastamentosPage() {
               </div>
               <Input
                 placeholder="Filtrar por CID-10..."
-                className="pl-9 bg-card shadow-xs border-orange-200 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all"
+                className="pl-9 bg-card shadow-xs transition-all"
                 value={filtros.cid || ''}
                 onChange={(e) => setFiltros({ ...filtros, cid: e.target.value })}
               />
@@ -196,25 +196,25 @@ export default function AfastamentosPage() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'ativo' })}
-                  className="text-green-600 font-medium"
+                  className="text-success font-medium"
                 >
                   Ativos
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'aguardando_inss' })}
-                  className="text-orange-600 font-medium"
+                  className="text-warning font-medium"
                 >
                   Pendentes (INSS)
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'encerrado' })}
-                  className="text-gray-600 font-medium"
+                  className="text-muted-foreground font-medium"
                 >
                   Finalizados
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'prorrogado' })}
-                  className="text-blue-600 font-medium"
+                  className="text-info font-medium"
                 >
                   Prorrogados
                 </DropdownMenuItem>
