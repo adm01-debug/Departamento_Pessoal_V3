@@ -18,7 +18,7 @@ import './index.css';
 // dentro do `main.tsx`, que o relatório do GitHub Actions/vite já registra.
 if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
   void Promise.all([import('@sentry/react'), import('@/lib/sentryPrivacidade')])
-    .then(([Sentry, { criarTetoPorSessao, mascararTexto, mascararValor, semQueryString }]) => {
+    .then(([Sentry, { criarTetoPorSessao, mascararTexto, mascararValor, semQueryString, semTextoDeTela }]) => {
       const cabeNoTetoDaSessao = criarTetoPorSessao();
       Sentry.init({
         dsn: import.meta.env.VITE_SENTRY_DSN,
@@ -61,7 +61,11 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
         beforeBreadcrumb(breadcrumb) {
           if (breadcrumb.category === 'console') return null;
           if (typeof breadcrumb.message === 'string') {
-            breadcrumb.message = mascararTexto(breadcrumb.message);
+            // No clique, o SDK leva `aria-label`/`title`/`alt`, que têm nome de pessoa.
+            const texto = breadcrumb.category?.startsWith('ui.')
+              ? semTextoDeTela(breadcrumb.message)
+              : breadcrumb.message;
+            breadcrumb.message = mascararTexto(texto);
           }
           if (breadcrumb.data) {
             breadcrumb.data = mascararValor(breadcrumb.data) as typeof breadcrumb.data;
@@ -88,12 +92,15 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
           const reqUrl = event.request?.url ?? '';
           if (event.request?.url) event.request.url = semQueryString(event.request.url);
           if (event.request?.query_string) delete event.request.query_string;
+          // O endereço de origem pode levar busca ou código na query.
+          delete event.request?.headers?.Referer;
           if (chromeExtPatterns.some((p: string) => reqUrl.includes(p))) return null;
           // Eventos sem exception values (podem ser eventos de rede ou custom)
           if (!event.exception?.values?.length) {
             if (typeof event.message === 'string') event.message = mascararTexto(event.message);
             if (event.extra) event.extra = mascararValor(event.extra) as typeof event.extra;
-            return event;
+            // Mensagem solta também conta no teto.
+            return cabeNoTetoDaSessao(`|${event.message ?? ''}`.slice(0, 300)) ? event : null;
           }
           // Erros de extensões Chrome/Firefox/Safari: filtra via frames
           // Exception.stack não existe no tipo — o caminho correto é stacktrace.frames

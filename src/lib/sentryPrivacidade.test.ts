@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { criarTetoPorSessao, limparSpan, mascararTexto, mascararValor, semQueryString } from '@/lib/sentryPrivacidade';
+import {
+  criarTetoPorSessao,
+  limparSpan,
+  mascararTexto,
+  mascararValor,
+  semQueryString,
+  semTextoDeTela,
+} from '@/lib/sentryPrivacidade';
 
 const dois = (n: number) => String(n).padStart(2, '0');
 
@@ -220,5 +227,17 @@ describe('criarTetoPorSessao', () => {
       for (let i = 0; i < 5; i += 1) if (cabe(`e${minuto}-${i}`)) enviados += 1;
     }
     expect(enviados).toBe(480);
+  });
+});
+
+describe('textos que o SDK e o banco levam junto', () => {
+  it('tira o texto de tela do clique e mantém a estrutura', () => {
+    expect(semTextoDeTela('div.card > button.acao[type="button"][aria-label="Maria da Silva"]')).toBe(
+      'div.card > button.acao[type="button"]'
+    );
+  });
+  it('esconde a linha inteira do erro do Postgres e o nome do arquivo', () => {
+    expect(mascararTexto('Failing row contains (1, Maria da Silva, 3000).')).toBe('Failing row contains ([valor])');
+    expect(mascararTexto('/storage/v1/object/sign/docs/atestado-maria.pdf?token=x')).toContain('/docs/[arquivo]');
   });
 });

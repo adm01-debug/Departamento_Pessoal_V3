@@ -14,6 +14,13 @@
  */
 
 const PADROES: Array<[RegExp, string]> = [
+  // Detalhe do Postgres com a linha inteira: `Failing row contains (…).`
+  [/Failing row contains \([\s\S]*\)/g, 'Failing row contains ([valor])'],
+  // Nome de arquivo no Storage costuma levar nome de cliente ou de pessoa.
+  [
+    /(\/storage\/v1\/(?:object|render\/image)\/(?:(?:upload\/sign|sign|public|authenticated)\/)?[^/\s?#]+\/)[^\s?#"')]+/g,
+    '$1[arquivo]',
+  ],
   // Token JWT (sessão do Supabase) — nunca pode sair.
   [/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g, '[token]'],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email]'],
@@ -65,7 +72,7 @@ export function semQueryString(url: string): string {
 }
 
 /** Atributos de span que carregam só a query string ou o fragmento. */
-const ATRIBUTOS_DESCARTADOS = /(^|\.)(query|fragment)$/;
+const ATRIBUTOS_DESCARTADOS = /(^|\.)(query|fragment|referer)$/;
 /** Atributos de span que carregam um endereço. */
 const ATRIBUTOS_DE_ENDERECO = /(^|\.)(url|full|target|route|path|name|description)$|url/i;
 
@@ -130,4 +137,12 @@ export function criarTetoPorSessao(
     enviadosNaJanela += 1;
     return true;
   };
+}
+
+/**
+ * O SDK descreve o elemento clicado com `aria-label`, `title`, `alt` e `name`,
+ * que nas telas levam nome de cliente ou de pessoa. Só a estrutura sai.
+ */
+export function semTextoDeTela(seletor: string): string {
+  return seletor.replace(/\[(?:aria-label|title|alt|name)="[\s\S]*?"\](?=\[|$| > )/g, '');
 }
