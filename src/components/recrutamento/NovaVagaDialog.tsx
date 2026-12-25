@@ -131,7 +131,7 @@ const ETAPAS: { id: EtapaNovaVaga; titulo: string; resumo: string; tom: Tom; ico
 ];
 
 /** Skin comum dos campos de texto (altura/padding/raio; cor herda do tema). */
-const CAMPO = 'h-10 rounded-xl border-border/60 bg-background/60 text-control focus-visible:ring-primary/30';
+const CAMPO = 'h-10 rounded-xl border-border bg-background/60 text-control focus-visible:ring-primary/30';
 
 /** Ícones de cada modalidade (o mesmo trio no seletor e na prévia). */
 const ICONE_MODALIDADE: Record<string, LucideIcon> = {
@@ -235,7 +235,7 @@ function SeletorModalidade({
               'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset',
               selecionada
                 ? 'border-primary/60 bg-primary/12 text-primary'
-                : 'border-border/60 bg-background/50 text-foreground/65 hover:border-border hover:text-foreground',
+                : 'border-border bg-background/50 text-foreground/65 hover:border-border hover:text-foreground',
               erro && !selecionada && 'border-destructive/50'
             )}
           >
@@ -267,7 +267,7 @@ function CampoQuantidade({
     <div
       className={cn(
         'flex h-10 items-center gap-1 rounded-xl border bg-background/60 pl-2.5 pr-1',
-        erro ? 'border-destructive/60' : 'border-border/60'
+        erro ? 'border-destructive/60' : 'border-border'
       )}
     >
       <Users aria-hidden className="h-4 w-4 shrink-0 text-info" />
@@ -286,7 +286,7 @@ function CampoQuantidade({
         onClick={() => aplicar(valor - 1)}
         disabled={valor <= 1}
         aria-label="Diminuir quantidade de vagas"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/60 text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
+        className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
       >
         <Minus aria-hidden className="h-3 w-3" />
       </button>
@@ -295,7 +295,7 @@ function CampoQuantidade({
         onClick={() => aplicar(valor + 1)}
         disabled={valor >= 999}
         aria-label="Aumentar quantidade de vagas"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/60 text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
+        className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-foreground/70 transition-colors hover:bg-muted/60 disabled:opacity-40"
       >
         <Plus aria-hidden className="h-3 w-3" />
       </button>
@@ -377,7 +377,7 @@ function CampoLista({
     <div
       className={cn(
         'rounded-xl border bg-background/60 px-2.5 py-2 transition-colors focus-within:ring-2 focus-within:ring-primary/25',
-        erro ? 'border-destructive/60' : 'border-border/60'
+        erro ? 'border-destructive/60' : 'border-border'
       )}
     >
       <div className="flex flex-wrap items-center gap-1.5">
@@ -458,7 +458,7 @@ function PassosAssistente({
               aria-current={ativa ? 'step' : undefined}
               className={cn(
                 'flex w-full items-center gap-2.5 border-b-2 pb-2 text-left transition-colors',
-                ativa ? 'border-primary' : concluida ? 'border-primary/40' : 'border-border/50 hover:border-border',
+                ativa ? 'border-primary' : concluida ? 'border-primary/40' : 'border-border hover:border-border',
                 !liberada && 'cursor-not-allowed opacity-70'
               )}
             >
@@ -743,7 +743,7 @@ function PassoInformacoes({
           </div>
         </div>
 
-        <div className="rounded-xl border border-border/60 bg-background/50 px-3 py-2">
+        <div className="rounded-xl border border-border bg-background/50 px-3 py-2">
           <div className="flex items-center justify-between gap-2">
             <Label
               htmlFor="vaga-divulgar-faixa"
@@ -826,7 +826,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           aria-invalid={erros.descricao ? true : undefined}
           aria-describedby={erros.descricao ? 'vaga-descricao-erro' : undefined}
           className={cn(
-            'min-h-[110px] resize-y rounded-xl border-border/60 bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',
+            'min-h-[110px] resize-y rounded-xl border-border bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',
             erros.descricao && 'border-destructive/60'
           )}
         />
@@ -916,7 +916,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
 /** Linha “rótulo → valor” da revisão. */
 function LinhaResumo({ rotulo, children }: { rotulo: string; children?: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-border/30 py-1.5 last:border-0">
+    <div className="flex items-baseline justify-between gap-3 border-b border-border py-1.5 last:border-0">
       <span className="shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
         {rotulo}
       </span>
@@ -942,8 +942,8 @@ function SecaoRevisao({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border/50 bg-background/40">
-      <header className="flex items-center gap-2 border-b border-border/40 px-3.5 py-2.5">
+    <section className="rounded-2xl border border-border bg-background/40">
+      <header className="flex items-center gap-2 border-b border-border px-3.5 py-2.5">
         <span className={cn('flex h-6 w-6 items-center justify-center rounded-lg', TONS[tom].fundo, TONS[tom].texto)}>
           <Icone aria-hidden className="h-3.5 w-3.5" />
         </span>
@@ -1189,13 +1189,13 @@ export function NovaVagaDialog({
       open={open}
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
-      className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
+      className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col rounded-3xl border-border bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       {/* 1 · CABEÇALHO — identidade da janela + etapa atual. */}
       <motion.div
         variants={cascadeItemVariants}
-        className="shrink-0 border-b border-border/40 px-5 pb-3.5 pr-12 pt-4 sm:px-6 sm:pt-5"
+        className="shrink-0 border-b border-border px-5 pb-3.5 pr-12 pt-4 sm:px-6 sm:pt-5"
       >
         <div className="flex items-start gap-3">
           <span
@@ -1223,7 +1223,7 @@ export function NovaVagaDialog({
       {/* 2 · TRILHA das três etapas. */}
       <motion.div
         variants={cascadeItemVariants}
-        className="shrink-0 border-b border-border/40 bg-muted/20 px-5 py-3 sm:px-6"
+        className="shrink-0 border-b border-border bg-muted/20 px-5 py-3 sm:px-6"
       >
         <PassosAssistente etapa={etapa} maiorEtapa={maiorEtapa} aoEscolher={irPara} />
       </motion.div>
@@ -1261,7 +1261,7 @@ export function NovaVagaDialog({
       {/* 4 · RODAPÉ — Voltar · Salvar rascunho · Continuar/Publicar. */}
       <motion.div
         variants={cascadeItemVariants}
-        className="shrink-0 border-t border-border/40 bg-muted/20 px-5 py-3 sm:px-6"
+        className="shrink-0 border-t border-border bg-muted/20 px-5 py-3 sm:px-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Button

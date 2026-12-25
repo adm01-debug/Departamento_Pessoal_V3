@@ -20,7 +20,7 @@ import {
   type ModoEnvelope,
 } from './envelope.ts';
 import type { ModoAssinatura } from './assinatura.ts';
-import { json, lerPostAssinado, UUID } from './http.ts';
+import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
 
 export interface Envelope {
   evento_id: string;
@@ -119,9 +119,12 @@ export interface ResumoDespacho {
  * Entrega um lote: POST assinado do envelope para a URL de cada destino.
  * 2xx = entregue; qualquer outra coisa (inclusive rede/timeout) volta para a fila.
  */
+/** Segredo de destino pelo NOME (evento_destinos.segredo_env): env var ou Vault. */
+export type SegredoDe = (nomeEnv: string) => string | undefined | Promise<string | undefined>;
+
 export async function despacharLote(opts: {
   fila: FilaDeSaida;
-  segredoDe: (nomeEnv: string) => string | undefined;
+  segredoDe: SegredoDe;
   fetch?: typeof fetch;
   limite?: number;
   timeoutMs?: number;
@@ -130,10 +133,21 @@ export async function despacharLote(opts: {
   const enviar = opts.fetch ?? fetch;
   const lote = await opts.fila.reservarLote(opts.limite ?? 25);
   const resumo: ResumoDespacho = { entregues: 0, falhas: 0, mortos: 0, detalhes: [] };
+  // Uma consulta por segredo por lote (o do Vault é uma ida ao banco). Falha na
+  // leitura = sem segredo: a entrega volta para a fila com `sem_segredo`.
+  const cache = new Map<string, Promise<string | undefined>>();
+  const segredo$ = (nome: string) => {
+    let p = cache.get(nome);
+    if (!p) {
+      p = Promise.resolve().then(() => opts.segredoDe(nome)).catch(() => undefined);
+      cache.set(nome, p);
+    }
+    return p;
+  };
   for (const e of lote) {
     let ok = false;
     let erro: string | null = null;
-    const chaves = lerChaves(opts.segredoDe(e.segredo_env));
+    const chaves = lerChaves(await segredo$(e.segredo_env));
     const segredo = chaveNomeada(chaves, e.nome_chave);
     if (Object.keys(chaves).length === 0) {
       erro = `sem_segredo:${e.segredo_env}`;
@@ -182,22 +196,33 @@ function iguais(a: string, b: string): boolean {
   return d === 0;
 }
 
-/** Handler do despachante (chamado pelo cron com `x-cron-secret`). */
+/**
+ * Handler do despachante (chamado pelo cron com `x-cron-secret`).
+ * O segredo do cron vale se bater com `segredoCron` (env var da edge) OU se
+ * `validarCron` disser que vale — o banco confere no Vault
+ * (`eventos_cron_valido`), e o segredo fica num lugar só, o mesmo que o job do
+ * pg_cron lê. Sem nenhum dos dois configurado: 500 `sem_segredo`.
+ */
 export function criarHandlerDespachante(opts: {
   segredoCron: string | undefined;
+  validarCron?: (token: string) => Promise<boolean>;
   fila: FilaDeSaida;
-  segredoDe: (nomeEnv: string) => string | undefined;
+  segredoDe: SegredoDe;
   fetch?: typeof fetch;
-  logErro?: (...args: unknown[]) => void;
+  logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
-    if (!opts.segredoCron) return json({ erro: 'sem_segredo' }, 500);
-    if (!iguais(req.headers.get('x-cron-secret') ?? '', opts.segredoCron)) return json({ erro: 'nao_autorizado' }, 401);
+    if (!opts.segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
+    const token = req.headers.get('x-cron-secret') ?? '';
+    const valeNaEnv = !!opts.segredoCron && iguais(token, opts.segredoCron);
+    const valeNoBanco = !valeNaEnv && token !== '' && !!opts.validarCron &&
+      (await opts.validarCron(token).catch(() => false));
+    if (!valeNaEnv && !valeNoBanco) return json({ erro: 'nao_autorizado' }, 401);
     try {
       return json({ ok: true, ...(await despacharLote({ fila: opts.fila, segredoDe: opts.segredoDe, fetch: opts.fetch })) });
     } catch (erro) {
-      (opts.logErro ?? console.error)('eventos-despachante: falha', erro);
+      registradorDe(opts.logErro)('eventos-despachante: falha', motivoDoErro(erro));
       return json({ erro: 'falha_interna' }, 500);
     }
   };
@@ -230,7 +255,7 @@ export function criarHandlerRecebedor(opts: {
   /** 'transicao' aceita também quem assina só o corpo, sem carimbo; padrão 'estrito'. */
   modoAssinatura?: ModoAssinatura;
   agoraMs?: () => number;
-  logErro?: (...args: unknown[]) => void;
+  logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
@@ -248,7 +273,7 @@ export function criarHandlerRecebedor(opts: {
     // conferência do contrato e entra em `ids` só na hora de gravar.
     const modo = opts.modoContrato ?? 'off';
     if (modo !== 'off') {
-      const log = opts.logErro ?? console.error;
+      const log = registradorDe(opts.logErro);
       const e = r.envelope;
       let conferencia: { ok: boolean; erros: string[] } | null = null;
       try {
@@ -270,7 +295,7 @@ export function criarHandlerRecebedor(opts: {
       const novo = await opts.caixa.receber(r.envelope);
       return json({ ok: true, repetido: !novo });
     } catch (erro) {
-      (opts.logErro ?? console.error)('eventos-inbox: falha', r.envelope.evento_id, erro);
+      registradorDe(opts.logErro)('eventos-inbox: falha', r.envelope.tipo, r.envelope.evento_id, motivoDoErro(erro));
       return json({ erro: 'falha_ao_receber' }, 500);
     }
   };
@@ -280,8 +305,7 @@ export function criarHandlerRecebedor(opts: {
 // Sobre o supabase-js do sistema (service_role, só na edge)
 // -----------------------------------------------------------------------------
 export interface ClienteRpcEventos {
-  // deno-lint-ignore no-explicit-any
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
+  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }>;
 }
 
 export function criarFilaSupabase(cliente: ClienteRpcEventos): FilaDeSaida {

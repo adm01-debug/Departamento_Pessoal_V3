@@ -20,6 +20,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { StatusBadge } from '@/components/ui/status-badge';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { formatDate } from '@/utils/format';
+/** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
+const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
+
 export default function FinanceiroBancarioPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -28,6 +31,7 @@ export default function FinanceiroBancarioPage() {
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
+  const idFolha = useId();
 
   const { empresaAtual } = useEmpresas();
   const [config, setConfig] = useState<CNABConfig | null>(null);
@@ -272,22 +276,27 @@ export default function FinanceiroBancarioPage() {
               <h3 className="text-lg font-display font-semibold">Nova Operação</h3>
               <p className="text-sm text-muted-foreground">Selecione uma folha para gerar os arquivos de pagamento</p>
             </div>
-            <div className="flex items-center gap-3">
-              <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-[250px] rounded-xl border-border/40">
-                  <SelectValue placeholder="Selecione a competência" />
-                </SelectTrigger>
-                <SelectContent>
-                  {folhas.map((f) => (
-                    <SelectItem key={f.id} value={f.id}>
-                      {f.competencia} - {f.tipo}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+            <div className="flex items-end gap-3">
+              <div className="space-y-1">
+                <Label htmlFor={idFolha} className="text-label text-muted-foreground">
+                  Competência
+                </Label>
+                <Select value={selectedFolha} onValueChange={setSelectedFolha}>
+                  <SelectTrigger id={idFolha} className="w-[250px] rounded-xl border-border">
+                    <SelectValue placeholder="Selecione a competência" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {folhas.map((f) => (
+                      <SelectItem key={f.id} value={f.id}>
+                        {f.competencia} - {f.tipo}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <Dialog open={configDialogOpen} onOpenChange={setConfigDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="rounded-xl gap-2 font-body border-border/40">
+                  <Button variant="outline" className="rounded-xl gap-2 font-body border-border">
                     <Settings className="h-4 w-4" /> Configurar Banco
                   </Button>
                 </DialogTrigger>
@@ -367,10 +376,7 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button
-                        type="submit"
-                        className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground"
-                      >
+                      <Button type="submit" className="w-full">
                         Salvar Configurações
                       </Button>
                     </DialogFooter>
@@ -381,9 +387,9 @@ export default function FinanceiroBancarioPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-info to-primary" />
-              <CardHeader>
+              <CardHeader className="p-4">
                 <CardTitle className="flex items-center gap-2">
                   <div className="p-2 rounded-lg bg-info/10 text-info">
                     <FileDown className="h-5 w-5" />
@@ -392,12 +398,8 @@ export default function FinanceiroBancarioPage() {
                 </CardTitle>
                 <CardDescription>Gerar arquivo para pagamento de salários</CardDescription>
               </CardHeader>
-              <CardContent>
-                <Button
-                  onClick={generateCNAB}
-                  disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-11"
-                >
+              <CardContent className="p-4 pt-0">
+                <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
@@ -406,12 +408,13 @@ export default function FinanceiroBancarioPage() {
                     </>
                   )}
                 </Button>
+                {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
               </CardContent>
             </Card>
 
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
-              <CardHeader>
+              <CardHeader className="p-4">
                 <CardTitle className="flex items-center gap-2">
                   <div className="p-2 rounded-lg bg-success/10 text-success">
                     <CheckCircle className="h-5 w-5" />
@@ -420,12 +423,12 @@ export default function FinanceiroBancarioPage() {
                 </CardTitle>
                 <CardDescription>Gere CSV para pagamento instantâneo</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="p-4 pt-0">
                 <Button
                   onClick={generatePix}
                   variant="outline"
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body h-11"
+                  className="w-full h-11 sm:h-9"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -435,12 +438,13 @@ export default function FinanceiroBancarioPage() {
                     </>
                   )}
                 </Button>
+                {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
               </CardContent>
             </Card>
 
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
-              <CardHeader>
+              <CardHeader className="p-4">
                 <CardTitle className="flex items-center gap-2">
                   <div className="p-2 rounded-lg bg-warning/10 text-warning">
                     <Upload className="h-5 w-5" />
@@ -449,7 +453,7 @@ export default function FinanceiroBancarioPage() {
                 </CardTitle>
                 <CardDescription>Importe o arquivo de retorno do banco</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="p-4 pt-0">
                 <div className="relative">
                   <Input
                     type="file"
@@ -458,10 +462,7 @@ export default function FinanceiroBancarioPage() {
                     className="absolute inset-0 opacity-0 cursor-pointer z-10"
                     disabled={processingRetorno}
                   />
-                  <Button
-                    variant="outline"
-                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body h-11 pointer-events-none"
-                  >
+                  <Button variant="outline" className="w-full h-11 sm:h-9 pointer-events-none">
                     {processingRetorno ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
                     ) : (
@@ -481,7 +482,7 @@ export default function FinanceiroBancarioPage() {
               <TabsTrigger value="pix">Lotes PIX</TabsTrigger>
             </TabsList>
             <TabsContent value="remessas">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden">
+              <Card className="border rounded-2xl overflow-hidden">
                 <CardHeader>
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Remessas
@@ -493,8 +494,8 @@ export default function FinanceiroBancarioPage() {
                       <TableRow>
                         <TableHead>Data</TableHead>
                         <TableHead>Banco</TableHead>
-                        <TableHead>Seq.</TableHead>
-                        <TableHead>Pagamentos</TableHead>
+                        <TableHead className="text-right tabular-nums">Seq.</TableHead>
+                        <TableHead className="text-right tabular-nums">Pagamentos</TableHead>
                         <TableHead className="text-right">Total</TableHead>
                         <TableHead>Status</TableHead>
                       </TableRow>
@@ -511,8 +512,8 @@ export default function FinanceiroBancarioPage() {
                           <TableRow key={r.id}>
                             <TableCell>{formatDate(r.created_at)}</TableCell>
                             <TableCell>{r.banco_codigo}</TableCell>
-                            <TableCell>{r.sequencial_arquivo}</TableCell>
-                            <TableCell>{r.total_pagamentos}</TableCell>
+                            <TableCell className="text-right tabular-nums">{r.sequencial_arquivo}</TableCell>
+                            <TableCell className="text-right tabular-nums">{r.total_pagamentos}</TableCell>
                             <TableCell className="text-right font-medium">
                               {formatCurrency(r.valor_total ?? 0)}
                             </TableCell>
@@ -528,7 +529,7 @@ export default function FinanceiroBancarioPage() {
               </Card>
             </TabsContent>
             <TabsContent value="pix">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden">
+              <Card className="border rounded-2xl overflow-hidden">
                 <CardHeader>
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Lotes PIX

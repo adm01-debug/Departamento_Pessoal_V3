@@ -72,7 +72,7 @@ function BadgeObrigatoriedade({ obrigatorio, className }: { obrigatorio: boolean
         'inline-flex h-[22px] items-center gap-1 whitespace-nowrap rounded-full border px-2 text-[10.5px] font-medium leading-none',
         obrigatorio
           ? 'border-success/25 bg-success/10 text-success'
-          : 'border-border/60 bg-muted/40 text-muted-foreground',
+          : 'border-border bg-muted/40 text-muted-foreground',
         className
       )}
     >
@@ -114,12 +114,12 @@ function CursoParticipantes({ participacao, className }: { participacao: Partici
             ))}
           </div>
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-border/70 text-muted-foreground/70">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
             <UserRound className="h-3 w-3" />
           </span>
         )}
         {excedente > 0 && (
-          <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-border/60 bg-muted/50 px-1 text-[9.5px] font-semibold tabular-nums text-muted-foreground">
+          <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-border bg-muted/50 px-1 text-[9.5px] font-semibold tabular-nums text-muted-foreground">
             +{excedente}
           </span>
         )}
@@ -249,7 +249,7 @@ function CursoDetalhesDialog({
               'h-6 px-2.5 text-[11px] transition-colors duration-200',
               obrigatorio
                 ? 'border-success/40 bg-success/[0.14] text-success'
-                : 'border-border/70 bg-muted/45 text-foreground/75'
+                : 'border-border bg-muted/45 text-foreground/75'
             )}
           />
         </div>
@@ -287,7 +287,7 @@ function CursoDetalhesDialog({
 
       <TreinamentosCascadeItem>
         <div className="h-px bg-gradient-to-r from-transparent via-border/70 to-transparent" />
-        <div className="mt-3.5 rounded-xl border border-border/60 bg-[linear-gradient(135deg,hsl(var(--info)/0.07),hsl(var(--background))_52%,hsl(var(--success)/0.055))] px-3 py-3 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.05)]">
+        <div className="mt-3.5 rounded-xl border border-border bg-[linear-gradient(135deg,hsl(var(--info)/0.07),hsl(var(--background))_52%,hsl(var(--success)/0.055))] px-3 py-3 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.05)]">
           <div className="flex items-center justify-between gap-2">
             <p className="flex min-w-0 items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
               <Users className="h-3.5 w-3.5 shrink-0 text-info" aria-hidden />
@@ -348,7 +348,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
       <article
         data-curso-card={curso.id}
         aria-labelledby={`curso-${curso.id}`}
-        className="group flex h-full min-h-[124px] gap-3 rounded-xl border border-border/50 bg-card/50 p-2.5 transition-colors duration-200 hover:border-primary/35 hover:bg-card/80 focus-within:border-primary/40"
+        className="group flex h-full min-h-[124px] gap-3 rounded-xl border border-border bg-card/50 p-2.5 transition-colors duration-200 hover:border-primary/35 hover:bg-card/80 focus-within:border-primary/40"
       >
         <div className="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-[9px] @[420px]:h-[104px] @[420px]:w-[104px] @[560px]:h-[112px] @[560px]:w-[112px]">
           <CursoCapa curso={curso} />
@@ -407,7 +407,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
               size="sm"
               onClick={() => setDetalhes(true)}
               aria-label={`Ver curso ${curso.nome}`}
-              className="ml-auto h-8 shrink-0 gap-1.5 rounded-lg border-border/60 px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="ml-auto h-8 shrink-0 gap-1.5 rounded-lg border-border px-3 text-[11.5px] font-semibold transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               Ver curso
               <ArrowRight className="h-3.5 w-3.5" />

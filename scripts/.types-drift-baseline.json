@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-24",
   "tabelas": [
     "adicionais",
     "atrasos",
@@ -13,6 +13,7 @@
     "colaboradores_pin",
     "comissoes",
     "config_retencao",
+    "contratos_produzidos",
     "darfs",
     "documentos_assinaturas",
     "documentos_versoes",
@@ -28,6 +29,7 @@
     "esocial_retornos",
     "evento_destinos",
     "evento_inbox",
+    "evento_inbox_erros",
     "eventos_rh",
     "exames_medicos",
     "feriados_brasileiros",

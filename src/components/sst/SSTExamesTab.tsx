@@ -6,6 +6,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieCha
 import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 const CHART_COLORS = [
   'hsl(var(--success))',
@@ -42,7 +43,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">ASOs por Tipo</CardTitle>
           </CardHeader>
@@ -69,7 +70,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
             </ResponsiveContainer>
           </CardContent>
         </Card>
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">ASOs por Departamento</CardTitle>
           </CardHeader>
@@ -77,8 +78,8 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
+                <XAxis type="number" tick={EIXO_GRAFICO} />
+                <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
                 <TooltipGrafico />
                 <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -92,7 +93,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
           <Spinner size="lg" />
         </div>
       ) : (
-        <Card className="rounded-2xl border-border/30 overflow-hidden">
+        <Card className="rounded-2xl overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30">

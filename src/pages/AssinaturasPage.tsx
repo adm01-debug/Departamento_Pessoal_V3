@@ -94,7 +94,7 @@ export default function AssinaturasPage(): React.ReactElement {
                 <s.icon className={cn('w-8 h-8', s.color)} />
                 <div>
                   {isLoading ? (
-                    <Skeleton className="h-7 w-10" />
+                    <Skeleton className="w-10" />
                   ) : (
                     <p className="text-2xl font-bold text-foreground">{s.value}</p>
                   )}
@@ -157,13 +157,15 @@ export default function AssinaturasPage(): React.ReactElement {
               const StatusIcon = sc.icon;
               return (
                 <Card key={doc.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4 flex items-center gap-4">
+                  <CardContent className="p-4 flex flex-wrap items-center gap-4 sm:flex-nowrap">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <FileText className="w-5 h-5 text-primary" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-medium text-foreground truncate">{doc.titulo}</h3>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex-1 min-w-0 basis-[calc(100%-3.5rem)] sm:basis-0">
+                      <h3 className="font-medium text-foreground truncate" title={doc.titulo}>
+                        {doc.titulo}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                         <Users className="w-3 h-3" />
                         <span>{doc.colaborador}</span>
                         <span>·</span>

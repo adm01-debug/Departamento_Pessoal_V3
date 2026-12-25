@@ -115,7 +115,7 @@ export function SSTDocumentosTecnicosTab() {
   const carregando = os.isLoading || ltcat.isLoading;
 
   return (
-    <Card className="rounded-2xl border border-border/30">
+    <Card className="rounded-2xl border">
       <CardHeader className="flex flex-row items-center justify-between gap-4">
         <div>
           <CardTitle className="flex items-center gap-2 font-display">
