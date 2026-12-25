@@ -103,10 +103,7 @@ export function CentralAjustesBuscaFiltros({
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              className="shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold"
-            >
+            <Button variant="outline" className="shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold">
               <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
               Filtros
               {filtrosAtivos > 0 && (
