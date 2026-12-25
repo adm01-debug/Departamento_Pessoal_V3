@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b2a547b81` · branch `main` · 2026-12-25 00:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `673df48bc8` · branch `main` · 2026-12-25 01:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4920,9 +4920,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* │ ↑ +12% vs. anterior │ └──────────────┘ └──────────────┘` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `* │ ↑ +20% vs. anterior │ ← leitura auxiliar` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `* 10% + borda 50% + texto lime), o mesmo dos chips compactos` | `src/components/banco-horas/CabecalhoBancoHoras.tsx` |
-| `* `--primary-foreground` (240 20% 6%, o quase-preto do fundo principal) —` | `src/components/banco-horas/CabecalhoBancoHoras.tsx` |
-| `* claro, 60% no escuro; é o token que os degradês do DS já usam) — e acende` | `src/components/banco-horas/CabecalhoBancoHoras.tsx` |
-| `* • hover sobe UM DEGRAU de brilho no lime — `--primary-glow` (58% no tema` | `src/components/banco-horas/CabecalhoBancoHoras.tsx` |
 | `da tabela resolver em 100% da faixa.` | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
 | `* (`CLASSE_MAIS_FILTROS_ATIVO`): borda lime 50%, tinta 10%,` | `src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx` |
 | `* 2. HOVER ..... borda lime + véu lime 5% + `shadow-glow` (ver` | `src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx` |
@@ -5142,7 +5139,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* O valor que chega aqui é o dado real (27,8% de participação, 33,3% de` | `src/components/ui/progressMotion.ts` |
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
-| … +187 linhas — lista completa em `context.json` | |
+| `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
+| `// Radix em si fica intocado (ref/seleção/teclado/Collection 100% originais)` | `src/components/ui/select.tsx` |
+| `100% Radix (posicionamento/Popper/scroll/collision, intocados).` | `src/components/ui/select.tsx` |
+| … +184 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -6485,7 +6485,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
 | `src/components/__tests__/AlertasPreditivosWidget.test.tsx` | 14 | AlertasPreditivosWidget · nega a análise para quem não é RH nem admin · libera para admin mesmo sem o papel de rh · pede uma empresa específica quando está no modo consolidado … |
-| `src/components/__tests__/BancoHorasCabecalho.test.tsx` | 14 | cabeçalho de Banco de Horas — Exportar em lime · é a única ação preenchida: lime, texto escuro e ícone herdando a cor · hover realça o lime (token oficial) e acende o halo discreto; pressão reduz 2% · continua chamando a exportação da página … |
+| `src/components/__tests__/BancoHorasCabecalho.test.tsx` | 14 | cabeçalho de Banco de Horas — Exportar neutro · não é preenchido: borda, fundo transparente e texto do tema · hover escurece o fundo; pressão reduz 2% e o foco usa o anel do DS · continua chamando a exportação da página … |
 | `src/components/__tests__/CampaignWizard.test.tsx` | 14 | CampaignWizard · renders dialog title · renders dialog description · renders Nome da Campanha label on step 1 … |
 | `src/components/__tests__/ContasBancariasTab.test.tsx` | 14 | ContasBancariasTab · shows spinner when loading · renders Contas Bancárias title · renders Adicionar button … |
 | `src/components/__tests__/DashboardWidgets.test.tsx` | 14 | QuickActionsGrid · renders Ações Rápidas title · renders Novo Colaborador action · renders Calcular Folha action … |
@@ -6922,4 +6922,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * CANCELADO É SOMENTE LEITURA. A edição demonstrativa não pode “reabrir por | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1539 linhas — lista completa em `context.json` | |
+| … +1540 linhas — lista completa em `context.json` | |

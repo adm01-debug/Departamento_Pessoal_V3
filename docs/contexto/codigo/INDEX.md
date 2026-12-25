@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b2a547b8133588f186cf189b1be24b0cff0afe0` (2026-12-25T00:22:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `673df48bc81016e02e5958548c04ded35f1aaefd` (2026-12-24T22:29:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5514 |
 | arquivos_codigo | 3085 |
-| linhas_codigo | 592652 |
+| linhas_codigo | 592630 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,19 +433,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `9b2a547b`
+- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `673df48b`
 - comunidades maiores: cn (659), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), @tanstack/react-query (491), card.tsx (440), App.tsx (389), ref_node_fs (382), vitest (378), useEmpresas (374), contract.ts (330), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (60)
-- docs/qa/05-PROGRESSO.md (38)
-- package.json (19)
+- docs/qa/05-PROGRESSO.md (37)
+- package.json (18)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
-- .github/workflows/ci.yml (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
+- .github/workflows/ci.yml (10)
 - .github/workflows/security.yml (8)
 - src/integrations/supabase/types.ts (8)
 - src/schemas/tableColumns.ts (8)
@@ -453,7 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
 - .github/workflows/post-deploy-smoke.yml (6)
-- docs/qa/AUDITORIA-BRANCHES.md (6)
+- docs/auditoria-design/PLANO-150.md (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-24 `673df48` fix(design): E093 — Banco de Horas com um \u00fanico prim\u00e1rio e tabela leg\u00edvel (#2009)
 - 2026-12-25 `9b2a547` chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)
 - 2026-12-24 `0cd75b7` fix(zapp-sync): le status e data_desligamento do colaborador (#1991)
 - 2026-12-24 `cb5cc51` fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `493c050` chore: atualiza o grafo do Graphify [auto] (#1862)
 - 2026-12-23 `7f7b80b` chore: auditoria de design e plano de 150 etapas de refinamento (#1861)
 - 2026-12-22 `8060320` docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)
-- 2026-12-22 `9f41469` docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

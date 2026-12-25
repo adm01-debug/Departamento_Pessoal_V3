@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b2a547b8133588f186cf189b1be24b0cff0afe0",
+  "commit": "673df48bc81016e02e5958548c04ded35f1aaefd",
   "branch": "main",
-  "data_commit": "2026-12-25T00:22:47Z",
+  "data_commit": "2026-12-24T22:29:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "673df48",
+    "data": "2026-12-24",
+    "assunto": "fix(design): E093 — Banco de Horas com um \\u00fanico prim\\u00e1rio e tabela leg\\u00edvel (#2009)"
+   },
    {
     "sha": "9b2a547",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "49c5d75",
     "data": "2026-12-21",
     "assunto": "docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)"
-   },
-   {
-    "sha": "e81373e",
-    "data": "2026-12-21",
-    "assunto": "fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)"
    }
   ],
-  "arquivos_mudados_7d": 275,
+  "arquivos_mudados_7d": 268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 408
+    "mudancas": 409
    },
    {
     "pasta": "src/services/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "package-lock.json",
@@ -218,12 +218,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -254,15 +254,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
     "mudancas": 6
    },
    {
     "arquivo": "infra/github/action-pins.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5514,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 592652,
+  "linhas_codigo": 592630,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1335,
-   "linhas": 256806
+   "linhas": 256784
   },
   "src/constants": {
    "arquivos": 11,

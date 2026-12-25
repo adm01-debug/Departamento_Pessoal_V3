@@ -1289,7 +1289,7 @@
   {
    "arquivo": "src/components/__tests__/BancoHorasCabecalho.test.tsx",
    "tipo": "unit",
-   "linhas": 287,
+   "linhas": 283,
    "testa": [
     "src/components/banco-horas/CabecalhoBancoHoras.tsx",
     "src/components/banco-horas/bancoHorasComum.ts",

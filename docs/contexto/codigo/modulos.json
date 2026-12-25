@@ -1184,7 +1184,7 @@
    "modulo": "components/banco-horas",
    "arquivos": 12,
    "testes": 3,
-   "linhas": 4005,
+   "linhas": 3987,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1487,7 +1487,7 @@
     "CabecalhoBancoHorasProps"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 174,
    "dominio": "components/banco-horas",
    "hooks_locais": [],
    "tabelas": [],
@@ -1535,7 +1535,7 @@
     "ExtratoBancoHorasProps"
    ],
    "export_default": null,
-   "linhas": 758,
+   "linhas": 759,
    "dominio": "components/banco-horas",
    "hooks_locais": [
     "useMovimentoReduzido"
