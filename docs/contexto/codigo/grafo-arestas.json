@@ -2175,6 +2175,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useIdempotencyKey.ts",
    "src/services/consignadoService.ts",
    "src/services/edgeFunctionsService.ts",
    "src/utils/format.ts",
@@ -10691,6 +10692,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/db-write.ts",
+   "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -10960,6 +10962,7 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/pagar-desligamento/rpcErrors.ts"

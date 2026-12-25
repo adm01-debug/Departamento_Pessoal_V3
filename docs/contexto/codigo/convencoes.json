@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)",
    "fix(design): bordas com uma unica opacidade (E083) (#1990)",
    "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)",
    "fix: ponto não mostra \"Ponto Confirmado!\" quando a batida falha (#2018)",
-   "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)",
-   "fix(design): E093 — Banco de Horas com um \\u00fanico prim\\u00e1rio e tabela leg\\u00edvel (#2009)"
+   "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

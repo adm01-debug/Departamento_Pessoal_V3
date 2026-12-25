@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "110b2a3b050bdc7b3e9a6ddd1e76d81360fe4d2c",
+  "commit": "171b09e95bbc1e44ad6d9e7cd7386ad57d5f151c",
   "branch": "main",
-  "data_commit": "2026-12-25T06:07:38Z",
+  "data_commit": "2026-12-25T06:50:36Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "171b09e",
+    "data": "2026-12-25",
+    "assunto": "fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)"
+   },
    {
     "sha": "110b2a3",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "dd41d62",
     "data": "2026-12-22",
     "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1808)"
-   },
-   {
-    "sha": "c39b6f2",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)"
    }
   ],
-  "arquivos_mudados_7d": 895,
+  "arquivos_mudados_7d": 900,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/avaliacao",
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
     "mudancas": 6
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "src/pages/FolhaPagamentoPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5514,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 593456,
+  "linhas_codigo": 593646,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1335,
-   "linhas": 257332
+   "linhas": 257392
   },
   "src/constants": {
    "arquivos": 11,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 250,
-   "linhas": 52229
+   "linhas": 52277
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 358,
-   "linhas": 46970
+   "linhas": 47052
   },
   "supabase/tests": {
    "arquivos": 3,

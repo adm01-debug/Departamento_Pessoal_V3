@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `110b2a3b05` · branch `main` · 2026-12-25 06:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `171b09e95b` · branch `main` · 2026-12-25 07:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2513,7 +2513,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **bodySchema** (`supabase/functions/emprestimo-consignado/index.ts`, z.object):
   ```ts
-  { empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), convenio_id: z.string().uuid().optional().nullable(), instituicao_financeira: z.string().min(1).max(140), valor_principal_centavos: z.number().int().positive().max(1_000_000_000), // R$ 10M cap taxa_juros_mensal: z.number().min(0).max(15), // % prazo_meses: z.number().int().min(1).max(84), observacoes: z.string().max(500).optional(), }
+  { empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), convenio_id: z.string().uuid().optional().nullable(), instituicao_financeira: z.string().min(1).max(140), valor_principal_centavos: z.number().int().positive().max(1_000_000_000), // R$ 10M cap taxa_juros_mensal: z.number().min(0).max(15), // % prazo_meses: z.number().int().min(1).max(84), observacoes: z.string().max(500).optional(), // Declarados porque o helper aceita a chave pelo corpo quando o preflight // não deixa passar header custom (_shared/idempotency.ts). idempotency_key: z.string().optional(), idempotencyKey: z.string().optional(), }
   ```
 - **bodySchema** (`supabase/functions/enviar-email-admissao/index.ts`, z.object):
   ```ts
@@ -2629,7 +2629,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/pagar-desligamento/index.ts`, z.object):
   ```ts
-  { empresaId: z.string().uuid(), desligamentoId: z.string().uuid(), comprovanteUrl: z.string().url().max(2048).nullish(), }
+  { empresaId: z.string().uuid(), desligamentoId: z.string().uuid(), comprovanteUrl: z.string().url().max(2048).nullish(), // O schema é `.strict()`: sem declarar os dois nomes, a chave enviada no // corpo seria recusada com 400 antes de chegar ao helper. O front manda // no corpo quando o preflight não aceita header custom (ver // _shared/idempotency.ts: extractIdempotencyKey). idempotency_key: z.string().optional(), idempotencyKey: z.string().optional(), }
   ```
 - **itemSchema** (`supabase/functions/pix-lote/index.ts`, z.object, encadeia refine):
   ```ts
@@ -6242,7 +6242,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13208 testes em 1163 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13210 testes em 1163 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6321,7 +6321,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/GestaoCandidatos.test.tsx` | 29 | GestaoCandidatos · renderiza os quatro KPIs sem mini gráfico lateral · abre na visão de TABELA (padrão) com o cabeçalho completo · lista os candidatos com nome, cargo e o selo de etapa … |
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pushNotificationService.test.ts` | 29 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
-| `src/services/__tests__/rescisaoService.test.ts` | 28 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
+| `src/services/__tests__/rescisaoService.test.ts` | 29 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
 | `src/utils/__tests__/format.test.ts` | 28 | format — resiliência a entradas inválidas · formatDate(%p) → fallback · formatCurrency(%p) → fallback · respeita fallback customizado … |
 | `src/components/__tests__/PontoGeoEstrutura.test.ts` | 27 | Geofencing · mapa · desenha o perímetro com o raio REAL da unidade e borda tracejada · mantém as três visualizações reais (mapa, satélite e calor) · não usa o renderer de canvas do Leaflet (intercepta o ponteiro) … |
 | `src/hooks/__tests__/useBackupRunbook.test.tsx` | 27 | fases do runbook · a dezena do step_number define a fase · passo em faixa desconhecida cai na fase de captura, sem desaparecer da tela · agrupa em ordem de execução e esconde fase vazia … |
@@ -6922,4 +6922,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * CANCELADO É SOMENTE LEITURA. A edição demonstrativa não pode “reabrir por | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1540 linhas — lista completa em `context.json` | |
+| … +1543 linhas — lista completa em `context.json` | |

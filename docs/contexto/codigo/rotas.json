@@ -11853,6 +11853,7 @@
     "useHoleritesColaborador",
     "useHorasExtras",
     "useId",
+    "useIdempotencyKey",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -12023,6 +12024,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useIdempotencyKey",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -12328,7 +12330,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 260
+   "arquivos_puxados": 261
   },
   {
    "protegida": true,

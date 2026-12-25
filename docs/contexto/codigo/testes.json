@@ -4800,12 +4800,12 @@
   {
    "arquivo": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 279,
    "testa": [
     "src/components/convenios/ConsignadosPanel.tsx",
     "src/services/consignadoService.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/components/dashboard/__tests__/AnalyticsSection.notificacoes.test.tsx",
@@ -9363,13 +9363,13 @@
   {
    "arquivo": "src/services/__tests__/rescisaoService.test.ts",
    "tipo": "unit",
-   "linhas": 437,
+   "linhas": 465,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/rescisaoService.ts",
     "src/services/vinculoService.ts"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "src/services/__tests__/securityService.test.ts",

@@ -2273,12 +2273,14 @@
    "modulo": "components/convenios",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 402,
+   "linhas": 428,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useIdempotencyKey"
+   ],
    "hooks_definidos": [],
    "edges": [
     "OCR",
@@ -2349,6 +2351,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks",
     "services",
     "utils"
    ],
@@ -9923,6 +9926,7 @@
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/contratos",
+    "components/convenios",
     "components/dashboard",
     "components/departamentos",
     "components/desligamentos",
@@ -12048,7 +12052,7 @@
    "modulo": "services",
    "arquivos": 90,
    "testes": 0,
-   "linhas": 18854,
+   "linhas": 18874,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

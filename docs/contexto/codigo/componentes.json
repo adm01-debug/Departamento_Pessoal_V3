@@ -2934,9 +2934,11 @@
     "ConsignadosPanel"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 428,
    "dominio": "components/convenios",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useIdempotencyKey"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

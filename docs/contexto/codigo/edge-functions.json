@@ -1300,7 +1300,7 @@
    "nome": "emprestimo-consignado",
    "entrada": "supabase/functions/emprestimo-consignado/index.ts",
    "arquivos": 1,
-   "linhas": 199,
+   "linhas": 248,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1326,6 +1326,7 @@
     "contract.ts",
     "csrf.ts",
     "db-write.ts",
+    "idempotency.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -2491,7 +2492,7 @@
    "nome": "pagar-desligamento",
    "entrada": "supabase/functions/pagar-desligamento/index.ts",
    "arquivos": 2,
-   "linhas": 122,
+   "linhas": 155,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2514,6 +2515,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "idempotency.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
