@@ -22,7 +22,7 @@ function formatDateTime(iso: string): { data: string; hora?: string } {
 export function LastUpdate({ latestEvent }: LastUpdateProps) {
   if (!latestEvent) {
     return (
-      <Card className="rounded-xl border-border/30">
+      <Card className="rounded-xl">
         <CardHeader className="pt-4 pb-1.5">
           <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
             <Clock className="h-5 w-5 text-primary" /> Última atualização
@@ -39,7 +39,7 @@ export function LastUpdate({ latestEvent }: LastUpdateProps) {
   const autor = latestEvent.auditDetail?.userEmail;
 
   return (
-    <Card className="rounded-xl border-border/30">
+    <Card className="rounded-xl">
       <CardHeader className="pt-4 pb-1.5">
         <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
           <Clock className="h-5 w-5 text-primary" /> Última atualização

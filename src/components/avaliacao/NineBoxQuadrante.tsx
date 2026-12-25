@@ -81,10 +81,7 @@ export function NineBoxQuadrante({ chave, pessoas, onAbrir, entrada }: NineBoxQu
         ) : (
           <div className="flex items-center gap-1">
             {visiveis.map((p) => (
-              <span
-                key={p.id}
-                className="h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60"
-              >
+              <span key={p.id} className="w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
                 {p.foto ? (
                   <img src={p.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
                 ) : (
@@ -95,7 +92,7 @@ export function NineBoxQuadrante({ chave, pessoas, onAbrir, entrada }: NineBoxQu
               </span>
             ))}
             {restantes > 0 && (
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted/60 text-[9px] font-semibold tabular-nums text-muted-foreground ring-1 ring-inset ring-border/60">
+              <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-muted/60 text-[9px] font-semibold tabular-nums text-muted-foreground ring-1 ring-inset ring-border/60">
                 +{restantes}
               </span>
             )}

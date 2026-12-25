@@ -274,8 +274,8 @@ export function WorkforceHealthScore({
       className={cn(
         'border overflow-hidden relative',
         isCompact
-          ? 'border-border/60 rounded-xl flex h-full min-h-[260px] flex-col'
-          : 'border-border/30 shadow-elevated rounded-2xl'
+          ? 'border-border rounded-xl flex h-full min-h-[260px] flex-col'
+          : 'border-border shadow-elevated rounded-2xl'
       )}
     >
       <div
