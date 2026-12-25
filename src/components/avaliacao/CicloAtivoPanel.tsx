@@ -210,7 +210,7 @@ export function CicloAtivoPanel({ ciclo, progresso, contadores, onNavigate, indi
   const duracaoTraco = ETAPAS_REVEAL_GAP * (etapas.length - 1) + 0.4;
 
   return (
-    <MotionCard {...entradaCard(indice)} variant="elevated" className="border-border/30 bg-card/80">
+    <MotionCard {...entradaCard(indice)} variant="elevated" className="border-border bg-card/80">
       {/* Painel horizontal compacto: ≈30% / ≈38% / ≈32%, as três regiões
           centradas na vertical, padding de 20–24px e separação de 20px. */}
       <div className="grid gap-5 p-5 lg:grid-cols-[30fr_38fr_32fr] lg:items-center lg:px-6">
@@ -338,7 +338,7 @@ export function CicloAtivoPanel({ ciclo, progresso, contadores, onNavigate, indi
         </EntradaPresenca>
 
         {/* ─── C · PROGRESSO GERAL (≈32%) ───────────────────────────────── */}
-        <div className="space-y-2 lg:border-l lg:border-border/30 lg:pl-5">
+        <div className="space-y-2 lg:border-l lg:border-border lg:pl-5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[11px] font-medium text-muted-foreground">Progresso geral</p>
             {/* Ação contextual REAL da área: salta para a aba "Metas & OKRs"
@@ -362,7 +362,7 @@ export function CicloAtivoPanel({ ciclo, progresso, contadores, onNavigate, indi
             <Button
               variant="outline"
               size="sm"
-              className="group h-7 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[11px] font-normal text-primary shadow-[0_0_0_3px_hsl(var(--primary)/0.08),0_0_10px_hsl(var(--primary)/0.18)] duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_0_3px_hsl(var(--primary)/0.14),0_0_16px_hsl(var(--primary)/0.35)]"
+              className="group  gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[11px] font-normal text-primary shadow-[0_0_0_3px_hsl(var(--primary)/0.08),0_0_10px_hsl(var(--primary)/0.18)] duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_0_3px_hsl(var(--primary)/0.14),0_0_16px_hsl(var(--primary)/0.35)]"
               onClick={() => onNavigate?.('metas')}
             >
               Ver metas

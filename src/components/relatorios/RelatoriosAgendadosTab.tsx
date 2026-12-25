@@ -276,7 +276,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border-border/30 hover:border-primary/20 transition-all rounded-2xl overflow-hidden group">
+              <Card className="hover:border-primary/20 transition-all rounded-2xl overflow-hidden group">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
@@ -326,8 +326,8 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
       </div>
 
       {/* Logs Card */}
-      <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
-        <CardHeader className="bg-muted/20 border-b border-border/20 py-4 px-6 flex flex-row items-center justify-between">
+      <Card className="border rounded-2xl overflow-hidden shadow-xs">
+        <CardHeader className="bg-muted/20 border-b border-border py-4 px-6 flex flex-row items-center justify-between">
           <div>
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <History className="h-4 w-4 text-primary" /> Histórico de Entregas Automáticas

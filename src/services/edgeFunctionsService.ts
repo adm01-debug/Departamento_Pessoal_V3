@@ -372,6 +372,15 @@ export const edgeFunctionsService = {
     taxaJurosMensal: number;
     prazoMeses: number;
     observacoes?: string;
+    /**
+     * Chave estável por INTENÇÃO (ver `useIdempotencyKey`). A RPC
+     * `qa145_criar_consignado_com_margem` serializa pedidos simultâneos do
+     * mesmo colaborador por advisory lock, mas NÃO protege o retry que chega
+     * depois do commit — e `emprestimos_consignados` só tem PK(id), sem
+     * índice único que barre a duplicata. Com a chave, a edge reapresenta a
+     * resposta anterior em vez de contratar um segundo empréstimo.
+     */
+    idempotencyKey?: string;
   }) =>
     handleInvoke<{
       success: boolean;
@@ -379,6 +388,7 @@ export const edgeFunctionsService = {
       parcela_centavos: number;
       valor_total_centavos: number;
     }>('emprestimo-consignado', {
+      ...(params.idempotencyKey ? { headers: { 'Idempotency-Key': params.idempotencyKey } } : {}),
       body: {
         empresa_id: params.empresaId,
         colaborador_id: params.colaboradorId,
