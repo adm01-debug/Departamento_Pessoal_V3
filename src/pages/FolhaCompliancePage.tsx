@@ -8,7 +8,6 @@
  *  - exportação CSV para arquivamento contábil
  */
 import { useMemo, useState } from 'react';
-import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';

@@ -591,7 +591,7 @@ export default function MovimentacoesPage() {
                       <TableHead>De</TableHead>
                       <TableHead>Para</TableHead>
                       <TableHead>Data</TableHead>
-                      <TableHead className="w-24 text-right">Ações</TableHead>
+                      <TableHead className="w-28 text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -602,9 +602,10 @@ export default function MovimentacoesPage() {
                         <TableCell>{t.departamento_novo?.nome || '—'}</TableCell>
                         <TableCell>{t.data_vigencia}</TableCell>
                         <TableCell className="text-right">
+                          <div className="flex justify-end gap-1">
                           <Button
                             variant="ghost"
-                            size="icon"
+                            size="icon" className="h-8 w-8"
                             aria-label="Editar transferência"
                             onClick={() => editarTransf(t)}
                           >
@@ -612,12 +613,13 @@ export default function MovimentacoesPage() {
                           </Button>
                           <Button
                             variant="ghost"
-                            size="icon"
+                            size="icon" className="h-8 w-8"
                             aria-label="Excluir transferência"
                             onClick={() => setExcluirAlvo({ tabela: 'transferencias', id: t.id })}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -769,7 +771,7 @@ export default function MovimentacoesPage() {
                       <TableHead>Para</TableHead>
                       <TableHead>Salário</TableHead>
                       <TableHead>Data</TableHead>
-                      <TableHead className="w-24 text-right">Ações</TableHead>
+                      <TableHead className="w-28 text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -783,9 +785,10 @@ export default function MovimentacoesPage() {
                         </TableCell>
                         <TableCell>{p.data_vigencia}</TableCell>
                         <TableCell className="text-right">
+                          <div className="flex justify-end gap-1">
                           <Button
                             variant="ghost"
-                            size="icon"
+                            size="icon" className="h-8 w-8"
                             aria-label="Editar promoção"
                             onClick={() => editarPromo(p)}
                           >
@@ -793,12 +796,13 @@ export default function MovimentacoesPage() {
                           </Button>
                           <Button
                             variant="ghost"
-                            size="icon"
+                            size="icon" className="h-8 w-8"
                             aria-label="Excluir promoção"
                             onClick={() => setExcluirAlvo({ tabela: 'promocoes', id: p.id })}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
