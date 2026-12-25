@@ -245,7 +245,7 @@ export function SystemHealthTab() {
                 {Object.entries(backupResult.counts || {}).map(([table, count]) => (
                   <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border flex flex-col gap-1">
                     <span className="text-[10px] font-bold text-muted-foreground truncate uppercase">{table}</span>
-                    <span className="text-sm font-mono font-bold">{count}</span>
+                    <span className="text-sm text-numeric font-bold">{count}</span>
                   </div>
                 ))}
               </div>
@@ -275,7 +275,7 @@ export function SystemHealthTab() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest">Registros Totais</p>
-                  <p className="text-data">{backupTotal}</p>
+                  <p className="text-3xl font-display font-bold text-blue-600">{backupTotal}</p>
                 </div>
               </div>
             </CardContent>

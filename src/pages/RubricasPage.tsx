@@ -454,7 +454,7 @@ export default function RubricasPage() {
                       transition={{ delay: i * 0.02 }}
                       className="hover:bg-accent/30 transition-colors border-b border-border"
                     >
-                      <TableCell className="font-mono font-bold text-sm">{r.codigo}</TableCell>
+                      <TableCell className="font-mono font-semibold text-sm">{r.codigo}</TableCell>
                       <TableCell className="font-body font-medium">{r.descricao}</TableCell>
                       <TableCell>
                         <Badge className={cn('font-body text-xs', tc.color)}>
