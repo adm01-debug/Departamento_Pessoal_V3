@@ -146,7 +146,7 @@ export default function AdminIdempotenciaPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 }
 

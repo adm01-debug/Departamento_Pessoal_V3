@@ -466,7 +466,7 @@ export default function AdminOperacaoPage() {
       <BackupHealthSection />
 
       <UnifiedAuditSection />
-    </div>
+    </PageLayout>
   );
 }
 
