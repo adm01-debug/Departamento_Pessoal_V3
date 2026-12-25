@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/PageTitle';
+import { PageLayout } from '@/components/layout';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -47,14 +47,17 @@ export default function AdminIdempotenciaPage() {
   const failureRate = totals.total > 0 ? ((totals.failed / totals.total) * 100).toFixed(2) : '0.00';
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
-      <div className="flex items-center justify-between">
-        <PageTitle title="Idempotência — Saúde Operacional" />
-        <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
+    <PageLayout
+      title="Idempotência"
+      description="Chamadas repetidas e falhas nas últimas 24 horas"
+      backTo={false}
+      actions={
+        <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
           Atualizar
         </Button>
-      </div>
+      }
+    >
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard

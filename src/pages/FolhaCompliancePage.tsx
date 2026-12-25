@@ -148,11 +148,11 @@ export default function FolhaCompliancePage() {
   };
 
   return (
-    <PageLayout>
-      <PageTitle title="Compliance da Folha" />
-      <p className="-mt-4 mb-4 text-sm text-muted-foreground">
-        Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256.
-      </p>
+    <PageLayout
+      title="Compliance da Folha"
+      description="Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256."
+      icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
+    >
 
       <div className="mb-6">
         <MetricasFolhaDashboard />
