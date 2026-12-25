@@ -298,11 +298,7 @@ export default function ESocialPage() {
                   <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                     <CardContent className="pt-6">
-                      {isLoading ? (
-                        <Skeleton className="h-8 w-16" />
-                      ) : (
-                        <div className="text-3xl font-display font-bold">{value}</div>
-                      )}
+                      {isLoading ? <Skeleton className="h-8 w-16" /> : <div className="text-data">{value}</div>}
                       <p className="text-xs text-muted-foreground font-body mt-1">{label}</p>
                     </CardContent>
                   </Card>

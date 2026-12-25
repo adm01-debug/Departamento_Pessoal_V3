@@ -1003,7 +1003,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-(3xl|5xl)' src/pages/Admin{SstDashboard,AgendamentoExames,ClinicasPartners,AsoWorkflow,EpisFichas,RegimentoInterno,Operacao,Security}Page.tsx src/pages/{Seguranca,ContratosGerados,ESocial}Page.tsx src/components/settings/SystemHealthTab.tsx src/components/esocial/ESocialComplianceScore.tsx src/components/esocial/ESocialAuditDialog.tsx src/components/folha/SimuladorWhatIf.tsx | rg -v '<h1' = 0 (hoje 34). rg -n 'text-2xl font-bold' src/pages/Admin{Extintores,Cat,PontoDivergencias}Page.tsx = 0 (hoje 3). Em /admin/sst/dashboard e /esocial a 1366x768, nenhum número passa de 24px e a cor de alerta continua. Vitest de SystemHealthTab passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E058
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E061 — Unificar em 24 px os números de indicador com tamanho solto
 
