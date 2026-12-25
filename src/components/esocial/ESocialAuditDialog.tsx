@@ -104,7 +104,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
                       <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
                         Score de Conformidade
                       </p>
-                      <p className="text-3xl font-display font-bold text-primary">{results.score}%</p>
+                      <p className="text-data text-primary">{results.score}%</p>
                     </div>
                     <div
                       className={cn(
