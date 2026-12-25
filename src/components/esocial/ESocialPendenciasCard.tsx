@@ -123,7 +123,9 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-center gap-2 mb-1">
-                    <h4 className="text-xs font-medium truncate">{insight.title}</h4>
+                    <h4 className="line-clamp-2 text-control font-medium" title={insight.title}>
+                      {insight.title}
+                    </h4>
                     <span className="text-[9px] uppercase font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
                       Impacto {insight.impact}
                     </span>
