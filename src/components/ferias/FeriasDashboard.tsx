@@ -63,7 +63,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                   <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis
                 dataKey="name"
                 fontSize={11}

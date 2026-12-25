@@ -15,7 +15,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -25,7 +30,10 @@ import {
   type SeveridadePagamento,
 } from '@/hooks/ferias/useAlertasPagamentoD2';
 
-const severidadeMeta: Record<SeveridadePagamento, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline'; Icon: typeof AlertTriangle }> = {
+const severidadeMeta: Record<
+  SeveridadePagamento,
+  { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline'; Icon: typeof AlertTriangle }
+> = {
   ok: { label: 'OK', variant: 'secondary', Icon: CheckCircle2 },
   atencao: { label: 'Atenção (≤5d)', variant: 'outline', Icon: Clock },
   critico: { label: 'Crítico — Art. 145', variant: 'destructive', Icon: AlertTriangle },
@@ -71,20 +79,20 @@ export function FeriasAlertasPagamentoCard() {
             {data.map((row) => {
               const meta = severidadeMeta[row.severidade];
               return (
-                <li key={row.id} className="py-3 flex items-center justify-between gap-3">
+                <li key={row.id} className="py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <meta.Icon className="w-4 h-4" aria-hidden />
-                      <Badge variant={meta.variant}>{meta.label}</Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <meta.Icon className="h-4 w-4 shrink-0" aria-hidden />
+                      <Badge variant={meta.variant} className="whitespace-nowrap">
+                        {meta.label}
+                      </Badge>
                       <span className="text-sm text-muted-foreground">
                         Início {new Date(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground truncate mt-1">
-                      Colaborador: {row.colaborador_id}
-                    </p>
+                    <p className="text-xs text-muted-foreground truncate mt-1">Colaborador: {row.colaborador_id}</p>
                   </div>
-                  <Button size="sm" variant="secondary" onClick={() => setAlvo(row)}>
+                  <Button size="sm" variant="secondary" className="shrink-0" onClick={() => setAlvo(row)}>
                     Confirmar pagamento
                   </Button>
                 </li>
@@ -99,30 +107,38 @@ export function FeriasAlertasPagamentoCard() {
           <DialogHeader>
             <DialogTitle>Confirmar pagamento de férias</DialogTitle>
             <DialogDescription>
-              Registra o pagamento com trilha probatória (usuário, timestamp, antecedência).
-              Após confirmado, a férias pode entrar em gozo.
+              Registra o pagamento com trilha probatória (usuário, timestamp, antecedência). Após confirmado, a férias
+              pode entrar em gozo.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div>
               <Label htmlFor="valor">Valor pago (R$)</Label>
               <Input
-                id="valor" type="number" step="0.01" min="0.01"
-                value={valor} onChange={(e) => setValor(e.target.value)}
+                id="valor"
+                type="number"
+                step="0.01"
+                min="0.01"
+                value={valor}
+                onChange={(e) => setValor(e.target.value)}
                 placeholder="Ex.: 3540.50"
               />
             </div>
             <div>
               <Label htmlFor="comprovante">Caminho do comprovante (opcional)</Label>
               <Input
-                id="comprovante" type="text"
-                value={comprovante} onChange={(e) => setComprovante(e.target.value)}
+                id="comprovante"
+                type="text"
+                value={comprovante}
+                onChange={(e) => setComprovante(e.target.value)}
                 placeholder="storage://ferias-avisos/..."
               />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setAlvo(null)}>Cancelar</Button>
+            <Button variant="ghost" onClick={() => setAlvo(null)}>
+              Cancelar
+            </Button>
             <Button onClick={submit} disabled={confirmar.isPending || !valor}>
               {confirmar.isPending ? 'Confirmando…' : 'Confirmar pagamento'}
             </Button>
