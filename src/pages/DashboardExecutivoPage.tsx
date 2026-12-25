@@ -68,6 +68,7 @@ import { supabase } from '@/integrations/supabase/client';
 // Entrada da tooltip: `CLASSE_ENTRADA_TOOLTIP` — aplicada pelo próprio `TooltipGrafico`.
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { dataLocal } from '@/utils/dateLocal';
 // Tooltip dos gráficos sem `content` próprio (default do Recharts) — mesma régua.
 const TooltipUI = TooltipGrafico;
 
@@ -613,7 +614,7 @@ export default function DashboardExecutivoPage() {
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                           <XAxis
                             dataKey="mes_ref"
-                            tickFormatter={(v) => format(new Date(v), 'MMM/yy', { locale: ptBR })}
+                            tickFormatter={(v) => format(dataLocal(v), 'MMM/yy', { locale: ptBR })}
                             tick={EIXO_GRAFICO}
                           />
                           <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />

@@ -2,6 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { UserMinus, Clock, DollarSign, TrendingDown, BarChart3 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { DesligamentoComColaborador } from '@/services/desligamentoService';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface KPIProps {
   desligamentos: Pick<DesligamentoComColaborador, 'status' | 'valor_liquido' | 'data_desligamento'>[];
@@ -17,7 +18,7 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
   const now = new Date();
   const thisMonth = desligamentos.filter((d) => {
     if (!d.data_desligamento) return false;
-    const dt = new Date(d.data_desligamento);
+    const dt = dataLocal(d.data_desligamento);
     return dt.getMonth() === now.getMonth() && dt.getFullYear() === now.getFullYear();
   }).length;
 

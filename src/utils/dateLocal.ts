@@ -52,6 +52,19 @@ export function parseDateLocalISO(iso: string | null | undefined): Date | undefi
 }
 
 /**
+ * `new Date(valor)` sem o recuo de um dia: `YYYY-MM-DD` (coluna DATE) e `YYYY-MM`
+ * são lidos como meia-noite LOCAL; timestamp com hora segue como está. Entrada
+ * inválida devolve `Invalid Date`, igual ao construtor nativo.
+ */
+export function dataLocal(valor: string | number | Date): Date {
+  if (typeof valor === 'string') {
+    const m = /^(\d{4}-\d{2})(-\d{2})?$/.exec(valor);
+    if (m) return new Date(`${m[1]}${m[2] ?? '-01'}T00:00:00`);
+  }
+  return new Date(valor);
+}
+
+/**
  * Soma dias a uma data preservando o fuso local (ao contrário de operações
  * baseadas em UTC que podem cruzar meia-noite de forma inesperada).
  */

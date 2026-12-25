@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import jsPDF from 'jspdf';
+import { dataLocal } from '@/utils/dateLocal';
 
 const TEMPLATES = [
   {
@@ -122,7 +123,7 @@ function gerarPDF(
     ? `R$ ${Number(colaborador.salario_proj).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
     : '____________________';
   const admissao = colaborador?.data_admissao
-    ? new Date(colaborador.data_admissao).toLocaleDateString('pt-BR')
+    ? dataLocal(colaborador.data_admissao).toLocaleDateString('pt-BR')
     : '____________________';
   const hoje = new Date().toLocaleDateString('pt-BR');
 
@@ -432,7 +433,7 @@ export default function GeradorDocumentosPage() {
                         </p>
                         <p className="text-xs font-body">
                           <span className="text-muted-foreground">Admissão:</span>{' '}
-                          {c.data_admissao ? new Date(c.data_admissao).toLocaleDateString('pt-BR') : '—'}
+                          {c.data_admissao ? dataLocal(c.data_admissao).toLocaleDateString('pt-BR') : '—'}
                         </p>
                       </>
                     ) : null;

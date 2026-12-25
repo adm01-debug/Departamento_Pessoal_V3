@@ -30,6 +30,7 @@ import { differenceInCalendarDays, format, startOfMonth, subMonths } from 'date-
 import { ptBR } from 'date-fns/locale';
 import type { CandidaturaComRelacoes, CandidatoRow, VagaRow } from '@/types/recrutamento';
 import { ETAPAS, normalizarEtapa, type EtapaPipelineId } from './pipelineEtapas';
+import { dataLocal } from '@/utils/dateLocal';
 
 /** Janela das comparações "vs. período anterior" (e do rótulo exibido). */
 export const JANELA_COMPARACAO_DIAS = 45;
@@ -177,7 +178,7 @@ export interface AnalyticsRecrutamento {
 
 export function dataValida(valor: string | null | undefined): Date | null {
   if (!valor) return null;
-  const data = new Date(valor);
+  const data = dataLocal(valor);
   return Number.isNaN(data.getTime()) ? null : data;
 }
 

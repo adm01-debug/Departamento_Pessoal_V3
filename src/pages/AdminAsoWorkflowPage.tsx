@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { dataLocal } from '@/utils/dateLocal';
 
 type StatusAso = 'rascunho' | 'emitido_clinica' | 'recebido_rh' | 'validado' | 'arquivado' | 'cancelado';
 
@@ -259,9 +260,9 @@ export default function AdminAsoWorkflowPage() {
                     <TableRow key={aso.id}>
                       <TableCell className="font-medium">{aso.colaboradores?.nome_completo ?? '—'}</TableCell>
                       <TableCell className="capitalize">{aso.tipo}</TableCell>
-                      <TableCell>{new Date(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
+                      <TableCell>{dataLocal(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
                       <TableCell>
-                        {aso.data_validade ? new Date(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_validade ? dataLocal(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
                       </TableCell>
                       <TableCell>{aso.clinicas_partners?.razao_social ?? '—'}</TableCell>
                       <TableCell>
