@@ -1,6 +1,6 @@
 import { Button, buttonVariants } from '@/components/ui/button';
 import { FlowHoverButton } from '@/components/ui/flow-hover-button';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
@@ -48,7 +48,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
           <Button
             variant="outline"
             size="sm"
-            className="h-9 rounded-xl px-4"
+            className="h-9 rounded-xl px-5"
             onClick={() => window.location.assign('/configuracoes')}
           >
             Configurações

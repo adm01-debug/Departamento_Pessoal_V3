@@ -149,6 +149,25 @@
           "editCount": 1,
           "findings": [],
           "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\dashboard\\DashboardHeader.tsx": {
+          "editCount": 2,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\ponto\\acoesCardsPonto.ts": {
+          "editCount": 1,
+          "findings": []
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\premiacoes\\AuditoriaEventoDialog.tsx": {
+          "editCount": 1,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\esocial\\tabs.tsx": {
+          "editCount": 1,
+          "findings": [],
+          "cleanAcked": true
         }
       }
     }
