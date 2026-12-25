@@ -98,7 +98,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
             A maior permanência está em <span className="font-medium text-foreground/80">{maior?.label}</span>, com{' '}
             {maior?.amostra} {maior?.amostra === 1 ? 'candidato' : 'candidatos'} na etapa.
           </p>
-          <p className="mt-1 text-[9px] leading-snug text-muted-foreground/70">
+          <p className="mt-1 text-[9px] leading-snug text-muted-foreground">
             {tempos.reduce((soma, tempo) => soma + tempo.amostra, 0)} candidaturas em {comDias.length} etapas
             monitoradas.
           </p>

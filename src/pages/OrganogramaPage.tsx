@@ -186,7 +186,7 @@ export default function OrganogramaPage() {
             visibleColabs={visibleStats.totalColabs}
             emptyState={
               <div className="text-center py-10">
-                <SearchX className="h-8 w-8 mx-auto mb-2 text-muted-foreground/60" />
+                <SearchX className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">Nenhum resultado para "{search}"</p>
               </div>
             }

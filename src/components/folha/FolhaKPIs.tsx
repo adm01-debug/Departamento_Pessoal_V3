@@ -50,7 +50,7 @@ function FolhaKPI({
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Info className="h-3 w-3 text-muted-foreground/50" />
+                    <Info className="h-3 w-3 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-[200px] text-xs">{tooltip}</TooltipContent>
                 </Tooltip>

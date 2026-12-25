@@ -142,7 +142,7 @@ export function PagamentosLateral({
         className="flex shrink-0 flex-col rounded-[14px] border border-border bg-card/60 p-3"
       >
         <h3 className="text-[11px] font-semibold uppercase text-muted-foreground">Resumo Financeiro</h3>
-        <p className="mb-1 truncate text-[11px] leading-[15px] text-muted-foreground/80" title={periodoLabel}>
+        <p className="mb-1 truncate text-[11px] leading-[15px] text-muted-foreground" title={periodoLabel}>
           {periodoLabel}
         </p>
 
@@ -322,7 +322,7 @@ export function PagamentosLateral({
                       >
                         {evento.objeto ?? evento.descricao}
                       </span>
-                      {quando && <span className="shrink-0 text-[10.5px] text-muted-foreground/80">{quando}</span>}
+                      {quando && <span className="shrink-0 text-[10.5px] text-muted-foreground">{quando}</span>}
                     </span>
                   </span>
                 </motion.li>

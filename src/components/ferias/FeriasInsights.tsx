@@ -137,7 +137,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     Evidências e Justificativa IA
                   </span>
                 </div>
-                <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
+                <p className="text-[10px] text-muted-foreground leading-relaxed italic border-l-2 border-primary/20 pl-2">
                   {insight.justification}
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">

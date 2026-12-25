@@ -106,7 +106,7 @@ export function FolhaComposicao({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger>
-                <Info className="h-3.5 w-3.5 text-muted-foreground/50 ml-1" />
+                <Info className="h-3.5 w-3.5 text-muted-foreground ml-1" />
               </TooltipTrigger>
               <TooltipContent className="max-w-[250px] text-xs">
                 Detalhamento dos componentes que formam o total da folha de pagamento

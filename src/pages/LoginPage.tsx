@@ -441,7 +441,7 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="ti@promobrindes.com.br"
                                 required
-                                className="pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                                className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                               />
                             </div>
                           </div>
@@ -493,7 +493,7 @@ export default function LoginPage() {
                               placeholder="ti@promobrindes.com.br"
                               required
                               autoComplete="username"
-                              className="pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                           </div>
                         </div>
@@ -523,7 +523,7 @@ export default function LoginPage() {
                               placeholder="••••••••"
                               required
                               autoComplete="current-password"
-                              className="pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                             <button
                               type="button"
@@ -631,7 +631,7 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground/50"
+              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground"
             >
               <Shield className="h-3.5 w-3.5" />
               <span className="text-xs font-body">Protegido por criptografia ponta-a-ponta • LGPD Compliant</span>

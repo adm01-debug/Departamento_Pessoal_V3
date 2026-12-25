@@ -112,7 +112,7 @@ export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelinePro
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5 truncate font-body">{m.descricao}</p>
-                      <span className="text-[10px] text-muted-foreground/70 font-body">
+                      <span className="text-[10px] text-muted-foreground font-body">
                         {formattedDate}
                         {m.artigo_clt && ` · ${m.artigo_clt.replace('_', ' ').replace('art ', 'Art. ')}`}
                       </span>

@@ -917,7 +917,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -nU '(<(p|span|TableCell|td|label|Label|h[1-6])\b[^>]_|placeholder:)text-muted-foreground/[0-9]' src -g '_.tsx' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' -g '!**/**tests**/**' = 0 (hoje 76 trechos). rg -n 'text-muted-foreground/[0-9]' src/components/recrutamento/PipelineColumn.tsx src/components/admissoes/KanbanColumn.tsx = 0 (hoje 5). Em /recrutamento e /admissoes a 1366x768, o texto de coluna vazia mede 4,5:1 ou mais nos dois temas. Vitest de LoginPageAjustesVisuais passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E052
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E055 — Criar a paleta única de gráficos e tirar as cores que somem
 

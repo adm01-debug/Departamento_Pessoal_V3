@@ -349,21 +349,21 @@ export function RubricasDialog() {
                       {rubrica.incide_inss ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell className="text-center">
                       {rubrica.incide_fgts ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell className="text-center">
                       {rubrica.incide_irrf ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell className="text-right">

@@ -239,7 +239,7 @@ export default function EmpresaFormPage() {
                         <ShieldCheck
                           className={cn(
                             'h-5 w-5 transition-colors',
-                            watch('ativa') ? 'text-success' : 'text-muted-foreground/30'
+                            watch('ativa') ? 'text-success' : 'text-muted-foreground'
                           )}
                         />
                         <Switch

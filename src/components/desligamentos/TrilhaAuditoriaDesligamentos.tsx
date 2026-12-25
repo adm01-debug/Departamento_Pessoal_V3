@@ -535,7 +535,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   className="h-10 w-[102px] border-0 bg-transparent px-1 text-xs"
                   aria-label="Data inicial do período"
                 />
-                <span className="text-muted-foreground/60" aria-hidden>
+                <span className="text-muted-foreground" aria-hidden>
                   –
                 </span>
                 <DatePicker
@@ -1062,7 +1062,7 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
           {meta.transicao ? (
             <p className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[12px]">
               <span className="text-muted-foreground">{meta.de}</span>
-              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
+              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
               <span
                 className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-badge font-medium', meta.badge)}
               >

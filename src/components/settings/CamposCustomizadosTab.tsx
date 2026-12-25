@@ -300,7 +300,7 @@ export function CamposCustomizadosTab() {
                       {c.obrigatorio ? (
                         <CheckCircle className="h-4 w-4 text-success" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-muted-foreground/40" />
+                        <XCircle className="h-4 w-4 text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell>

@@ -1112,7 +1112,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                     <span className={cn('shrink-0 text-xs', st.className)}>{st.label}</span>
                                     <ChevronRight
                                       className={cn(
-                                        'h-4 w-4 shrink-0 text-muted-foreground/40 transition-transform',
+                                        'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
                                         aberto && 'rotate-90'
                                       )}
                                     />

@@ -102,7 +102,7 @@ export function TurmasDoDiaPopover({
                     </span>
                   </span>
                   <ArrowRight
-                    className="mt-1 h-3 w-3 shrink-0 text-muted-foreground/50 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="mt-1 h-3 w-3 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden
                   />
                 </button>

@@ -42,7 +42,7 @@ export function InfoTooltip({
               type="button"
               aria-label="Mais informações"
               className={cn(
-                'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center align-middle text-muted-foreground/60 outline-none transition-colors hover:text-muted-foreground focus-visible:text-foreground',
+                'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center align-middle text-muted-foreground outline-none transition-colors hover:text-muted-foreground focus-visible:text-foreground',
                 className
               )}
             >
