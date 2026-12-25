@@ -77,6 +77,7 @@ export default function FinanceiroBancarioPage() {
   const [processingRetorno, setProcessingRetorno] = useState(false);
   const [selectedFolha, setSelectedFolha] = useState('');
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
+  const [salvandoConfig, setSalvandoConfig] = useState(false);
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const loadData = useCallback(async () => {
@@ -128,6 +129,8 @@ export default function FinanceiroBancarioPage() {
       nome_empresa: formData.get('nome_empresa') as string,
     };
 
+    if (salvandoConfig) return;
+    setSalvandoConfig(true);
     try {
       await cnabService.saveConfig(empresaAtual!.id, newConfig);
       setConfig(newConfig);
@@ -135,6 +138,8 @@ export default function FinanceiroBancarioPage() {
       setConfigDialogOpen(false);
     } catch (error) {
       toast.error('Erro ao salvar configuração');
+    } finally {
+      setSalvandoConfig(false);
     }
   };
 
@@ -376,8 +381,13 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button type="submit" className="w-full">
-                        Salvar Configurações
+                      <Button
+                        type="submit"
+                        className="w-full"
+                        disabled={salvandoConfig}
+                        aria-busy={salvandoConfig || undefined}
+                      >
+                        {salvandoConfig ? 'Salvando…' : 'Salvar Configurações'}
                       </Button>
                     </DialogFooter>
                   </form>

@@ -212,9 +212,7 @@ export default function ImportacaoPage() {
                       <TableCell className="font-body text-xs">{row.cpf ? pii.cpf(row.cpf) : '—'}</TableCell>
                       <TableCell className="font-body text-xs">{row.cargo || '—'}</TableCell>
                       <TableCell className="font-body text-xs">{row.departamento || '—'}</TableCell>
-                      <TableCell className="font-body text-xs">
-                        {formatCurrency(row.salario_base)}
-                      </TableCell>
+                      <TableCell className="font-body text-xs">{formatCurrency(row.salario_base)}</TableCell>
                       <TableCell className="text-[10px] text-destructive font-body">{row.erros.join(', ')}</TableCell>
                     </TableRow>
                   ))}

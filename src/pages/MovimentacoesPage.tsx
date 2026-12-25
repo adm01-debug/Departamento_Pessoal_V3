@@ -783,9 +783,7 @@ export default function MovimentacoesPage() {
                         <TableCell className="py-2">{p.colaborador?.nome_completo || '—'}</TableCell>
                         <TableCell className="py-2">{p.cargo_anterior?.nome || '—'}</TableCell>
                         <TableCell className="font-medium py-2">{p.cargo_novo?.nome || '—'}</TableCell>
-                        <TableCell className="py-2">
-                          {formatCurrency(p.salario_novo)}
-                        </TableCell>
+                        <TableCell className="py-2">{formatCurrency(p.salario_novo)}</TableCell>
                         <TableCell className="py-2">{p.data_vigencia}</TableCell>
                         <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">

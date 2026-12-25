@@ -502,9 +502,7 @@ export default function PlanosSaudePage() {
                         <TableCell>
                           <Badge variant="outline">{p.tipo_plano || '—'}</Badge>
                         </TableCell>
-                        <TableCell>
-                          {formatCurrency(p.valor_mensal)}
-                        </TableCell>
+                        <TableCell>{formatCurrency(p.valor_mensal)}</TableCell>
                         <TableCell>
                           <Button
                             variant="ghost"
@@ -661,12 +659,8 @@ export default function PlanosSaudePage() {
                     <TableRow key={s.id}>
                       <TableCell className="font-medium">{s.seguradora || '—'}</TableCell>
                       <TableCell>{s.numero_apolice || s.apolice_numero || '—'}</TableCell>
-                      <TableCell>
-                        {formatCurrency(s.premio_mensal)}
-                      </TableCell>
-                      <TableCell>
-                        {formatCurrency(s.capital_segurado)}
-                      </TableCell>
+                      <TableCell>{formatCurrency(s.premio_mensal)}</TableCell>
+                      <TableCell>{formatCurrency(s.capital_segurado)}</TableCell>
                     </TableRow>
                   ))}
                   {seguros.length === 0 && (

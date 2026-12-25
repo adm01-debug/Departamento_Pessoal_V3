@@ -322,11 +322,7 @@ export default function PensoesPage() {
                       <TableCell>{r.cpf_beneficiario ? pii.cpf(r.cpf_beneficiario) : '-'}</TableCell>
                       <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
                       <TableCell>
-                        {r.percentual
-                          ? `${r.percentual}%`
-                          : r.valor_fixo
-                            ? formatCurrency(r.valor_fixo)
-                            : '-'}
+                        {r.percentual ? `${r.percentual}%` : r.valor_fixo ? formatCurrency(r.valor_fixo) : '-'}
                       </TableCell>
                       <TableCell>
                         <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativa' : 'Inativa'}</Badge>
