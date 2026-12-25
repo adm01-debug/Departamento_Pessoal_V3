@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -501,9 +502,7 @@ export default function PlanosSaudePage() {
                         <TableCell>
                           <Badge variant="outline">{p.tipo_plano || '—'}</Badge>
                         </TableCell>
-                        <TableCell>
-                          {p.valor_mensal ? `R$ ${Number(p.valor_mensal).toLocaleString('pt-BR')}` : '—'}
-                        </TableCell>
+                        <TableCell>{formatCurrency(p.valor_mensal)}</TableCell>
                         <TableCell>
                           <Button
                             variant="ghost"
@@ -660,12 +659,8 @@ export default function PlanosSaudePage() {
                     <TableRow key={s.id}>
                       <TableCell className="font-medium">{s.seguradora || '—'}</TableCell>
                       <TableCell>{s.numero_apolice || s.apolice_numero || '—'}</TableCell>
-                      <TableCell>
-                        {s.premio_mensal ? `R$ ${Number(s.premio_mensal).toLocaleString('pt-BR')}` : '—'}
-                      </TableCell>
-                      <TableCell>
-                        {s.capital_segurado ? `R$ ${Number(s.capital_segurado).toLocaleString('pt-BR')}` : '—'}
-                      </TableCell>
+                      <TableCell>{formatCurrency(s.premio_mensal)}</TableCell>
+                      <TableCell>{formatCurrency(s.capital_segurado)}</TableCell>
                     </TableRow>
                   ))}
                   {seguros.length === 0 && (

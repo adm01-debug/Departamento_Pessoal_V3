@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -221,7 +222,7 @@ export default function ConveniosPage() {
     },
   });
 
-  const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+  const fmt = (v: number | null) => (v ? formatCurrency(v) : '-');
 
   return (
     <>
