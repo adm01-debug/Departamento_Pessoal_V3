@@ -362,7 +362,7 @@ const AdminRegimentoInternoPage = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{dash?.total_colaboradores ?? 0}</div>
+            <div className="text-data">{dash?.total_colaboradores ?? 0}</div>
           </CardContent>
         </Card>
         <Card>
@@ -372,7 +372,7 @@ const AdminRegimentoInternoPage = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{dash?.assinados ?? 0}</div>
+            <div className="text-data">{dash?.assinados ?? 0}</div>
           </CardContent>
         </Card>
         <Card>
@@ -380,7 +380,7 @@ const AdminRegimentoInternoPage = () => {
             <CardTitle className="text-sm text-muted-foreground">Adesão</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            <div className="text-3xl font-bold">{dash?.adesao_pct ?? 0}%</div>
+            <div className="text-data">{dash?.adesao_pct ?? 0}%</div>
             <Button
               size="sm"
               variant="outline"
