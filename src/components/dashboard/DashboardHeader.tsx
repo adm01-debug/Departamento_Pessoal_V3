@@ -1,6 +1,6 @@
 import { Button, buttonVariants } from '@/components/ui/button';
 import { FlowHoverButton } from '@/components/ui/flow-hover-button';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
@@ -17,6 +17,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
 
+
           <h1 className="text-h1">{greeting}!</h1>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-body text-muted-foreground font-body">
@@ -25,6 +26,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             <span aria-label="Competência exibida" className="text-caption text-muted-foreground">
               Competência {format(new Date(), 'MM/yyyy')}
             </span>
+
 
           </p>
         </div>
@@ -41,7 +43,9 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             className={cn(
               buttonVariants({ variant: 'outline', size: 'sm' }),
 
+
               'gap-2 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-10 shadow-xs before:bg-primary hover:text-primary-foreground'
+
 
             )}
             icon={<RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />}
@@ -52,7 +56,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
           <Button
             variant="outline"
             size="sm"
-            className="h-9 rounded-xl px-4"
+            className="h-9 rounded-xl px-5"
             onClick={() => window.location.assign('/configuracoes')}
           >
             Configurações

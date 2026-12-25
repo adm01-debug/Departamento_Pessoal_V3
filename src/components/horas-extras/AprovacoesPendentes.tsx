@@ -196,7 +196,9 @@ function rotuloQuantidade(qtd: number): string {
  */
 const CLASSE_BOTAO_DETALHES =
 
+
   ' h-8  gap-[5px] rounded-[8px] border-border bg-muted/20 px-[6px] text-[11px] font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
+
 
 
 function CartaoPendente({
@@ -328,7 +330,9 @@ function CartaoPendente({
           disabled={decidindo !== null}
           onClick={() => decidir('aprovar', onAprovar)}
 
+
           className="gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-[11px] font-medium text-success hover:bg-success/15 hover:text-success"
+
 
         >
           {decidindo === 'aprovar' ? (
@@ -346,7 +350,9 @@ function CartaoPendente({
           disabled={decidindo !== null}
           onClick={() => decidir('rejeitar', onRejeitar)}
 
+
           className="gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-[11px] font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
+
 
         >
           {decidindo === 'rejeitar' ? (

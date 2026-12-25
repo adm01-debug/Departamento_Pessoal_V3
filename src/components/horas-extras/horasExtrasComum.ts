@@ -106,7 +106,9 @@ export function seloStatus(status: string | null | undefined): string {
  */
 export const CLASSE_CONTROLE_SECAO =
 
+
   'h-8 shrink-0 gap-[6px] rounded-[9px] border px-[11px] text-[11px] font-medium transition-colors';
+
 
 
 /**
@@ -181,7 +183,9 @@ export const MEDIDA_SELECT_PERIODO = 'sm:min-w-[138px]';
  */
 export const CLASSE_CONTROLE_FILTRO =
 
+
   'h-8 w-full justify-between gap-[10px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-left text-[11px] transition-colors hover:border-primary/40 hover:bg-secondary/70 sm:w-auto sm:grow [&>svg]:shrink-0';
+
 
 
 /**
@@ -213,10 +217,12 @@ export const MEDIDA_FILTRO_ORDEM = 'sm:min-w-[170px] sm:max-w-[240px]';
 /** Campo de BUSCA da barra de filtros — mesma régua e mesmo destaque acima. */
 export const CLASSE_CAMPO_BUSCA =
 
+
   'h-8 rounded-[10px] border-border bg-secondary/40 pl-[30px] text-[11px] transition-colors hover:border-primary/40 focus-visible:bg-background';
 
 /** Base do botão "Limpar" (largura vem do conteúdo; altura é a dos controles). */
 const CLASSE_LIMPAR_BASE = 'h-8 shrink-0 gap-[6px] rounded-[10px] px-[12px] text-[11px]';
+
 
 
 /** Com filtro ativo: lime da marca (cor de AÇÃO), translúcido, com borda. */
