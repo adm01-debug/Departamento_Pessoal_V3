@@ -276,16 +276,11 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
       </div>
 
       {diasInfo.total > 0 && (
-        <Card
-          className={cn(
-            'border-l-4',
-            diasInfo.inss > 0 ? 'border-l-warning bg-warning/5' : 'border-l-primary bg-primary/5'
-          )}
-        >
+        <Card className={cn(diasInfo.inss > 0 ? 'bg-warning/5' : 'bg-primary/5')}>
           <CardContent className="p-4">
             <div className="flex justify-between items-center">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-muted-foreground uppercase">Resumo de Pagamento</p>
+                <p className="text-overline text-muted-foreground">Resumo de Pagamento</p>
                 <p className="text-sm">
                   <span className="font-bold">{diasInfo.total} dias</span> de afastamento no total.
                 </p>
