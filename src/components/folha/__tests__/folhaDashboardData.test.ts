@@ -28,8 +28,8 @@ describe('folhaDashboardData', () => {
 
   it('omits zero-valued composition slices instead of presenting mock percentages', () => {
     expect(criarDadosComposicao({ totalProventos: 3_000, totalDescontos: 0, fgts: 240 })).toEqual([
-      { name: 'Proventos', value: 3_000, color: 'hsl(var(--primary))' },
-      { name: 'FGTS', value: 240, color: '#10b981' },
+      { name: 'Proventos', value: 3_000, color: 'hsl(var(--chart-1))' },
+      { name: 'FGTS', value: 240, color: 'hsl(var(--chart-2))' },
     ]);
   });
 });

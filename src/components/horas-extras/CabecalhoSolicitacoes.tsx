@@ -64,7 +64,7 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
                 `font-display` (Outfit, família de título desde a E046) + `font-medium` +
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
-            <h1 className="text-2xl font-display font-medium tracking-tight">Solicitações de Hora Extra</h1>
+            <h1 className="text-h1">Solicitações de Hora Extra</h1>
             <p className="mt-[2px] text-body leading-snug text-muted-foreground">
               Gerencie as solicitações de horas extras, aprove ou rejeite e acompanhe o histórico.
             </p>

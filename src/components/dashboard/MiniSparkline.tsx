@@ -15,7 +15,7 @@ interface MiniSparklineProps {
 
 export function MiniSparkline({
   data,
-  color = 'hsl(var(--primary))',
+  color = 'hsl(var(--chart-1))',
   width = 80,
   height = 28,
   className,
