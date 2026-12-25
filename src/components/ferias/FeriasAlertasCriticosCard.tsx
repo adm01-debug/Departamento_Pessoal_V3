@@ -86,7 +86,9 @@ export function FeriasAlertasCriticosCard() {
               >
                 <div
                   className={
-                    resumo.emDobra > 0 ? 'flex items-center gap-2 text-destructive' : 'flex items-center gap-2 text-muted-foreground'
+                    resumo.emDobra > 0
+                      ? 'flex items-center gap-2 text-destructive'
+                      : 'flex items-center gap-2 text-muted-foreground'
                   }
                 >
                   <AlertTriangle className="w-4 h-4" aria-hidden />

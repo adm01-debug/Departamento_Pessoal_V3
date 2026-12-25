@@ -93,7 +93,10 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex min-w-0 flex-col">
-                    <span className="block max-w-[160px] truncate text-body font-medium" title={s.colaborador?.nome_completo || undefined}>
+                    <span
+                      className="block max-w-[160px] truncate text-body font-medium"
+                      title={s.colaborador?.nome_completo || undefined}
+                    >
                       {s.colaborador?.nome_completo || '-'}
                     </span>
                     <span className="text-[10px] text-muted-foreground">{s.colaborador?.cargo || 'Colaborador'}</span>
