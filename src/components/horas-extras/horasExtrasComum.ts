@@ -105,7 +105,7 @@ export function seloStatus(status: string | null | undefined): string {
  * linha (o container é `flex-wrap`).
  */
 export const CLASSE_CONTROLE_SECAO =
-  'h-[30px] shrink-0 gap-[6px] rounded-[9px] border px-[11px] text-control font-medium transition-colors';
+  'h-8 shrink-0 gap-[6px] rounded-[9px] border px-[11px] text-control font-medium transition-colors';
 
 /**
  * Classe do BOTÃO SECUNDÁRIO de navegação — o "Ver todas (N)" / "Mostrar menos"
