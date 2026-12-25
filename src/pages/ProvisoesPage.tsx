@@ -210,7 +210,7 @@ export default function ProvisoesPage() {
                       <AlertCircle className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-warning-foreground">Inconsistências Detectadas</p>
+                      <p className="text-sm font-bold text-foreground">Inconsistências Detectadas</p>
                       <p className="text-xs text-muted-foreground">
                         {inconsistencias.length} colaboradores ativos estão sem salário base definido. As provisões para
                         estes colaboradores serão zero.
@@ -220,7 +220,7 @@ export default function ProvisoesPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-warning-foreground"
+                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-foreground"
                     onClick={() => (window.location.href = '/colaboradores')}
                   >
                     Corrigir
