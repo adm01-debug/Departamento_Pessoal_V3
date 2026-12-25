@@ -11,7 +11,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { GitCompareArrows, AlertCircle, MailWarning } from 'lucide-react';
 import { useReconciliacaoFolha, type SituacaoReconciliacao } from '@/hooks/ferias/useReconciliacaoFolha';
 
-const meta: Record<SituacaoReconciliacao, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline'; Icon: typeof AlertCircle }> = {
+const meta: Record<
+  SituacaoReconciliacao,
+  { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline'; Icon: typeof AlertCircle }
+> = {
   ok: { label: 'OK', variant: 'secondary', Icon: GitCompareArrows },
   divergente: { label: 'Divergente', variant: 'destructive', Icon: AlertCircle },
   pendente_envio: { label: 'Pendente envio à contabilidade', variant: 'outline', Icon: MailWarning },
@@ -45,12 +48,11 @@ export function FeriasReconciliacaoCard() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <m.Icon className="w-4 h-4" aria-hidden />
                       <Badge variant={m.variant}>{m.label}</Badge>
-                      <span className="text-sm font-medium truncate">
-                        {row.colaborador_nome ?? row.colaborador_id}
-                      </span>
+                      <span className="text-sm font-medium truncate">{row.colaborador_nome ?? row.colaborador_id}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Competência {new Date(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
+                      Competência{' '}
+                      {new Date(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
                       {' · '}
                       {row.rubricas_geradas}/{row.rubricas_esperadas} rubricas
                       {' · '}

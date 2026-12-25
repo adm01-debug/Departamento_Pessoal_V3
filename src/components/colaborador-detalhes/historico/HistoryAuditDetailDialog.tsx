@@ -51,7 +51,7 @@ export function HistoryAuditDetailDialog({ open, onOpenChange, event }: HistoryA
             {detail.alteracoes.map(({ campo, de, para }) => (
               <div
                 key={campo}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-border/10 bg-muted/30 p-2 text-xs"
+                className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/30 p-2 text-xs"
               >
                 <span className="flex items-center gap-1 font-medium text-primary">
                   <Tag className="h-3 w-3" /> {campo.replace(/_/g, ' ')}:

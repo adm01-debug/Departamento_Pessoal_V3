@@ -38,15 +38,31 @@ export function PcsGradesTab({ planoId }: { planoId: string | null }) {
 
   return (
     <div className="space-y-4">
-      <Card className="border-border/30 rounded-2xl bg-card/50">
+      <Card className="rounded-2xl bg-card/50">
         <CardContent className="flex flex-col gap-3 p-4 md:flex-row md:items-end">
           <div className="space-y-1.5">
             <Label htmlFor="pcs-grades-n">Número de grades</Label>
-            <Input id="pcs-grades-n" type="number" min={2} max={30} value={numGrades} onChange={(e) => setNumGrades(e.target.value)} className="md:w-40" />
+            <Input
+              id="pcs-grades-n"
+              type="number"
+              min={2}
+              max={30}
+              value={numGrades}
+              onChange={(e) => setNumGrades(e.target.value)}
+              className="md:w-40"
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="pcs-grades-base">Salário do menor cargo (opcional)</Label>
-            <Input id="pcs-grades-base" type="number" min={0} value={salarioBase} onChange={(e) => setSalarioBase(e.target.value)} placeholder="Deriva da folha atual" className="md:w-64" />
+            <Input
+              id="pcs-grades-base"
+              type="number"
+              min={0}
+              value={salarioBase}
+              onChange={(e) => setSalarioBase(e.target.value)}
+              placeholder="Deriva da folha atual"
+              className="md:w-64"
+            />
           </div>
           <Button onClick={executar} disabled={gerar.isPending}>
             <LayoutGrid className="mr-2 h-4 w-4" />
@@ -59,9 +75,11 @@ export function PcsGradesTab({ planoId }: { planoId: string | null }) {
       </Card>
 
       {isLoading ? (
-        <div className="flex justify-center p-8"><Spinner size="lg" /></div>
+        <div className="flex justify-center p-8">
+          <Spinner size="lg" />
+        </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border/30">
+        <div className="overflow-hidden rounded-2xl border border-border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -79,7 +97,7 @@ export function PcsGradesTab({ planoId }: { planoId: string | null }) {
               {mercado.map((g) => {
                 const aderencia = parseAderencia(g.aderencia);
                 return (
-                  <TableRow key={g.grade_id} className="border-b border-border/10 last:border-0">
+                  <TableRow key={g.grade_id} className="border-b border-border last:border-0">
                     <TableCell className="py-3 pl-6 text-sm font-bold">{g.grade_nome}</TableCell>
                     <TableCell className="font-mono text-[11px]">
                       {Number(g.pontos_min).toLocaleString('pt-BR')} – {Number(g.pontos_max).toLocaleString('pt-BR')}

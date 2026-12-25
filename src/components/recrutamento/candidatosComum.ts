@@ -133,10 +133,10 @@ const PILL_FINAL: Record<'reprovados' | 'arquivados' | 'contratados', string> = 
   reprovados:
     'border-[hsl(var(--destructive-vivid)/0.40)] bg-[hsl(var(--destructive-vivid)/0.10)]' +
     ' text-[hsl(var(--destructive-vivid))]',
-  arquivados: 'border-border/70 bg-muted/40 text-muted-foreground',
+  arquivados: 'border-border bg-muted/40 text-muted-foreground',
   contratados: 'border-success/35 bg-success/10 text-success',
 };
-const PILL_NEUTRA = 'border-border/70 bg-muted/30 text-muted-foreground';
+const PILL_NEUTRA = 'border-border bg-muted/30 text-muted-foreground';
 
 export function badgeEtapa(cand: CandidaturaComRelacoes): BadgeEtapa {
   const situacao = situacaoDaCandidatura(cand);
@@ -166,7 +166,7 @@ const ORIGEM_ESTILO: Record<string, string> = {
   website: 'border-[hsl(var(--aqua)/0.32)] bg-[hsl(var(--aqua)/0.10)] text-[hsl(var(--aqua))]',
   indicacao: 'border-success/30 bg-success/10 text-success',
 };
-const ORIGEM_NEUTRA = 'border-border/70 bg-muted/30 text-muted-foreground';
+const ORIGEM_NEUTRA = 'border-border bg-muted/30 text-muted-foreground';
 
 /** Classe do badge de origem — determinística pelo texto real. */
 export function estiloOrigem(origem: string | null | undefined): string {

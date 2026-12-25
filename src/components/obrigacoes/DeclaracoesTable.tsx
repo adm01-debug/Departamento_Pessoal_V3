@@ -24,7 +24,7 @@ interface DctfTableProps {
 
 export function DctfTable({ data }: DctfTableProps) {
   return (
-    <Card className="rounded-2xl border-border/30 overflow-hidden">
+    <Card className="rounded-2xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">
@@ -80,7 +80,7 @@ interface SefipTableProps {
 
 export function SefipTable({ data }: SefipTableProps) {
   return (
-    <Card className="rounded-2xl border-border/30 overflow-hidden">
+    <Card className="rounded-2xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">
@@ -112,7 +112,7 @@ export function SefipTable({ data }: SefipTableProps) {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="rounded-lg text-xs h-7"
+                      className="rounded-lg text-xs "
                       onClick={() => baixarSefip(s.competencia, s.conteudo ?? '')}
                     >
                       <Download className="h-3 w-3 mr-1" />
