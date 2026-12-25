@@ -95,6 +95,11 @@ export default function PontoPage() {
   // "Ver todas"): os ids vêm de `ACOES_CARDS_PONTO` e as três ações levam à
   // aba de gestão, onde está a tabela completa.
   const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
+  // E092: cada pendencia leva a aba que de fato a trata.
+  const irParaPendencia = useCallback((destino: 'ajustes' | 'registros') => {
+    setAbaAtiva(destino);
+    setAbaPrincipal('gestao');
+  }, []);
   const [abaAtiva, setAbaAtiva] = useState('overview');
 
   const qPontoCfg = useQuery({
@@ -653,7 +658,7 @@ export default function PontoPage() {
                   jornadasAbertas={resumoEquipe.emJornada}
                   ajustesPendentes={ajustesPendentes}
                   colaboradoresSemRegistro={resumoEquipe.semBatida}
-                  onRevisar={irParaGestao}
+                  onRevisar={irParaPendencia}
                 />
                 <PontoFechamentoCard
                   inicio={periodoCompetencia.inicio}
@@ -756,12 +761,12 @@ export default function PontoPage() {
                   <PontoGeofencingPainel empresaId={empresaAtual?.id} />
                 </TabsContent>
 
-                <TabsContent value="registros" className="space-y-4">
-                  <PontoAdjustmentRequests />
+                <TabsContent value="registros" className="space-y-6">
+                  <GestaoRegistrosPonto />
                 </TabsContent>
 
-                <TabsContent value="ajustes" className="space-y-6">
-                  <GestaoRegistrosPonto />
+                <TabsContent value="ajustes" className="space-y-4">
+                  <PontoAdjustmentRequests />
                 </TabsContent>
 
                 <TabsContent value="auditoria">
