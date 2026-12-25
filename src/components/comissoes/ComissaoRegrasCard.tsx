@@ -16,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { safeErrorMessage } from '@/utils/safeError';
 import { todayLocalISO } from '@/utils/dateLocal';
-import { useComissaoPorColaborador } from './ComissaoPorColaboradorCard';
+import { useComissaoPorColaborador } from './useComissaoPorColaborador';
 import { chaveComissao, formatarData, formatarTaxa, type ComissaoRegra } from './tipos';
 
 export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
@@ -46,7 +46,7 @@ export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
     queryFn: async () => {
       const { data, error } = await supabase.rpc('comissao_regras_listar', { _empresa_id: empresaId! });
       if (error) throw error;
-      return (data || []) as ComissaoRegra[];
+      return (data || []) as unknown as ComissaoRegra[];
     },
     enabled: !!empresaId,
   });

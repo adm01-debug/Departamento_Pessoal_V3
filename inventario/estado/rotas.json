@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 125,
-    "telas": 118,
-    "itens_de_menu": 98,
+    "urls": 126,
+    "telas": 119,
+    "itens_de_menu": 99,
     "urls_admin": 25,
     "urls_publicas": 10,
-    "hooks_distintos": 211,
+    "hooks_distintos": 212,
     "problemas": 0
   },
   "urls": [
@@ -402,6 +402,15 @@
       "caminho": "/colaboradores/novo",
       "componente": "ColaboradorFormPage",
       "arquivo": "src/pages/ColaboradorFormPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/comissoes",
+      "componente": "ComissoesPage",
+      "arquivo": "src/pages/ComissoesPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -1318,6 +1327,12 @@
     },
     {
       "grupo": "Remuneração",
+      "rotulo": "Comissões",
+      "caminho": "/comissoes",
+      "so_admin": true
+    },
+    {
+      "grupo": "Remuneração",
       "rotulo": "Descontos & Consignados",
       "caminho": "/descontos"
     },
@@ -1732,8 +1747,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -1902,8 +1916,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2001,8 +2014,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2210,8 +2222,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2329,8 +2340,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2678,7 +2688,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -2745,8 +2754,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
@@ -3004,8 +3011,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3119,8 +3125,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3250,7 +3255,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -3314,8 +3318,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "canal_etica",
         "catalogo_cursos",
         "certificados_digitais",
@@ -3521,8 +3523,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3621,8 +3622,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3763,7 +3763,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -4031,8 +4030,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4163,7 +4161,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -4431,8 +4428,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4533,7 +4529,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -4586,8 +4581,6 @@
         "beneficios",
         "beneficios_colaborador",
         "beneficios_colaboradores",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "canal_etica",
         "catalogo_cursos",
         "ciclos_avaliacao",
@@ -4789,8 +4782,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4913,7 +4905,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -5203,7 +5194,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -5535,7 +5525,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -6136,7 +6125,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -6398,8 +6386,6 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "empresas",
         "log_envio_relatorios",
         "relatorios_agendados",
@@ -6518,7 +6504,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -6709,6 +6694,113 @@
       "imports_quebrados": []
     },
     {
+      "arquivo": "src/pages/ComissoesPage.tsx",
+      "componente": "ComissoesPage",
+      "urls": [
+        "/comissoes"
+      ],
+      "menu": [
+        {
+          "grupo": "Remuneração",
+          "rotulo": "Comissões"
+        }
+      ],
+      "arquivos_lidos": 33,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useComissaoPorColaborador",
+          "arquivo": "src/components/comissoes/ComissaoPorColaboradorCard.tsx"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "arquivar_comissao_regra",
+        "autorizar_comissao_percentual",
+        "comissao_pode_ajustar",
+        "comissao_por_colaborador",
+        "comissao_regras_listar",
+        "encerrar_comissao_regra",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "salvar_comissao_percentual",
+        "salvar_comissao_regra",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "cargos",
+        "comissao_percentual_autorizados",
+        "comissao_percentual_historico",
+        "empresas",
+        "parametros_sistema",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "arquivo": "src/pages/ComunicacaoInternaPage.tsx",
       "componente": "ComunicacaoInternaPage",
       "urls": [
@@ -6806,7 +6898,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -7007,7 +7098,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 202,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7113,7 +7204,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -7171,7 +7261,6 @@
         "admissao_tokens",
         "admissoes",
         "afastamentos",
-        "ajustes_ponto",
         "anotacoes_colaborador",
         "asos",
         "auditoria",
@@ -7179,11 +7268,8 @@
         "banco_horas_config",
         "batidas_ponto",
         "beneficiarios_plano",
-        "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "blocked_ips",
         "campos_customizados",
         "canal_etica",
@@ -7195,7 +7281,6 @@
         "cnab_configuracoes",
         "cnab_itens",
         "cnab_remessas",
-        "colaborador_beneficios",
         "colaboradores",
         "comissao_percentual_autorizados",
         "comissao_percentual_historico",
@@ -7219,22 +7304,16 @@
         "dependentes_beneficios",
         "despesas",
         "despesas_aprovacoes_log",
-        "documento_templates",
         "documentos",
-        "documentos_admissao",
         "documentos_afastamento",
-        "documentos_assinatura",
-        "documentos_colaborador",
         "documentos_pessoais_arquivos",
         "empresas",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
         "esocial_eventos",
-        "esocial_lotes",
         "esocial_transmissao_logs",
         "etnias",
-        "eventos_variaveis",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -7260,12 +7339,10 @@
         "jornadas",
         "jornadas_horarios",
         "lancamentos_contabeis",
-        "lancamentos_folha",
         "lgpd_consentimentos",
         "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
-        "log_envio_relatorios",
         "logs_integracoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -7298,10 +7375,6 @@
         "provisoes_mensais",
         "recargas_vale",
         "registros_ponto",
-        "relatorios_agendados",
-        "rubricas_folha",
-        "saved_filters",
-        "seguros_colaboradores",
         "solicitacoes_hora_extra",
         "sst_cat",
         "sst_exposicao_riscos",
@@ -7322,23 +7395,7 @@
         "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
-        "vw_alertas_compensacao",
-        "vw_alertas_rh",
-        "vw_banco_horas_saldo",
-        "vw_batidas_dia",
-        "vw_batidas_resumo",
-        "vw_cadastro_incompleto",
-        "vw_colaboradores_completo",
-        "vw_dashboard_time",
-        "vw_faltas_mensal",
         "vw_feedbacks_360_versao",
-        "vw_ferias_resumo",
-        "vw_folha_ponto_mensal",
-        "vw_kpi_absenteismo",
-        "vw_kpi_beneficios_custo",
-        "vw_kpi_ponto_resumo",
-        "vw_kpi_turnover",
-        "vw_saldo_compensacao_mensal",
         "webhook_logs",
         "webhooks_config",
         "webhooks_logs",
@@ -7435,7 +7492,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -7836,7 +7892,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -8037,7 +8092,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8062,6 +8117,10 @@
         {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useIdempotencyKey",
+          "arquivo": "src/hooks/useIdempotencyKey.ts"
         },
         {
           "nome": "useOnMount",
@@ -8123,7 +8182,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -8446,8 +8504,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -8594,8 +8651,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -8613,8 +8669,6 @@
         "batidas_ponto",
         "beneficiarios_plano",
         "beneficiarios_seguro",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "colaborador_beneficios",
         "config_afastamentos",
         "desligamentos",
@@ -8826,7 +8880,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -9124,8 +9177,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -9249,7 +9301,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -9530,7 +9581,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -9754,7 +9804,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -10027,7 +10076,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -10314,7 +10362,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -10593,7 +10640,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado"
       ],
       "rpcs": [
@@ -10725,7 +10771,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -11013,7 +11058,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -11281,8 +11325,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -11456,7 +11499,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -11743,7 +11785,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -11954,8 +11995,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12093,7 +12133,6 @@
         "processar-ponto-offline",
         "rateLimit",
         "reabrir-folha",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -12396,8 +12435,7 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "reabrir-folha",
-        "sincronizar-bitrix"
+        "reabrir-folha"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12525,8 +12563,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12630,8 +12667,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12753,7 +12789,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -13036,8 +13071,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13143,8 +13177,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13241,8 +13274,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13271,7 +13303,7 @@
           "rotulo": "Integrações"
         }
       ],
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13351,7 +13383,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "whatsapp-config",
         "whatsapp-send",
         "zapp-sync-identidades"
@@ -13370,62 +13401,15 @@
         "whatsapp_config_publica"
       ],
       "tabelas": [
-        "ajustes_ponto",
-        "beneficiarios_plano",
-        "beneficiarios_seguro",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "cnab_configuracoes",
         "cnab_remessas",
-        "colaborador_beneficios",
-        "config_afastamentos",
-        "documento_templates",
-        "documentos_admissao",
-        "documentos_afastamento",
-        "documentos_assinatura",
-        "documentos_colaborador",
         "empresas",
-        "esocial_lotes",
-        "eventos_variaveis",
-        "ferias_solicitacoes",
-        "historico_cargo",
-        "historico_ferias",
-        "lancamentos_folha",
-        "linhas_transporte",
-        "log_envio_relatorios",
-        "notificacoes_admissao",
-        "onboarding_colaborador",
-        "onboarding_tarefas",
-        "onboarding_template_tarefas",
-        "onboarding_templates",
-        "periodos_ponto",
         "ponto_rep_dispositivos",
         "ponto_rep_funcionarios",
         "ponto_rep_justificativas",
         "ponto_rep_lotes",
-        "relatorios_agendados",
-        "rubricas_folha",
-        "saved_filters",
-        "seguros_colaboradores",
-        "treinamento_participantes",
         "v_colaboradores_pii_projetada",
         "versao_banco",
-        "vw_alertas_compensacao",
-        "vw_alertas_rh",
-        "vw_banco_horas_saldo",
-        "vw_batidas_dia",
-        "vw_batidas_resumo",
-        "vw_cadastro_incompleto",
-        "vw_colaboradores_completo",
-        "vw_dashboard_time",
-        "vw_faltas_mensal",
-        "vw_ferias_resumo",
-        "vw_folha_ponto_mensal",
-        "vw_kpi_absenteismo",
-        "vw_kpi_beneficios_custo",
-        "vw_kpi_ponto_resumo",
-        "vw_kpi_turnover",
-        "vw_saldo_compensacao_mensal",
         "webhooks_config",
         "webhooks_logs",
         "whatsapp_config",
@@ -13526,7 +13510,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -13677,7 +13660,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -14044,7 +14026,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -14317,8 +14298,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -14459,7 +14439,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -14748,7 +14727,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -15073,8 +15051,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15192,7 +15169,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -15490,8 +15466,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15591,8 +15566,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15684,8 +15658,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15807,7 +15780,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -16074,7 +16046,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "webpush-key"
       ],
       "rpcs": [
@@ -16195,7 +16166,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -16483,8 +16453,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -16612,7 +16581,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -16675,8 +16643,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
@@ -17023,7 +16989,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -17319,7 +17284,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -17565,7 +17529,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -17861,7 +17824,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -18134,7 +18096,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -18381,7 +18342,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -18678,8 +18638,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -18805,7 +18764,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -19069,8 +19027,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19198,7 +19155,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -19261,8 +19217,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
@@ -19520,7 +19474,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -19813,8 +19766,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19941,7 +19893,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -20236,7 +20187,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -20545,7 +20495,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -20814,8 +20763,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -20930,7 +20878,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -21232,8 +21179,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -21354,7 +21300,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -21695,6 +21640,7 @@
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
@@ -21795,6 +21741,7 @@
         "src/pages/CentrosCustoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
@@ -21970,6 +21917,12 @@
       "arquivo": "src/hooks/useColetoresPonto.ts",
       "telas": [
         "src/pages/IntegracoesPage.tsx"
+      ]
+    },
+    "useComissaoPorColaborador": {
+      "arquivo": "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+      "telas": [
+        "src/pages/ComissoesPage.tsx"
       ]
     },
     "useConcluirTarefa": {
@@ -22315,6 +22268,7 @@
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
@@ -22650,6 +22604,7 @@
         "src/pages/CentrosCustoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
@@ -22749,6 +22704,7 @@
     "useIdempotencyKey": {
       "arquivo": "src/hooks/useIdempotencyKey.ts",
       "telas": [
+        "src/pages/ConveniosPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx"
       ]
     },
@@ -22964,6 +22920,7 @@
         "src/pages/CentrosCustoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
@@ -23076,6 +23033,7 @@
         "src/pages/CentrosCustoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
@@ -23530,6 +23488,7 @@
         "src/pages/CentrosCustoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",

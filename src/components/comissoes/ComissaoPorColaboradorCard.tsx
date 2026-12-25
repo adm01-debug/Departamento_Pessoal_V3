@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -8,19 +6,8 @@ import { Spinner } from '@/components/ui/spinner';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SyncErrorState } from '@/components/ui/sync-error-state';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { chaveComissao, formatarTaxa, ORIGEM_LABEL, type ComissaoColaborador } from './tipos';
-
-export function useComissaoPorColaborador(empresaId?: string) {
-  return useQuery({
-    queryKey: chaveComissao('por-colaborador', empresaId),
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc('comissao_por_colaborador', { _empresa_id: empresaId! });
-      if (error) throw error;
-      return (data || []) as ComissaoColaborador[];
-    },
-    enabled: !!empresaId,
-  });
-}
+import { formatarTaxa, ORIGEM_LABEL } from './tipos';
+import { useComissaoPorColaborador } from './useComissaoPorColaborador';
 
 export function ComissaoPorColaboradorCard({ empresaId }: { empresaId?: string }) {
   const [busca, setBusca] = useState('');
