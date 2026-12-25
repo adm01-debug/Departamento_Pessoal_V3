@@ -80,7 +80,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
         aria-label={`${coluna.label} — ${coluna.descricao}`}
         style={estilo}
         className={cn(
-          'kanban-column-visual relative w-full rounded-xl border border-border/30 bg-card shadow-elevated transition-colors',
+          'kanban-column-visual relative w-full rounded-xl border border-border bg-card shadow-elevated transition-colors',
           emEntrada && 'kanban-em-entrada',
           concluida && 'kanban-coluna-concluida',
           isOver && 'ring-1 ring-primary/25'
@@ -98,7 +98,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
 
         {/* CONTEÚDO — o `h-full` acompanha a coluna que cresce (nada é esticado). */}
         <div className="relative z-10 flex h-full flex-col">
-          <header className="kb-header shrink-0 border-b border-border/25 px-3 pb-2.5 pt-3">
+          <header className="kb-header shrink-0 border-b border-border px-3 pb-2.5 pt-3">
             <div className="flex items-start gap-2">
               <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', tom.chip)}>
                 <Icone className="h-3.5 w-3.5" />
@@ -131,19 +131,19 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
               <DraggableCard key={it.id} item={it} cardIndex={i} acoes={acoes} />
             ))}
             {items.length === 0 && (
-              <div className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground/60">
+              <div className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-[10.5px] text-muted-foreground/60">
                 Solte aqui
               </div>
             )}
           </div>
 
           {/* RODAPÉ — "+ Adicionar candidato" full-width, por último. */}
-          <footer className="kb-footer shrink-0 border-t border-border/40 p-2.5">
+          <footer className="kb-footer shrink-0 border-t border-border p-2.5">
             <Button
               variant="ghost"
               size="sm"
               onClick={onAdicionar}
-              className="h-8 w-full justify-center gap-1.5 rounded-lg border border-dashed border-border/60 text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
+              className="h-8 w-full justify-center gap-1.5 rounded-lg border border-dashed border-border text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
               Adicionar candidato

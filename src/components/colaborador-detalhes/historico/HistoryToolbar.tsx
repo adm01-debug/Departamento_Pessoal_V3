@@ -66,13 +66,13 @@ export function HistoryToolbar({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Buscar no histórico..."
-            className="h-9 w-full rounded-lg pl-8 text-sm sm:w-52"
+            className="w-full rounded-lg pl-8 text-sm sm:w-52"
           />
         </div>
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9 gap-1.5 rounded-lg">
+            <Button variant="outline" size="sm" className="gap-1.5 rounded-lg">
               <ListFilter className="h-3.5 w-3.5" /> Filtrar eventos
               {filtersActive && (
                 <Badge variant="secondary" size="sm" className="ml-0.5 rounded-full px-1.5">
@@ -103,7 +103,7 @@ export function HistoryToolbar({
         </Popover>
 
         <Select value={selectedYear} onValueChange={onYearChange}>
-          <SelectTrigger className="h-9 w-[140px] rounded-lg text-sm" id={idCampo1}>
+          <SelectTrigger className="w-[140px] rounded-lg text-sm" id={idCampo1}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -117,7 +117,7 @@ export function HistoryToolbar({
         </Select>
 
         <Select value={sortDir} onValueChange={(v) => onSortChange(v as 'desc' | 'asc')}>
-          <SelectTrigger className="h-9 w-[190px] rounded-lg text-sm">
+          <SelectTrigger className="w-[190px] rounded-lg text-sm">
             {sortDir === 'desc' ? (
               <ArrowDownAZ className="h-3.5 w-3.5 shrink-0" />
             ) : (
@@ -133,12 +133,7 @@ export function HistoryToolbar({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="h-9 w-9 rounded-lg shrink-0"
-              aria-label="Registrar alteração"
-            >
+            <Button variant="outline" size="icon" className="w-9 rounded-lg shrink-0" aria-label="Registrar alteração">
               <Plus className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
