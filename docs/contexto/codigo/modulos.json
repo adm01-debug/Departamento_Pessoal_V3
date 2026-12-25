@@ -848,7 +848,7 @@
    "modulo": "components/afastamentos",
    "arquivos": 6,
    "testes": 1,
-   "linhas": 1392,
+   "linhas": 1383,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10490,7 +10490,7 @@
    "modulo": "pages",
    "arquivos": 124,
    "testes": 0,
-   "linhas": 55153,
+   "linhas": 55157,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

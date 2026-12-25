@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `673df48bc81016e02e5958548c04ded35f1aaefd` (2026-12-24T22:29:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4177b74996660128a79e31df9ecdaee7bc1d4c75` (2026-12-25T02:30:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5514 |
 | arquivos_codigo | 3085 |
-| linhas_codigo | 592630 |
+| linhas_codigo | 592625 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `673df48b`
+- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `4177b749`
 - comunidades maiores: cn (659), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), @tanstack/react-query (491), card.tsx (440), App.tsx (389), ref_node_fs (382), vitest (378), useEmpresas (374), contract.ts (330), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -450,10 +450,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (8)
 - src/schemas/tableColumns.ts (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
+- docs/auditoria-design/PLANO-150.md (7)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
 - .github/workflows/post-deploy-smoke.yml (6)
-- docs/auditoria-design/PLANO-150.md (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-25 `4177b74` fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)
 - 2026-12-24 `673df48` fix(design): E093 — Banco de Horas com um \u00fanico prim\u00e1rio e tabela leg\u00edvel (#2009)
 - 2026-12-25 `9b2a547` chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)
 - 2026-12-24 `0cd75b7` fix(zapp-sync): le status e data_desligamento do colaborador (#1991)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `75df8bd` chore: reúne a auditoria de design completa em um só documento (#1867)
 - 2026-12-23 `493c050` chore: atualiza o grafo do Graphify [auto] (#1862)
 - 2026-12-23 `7f7b80b` chore: auditoria de design e plano de 150 etapas de refinamento (#1861)
-- 2026-12-22 `8060320` docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

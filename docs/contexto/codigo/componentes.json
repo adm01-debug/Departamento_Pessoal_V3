@@ -523,7 +523,7 @@
     "AfastamentoForm"
    ],
    "export_default": null,
-   "linhas": 447,
+   "linhas": 442,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useAfastamentos",
@@ -555,7 +555,7 @@
     "AfastamentoTable"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 241,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useAfastamentos"
@@ -10610,7 +10610,7 @@
     "AfastamentosPage"
    ],
    "export_default": "AfastamentosPage",
-   "linhas": 519,
+   "linhas": 523,
    "dominio": "pages",
    "hooks_locais": [
     "useAfastamentos",

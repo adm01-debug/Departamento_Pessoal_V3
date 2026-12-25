@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "673df48bc81016e02e5958548c04ded35f1aaefd",
+  "commit": "4177b74996660128a79e31df9ecdaee7bc1d4c75",
   "branch": "main",
-  "data_commit": "2026-12-24T22:29:26-03:00",
+  "data_commit": "2026-12-25T02:30:59Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4177b74",
+    "data": "2026-12-25",
+    "assunto": "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)"
+   },
    {
     "sha": "673df48",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "235a302",
     "data": "2026-12-22",
     "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)"
-   },
-   {
-    "sha": "49c5d75",
-    "data": "2026-12-21",
-    "assunto": "docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)"
    }
   ],
-  "arquivos_mudados_7d": 268,
+  "arquivos_mudados_7d": 272,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -242,6 +242,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 7
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5514,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 592630,
+  "linhas_codigo": 592625,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1335,
-   "linhas": 256784
+   "linhas": 256775
   },
   "src/constants": {
    "arquivos": 11,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65670
+   "linhas": 65674
   },
   "src/providers": {
    "arquivos": 6,
