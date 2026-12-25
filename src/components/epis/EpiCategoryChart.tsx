@@ -45,7 +45,7 @@ export function EpiCategoryChart({ epis }: CategoryChartProps) {
     .filter((c) => c.count > 0);
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl">
+    <Card className="border shadow-elevated rounded-2xl">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-display">Cobertura por Categoria</CardTitle>
       </CardHeader>
@@ -89,7 +89,7 @@ export function EpiCategoryChart({ epis }: CategoryChartProps) {
             )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-border/20">
+          <div className="mt-4 pt-3 border-t border-border">
             <p className="text-[10px] text-muted-foreground font-body">
               {distribution.length} de {categories.length} categorias com EPIs cadastrados
             </p>

@@ -276,7 +276,7 @@ export default function FeriasPage() {
                     Calcular
                   </Button>
                   {calcResult && (
-                    <Card className="border border-border/30 rounded-xl">
+                    <Card className="border rounded-xl">
                       <CardContent className="p-4 space-y-2 text-sm font-body">
                         {calcResult.ferias_brutas != null && (
                           <div className="flex justify-between">
@@ -309,7 +309,7 @@ export default function FeriasPage() {
                           </div>
                         )}
                         {calcResult.liquido != null && (
-                          <div className="border-t border-border/30 pt-2 flex justify-between text-base font-bold">
+                          <div className="border-t border-border pt-2 flex justify-between text-base font-bold">
                             <span>Líquido:</span>
                             <span className="text-primary">{fmt(calcResult.liquido)}</span>
                           </div>

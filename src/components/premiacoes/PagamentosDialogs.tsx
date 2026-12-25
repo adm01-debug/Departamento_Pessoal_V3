@@ -192,7 +192,7 @@ export function PagamentosDialogs({
         </motion.div>
         <motion.div variants={cascadeItemVariants}>
           <div className="grid gap-4 py-4">
-            <div className="space-y-2 rounded-2xl border border-border/10 bg-muted/30 p-4">
+            <div className="space-y-2 rounded-2xl border border-border bg-muted/30 p-4">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Colaborador:</span>
                 <span className="font-medium">{conciliacao?.colaborador?.nome_completo}</span>
@@ -214,7 +214,7 @@ export function PagamentosDialogs({
                   id="valor-folha"
                   type="number"
                   step="0.01"
-                  className="w-full rounded-xl border border-border/50 bg-background py-2 pl-8 pr-4 text-sm focus:ring-2 focus:ring-primary/20 focus-visible:outline-hidden"
+                  className="w-full rounded-xl border border-border bg-background py-2 pl-8 pr-4 text-sm focus:ring-2 focus:ring-primary/20 focus-visible:outline-hidden"
                   placeholder="0,00"
                   value={valorFolha}
                   onChange={(e) => setValorFolha(e.target.value)}
@@ -274,7 +274,7 @@ export function PagamentosDialogs({
         </motion.div>
         <motion.div variants={cascadeItemVariants}>
           <div className="grid gap-3 py-3 text-xs">
-            <dl className="grid grid-cols-2 gap-2 rounded-2xl border border-border/20 bg-muted/20 p-4">
+            <dl className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-muted/20 p-4">
               <dt className="text-muted-foreground">Valor calculado</dt>
               <dd className="text-numeric text-right">{formatCurrency(Number(detalhes?.valor_calculado ?? 0))}</dd>
               <dt className="text-muted-foreground">Valor aprovado</dt>
@@ -315,7 +315,7 @@ export function PagamentosDialogs({
                 <ol className="space-y-2">
                   {(detalhes.historico_mudancas as { status?: string; comentario?: string; data?: string }[]).map(
                     (item, i) => (
-                      <li key={i} className="rounded-xl border border-border/20 p-2.5">
+                      <li key={i} className="rounded-xl border border-border p-2.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium">{rotuloStatusPagamento(item.status)}</span>
                           <span className="text-[10px] text-muted-foreground">{formatDateTime(item.data)}</span>

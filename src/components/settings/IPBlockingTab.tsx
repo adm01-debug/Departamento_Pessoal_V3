@@ -118,7 +118,7 @@ export function IPBlockingTab() {
             gradient: 'from-muted-foreground to-muted-foreground/70',
           },
         ].map(({ label, value, icon: Icon, gradient }) => (
-          <Card key={label} className="border-border/30 rounded-2xl overflow-hidden">
+          <Card key={label} className="rounded-2xl overflow-hidden">
             <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
             <CardContent className="p-3 flex items-center gap-3">
               <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
@@ -133,7 +133,7 @@ export function IPBlockingTab() {
         ))}
       </div>
 
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-destructive to-warning" />
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="font-display">IPs Bloqueados</CardTitle>
@@ -265,7 +265,7 @@ export function IPBlockingTab() {
                           size="icon"
                           variant="ghost"
                           aria-label="Remover"
-                          className="h-7 w-7 text-success"
+                          className="w-7 text-success"
                           onClick={() => desbloquear.mutate(ip.id)}
                         >
                           <Trash2 className="h-3.5 w-3.5" />

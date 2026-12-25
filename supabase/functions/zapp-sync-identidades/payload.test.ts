@@ -35,8 +35,12 @@ Deno.test('e-mail corporativo tem precedencia sobre o pessoal', () => {
 });
 
 Deno.test('colaborador desligado vai como active=false e nada e apagado', () => {
-  assertEquals(montarEspelho({ ...base, desligado: true })?.active, false);
-  assertEquals(montarEspelho({ ...base, situacao: 'Desligado' })?.active, false);
+  assertEquals(montarEspelho({ ...base, status: 'desligado' })?.active, false);
+  assertEquals(montarEspelho({ ...base, status: 'ativo', data_desligamento: '2020-01-31' })?.active, false);
+  // ferias e afastado seguem ativos; desligamento com data futura (aviso previo) tambem.
+  assertEquals(montarEspelho({ ...base, status: 'ferias' })?.active, true);
+  assertEquals(montarEspelho({ ...base, status: 'afastado' })?.active, true);
+  assertEquals(montarEspelho({ ...base, status: 'ativo', data_desligamento: '2999-12-31' })?.active, true);
 });
 
 Deno.test('sem e-mail o colaborador fica fora do lote e e reportado', () => {
@@ -46,6 +50,15 @@ Deno.test('sem e-mail o colaborador fica fora do lote e e reportado', () => {
   ]);
   assertEquals(linhas.map((l) => l.dp_colaborador_id), ['c1']);
   assertEquals(semEmail, ['c2']);
+});
+
+Deno.test('numero de teste (11 99000-xxxx e 11 3333-xxxx) nunca vai ao Zapp, em nenhum campo', () => {
+  // como a base esta hoje: celular e fixo de exemplo -> nenhum telefone enviado.
+  assertEquals(montarEspelho({ ...base, whatsapp: null, celular: '(11) 99000-1005', telefone: '(11) 3333-1005' })?.phone, undefined);
+  assertEquals(montarEspelho({ ...base, whatsapp: null, celular: '(11) 99000-1234', telefone: '5511990001234' })?.phone, undefined);
+  assertEquals(montarEspelho({ ...base, whatsapp: '11 99000-0001', celular: null, telefone: null })?.phone, undefined);
+  // numero real em outro campo continua indo; o de teste e pulado.
+  assertEquals(montarEspelho({ ...base, whatsapp: '(11) 99000-1234', celular: '(11) 98765-4321', telefone: null })?.phone, '11987654321');
 });
 
 Deno.test('telefone invalido nao entra no espelho', () => {

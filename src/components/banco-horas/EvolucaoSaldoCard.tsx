@@ -71,7 +71,7 @@ function TooltipEvolucaoSaldo({ active, payload }: { active?: boolean; payload?:
   return (
     <div
       className={cn(
-        'rounded-[0.5rem] border border-border/70 bg-background px-2.5 py-2 shadow-lg',
+        'rounded-[0.5rem] border border-border bg-background px-2.5 py-2 shadow-lg',
         CLASSE_ENTRADA_TOOLTIP
       )}
     >
@@ -205,7 +205,7 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
             </ResponsiveContainer>
           </div>
 
-          <div className="mt-[7px] flex shrink-0 items-center justify-between gap-[10px] border-t border-border/40 pt-[6px]">
+          <div className="mt-[7px] flex shrink-0 items-center justify-between gap-[10px] border-t border-border pt-[6px]">
             <p className="text-[11px] text-muted-foreground">Saldo no fim do recorte</p>
             <p
               className={cn(
@@ -218,7 +218,7 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
           </div>
         </>
       ) : (
-        <div className="flex min-h-[96px] flex-1 items-center justify-center rounded-[9px] border border-dashed border-border/60">
+        <div className="flex min-h-[96px] flex-1 items-center justify-center rounded-[9px] border border-dashed border-border">
           <p className="text-[11px] text-muted-foreground">Sem movimento no recorte selecionado.</p>
         </div>
       )}
