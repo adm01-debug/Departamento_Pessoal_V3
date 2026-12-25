@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c178747bceb2c0d47c0ae0ae1af8a5e7261eec12",
+  "sha": "8831240c7ff83c5bf73f1094f2ba4bfa9c5ff879",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 16:59 UTC",
-  "files_total": 5545,
-  "code_files": 4798,
-  "code_lines": 709433
+  "generated_at": "2026-12-25 18:08 UTC",
+  "files_total": 5547,
+  "code_files": 4800,
+  "code_lines": 709759
  },
  "version": "1.3.2",
- "facts_hash": "42ce19018b6dfc33",
+ "facts_hash": "1fc4ab7fd9532709",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -412,7 +412,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1712,
+   ".sql": 1714,
    ".ts": 1433,
    ".tsx": 1331,
    ".mjs": 289,
@@ -70693,9 +70693,9 @@
    },
    "notificar_asos_vencendo": {
     "args": "",
-    "returns": "INTEGER",
+    "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_aso RECORD; v_user RECORD; v_titulo TEXT; v_msg TEXT; v_count INT := 0; BEGIN FOR v_aso IN SELECT a.id, a.empresa_id, a.colaborador_id, a.data_validade, a.tipo, c.nome_completo, (a.data_validade - CURRENT_DATE) AS dias FROM public.asos a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.data_validade IS NOT NULL AND COALESCE(c.status, '') <> 'desligado' AND a.data_validade <= CURRENT_DATE + 7 LOOP IF v_aso.dias < 0 THEN v_titulo := '🚨 ASO vencido (NR-07)'; v_msg := format( 'O ASO de %s venceu em %s, há %s dia(s). Exame vencido impede manter o colaborador em atividade de risco.', COALESCE(v_aso.nome_completo, v_aso.colaborador_id::text), to_char(v_aso.data_validade, 'DD …",
@@ -70711,9 +70711,9 @@
    },
    "notificar_backup_parado": {
     "args": "",
-    "returns": "INTEGER",
+    "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; BEGIN FOR v_alerta IN SELECT empresa_id, empresa_nome, last_backup_at, hours_since FROM public.alert_stale_backup() WHERE empresa_id IS NOT NULL LOOP FOR v_user IN SELECT DISTINCT ur.user_id FROM public.user_roles ur JOIN public.user_empresas ue ON ue.user_id = ur.user_id WHERE ue.empresa_id = v_alerta.empresa_id AND ur.role IN ('admin', 'rh') LOOP INSERT INTO public.notificacoes ( user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, data_referencia, lida ) SELECT v_user.user_id, v_alerta.empresa_id, 'backup_parado', '💾 Backup sem execução há mais de 24h', format( 'O último backup de %s terminou em %s (%s h atrás). …",
@@ -82184,6 +82184,8 @@
    "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql",
    "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.sql",
    "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.verify.sql",
+   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -97164,6 +97166,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_asos_vencendo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notificar_asos_vencendo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_backup_parado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notificar_backup_parado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
    },
    {
     "kind": "revoke",
@@ -121583,8 +121617,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1628,
-   "lines": 123383,
+   "files": 1630,
+   "lines": 123709,
    "tables": [
     "colaboradores",
     "documentos",
@@ -275671,9 +275705,9 @@
    },
    "notificar_asos_vencendo": {
     "args": "",
-    "returns": "INTEGER",
+    "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_aso RECORD; v_user RECORD; v_titulo TEXT; v_msg TEXT; v_count INT := 0; BEGIN FOR v_aso IN SELECT a.id, a.empresa_id, a.colaborador_id, a.data_validade, a.tipo, c.nome_completo, (a.data_validade - CURRENT_DATE) AS dias FROM public.asos a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.data_validade IS NOT NULL AND COALESCE(c.status, '') <> 'desligado' AND a.data_validade <= CURRENT_DATE + 7 LOOP IF v_aso.dias < 0 THEN v_titulo := '🚨 ASO vencido (NR-07)'; v_msg := format( 'O ASO de %s venceu em %s, há %s dia(s). Exame vencido impede manter o colaborador em atividade de risco.', COALESCE(v_aso.nome_completo, v_aso.colaborador_id::text), to_char(v_aso.data_validade, 'DD …",
@@ -275689,9 +275723,9 @@
    },
    "notificar_backup_parado": {
     "args": "",
-    "returns": "INTEGER",
+    "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; BEGIN FOR v_alerta IN SELECT empresa_id, empresa_nome, last_backup_at, hours_since FROM public.alert_stale_backup() WHERE empresa_id IS NOT NULL LOOP FOR v_user IN SELECT DISTINCT ur.user_id FROM public.user_roles ur JOIN public.user_empresas ue ON ue.user_id = ur.user_id WHERE ue.empresa_id = v_alerta.empresa_id AND ur.role IN ('admin', 'rh') LOOP INSERT INTO public.notificacoes ( user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, data_referencia, lida ) SELECT v_user.user_id, v_alerta.empresa_id, 'backup_parado', '💾 Backup sem execução há mais de 24h', format( 'O último backup de %s terminou em %s (%s h atrás). …",
@@ -294438,6 +294472,8 @@
    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
    "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
    "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -309350,6 +309386,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_asos_vencendo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notificar_asos_vencendo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_backup_parado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "notificar_backup_parado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
    },
    {
     "kind": "revoke",
@@ -417251,6 +417319,16 @@
    "path": "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.verify.sql",
    "lines": 42
   },
+  "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql": {
+   "path": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+   "lines": 219,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql": {
+   "path": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
+   "lines": 107,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql": {
    "path": "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
    "lines": 1054,
@@ -417719,10 +417797,20 @@
   }
  },
  "git": {
-  "sha": "c178747bceb2c0d47c0ae0ae1af8a5e7261eec12",
+  "sha": "8831240c7ff83c5bf73f1094f2ba4bfa9c5ff879",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "8831240",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(banco): cron de ASO e de backup parado volta a rodar (#1892)",
+    "files": [
+     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql"
+    ]
+   },
    {
     "sha": "c178747",
     "date": "2026-12-25",
@@ -418968,16 +419056,6 @@
      "src/components/__tests__/OrganogramaToolbar.test.tsx",
      "src/components/__tests__/PontoCardsMotion.test.tsx",
      "src/pages/__tests__/OrganogramaPage.test.tsx"
-    ]
-   },
-   {
-    "sha": "dd41d62",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the radix-ui group with 19 updates (#1808)",
-    "files": [
-     "package-lock.json",
-     "package.json"
     ]
    }
   ],
