@@ -705,7 +705,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "'Integ\.|'BD'|Campos Custom|Saúde/Sync|no-scrollbar" src/pages/ConfiguracoesPage.tsx` sem resultado (hoje 6). Em /configuracoes como administrador, 1366x768 e 375: as 18 abas visíveis sem rolar para o lado, nenhuma cortada, e o conteúdo começa abaixo da última linha de abas. Em 1920 as abas também cabem inteiras. Clicar em cada aba abre o mesmo conteúdo de hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E040 — Fazer os botões do rodapé da contratação caberem em 375
 
