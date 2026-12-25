@@ -134,7 +134,7 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                   <button
                     type="button"
                     onClick={() => onNavigate?.(insight.tab)}
-                    className="flex items-center gap-1 text-[9px] font-medium text-primary mt-2 group-hover:gap-2 transition-all"
+                    className="flex items-center gap-1 text-caption font-medium text-primary mt-2 group-hover:gap-2 transition-all"
                   >
                     {insight.cta} <ArrowRight className="h-2.5 w-2.5" />
                   </button>
