@@ -171,7 +171,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '(slate|emerald|teal|rose|red|blue|indigo)-[0-9]' src/pages/HoleritesPage.tsx` retorna só a linha 130, ou 0 se ela já tiver sido tratada (hoje 7 linhas). Em /holerites, com ao menos um holerite carregado (a captura de demonstração mostra erro de carga), a 1366x768 e no tema escuro, o nome do colaborador é lido com contraste de 4,5:1 ou mais. Proventos seguem verdes e descontos seguem vermelhos nos dois temas.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E007 — Fazer o portal de contratação do candidato respeitar o tema escuro
 
@@ -215,7 +215,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '^\s*color-scheme:' src/index.css` = 2 linhas (hoje 0). No tema escuro, `getComputedStyle` do campo de mês de /provisoes dá color-scheme `dark` (hoje `normal`), e o relógio de Nova Escala (/escalas) e o calendário de /provisoes e /holerites aparecem claros. No tema claro continuam escuros. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E009 — Tornar legível a linha do tempo de Afastamentos no tema escuro
 
@@ -635,7 +635,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'Legend' src/pages/PassivoTrabalhistaPage.tsx` sem resultado (hoje 2). `rg -c 'gap-6 2xl:flex-row' src/pages/PassivoTrabalhistaPage.tsx` = 1 (hoje sem resultado). Em /passivo-trabalhista, 1366x768 e 375: os 5 valores aparecem inteiros dentro do cartão, numa linha cada, e o `<main>` tem scrollWidth igual a clientWidth, também com R$ 123.456.789,00. Em 1920 gráfico e lista ficam lado a lado. O teste PassivoTrabalhistaComposicao passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E035 — Eliminar o buraco no meio de Medidas Disciplinares sem registros
 
@@ -791,7 +791,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -cU '^\s*body \{[^}]*font-size: var\(--text-body\)' src/index.css` = 1 (hoje sem resultado). Em 1366x768 e 375, getComputedStyle(document.body).fontSize = 14px e o do html = 16px. Em /admin/sst/extintores, "Carregando..." aparece em 14px. Conferir /dashboard, /colaboradores e /folha: nenhum texto cortado ou sobreposto. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E046 — Fazer títulos usarem Outfit e textos usarem Plus Jakarta em todo o sistema
 
@@ -903,7 +903,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -- '--(success|info|streak)-foreground:' src/index.css | rg -vc '240 20% 6%' não acha nada (hoje 5). Em /admin/sst/cat a 1366x768, o selo 'Transmitida' tem texto escuro sobre verde nos dois temas. Em /banco-horas, o ícone do cabeçalho continua visível. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** E005
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E054 — Tirar a transparência do texto secundário
 
@@ -931,7 +931,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '#[0-9a-fA-F]{6}|hsl\([0-9]' src/pages/PassivoTrabalhistaPage.tsx src/components/ferias/FeriasDashboard.tsx src/components/metabase/MetabaseEmbed.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/ponto/GestaoPontoAnalytics.tsx src/components/premiacoes/RewardsSimulator.tsx src/components/desligamentos/TurnoverChart.tsx src/components/folha/folhaDashboardData.ts = 0 (hoje 21). rg -n '(stroke|fill|stopColor)="hsl\(var\(--primary\)\)"' src -g '_.tsx' = 0 (hoje 30). rg -n "^\s_'hsl\(var\(--primary\)\)',?$" src = 0 (hoje 5). rg -n 'hsl\(var\(--destructive\)\)|hsl\(var\(--destructive\) / 0\.2\)' src -g '_.ts_' -g '!_.test._' -g '!**/avaliacao/**' = 0 (hoje 21). rg -n "'hsl\(var\(--accent\)\)'" src = 0 (hoje 2). rg -n "(ring:|color =) 'hsl\(var\(--primary\)\)'|fill=\"hsl\(var\(--primary\) / 0\.1\)" src -g '*.tsx' = 0 (hoje 3). Vitest de folhaDashboardData, TurnoverChart, PontoCardsMotion e RewardsSimulator passa. Em /dashboard-executivo a 1366x768, tema claro, a linha principal aparece em verde-oliva; em /workflows, aba Designer, os ícones Notificação, Atraso e Webhook têm fundo colorido e desenho legível nos dois temas. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E056 — Reduzir a margem da página para 16 px no celular
 
@@ -961,7 +961,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '<h1 className="text-2xl font-(display font-)?medium' src/components = 0 (hoje 6). rg -n "from '.*PageHeader'" src = 0 (hoje 2). Em /cargos a 1366x768: h1 com 24px, peso 600, família Outfit; descrição com 14px. Em 375 o título quebra linha sem cortar. Vitest de PadroesVisuaisSolicitacoes, BancoHorasCabecalho e layout passa. O PageLayout também serve /avaliacao: npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E046
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E058 — Levar 11 páginas com título próprio para o PageLayout
 
@@ -1507,7 +1507,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'opacity-0 group-hover|hidden sm:flex' src/pages/FolhaPage.tsx | wc -l` dá 0 (hoje 2). Em 1366x768, em /folha, os ícones aparecem sem passar o mouse, a coluna se chama Ações e a linha mede até 49px (hoje 69). Em 375 o botão Exportar aparece e os valores do card alinham à direita, sem rolagem lateral.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E072, E075, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E088 — Organizar as ações e a trilha do cálculo da folha
 
@@ -2160,7 +2160,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'key=\{location\.key\}' src/components/layout` sem resultado (hoje 3 linhas). npx vitest run src/components/layout/**tests**/PageTransition.outlet.test.tsx passa com o caso novo. A 1366x768, em /ferias, mudar um parâmetro da URL não refaz a animação de entrada nem perde a aba aberta. Ir de /ferias para /faltas continua com a transição.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E126 — Usar os nomes do menu na trilha, sem links mortos e sem trilha repetida
 
@@ -2254,7 +2254,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '<MotionConfig' src/main.tsx` = 1 (hoje sem resultado). `rg -c 'sincronizarModoMovimentoDocumento\(\)' src/main.tsx` = 1 (hoje sem resultado). npm run verificar:layout e npm run verificar:tipografia passam. No build de produção, com prefers-reduced-motion: reduce emulado a 1366x768 e a 375, os cartões de /dashboard entram só com opacidade: a posição vertical do primeiro cartão não varia durante a entrada. Sem a preferência, a animação continua como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E132 — Mostrar no toque e no teclado as 29 ações que só surgem com o mouse
 
