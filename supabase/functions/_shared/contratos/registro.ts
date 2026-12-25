@@ -42,6 +42,8 @@ const CHAVE_DISPARO = 'chave-disparo-de-teste';
 
 export const AMBIENTE_DO_REGISTRO = {
   WEBHOOK_SECRET: SEGREDO_WEBHOOK,
+  // Longe de propósito: a data real não pode derrubar os testes quando chegar.
+  WEBHOOK_V1_SUNSET: '2999-01-01',
   WEBHOOK_DISPATCH_KEY: CHAVE_DISPARO,
   CALENDARIO_API_SECRETS: SEGREDO_CALENDARIO,
   ENCRYPTION_MASTER_KEY: 'k'.repeat(40),
