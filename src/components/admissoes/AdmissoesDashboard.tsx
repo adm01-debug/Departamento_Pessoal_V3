@@ -26,6 +26,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { MetricCard, cardVariants } from '@/components/dashboard/MetricCard';
 import { DonutChart } from '@/components/dashboard/DonutChart';
 import { donutColors } from '@/components/dashboard/analytics/widgets';
@@ -1131,20 +1132,8 @@ export function AdmissoesDashboard({
                         </clipPath>
                       </defs>
                       <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="hsl(var(--border))" />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        dy={4}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                      />
-                      <YAxis
-                        tickLine={false}
-                        axisLine={false}
-                        width={34}
-                        allowDecimals={false}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                      />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} dy={4} tick={EIXO_GRAFICO} />
+                      <YAxis tickLine={false} axisLine={false} width={34} allowDecimals={false} tick={EIXO_GRAFICO} />
                       <TooltipGrafico
                         cursor={{ stroke: 'hsl(var(--primary))', strokeDasharray: '4 4' }}
                         contentStyle={{

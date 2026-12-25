@@ -42,6 +42,7 @@ import { useMovimentoReduzido } from '@/lib/motionMode';
 import { cn } from '@/lib/utils';
 import { formatarHorasBanco, type PontoEvolucao } from './bancoHorasComum';
 import { CartaoSecaoBancoHoras } from './CartaoSecaoBancoHoras';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export interface EvolucaoSaldoCardProps {
   /** Pontos do recorte selecionado (`evolucaoSaldo`). */
@@ -165,14 +166,14 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
                 <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeOpacity={0.7} strokeDasharray="3 3" />
                 <XAxis
                   dataKey="eixo"
-                  tick={{ fontSize: 9, fill: 'hsl(var(--muted-foreground))' }}
+                  tick={EIXO_GRAFICO}
                   axisLine={false}
                   tickLine={false}
                   interval="preserveStartEnd"
                   minTickGap={12}
                 />
                 <YAxis
-                  tick={{ fontSize: 9, fill: 'hsl(var(--muted-foreground))' }}
+                  tick={EIXO_GRAFICO}
                   axisLine={false}
                   tickLine={false}
                   width={40}
