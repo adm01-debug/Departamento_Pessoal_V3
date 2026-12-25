@@ -171,11 +171,7 @@ describe('cabeçalho de Banco de Horas — período no Select padronizado', () =
     expect(gatilho).toHaveTextContent('Todo o período');
     expect(gatilho.querySelector('svg')).not.toBeNull();
     // Geometria dos três controles da faixa (alinhamento vertical).
-<<<<<<< HEAD
-    expect(gatilho).toHaveClass('h-8', 'rounded-[10px]', 'text-[12px]');
-=======
     expect(gatilho).toHaveClass('h-9', 'rounded-lg', 'text-control');
->>>>>>> copilot/infra-atualiza-fila-design-261225-0200
   });
 
   it('abre o menu com os atalhos e aplica o período escolhido', async () => {
@@ -251,11 +247,7 @@ describe('cabeçalho de Banco de Horas — "Mais filtros" com halo no hover', ()
     expect(botao).not.toHaveClass('bg-primary/10');
     expect(botao).not.toHaveClass('text-primary');
     // Mesma altura/raio dos vizinhos.
-<<<<<<< HEAD
-    expect(botao).toHaveClass('h-8', 'rounded-[10px]');
-=======
     expect(botao).toHaveClass('h-9', 'rounded-lg');
->>>>>>> copilot/infra-atualiza-fila-design-261225-0200
   });
 
   it('acende borda lime + halo só no hover, com transição de 220 ms', () => {

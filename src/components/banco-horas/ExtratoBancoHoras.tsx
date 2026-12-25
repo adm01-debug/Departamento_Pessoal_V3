@@ -709,11 +709,7 @@ export function ExtratoBancoHoras({
                                 <Button
                                   variant="ghost"
                                   size="icon"
-<<<<<<< HEAD
-                                  className=" w-[22px] rounded-[6px] text-muted-foreground hover:text-foreground"
-=======
                                   className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
->>>>>>> copilot/infra-atualiza-fila-design-261225-0200
                                   aria-label={`Ações do lançamento de ${nome}`}
                                 >
                                   <MoreHorizontal className="h-[13px] w-[13px]" aria-hidden />

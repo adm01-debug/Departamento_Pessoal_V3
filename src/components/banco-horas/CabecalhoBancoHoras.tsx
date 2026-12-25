@@ -89,17 +89,10 @@ import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
  *     movimento (`docs/motion-regua-global.md`).
  */
 const CLASSES_EXPORTAR = cn(
-<<<<<<< HEAD
-  'h-8 shrink-0 gap-[8px] rounded-[10px] px-[16px] text-[12px] font-semibold',
-  'border border-primary bg-primary text-primary-foreground',
-  'shadow-xs transition-all duration-fast',
-  'hover:border-primary-glow hover:bg-primary-glow hover:text-primary-foreground hover:shadow-glow',
-=======
   'h-9 shrink-0 gap-[8px] rounded-lg px-4 text-control',
   'border border-border bg-transparent text-foreground',
   'transition-all duration-fast',
   'hover:bg-muted',
->>>>>>> copilot/infra-atualiza-fila-design-261225-0200
   'active:scale-[0.98]',
   'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 );
