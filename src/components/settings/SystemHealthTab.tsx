@@ -323,7 +323,7 @@ export function SystemHealthTab() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest">Registros Totais</p>
-                  <p className="text-3xl font-display font-black text-blue-600">{backupTotal}</p>
+                  <p className="text-data">{backupTotal}</p>
                 </div>
               </div>
             </CardContent>
