@@ -395,7 +395,7 @@ export default function MedidasAnalyticsPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05, duration: 0.3 }}
                 >
-                  <Card className="border border-border/30 rounded-2xl overflow-hidden h-full">
+                  <Card className="border rounded-2xl overflow-hidden h-full">
                     <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between mb-2">
@@ -414,7 +414,7 @@ export default function MedidasAnalyticsPage() {
         </div>
 
         {/* Ranking por colaborador */}
-        <Card className="border border-border/30 rounded-2xl mb-4">
+        <Card className="border rounded-2xl mb-4">
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="text-sm font-display">Reincidência por colaborador</CardTitle>
             {verNomes && porColaborador.length > 0 && (
@@ -492,7 +492,7 @@ export default function MedidasAnalyticsPage() {
 
         {/* Rankings por setor e por gestor */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Medidas aplicadas por setor</CardTitle>
             </CardHeader>
@@ -523,7 +523,7 @@ export default function MedidasAnalyticsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Medidas aplicadas por gestor</CardTitle>
             </CardHeader>
@@ -556,7 +556,7 @@ export default function MedidasAnalyticsPage() {
         </div>
 
         {/* Heatmap mensal */}
-        <Card className="border border-border/30 rounded-2xl">
+        <Card className="border rounded-2xl">
           <CardHeader>
             <CardTitle className="text-sm font-display">Heatmap mensal por tipo de medida</CardTitle>
           </CardHeader>

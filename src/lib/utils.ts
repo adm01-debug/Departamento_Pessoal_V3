@@ -28,6 +28,9 @@ const twMerge = extendTailwindMerge<'texto-numerico'>({
     classGroups: {
       // text-numeric só define o estilo dos números; sem grupo próprio ele apagaria a cor vizinha.
       'texto-numerico': ['text-numeric'],
+      // E048: `duration-base` é utilitário do index.css (não do tema do Tailwind); sem o
+      // grupo o cn() não sabe que ele é duração e não chega a substituir `duration-200`.
+      duration: [{ duration: ['base'] }],
     },
   },
 });

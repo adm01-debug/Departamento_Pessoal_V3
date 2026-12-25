@@ -57,7 +57,7 @@ const IDENTIDADE_DO_EXPORTAR = [
   'font-medium',
   'leading-none',
   'bg-card',
-  'border-border/60',
+  'border-border',
   'text-foreground/85',
   'transition-colors',
   'focus:outline-hidden',

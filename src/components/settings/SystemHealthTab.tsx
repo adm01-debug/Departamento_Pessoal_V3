@@ -149,7 +149,7 @@ export function SystemHealthTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-6">
           <div className="flex items-center gap-3 mb-1">
@@ -206,7 +206,7 @@ export function SystemHealthTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Health Results */}
         {healthData && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
             <div className="h-[2px] bg-gradient-to-r from-green-500 to-emerald-500" />
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
@@ -228,7 +228,7 @@ export function SystemHealthTab() {
               {Object.entries(healthData.services || {}).map(([name, svc]: [string, HealthServiceStatus]) => (
                 <div
                   key={name}
-                  className="flex items-center justify-between py-3 border-b border-border/10 last:border-0 hover:bg-muted/10 transition-colors px-2 rounded-lg"
+                  className="flex items-center justify-between py-3 border-b border-border last:border-0 hover:bg-muted/10 transition-colors px-2 rounded-lg"
                 >
                   <div className="flex items-center gap-3">
                     <StatusIcon ok={svc.status === 'ok'} />
@@ -244,7 +244,7 @@ export function SystemHealthTab() {
                   </div>
                 </div>
               ))}
-              <div className="pt-4 mt-2 border-t border-border/10 flex items-center justify-between text-[10px] text-muted-foreground font-mono">
+              <div className="pt-4 mt-2 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground font-mono">
                 <span>Latência: {healthData.total_latency_ms}ms</span>
                 <span>{new Date(healthData.timestamp).toLocaleString('pt-BR')}</span>
               </div>
@@ -254,7 +254,7 @@ export function SystemHealthTab() {
 
         {/* Cleanup Results */}
         {cleanupResult && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
             <div className="h-[2px] bg-gradient-to-r from-orange-500 to-red-500" />
             <CardHeader className="pb-4">
               <CardTitle className="font-display flex items-center gap-2">
@@ -265,13 +265,13 @@ export function SystemHealthTab() {
               {Object.entries(cleanupResult.results || {}).map(([key, val]: [string, number]) => (
                 <div
                   key={key}
-                  className="flex justify-between py-2 border-b border-border/10 last:border-0 text-sm font-body px-2"
+                  className="flex justify-between py-2 border-b border-border last:border-0 text-sm font-body px-2"
                 >
                   <span className="text-muted-foreground capitalize">{key.replace(/_/g, ' ')}</span>
                   <span className="font-bold text-orange-600">-{val}</span>
                 </div>
               ))}
-              <div className="pt-4 mt-2 flex justify-between items-center border-t border-border/30">
+              <div className="pt-4 mt-2 flex justify-between items-center border-t border-border">
                 <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Total Removido</span>
                 <span className="text-2xl font-display font-black text-primary">{cleanupResult.total_cleaned}</span>
               </div>
@@ -281,7 +281,7 @@ export function SystemHealthTab() {
 
         {/* Backup Results */}
         {backupResult && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
             <div className="h-[2px] bg-gradient-to-r from-blue-500 to-indigo-500" />
             <CardHeader className="pb-4">
               <CardTitle className="font-display flex items-center gap-2">
@@ -291,13 +291,13 @@ export function SystemHealthTab() {
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
                 {Object.entries(backupResult.counts || {}).map(([table, count]) => (
-                  <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border/30 flex flex-col gap-1">
+                  <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border flex flex-col gap-1">
                     <span className="text-[10px] font-bold text-muted-foreground truncate uppercase">{table}</span>
                     <span className="text-sm font-mono font-bold">{count}</span>
                   </div>
                 ))}
               </div>
-              <div className="pt-6 mt-4 flex items-center justify-between border-t border-border/10">
+              <div className="pt-6 mt-4 flex items-center justify-between border-t border-border">
                 <div className="space-y-1">
                   <p
                     className={cn(
@@ -332,7 +332,7 @@ export function SystemHealthTab() {
       </div>
 
       {!healthData && !cleanupResult && !backupResult && (
-        <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border/40">
+        <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border">
           <Activity className="h-16 w-16 mb-4" />
           <p className="font-display text-xl font-bold uppercase tracking-widest">Aguardando Execução</p>
           <p className="text-sm font-body">Selecione uma ação acima para iniciar o diagnóstico</p>
