@@ -102,7 +102,7 @@ export function ArquivosFiscaisPanel({ empresaId }: { empresaId: string }) {
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
       <CardHeader className="flex flex-row items-center justify-between gap-4">
         <div>

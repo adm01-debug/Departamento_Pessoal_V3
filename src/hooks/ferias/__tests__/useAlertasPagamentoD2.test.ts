@@ -39,9 +39,7 @@ describe('useAlertasPagamentoD2', () => {
 
   it('is enabled when empresaId is present', () => {
     renderHook(() => useAlertasPagamentoD2());
-    expect(mockUseQuery).toHaveBeenCalledWith(
-      expect.objectContaining({ enabled: true })
-    );
+    expect(mockUseQuery).toHaveBeenCalledWith(expect.objectContaining({ enabled: true }));
   });
 
   it('uses ferias alertas-pagamento-d2 queryKey', () => {

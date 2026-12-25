@@ -58,7 +58,7 @@ function TurmaChip({ turma, onAbrir }: { turma: Turma; onAbrir: (turma: Turma) =
       data-calendario-turma={turma.id}
       onClick={() => onAbrir(turma)}
       title={`${turma.cursoNome}${detalhe ? ` · ${detalhe}` : ''}`}
-      className="group flex w-full min-w-0 items-start gap-1 rounded border border-border/40 bg-background/70 px-1 py-0.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+      className="group flex w-full min-w-0 items-start gap-1 rounded border border-border bg-background/70 px-1 py-0.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
     >
       <span
         className={cn('mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full', PONTO_STATUS[turma.statusInfo.tom])}
@@ -172,7 +172,7 @@ export function CalendarioTurmasDialog({
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem>
-        <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-border/50 bg-border/50">
+        <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-border bg-border/50">
           {cabecalhos.map((rotulo) => (
             <div
               key={rotulo}
@@ -261,7 +261,7 @@ export function CalendarioTurmasDialog({
                     data-calendario-turma={turma.id}
                     onClick={() => onAbrirTurma(turma)}
                     title={`${turma.cursoNome}${detalhe ? ` · ${detalhe}` : ''}`}
-                    className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border/40 bg-background/50 px-2 py-1.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-2 py-1.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex w-9 shrink-0 flex-col items-center leading-none">
                       <span className="text-[8px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">

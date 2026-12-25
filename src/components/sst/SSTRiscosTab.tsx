@@ -197,7 +197,7 @@ export function SSTRiscosTab() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
               >
-                <Card className="border-border/30 rounded-2xl overflow-hidden">
+                <Card className="rounded-2xl overflow-hidden">
                   <div className={cn('h-[2px] bg-gradient-to-r', cor)} />
                   <CardContent className="p-4">
                     <div className="flex items-center gap-3 mb-3">

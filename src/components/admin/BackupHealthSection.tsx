@@ -63,7 +63,7 @@ export function BackupHealthSection() {
   });
 
   return (
-    <Card className="border-border/60">
+    <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
         <CardTitle className="flex items-center gap-2 text-base font-semibold">
           <DatabaseBackup className="h-4 w-4 text-primary" />
@@ -95,7 +95,7 @@ export function BackupHealthSection() {
         ) : (
           <div className="space-y-2">
             {runs.data.map((r) => (
-              <div key={r.id} className="rounded-md border border-border/50 p-3">
+              <div key={r.id} className="rounded-md border border-border p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
                     variant={r.status === 'success' ? 'secondary' : r.status === 'error' ? 'destructive' : 'outline'}

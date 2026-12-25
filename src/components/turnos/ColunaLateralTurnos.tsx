@@ -66,7 +66,7 @@ function CardLateral({
       initial="hidden"
       animate="visible"
       variants={entradaConteudoGlobal}
-      className={cn('overflow-hidden rounded-2xl border border-border/30', className)}
+      className={cn('overflow-hidden rounded-2xl border border-border', className)}
     >
       <CardHeader className="flex flex-row items-center gap-1.5 space-y-0 p-3 pb-2">
         <CardTitle className="min-w-0 flex-1 truncate text-[10px] font-semibold">{titulo}</CardTitle>
@@ -120,7 +120,7 @@ function CardTurnos({
       {turnos.length === 0 ? (
         <p className="px-1 py-3 text-[13px] text-muted-foreground">Nenhum turno cadastrado.</p>
       ) : (
-        <ul className="divide-y divide-border/40">
+        <ul className="divide-y divide-border">
           {turnos.slice(0, 6).map((turno, indice) => (
             <motion.li
               key={turno.id}
@@ -181,7 +181,7 @@ function CardResumo({
       animate="visible"
       variants={entradaConteudoGlobal}
       onAnimationComplete={aoConcluirEntrada}
-      className="overflow-hidden rounded-2xl border border-border/30"
+      className="overflow-hidden rounded-2xl border border-border"
     >
       <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-3 pb-2">
         <CardTitle className="min-w-0 flex-1 truncate text-[10px] font-semibold">{titulo}</CardTitle>
@@ -213,7 +213,7 @@ function CardResumo({
               className="shrink-0"
               {...ANIMACAO_DONUT_CARD}
             />
-            <ul className="min-w-0 flex-1 divide-y divide-border/40">
+            <ul className="min-w-0 flex-1 divide-y divide-border">
               {distribuicao.map((fatia, indice) => (
                 <motion.li
                   key={fatia.turnoId}
@@ -269,7 +269,7 @@ function CardProximas({
       {dias.length === 0 ? (
         <p className="px-1 py-3 text-[13px] text-muted-foreground">Nenhuma escala programada.</p>
       ) : (
-        <ul className="divide-y divide-border/40">
+        <ul className="divide-y divide-border">
           {dias.map((dia, indice) => (
             <motion.li
               key={dia.chave}

@@ -25,7 +25,9 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe('useBeneficios', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns beneficios array', async () => {
     const { result } = renderHook(() => useBeneficios(), { wrapper });

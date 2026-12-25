@@ -25,7 +25,7 @@ export function MobileBottomNav() {
   return (
     <>
       <nav aria-label="Navegação mobile" className="fixed bottom-0 left-0 right-0 z-sticky md:hidden">
-        <div className="glass border-t border-border/50 px-2 pb-[env(safe-area-inset-bottom)]">
+        <div className="glass border-t border-border px-2 pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around h-16" role="list">
             {items.map((item) => {
               const { path, label, icon: Icon, color, isSpecial } = item;
@@ -38,7 +38,7 @@ export function MobileBottomNav() {
                     onClick={() => setQuickActionsOpen(true)}
                     className="relative flex flex-col items-center justify-center gap-1 w-16 h-full text-muted-foreground"
                   >
-                    <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow-sm -mt-6 mb-1 text-primary-foreground transform active:scale-90 transition-transform">
+                    <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow -mt-6 mb-1 text-primary-foreground transform active:scale-90 transition-transform">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <span className="text-[10px] font-body font-medium text-primary">{label}</span>
