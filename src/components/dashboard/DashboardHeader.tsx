@@ -1,6 +1,6 @@
 import { Button, buttonVariants } from '@/components/ui/button';
 import { FlowHoverButton } from '@/components/ui/flow-hover-button';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
@@ -16,7 +16,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-h1 flex items-center gap-2">
+          <h1 className="text-display-xl sm:text-display font-display font-bold tracking-tight flex items-center gap-2">
             {greeting}! <span className="inline-block animate-fade-in">👋</span>
           </h1>
           <p className="text-body text-muted-foreground font-body mt-1">
@@ -45,7 +45,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
           <Button
             variant="outline"
             size="sm"
-            className="h-9 rounded-xl px-4"
+            className="h-9 rounded-xl px-5"
             onClick={() => window.location.assign('/configuracoes')}
           >
             Configurações
