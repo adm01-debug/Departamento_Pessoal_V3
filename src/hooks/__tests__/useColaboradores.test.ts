@@ -25,7 +25,9 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe('useColaboradores', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns colaboradores array', async () => {
     const { result } = renderHook(() => useColaboradores(), { wrapper });
@@ -40,7 +42,9 @@ describe('useColaboradores', () => {
 
   it('setStatus updates status', async () => {
     const { result } = renderHook(() => useColaboradores(), { wrapper });
-    act(() => { result.current.setStatus('ativo'); });
+    act(() => {
+      result.current.setStatus('ativo');
+    });
     expect(result.current.status).toBe('ativo');
   });
 

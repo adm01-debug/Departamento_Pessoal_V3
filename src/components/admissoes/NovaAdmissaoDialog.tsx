@@ -376,7 +376,7 @@ export function NovaAdmissaoDialog({
                   </form>
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

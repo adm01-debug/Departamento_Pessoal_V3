@@ -24,7 +24,6 @@ interface ContratoInfo {
   expira_em: string;
 }
 
-
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();
@@ -215,7 +214,7 @@ export default function AssinarContratoPage() {
         <Card className="w-full max-w-xl border-primary/40">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <CheckCircle2 className="h-7 w-7 text-primary" />
+              <CheckCircle2 className="w-7 text-primary" />
             </div>
             <CardTitle>Contrato assinado</CardTitle>
             <CardDescription>

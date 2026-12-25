@@ -1,12 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  required,
-  maxLen,
-  cpfValido,
-  cnpjValido,
-  dataValida,
-  enumValido,
-} from '../helpers';
+import { required, maxLen, cpfValido, cnpjValido, dataValida, enumValido } from '../helpers';
 import type { ValidationError } from '../helpers';
 
 function errs(): ValidationError[] {

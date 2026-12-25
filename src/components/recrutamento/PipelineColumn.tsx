@@ -6,7 +6,7 @@
  *        colunas compartilham a MESMA altura externa, independente da quantidade
  *        de cards; a faixa do board rola na horizontal quando a soma passa da
  *        viewport (4 colunas inteiras + parte da 5ª em 1600px).
- * COLUNA `rounded-xl border border-border/30 bg-card shadow-elevated` + overlay
+ * COLUNA `rounded-xl border border-border bg-card shadow-elevated` + overlay
  *        de gradiente da etapa; a única superfície visível é esta.
  * LISTA  `flex-1 min-h-0 overflow-y-auto` — só os cards rolam; cabeçalho e rodapé
  *        ficam fixos. SEM `overscroll-behavior: contain`: ao chegar ao fim da
@@ -74,7 +74,7 @@ export function PipelineColumn({
       <section
         style={estilo}
         className={cn(
-          'kanban-column-visual relative w-full rounded-xl border border-border/30 bg-card shadow-elevated transition-colors',
+          'kanban-column-visual relative w-full rounded-xl border border-border bg-card shadow-elevated transition-colors',
           emEntrada && 'kanban-em-entrada',
           concluida && 'kanban-coluna-concluida',
           isOver && 'ring-1 ring-primary/25'
@@ -90,7 +90,7 @@ export function PipelineColumn({
         />
 
         <div className="relative z-10 flex h-full flex-col">
-          <header className="kb-header shrink-0 border-b border-border/25 px-3 pb-2.5 pt-3">
+          <header className="kb-header shrink-0 border-b border-border px-3 pb-2.5 pt-3">
             <div className="flex items-start gap-2">
               <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', tom.chip)}>
                 <Icone className="h-3.5 w-3.5" aria-hidden />
@@ -133,7 +133,7 @@ export function PipelineColumn({
             {items.length === 0 && (
               <div
                 data-pipeline-vazio
-                className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground/60"
+                className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-[10.5px] text-muted-foreground/60"
               >
                 Solte aqui
               </div>
@@ -145,7 +145,7 @@ export function PipelineColumn({
               entre colunas). Em Contratado avisa o encerramento; nas demais,
               um rótulo informativo de mesma altura — NUNCA botão de fachada: a
               inscrição de candidato é a da aba Candidatos, não da coluna. */}
-          <footer className="kb-footer shrink-0 border-t border-border/40 p-2.5">
+          <footer className="kb-footer shrink-0 border-t border-border p-2.5">
             <div
               className={cn(
                 'flex h-8 w-full items-center justify-center gap-1.5 rounded-lg text-[11.5px] font-medium',
