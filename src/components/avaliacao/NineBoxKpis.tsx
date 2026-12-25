@@ -46,7 +46,7 @@ export function NineBoxKpis({ indicadores, indiceBase = 1 }: NineBoxKpisProps) {
           <MotionCard
             key={ind.id}
             {...entradaCard(indiceBase + i)}
-            className="flex flex-col gap-1.5 rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-colors hover:border-primary/25"
+            className="flex flex-col gap-1.5 rounded-xl border-border bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-colors hover:border-primary/25"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">

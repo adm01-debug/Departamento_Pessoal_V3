@@ -51,7 +51,7 @@ function Modulo({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 rounded-xl border border-border/30 bg-background/70 p-3">
+    <div className="min-w-0 rounded-xl border border-border bg-background/70 p-3">
       <div className="flex items-center gap-2 mb-2">
         <div className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${iconClassName}`}>
           <Icon className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function DesenvolvimentoProfissionalCard({ colaboradorId }: { colaborador
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-full"
+      className="border border-border rounded-2xl shadow-elevated h-full"
     >
       <CardContent className="p-4">
         <div className="flex items-start gap-2 mb-3">

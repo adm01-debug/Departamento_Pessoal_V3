@@ -30,7 +30,7 @@ export function TelemetryTopOffenders({ offenders }: TelemetryTopOffendersProps)
       <CardContent>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {offenders.map(([name, stats]) => (
-            <div key={name} className="p-3 rounded-lg border border-border/50 bg-muted/30">
+            <div key={name} className="p-3 rounded-lg border border-border bg-muted/30">
               <p className="font-mono text-sm font-medium truncate" title={name}>
                 {name}
               </p>

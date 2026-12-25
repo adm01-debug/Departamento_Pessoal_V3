@@ -142,7 +142,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '/70/70|destructive-glow|warning-glow' src -g '!**/__tests__/**'` = 0 (hoje 7). Em /ponto, a 1366x768, nos temas claro e escuro, o botão Saída fica vermelho até a borda direita e o texto tem contraste de 4,5:1 ou mais (calculado: 4,80 no claro e 7,27 no escuro). Em /faltas e /passivo-trabalhista, o ícone do título aparece sobre fundo vermelho inteiro.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
 
@@ -156,7 +156,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'text-(success|warning|info)-foreground' src/pages/ProvisoesPage.tsx src/components/ponto/PontoInconsistencyPanel.tsx src/components/colaborador-detalhes/BeneficiosTab.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/portal/PortalRegimentoCard.tsx src/components/afastamentos/AfastamentoForm.tsx` = 1 linha, só PortalRegimentoCard 193 (hoje 11). `rg -n 'bg-slate-100' src/pages/RecrutamentoPage.tsx` = 0 (hoje 1). Em 1366x768, nos dois temas, os avisos de /ponto, /provisoes e /beneficios têm contraste de 4,5:1 ou mais.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E006 — Corrigir nomes e valores da lista de holerites que somem no tema escuro
 
@@ -196,7 +196,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'slate-|bg-white|text-white|amber-' src/pages/ContratacaoPage.tsx src/components/contratacao` = 0 (hoje 42 linhas). Em /contratacao, a 1366x768 e a 375 px, no tema escuro, a página, o topo e o cartão ficam escuros e os títulos das 4 etapas têm contraste de 4,5:1 ou mais. No tema claro a tela continua clara. A área de assinatura é branca nos dois temas e o traço aparece. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E008 — Mostrar os ícones de relógio e calendário dos campos de hora e mês no tema escuro
 
@@ -277,7 +277,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-5|text-\[10px\] shrink-0|ChevronRight' src/components/folha/FolhaPipeline.tsx` = 0 (hoje 4). Em /folha/calcular, a 1366x768 e a 1920 px, as 5 etapas mostram nome, descrição e selo inteiros, sem texto sobre texto, e cada etapa tem `scrollWidth <= clientWidth`. Em 1024 e 375 px as etapas aparecem em lista, sem corte. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E012 — Mostrar colaboradores como número e o valor inteiro nos 7 indicadores da folha
 
@@ -302,7 +302,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-7|lg:grid-cols-6|Array\(6\)|format=\{formatCurrency\}' src/components/folha/FolhaKPIs.tsx` = 0 (hoje 4). Em /folha/calcular com 11 colaboradores, o cartão mostra '11', sem 'R$'. Em 1366x768, 1024, 768 e 375 px, R$ 123.456.789,00 aparece inteiro nos 6 cartões de dinheiro. Nenhuma fileira termina com buraco e os cartões da mesma fileira têm a mesma altura. O esqueleto e o conteúdo usam a mesma grade, com 7 cartões. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E013 — Mostrar o nome da aba ativa na ficha do colaborador
 
@@ -323,7 +323,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '<AnimatedTabsTrigger' src/pages/ColaboradorDetalhesPage.tsx` sem resultado (hoje 9). Em /colaboradores/:id, a 1366x768 e a 375 px, nos dois temas, cada uma das 9 abas, quando ativa, mostra ícone e texto na mesma linha e legíveis. A barra tem até 48 px de altura (hoje 74). Se não couber, a barra rola por dentro e a página não. O teste citado passa. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E014 — Impedir que nome longo expulse Status e Ações da lista de colaboradores
 
@@ -523,7 +523,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "md:grid-cols-5|text-\[10px\]" src/components/obrigacoes/ObrigacoesKPIs.tsx` retorna 0 linhas (hoje 2). Em 375, 'R$ 65.937,00' aparece inteiro e nenhum cartão fica sozinho com espaço vazio ao lado. Em 768 e 1024 os 5 valores cabem. Em 1366, 'R$ 123.456.789,00' cabe em uma linha e os 5 cartões têm a mesma altura. `npx vitest run src/components/__tests__/ObrigacoesKPIs.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E027 — Impedir que Bancário e Contabilidade passem da largura do celular
 
@@ -551,7 +551,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP '(?<!2)xl:(grid-cols-\[minmax|contain-size|min-h-0|overflow-y-auto|pr-1)' src/pages/PremiacoesPage.tsx src/components/premiacoes/PagamentosTab.tsx src/components/premiacoes/CampanhaLateral.tsx src/components/premiacoes/PagamentosLateral.tsx` retorna 0 linhas (hoje 8, contando o comentário da L782). Em 1366x768 as tabelas de Campanhas e Pagamentos não têm rolagem horizontal e todos os botões da coluna Ações aparecem inteiros, com o menu de reticências na linha de rascunho. Em 1366 a lateral aparece inteira abaixo da tabela, sem sobreposição. Em 1536 e 1920 ela continua ao lado e as tabelas não rolam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E029 — Colocar editar e excluir lado a lado em Movimentações
 
@@ -607,7 +607,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "min-w-\[1120px\]|w-\[19\.3%\]" src/components/recrutamento/TabelaCandidatos.tsx` retorna 0 linhas (hoje 3). Em 1366x768, na aba Processos, a tabela não rola na horizontal e 'Ver perfil' e o menu de três pontos aparecem inteiros nas linhas com e sem menu. Em 1920 nada fica cortado. `npx vitest run src/components/recrutamento/__tests__/TabelaCandidatosHover.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E033 — Empilhar a barra do Pipeline até 1536px para o filtro de vagas caber em 1366
 
@@ -691,7 +691,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'px-12|rounded-xl px-8' src/pages/EmpresaFormPage.tsx` sem resultado (hoje 2). Em /empresas/novo e /empresas/editar/mock-empresa-1, 375: os 2 botões inteiros, empilhados, com 12px entre eles e "Finalizar Cadastro" em cima. Em 1366x768: lado a lado, alinhados à direita, com o principal à direita.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E039 — Mostrar todas as 18 abas de Configurações, com nomes por extenso
 
@@ -705,7 +705,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "'Integ\.|'BD'|Campos Custom|Saúde/Sync|no-scrollbar" src/pages/ConfiguracoesPage.tsx` sem resultado (hoje 6). Em /configuracoes como administrador, 1366x768 e 375: as 18 abas visíveis sem rolar para o lado, nenhuma cortada, e o conteúdo começa abaixo da última linha de abas. Em 1920 as abas também cabem inteiras. Clicar em cada aba abre o mesmo conteúdo de hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E040 — Fazer os botões do rodapé da contratação caberem em 375
 
@@ -819,7 +819,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "^\s+card: '0 1px" tailwind.config.js` = 1 (hoje sem resultado). Em /dashboard no tema claro, 1366x768 e 1920: um Card padrão tem box-shadow calculado de 0 1px 2px com preto a 6%, e o contorno se destaca do fundo. No Card clicável, passar o mouse aumenta a sombra em tom escuro. No tema escuro o visual segue igual ao de hoje a olho nu. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E048 — Trocar as classes que não geram estilo por tokens que existem
 
@@ -833,7 +833,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'shadow-(glow-sm|glow-lg|glow-lime|float|elegant)\b|duration-normal|p-card-space|p-section|space-y-section|font-heading|animate-(slide-up|bounce-in|float|glow-pulse|pop|wiggle)\b' src -g '!**/**tests**/**' -g '!**/avaliacao/**' = 0 (hoje 40). rg -n 'duration-(fast|slow|normal)\b' src -g '!**/**tests**/**' = 0 (hoje 13). rg -c 'transition-duration-base: 200ms' src/index.css = 1 (hoje nenhuma). Em 1366x768, na aba Banco de Horas, o botão do cabeçalho computa transition-duration de 0,2s. Vitest de BancoHorasCabecalho e PontoAcoesCabecalho passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E047
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E049 — Organizar as camadas de sobreposição em 5 níveis com nome
 
@@ -1003,7 +1003,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-(3xl|5xl)' src/pages/Admin{SstDashboard,AgendamentoExames,ClinicasPartners,AsoWorkflow,EpisFichas,RegimentoInterno,Operacao,Security}Page.tsx src/pages/{Seguranca,ContratosGerados,ESocial}Page.tsx src/components/settings/SystemHealthTab.tsx src/components/esocial/ESocialComplianceScore.tsx src/components/esocial/ESocialAuditDialog.tsx src/components/folha/SimuladorWhatIf.tsx | rg -v '<h1' = 0 (hoje 34). rg -n 'text-2xl font-bold' src/pages/Admin{Extintores,Cat,PontoDivergencias}Page.tsx = 0 (hoje 3). Em /admin/sst/dashboard e /esocial a 1366x768, nenhum número passa de 24px e a cor de alerta continua. Vitest de SystemHealthTab passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E058
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E061 — Unificar em 24 px os números de indicador com tamanho solto
 
@@ -1017,7 +1017,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-\[(19|2[0-9])(\.5)?px\]' src --glob '!**/avaliacao/**' --glob '!**/**tests**/**' | rg -v ':\s*\*' = 0 (hoje 13). rg -n 'text-xl font-(display|bold|semibold)' src/components/turnos/TurnosKpiCards.tsx src/components/pcs/PcsEquidadeTab.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/relatorios/RelatoriosAnalyticsTab.tsx src/components/obrigacoes/DarfTab.tsx src/components/ponto/PontoStreakCard.tsx src/components/ponto/PontoGeoAnalytics.tsx src/components/auditoria/AtividadeUsuarioPanel.tsx src/pages/{DashboardExecutivo,Provisoes,ComunicacaoInterna,IndicadoresPessoal,Contabilidade,AdminIdempotencia}Page.tsx = 0 (hoje 19). rg -n 'text-3xl' src/components/ponto/PontoGeoAnalytics.tsx = 0 (hoje 1). Em 1366x768, os números dos cartões de /horas-extras, /banco-horas e /turnos medem 24px. Em 375, valor em R$ aparece inteiro. Em /ponto a 1366 e 375, o saldo de horas não encosta na borda e continua verde ou vermelho. Vitest de MetricCard, PontoDashboardCards e PontoGeoAnalytics passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E062 — Subir os itens do menu lateral de 13 para 14 px
 
@@ -1045,7 +1045,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg "fontSize(=\{|: ?)['\"]?(9|10|11)" src/components src/pages -g '!**/_.test._' | wc -l → 0 (hoje 79). rg '<Legend\b' src -g '!**/_.test._' | rg -v wrapperStyle | wc -l → 0 (hoje 13). Em 1366x768 e em 375, abrir /dashboard-executivo, /ponto, /folha e /banco-horas: eixos e legendas medem 12 px, sem rótulo sobreposto nem cortado. npm run lint:ci, npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E034, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E064 — Eliminar texto abaixo de 12 px nos componentes base, na moldura e nas notificações
 
@@ -1289,7 +1289,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** Definir X=(-g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' -g '!**/PontoKioskPage.tsx' -g '!**/ContratacaoPage.tsx' -g '!**/TokenInput.tsx' -g '!**/LoginPage.tsx' -g '!**/PontoClockRegister.tsx' -g '!**/MobileQuickActions.tsx' -g '!**/app-pagination.tsx' -g '!**/data-table-toolbar.tsx' -g '!\**/treinamentos/*Filtros.tsx'). rg -U --count-matches --no-filename '<Button\b(?:=>|[^>])*?["'"'"' ]h-(5|6|7|12|14|\[)' src "${X[@]}" → nenhuma linha (hoje soma 216). rg -UP --count-matches --no-filename '<Button\b(?:=>|[^>])_?["'"'"' ]h-11(?! sm:h-)' src "${X[@]}" → nenhuma linha (hoje soma 28). Em 1366x768, os ícones da coluna Ações de /horas-extras medem 32x32 (hoje 29x29) e, em /premiacoes, as abas, o período, CSV, PDF e Nova Campanha medem 36 px na mesma linha. Em 375, os botões que eram de 44 px continuam com 44 px. npm run verificar:layout, npm run verificar:tipografia e os 5 testes citados passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E076 — Remover o gradiente limão dos 45 botões que já são primários
 
@@ -1421,7 +1421,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -o '(border|divide)-border/[0-9]+' src -g '*.tsx' -g '*.ts' -g '!*.test.*' -g '!**/__tests__/**' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' | wc -l` dá 0 (hoje 1561). `rg -c 'border-border/' src/index.css` não acha nada (hoje 2). Em 1366x768, nos temas claro e escuro, os cards de /faltas e os campos de /documentos têm contorno visível e contínuo. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** G · **Risco:** M
 - **Depende de:** E044, E050
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 
@@ -1488,7 +1488,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'font-bold text-lg|ShieldCheck' src/pages/ColaboradorDetalhesPage.tsx | wc -l` dá 0 (hoje 5). `rg -n 'text-sm whitespace-nowrap' src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx | wc -l` dá 0 (hoje 3). Em 1366x768: 5 campos numa linha, com matrícula e CPF, sem escudo verde. Com pendência, Próximos Eventos fica 24px abaixo de Pendências, na mesma coluna. Na aba Carreira nenhum valor sai do quadro. Em Financeiro e Benefícios os valores alinham à direita. Em 375 os campos ficam em 2 colunas.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E013, E042, E044, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E087 — Deixar as ações da folha visíveis e a linha com até 49px
 
@@ -1556,7 +1556,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-4|lg:col-span-[13]|"rounded-xl h-11' src/pages/HoleritesPage.tsx | wc -l` dá 0 (hoje 5). Em 1366x768, em /holerites: o quadro da tabela mede cerca de 1062px e os 2 filtros ficam em uma linha, com campos de 36px. Clicar no rótulo leva ao campo. Em 375 os filtros empilham em largura total, com 44px de altura.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E006, E072, E075, E078, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E090 — Compactar os 3 cartões e destacar uma só ação na Gestão Bancária
 
@@ -1578,7 +1578,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'from-info to-primary text|text-success font-body|text-warning font-body' src/pages/FinanceiroBancarioPage.tsx | wc -l` dá 0 (hoje 4). Em 1366x768, em /financeiro-bancario, sem competência escolhida: cartões de até 150px (hoje 182), aviso visível, 1 só botão preenchido na tela, primeira linha do histórico até y=580 (hoje 617) e números alinhados à direita. Em 375 os cartões empilham e os botões medem 44px.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E027, E075, E077, E078, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E091 — Trazer o registro de ponto para o topo e equilibrar os cartões
 
@@ -1633,7 +1633,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'h-full w-full table-fixed|min-w-\[104px\]|h-\[22px\] w-\[22px\] rounded|w-\[34px\]" />' src/components/banco-horas/ExtratoBancoHoras.tsx` = 0 (hoje 4). `rg -n 'border-primary bg-primary' src/components/banco-horas/CabecalhoBancoHoras.tsx` = 0 (hoje 1). Em 1366x768: linhas de 48px (as 8 somam 384px, hoje 560px), texto da busca inteiro e só 'Lançar horas' em limão. O teste BancoHorasCabecalho passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E094 — Encurtar o vazio de aprovações e alinhar a tabela de Horas Extras
 
@@ -1652,7 +1652,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<EmptyState' src/components/horas-extras/AprovacoesPendentes.tsx` = 0 (hoje 1). `rg -n 'h-\[34px\] w-\[34px\]' src/components/horas-extras/CabecalhoSolicitacoes.tsx` = 0 (hoje 1). `rg -n 'order-last' src/pages/HorasExtrasPage.tsx` = 1 (hoje 0). Em 1366x768 sem pendências: ao menos 4 linhas de 48px visíveis, Horas à direita e sem rolagem lateral. Em 375x812 com pendências: o primeiro cartão com Aprovar e Rejeitar aparece sem rolar. Testes de src/components/horas-extras passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E057, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E095 — Compactar a lista de Férias e manter alertas e botões dentro dos cartões
 
@@ -1690,7 +1690,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'orange-|#f0f0f0|#888|#f5f5f5|#ef4444|#fca5a5|text-(green|gray|blue)-600' src/pages/AfastamentosPage.tsx | rg -v 'gradient|from-'` = 0 (hoje 10). `rg -n 'window.location.search|bg-(blue|green|gray|orange|red)-(100|500)' src/components/afastamentos/AfastamentoTable.tsx` = 0 (hoje 8). Em 1366x768: a lista começa acima de y=440 e o cartão de perícias vazio tem até 160px. Em 375, rolando a janela Novo Afastamento, nenhum texto aparece abaixo do botão 'Concluir Registro'. Testes AfastamentoTable, AfastamentoStats e AfastamentoForm passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E043, E044, E055, E063, E073, E077, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E097 — Subir a lista de eventos do eSocial e deixar um só botão principal
 

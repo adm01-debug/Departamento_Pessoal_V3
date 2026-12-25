@@ -81,7 +81,7 @@ export function PrazosAlertasCard({ colaboradorId }: { colaboradorId: string }) 
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated shrink-0 h-[174px] flex flex-col"
+      className="border border-border rounded-2xl shadow-elevated shrink-0 h-[174px] flex flex-col"
     >
       <CardContent className="p-4 flex-1 flex flex-col min-h-0">
         <div className="flex items-start justify-between gap-2 mb-1 shrink-0">
@@ -126,7 +126,7 @@ export function PrazosAlertasCard({ colaboradorId }: { colaboradorId: string }) 
               </div>
             ) : (
               alertas.map((a) => (
-                <div key={a.id} className="flex items-center gap-2.5 py-2.5 border-b border-border/20 last:border-0">
+                <div key={a.id} className="flex items-center gap-2.5 py-2.5 border-b border-border last:border-0">
                   <div
                     className={cn(
                       'h-8 w-8 rounded-full flex items-center justify-center shrink-0',
