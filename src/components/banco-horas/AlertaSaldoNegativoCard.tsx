@@ -138,19 +138,19 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
             }}
             className="flex min-w-0 items-center gap-[7px] py-[4px] first:pt-0"
           >
-            <UserAvatar name={colaborador.nome} size="sm" className="h-[22px] w-[22px] shrink-0 text-[10px]" />
+            <UserAvatar name={colaborador.nome} size="sm" className="h-[22px] w-[22px] shrink-0 text-caption" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-medium leading-tight text-foreground" title={colaborador.nome}>
+              <p className="truncate text-caption font-medium leading-tight text-foreground" title={colaborador.nome}>
                 {colaborador.nome}
               </p>
               <p
-                className="mt-[1px] truncate text-[10px] leading-tight text-muted-foreground"
+                className="mt-[1px] truncate text-caption leading-tight text-muted-foreground"
                 title={colaborador.departamento}
               >
                 {colaborador.departamento}
               </p>
             </div>
-            <span className="shrink-0 text-[11px] font-semibold tabular-nums text-destructive">
+            <span className="shrink-0 text-body text-numeric tabular-nums text-destructive">
               {formatarHorasBanco(colaborador.saldo)}
             </span>
           </motion.li>
@@ -165,24 +165,24 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
           <ul className="flex flex-col">
             {apuracoes.slice(0, LIMITE_VISIVEL).map((apuracao) => (
               <li key={apuracao.id} className="flex min-w-0 items-center gap-[7px] py-[3px] first:pt-0">
-                <UserAvatar name={apuracao.nome} size="sm" className="h-[22px] w-[22px] shrink-0 text-[10px]" />
+                <UserAvatar name={apuracao.nome} size="sm" className="h-[22px] w-[22px] shrink-0 text-caption" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[11px] font-medium leading-tight text-foreground" title={apuracao.nome}>
+                  <p className="truncate text-caption font-medium leading-tight text-foreground" title={apuracao.nome}>
                     {apuracao.nome}
                   </p>
-                  <p className="mt-[1px] truncate text-[10px] leading-tight text-muted-foreground">
+                  <p className="mt-[1px] truncate text-caption leading-tight text-muted-foreground">
                     {apuracao.saldoVencido > 0 ? 'prazo vencido' : 'acima do teto'}
                     {apuracao.saldoVencido > 0 && apuracao.saldoAcimaDoTeto > 0 ? ' + teto' : ''}
                   </p>
                 </div>
-                <span className="shrink-0 text-[11px] font-semibold tabular-nums text-warning">
+                <span className="shrink-0 text-body text-numeric tabular-nums text-warning">
                   {formatarHorasBanco(apuracao.horasAPagar)}
                 </span>
               </li>
             ))}
           </ul>
           {apuracoes.length > LIMITE_VISIVEL && (
-            <p className="mt-[4px] text-[10px] text-muted-foreground">
+            <p className="mt-[4px] text-caption text-muted-foreground">
               + {apuracoes.length - LIMITE_VISIVEL}{' '}
               {apuracoes.length - LIMITE_VISIVEL === 1 ? 'outro colaborador' : 'outros colaboradores'}
             </p>
@@ -202,7 +202,7 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
             <DialogTrigger asChild>
               <button
                 type="button"
-                className="shrink-0 rounded-[7px] text-[10.5px] font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="shrink-0 rounded-[7px] text-caption font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Ver todos
               </button>
@@ -221,16 +221,16 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
                     key={colaborador.id}
                     className="flex min-w-0 items-center gap-[8px] border-b border-border py-[6px] last:border-0"
                   >
-                    <UserAvatar name={colaborador.nome} size="sm" className="h-[24px] w-[24px] shrink-0 text-[10px]" />
+                    <UserAvatar name={colaborador.nome} size="sm" className="h-[24px] w-[24px] shrink-0 text-caption" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] font-medium leading-tight text-foreground">
+                      <p className="truncate text-caption font-medium leading-tight text-foreground">
                         {colaborador.nome}
                       </p>
-                      <p className="mt-[1px] truncate text-[10px] leading-tight text-muted-foreground">
+                      <p className="mt-[1px] truncate text-caption leading-tight text-muted-foreground">
                         {colaborador.departamento}
                       </p>
                     </div>
-                    <span className="shrink-0 text-[11px] font-semibold tabular-nums text-destructive">
+                    <span className="shrink-0 text-body text-numeric tabular-nums text-destructive">
                       {formatarHorasBanco(colaborador.saldo)}
                     </span>
                   </li>
