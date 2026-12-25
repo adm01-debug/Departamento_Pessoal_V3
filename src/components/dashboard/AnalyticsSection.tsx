@@ -289,7 +289,7 @@ export function AnalyticsSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
           onClick={() => navigate('/workflows')}
-          className="border border-border/20 bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-primary/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-primary/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
             <Layers className="h-5 w-5" />
@@ -304,7 +304,7 @@ export function AnalyticsSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.48 }}
           onClick={() => navigate('/relatorios')}
-          className="border border-border/20 bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-info/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-info/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-info/10 text-info group-hover:scale-110 transition-transform">
             <Target className="h-5 w-5" />
@@ -319,7 +319,7 @@ export function AnalyticsSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.51 }}
           onClick={() => navigate('/auditoria')}
-          className="border border-border/20 bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-success/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-success/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-success/10 text-success group-hover:scale-110 transition-transform">
             <Database className="h-5 w-5" />
@@ -334,7 +334,7 @@ export function AnalyticsSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.54 }}
           onClick={() => navigate('/assistente-ia')}
-          className="border border-border/20 bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-warning/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-warning/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-warning/10 text-warning group-hover:scale-110 transition-transform">
             <Zap className="h-5 w-5" />
@@ -352,7 +352,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -403,11 +403,11 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
-              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning-glow">
+              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning/70">
                 <Bell className="h-4 w-4 text-white" />
               </div>
               Notificações
@@ -418,7 +418,7 @@ export function AnalyticsSection({
                   variant="ghost"
                   size="sm"
                   onClick={markAllRead}
-                  className="text-[10px] h-7 px-2 text-primary hover:bg-primary/5"
+                  className="text-[10px]  px-2 text-primary hover:bg-primary/5"
                 >
                   Lidas
                 </Button>
@@ -442,7 +442,7 @@ export function AnalyticsSection({
                     key={n.id}
                     className={cn(
                       'p-2 rounded-xl border transition-all flex gap-3',
-                      n.lida ? 'bg-muted/10 border-border/10 opacity-60' : 'bg-primary/5 border-primary/20'
+                      n.lida ? 'bg-muted/10 border-border opacity-60' : 'bg-primary/5 border-primary/20'
                     )}
                   >
                     <div
@@ -477,7 +477,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-info/20 transition-all"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-info/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -516,7 +516,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.56 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -544,7 +544,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.58 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -580,7 +580,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
         >
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -603,7 +603,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.62 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all cursor-pointer"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all cursor-pointer"
           onClick={() => navigate('/passivo-trabalhista')}
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
@@ -650,7 +650,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -702,7 +702,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -742,7 +742,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -781,7 +781,7 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden"
+          className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">

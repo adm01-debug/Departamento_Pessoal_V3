@@ -38,7 +38,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {epis.length === 0 ? (
-          <Card className="col-span-full rounded-2xl border-border/30">
+          <Card className="col-span-full rounded-2xl">
             <CardContent className="py-12 text-center text-muted-foreground font-body">
               <HardHat className="mx-auto h-12 w-12 mb-4 opacity-30" />
               <p>Nenhum EPI cadastrado</p>
@@ -52,7 +52,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
             >
-              <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all">
+              <Card className="rounded-2xl hover:shadow-elevated transition-all">
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-2">
@@ -89,7 +89,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
       </div>
 
       {entregas.length > 0 && (
-        <Card className="rounded-2xl border-border/30 overflow-hidden mt-4">
+        <Card className="rounded-2xl overflow-hidden mt-4">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">Últimas Entregas</CardTitle>
           </CardHeader>

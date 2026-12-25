@@ -97,7 +97,7 @@ export async function gerarReciboAssinaturaPDF(data: ReciboAssinaturaData): Prom
   doc.text(
     `Gerado em ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`,
     15,
-    doc.internal.pageSize.getHeight() - 10,
+    doc.internal.pageSize.getHeight() - 10
   );
   doc.text('Página 1 de 1', pageW - 15, doc.internal.pageSize.getHeight() - 10, {
     align: 'right',

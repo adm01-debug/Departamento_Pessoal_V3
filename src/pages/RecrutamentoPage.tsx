@@ -616,7 +616,7 @@ export default function RecrutamentoPage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
             {/* Tablist PADRONIZADA com a de Admissões — é o mesmo par de
                 componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
-                de container (`bg-muted/50 rounded-xl p-1 border border-border/30`),
+                de container (`bg-muted/50 rounded-xl p-1 border border-border`),
                 o mesmo trigger transparente com `text-primary` no estado ativo e
                 o MESMO indicador deslizante (`rounded-lg bg-background
                 shadow-xs`). Quem pinta a aba ativa é o indicador, nunca o botão.
@@ -673,7 +673,7 @@ export default function RecrutamentoPage() {
                       <X className="h-3.5 w-3.5" />
                     </button>
                   ) : null}
-                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border/60 bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
+                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
                     ⌘K
                   </kbd>
                 </div>
@@ -763,7 +763,7 @@ export default function RecrutamentoPage() {
                       Novo candidato
                     </Button>
                   </div>
-                  <Card className="rounded-3xl border-border/40 overflow-hidden shadow-xs">
+                  <Card className="rounded-3xl overflow-hidden shadow-xs">
                     <CardContent className="p-0">
                       <div className="overflow-x-auto">
                         <table className="w-full text-sm">
@@ -786,12 +786,12 @@ export default function RecrutamentoPage() {
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-border/30">
+                          <tbody className="divide-y divide-border">
                             {candidatos.map((cand: CandidatoRow) => (
                               <tr key={cand.id} className="hover:bg-primary/[0.02] transition-colors group">
                                 <td className="px-6 py-4">
                                   <div className="flex items-center gap-3">
-                                    <div className="h-9 w-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-bold">
+                                    <div className="w-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-bold">
                                       {cand.nome?.charAt(0)}
                                     </div>
                                     <div>

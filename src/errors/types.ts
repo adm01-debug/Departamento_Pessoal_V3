@@ -1,4 +1,4 @@
-export type ErrorType = 
+export type ErrorType =
   | 'VALIDATION_ERROR'
   | 'AUTH_ERROR'
   | 'NETWORK_ERROR'

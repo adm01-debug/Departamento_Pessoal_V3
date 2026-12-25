@@ -399,7 +399,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
       <SheetContent className="flex w-full flex-col gap-0 overflow-hidden p-0 font-body sm:max-w-xl">
         {/* ── Cabeçalho (fixo) ─────────────────────────────────────────── */}
-        <SheetHeader className="shrink-0 space-y-0 border-b border-border/40 bg-card/30 px-5 pb-4 pr-12 pt-5 text-left">
+        <SheetHeader className="shrink-0 space-y-0 border-b border-border bg-card/30 px-5 pb-4 pr-12 pt-5 text-left">
           {/* Bloco de identificação — UM grupo animado (não cada label solto),
               primeiro na cascata. `EntradaPresenca` devolve o keyframe inicial
               que o `initial={false}` do `PageTransition` bloqueia. */}
@@ -436,7 +436,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
 
         <Tabs defaultValue="detalhes" className="flex min-h-0 flex-1 flex-col">
           <div className="shrink-0 px-5 pt-4">
-            <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
+            <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border bg-card/40 p-1">
               <TabsTrigger
                 value="detalhes"
                 className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
@@ -690,14 +690,14 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     size="sm"
                     variant="ghost"
                     onClick={() => setMostrarBaseCalculo((v) => !v)}
-                    className="h-7 shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
+                    className="shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
                   >
                     <Info className="h-3 w-3" />
                     {mostrarBaseCalculo ? 'Ocultar base' : 'Ver base de cálculo'}
                   </Button>
                 }
               >
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border/40 bg-card/40 p-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card/40 p-2.5">
                   <span className="flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
                     <History className="h-3 w-3 shrink-0" />
                     <span className="truncate">
@@ -719,7 +719,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 </div>
 
                 {mostrarBaseCalculo && (
-                  <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border border-border/40 bg-muted/20 p-3">
+                  <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border border-border bg-muted/20 p-3">
                     <InfoPar label="Salário-base" valor={formatCurrency(d.salario_base)} />
                     <InfoPar label="Tipo" valor={TIPO_LABELS[d.tipo] ?? d.tipo ?? '—'} />
                     <InfoPar label="Admissão" valor={formatDate(admissao)} />
@@ -898,7 +898,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   />
                 )}
                 {homologacaoFinalizada && !pagamentoRegistrado && d.assinado_empresa && d.assinado_colaborador && (
-                  <div className="space-y-2 rounded-md border border-border/60 p-2.5">
+                  <div className="space-y-2 rounded-md border border-border p-2.5">
                     <Label htmlFor="comprovante-pagamento" className="text-[11px] font-body">
                       Comprovante do pagamento (opcional)
                     </Label>
@@ -979,7 +979,7 @@ function SecaoCard({
 }) {
   return (
     <EntradaPresenca>
-      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border/40 bg-card/40 p-3.5">
+      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border bg-card/40 p-3.5">
         <header className="mb-3 flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -1027,7 +1027,7 @@ function ResumoCard({
         {...entradaCard(index)}
         className={cn(
           'min-w-0 rounded-xl border p-2.5',
-          destaque ? 'border-primary/30 bg-primary/10' : 'border-border/40 bg-card/50'
+          destaque ? 'border-primary/30 bg-primary/10' : 'border-border bg-card/50'
         )}
       >
         <span className="flex items-center gap-1.5 text-muted-foreground">
@@ -1062,7 +1062,7 @@ function MetaCard({
 }) {
   return (
     <EntradaPresenca>
-      <motion.div {...entradaCard(index)} className="min-w-0 rounded-xl border border-border/40 bg-card/40 p-2.5">
+      <motion.div {...entradaCard(index)} className="min-w-0 rounded-xl border border-border bg-card/40 p-2.5">
         <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-wide text-muted-foreground">
           <Icon className="h-3 w-3 shrink-0" />
           {label}
@@ -1128,7 +1128,7 @@ function EtapaStepper({ etapa }: { etapa: string }) {
                     ? 'border-primary bg-primary text-primary-foreground'
                     : emAndamento
                       ? 'border-primary bg-primary/15 text-primary'
-                      : 'border-border/50 bg-muted/40 text-muted-foreground'
+                      : 'border-border bg-muted/40 text-muted-foreground'
                 )}
               >
                 {concluida ? <Check className="h-3 w-3" /> : i + 1}
@@ -1171,7 +1171,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
       {documentos.map((doc) => {
         const podeBaixar = doc.disponivel && doc.baixavel && Boolean(onBaixarTRCT);
         return (
-          <div key={doc.nome} className="flex items-center gap-3 rounded-xl border border-border/40 bg-card/40 p-2.5">
+          <div key={doc.nome} className="flex items-center gap-3 rounded-xl border border-border bg-card/40 p-2.5">
             <span
               className={cn(
                 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
@@ -1190,7 +1190,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
                 onClick={onBaixarTRCT}
                 title="Baixar documento"
                 aria-label={`Baixar ${doc.nome}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/40 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <Download className="h-3.5 w-3.5" />
               </button>
@@ -1200,7 +1200,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
                   'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium',
                   doc.disponivel
                     ? 'border-success/30 bg-success/10 text-success'
-                    : 'border-border/50 bg-muted/40 text-muted-foreground'
+                    : 'border-border bg-muted/40 text-muted-foreground'
                 )}
               >
                 {doc.disponivel ? 'Disponível' : 'Pendente'}
@@ -1235,7 +1235,7 @@ function KpiCard({
         {...entradaCard(index)}
         className={cn(
           'min-w-0 rounded-2xl border p-2.5',
-          destaque ? 'border-primary/30 bg-primary/10' : 'border-border/40 bg-card/40'
+          destaque ? 'border-primary/30 bg-primary/10' : 'border-border bg-card/40'
         )}
       >
         <span className={cn('flex h-7 w-7 items-center justify-center rounded-lg', TOM_BG[tom])}>
@@ -1274,7 +1274,7 @@ function BlocoValores({
 }) {
   return (
     <EntradaPresenca>
-      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border/40 bg-card/40 p-3.5">
+      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border bg-card/40 p-3.5">
         <header className="mb-2.5 flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon className={cn('h-3.5 w-3.5 shrink-0', TOM_TEXTO[tom])} />

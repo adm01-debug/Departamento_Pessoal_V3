@@ -244,7 +244,7 @@ export default function AdminCatPage() {
         <Icon className={`h-4 w-4 ${tone}`} />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{String(value ?? 0)}</div>
+        <div className="text-data">{String(value ?? 0)}</div>
       </CardContent>
     </Card>
   );
@@ -254,7 +254,7 @@ export default function AdminCatPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
-            <ShieldAlert className="h-7 w-7 text-destructive" />
+            <ShieldAlert className="w-7 text-destructive" />
             CAT Eletrônica (S-2210)
           </h1>
           <p className="text-muted-foreground text-sm">

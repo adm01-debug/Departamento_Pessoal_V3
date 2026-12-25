@@ -57,7 +57,7 @@ export function HistoryTimeline({
     return (
       <div
         data-testid="history-timeline"
-        className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border/30 py-16 text-center"
+        className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border py-16 text-center"
       >
         <History className="h-8 w-8 text-muted-foreground/40" />
         {hasActiveFilters ? (
@@ -80,7 +80,7 @@ export function HistoryTimeline({
   }
 
   return (
-    <div data-testid="history-timeline" className="rounded-xl border border-border/30 overflow-hidden">
+    <div data-testid="history-timeline" className="rounded-xl border border-border overflow-hidden">
       {groups.map(({ year, events: yearEvents }) => (
         <HistoryYearGroup
           key={year}

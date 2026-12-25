@@ -1,7 +1,16 @@
 import { useFeriasCursor } from '@/hooks/useFeriasCursor';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, ChevronDown, Loader2, User, Info, FileText } from 'lucide-react';
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  Loader2,
+  User,
+  Info,
+  FileText,
+} from 'lucide-react';
 import { useState } from 'react';
 import { format, startOfMonth, endOfMonth, addMonths, subMonths, isWithinInterval } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -34,7 +43,13 @@ const LOTE_CALENDARIO = 200;
 const LIMITE_CALENDARIO = 10_000;
 
 export function CalendarioFerias() {
-  const { data: ferias, hasMore, isLoadingMore, loadMore, error: erroAgenda } = useFeriasCursor({ limit: LOTE_CALENDARIO });
+  const {
+    data: ferias,
+    hasMore,
+    isLoadingMore,
+    loadMore,
+    error: erroAgenda,
+  } = useFeriasCursor({ limit: LOTE_CALENDARIO });
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<FeriasItem | null>(null);
 
@@ -68,15 +83,15 @@ export function CalendarioFerias() {
       case 'pendente_aprovacao':
         return 'bg-warning/10 border-warning/30 text-warning';
       case 'concluida':
-        return 'bg-muted/50 border-border/40 text-muted-foreground';
+        return 'bg-muted/50 border-border text-muted-foreground';
       default:
-        return 'bg-muted/10 border-border/20';
+        return 'bg-muted/10 border-border';
     }
   };
 
   return (
-    <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
-      <CardHeader className="bg-muted/30 pb-4 border-b border-border/40">
+    <Card className="shadow-xs rounded-2xl overflow-hidden">
+      <CardHeader className="bg-muted/30 pb-4 border-b border-border">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-display flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-primary" />
@@ -162,9 +177,7 @@ export function CalendarioFerias() {
                 {isLoadingMore ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronDown className="h-4 w-4" />}
                 {ferias.length >= LIMITE_CALENDARIO ? 'Limite da agenda atingido' : 'Carregar mais per\u00edodos'}
               </Button>
-              <p className="text-xs text-muted-foreground">
-                J? carregamos {ferias.length} solicita??es nesta agenda.
-              </p>
+              <p className="text-xs text-muted-foreground">J? carregamos {ferias.length} solicita??es nesta agenda.</p>
             </div>
           )}
         </div>
@@ -179,7 +192,7 @@ export function CalendarioFerias() {
             </DialogHeader>
             {selectedEvent && (
               <div className="space-y-6 pt-4">
-                <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-2xl border border-border/40">
+                <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-2xl border border-border">
                   <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                     <User className="h-6 w-6" />
                   </div>

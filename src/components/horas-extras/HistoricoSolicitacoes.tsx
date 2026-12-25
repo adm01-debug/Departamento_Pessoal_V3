@@ -156,13 +156,13 @@ export interface HistoricoSolicitacoesProps {
 const OPCOES_POR_PAGINA = [10, 25, 50] as const;
 
 /**
- * Cabeçalho da tabela — 32 px de classe (40 px renderizados), rótulo discreto
- * mas legível (10 px → 12,5 px). `px-[10px]` alinha com as células.
+ * Cabeçalho da tabela — `h-10` com o rótulo `text-overline`, o mesmo par das
+ * outras tabelas do sistema. Fica no fluxo: rola com as linhas, sem fixar.
  */
-const CLASSE_CABECALHO = 'h-[32px] px-[10px] text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
+const CLASSE_CABECALHO = 'h-10 px-3 text-overline text-muted-foreground';
 
-/** Célula padrão: `py-[10px]` → linha de ~59 px renderizados com o conteúdo. */
-const CLASSE_CELULA = 'px-[10px] py-[10px]';
+/** Célula padrão: `py-1` com a linha em `h-12` — 48 px por solicitação. */
+const CLASSE_CELULA = 'px-3 py-1';
 
 /**
  * COLUNA AÇÕES — largura ESTÁVEL, a mesma nas sete linhas e em qualquer status.
@@ -185,7 +185,7 @@ const CLASSE_COLUNA_ACOES = 'w-[1%] whitespace-nowrap';
  * de cada escolha está no módulo compartilhado; aqui só se mantém o nome local
  * `CLASSE_LINHA`, usado no `<tr>` da tabela.
  */
-const CLASSE_LINHA = CLASSE_LINHA_HOVER;
+const CLASSE_LINHA = cn(CLASSE_LINHA_HOVER, 'h-12');
 
 export function HistoricoSolicitacoes({
   solicitacoes,
@@ -293,10 +293,10 @@ export function HistoricoSolicitacoes({
         <MotionCard
           {...propsEntradaGlobal(posicaoEntrada, entradaConteudoGlobal)}
           data-entrada="cascata"
-          className="overflow-hidden rounded-[11px] border-border/50"
+          className="overflow-hidden rounded-[11px] border-border"
         >
           {/* Cabeçalho da seção — respiro de 18,75 × 16,25 px renderizados */}
-          <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px] border-b border-border/40 px-[15px] pb-[10px] pt-[13px]">
+          <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px] border-b border-border px-[15px] pb-[10px] pt-[13px]">
             <div className="flex min-w-0 items-center gap-[10px]">
               <span className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-[9px] bg-info/15 text-info">
                 <History className="h-[15px] w-[15px]" aria-hidden />
@@ -345,7 +345,7 @@ export function HistoricoSolicitacoes({
               em QUALQUER largura. Agora cada select pede o que o seu texto
               precisa, a busca absorve a sobra e, se nem assim couber tudo, os
               controles descem para a linha seguinte. */}
-          <div className="flex flex-wrap items-center gap-[10px] border-b border-border/40 px-[15px] pb-[12px] pt-[12px]">
+          <div className="flex flex-wrap items-center gap-[10px] border-b border-border px-[15px] pb-[12px] pt-[12px]">
             <div className="relative min-w-0 flex-[3_1_220px]">
               <Search
                 className="pointer-events-none absolute left-[12px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-muted-foreground"
@@ -437,7 +437,7 @@ export function HistoricoSolicitacoes({
                     <TableHead className={CLASSE_CABECALHO}>Colaborador</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Data da solicitação</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Data da realização</TableHead>
-                    <TableHead className={CLASSE_CABECALHO}>Horas</TableHead>
+                    <TableHead className={cn(CLASSE_CABECALHO, 'text-right')}>Horas</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Motivo</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Status</TableHead>
                     <TableHead className={cn(CLASSE_CABECALHO, CLASSE_COLUNA_ACOES, 'text-right')}>Ações</TableHead>
@@ -493,13 +493,13 @@ export function HistoricoSolicitacoes({
                         <TableCell
                           className={cn(
                             CLASSE_CELULA,
-                            'whitespace-nowrap text-[11px] font-semibold tabular-nums text-foreground'
+                            'whitespace-nowrap text-right text-[11px] font-semibold tabular-nums text-foreground'
                           )}
                         >
                           {formatarHoras(s.horas_solicitadas)}
                         </TableCell>
                         <TableCell className={CLASSE_CELULA}>
-                          <p className="max-w-[260px] truncate text-[11px] text-muted-foreground" title={motivo}>
+                          <p className="max-w-[200px] truncate text-[11px] text-muted-foreground" title={motivo}>
                             {motivo}
                           </p>
                         </TableCell>
@@ -525,7 +525,7 @@ export function HistoricoSolicitacoes({
               </Table>
 
               {/* Paginação integrada ao rodapé da tabela */}
-              <div className="border-t border-border/40 px-[15px] py-[6px]">
+              <div className="border-t border-border px-[15px] py-[6px]">
                 <AppPagination
                   page={paginaAtual}
                   total={totalFiltrado}

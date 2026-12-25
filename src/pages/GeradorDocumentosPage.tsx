@@ -336,7 +336,7 @@ export default function GeradorDocumentosPage() {
               transition={{ delay: i * 0.05 }}
             >
               <Card
-                className="group border border-border/30 hover:border-primary/40 shadow-elevated hover:shadow-glow transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
+                className="group border hover:border-primary/40 shadow-elevated hover:shadow-glow transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
                 onClick={() => setSelectedTemplate(id)}
               >
                 <div

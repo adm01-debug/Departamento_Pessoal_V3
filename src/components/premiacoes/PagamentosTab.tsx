@@ -346,7 +346,7 @@ export function PagamentosTab({
         <Button
           variant="outline"
           size="sm"
-          className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+          className="border-warning/40 bg-transparent text-[10px] text-warning"
           onClick={onTentarNovamente}
         >
           Tentar novamente
@@ -363,8 +363,8 @@ export function PagamentosTab({
     <EntradaPresenca>
       {aviso && <div className="mb-3.5">{aviso}</div>}
       {/* Grade principal: tabela e fluxo (~80%) + painéis laterais (~20%).
-          Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
-      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
+          Abaixo de `2xl` as colunas empilham (a lateral desce inteira). */}
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 2xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
         {/* ─── COLUNA PRINCIPAL ─────────────────────────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-3.5">
           {/* 2 · Indicadores financeiros */}
@@ -375,7 +375,7 @@ export function PagamentosTab({
               aria-label="Carregando indicadores de pagamento"
             >
               {[0, 1, 2, 3].map((cartao) => (
-                <div key={cartao} className="space-y-2 rounded-[14px] border border-border/50 bg-card/60 p-4">
+                <div key={cartao} className="space-y-2 rounded-[14px] border border-border bg-card/60 p-4">
                   <Skeleton className="h-3 w-24" />
                   <Skeleton className="h-6 w-32" />
                   <Skeleton className="h-2.5 w-20" />
@@ -389,13 +389,13 @@ export function PagamentosTab({
           {/* 3 · Fluxo de pagamento (horizontal, filtrável) */}
           {carregando ? (
             <div
-              className="flex flex-wrap items-center gap-5 rounded-[14px] border border-border/50 bg-card/60 px-4 py-4"
+              className="flex flex-wrap items-center gap-5 rounded-[14px] border border-border bg-card/60 px-4 py-4"
               aria-busy="true"
               aria-label="Carregando fluxo de pagamento"
             >
               {ETAPAS_FLUXO.map((etapa) => (
                 <div key={etapa.valor} className="flex items-center gap-2">
-                  <Skeleton className="h-7 w-7 rounded-full" />
+                  <Skeleton className="w-7 rounded-full" />
                   <div className="space-y-1.5">
                     <Skeleton className="h-3 w-24" />
                     <Skeleton className="h-2.5 w-12" />
@@ -412,7 +412,7 @@ export function PagamentosTab({
           )}
 
           {/* 4 · Barra de filtros */}
-          <div className="flex min-h-[64px] min-w-0 flex-wrap items-center gap-3 rounded-[14px] border border-border/50 bg-card/60 px-4 py-3">
+          <div className="flex min-h-[64px] min-w-0 flex-wrap items-center gap-3 rounded-[14px] border border-border bg-card/60 px-4 py-3">
             <motion.div {...entradaCard(indiceEntrada('filtros', 0))} className="relative w-full min-w-[180px] flex-1">
               <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -420,7 +420,7 @@ export function PagamentosTab({
                 onChange={(e) => atualizarFiltros({ busca: e.target.value })}
                 placeholder="Buscar por colaborador, campanha..."
                 aria-label="Buscar pagamentos"
-                className="h-10 rounded-xl border-border/50 bg-background pl-10 text-[13px]"
+                className="h-10 rounded-xl border-border bg-background pl-10 text-[13px]"
               />
             </motion.div>
 
@@ -433,7 +433,7 @@ export function PagamentosTab({
               <Select value={filtros.etapa} onValueChange={(v) => atualizarFiltros({ etapa: v as FiltroEtapaFluxo })}>
                 <SelectTrigger
                   aria-label="Etapa do fluxo"
-                  className="h-10 rounded-xl border-border/50 bg-background text-[12.5px]"
+                  className="h-10 rounded-xl border-border bg-background text-[12.5px]"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -460,7 +460,7 @@ export function PagamentosTab({
               <Select value={filtros.campanha} onValueChange={(v) => atualizarFiltros({ campanha: v })}>
                 <SelectTrigger
                   aria-label="Campanha"
-                  className="h-10 rounded-xl border-border/50 bg-background text-[12.5px]"
+                  className="h-10 rounded-xl border-border bg-background text-[12.5px]"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -481,7 +481,7 @@ export function PagamentosTab({
               <Select value={filtros.status} onValueChange={(v) => atualizarFiltros({ status: v })}>
                 <SelectTrigger
                   aria-label="Status"
-                  className="h-10 rounded-xl border-border/50 bg-background text-[12.5px]"
+                  className="h-10 rounded-xl border-border bg-background text-[12.5px]"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -505,7 +505,7 @@ export function PagamentosTab({
               >
                 <SelectTrigger
                   aria-label="Ordenar por"
-                  className="h-10 rounded-xl border-border/50 bg-background text-[12.5px]"
+                  className="h-10 rounded-xl border-border bg-background text-[12.5px]"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -542,7 +542,7 @@ export function PagamentosTab({
                         'h-10 w-10 rounded-xl border transition-colors duration-200 ease-in-out',
                         temFiltrosAtivos
                           ? 'border-primary/60 bg-primary/10 text-primary hover:border-primary/80 hover:bg-primary/20 hover:text-primary'
-                          : 'border-border/50 bg-background text-muted-foreground hover:border-border hover:bg-accent hover:text-foreground'
+                          : 'border-border bg-background text-muted-foreground hover:border-border hover:bg-accent hover:text-foreground'
                       )}
                     >
                       <FilterX className="h-4 w-4" />
@@ -595,14 +595,14 @@ export function PagamentosTab({
               renderização, sem perder o dado nem a operação. */}
           {carregando ? (
             <div
-              className="overflow-hidden rounded-[14px] border border-border/50 bg-card/60"
+              className="overflow-hidden rounded-[14px] border border-border bg-card/60"
               aria-busy="true"
               aria-label="Carregando pagamentos"
             >
-              <div className="flex h-[38px] items-center border-b border-border/40 bg-muted/20 px-4">
+              <div className="flex h-[38px] items-center border-b border-border bg-muted/20 px-4">
                 <Skeleton className="h-3 w-40" />
               </div>
-              <div className="divide-y divide-border/25">
+              <div className="divide-y divide-border">
                 {[0, 1, 2, 3, 4, 5].map((linha) => (
                   <div
                     key={linha}
@@ -617,7 +617,7 @@ export function PagamentosTab({
                   </div>
                 ))}
               </div>
-              <div className="flex min-h-[44px] items-center border-t border-border/40 px-4">
+              <div className="flex min-h-[44px] items-center border-t border-border px-4">
                 <Skeleton className="h-3 w-48" />
               </div>
             </div>

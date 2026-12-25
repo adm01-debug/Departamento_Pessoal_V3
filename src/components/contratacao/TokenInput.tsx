@@ -37,7 +37,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <Card className="w-full max-w-md shadow-2xl border-0 rounded-3xl overflow-hidden">
           <div className="h-2 bg-gradient-to-r from-primary via-primary-glow to-primary" />
@@ -77,7 +77,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
               )}
             </div>
             <Button
-              className="w-full h-14 rounded-2xl text-lg font-bold shadow-glow hover:scale-[1.02] transition-all"
+              className="w-full  rounded-2xl text-lg font-bold shadow-glow hover:scale-[1.02] transition-all"
               onClick={handleSubmit}
               disabled={!token || loading}
             >

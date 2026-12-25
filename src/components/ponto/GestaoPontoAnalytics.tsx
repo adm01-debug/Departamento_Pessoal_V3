@@ -40,6 +40,7 @@ import { PontoLeaderboard } from './PontoLeaderboard';
 import { DicaFluxoEntradas } from './PontoFluxoEntradasDica';
 // MOCK VISUAL — ver src/mocks/pontoFluxoMock.ts
 import { HORARIOS_FLUXO_ENTRADAS, serieFluxoEntradasDemonstrativa } from '@/mocks/pontoFluxoMock';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 // As barras mantêm o tooltip padrão do Recharts (mesmo visual da referência).
 const TooltipBarras = TooltipGrafico;
@@ -268,7 +269,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
 
         <Card
           className={cn(
-            'bg-gradient-to-br from-transparent border-border/40',
+            'bg-gradient-to-br from-transparent border-border',
             complianceStats.interjornadaViolations > 0
               ? 'to-destructive/5 border-destructive/20'
               : 'to-success/5 border-success/20'
@@ -329,7 +330,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-border/40 shadow-xs rounded-2xl overflow-hidden">
+        <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-primary" /> Distribuição de Status
@@ -365,13 +366,17 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     strokeLinecap="butt"
                   />
                   <TooltipGrafico content={<ConteudoTooltipRosca />} />
-                  <Legend />
+                  <Legend
+                    wrapperStyle={LEGENDA_GRAFICO}
+                    iconSize={8}
+                    formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                  />
                 </PieChart>
               </ResponsiveContainer>
               <div ref={refBarras} className="mt-2 h-28">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={segmentosRosca} barCategoryGap="28%">
-                    <XAxis dataKey="label" fontSize={10} tickLine={false} axisLine={false} />
+                    <XAxis dataKey="label" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
                     <TooltipBarras
                       contentStyle={{
                         backgroundColor: 'hsl(var(--background))',
@@ -396,7 +401,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
           </CardContent>
         </Card>
 
-        <Card className="border border-border/40 shadow-xs rounded-2xl overflow-hidden">
+        <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2">
             <CardTitle className="text-sm font-display flex items-center gap-2">
               <Activity className="h-4 w-4 text-info" /> Fluxo de Entradas por Horário
@@ -413,8 +418,8 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                  <XAxis dataKey="hour" fontSize={10} />
-                  <YAxis fontSize={10} />
+                  <XAxis dataKey="hour" tick={EIXO_GRAFICO} />
+                  <YAxis tick={EIXO_GRAFICO} />
                   <TooltipFluxoEntradas dados={hourDistribution} reduzido={reduzirMovimento} />
                   <Area
                     type="monotone"
@@ -452,7 +457,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     {complianceStats.interjornadaViolations} ocorrências
                   </Badge>
                 </div>
-                <div className="bg-background/50 p-3 rounded-xl border border-border/50">
+                <div className="bg-background/50 p-3 rounded-xl border border-border">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
                     A CLT exige 11h consecutivas de descanso entre jornadas. O sistema detectou possíveis violações que
                     podem gerar horas extras a 100%.
@@ -475,7 +480,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     {complianceStats.excessiveWorkdays} ocorrências
                   </Badge>
                 </div>
-                <div className="bg-background/50 p-3 rounded-xl border border-border/50">
+                <div className="bg-background/50 p-3 rounded-xl border border-border">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
                     Jornadas acima de 10h diárias são proibidas por lei, salvo exceções específicas. Mantenha o
                     monitoramento ativo.
@@ -495,7 +500,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     {complianceStats.shortIntervals} ocorrências
                   </Badge>
                 </div>
-                <div className="bg-background/50 p-3 rounded-xl border border-border/50">
+                <div className="bg-background/50 p-3 rounded-xl border border-border">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
                     Intervalos inferiores a 1h (para jornadas acima de 6h) são passíveis de indenização. Automatize
                     alertas para os gestores.
