@@ -76,6 +76,7 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
+        card: '0 1px 2px 0 rgb(0 0 0 / 0.06)',
         glow: '0 0 20px -5px hsl(var(--primary) / 0.3)',
         'glow-xp': '0 0 20px -5px hsl(var(--xp) / 0.4)',
         'glow-coins': '0 0 20px -5px hsl(var(--coins) / 0.4)',

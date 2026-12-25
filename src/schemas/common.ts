@@ -5,6 +5,7 @@
  *   - supabase/functions/_shared/schemas/common.ts (via copy)
  */
 import { z } from 'zod';
+import { validarCNPJ } from '@/lib/documentos';
 
 /**
  * Forma de uuid aceita pelo Postgres — `z.string().uuid()` (zod v4) exige os
@@ -36,7 +37,12 @@ export const cepSchema = z.object({
 });
 
 export const cnpjSchema = z.object({
-  cnpj: z.string().regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido'),
+  // Espelha supabase/functions/_shared/schemas/common.ts: o regex confere a
+  // forma, o refine confere o dígito verificador.
+  cnpj: z
+    .string()
+    .regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, 'CNPJ inválido')
+    .refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'),
 });
 
 export const holeriteSchema = z.object({

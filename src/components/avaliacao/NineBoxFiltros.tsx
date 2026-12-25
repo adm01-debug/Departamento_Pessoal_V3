@@ -87,7 +87,7 @@ export function NineBoxFiltros({
       />
 
       <Select value={departamento || TODOS} onValueChange={(v) => onDepartamento(v === TODOS ? '' : v)}>
-        <SelectTrigger aria-label="Departamento" className="h-9 w-full rounded-lg sm:w-[180px]">
+        <SelectTrigger aria-label="Departamento" className="w-full rounded-lg sm:w-[180px]">
           <SelectValue placeholder="Departamento" />
         </SelectTrigger>
         <SelectContent>
@@ -101,7 +101,7 @@ export function NineBoxFiltros({
       </Select>
 
       <Select value={cargo || TODOS} onValueChange={(v) => onCargo(v === TODOS ? '' : v)}>
-        <SelectTrigger aria-label="Cargo" className="h-9 w-full rounded-lg sm:w-[180px]">
+        <SelectTrigger aria-label="Cargo" className="w-full rounded-lg sm:w-[180px]">
           <SelectValue placeholder="Cargo" />
         </SelectTrigger>
         <SelectContent>
@@ -119,7 +119,7 @@ export function NineBoxFiltros({
           <Button
             variant="outline"
             size="sm"
-            className="h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
+            className="shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Mais filtros
@@ -140,7 +140,7 @@ export function NineBoxFiltros({
             <span
               className={cn(
                 'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                comPdi ? 'border-primary bg-primary/20 text-primary' : 'border-border/60'
+                comPdi ? 'border-primary bg-primary/20 text-primary' : 'border-border'
               )}
             >
               {comPdi && <Check className="h-3 w-3" />}
@@ -156,9 +156,7 @@ export function NineBoxFiltros({
             <span
               className={cn(
                 'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                emAtencao
-                  ? 'border-destructive-vivid bg-destructive-vivid/20 text-destructive-vivid'
-                  : 'border-border/60'
+                emAtencao ? 'border-destructive-vivid bg-destructive-vivid/20 text-destructive-vivid' : 'border-border'
               )}
             >
               {emAtencao && <Check className="h-3 w-3" />}
@@ -174,7 +172,7 @@ export function NineBoxFiltros({
           variant="outline"
           size="sm"
           onClick={onLimpar}
-          className="h-9 shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
+          className="shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
         >
           <FilterX className="h-3.5 w-3.5" />
           Limpar filtros
@@ -192,7 +190,7 @@ export function NineBoxFiltros({
             'h-9 shrink-0 gap-2 rounded-lg px-2.5 text-[13px] font-normal transition-colors',
             comparar
               ? 'border-info/50 bg-info/10 text-info hover:bg-info/15 hover:text-info'
-              : 'border-border/40 text-muted-foreground hover:text-foreground'
+              : 'border-border text-muted-foreground hover:text-foreground'
           )}
         >
           <span

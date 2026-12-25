@@ -150,7 +150,7 @@ export default function ContabilidadePage() {
             </div>
             <div className="flex items-center gap-3">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-[200px] rounded-xl border-border/40">
+                <SelectTrigger className="w-[200px] rounded-xl border-border">
                   <SelectValue placeholder="Selecionar Folha" />
                 </SelectTrigger>
                 <SelectContent>
@@ -176,7 +176,7 @@ export default function ContabilidadePage() {
               <Button
                 variant="outline"
                 onClick={exportarSPED}
-                className="rounded-xl gap-2 font-body border-border/40 hover:bg-muted/30"
+                className="rounded-xl gap-2 font-body border-border hover:bg-muted/30"
               >
                 <Download className="h-4 w-4" /> Exportar SPED
               </Button>
@@ -184,36 +184,36 @@ export default function ContabilidadePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <Card className="border border-border/30 rounded-2xl overflow-hidden bg-card/50">
+            <Card className="border rounded-2xl overflow-hidden bg-card/50">
               <CardContent className="p-4 flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-blue-500/10 text-blue-500">
                   <BookOpen className="h-6 w-6" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Contas Ativas</p>
-                  <p className="text-xl font-display font-bold">{planoContas.length}</p>
+                  <p className="text-data">{planoContas.length}</p>
                 </div>
               </CardContent>
             </Card>
-            <Card className="border border-border/30 rounded-2xl overflow-hidden bg-card/50">
+            <Card className="border rounded-2xl overflow-hidden bg-card/50">
               <CardContent className="p-4 flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-success/10 text-success">
                   <History className="h-6 w-6" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Total Lançamentos</p>
-                  <p className="text-xl font-display font-bold">{lancamentos.length}</p>
+                  <p className="text-data">{lancamentos.length}</p>
                 </div>
               </CardContent>
             </Card>
-            <Card className="border border-border/30 rounded-2xl overflow-hidden bg-card/50">
+            <Card className="border rounded-2xl overflow-hidden bg-card/50">
               <CardContent className="p-4 flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-primary/10 text-primary">
                   <Zap className="h-6 w-6" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Status SPED</p>
-                  <p className="text-xl font-display font-bold">Pronto para Envio</p>
+                  <p className="text-heading">Pronto para Envio</p>
                 </div>
               </CardContent>
             </Card>
@@ -227,7 +227,7 @@ export default function ContabilidadePage() {
             </TabsList>
 
             <TabsContent value="lancamentos">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
                     <CardTitle className="text-sm font-display flex items-center gap-2">
@@ -309,7 +309,7 @@ export default function ContabilidadePage() {
             </TabsContent>
 
             <TabsContent value="plano">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <TableIcon className="h-4 w-4 text-primary" /> Estrutura do Plano de Contas
@@ -342,7 +342,7 @@ export default function ContabilidadePage() {
             </TabsContent>
 
             <TabsContent value="provisoes">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     Provisões de 13º e Férias

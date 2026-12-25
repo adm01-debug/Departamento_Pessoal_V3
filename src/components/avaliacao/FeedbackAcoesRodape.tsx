@@ -89,7 +89,7 @@ function mensagemDeErro(erro: unknown): string {
 
 /** Pele discreta do indicador de Potencial (mesma família dos badges da aba). */
 const TOM_SITUACAO: Record<SituacaoPotencial, string> = {
-  sem_validacao: 'border-border/50 bg-muted/40 text-muted-foreground',
+  sem_validacao: 'border-border bg-muted/40 text-muted-foreground',
   validada: 'border-success/30 bg-success/10 text-success',
   desatualizada: 'border-warning/30 bg-warning/10 text-warning',
 };
