@@ -150,8 +150,8 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
               <AreaChart data={serie} margin={{ top: 8, right: 6, bottom: 0, left: -18 }}>
                 <defs>
                   <linearGradient id="bh-grad-saldo" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.32} />
-                    <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                    <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.32} />
+                    <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                   </linearGradient>
                   {/* A varredura da esquerda para a direita é a régua única de
                       `ui/revelacaoGrafico.tsx`; ela só começa quando a entrada
@@ -194,7 +194,7 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
                   type="monotone"
                   dataKey="saldo"
                   name="Saldo acumulado"
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--chart-1))"
                   strokeWidth={2}
                   fill="url(#bh-grad-saldo)"
                   dot={{ r: 2.5, strokeWidth: 0, fill: 'hsl(var(--primary))' }}

@@ -48,7 +48,7 @@ export function CentralAjustesCabecalho({ index = 0 }: CentralAjustesCabecalhoPr
             eles. A faixa é a primeira coisa da aba — respiro grande aqui
             empurra KPIs, filtros e tabela para baixo sem informar nada. */}
         <div className="min-w-0">
-          <h1 className="text-2xl font-display font-medium leading-tight tracking-tight">Central de Ajustes</h1>
+          <h1 className="text-h1">Central de Ajustes</h1>
           <p className="mt-[1px] truncate text-caption leading-tight text-muted-foreground">
             Revisão e gerenciamento de solicitações de ajuste de ponto
           </p>

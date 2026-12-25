@@ -35,14 +35,14 @@ function getScoreColor(score: number) {
       ring: 'hsl(var(--success))',
     };
   if (score >= 70)
-    return { label: 'Bom', color: 'text-primary', bg: 'from-primary/20 to-primary/5', ring: 'hsl(var(--primary))' };
+    return { label: 'Bom', color: 'text-primary', bg: 'from-primary/20 to-primary/5', ring: 'hsl(var(--chart-1))' };
   if (score >= 50)
     return { label: 'Atenção', color: 'text-warning', bg: 'from-warning/20 to-warning/5', ring: 'hsl(var(--warning))' };
   return {
     label: 'Crítico',
     color: 'text-destructive',
     bg: 'from-destructive/20 to-destructive/5',
-    ring: 'hsl(var(--destructive))',
+    ring: 'hsl(var(--destructive-vivid))',
   };
 }
 
@@ -206,7 +206,7 @@ export function WorkforceHealthScore({
         {/* Metric breakdown — coluna única no modo compacto: a grade de 2
             colunas dividia a largura já estreita da coluna de detalhes
             pela metade, cortando rótulos como "Absenteísmo" em "A...". */}
-        <div className={cn('grid gap-2.5', isCompact ?'grid-cols-1':'grid-cols-2')}>
+        <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
           {metrics.map((m, i) => (
             <motion.button
               key={m.label}
@@ -217,11 +217,11 @@ export function WorkforceHealthScore({
               className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-accent/50 transition-colors text-left group"
             >
               <span className={cn('text-[10px] font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
-                {m.label ==='Cadastros'
+                {m.label === 'Cadastros'
                   ? `${m.value.toFixed(0)}%`
-                  : m.label ==='Férias'
+                  : m.label === 'Férias'
                     ? m.value
-                    : m.label ==='Passivo'
+                    : m.label === 'Passivo'
                       ? m.value > 1000
                         ? `${(m.value / 1000).toFixed(0)}k`
                         : m.value

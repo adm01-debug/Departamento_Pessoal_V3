@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -47,7 +48,7 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
-const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
+const COLORS = CORES_GRAFICO;
 
 const DIAS_POR_ANO = 30;
 const TERCO = 1 / 3;
@@ -458,8 +459,8 @@ export default function PassivoTrabalhistaPage() {
                   <AreaChart data={data?.projection || []}>
                     <defs>
                       <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="hsl(var(--destructive))" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="hsl(var(--destructive))" stopOpacity={0} />
+                        <stop offset="5%" stopColor="hsl(var(--destructive-vivid))" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="hsl(var(--destructive-vivid))" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
@@ -481,7 +482,7 @@ export default function PassivoTrabalhistaPage() {
                     <Area
                       type="monotone"
                       dataKey="valor"
-                      stroke="hsl(var(--destructive))"
+                      stroke="hsl(var(--destructive-vivid))"
                       strokeWidth={3}
                       fillOpacity={1}
                       fill="url(#colorValue)"
@@ -511,7 +512,7 @@ export default function PassivoTrabalhistaPage() {
                 card. A caixa do gráfico usa o DIÂMETRO DO ANEL em px inline (2 ×
                 PASSIVO_DONUT_OUTER_RADIUS): a classe em rem mede mais que o anel quando
                 a base do <html> não é 16px e abre vão morto de um lado só. */}
-            <div className="flex w-full items-center justify-center gap-12">
+            <div className="flex w-full flex-col items-center justify-center gap-6 2xl:flex-row">
               <div
                 className="shrink-0"
                 style={{
@@ -545,14 +546,16 @@ export default function PassivoTrabalhistaPage() {
                   </RePieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex-1 min-w-0 space-y-3">
+              <div className="w-full flex-1 min-w-0 space-y-3">
                 {data?.distribution.map((item, i) => (
-                  <div key={item.name} className="flex items-center justify-between text-sm">
+                  <div key={item.name} className="flex items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                       <span className="text-muted-foreground">{item.name}</span>
                     </div>
-                    <span className="font-bold">{formatCurrency(item.value)}</span>
+                    <span className="shrink-0 whitespace-nowrap text-right font-semibold tabular-nums">
+                      {formatCurrency(item.value)}
+                    </span>
                   </div>
                 ))}
               </div>

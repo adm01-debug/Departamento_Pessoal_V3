@@ -141,7 +141,7 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
                     {checkInData.map((entry, i) => (
                       <Cell
                         key={`cell-${i}`}
-                        fill={entry.isPunctual ? 'hsl(var(--success))' : 'hsl(var(--destructive))'}
+                        fill={entry.isPunctual ? 'hsl(var(--success))' : 'hsl(var(--destructive-vivid))'}
                       />
                     ))}
                   </Bar>

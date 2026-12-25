@@ -128,11 +128,11 @@
        turquesa. Valor por tema logo abaixo. */
     --aqua: 174 72% 36%;
     --success: 142 71% 38%;
-    --success-foreground: 0 0% 100%;
+    --success-foreground: 240 20% 6%;
     --warning: 38 92% 50%;
     --warning-foreground: 240 20% 10%;
     --info: 199 89% 48%;
-    --info-foreground: 0 0% 100%;
+    --info-foreground: 240 20% 6%;
     /* Vermelho vibrante das ações destrutivas de Horas Extras e veredito
        translúcido do histórico (design do Muri). Consumidos por `bg-danger*`
        e `text-status-*` do tailwind.config.js. */
@@ -193,7 +193,7 @@
     --text-badge: 0.75rem;
     --chart-1: 68 100% 48%;
     --chart-2: 142 71% 38%;
-    --chart-3: 38 92% 50%;
+    --chart-3: 38 92% 40%;
     --chart-4: 262 83% 58%;
     --chart-5: 0 72% 51%;
 
@@ -219,7 +219,7 @@
     --coins: 45 93% 48%;
     --coins-foreground: 240 20% 10%;
     --streak: 24 95% 52%;
-    --streak-foreground: 0 0% 100%;
+    --streak-foreground: 240 20% 6%;
     --level: 199 89% 48%;
     --level-foreground: 0 0% 100%;
 
@@ -276,11 +276,11 @@
     /* Turquesa do board de Admissões (etapa eSocial) — ver a nota do `:root`. */
     --aqua: 174 70% 46%;
     --success: 142 76% 40%;
-    --success-foreground: 60 10% 92%;
+    --success-foreground: 240 20% 6%;
     --warning: 38 92% 52%;
     --warning-foreground: 240 20% 6%;
     --info: 199 89% 50%;
-    --info-foreground: 60 10% 92%;
+    --info-foreground: 240 20% 6%;
     --danger-primary: 0 84% 60%;
     --danger-hover: 0 78% 52%;
     --status-aprovada: 142 76% 40%;

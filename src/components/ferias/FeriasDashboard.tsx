@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { format, eachMonthOfInterval, subMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -12,7 +13,7 @@ interface FeriasDashboardProps {
   data: Ferias[];
 }
 
-const COLORS = ['#10b981', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6', '#6366f1'];
+const COLORS = CORES_GRAFICO;
 
 export function FeriasDashboard({ data }: FeriasDashboardProps) {
   // Prepara dados para gráfico de barras (últimos 6 meses)
@@ -60,11 +61,11 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1} />
-                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
+                  <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={1} />
+                  <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <TooltipGrafico
