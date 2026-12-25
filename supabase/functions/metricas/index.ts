@@ -17,7 +17,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { metricasSchema } from '../_shared/schemas/common.ts';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getOrCreateTraceId } from '../_shared/trace.ts';
@@ -182,19 +182,9 @@ serve(async (req) => {
     const userId = userData.user.id;
 
     // Parse body
-    let empresaId: string | undefined;
-    try {
-      const body = await req.clone().json();
-      if (body?.empresaId) empresaId = body.empresaId;
-    } catch { /* ignore */ }
-
-    if (!empresaId) return createErrorResponse('empresaId é obrigatório', 422, 'VALIDATION_ERROR');
-
-    // Validate with Zod
-    const parsed = metricasSchema.safeParse({ empresaId });
-    if (!parsed.success) {
-      return createErrorResponse(parsed.error.issues[0]?.message ?? 'Invalid', 422, 'VALIDATION_ERROR');
-    }
+    const { data: entrada, errorResponse } = await validateRequest(req, metricasSchema);
+    if (errorResponse) return errorResponse;
+    const { empresaId } = entrada!;
 
     // Tenant + admin check
     const admin = createClient(supabaseUrl, serviceKey);

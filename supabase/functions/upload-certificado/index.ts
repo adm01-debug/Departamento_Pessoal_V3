@@ -10,6 +10,7 @@ import { z } from 'npm:zod@3.23.8';
 import { extrairDadosCertificado } from './certParser.ts';
 import {
   createErrorResponse,
+  createValidationErrorResponse,
   enforceOrigin,
   getCorsHeaders,
   handlePreflight,
@@ -86,7 +87,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: rawBody, errorResponse } = await parseJsonBody(req);
     if (errorResponse) return errorResponse;
     const parsed = BodySchema.safeParse(rawBody);
-    if (!parsed.success) return createErrorResponse('Payload inválido', 400, 'INVALID_PAYLOAD', undefined, req);
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const body = parsed.data;
 
     const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });

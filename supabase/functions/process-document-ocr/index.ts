@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { isAllowedFileUrl, OCR_DOC_TYPES, runDocumentOcr } from '../_shared/ocr.ts';
 
 const BodySchema = z.object({
@@ -57,9 +57,7 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json({ valid: false, confidence: 0, error: 'Payload inválido' }, 422);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { fileUrl, docType } = parsed.data;
 
     // O provedor de IA baixa a URL assinada/publica do proprio projeto

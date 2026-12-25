@@ -21,6 +21,7 @@
  * P3-057: Integração com v_login_anomalies para alertas de segurança.
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { captureException } from "../_shared/sentry.ts";
@@ -28,8 +29,9 @@ import {
   enforceOrigin,
   getCorsHeaders,
   handlePreflight,
-  parseJsonBody,
+  validateRequest,
 } from "../_shared/contract.ts";
+import { uuidPg } from "../_shared/schemas/common.ts";
 import { safeFetch } from "../_shared/safe-fetch.ts";
 import { requireRh } from "../_shared/authz.ts";
 import { resendDeliveryId } from "../_shared/resendDelivery.ts";
@@ -41,6 +43,8 @@ import {
   alertDeliveryHttpStatus,
   type AlertEmailDeliveryStatus,
 } from "./deliveryStatus.ts";
+
+const BodySchema = z.object({ empresaId: uuidPg("empresaId deve ser um UUID") });
 
 serve(async (req: Request): Promise<Response> => {
   const preflight = handlePreflight(req);
@@ -96,20 +100,9 @@ serve(async (req: Request): Promise<Response> => {
     });
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
-    const { body, errorResponse } = await parseJsonBody(req);
+    const { data: entrada, errorResponse } = await validateRequest(req, BodySchema);
     if (errorResponse) return errorResponse;
-    const bodyObj = (body ?? {}) as Record<string, unknown>;
-    const empresaId = bodyObj?.empresaId;
-
-    if (!empresaId || typeof empresaId !== "string") {
-      return new Response(
-        JSON.stringify({ error: "empresaId é obrigatório" }),
-        {
-          status: 422,
-          headers: { ...getCorsHeaders(req), "Content-Type": "application/json" },
-        },
-      );
-    }
+    const { empresaId } = entrada!;
 
     // Alertas carregam saúde ocupacional e anomalias de segurança. Vínculo ao
     // tenant não basta: a ação exige RH/admin e falha fechada se a RPC cair.

@@ -7,6 +7,7 @@ import { z } from "npm:zod@3.23.8";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { captureException } from "../_shared/sentry.ts";
 import {
+  createValidationErrorResponse,
   enforceOrigin,
   getCorsHeaders,
   handlePreflight,
@@ -204,12 +205,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
     const parsed = BodySchema.safeParse(_pb);
-    if (!parsed.success) {
-      return json(req,
-        { error: "Payload inválido", details: parsed.error.flatten() },
-        400,
-      );
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const body = parsed.data;
     const empresaId = body.parametros.empresaId;
 
