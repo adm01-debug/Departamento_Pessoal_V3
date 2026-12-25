@@ -25,8 +25,9 @@ const kpis = [
     icon: AlertTriangle,
     color: 'text-foreground',
     bgColor: 'bg-muted/50',
-    borderColor: 'border-border/40',
-    tooltip: 'Total de medidas disciplinares registradas'},
+    borderColor: 'border-border',
+    tooltip: 'Total de medidas disciplinares registradas',
+  },
   {
     key: 'advertenciasVerbais' as const,
     label: 'Adv. Verbais',
@@ -34,7 +35,8 @@ const kpis = [
     color: 'text-warning',
     bgColor: 'bg-warning/5',
     borderColor: 'border-warning/20',
-    tooltip: 'Advertências verbais — menor gravidade, primeiro nível disciplinar'},
+    tooltip: 'Advertências verbais — menor gravidade, primeiro nível disciplinar',
+  },
   {
     key: 'advertenciasEscritas' as const,
     label: 'Adv. Escritas',
@@ -42,7 +44,8 @@ const kpis = [
     color: 'text-accent-foreground',
     bgColor: 'bg-accent/30',
     borderColor: 'border-accent/40',
-    tooltip: 'Advertências escritas — segundo nível, documentação formal'},
+    tooltip: 'Advertências escritas — segundo nível, documentação formal',
+  },
   {
     key: 'suspensoes' as const,
     label: 'Suspensões',
@@ -50,7 +53,8 @@ const kpis = [
     color: 'text-destructive',
     bgColor: 'bg-destructive/5',
     borderColor: 'border-destructive/20',
-    tooltip: 'Suspensões disciplinares — afastamento temporário (CLT Art. 474, máx. 30 dias)'},
+    tooltip: 'Suspensões disciplinares — afastamento temporário (CLT Art. 474, máx. 30 dias)',
+  },
   {
     key: 'justaCausa' as const,
     label: 'Justa Causa',
@@ -58,7 +62,8 @@ const kpis = [
     color: 'text-destructive',
     bgColor: 'bg-destructive/10',
     borderColor: 'border-destructive/30',
-    tooltip: 'Rescisões por justa causa — CLT Art. 482'},
+    tooltip: 'Rescisões por justa causa — CLT Art. 482',
+  },
   {
     key: 'pendenteCiencia' as const,
     label: 'Pendente Ciência',
@@ -66,7 +71,8 @@ const kpis = [
     color: 'text-warning',
     bgColor: 'bg-warning/5',
     borderColor: 'border-warning/20',
-    tooltip: 'Medidas aguardando ciência do colaborador'},
+    tooltip: 'Medidas aguardando ciência do colaborador',
+  },
 ];
 
 export function MedidasKPIs({ stats }: MedidasKPIsProps) {
@@ -84,7 +90,9 @@ export function MedidasKPIs({ stats }: MedidasKPIsProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05, duration: 0.3 }}
                 >
-                  <Card className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}>
+                  <Card
+                    className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}
+                  >
                     <CardContent className="pt-4 pb-3 px-4">
                       <div className="flex items-center justify-between mb-2">
                         <Icon className={`h-4 w-4 ${kpi.color}`} />
@@ -115,7 +123,8 @@ export function MedidasKPIs({ stats }: MedidasKPIsProps) {
         >
           <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
           <span className="text-foreground font-body">
-            <strong>{stats.recusas}</strong> {stats.recusas === 1 ? 'registro com' : 'registros com'} recusa de assinatura — considere documentar com testemunhas para segurança jurídica.
+            <strong>{stats.recusas}</strong> {stats.recusas === 1 ? 'registro com' : 'registros com'} recusa de
+            assinatura — considere documentar com testemunhas para segurança jurídica.
           </span>
         </motion.div>
       )}

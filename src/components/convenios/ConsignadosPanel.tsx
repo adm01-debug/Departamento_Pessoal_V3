@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import {
   MARGEM_CONSIGNAVEL_PCT,
@@ -92,6 +93,27 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
     if (!v) setForm(formVazio);
   };
 
+  // Chave estável enquanto o formulário não muda: dois cliques em "Contratar"
+  // mandam a MESMA chave e a edge reapresenta a resposta em vez de contratar
+  // um segundo empréstimo. Mudar qualquer campo gera uma intenção nova — e,
+  // portanto, uma chave nova — então o usuário nunca fica preso.
+  const { key: chaveIdem, reset: resetIdem } = useIdempotencyKey();
+
+  // Uma única derivação da intenção, usada no envio e no reset. Duas
+  // derivações separadas podiam divergir e o reset deixaria de liberar a chave.
+  const intentoContratacao = useMemo(
+    () =>
+      [
+        'consignado',
+        empresaId,
+        form.colaboradorId,
+        Math.round(parseMoedaBR(form.valor) * 100),
+        form.taxa,
+        form.prazo,
+      ].join(':'),
+    [empresaId, form.colaboradorId, form.valor, form.taxa, form.prazo]
+  );
+
   const contratar = useMutation({
     mutationFn: async () => {
       const valor = parseMoedaBR(form.valor);
@@ -114,10 +136,14 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
         taxaJurosMensal: taxa,
         prazoMeses: prazo,
         observacoes: form.observacoes.trim() || undefined,
+        idempotencyKey: chaveIdem(intentoContratacao),
       });
     },
     onSuccess: (r) => {
       toast.success(`Consignado registrado — parcela de ${formatCurrency(r.parcela_centavos / 100)}`);
+      // Libera a intenção: um segundo empréstimo igual, depois, é legítimo e
+      // precisa de chave nova (o registro de idempotência vive 24h).
+      resetIdem(intentoContratacao);
       fechar(false);
       qc.invalidateQueries({ queryKey: ['consignados', empresaId] });
     },
