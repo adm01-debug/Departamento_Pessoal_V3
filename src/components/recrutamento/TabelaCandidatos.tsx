@@ -74,18 +74,18 @@ export function TabelaCandidatos({
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[1120px] table-fixed border-collapse text-left">
+        <table className="w-full min-w-[1040px] table-fixed border-collapse text-left">
           <caption className="sr-only">Candidatos por processo seletivo</caption>
           <colgroup>
             <col className="w-[3.2%]" />
-            <col className="w-[19.3%]" />
-            <col className="w-[19.3%]" />
+            <col className="w-[17%]" />
+            <col className="w-[17%]" />
             <col className="w-[10.5%]" />
             <col className="w-[8%]" />
             <col className="w-[9%]" />
             <col className="w-[8.5%]" />
             <col className="w-[12%]" />
-            <col className="w-[10.2%]" />
+            <col className="w-[14.8%]" />
           </colgroup>
           <thead>
             <tr className="border-b border-border bg-muted/20">
@@ -400,7 +400,7 @@ function AcoesCandidato({
           variant="outline"
           onClick={() => onVerPerfil(cand)}
           aria-label={`Ver perfil de ${nome}`}
-          className="gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[9.5px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
+          className="h-8 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-xs font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
         >
           Ver perfil
           <ArrowRight className="h-3 w-3" aria-hidden />
@@ -415,7 +415,7 @@ function AcoesCandidato({
               variant="ghost"
               size="icon"
               aria-label={`Ações de ${nome}`}
-              className="w-7 shrink-0 rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              className="h-8 w-8 shrink-0 rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             >
               <MoreVertical className="h-3.5 w-3.5" aria-hidden />
             </Button>
