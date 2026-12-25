@@ -129,7 +129,7 @@ export default function PromoBrindesPage() {
     <>
       <PageTitle title="Promo Brindes" description="Gestão de itens promocionais e brindes" />
       <PageLayout title="Promo Brindes" description="Gerencie o inventário de brindes e itens promocionais">
-        <div className="grid gap-6">
+        <div className="space-y-6">
           <div className="flex flex-col md:flex-row justify-between gap-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

@@ -295,9 +295,9 @@ export default function AdminAgendamentoExamesPage() {
               </DialogTrigger>
               <DialogContent size="lg" className="max-h-[92vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>Novo agendamento por geolocalização</DialogTitle>
+                  <DialogTitle className="pr-8">Novo agendamento por geolocalização</DialogTitle>
                 </DialogHeader>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
                     <Label htmlFor={idCampo1}>Colaborador *</Label>
                     <Select value={colaboradorId} onValueChange={setColaboradorId}>
@@ -357,7 +357,7 @@ export default function AdminAgendamentoExamesPage() {
                     <Label htmlFor={idCampo6}>Longitude *</Label>
                     <Input value={lng} onChange={(e) => setLng(e.target.value)} placeholder="-46.6333" id={idCampo6} />
                   </div>
-                  <div className="md:col-span-2 flex gap-2">
+                  <div className="md:col-span-2 flex flex-wrap gap-2">
                     <Button type="button" variant="outline" onClick={usarLocalizacaoAtual}>
                       <Navigation className="mr-2 h-4 w-4" /> Usar minha localização
                     </Button>
