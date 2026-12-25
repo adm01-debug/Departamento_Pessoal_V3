@@ -54,7 +54,7 @@ function ListaSelecao({
         <p className="mt-1 text-sm text-muted-foreground">{vazio}</p>
       ) : (
         <div
-          className="mt-1 max-h-40 space-y-2 overflow-y-auto rounded-lg border border-border/40 p-3"
+          className="mt-1 max-h-40 space-y-2 overflow-y-auto rounded-lg border border-border p-3"
           data-testid={testId}
         >
           {itens.map((i) => (

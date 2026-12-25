@@ -62,7 +62,7 @@ export function CustoBeneficiosPorTipo({ empresaId }: CustoBeneficiosPorTipoProp
   const linhas = data ?? [];
 
   return (
-    <Card className="border-border/30 shadow-none" data-testid="custo-beneficios-tipo">
+    <Card className="shadow-none" data-testid="custo-beneficios-tipo">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 font-display text-sm">
           <HandCoins className="h-4 w-4 text-primary" aria-hidden />
@@ -82,7 +82,7 @@ export function CustoBeneficiosPorTipo({ empresaId }: CustoBeneficiosPorTipoProp
             Não foi possível carregar o custo por tipo de benefício.
           </p>
         ) : linhas.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border/40 p-4 text-sm text-muted-foreground">
+          <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
             Nenhum benefício com custo registrado nesta empresa.
           </p>
         ) : (

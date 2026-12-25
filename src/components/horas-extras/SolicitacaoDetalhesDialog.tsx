@@ -168,7 +168,7 @@ export function SolicitacaoDetalhesDialog({
 
           {/* BLOCO 3 — o bloco de dados (realização, horas, solicitação, status). */}
           <motion.div variants={cascadeItemVariants}>
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-border bg-muted/20 px-3 py-2.5">
               <Fato rotulo="Data da realização" valor={dataDaRealizacao(registro)} />
               <Fato rotulo="Horas solicitadas" valor={formatarHoras(registro.horas_solicitadas)} />
               <Fato rotulo="Data da solicitação" valor={dataDaSolicitacao(registro)} />
@@ -189,7 +189,7 @@ export function SolicitacaoDetalhesDialog({
           {/* BLOCO 5 (só depois do veredito) — a decisão registrada. */}
           {mostrarDecisao && (
             <motion.div variants={cascadeItemVariants}>
-              <div className="rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
+              <div className="rounded-xl border border-border bg-muted/20 px-3 py-2.5">
                 <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Decisão</p>
                 {registro.observacoes_aprovador?.trim() && (
                   <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-foreground">

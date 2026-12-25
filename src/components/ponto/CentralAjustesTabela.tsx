@@ -29,7 +29,7 @@
  * o fundo se move: nada de borda, sombra, escala ou `translate`.
  *
  * ── RÉGUA ENTRE LINHAS ─────────────────────────────────────────────────────
- * Só um fio hairline (`border-border/25`): separa sem desenhar caixas. Nada de
+ * Só um fio hairline (`border-border`): separa sem desenhar caixas. Nada de
  * zebra — as linhas não alternam faixa de fundo, alternam apenas o fio, então
  * não há contraste de degrau entre uma linha e a seguinte nem cara de card
  * independente.
@@ -147,13 +147,13 @@ export function CentralAjustesTabela({
     // até a altura que o painel de detalhes (vizinho, ocupando as MESMAS linhas)
     // impõe. A tabela fica com o topo ancorado e a área do corpo rola se o
     // conteúdo passar — nada de linha esticada nem de vão entre os registros.
-    <Card className="flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card">
+    <Card className="flex h-full flex-col overflow-hidden rounded-xl border bg-card">
       <CardContent className="flex min-h-0 flex-1 flex-col p-0">
         <div className="min-h-0 flex-1 overflow-auto">
           <TooltipProvider>
             <Table>
               <TableHeader>
-                <TableRow className="border-border/40 hover:bg-transparent">
+                <TableRow className="border-border hover:bg-transparent">
                   {/* Larguras explícitas: a coluna Flexível é "Motivo", que
                     trunca antes de qualquer outra coisa. Sem elas o navegador
                     distribui por conteúdo e a coluna Colaborador — a que mais
@@ -180,7 +180,7 @@ export function CentralAjustesTabela({
                   <TableRow className="hover:bg-transparent">
                     <TableCell colSpan={8} className="px-4 py-10 text-center">
                       <div className="flex flex-col items-center gap-1.5">
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+                        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
                           <UserRoundX className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <p className="text-xs font-medium">Nenhuma solicitação encontrada</p>
@@ -258,7 +258,7 @@ function LinhaAjuste({
         }
       }}
       className={cn(
-        'cursor-pointer border-border/25 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',
+        'cursor-pointer border-border focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',
         LINHA_HOVER
       )}
     >
