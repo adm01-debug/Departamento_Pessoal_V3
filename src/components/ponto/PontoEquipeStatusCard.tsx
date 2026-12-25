@@ -236,7 +236,7 @@ export function PontoEquipeStatusCard({
 
                     {/* Número + descrição formam um único bloco vertical. */}
                     <div className="min-w-0 flex-1">
-                      <p className="font-display text-[19px] font-semibold leading-none tabular-nums">{valor}</p>
+                      <p className="text-data">{valor}</p>
                       <p className="mt-1 truncate text-[9px] leading-none text-muted-foreground @[17rem]:text-[10px]">
                         {rotulo}
                       </p>

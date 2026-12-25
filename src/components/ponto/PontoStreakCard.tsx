@@ -74,7 +74,7 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <div className="p-2 bg-primary/10 rounded-lg">
-                  <span className="text-xl font-display font-bold text-primary">Lvl {stats.level}</span>
+                  <span className="text-data text-primary">Lvl {stats.level}</span>
                 </div>
                 <div>
                   <p className="text-[10px] uppercase font-bold text-muted-foreground">Progresso do Nível</p>
@@ -143,7 +143,7 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
                     <Icon className={`h-4 w-4 ${color}`} />
                   </div>
                   <div>
-                    <p className="text-xl font-display font-bold tracking-tight">{value}</p>
+                    <p className="text-data">{value}</p>
                     <p className="text-[10px] text-muted-foreground font-body">{label}</p>
                   </div>
                 </div>
