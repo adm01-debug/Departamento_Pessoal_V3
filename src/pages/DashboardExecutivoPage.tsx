@@ -279,7 +279,7 @@ export default function DashboardExecutivoPage() {
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select value={periodo} onValueChange={setPeriodo}>
               <SelectTrigger className="w-[140px] rounded-xl">
                 <SelectValue />

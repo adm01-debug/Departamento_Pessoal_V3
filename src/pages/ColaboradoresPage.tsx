@@ -313,7 +313,7 @@ export default function ColaboradoresPage() {
         onSearchChange={handleSearchChange}
         onRefetch={refetch}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <ColaboradorViewSwitcher value={viewMode} onChange={setViewMode} />
 
             <SavedFiltersDropdown

@@ -323,10 +323,10 @@ export default function AdminExtintoresPage() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Flame className="h-8 w-8 text-primary" />
+            <Flame className="h-5 w-5 shrink-0 text-primary" />
             Gestão de Extintores (NR-23)
           </h1>
           <p className="text-muted-foreground mt-1">Inventário, inspeções periódicas e vencimentos.</p>
@@ -441,7 +441,7 @@ export default function AdminExtintoresPage() {
           <Card key={k.label}>
             <CardContent className="pt-4">
               <div className="flex items-center gap-2">
-                <k.icon className={`h-5 w-5 ${k.color}`} />
+                <k.icon className={`h-5 w-5 shrink-0 ${k.color}`} />
                 <span className="text-xs text-muted-foreground">{k.label}</span>
               </div>
               <p className="text-data mt-1">{k.value}</p>

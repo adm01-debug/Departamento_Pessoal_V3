@@ -80,7 +80,7 @@ export default function BeneficiosPage() {
         description="Gestão estratégica e análise de custos de benefícios"
         icon={<Gift className="h-5 w-5 text-primary-foreground" />}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"

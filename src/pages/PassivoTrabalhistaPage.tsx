@@ -248,7 +248,7 @@ export default function PassivoTrabalhistaPage() {
       icon={<Scale className="h-5 w-5 text-destructive-foreground" />}
       gradient="from-destructive to-destructive/70"
       actions={
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs font-mono">
             Competência: {competenciaLabel}
           </Badge>
