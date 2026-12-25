@@ -564,7 +564,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   variant="outline"
                   size="sm"
                   onClick={handleExportar}
-                  className="shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
+                  className="h-9  shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                 >
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
@@ -661,7 +661,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   onClick={() => setPainelAberto((aberto) => !aberto)}
                   aria-expanded={painelAberto}
                   className={cn(
-                    'h-[38px] shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
+                    ' shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
                     painelAberto ? 'border-primary/40 text-primary' : 'border-border'
                   )}
                 >

@@ -327,7 +327,7 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
               variant="ghost"
               size="sm"
               disabled={!empresaId}
-              className="h-6 w-6 p-0 text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+              className="w-6 p-0 text-primary hover:bg-primary/5 hover:text-primary shrink-0"
             >
               <Edit className="h-3 w-3" />
               <span className="sr-only">Alterar lotação principal</span>

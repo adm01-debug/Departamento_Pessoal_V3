@@ -198,7 +198,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
                   size="sm"
                   variant={modo === m.id ? 'secondary' : 'outline'}
                   aria-pressed={modo === m.id}
-                  className=" rounded-lg px-2.5 text-[11.5px]"
+                  className="rounded-lg px-2.5 text-[11.5px]"
                   onClick={() => setModo(m.id)}
                 >
                   {m.label}

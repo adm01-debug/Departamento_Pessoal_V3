@@ -294,7 +294,7 @@ export function CandidatosPainel({
                 type="button"
                 variant="ghost"
                 onClick={limparFiltros}
-                className=" gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
+                className="gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
@@ -428,7 +428,7 @@ function MaisFiltros({
           type="button"
           variant="outline"
           className={cn(
-            'h-[46px] gap-1.5 rounded-lg border-border bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
+            ' gap-1.5 rounded-lg border-border bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
             extras > 0 && 'border-primary/50 text-primary'
           )}
         >
