@@ -21,9 +21,7 @@ export function FeriasReconciliacaoHistoricoCard() {
     const total = data.length;
     const consistentes = data.filter((l) => l.restantes === 0).length;
     const corrigidas = data.reduce((s, l) => s + (l.corrigidas ?? 0), 0);
-    const duracaoMedia = Math.round(
-      data.reduce((s, l) => s + (l.duracao_ms ?? 0), 0) / total,
-    );
+    const duracaoMedia = Math.round(data.reduce((s, l) => s + (l.duracao_ms ?? 0), 0) / total);
     const sla = Math.round((consistentes / total) * 100);
     return { total, consistentes, corrigidas, duracaoMedia, sla };
   }, [data]);
@@ -42,9 +40,7 @@ export function FeriasReconciliacaoHistoricoCard() {
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : !data || data.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Aguardando a primeira execução do cron diário (03:15 BRT).
-          </p>
+          <p className="text-sm text-muted-foreground">Aguardando a primeira execução do cron diário (03:15 BRT).</p>
         ) : (
           <>
             {slaCritico && (
@@ -65,10 +61,7 @@ export function FeriasReconciliacaoHistoricoCard() {
                   <li key={log.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Icon
-                          className={`w-4 h-4 ${ok ? 'text-emerald-500' : 'text-amber-500'}`}
-                          aria-hidden
-                        />
+                        <Icon className={`w-4 h-4 ${ok ? 'text-emerald-500' : 'text-amber-500'}`} aria-hidden />
                         <Badge variant={ok ? 'secondary' : 'destructive'}>
                           {ok ? 'Consistente' : `${log.restantes} pendente(s)`}
                         </Badge>
@@ -88,13 +81,13 @@ export function FeriasReconciliacaoHistoricoCard() {
               <div className="mt-3 pt-3 border-t grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                 <div>
                   <p className="text-muted-foreground">SLA (últ. {resumo.total})</p>
-                  <p className={`font-semibold text-sm ${slaCritico ? 'text-destructive' : ''}`}>
-                    {resumo.sla}%
-                  </p>
+                  <p className={`font-semibold text-sm ${slaCritico ? 'text-destructive' : ''}`}>{resumo.sla}%</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Consistentes</p>
-                  <p className="font-semibold text-sm">{resumo.consistentes}/{resumo.total}</p>
+                  <p className="font-semibold text-sm">
+                    {resumo.consistentes}/{resumo.total}
+                  </p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Auto-corrigidas</p>

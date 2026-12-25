@@ -287,7 +287,7 @@ export function DialogoNovaEscala({
       <motion.div variants={cascadeItemVariants}>
         <div className="space-y-2">
           {turnoSelecionado ? (
-            <div className="flex items-center gap-2 rounded-xl border border-border/40 bg-muted/20 px-3 py-2">
+            <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/20 px-3 py-2">
               <span
                 className="h-2.5 w-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: normalizarHex(turnoSelecionado.cor) }}
@@ -334,16 +334,16 @@ export function DialogoNovaEscala({
             altura, 13,75 px de texto, semibold na ação primária): antes eles
             herdavam o `h-9` + `text-control` (45 px + 16,25 px) e liam maiores
             que os campos acima. `justify-end` mantém os dois na mesma linha. */}
-        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-border/40 pt-3">
+        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-border pt-3">
           <Button
             variant="outline"
-            className="h-[32px] rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
+            className="rounded-lg border-border bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
             onClick={() => onOpenChange(false)}
           >
             Cancelar
           </Button>
           <Button
-            className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
+            className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
             onClick={() => salvar.mutate()}
             disabled={!podeSalvar || salvar.isPending}
           >

@@ -3,8 +3,16 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
-  FileSignature, RefreshCw, Ban, CalendarPlus, Mail, MousePointerClick,
-  ShieldAlert, CheckCircle2, Clock, History,
+  FileSignature,
+  RefreshCw,
+  Ban,
+  CalendarPlus,
+  Mail,
+  MousePointerClick,
+  ShieldAlert,
+  CheckCircle2,
+  Clock,
+  History,
 } from 'lucide-react';
 import { useContratoTokenTimeline, type ContratoTokenEvento } from '@/hooks/useContratoTokenTimeline';
 
@@ -14,20 +22,18 @@ interface Props {
   onOpenChange: (o: boolean) => void;
 }
 
-const EVENTO_META: Record<
-  ContratoTokenEvento['evento'],
-  { label: string; icon: typeof FileSignature; color: string }
-> = {
-  gerado: { label: 'Link gerado', icon: FileSignature, color: 'text-primary' },
-  reenviado: { label: 'Reenviado', icon: RefreshCw, color: 'text-primary' },
-  revogado: { label: 'Revogado', icon: Ban, color: 'text-destructive' },
-  estendido: { label: 'Prazo estendido', icon: CalendarPlus, color: 'text-amber-600 dark:text-amber-400' },
-  lembrete_enviado: { label: 'Lembrete enviado', icon: Mail, color: 'text-muted-foreground' },
-  acesso_link: { label: 'Link acessado', icon: MousePointerClick, color: 'text-muted-foreground' },
-  tentativa_invalida: { label: 'Tentativa inválida', icon: ShieldAlert, color: 'text-destructive' },
-  assinado: { label: 'Contrato assinado', icon: CheckCircle2, color: 'text-emerald-600 dark:text-emerald-400' },
-  expirado: { label: 'Expirado', icon: Clock, color: 'text-destructive' },
-};
+const EVENTO_META: Record<ContratoTokenEvento['evento'], { label: string; icon: typeof FileSignature; color: string }> =
+  {
+    gerado: { label: 'Link gerado', icon: FileSignature, color: 'text-primary' },
+    reenviado: { label: 'Reenviado', icon: RefreshCw, color: 'text-primary' },
+    revogado: { label: 'Revogado', icon: Ban, color: 'text-destructive' },
+    estendido: { label: 'Prazo estendido', icon: CalendarPlus, color: 'text-amber-600 dark:text-amber-400' },
+    lembrete_enviado: { label: 'Lembrete enviado', icon: Mail, color: 'text-muted-foreground' },
+    acesso_link: { label: 'Link acessado', icon: MousePointerClick, color: 'text-muted-foreground' },
+    tentativa_invalida: { label: 'Tentativa inválida', icon: ShieldAlert, color: 'text-destructive' },
+    assinado: { label: 'Contrato assinado', icon: CheckCircle2, color: 'text-emerald-600 dark:text-emerald-400' },
+    expirado: { label: 'Expirado', icon: Clock, color: 'text-destructive' },
+  };
 
 function formatDetalhes(evento: ContratoTokenEvento): string | null {
   const d = evento.detalhes ?? {};
@@ -101,14 +107,8 @@ export function ContratoTokenTimelineDialog({ tokenId, open, onOpenChange }: Pro
                           {new Date(ev.created_at).toLocaleString('pt-BR')}
                         </span>
                       </div>
-                      {detalhes && (
-                        <div className="mt-1 text-xs text-muted-foreground">{detalhes}</div>
-                      )}
-                      {ev.ip && (
-                        <div className="mt-1 font-mono text-[10px] text-muted-foreground">
-                          IP: {ev.ip}
-                        </div>
-                      )}
+                      {detalhes && <div className="mt-1 text-xs text-muted-foreground">{detalhes}</div>}
+                      {ev.ip && <div className="mt-1 font-mono text-[10px] text-muted-foreground">IP: {ev.ip}</div>}
                     </div>
                   </li>
                 );

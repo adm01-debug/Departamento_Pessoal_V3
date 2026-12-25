@@ -22,6 +22,7 @@ import {
   TrendingDown,
   Users,
 } from 'lucide-react';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import {
   Bar,
   BarChart,
@@ -219,7 +220,7 @@ export default function IndicadoresPessoalPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Card className="border border-border/30 rounded-2xl overflow-hidden h-full">
+                  <Card className="border rounded-2xl overflow-hidden h-full">
                     <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-2">
@@ -228,7 +229,7 @@ export default function IndicadoresPessoalPage() {
                         </div>
                         {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                       </div>
-                      <p className="text-xl font-display font-bold">{kpi.value}</p>
+                      <p className="text-data">{kpi.value}</p>
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
                         {kpi.delta !== undefined && (
@@ -250,7 +251,7 @@ export default function IndicadoresPessoalPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Efetivo e movimentação</CardTitle>
             </CardHeader>
@@ -263,11 +264,15 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={serie}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="pessoas" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="fluxo" orientation="right" tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
+                    <YAxis yAxisId="pessoas" tick={EIXO_GRAFICO} />
+                    <YAxis yAxisId="fluxo" orientation="right" tick={EIXO_GRAFICO} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend />
+                    <Legend
+                      wrapperStyle={LEGENDA_GRAFICO}
+                      iconSize={8}
+                      formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                    />
                     <Bar
                       yAxisId="fluxo"
                       dataKey="admissoes"
@@ -296,7 +301,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Turnover mensal (%)</CardTitle>
             </CardHeader>
@@ -309,8 +314,8 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={serie}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} unit="%" />
+                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
+                    <YAxis tick={EIXO_GRAFICO} unit="%" />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
                     <Bar dataKey="turnover_pct" name="Turnover (%)" fill="hsl(var(--warning))" radius={[4, 4, 0, 0]} />
                   </ComposedChart>
@@ -319,7 +324,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Afastamentos por tipo (12 meses)</CardTitle>
             </CardHeader>
@@ -334,8 +339,8 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={afastamentosPorTipo} layout="vertical" margin={{ left: 8, right: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-                    <YAxis type="category" dataKey="tipo" width={120} tick={{ fontSize: 11 }} />
+                    <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
+                    <YAxis type="category" dataKey="tipo" width={120} tick={EIXO_GRAFICO} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
                     <Bar dataKey="total" name="Afastamentos" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
                   </BarChart>
@@ -344,7 +349,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl">
+          <Card className="border rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Cadastros por departamento</CardTitle>
             </CardHeader>
@@ -398,7 +403,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border border-border/30 rounded-2xl lg:col-span-2">
+          <Card className="border rounded-2xl lg:col-span-2">
             <CardHeader>
               <CardTitle className="text-sm font-display">Maiores saldos de férias</CardTitle>
             </CardHeader>
@@ -410,7 +415,7 @@ export default function IndicadoresPessoalPage() {
                   Nenhum colaborador ativo com saldo apurado.
                 </p>
               ) : (
-                <div className="divide-y divide-border/40" data-testid="ferias-lista">
+                <div className="divide-y divide-border" data-testid="ferias-lista">
                   {topFerias.map((colaborador) => (
                     <div key={colaborador.colaborador_id} className="flex items-center justify-between py-2 gap-3">
                       <div className="min-w-0">

@@ -32,7 +32,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
       role="banner"
       className={cn(
         'flex items-center justify-between h-14 px-4 lg:px-6',
-        'border-b border-border/40 bg-background/80 backdrop-blur-xl',
+        'border-b border-border bg-background/80 backdrop-blur-xl',
         className
       )}
     >
@@ -57,14 +57,14 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
         {/* Compact search trigger */}
         <button
           onClick={handleSearchClick}
-          className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border border-border/30 hover:border-primary/40 hover:bg-muted/80 transition-all group cursor-pointer"
+          className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border border-border hover:border-primary/40 hover:bg-muted/80 transition-all group cursor-pointer"
           aria-label="Buscar (⌘K)"
         >
           <Search className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
           <span className="text-body font-body text-muted-foreground/60 w-28 lg:w-72 text-left truncate">
             Busque por colaboradores, departamentos, processos...
           </span>
-          <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border border-border/40 bg-muted px-1.5 text-overline font-mono text-muted-foreground">
+          <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border border-border bg-muted px-1.5 text-overline font-mono text-muted-foreground">
             ⌘K
           </kbd>
         </button>

@@ -37,7 +37,7 @@ export function ExameTipoChart({ data }: ExameTipoChartProps) {
     .filter((c) => c.count > 0);
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl">
+    <Card className="border shadow-elevated rounded-2xl">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-display">Exames por Tipo</CardTitle>
       </CardHeader>

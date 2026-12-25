@@ -55,7 +55,7 @@ function BriefingItem({
       animate={{ opacity: 1, x: 0 }}
       whileHover={{ scale: 1.01 }}
       onClick={onClick}
-      className="flex items-center gap-3 p-3 rounded-xl glass border border-border/30 hover:border-primary/30 transition-all w-full text-left group"
+      className="flex items-center gap-3 p-3 rounded-xl glass border border-border hover:border-primary/30 transition-all w-full text-left group"
     >
       <div className={cn('p-2 rounded-xl bg-gradient-to-br shadow-lg', gradient)}>
         <Icon className="h-4 w-4 text-primary-foreground" />
@@ -150,7 +150,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
   const aniversariantesHoje = data.aniversariantes.filter((a) => a.dia === hoje.getDate());
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden relative">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden relative">
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-primary-glow to-primary" />
       <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-primary/5 to-transparent rounded-full -translate-y-1/2 translate-x-1/4" />
 
@@ -195,7 +195,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
             className={cn(
               'gap-1.5 py-1.5 rounded-xl font-body',
               data.esocialHealth === null
-                ? 'text-muted-foreground border-border/50'
+                ? 'text-muted-foreground border-border'
                 : data.esocialHealth < 90
                   ? 'text-destructive border-destructive/30'
                   : 'text-success border-success/30'
@@ -266,7 +266,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
           />
         </div>
 
-        <div className="pt-4 border-t border-border/20">
+        <div className="pt-4 border-t border-border">
           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-3">
             Manutenção do Sistema
           </p>

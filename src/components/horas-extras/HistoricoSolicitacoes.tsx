@@ -293,10 +293,10 @@ export function HistoricoSolicitacoes({
         <MotionCard
           {...propsEntradaGlobal(posicaoEntrada, entradaConteudoGlobal)}
           data-entrada="cascata"
-          className="overflow-hidden rounded-[11px] border-border/50"
+          className="overflow-hidden rounded-[11px] border-border"
         >
           {/* Cabeçalho da seção — respiro de 18,75 × 16,25 px renderizados */}
-          <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px] border-b border-border/40 px-[15px] pb-[10px] pt-[13px]">
+          <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px] border-b border-border px-[15px] pb-[10px] pt-[13px]">
             <div className="flex min-w-0 items-center gap-[10px]">
               <span className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-[9px] bg-info/15 text-info">
                 <History className="h-[15px] w-[15px]" aria-hidden />
@@ -345,7 +345,7 @@ export function HistoricoSolicitacoes({
               em QUALQUER largura. Agora cada select pede o que o seu texto
               precisa, a busca absorve a sobra e, se nem assim couber tudo, os
               controles descem para a linha seguinte. */}
-          <div className="flex flex-wrap items-center gap-[10px] border-b border-border/40 px-[15px] pb-[12px] pt-[12px]">
+          <div className="flex flex-wrap items-center gap-[10px] border-b border-border px-[15px] pb-[12px] pt-[12px]">
             <div className="relative min-w-0 flex-[3_1_220px]">
               <Search
                 className="pointer-events-none absolute left-[12px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-muted-foreground"
@@ -525,7 +525,7 @@ export function HistoricoSolicitacoes({
               </Table>
 
               {/* Paginação integrada ao rodapé da tabela */}
-              <div className="border-t border-border/40 px-[15px] py-[6px]">
+              <div className="border-t border-border px-[15px] py-[6px]">
                 <AppPagination
                   page={paginaAtual}
                   total={totalFiltrado}

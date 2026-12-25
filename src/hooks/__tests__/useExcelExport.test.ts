@@ -8,8 +8,7 @@ const mockBuildTabularWorkbook = vi.fn().mockReturnValue({ id: 'workbook' });
 vi.mock('@/utils/importacao/excelDownload', () => ({
   buildTabularWorkbook: (titulo: string, colunas: string[], rows: unknown[][]) =>
     mockBuildTabularWorkbook(titulo, colunas, rows),
-  downloadWorkbook: (wb: unknown, filename: string) =>
-    mockDownloadWorkbook(wb, filename),
+  downloadWorkbook: (wb: unknown, filename: string) => mockDownloadWorkbook(wb, filename),
 }));
 
 const mockToastSuccess = vi.fn();
@@ -34,7 +33,10 @@ describe('useExcelExport', () => {
 
   it('builds workbook with correct headers and rows', async () => {
     const { result } = renderHook(() => useExcelExport());
-    const data = [{ nome: 'Alice', cargo: 'Dev' }, { nome: 'Bob', cargo: 'QA' }];
+    const data = [
+      { nome: 'Alice', cargo: 'Dev' },
+      { nome: 'Bob', cargo: 'QA' },
+    ];
 
     await act(async () => {
       await result.current.exportarExcel('Relatório', data, ['nome', 'cargo']);
@@ -43,7 +45,10 @@ describe('useExcelExport', () => {
     expect(mockBuildTabularWorkbook).toHaveBeenCalledWith(
       'Relatório',
       ['nome', 'cargo'],
-      [['Alice', 'Dev'], ['Bob', 'QA']]
+      [
+        ['Alice', 'Dev'],
+        ['Bob', 'QA'],
+      ]
     );
   });
 
@@ -54,10 +59,7 @@ describe('useExcelExport', () => {
       await result.current.exportarExcel('Folha de Pagamento', [], ['col']);
     });
 
-    expect(mockDownloadWorkbook).toHaveBeenCalledWith(
-      expect.anything(),
-      'folha-de-pagamento.xlsx'
-    );
+    expect(mockDownloadWorkbook).toHaveBeenCalledWith(expect.anything(), 'folha-de-pagamento.xlsx');
   });
 
   it('shows success toast after export', async () => {
@@ -78,11 +80,7 @@ describe('useExcelExport', () => {
       await result.current.exportarExcel('Test', data, ['nome', 'cargo']);
     });
 
-    expect(mockBuildTabularWorkbook).toHaveBeenCalledWith(
-      'Test',
-      ['nome', 'cargo'],
-      [['Alice', '']]
-    );
+    expect(mockBuildTabularWorkbook).toHaveBeenCalledWith('Test', ['nome', 'cargo'], [['Alice', '']]);
   });
 
   it('shows error toast when download throws', async () => {
@@ -97,7 +95,9 @@ describe('useExcelExport', () => {
   });
 
   it('shows error toast when buildTabularWorkbook throws', async () => {
-    mockBuildTabularWorkbook.mockImplementationOnce(() => { throw new Error('build failed'); });
+    mockBuildTabularWorkbook.mockImplementationOnce(() => {
+      throw new Error('build failed');
+    });
     const { result } = renderHook(() => useExcelExport());
 
     await act(async () => {

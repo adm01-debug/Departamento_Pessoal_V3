@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
 import { formatDateLocalISO } from '@/utils/dateLocal';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }) {
   const { data: registros30d = [] } = useQuery({
@@ -74,7 +75,7 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Weekly Trend */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
           <CardHeader>
             <CardTitle className="font-display flex items-center gap-2 text-base">
@@ -86,8 +87,8 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={weeklyTrend}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="week" tick={{ fontSize: 12 }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
+                  <XAxis dataKey="week" tick={EIXO_GRAFICO} />
+                  <YAxis domain={[0, 100]} tick={EIXO_GRAFICO} />
                   <TooltipGrafico
                     formatter={(value) => [`${value}%`, 'Taxa']}
                     contentStyle={{
@@ -110,7 +111,7 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
         </Card>
 
         {/* Check-in Times */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
           <CardHeader>
             <CardTitle className="font-display flex items-center gap-2 text-base">
@@ -122,11 +123,11 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={checkInData}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                  <XAxis dataKey="day" tick={EIXO_GRAFICO} />
                   <YAxis
                     domain={[420, 600]}
                     tickFormatter={(v) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`}
-                    tick={{ fontSize: 10 }}
+                    tick={EIXO_GRAFICO}
                   />
                   <TooltipGrafico
                     formatter={(_, __, props) => [(props.payload as { displayTime?: string }).displayTime, 'Horário']}

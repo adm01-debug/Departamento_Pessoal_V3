@@ -16,7 +16,7 @@ function Secao({
   children: React.ReactNode;
 }) {
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+    <Card className="border rounded-2xl overflow-hidden shadow-elevated">
       <CardContent className="p-6 space-y-3">
         <p className="text-sm font-medium">{titulo}</p>
         {isLoading ? (
@@ -67,7 +67,7 @@ export function ComplianceTab({ colaboradorId }: { colaboradorId: string }) {
         </div>
       </Secao>
 
-      <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+      <Card className="border rounded-2xl overflow-hidden shadow-elevated">
         <CardContent className="p-6">
           <p className="text-sm font-medium mb-1">Eventos eSocial</p>
           <p className="text-sm text-muted-foreground">

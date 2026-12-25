@@ -37,7 +37,7 @@ async function sha1(text: string): Promise<string> {
   const data = encoder.encode(text);
   const hashBuffer = await crypto.subtle.digest('SHA-1', data);
   return Array.from(new Uint8Array(hashBuffer))
-    .map(b => b.toString(16).padStart(2, '0'))
+    .map((b) => b.toString(16).padStart(2, '0'))
     .join('')
     .toUpperCase();
 }
@@ -79,9 +79,7 @@ export async function validatePasswordFull(password: string): Promise<PasswordVa
   const warnings: string[] = [];
 
   if (breached) {
-    warnings.push(
-      `Esta senha apareceu em ${count.toLocaleString('pt-BR')} vazamentos de dados. Considere usar outra.`
-    );
+    warnings.push(`Esta senha apareceu em ${count.toLocaleString('pt-BR')} vazamentos de dados. Considere usar outra.`);
   }
 
   return { ...base, warnings };
