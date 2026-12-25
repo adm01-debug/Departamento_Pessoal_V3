@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "171b09e95bbc1e44ad6d9e7cd7386ad57d5f151c",
+  "commit": "f5fe5820ddc6e6061f8a0ce5927ffc06973415b2",
   "branch": "main",
-  "data_commit": "2026-12-25T06:50:36Z",
+  "data_commit": "2026-12-25T07:51:08Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f5fe582",
+    "data": "2026-12-25",
+    "assunto": "chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)"
+   },
    {
     "sha": "171b09e",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "892f215",
     "data": "2026-12-22",
     "assunto": "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)"
-   },
-   {
-    "sha": "dd41d62",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1808)"
    }
   ],
-  "arquivos_mudados_7d": 900,
+  "arquivos_mudados_7d": 801,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "pasta": "src/components/dashboard",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5514,
+  "arquivos_total": 5520,
   "arquivos_codigo": 3085,
   "linhas_codigo": 593646,
   "rotas": 125,
@@ -331,7 +331,7 @@
   "testes": 1213,
   "workflows": 23,
   "scripts": 306,
-  "docs_md": 462
+  "docs_md": 468
  },
  "por_pasta": {
   "capacitor.config.ts": {
