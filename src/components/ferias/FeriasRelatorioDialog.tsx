@@ -88,7 +88,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
               Selecione o Período
             </Label>
             <Select value={periodo} onValueChange={setPeriodo}>
-              <SelectTrigger id="ferias-relatorio-selecione-o-periodo" className="rounded-xl border-border/40">
+              <SelectTrigger id="ferias-relatorio-selecione-o-periodo" className="rounded-xl border-border">
                 <SelectValue placeholder="Selecione o período" />
               </SelectTrigger>
               <SelectContent className="rounded-xl">
@@ -100,7 +100,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
             </Select>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/30 border border-border/20 space-y-3">
+          <div className="p-4 rounded-xl bg-muted/30 border border-border space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Pré-visualização Rápida
@@ -114,7 +114,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
               {filtered.slice(0, 5).map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between text-xs border-b border-border/10 pb-2 last:border-0 last:pb-0"
+                  className="flex items-center justify-between text-xs border-b border-border pb-2 last:border-0 last:pb-0"
                 >
                   <div className="flex flex-col">
                     <span className="font-bold">{item.colaborador?.nome_completo || 'Colaborador'}</span>

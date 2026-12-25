@@ -177,7 +177,7 @@ export function ImportarAFDTDialog() {
           </div>
 
           {resultado && (
-            <div className="rounded-lg border border-border/40 p-4 space-y-2 bg-muted/20">
+            <div className="rounded-lg border border-border p-4 space-y-2 bg-muted/20">
               <div className="flex items-center gap-2">
                 {resultado.total_erros === 0 ? (
                   <CheckCircle2 className="h-4 w-4 text-success" />
@@ -214,7 +214,7 @@ export function ImportarAFDTDialog() {
               </dl>
 
               {reconc && (
-                <div className="mt-3 pt-3 border-t border-border/40 grid grid-cols-4 gap-2 text-center text-xs">
+                <div className="mt-3 pt-3 border-t border-border grid grid-cols-4 gap-2 text-center text-xs">
                   <div>
                     <p className="text-muted-foreground">Total</p>
                     <p className="font-bold tabular-nums">{reconc.total}</p>

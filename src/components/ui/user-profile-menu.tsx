@@ -70,7 +70,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
           </div>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64 glass border-border/50 rounded-xl p-1.5">
+      <DropdownMenuContent align="end" className="w-64 glass border-border rounded-xl p-1.5">
         <div className="px-3 py-3 mb-1">
           <div className="flex items-center gap-3">
             <Avatar className="h-10 w-10 ring-2 ring-border/30">
