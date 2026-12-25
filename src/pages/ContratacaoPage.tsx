@@ -315,8 +315,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
                     <span
                       className={cn(
-                        'text-[10px] font-bold uppercase tracking-tight hidden sm:block',
-                        i <= step ? 'text-foreground' : 'text-muted-foreground'
+'text-[10px] font-bold uppercase tracking-tight hidden sm:block', i <= step ?'text-foreground':'text-muted-foreground'
                       )}
                     >
                       {s.label}
@@ -555,15 +554,12 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                     </Badge>
                                   )}
                                   {status?.status === 'uploading' && (
-                                    <span className="text-[10px] text-primary animate-pulse font-bold uppercase">
-                                      Validando IA...
-                                    </span>
+                                    <span className="text-overline text-primary animate-pulse">Validando IA...</span>
                                   )}
                                   {status?.status === 'success' && (
                                     <span
                                       className={cn(
-                                        'text-[10px] font-bold uppercase',
-                                        status.result?.valid ? 'text-success' : 'text-warning'
+'text-[10px] font-bold uppercase', status.result?.valid ?'text-success':'text-warning'
                                       )}
                                     >
                                       {status.result?.valid ? 'Validado' : 'Enviado'}
@@ -706,7 +702,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </p>
                       <div className="space-y-3 text-left">
                         <div className="flex gap-3 items-center">
-                          <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary">
+                          <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-caption font-bold text-primary">
                             1
                           </div>
                           <p className="text-xs font-medium">Análise de documentos pelo RH</p>
@@ -741,9 +737,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
       <div className="p-8 text-center text-muted-foreground">
         <div className="flex items-center justify-center gap-2 mb-2">
           <ShieldCheck className="w-4 h-4" />
-          <span className="text-[10px] font-bold uppercase tracking-widest">Processo Seguro & Criptografado</span>
+          <span className="text-overline">Processo Seguro & Criptografado</span>
         </div>
-        <p className="text-[10px]">
+        <p className="text-caption">
           © {new Date().getFullYear()} Plataforma DP Inteligente. Todos os direitos reservados.
         </p>
       </div>

@@ -1114,7 +1114,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{admissoes,admissao,contratacao} src/pages/{ContratacaoPage,OnboardingPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 125). Em 1366x768, /onboarding mantém 3 cartões por linha sem texto cortado sem title, e /admissoes não tem texto próprio abaixo de 12 px. Em 375, /contratacao não tem rolagem lateral.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E067 — Eliminar texto abaixo de 12 px no eSocial
 

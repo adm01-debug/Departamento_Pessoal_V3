@@ -171,7 +171,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                         placeholder={'Notebook\nHeadset\nCrachá'}
                         aria-label="Itens do kit"
                       />
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-caption text-muted-foreground">
                         {lista.length} item{lista.length === 1 ? '' : 's'} no perfil.
                       </p>
                     </div>
@@ -179,7 +179,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                     <div className="flex items-center justify-between rounded-xl border border-border p-3">
                       <div>
                         <p className="text-[13px] font-medium">Perfil ativo</p>
-                        <p className="text-[11px] text-muted-foreground">Perfis inativos saem da grade da jornada.</p>
+                        <p className="text-caption text-muted-foreground">Perfis inativos saem da grade da jornada.</p>
                       </div>
                       <Switch checked={ativo} onCheckedChange={setAtivo} aria-label="Perfil ativo" />
                     </div>

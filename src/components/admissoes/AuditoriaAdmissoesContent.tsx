@@ -175,7 +175,7 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     <span
       aria-hidden
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full font-display text-[10px] font-semibold',
+        'flex shrink-0 items-center justify-center rounded-full text-caption font-semibold',
         CORES_AVATAR[hash],
         className
       )}
@@ -196,7 +196,7 @@ function chipDoEvento(etapa: string): string {
 function CampoDetalhe({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</dt>
+      <dt className="text-overline text-muted-foreground">{rotulo}</dt>
       <dd className="mt-0.5 break-words text-[12.5px] leading-snug text-foreground">{children}</dd>
     </div>
   );
@@ -306,7 +306,7 @@ function DetalheEventoDialog({
                         {/* Mesma regra da coluna: a badge NUNCA quebra em duas linhas. */}
                         <span
                           className={cn(
-                            'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium',
+                            'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium',
                             etapa.badge
                           )}
                         >
@@ -316,7 +316,7 @@ function DetalheEventoDialog({
                       <CampoDetalhe rotulo="Status">
                         <span
                           className={cn(
-                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide',
+                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-overline',
                             seloStatus(evento.status)
                           )}
                         >
@@ -836,9 +836,7 @@ export default function AuditoriaAdmissoesContent() {
           {painelAberto && (
             <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
               <div className="flex w-[300px] flex-col gap-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Tipo de evento
-                </span>
+                <span className="text-overline text-muted-foreground">Tipo de evento</span>
                 <Select value={filtros.tipo || VALOR_TODOS} onValueChange={atualizarDeSelect('tipo')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de evento"
@@ -858,7 +856,7 @@ export default function AuditoriaAdmissoesContent() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">De</span>
+                <span className="text-overline text-muted-foreground">De</span>
                 <Input
                   type="date"
                   value={filtros.de}
@@ -869,7 +867,7 @@ export default function AuditoriaAdmissoesContent() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Até</span>
+                <span className="text-overline text-muted-foreground">Até</span>
                 <Input
                   type="date"
                   value={filtros.ate}
@@ -943,14 +941,14 @@ export default function AuditoriaAdmissoesContent() {
                   <h3 className="font-display text-sm font-semibold text-foreground">
                     Histórico de Auditoria – Admissões
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
+                  <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                     Rastreie e acompanhe todas as ações realizadas no processo de admissão
                   </p>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <span className="flex items-center gap-1.5 text-overline text-muted-foreground">
                   <ArrowUpDown className="h-3 w-3" /> Ordenar por
                 </span>
                 <Select value={ordem} onValueChange={(v) => setOrdem(v as OrdemAuditoria)}>
@@ -1018,7 +1016,7 @@ export default function AuditoriaAdmissoesContent() {
                           <span className="block text-[12px] font-medium tabular-nums text-foreground">
                             {quando.data}
                           </span>
-                          <span className="block text-[11px] tabular-nums text-muted-foreground">
+                          <span className="block text-body text-numeric tabular-nums text-muted-foreground">
                             {quando.hora || '—'}
                           </span>
                         </TableCell>
@@ -1036,11 +1034,9 @@ export default function AuditoriaAdmissoesContent() {
                             </span>
                             <div className="min-w-0">
                               <p className="text-[13px] font-medium leading-snug text-foreground">{evento.acao}</p>
-                              <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
-                                {evento.detalhe}
-                              </p>
+                              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">{evento.detalhe}</p>
                               {evento.evento_esocial && (
-                                <span className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md bg-muted/60 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                                <span className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md bg-muted/60 px-1.5 py-0.5 text-caption text-muted-foreground">
                                   <FileCheck2 className="h-3 w-3 shrink-0" />
                                   <span className="font-medium text-foreground">{evento.evento_esocial}</span>
                                   <span>{evento.protocolo ? `· recibo ${evento.protocolo}` : '· sem recibo'}</span>
@@ -1059,7 +1055,7 @@ export default function AuditoriaAdmissoesContent() {
                                 {evento.candidato || '—'}
                               </p>
                               {cargoDepartamento && (
-                                <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                                <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                                   {cargoDepartamento}
                                 </p>
                               )}
@@ -1076,7 +1072,7 @@ export default function AuditoriaAdmissoesContent() {
                         <TableCell className="min-w-[168px] align-top">
                           <span
                             className={cn(
-                              'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-medium',
+                              'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium',
                               etapa.badge
                             )}
                           >
@@ -1088,7 +1084,7 @@ export default function AuditoriaAdmissoesContent() {
                         <TableCell className="align-top">
                           <span
                             className={cn(
-                              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-overline',
                               seloStatus(evento.status)
                             )}
                           >
@@ -1104,7 +1100,7 @@ export default function AuditoriaAdmissoesContent() {
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.responsavel || 'Não atribuído'}
                               </p>
-                              <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                                 {evento.responsavel_cargo || '—'}
                               </p>
                             </div>
@@ -1188,7 +1184,7 @@ export default function AuditoriaAdmissoesContent() {
               <div className="flex flex-col items-center gap-2 border-t border-border px-4 py-12 text-center">
                 <Inbox className="h-8 w-8 text-muted-foreground/40" />
                 <p className="text-[12.5px] font-medium text-foreground">Nenhum evento encontrado</p>
-                <p className="max-w-sm text-[11.5px] leading-snug text-muted-foreground">
+                <p className="max-w-sm text-caption leading-snug text-muted-foreground">
                   Nenhum evento corresponde aos filtros informados. Ajuste a busca ou limpe os filtros para ver a trilha
                   completa.
                 </p>
@@ -1214,7 +1210,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais
