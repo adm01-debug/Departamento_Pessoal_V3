@@ -1652,7 +1652,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<EmptyState' src/components/horas-extras/AprovacoesPendentes.tsx` = 0 (hoje 1). `rg -n 'h-\[34px\] w-\[34px\]' src/components/horas-extras/CabecalhoSolicitacoes.tsx` = 0 (hoje 1). `rg -n 'order-last' src/pages/HorasExtrasPage.tsx` = 1 (hoje 0). Em 1366x768 sem pendências: ao menos 4 linhas de 48px visíveis, Horas à direita e sem rolagem lateral. Em 375x812 com pendências: o primeiro cartão com Aprovar e Rejeitar aparece sem rolar. Testes de src/components/horas-extras passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E057, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E095 — Compactar a lista de Férias e manter alertas e botões dentro dos cartões
 
