@@ -136,6 +136,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   <Info className="h-3 w-3 text-muted-foreground" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     Como chegamos aqui
+                    Evidências e Justificativa IA
+                  </span>
+                </div>
                   </span>
                 <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
                   {insight.justification}
@@ -144,6 +147,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   <Badge
                     variant="outline"
                     className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                  >
                     KPI Base:{' '}
                     {insight.type === 'critical'
                       ? 'Taxa de Vencimento'
@@ -151,9 +155,28 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                         ? 'Solicitações Pendentes'
                         : insight.type === 'success'
                           ? 'Vencimentos e Pendências'
+              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
+                        ? 'SLA de Aprovação'
+                        : 'Adesão ao Abono'}
+                  </Badge>
+                  <Badge
+                    variant="outline"
+                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                  >
+                    Fonte: Sincronização Hub
+                  </Badge>
+                  <Badge
+                    variant="outline"
+                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                  >
+                    Status: Validado
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1 pt-2 border-t border-current/5">
                   </Badge>
               </div>
-              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -161,6 +184,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                         variant="ghost"
                         size="sm"
                         className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                        className="h-7 px-2 text-caption gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         onClick={() => {
                           handleLink('solicitacoes');
                           toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');
@@ -174,10 +198,15 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
+                  className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+                  className={`h-7 px-2 text-caption gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => handleLink(insight.link)}
                 >
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />

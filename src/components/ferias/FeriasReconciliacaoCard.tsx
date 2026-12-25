@@ -54,6 +54,7 @@ export function FeriasReconciliacaoCard() {
                     <p className="text-xs text-muted-foreground mt-1">
                       Competência{' '}
                       {dataLocal(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
+                      {new Date(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
                       {' · '}
                       {row.rubricas_geradas}/{row.rubricas_esperadas} rubricas
                       {' · '}
