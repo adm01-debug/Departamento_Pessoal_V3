@@ -274,7 +274,7 @@ export default function ValesPage() {
     </Select>
   );
 
-  const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+  const fmt = (v: number | null) => (v ? formatCurrency(v) : '-');
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -44,7 +45,7 @@ export function DctfTable({ data }: DctfTableProps) {
           ) : (
             data.map((d) => (
               <TableRow key={d.id} className="hover:bg-accent/30 transition-colors">
-                <TableCell className="font-body font-medium">{d.competencia}</TableCell>
+                <TableCell className="font-body font-medium">{competenciaTexto(d.competencia)}</TableCell>
                 <TableCell>
                   <Badge className={cn('font-body text-xs', statusColors[d.status ?? ''] || statusColors.pendente)}>
                     {d.status}
@@ -100,7 +101,7 @@ export function SefipTable({ data }: SefipTableProps) {
           ) : (
             data.map((s) => (
               <TableRow key={s.id} className="hover:bg-accent/30 transition-colors">
-                <TableCell className="font-body font-medium">{s.competencia}</TableCell>
+                <TableCell className="font-body font-medium">{competenciaTexto(s.competencia)}</TableCell>
                 <TableCell>
                   <Badge className={cn('font-body text-xs', statusColors[s.status ?? ''] || statusColors.pendente)}>
                     {s.status}

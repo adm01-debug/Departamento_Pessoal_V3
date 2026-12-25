@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -154,8 +155,7 @@ export default function DescontosPage() {
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar empréstimo.')),
   });
 
-  const fmt = (v: number | null) =>
-    v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : 'R$ 0,00';
+  const fmt = (v: number | null) => formatCurrency(v ?? 0);
 
   const cn = (...inputs: unknown[]) => inputs.filter(Boolean).join(' ');
 

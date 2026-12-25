@@ -1,3 +1,4 @@
+import { competenciaTexto, formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { PageLayout } from '@/components/layout';
@@ -37,10 +38,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
-
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 }).format(value);
-}
 
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
@@ -161,7 +158,7 @@ export default function FolhaPage() {
                     </div>
                     <p className="text-lg font-display font-bold">
                       {kpi.isCurrency ? (
-                        <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                        <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                       ) : (
                         <AnimatedNumber value={kpi.value} />
                       )}
@@ -177,7 +174,7 @@ export default function FolhaPage() {
         <DataTableToolbar
           search={competencia}
           onSearchChange={setCompetencia}
-          searchPlaceholder="Filtrar por competência (AAAA-MM)"
+          searchPlaceholder="Filtrar por competência (MM/AAAA)"
         />
 
         {isLoading ? (
@@ -209,7 +206,7 @@ export default function FolhaPage() {
                 <TableBody>
                   {folhas.map((f) => (
                     <TableRow key={f.id} className="hover:bg-accent/30 transition-colors group">
-                      <TableCell className="font-body font-semibold">{f.competencia}</TableCell>
+                      <TableCell className="font-body font-semibold">{competenciaTexto(f.competencia)}</TableCell>
                       <TableCell className="capitalize font-body text-muted-foreground">
                         {(f.tipo || '').replace('_', ' ')}
                       </TableCell>
@@ -243,7 +240,7 @@ export default function FolhaPage() {
                               <DialogHeader>
                                 <DialogTitle className="flex items-center gap-2">
                                   <ClipboardList className="h-5 w-5 text-primary" />
-                                  Auditoria e Conferência - Competência {f.competencia}
+                                  Auditoria e Conferência - Competência {competenciaTexto(f.competencia)}
                                 </DialogTitle>
                               </DialogHeader>
                               <div className="flex-1 overflow-hidden py-4">
@@ -281,7 +278,7 @@ export default function FolhaPage() {
                   <Card className="border rounded-2xl overflow-hidden" onClick={() => navigate('/folha/calcular')}>
                     <CardContent className="p-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-display font-bold">{f.competencia}</span>
+                        <span className="font-display font-bold">{competenciaTexto(f.competencia)}</span>
                         <FolhaStatus status={f.status} />
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center">
