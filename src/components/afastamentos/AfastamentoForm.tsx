@@ -321,7 +321,7 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
           <Label htmlFor={idCid}>CID-10</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button id={idCid} variant="outline" className="w-full justify-between font-normal h-auto py-2.5">
+              <Button id={idCid} variant="outline" className="h-auto min-h-9 w-full justify-between py-1.5 font-normal">
                 {selectedCid ? (
                   <div className="flex flex-col items-start">
                     <span className="font-bold text-primary">{selectedCid.codigo}</span>
@@ -436,7 +436,7 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
         <Textarea id={idObservacoes} placeholder="Histórico, observações importantes..." {...register('observacoes')} />
       </div>
 
-      <div className="sticky bottom-0 bg-background pt-2 border-t">
+      <div className="sticky -bottom-[var(--espaco-janela)] z-10 -mb-[var(--espaco-janela)] border-t bg-background pb-[var(--espaco-janela)] pt-2">
         <Button type="submit" className="w-full" disabled={isCriando || isAtualizando}>
           {isCriando || isAtualizando ? 'Processando...' : initialData ? 'Salvar Alterações' : 'Concluir Registro'}
         </Button>

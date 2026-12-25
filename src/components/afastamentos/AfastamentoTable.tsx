@@ -76,7 +76,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
             <TableHead className="w-[250px] font-semibold">Colaborador</TableHead>
             <TableHead className="font-semibold">Tipo / CID</TableHead>
             <TableHead className="font-semibold">Período</TableHead>
-            <TableHead className="font-semibold text-center">Dias</TableHead>
+            <TableHead className="text-right font-semibold">Dias</TableHead>
             <TableHead className="font-semibold">INSS</TableHead>
             <TableHead className="font-semibold">Status</TableHead>
             <TableHead className="w-[50px]"></TableHead>
@@ -120,9 +120,8 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                   {format(new Date(af.data_fim_prevista), 'dd/MM/yyyy')}
                 </div>
               </TableCell>
-              <TableCell className="text-center">
-                <div className="font-bold text-primary">{af.dias_total}</div>
-                <div className="text-[10px] text-muted-foreground">dias totais</div>
+              <TableCell className="text-right">
+                <span className="whitespace-nowrap text-body tabular-nums text-foreground">{af.dias_total} dias</span>
               </TableCell>
               <TableCell>
                 {(af.dias_inss ?? 0) > 0 ? (
@@ -151,7 +150,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                         onClick={() => copyToClipboard(af.numero_beneficio!, af.id)}
                       >
                         {copiedId === af.id ? (
-                          <CheckCircle2 className="h-3 w-3 text-green-500" />
+                          <CheckCircle2 className="h-3 w-3 text-success" />
                         ) : (
                           <Copy className="h-3 w-3" />
                         )}
