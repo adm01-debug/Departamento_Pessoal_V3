@@ -441,7 +441,9 @@ export default function ColaboradorDetalhesPage() {
                   )}
 
 
+
                   <Card className="border border-border rounded-2xl overflow-hidden shadow-elevated">
+
 
                     <CardContent className="p-6 space-y-6">
                       <div className="flex items-center gap-2 text-heading">
