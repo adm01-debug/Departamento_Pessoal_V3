@@ -39,9 +39,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 
-function formatCurrency(value: number): string {
-  return formatCurrency(value);
-}
 
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
