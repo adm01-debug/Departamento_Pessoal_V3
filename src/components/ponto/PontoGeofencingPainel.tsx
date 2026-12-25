@@ -294,14 +294,14 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                   <Badge
                     variant="warning"
                     size="sm"
-                    className="shrink-0 border-warning/30 bg-warning/10 px-1.5 py-0 text-[9px] text-warning"
+                    className="shrink-0 border-warning/30 bg-warning/10 px-1.5 py-0 text-caption text-warning"
                     title="Sem registros reais no período: o mapa mostra a série demonstrativa de src/mocks/pontoGeoMock.ts"
                   >
                     Demonstração
                   </Badge>
                 )}
               </CardTitle>
-              <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                 Localização dos registros em relação ao perímetro autorizado.
               </p>
             </div>
@@ -346,7 +346,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                     placeholder="De"
                     className="h-9 w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
                   />
-                  <span className="text-[10px] text-muted-foreground">até</span>
+                  <span className="text-caption text-muted-foreground">até</span>
                   <DatePicker
                     value={intervalo.fim}
                     onChange={(valor) => setPersonalizado({ inicio: intervalo.inicio, fim: valor })}
@@ -369,9 +369,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-[210px]">
-                  <DropdownMenuLabel className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                    Exibir no mapa
-                  </DropdownMenuLabel>
+                  <DropdownMenuLabel className="text-overline text-muted-foreground">Exibir no mapa</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   {(
                     [
@@ -422,7 +420,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                       }
                       onClick={() => calibrarModo(valor)}
                       className={cn(
-                        'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[11px] font-medium transition-colors duration-200',
+                        'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-caption font-medium transition-colors duration-200',
                         ativo
                           ? 'bg-primary text-primary-foreground shadow-xs'
                           : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground',
@@ -463,7 +461,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-display text-foreground">Conformidade Geográfica</p>
-                    <p className="text-[11px] leading-tight text-muted-foreground">
+                    <p className="text-caption leading-tight text-muted-foreground">
                       Registros dentro do perímetro autorizado
                     </p>
                   </div>
@@ -472,7 +470,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                   <Badge
                     variant={percentualConformidade >= 95 ? 'success' : 'warning'}
                     size="sm"
-                    className="gap-1 px-1.5 py-0 text-[9px]"
+                    className="gap-1 px-1.5 py-0 text-caption"
                   >
                     <Check className="h-2.5 w-2.5" />
                     {percentualConformidade >= 95 ? 'Regular' : 'Atenção'}
@@ -496,7 +494,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                 />
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] leading-none">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-caption leading-none">
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
                   <Check className="h-3 w-3 shrink-0 text-success" />
                   <span className="font-semibold tabular-nums text-foreground">{resumo.dentro}</span>

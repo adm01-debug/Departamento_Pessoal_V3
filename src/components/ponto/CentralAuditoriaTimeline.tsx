@@ -153,7 +153,7 @@ export function CentralAuditoriaTimeline({
       <div className="flex items-center gap-2 border-b border-border px-3.5 py-2.5">
         <Layers className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <h3 className="truncate text-[13px] leading-tight font-semibold">Linha do Tempo de Auditoria</h3>
-        <span className="ml-auto shrink-0 text-[10.5px] text-muted-foreground tabular-nums">
+        <span className="ml-auto shrink-0 text-body text-numeric text-muted-foreground tabular-nums">
           {total} evento{total === 1 ? '' : 's'}
         </span>
       </div>
@@ -222,7 +222,7 @@ export function CentralAuditoriaTimeline({
 
           {paginasVisiveisAuditoria(paginaAtual, totalPaginas).map((numero, indice) =>
             numero === null ? (
-              <span key={`gap-${indice}`} className="px-1 text-[11px] text-muted-foreground" aria-hidden="true">
+              <span key={`gap-${indice}`} className="px-1 text-caption text-muted-foreground" aria-hidden="true">
                 …
               </span>
             ) : (
@@ -233,8 +233,7 @@ export function CentralAuditoriaTimeline({
                 aria-current={numero === paginaAtual ? 'page' : undefined}
                 aria-label={`Página ${numero}`}
                 className={cn(
-                  'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',
-                  numero === paginaAtual
+'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',                   numero === paginaAtual
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                 )}
@@ -320,12 +319,12 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
 
         <span className="min-w-0">
           <span className="flex min-w-0 items-center gap-1.5">
-            <Badge variant={moldura.selo} size="sm" className="shrink-0 px-1.5 py-0 text-[9.5px] font-semibold">
+            <Badge variant={moldura.selo} size="sm" className="shrink-0 px-1.5 py-0 text-badge font-semibold">
               {evento.acao}
             </Badge>
             <span className="truncate text-[12.5px] font-semibold leading-tight">{tituloDoEvento(evento)}</span>
           </span>
-          <span className="mt-0.5 flex min-w-0 items-center gap-1 text-[10.5px] leading-tight text-muted-foreground">
+          <span className="mt-0.5 flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground">
             <UserRound className="h-3 w-3 shrink-0" aria-hidden="true" />
             <span className="truncate">{responsavel}</span>
             <span aria-hidden="true">·</span>
@@ -380,9 +379,9 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
         <Icone className="h-4 w-4" aria-hidden="true" />
       </span>
       <p className="text-xs font-medium">{titulo}</p>
-      <p className="max-w-[300px] text-[11px] leading-snug text-muted-foreground">{descricao}</p>
+      <p className="max-w-[300px] text-caption leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="mt-1  text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="h-7 mt-1  text-[11px]" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}

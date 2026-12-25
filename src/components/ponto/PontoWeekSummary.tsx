@@ -50,12 +50,12 @@ export function PontoWeekSummary({ registrosSemana }: PontoWeekSummaryProps) {
                   <div className="flex items-center gap-3 text-xs font-body">
                     <span className="text-success font-medium">{formatInterval(r.horas_trabalhadas)}</span>
                     {r.horas_extras && formatInterval(r.horas_extras) !== '00:00' && (
-                      <Badge variant="outline" className="text-[10px] h-5 px-1.5 text-info">
+                      <Badge variant="outline" className="text-badge h-5 px-1.5 text-info">
                         +{formatInterval(r.horas_extras)}
                       </Badge>
                     )}
                     {(r.atraso_minutos ?? 0) > 0 && (
-                      <Badge variant="destructive" className="text-[10px] h-5 px-1.5">
+                      <Badge variant="destructive" className="text-badge h-5 px-1.5">
                         {r.atraso_minutos}m
                       </Badge>
                     )}
@@ -63,7 +63,7 @@ export function PontoWeekSummary({ registrosSemana }: PontoWeekSummaryProps) {
                         aparecia aqui: um dia com 2h de débito mostrava só as
                         horas trabalhadas, sem sinal nenhum de que faltou. */}
                     {r.horas_falta && formatInterval(r.horas_falta) !== '00:00' && (
-                      <Badge variant="destructive" className="text-[10px] h-5 px-1.5">
+                      <Badge variant="destructive" className="text-badge h-5 px-1.5">
                         -{formatInterval(r.horas_falta)}
                       </Badge>
                     )}

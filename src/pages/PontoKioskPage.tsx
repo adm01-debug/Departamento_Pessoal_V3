@@ -337,9 +337,7 @@ export default function PontoKioskPage() {
                 />
               ))}
             </div>
-            <span className="text-[10px] font-bold text-primary uppercase tracking-widest">
-              Assistente de Voz Ativo
-            </span>
+            <span className="text-overline text-primary">Assistente de Voz Ativo</span>
           </motion.div>
         )}
       </AnimatePresence>

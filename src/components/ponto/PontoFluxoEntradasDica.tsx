@@ -63,13 +63,13 @@ function LinhaDica({
 }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="flex min-w-0 items-center gap-1 text-[10px] leading-none text-muted-foreground">
+      <span className="flex min-w-0 items-center gap-1 text-caption leading-none text-muted-foreground">
         <Icone className="h-3 w-3 shrink-0" />
         <span className="truncate">{rotulo}</span>
       </span>
       <span
         className={cn(
-          'shrink-0 text-[10px] font-semibold leading-none tabular-nums',
+          'shrink-0 text-body text-numeric font-semibold leading-none tabular-nums',
           destaque ? 'text-primary' : 'text-foreground'
         )}
       >
@@ -98,7 +98,7 @@ export function DicaFluxoEntradas({ hour, count, total, ehPico, reduzido, elemen
       {/* Horário em destaque — intervalo completo do bloco de uma hora. */}
       <div className="flex items-center gap-1.5 border-b border-border pb-1">
         <Clock className="h-3.5 w-3.5 shrink-0 text-primary" />
-        <span className="truncate text-[11px] font-semibold leading-none tabular-nums text-foreground">
+        <span className="truncate text-body text-numeric font-semibold leading-none tabular-nums text-foreground">
           {hour} – {hour.slice(0, 2)}:59
         </span>
       </div>
@@ -109,7 +109,7 @@ export function DicaFluxoEntradas({ hour, count, total, ehPico, reduzido, elemen
       </div>
 
       {ehPico && (
-        <div className="mt-1 flex items-center gap-1 border-t border-primary/25 pt-1 text-[10px] font-medium leading-none text-primary">
+        <div className="mt-1 flex items-center gap-1 border-t border-primary/25 pt-1 text-caption font-medium leading-none text-primary">
           <Zap className="h-3 w-3 shrink-0" />
           Pico de movimentação
         </div>
