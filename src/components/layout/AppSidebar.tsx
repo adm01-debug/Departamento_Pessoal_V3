@@ -83,6 +83,8 @@ interface MenuItem {
   color: string;
   /** Rota sob AdminRoute: item some do menu para quem não é admin. */
   adminOnly?: boolean;
+  /** Item `adminOnly` que o papel RH tambem ve. */
+  tambemRh?: boolean;
 }
 interface MenuGroup {
   id: string;
@@ -178,6 +180,7 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
+      { icon: Percent, label: 'Comissões', path: '/comissoes', color: 'text-success', adminOnly: true, tambemRh: true },
       { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
       { icon: Receipt, label: 'Despesas', path: '/despesas', color: 'text-destructive' },
       { icon: Landmark, label: 'Bancário (CNAB/Pix)', path: '/financeiro-bancario', color: 'text-info' },
@@ -647,14 +650,15 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut, isAdmin } = useAuth();
+  const ehRh = user?.roles?.includes('rh') ?? false;
   const visibleGroups = useMemo(
     () =>
       isAdmin
         ? menuGroups
         : menuGroups
-            .map((group) => ({ ...group, items: group.items.filter((item) => !item.adminOnly) }))
+            .map((group) => ({ ...group, items: group.items.filter((i) => !i.adminOnly || (i.tambemRh && ehRh)) }))
             .filter((group) => group.items.length > 0),
-    [isAdmin]
+    [isAdmin, ehRh]
   );
   const { isInstallable, installApp } = usePWA();
 

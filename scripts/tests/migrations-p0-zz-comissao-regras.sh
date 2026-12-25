@@ -77,6 +77,7 @@ if printf '%s\n' "$verify" | grep -v -x -e ok -e ''; then echo 'sidecar reprovou
 echo 'migration aplicada (2x) e sidecar ok'
 
 run_psql <<'SQL'
+SET TIME ZONE 'America/Sao_Paulo';
 CREATE FUNCTION public.t_falha(_sql text, _trecho text) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
   BEGIN EXECUTE _sql; EXCEPTION WHEN OTHERS THEN
