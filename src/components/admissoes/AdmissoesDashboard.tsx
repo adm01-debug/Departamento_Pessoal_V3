@@ -539,7 +539,11 @@ function PeriodoSelector({
           variant="outline"
           size="sm"
           aria-label={label}
+<<<<<<< HEAD
           className=" gap-1.5 rounded-lg border-border bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
+=======
+          className=" gap-1.5 rounded-lg border-border/50 bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
         >
           <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>

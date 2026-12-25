@@ -61,7 +61,11 @@ export function SearchInput({
           <Button
             variant="ghost"
             size="icon"
+<<<<<<< HEAD
             className="absolute right-1 top-1/2 -translate-y-1/2 w-7"
+=======
+            className="absolute right-1 top-1/2 -translate-y-1/2  w-7"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             onClick={clear}
             aria-label="Limpar pesquisa"
           >

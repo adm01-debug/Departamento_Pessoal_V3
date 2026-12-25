@@ -1040,7 +1040,11 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
+<<<<<<< HEAD
                   className=" gap-1.5 rounded-lg border-border px-2 text-xs"
+=======
+                  className=" gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   disabled={enviando}
                   onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
@@ -1050,7 +1054,11 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
+<<<<<<< HEAD
                   className=" gap-1.5 rounded-lg border-border px-2 text-xs"
+=======
+                  className=" gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
                   onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >

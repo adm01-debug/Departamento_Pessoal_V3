@@ -234,7 +234,11 @@ export function ESocialConfigTab({
                     <Button
                       variant="ghost"
                       size="sm"
+<<<<<<< HEAD
                       className="text-xs px-2 rounded-lg"
+=======
+                      className="text-xs  px-2 rounded-lg"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                       onClick={() =>
                         empresaAtual?.id &&
                         salvarConfig({
@@ -252,7 +256,11 @@ export function ESocialConfigTab({
                       variant="ghost"
                       size="icon"
                       aria-label={`Remover certificado ${c.subject ?? ''}`}
+<<<<<<< HEAD
                       className="w-7 rounded-lg text-muted-foreground hover:text-destructive"
+=======
+                      className=" w-7 rounded-lg text-muted-foreground hover:text-destructive"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                       disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
                       onClick={() => excluirCertificado({ id: c.id })}
                     >
@@ -513,7 +521,11 @@ export function ESocialEventDetailsDialog({
                   variant="ghost"
                   size="icon"
                   aria-label="Copiar"
+<<<<<<< HEAD
                   className="absolute top-2 right-2 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+=======
+                  className="absolute top-2 right-2  w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   onClick={() => {
                     void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
                     toast.success('JSON copiado');

@@ -346,7 +346,11 @@ export function PagamentosTab({
         <Button
           variant="outline"
           size="sm"
+<<<<<<< HEAD
           className="border-warning/40 bg-transparent text-[10px] text-warning"
+=======
+          className=" border-warning/40 bg-transparent text-[10px] text-warning"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
           onClick={onTentarNovamente}
         >
           Tentar novamente

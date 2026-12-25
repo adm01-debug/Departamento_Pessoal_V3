@@ -608,7 +608,16 @@ export default function PesquisasClimaPage() {
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
+<<<<<<< HEAD
                     <Button variant="outline" size="sm" onClick={limparFiltros} className="mt-1 rounded-lg text-[11px]">
+=======
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={limparFiltros}
+                      className="mt-1  rounded-lg text-[11px]"
+                    >
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                       Limpar filtros
                     </Button>
                   )}
@@ -772,7 +781,11 @@ export default function PesquisasClimaPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
+<<<<<<< HEAD
                                 className="w-7 shrink-0"
+=======
+                                className=" w-7 shrink-0"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                                 aria-label={`Remover pergunta ${indice + 1}`}
                                 disabled={removerPergunta.isPending}
                               >

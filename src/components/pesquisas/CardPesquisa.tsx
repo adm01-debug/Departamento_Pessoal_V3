@@ -337,7 +337,11 @@ export function CardPesquisa({
             variant="outline"
             size="sm"
             onClick={acaoPrincipal.onClick}
+<<<<<<< HEAD
             className=" gap-1 rounded-lg border-border bg-background/40 px-2.5 text-[11px] font-medium"
+=======
+            className=" gap-1 rounded-lg border-border/60 bg-background/40 px-2.5 text-[11px] font-medium"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
           >
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />

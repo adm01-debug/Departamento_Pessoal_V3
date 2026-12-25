@@ -166,7 +166,11 @@ export default function ColaboradorFormPage() {
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
+<<<<<<< HEAD
               className="rounded-xl px-4 shadow-xs bg-card/50"
+=======
+              className="h-9 rounded-xl px-4 shadow-xs bg-card/50"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               onClick={() => navigate('/colaboradores')}
             >
               Cancelar

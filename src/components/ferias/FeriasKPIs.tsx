@@ -95,7 +95,11 @@ export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
                   </CardContent>
                 </Card>
               </TooltipTrigger>
+<<<<<<< HEAD
               <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border">
+=======
+              <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border/40">
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                 <p className="text-xs font-body max-w-[180px]">{tooltip}</p>
               </TooltipContent>
             </Tooltip>

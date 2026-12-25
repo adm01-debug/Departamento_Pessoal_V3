@@ -275,7 +275,11 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
           <div className="ml-auto flex items-center gap-2.5">
             <Button
               variant="outline"
+<<<<<<< HEAD
               className=" rounded-lg border-border bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
+=======
+              className=" rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               onClick={() => onOpenChange(false)}
             >
               Cancelar

@@ -332,7 +332,11 @@ export function TodosCiclosTable({
                           <Button
                             variant="ghost"
                             size="icon"
+<<<<<<< HEAD
                             className="w-7 text-muted-foreground"
+=======
+                            className=" w-7 text-muted-foreground"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                             aria-label={`Ações do ciclo ${c.nome}`}
                           >
                             <MoreHorizontal className="h-4 w-4" />

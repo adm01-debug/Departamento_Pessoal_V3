@@ -220,7 +220,11 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       <Button
         variant="outline"
         size="sm"
+<<<<<<< HEAD
         className="gap-1 rounded-lg px-2 text-[11px]"
+=======
+        className=" gap-1 rounded-lg px-2 text-[11px]"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
         disabled={enviando}
         onClick={() => inputArquivo.current?.click()}
       >
@@ -257,7 +261,11 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <Button
           variant="outline"
           size="sm"
+<<<<<<< HEAD
           className="gap-1 rounded-lg px-2 text-[11px]"
+=======
+          className=" gap-1 rounded-lg px-2 text-[11px]"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
           onClick={() => void refetch()}
         >
           Tentar de novo
@@ -311,7 +319,11 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                   <Button
                     variant="ghost"
                     size="sm"
+<<<<<<< HEAD
                     className="shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+=======
+                    className=" shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                     disabled={abrindoId === arquivo.id}
                     onClick={() => void renovarLink(arquivo)}
                   >
@@ -327,7 +339,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={cn('h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
+                  className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
                   disabled={abrindoId === arquivo.id}
                   onClick={() => void abrir(arquivo)}
                 >

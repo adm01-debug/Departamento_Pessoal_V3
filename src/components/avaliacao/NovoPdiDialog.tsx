@@ -109,7 +109,11 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
       <DialogTrigger asChild>
         <Button
           size="sm"
+<<<<<<< HEAD
           className="gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow"
+=======
+          className="h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
         >
           <Plus className="h-4 w-4" /> Novo PDI
         </Button>

@@ -384,7 +384,11 @@ function BotaoAcao({
           aria-label={label}
           disabled={disabled}
           onClick={onClick}
+<<<<<<< HEAD
           className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+=======
+          className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
         >
           <Icon className="h-3.5 w-3.5" />
         </Button>
@@ -1132,7 +1136,11 @@ export default function AuditoriaAdmissoesContent() {
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Mais ações"
+<<<<<<< HEAD
                                   className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+=======
+                                  className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                                 >
                                   <MoreVertical className="h-3.5 w-3.5" />
                                 </Button>
@@ -1214,7 +1222,11 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
+<<<<<<< HEAD
                 className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+=======
+                className=" gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

@@ -448,7 +448,11 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
+<<<<<<< HEAD
               className="w-full rounded-xl bg-gradient-to-r from-warning to-primary"
+=======
+              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-9"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               onClick={handleUpload}
               disabled={uploading || !file || !tipo}
             >

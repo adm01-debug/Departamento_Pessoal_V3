@@ -148,7 +148,11 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
               <p>• Encargos Patronais (FGTS/INSS)</p>
             </CardContent>
           </Card>
+<<<<<<< HEAD
           <Button onClick={handleExport} className="w-full rounded-xl gap-2" disabled={loading}>
+=======
+          <Button onClick={handleExport} className="w-full rounded-xl gap-2 h-9" disabled={loading}>
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
             Gerar Lançamentos Contábeis
           </Button>

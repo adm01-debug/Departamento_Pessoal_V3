@@ -84,7 +84,11 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
+<<<<<<< HEAD
             className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8"
+=======
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-9"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -207,7 +211,11 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
+<<<<<<< HEAD
             className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8"
+=======
+            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-9"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -349,7 +357,11 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
+<<<<<<< HEAD
             className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8"
+=======
+            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-9"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -490,7 +502,11 @@ export function AlertasKpiTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
+<<<<<<< HEAD
                     className="w-full rounded-xl shadow-glow mt-2"
+=======
+                    className="w-full rounded-xl shadow-glow h-9 mt-2"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Configuração

@@ -64,7 +64,11 @@ export function DataTableToolbar({
                 <Button
                   variant="ghost"
                   size="icon"
+<<<<<<< HEAD
                   className="w-7 rounded-lg hover:bg-muted"
+=======
+                  className=" w-7 rounded-lg hover:bg-muted"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   onClick={() => onSearchChange?.('')}
                   aria-label="Limpar pesquisa"
                 >
@@ -100,7 +104,11 @@ export function DataTableToolbar({
                 variant="ghost"
                 size="sm"
                 onClick={onClearFilters}
+<<<<<<< HEAD
                 className="rounded-xl px-4 text-muted-foreground hover:text-foreground"
+=======
+                className="h-9 rounded-xl px-4 text-muted-foreground hover:text-foreground"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               >
                 <X className="h-4 w-4 mr-2" />
                 Limpar
@@ -110,7 +118,11 @@ export function DataTableToolbar({
             {filters && filters.length > 0 && (
               <Sheet>
                 <SheetTrigger asChild>
+<<<<<<< HEAD
                   <Button variant="outline" className="w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
+=======
+                  <Button variant="outline" className="h-9 w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                     <SlidersHorizontal className="h-4 w-4" />
                   </Button>
                 </SheetTrigger>
@@ -150,7 +162,11 @@ export function DataTableToolbar({
                 size="sm"
                 onClick={onRefresh}
                 disabled={isRefreshing}
+<<<<<<< HEAD
                 className="w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
+=======
+                className="h-9 w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                 title="Atualizar dados"
               >
                 <RefreshCw className={cn('h-4 w-4', isRefreshing && 'animate-spin')} />
@@ -162,7 +178,11 @@ export function DataTableToolbar({
                 variant="outline"
                 size="sm"
                 onClick={onExport}
+<<<<<<< HEAD
                 className="rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
+=======
+                className="h-9 rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
               >
                 <Download className="h-4 w-4" />
                 <span className="hidden lg:inline">Exportar</span>

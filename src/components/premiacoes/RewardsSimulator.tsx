@@ -1367,7 +1367,11 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
+<<<<<<< HEAD
                       className="mt-1  gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
+=======
+                      className="mt-1  gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                       onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente

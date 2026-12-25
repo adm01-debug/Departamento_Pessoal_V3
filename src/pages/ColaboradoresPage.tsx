@@ -325,7 +325,11 @@ export default function ColaboradoresPage() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
+<<<<<<< HEAD
                 <Button variant="outline" className="rounded-xl gap-2 px-4 shadow-xs bg-card/50">
+=======
+                <Button variant="outline" className="h-9 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   <Download className="h-4 w-4" />
                   <span>Exportar Dados</span>
                 </Button>

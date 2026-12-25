@@ -469,14 +469,22 @@ export default function PremiacoesPage() {
                 </div>
                 <Button
                   variant="outline"
+<<<<<<< HEAD
                   className="gap-2 rounded-xl text-[11px] font-semibold uppercase"
+=======
+                  className="h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   onClick={() => handleExport('csv')}
                 >
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
                 <Button
                   variant="outline"
+<<<<<<< HEAD
                   className="gap-2 rounded-xl text-[11px] font-semibold uppercase"
+=======
+                  className="h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   onClick={() => handleExport('pdf')}
                 >
                   <FileText className="h-3.5 w-3.5" /> PDF
@@ -487,7 +495,11 @@ export default function PremiacoesPage() {
                 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
                   <Button
                     onClick={() => setIsWizardOpen(true)}
+<<<<<<< HEAD
                     className="w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
+=======
+                    className="h-9 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
+>>>>>>> origin/copilot/fix-design-e075-botoes-261226-2000
                   >
                     <Plus className="h-[18px] w-[18px]" /> Nova Campanha
                   </Button>
