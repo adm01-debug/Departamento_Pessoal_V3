@@ -166,7 +166,10 @@ export default function HoleritesPage() {
           {/* Summary KPIs */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              { label:'Total Proventos', value: totals.proventos, gradient:'from-emerald-500 to-teal-500'}, { label:'Total Descontos', value: totals.descontos, gradient:'from-rose-500 to-red-500'}, { label:'Total Líquido', value: totals.liquido, gradient:'from-blue-500 to-indigo-500'}, ].map((kpi, i) => (
+              { label: 'Total Proventos', value: totals.proventos, gradient: 'from-emerald-500 to-teal-500' },
+              { label: 'Total Descontos', value: totals.descontos, gradient: 'from-rose-500 to-red-500' },
+              { label: 'Total Líquido', value: totals.liquido, gradient: 'from-blue-500 to-indigo-500' },
+            ].map((kpi, i) => (
               <motion.div
                 key={kpi.label}
                 initial={{ opacity: 0, y: 10 }}
@@ -241,9 +244,9 @@ export default function HoleritesPage() {
                             >
                               <TableCell>
                                 <div className="flex flex-col">
-                                  <span className="font-bold text-slate-800">{colab?.nome_completo ||'N/A'}</span>
+                                  <span className="font-bold text-slate-800">{colab?.nome_completo || 'N/A'}</span>
                                   <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
-                                    {colab?.cargo ||'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) :'---'}
+                                    {colab?.cargo || 'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) : '---'}
                                   </span>
                                 </div>
                               </TableCell>
@@ -278,125 +281,6 @@ export default function HoleritesPage() {
               )}
             </CardContent>
           </Card>
-
-          {/* Main Content */}
-          <div className="lg:col-span-3 space-y-6">
-            {/* Summary KPIs */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { label:'Total Proventos', value: totals.proventos, gradient:'from-emerald-500 to-teal-500'}, { label:'Total Descontos', value: totals.descontos, gradient:'from-rose-500 to-red-500'}, { label:'Total Líquido', value: totals.liquido, gradient:'from-blue-500 to-indigo-500'}, ].map((kpi, i) => (
-                <motion.div
-                  key={kpi.label}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Card className="border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
-                    <div className={cn('h-1 bg-gradient-to-r', kpi.gradient)} />
-                    <CardContent className="">
-                      <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
-                      <p className="text-2xl font-display font-bold tabular-nums">
-                        <AnimatedNumber value={kpi.value} format={formatCurrency} />
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-
-            <DescontosDisciplinaresPendentesCard empresaId={empresaAtualId} competencia={mesFiltro} />
-
-            {/* Holerites List */}
-            <Card className="border border-border rounded-2xl overflow-hidden shadow-elevated bg-card">
-              <CardContent className="p-0">
-                {isLoading ? (
-                  <div className="flex flex-col items-center justify-center py-20 gap-4">
-                    <Spinner size="lg" className="text-primary" />
-                    <p className="text-sm text-muted-foreground animate-pulse">Carregando demonstrativos...</p>
-                  </div>
-                ) : isError ? (
-                  <div className="py-10">
-                    <EstadoErroConsulta
-                      data-testid="holerites-erro"
-                      titulo="Não foi possível carregar os holerites"
-                      descricao="Os demonstrativos desta competência não chegaram. Isto não significa que o colaborador não tenha holerite gerado."
-                      onTentarNovamente={() => void refetch()}
-                    />
-                  </div>
-                ) : filtered.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-                    <div className="w-16 h-16 rounded-3xl bg-muted/30 flex items-center justify-center mb-4">
-                      <FileText className="w-8 h-8 text-muted-foreground" />
-                    </div>
-                    <h3 className="font-display font-bold text-lg">Nenhum registro encontrado</h3>
-                    <p className="text-sm text-muted-foreground max-w-xs mt-1">
-                      Não encontramos holerites para os filtros aplicados nesta competência.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <Table>
-                      <TableHeader>
-                        <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
-                          <TableHead className="font-display font-bold">Colaborador</TableHead>
-                          <TableHead className="font-display font-bold text-right">Proventos</TableHead>
-                          <TableHead className="font-display font-bold text-right">Descontos</TableHead>
-                          <TableHead className="font-display font-bold text-right">Líquido</TableHead>
-                          <TableHead className="w-20 text-center font-display font-bold">PDF</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        <AnimatePresence>
-                          {filtered.map((h, i) => {
-                            const colab = h.colaborador;
-                            return (
-                              <motion.tr
-                                key={h.id}
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: i * 0.03 }}
-                                className="hover:bg-primary/5 transition-colors border-b border-border group"
-                              >
-                                <TableCell className="py-4">
-                                  <div className="flex flex-col">
-                                    <span className="font-bold text-slate-800">{colab?.nome_completo ||'N/A'}</span>
-                                    <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
-                                      {colab?.cargo ||'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) :'---'}
-                                    </span>
-                                  </div>
-                                </TableCell>
-                                <TableCell className="text-right text-emerald-600 font-medium tabular-nums">
-                                  {formatCurrency(Number(h.total_proventos))}
-                                </TableCell>
-                                <TableCell className="text-right text-rose-600 font-medium tabular-nums">
-                                  {formatCurrency(Number(h.total_descontos))}
-                                </TableCell>
-                                <TableCell className="text-right font-display font-bold text-primary tabular-nums">
-                                  {formatCurrency(Number(h.total_liquido))}
-                                </TableCell>
-                                <TableCell className="text-center">
-                                  <Button
-                                    size="icon"
-                                    variant="ghost"
-                                    aria-label="Baixar"
-                                    className="h-9 w-9 rounded-xl hover:bg-primary hover:text-white transition-all shadow-xs group-hover:scale-110"
-                                    onClick={() => handleDownload(h)}
-                                    title="Baixar Holerite PDF"
-                                  >
-                                    <Download className="h-4 h-4" />
-                                  </Button>
-                                </TableCell>
-                              </motion.tr>
-                            );
-                          })}
-                        </AnimatePresence>
-                      </TableBody>
-                    </Table>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </PageLayout>
     </>
