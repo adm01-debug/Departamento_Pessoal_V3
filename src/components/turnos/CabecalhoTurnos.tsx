@@ -74,7 +74,7 @@ export function CabecalhoTurnos({
             <CalendarClock className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-display font-medium tracking-tight">Turnos &amp; Escalas</h1>
+            <h1 className="text-h1">Turnos &amp; Escalas</h1>
             <p className="mt-0.5 font-body text-muted-foreground">Planejamento de jornadas de trabalho da equipe.</p>
           </div>
         </div>

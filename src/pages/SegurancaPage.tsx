@@ -353,7 +353,7 @@ export default function SegurancaPage() {
                           dataKey="falha"
                           name="Falha"
                           stackId="a"
-                          fill="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid))"
                           radius={[4, 4, 0, 0]}
                         />
                       </BarChart>
