@@ -455,19 +455,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** E002
 - **Status:** [ ]
 
-### E022 — Fazer as 8 abas da Gestão da Equipe caberem na tela do notebook
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** Em 1366 a barra de 8 abas passa cerca de 16 a 20 px do limite do conteúdo; em 375 ela estica a página em 731 px (esta parte é resolvida na base pela E002).
-- **Usuário percebe:** No notebook a aba 'Arquivos fiscais' aparece inteira, sem encostar na borda da tela.
-- **Evidência:** `src/pages/PontoPage.tsx:733`; `src/pages/PontoPage.tsx:755`; `src/components/ui/tabs.tsx:14` (trecho da primeira: `<TabsList className="bg-muted/30 p-1 mb-6">`). Contagem: 1 barra com 8 abas (L734 a L755), 1082 px de largura em 1062 px úteis em 1366
-- **Mudança:** Nos 8 `TabsTrigger` das L734 a L755: `className="gap-2"` → `className="gap-1.5 px-2"`. São 2 px a menos entre ícone e texto e 8 px a menos de respiro por aba, 80 px no total: a barra vai de 1082 para 1002 px. A folga de 60 px cobre a troca de fonte da E046. Não pôr classe de rolagem na TabsList: ela vem da E002. Não mudar rótulos nem ordem (E092).
-- **Arquivos:** src/pages/PontoPage.tsx
-- **Aceite:** `rg -c '<TabsTrigger value="[a-z-]+" className="gap-2">' src/pages/PontoPage.tsx` não retorna nada (hoje 8). Na aba Gestão da Equipe: em 1366, com o menu aberto, as 8 abas aparecem inteiras e a barra termina dentro da largura dos cards acima, sem rolagem. Em 375 a página não rola na horizontal e as 8 abas são alcançadas deslizando a barra. Em 1920 nada fica cortado.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** E002
-- **Status:** [ ]
+[x] [ ]
 
 ### E023 — Mostrar o domingo inteiro no calendário semanal de Turnos em 1366
 
@@ -483,33 +471,9 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [ ]
 
-### E024 — Mostrar o período das faltas em dd/mm/aaaa numa linha só
+[x] [ ]
 
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** O período sai cru do banco ('2026-12-18 → 2026-10-24') e quebra no meio em 6 de 6 linhas: 2 linhas em 1366 (altura de 73 px) e 5 em 375 (133 px).
-- **Usuário percebe:** As datas da falta aparecem no formato brasileiro, inteiras, em uma linha.
-- **Evidência:** `src/pages/FaltasPage.tsx:431`; `src/pages/FaltasPage.tsx:433`; `src/pages/FaltasPage.tsx:430`; `src/pages/FaltasPage.tsx:446`; `src/pages/FaltasPage.tsx:447` (trecho da primeira: `<TableCell className="font-body text-sm">`). Contagem: 6 de 6 linhas quebradas em 1366; 1 tabela de 8 colunas
-- **Mudança:** 1) Importar `formatDate` de '@/utils/format'. A função trata data pura sem fuso (src/utils/format.ts, L54 a L57), então o dia não muda. 2) Período (L431-434): `{formatDate(f.data)}{f.data_fim && f.data_fim !== f.data ? ` a ${formatDate(f.data_fim)}` : ''}` e célula com `whitespace-nowrap tabular-nums`. 3) CID (L446): acrescentar `whitespace-nowrap`. 4) Para a tabela não passar a rolar em 1366: nome (L430) com `max-w-[160px] truncate` e `title={f.colaborador?.nome_completo}`; motivo (L447) `max-w-[150px]` → `max-w-[120px]` e `title={f.motivo || undefined}`. Altura de célula e botões ficam para a E081. A E141 não precisa voltar nesta coluna.
-- **Arquivos:** src/pages/FaltasPage.tsx
-- **Aceite:** `rg -n '\{f\.data\}|\$\{f\.data_fim\}' src/pages/FaltasPage.tsx` retorna 0 linhas (hoje 2). Em 1366 e 375 cada período aparece como '18/12/2026 a 20/12/2026' em uma linha, com o mesmo dia gravado no banco. Falta de um dia só mostra uma data. Em 1366 as 8 colunas cabem sem rolagem horizontal, o nome fica em uma linha e a linha da tabela mede até 62 px.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
-
-### E025 — Fazer a tabela de Despesas caber em 1366 sem cortar a coluna Ações
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** A tabela fica 30 px mais larga que o card em 1366 e corta a lixeira; o nome quebra em 3 linhas e a data em 2, com linha de 93 px e só 4 de 10 despesas visíveis.
-- **Usuário percebe:** Os botões de aprovar, rejeitar e excluir aparecem inteiros e mais despesas cabem na tela.
-- **Evidência:** `src/pages/DespesasPage.tsx:390`; `src/pages/DespesasPage.tsx:395`; `src/pages/DespesasPage.tsx:397`; `src/pages/DespesasPage.tsx:400`; `src/pages/DespesasPage.tsx:401` (trecho da primeira: `{d.colaborador?.nome_completo || '—'}`). Contagem: 8 colunas; 10 de 10 linhas quebradas em 1366; 6 botões de ícone com tamanho de botão de texto
-- **Mudança:** 1) Nome (L390): acrescentar `max-w-[160px] truncate` e `title={d.colaborador?.nome_completo}`. 2) Categoria (L395): selo → texto simples `{d.categoria}`, sem Badge. 3) Descrição (L397): `max-w-[220px]` → `max-w-[120px]`, com o `title` que já existe. 4) Valor (L400) e Data (L401): acrescentar `whitespace-nowrap`. 5) Nos 6 botões de ícone da coluna Ações (L417, 429, 439, 452, 463 e 477): `size="sm"` → `size="icon"` com `h-8 w-8` no className, mantendo cor, `title` e `aria-label`. O formato da data fica para a E141, o nome da categoria para a E143 e a cor da situação para a E142.
-- **Arquivos:** src/pages/DespesasPage.tsx
-- **Aceite:** `rg -n 'max-w-\[220px\]|size="sm"' src/pages/DespesasPage.tsx` retorna 0 linhas (hoje 7). Em 1366x768 o contêiner da tabela tem scrollWidth igual a clientWidth, inclusive na linha pendente, que tem 4 botões. Cada despesa ocupa uma linha de texto e pelo menos 6 aparecem sem rolar. Em 375 só a tabela rola, dentro do card. `npx vitest run src/pages/__tests__/DespesasEnviarFolha.test.tsx` passa.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E026 — Fazer os totais de FGTS e INSS caberem no cartão
 
@@ -553,47 +517,11 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [x]
 
-### E029 — Colocar editar e excluir lado a lado em Movimentações
+[x] [ ]
 
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** A coluna Ações tem 96 px, dos quais 64 px úteis, para dois botões de 36 px: eles empilham e cada linha fica com 105 px, até em 1920.
-- **Usuário percebe:** Lápis e lixeira ficam na mesma linha e cabe o dobro de registros na tela.
-- **Evidência:** `src/pages/MovimentacoesPage.tsx:594`; `src/pages/MovimentacoesPage.tsx:604`; `src/pages/MovimentacoesPage.tsx:772`; `src/pages/MovimentacoesPage.tsx:785` (trecho da primeira: `<TableHead className="w-24 text-right">Ações</TableHead>`). Contagem: 2 tabelas (Transferências e Promoções); 7 de 7 linhas com botões empilhados
-- **Mudança:** Nas duas tabelas: 1) coluna Ações `w-24` → `w-28` (L594 e L772). 2) Envolver os dois botões da célula em `<div className="flex justify-end gap-1">`. 3) Nos 4 botões de ícone, manter `size="icon"` e acrescentar `className="h-8 w-8"`. 4) Acrescentar `py-2` a todas as células das linhas de dados (5 em Transferências, 6 em Promoções). A linha vai de 105 para 49 px. Datas (E141) e salário (E139) não mudam aqui.
-- **Arquivos:** src/pages/MovimentacoesPage.tsx
-- **Aceite:** `rg -c "flex justify-end gap-1" src/pages/MovimentacoesPage.tsx` retorna 2 (hoje não retorna nada) e `rg -n "w-24 text-right" src/pages/MovimentacoesPage.tsx` retorna 0 linhas (hoje 2). Em 1366x768 e 1920, nas duas abas, lápis e lixeira ficam na mesma linha e cada registro com texto em uma linha mede até 52 px. Em 375 os botões também ficam lado a lado e só a tabela rola.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
-### E030 — Corrigir a grade que estoura as telas de brindes no celular
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** O envoltório 'grid gap-6' cresce até a largura da tabela: em 375 o conteúdo rola 228 px para o lado em /promo-brindes e 26 px em /promo-brindes/vinculos, e o quadrado do ícone do item encolhe.
-- **Usuário percebe:** No celular a busca e o botão 'Novo Brinde' ficam inteiros na tela; só a tabela desliza para o lado.
-- **Evidência:** `src/pages/PromoBrindesPage.tsx:132`; `src/pages/VinculosPromoPage.tsx:120`; `src/pages/PromoBrindesPage.tsx:244` (trecho da primeira: `<div className="grid gap-6">`). Contagem: 2 envoltórios em 2 telas; 228 e 26 px de rolagem lateral em 375
-- **Mudança:** 1) PromoBrindesPage L132 e VinculosPromoPage L120: `grid gap-6` → `space-y-6` (mesmos 24 px entre blocos). 2) PromoBrindesPage L244: acrescentar `shrink-0` ao quadrado do ícone, para ele manter 40 x 40 px. Os `grid gap-2` e `grid gap-4` de dentro das janelas não mudam.
-- **Arquivos:** src/pages/PromoBrindesPage.tsx; src/pages/VinculosPromoPage.tsx
-- **Aceite:** `rg -n '"grid gap-6"' src/pages/PromoBrindesPage.tsx src/pages/VinculosPromoPage.tsx` retorna 0 linhas (hoje 2). Em 375, nas duas rotas, o conteúdo principal (elemento main) não rola na horizontal, só a tabela rola dentro do card, e busca e botão terminam dentro da margem da página. O ícone do item mede 40 x 40 px. O cabeçalho global tem causa própria (E001) e não entra na medida. Em 1366 as duas telas ficam iguais a hoje.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
-
-### E031 — Pôr as 3 ações da clínica em uma linha e a lupa dentro da busca
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** A coluna Ações tem 128 px, dos quais 96 px úteis, para 3 botões de 36 px: a lixeira cai para baixo em 3 de 3 linhas, até em 1920, e a linha fica com 105 px; a lupa fica solta fora do campo de busca.
-- **Usuário percebe:** Os três botões ficam alinhados, mais clínicas cabem na tela e a lupa aparece dentro do campo.
-- **Evidência:** `src/pages/AdminClinicasPartnersPage.tsx:482`; `src/pages/AdminClinicasPartnersPage.tsx:521`; `src/pages/AdminClinicasPartnersPage.tsx:243`; `src/pages/AdminClinicasPartnersPage.tsx:517` (trecho da primeira: `<TableHead className="w-32 text-right">Ações</TableHead>`). Contagem: 3 botões por linha; 3 de 3 linhas quebradas em 1366 e em 1920; 1 lupa fora do campo
-- **Mudança:** 1) Coluna Ações (L482): `w-32` → `w-36`. 2) Envolver os 3 botões da célula (L521) em `<div className="flex justify-end gap-1">` e acrescentar `className="h-8 w-8"` a cada um. 3) Acrescentar `py-2` às 7 células da linha de dados. 4) SLA (L517) com `whitespace-nowrap`. 5) Cidade: texto dentro de `<span className="max-w-[160px] truncate" title={`${c.cidade}/${c.uf}`}>` e ícone do mapa com `shrink-0`. 6) Busca (L243-249): envolver lupa e campo em `<div className="relative w-full max-w-md">`; lupa com `absolute left-3 top-1/2 -translate-y-1/2`; campo `max-w-md` → `pl-9`. É o mesmo desenho já usado em PromoBrindesPage L134 a L145. Números dos indicadores (E060) e texto da situação (E142) não mudam aqui.
-- **Arquivos:** src/pages/AdminClinicasPartnersPage.tsx
-- **Aceite:** `rg -n "w-32 text-right" src/pages/AdminClinicasPartnersPage.tsx` retorna 0 linhas (hoje 1) e `rg -c "flex justify-end gap-1" src/pages/AdminClinicasPartnersPage.tsx` retorna 1 (hoje não retorna nada). Em 1366x768 e 1920 os 3 ícones ficam na mesma linha e a linha da tabela mede até 64 px quando os tipos de exame cabem em uma linha. A lupa aparece dentro do campo em 375 e 1366, sem cobrir o texto digitado.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E032 — Fazer a tabela de Processos do Recrutamento caber em 1366
 
@@ -609,19 +537,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [x]
 
-### E033 — Empilhar a barra do Pipeline até 1536px para o filtro de vagas caber em 1366
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** Em 1366 a barra de busca e filtro do Pipeline passa 63px da área visível e corta o filtro "Todas as Vagas", sem a seta.
-- **Usuário percebe:** O filtro de vagas aparece cortado na borda direita e não dá para ver que é uma lista de escolha.
-- **Evidência:** `src/pages/RecrutamentoPage.tsx:620`; `src/pages/RecrutamentoPage.tsx:650`; `src/pages/RecrutamentoPage.tsx:651`; `src/pages/RecrutamentoPage.tsx:662`; `src/pages/RecrutamentoPage.tsx:679` (trecho da primeira: `flex flex-col md:flex-row justify-between items-start`). Contagem: 1 barra, 2 campos de alturas diferentes (h-10 e h-9), 63px além da área visível em 1366
-- **Mudança:** Em src/pages/RecrutamentoPage.tsx. L620: `md:flex-row` → `2xl:flex-row` e `md:items-center` → `2xl:items-center`. L650: `md:w-auto` → `2xl:w-auto` (manter `md:flex-row md:items-center`). L651: `md:w-80` → `md:flex-1 2xl:w-80 2xl:flex-none`. L662: `h-10` → `h-9`, igual ao filtro ao lado. L679 fica como está. O corte é em 2xl porque em 1440 a área útil (cerca de 1136px) ainda não comporta tudo numa linha. As abas em 375 são da E002 e a tabela de Processos é da E032: não mexer.
-- **Arquivos:** src/pages/RecrutamentoPage.tsx
-- **Aceite:** `rg -c '2xl:flex-row' src/pages/RecrutamentoPage.tsx` = 1 (hoje sem resultado). `rg -c 'relative min-w-0 md:w-80' src/pages/RecrutamentoPage.tsx` sem resultado (hoje 1). Em /recrutamento, aba Pipeline: em 1366x768 o filtro aparece inteiro, com a seta, e o `<main>` tem scrollWidth igual a clientWidth. Busca e filtro têm 36px de altura. Em 1920 a barra continua numa linha só. O teste RecrutamentoTablist passa.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E034 — Mostrar inteiros os valores da Composição do Passivo
 
@@ -637,19 +553,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [x]
 
-### E035 — Eliminar o buraco no meio de Medidas Disciplinares sem registros
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** Sem medidas, a grade da linha do tempo reserva um vazio de 708x297px em 1366 e empurra a lista para y=842, fora da primeira tela.
-- **Usuário percebe:** A tela parece quebrada: há um buraco enorme entre os indicadores e a busca.
-- **Evidência:** `src/pages/MedidasDisciplinaresPage.tsx:211`; `src/pages/MedidasDisciplinaresPage.tsx:212`; `src/components/medidas-disciplinares/MedidasTimeline.tsx:41` (trecho da primeira: `grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6`). Contagem: 1 grade; vazio de 708x297px em 1366 e cerca de 1077x297px em 1920
-- **Mudança:** Em src/pages/MedidasDisciplinaresPage.tsx, envolver a grade inteira das L211 a L218 em `{medidas.length > 0 && ( ... )}`. O cartão "Distribuição por Gravidade", que fica na mesma grade, também some quando não há registro: ele só mostraria zeros, que os indicadores acima já mostram. Os indicadores já têm `mb-6`, então o espaço até a busca fica em 24px. Não alterar MedidasTimeline: os testes MedidasTimeline e MedidasTableTimeline exigem que ele devolva nada quando vazio. A mensagem de vazio com ação da tabela é da E121.
-- **Arquivos:** src/pages/MedidasDisciplinaresPage.tsx
-- **Aceite:** `rg -c 'medidas.length > 0' src/pages/MedidasDisciplinaresPage.tsx` = 1 (hoje sem resultado). Em /medidas-disciplinares sem registros, 1366x768: 24px entre os indicadores e a busca, a mensagem de lista vazia aparece sem rolar e o cartão "Distribuição por Gravidade" não é desenhado. Com 1 medida ou mais, a tela fica igual à de hoje. Os testes MedidasTimeline e MedidasTableTimeline passam sem edição.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E036 — Quebrar em linhas os dados do documento no celular em Assinaturas
 
@@ -665,19 +569,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [x]
 
-### E037 — Fazer os campos do diálogo de agendamento de exames caberem em 375
-
-- **Onda:** 1 Quebras de design
-- **Tipo:** Correção
-- **Problema:** Em 375 a grade do diálogo não tem limite de largura e corta à direita os 7 campos e os botões, e o título encosta no X.
-- **Usuário percebe:** No celular os campos e botões do agendamento saem da janela e o título fica por cima do botão de fechar.
-- **Evidência:** `src/pages/AdminAgendamentoExamesPage.tsx:296`; `src/pages/AdminAgendamentoExamesPage.tsx:298`; `src/pages/AdminAgendamentoExamesPage.tsx:300`; `src/pages/AdminAgendamentoExamesPage.tsx:360`; `src/pages/AdminAgendamentoExamesPage.tsx:375` (trecho da primeira: `max-w-3xl max-h-[92vh] overflow-y-auto`). Contagem: 1 diálogo, 1 grade com 7 campos, 1 linha de botões, 1 título
-- **Mudança:** Em src/pages/AdminAgendamentoExamesPage.tsx. L300: → `grid grid-cols-1 gap-4 md:grid-cols-2`; `grid-cols-1` gera minmax(0,1fr), que também impede a tabela de clínicas da L375 de alargar a grade. L360: → `md:col-span-2 flex flex-wrap gap-2`. L298: `<DialogTitle className="pr-8">`. A margem lateral e o padding da janela são da E073: não mexer.
-- **Arquivos:** src/pages/AdminAgendamentoExamesPage.tsx
-- **Aceite:** `rg -c 'md:col-span-2 flex flex-wrap gap-2' src/pages/AdminAgendamentoExamesPage.tsx` = 1 (hoje sem resultado). `rg -c 'grid grid-cols-1 gap-4 md:grid-cols-2' src/pages/AdminAgendamentoExamesPage.tsx` = 1 (hoje sem resultado). Em /admin/sst/agendamentos, 375, com o diálogo aberto: todos os campos e botões inteiros, título sem encostar no X e diálogo com scrollWidth igual a clientWidth. Em 1366x768 os campos seguem em 2 colunas.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E038 — Empilhar os botões do rodapé do cadastro de empresa no celular
 
@@ -977,19 +869,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** E003, E057
 - **Status:** [ ]
 
-### E059 — Exibir o título nas 3 telas que só dão nome à aba
-
-- **Onda:** 3 Fontes e proporções globais
-- **Tipo:** Correção
-- **Problema:** Três telas usam PageTitle como se fosse cabeçalho, mas ele só muda a aba do navegador: há 0 título visível no conteúdo.
-- **Usuário percebe:** A tela abre sem nome, com um botão solto ou um texto colado no topo.
-- **Evidência:** `src/pages/AdminIdempotenciaPage.tsx:53`; `src/pages/AdminIdempotenciaPage.tsx:51`; `src/pages/AdminOperacaoPage.tsx:187`; `src/pages/AdminOperacaoPage.tsx:189`; `src/pages/FolhaCompliancePage.tsx:152`; `src/pages/FolhaCompliancePage.tsx:153` (trecho da primeira: `<PageTitle title="Idempotência — Saúde Operacional" />`). Contagem: 3 telas.
-- **Mudança:** AdminIdempotenciaPage: a div da linha 51 e a barra do botão → <PageLayout title="Idempotência" description="Chamadas repetidas e falhas nas últimas 24 horas" backTo={false} actions={Atualizar}>; sai o p-4 md:p-6. AdminOperacaoPage: a div externa e a da linha 187 → <PageLayout title="Operação" description={o texto atual do PageTitle} backTo={false} actions={Atualizar}>. Nas duas, Atualizar fica com variant="outline" size="sm". FolhaCompliancePage: PageLayout recebe title="Compliance da Folha", description com o texto do parágrafo da linha 153 e icon ShieldCheck h-5 w-5 text-primary-foreground; apagar o parágrafo com -mt-4. Manter o PageTitle nas três. backTo={false} nas duas de /admin porque a rota /admin não existe; em /folha/compliance o Voltar leva a /folha. Manter os textos da fila DLQ, que adminOperacao-dlq-096.test lê. A trilha é da E126 e o nome igual ao do menu, da E147.
-- **Arquivos:** src/pages/AdminIdempotenciaPage.tsx; src/pages/AdminOperacaoPage.tsx; src/pages/FolhaCompliancePage.tsx
-- **Aceite:** grep -L 'PageLayout' src/pages/AdminIdempotenciaPage.tsx src/pages/AdminOperacaoPage.tsx não lista nada (hoje lista 2). rg -n -e '-mt-4' src/pages/FolhaCompliancePage.tsx = 0 (hoje 1). Nas 3 rotas, document.querySelectorAll('main h1').length === 1 (hoje 0), com 24px em 1366x768 e em 375, e Atualizar à direita em 1366 nas duas de /admin. Vitest de adminOperacao-dlq-096 passa.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** E057
-- **Status:** [ ]
+[x] [ ]
 
 ### E060 — Reduzir para 24 px os números de 30 e 48 px dos indicadores
 
@@ -1602,19 +1482,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** E042, E044, E065, E081
 - **Status:** [x]
 
-### E092 — Fazer as abas Registros e Ajustes do Ponto abrirem o conteúdo que o nome promete
-
-- **Onda:** 5 Telas das tarefas frequentes
-- **Tipo:** Correção
-- **Problema:** Em /ponto, 2 das 8 abas da Gestão da Equipe estão trocadas (Registros abre as solicitações de ajuste e Ajustes abre os registros) e os 3 itens do cartão de pendências levam todos à mesma aba Visão Geral.
-- **Usuário percebe:** Ao clicar em Registros aparecem os registros de ponto. Ao clicar numa pendência, a tela abre direto na lista daquela pendência.
-- **Evidência:** `src/pages/PontoPage.tsx:768`; `src/pages/PontoPage.tsx:769`; `src/pages/PontoPage.tsx:773`; `src/pages/PontoPage.tsx:661`; `src/components/ponto/PontoPendenciasCard.tsx:100` (trecho da primeira: `<TabsContent value="registros" className="space-y-4">`). Contagem: 2 abas com conteúdo trocado; 3 linhas e 1 botão com destino genérico
-- **Mudança:** 1) PontoPage.tsx L768-774: trocar só o conteúdo e o espaçamento dos dois TabsContent. value="registros" passa a ter className="space-y-6" com <GestaoRegistrosPonto />. value="ajustes" passa a ter className="space-y-4" com <PontoAdjustmentRequests />. Os rótulos, ícones, values e a ordem das abas (L740-745) não mudam. 2) PontoPendenciasCard.tsx L36: de `onRevisar?: () => void` para `onRevisar?: (destino: 'ajustes' | 'registros') => void`. Acrescentar o campo `destino` em cada item: 'Solicitações de ajuste' → 'ajustes'; 'Marcações incompletas' e 'Sem batida hoje' → 'registros'. Linha (L100): `onClick={() => onRevisar?.(destino)}`. Botão 'Revisar pendências' (L127): 'ajustes' se ajustesPendentes > 0, senão 'registros'. 3) PontoPage.tsx: criar ao lado de irParaGestao (L97) o handler `irParaPendencia(destino)`, que chama setAbaAtiva(destino) e setAbaPrincipal('gestao'). Usar só em L661. Os demais cartões seguem com irParaGestao. 4) PontoDashboardCards.test.tsx L166-182: manter a contagem de 1 chamada e conferir o destino recebido.
-- **Arquivos:** src/pages/PontoPage.tsx; src/components/ponto/PontoPendenciasCard.tsx; src/components/**tests**/PontoDashboardCards.test.tsx
-- **Aceite:** `rg -nU 'value="registros"[^>]*>\s*<GestaoRegistrosPonto' src/pages/PontoPage.tsx` encontra a aba (hoje nada). `rg -n 'onRevisar=\{irParaGestao\}' src/pages/PontoPage.tsx` = 0 (hoje 1). Em 1366x768: a aba Registros mostra a gestão de registros e a aba Ajustes mostra as solicitações; clicar em 'Solicitações de ajuste' abre Ajustes e em 'Sem batida hoje' abre Registros.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** —
-- **Status:** [ ]
+[x] [ ]
 
 ### E093 — Compactar o extrato e deixar um só botão limão no Banco de Horas
 
