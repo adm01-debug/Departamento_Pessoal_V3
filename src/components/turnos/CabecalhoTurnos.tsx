@@ -70,7 +70,7 @@ export function CabecalhoTurnos({
         className="flex flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow-sm">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
             <CalendarClock className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0">
@@ -146,7 +146,7 @@ export function CabecalhoTurnos({
             <>
               {/* AÇÃO PRIMÁRIA — lime sólido, texto escuro, hover luminoso. */}
               <Button
-                className="h-9 gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow-sm transition-all duration-200 hover:shadow-glow"
+                className="h-9 gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow transition-all duration-base"
                 onClick={onNovaEscala}
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden />

@@ -281,7 +281,11 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
               Cancelar
             </Button>
             <Button
+<<<<<<< HEAD
               className=" rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
+=======
+              className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
+>>>>>>> copilot/infra-atualiza-fila-design-261225-0200
               onClick={() => salvar.mutate()}
               disabled={!podeSalvar || salvar.isPending}
             >
