@@ -237,7 +237,7 @@ describe('textos que o SDK e o banco levam junto', () => {
     );
   });
   it('esconde a linha inteira do erro do Postgres e o nome do arquivo', () => {
-    expect(mascararTexto('Failing row contains (1, Maria da Silva, 3000).')).toBe('Failing row contains ([valor])');
+    expect(mascararTexto('Failing row contains (1, Maria da Silva, 3000).')).toBe('Failing row contains ([valor]).');
     expect(mascararTexto('/storage/v1/object/sign/docs/atestado-maria.pdf?token=x')).toContain('/docs/[arquivo]');
   });
 });
