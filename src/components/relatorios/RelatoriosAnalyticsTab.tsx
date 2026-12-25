@@ -21,11 +21,11 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 const CHART_COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--info))',
   'hsl(var(--success))',
   'hsl(var(--warning))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
 ];
 
 interface RelatoriosAnalytics {
@@ -120,8 +120,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                   type="monotone"
                   dataKey="desligamentos"
                   stackId="2"
-                  stroke="hsl(var(--destructive))"
-                  fill="hsl(var(--destructive))"
+                  stroke="hsl(var(--destructive-vivid))"
+                  fill="hsl(var(--destructive-vivid))"
                   fillOpacity={0.3}
                   name="Desligamentos"
                 />
@@ -142,7 +142,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                 <XAxis type="number" tick={EIXO_GRAFICO} />
                 <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
                 <TooltipGrafico />
-                <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Colaboradores" />
+                <Bar dataKey="value" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} name="Colaboradores" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -203,7 +203,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                 <Line
                   type="monotone"
                   dataKey="custo"
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--chart-1))"
                   strokeWidth={2}
                   dot={{ r: 4 }}
                   name="Custo Total"

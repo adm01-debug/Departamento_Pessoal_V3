@@ -72,12 +72,12 @@ import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 const TooltipUI = TooltipGrafico;
 
 const COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--warning))',
   'hsl(var(--success))',
   'hsl(var(--info))',
-  'hsl(var(--destructive))',
-  'hsl(var(--accent))',
+  'hsl(var(--destructive-vivid))',
+  'hsl(var(--chart-4))',
 ];
 
 export default function DashboardExecutivoPage() {
@@ -410,13 +410,13 @@ export default function DashboardExecutivoPage() {
                           <Bar
                             dataKey="demissoes"
                             name="Demissões"
-                            fill="hsl(var(--destructive))"
+                            fill="hsl(var(--destructive-vivid))"
                             radius={[4, 4, 0, 0]}
                           />
                           <Line
                             dataKey="saldo"
                             name="Saldo"
-                            stroke="hsl(var(--primary))"
+                            stroke="hsl(var(--chart-1))"
                             strokeWidth={2}
                             dot={{ r: 4 }}
                           />
@@ -454,8 +454,8 @@ export default function DashboardExecutivoPage() {
                           type="monotone"
                           dataKey="turnover"
                           name="Turnover %"
-                          fill="hsl(var(--destructive) / 0.2)"
-                          stroke="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid) / 0.2)"
+                          stroke="hsl(var(--destructive-vivid))"
                           strokeWidth={2}
                         />
                       </AreaChart>
@@ -495,8 +495,8 @@ export default function DashboardExecutivoPage() {
                         type="monotone"
                         dataKey="bruto"
                         name="Bruto"
-                        fill="hsl(var(--primary) / 0.1)"
-                        stroke="hsl(var(--primary))"
+                        fill="hsl(var(--chart-1) / 0.1)"
+                        stroke="hsl(var(--chart-1))"
                         strokeWidth={2}
                       />
                       <Line
@@ -583,7 +583,7 @@ export default function DashboardExecutivoPage() {
                             borderRadius: '12px',
                           }}
                         />
-                        <Bar dataKey="value" name="Colaboradores" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="value" name="Colaboradores" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </CardContent>
@@ -606,8 +606,8 @@ export default function DashboardExecutivoPage() {
                         <AreaChart data={strategic?.projections || []}>
                           <defs>
                             <linearGradient id="colorProj" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                              <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                              <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
@@ -627,7 +627,7 @@ export default function DashboardExecutivoPage() {
                             type="monotone"
                             dataKey="total_estimado"
                             name="Custo Projetado"
-                            stroke="hsl(var(--primary))"
+                            stroke="hsl(var(--chart-1))"
                             fillOpacity={1}
                             fill="url(#colorProj)"
                             strokeWidth={3}
@@ -693,7 +693,7 @@ export default function DashboardExecutivoPage() {
                                 orcado == null
                                   ? 'hsl(var(--warning))'
                                   : Math.round(d.custo) > orcado
-                                    ? 'hsl(var(--destructive))'
+                                    ? 'hsl(var(--destructive-vivid))'
                                     : 'hsl(var(--success))';
                               return <Cell key={d.nome} fill={fill} />;
                             })}
