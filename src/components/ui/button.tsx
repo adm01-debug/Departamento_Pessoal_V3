@@ -17,7 +17,7 @@ const buttonVariants = cva(
         // Premium variants (gamificação — mantidos com identidade própria,
         // só com a escala de movimento reduzida pra não "pular")
         premium:
-          'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm hover:shadow-glow hover:scale-[1.01] active:scale-[0.99]',
+          'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow hover:scale-[1.01] active:scale-[0.99]',
         'gradient-xp':
           'bg-gradient-to-r from-primary/80 to-primary text-xp-foreground shadow-glow-xp hover:shadow-glow hover:scale-[1.01] active:scale-[0.99]',
         'gradient-success':

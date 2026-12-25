@@ -38,7 +38,7 @@ export function MobileBottomNav() {
                     onClick={() => setQuickActionsOpen(true)}
                     className="relative flex flex-col items-center justify-center gap-1 w-16 h-full text-muted-foreground"
                   >
-                    <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow-sm -mt-6 mb-1 text-primary-foreground transform active:scale-90 transition-transform">
+                    <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow -mt-6 mb-1 text-primary-foreground transform active:scale-90 transition-transform">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <span className="text-[10px] font-body font-medium text-primary">{label}</span>

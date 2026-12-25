@@ -173,7 +173,7 @@ export function DataTableToolbar({
               <Button
                 size="sm"
                 onClick={onAdd}
-                className="h-9 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+                className="h-11 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
               >
                 <Plus className="h-4 w-4" />
                 <span>{addLabel}</span>
