@@ -440,7 +440,7 @@ export default function ColaboradorDetalhesPage() {
                     </Card>
                   )}
 
-                  <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+                  <Card className="border border-border rounded-2xl overflow-hidden shadow-elevated">
                     <CardContent className="p-6 space-y-6">
                       <div className="flex items-center gap-2 text-heading">
                         <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
