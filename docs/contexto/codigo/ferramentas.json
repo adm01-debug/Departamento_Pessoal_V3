@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2756)",
-   "SQL (1709)",
+   "TypeScript (2761)",
+   "SQL (1712)",
    "Markdown (462)",
    "JavaScript (316)",
    "Shell (71)",
@@ -2222,6 +2222,10 @@
    },
    {
     "host": "ciziytrrjjotlsjzshnm.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "destino.invalid",
     "arquivos": 1
    },
    {

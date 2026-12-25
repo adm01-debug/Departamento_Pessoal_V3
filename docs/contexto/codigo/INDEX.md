@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0cd75b7dbcb5eef4baa0a0b3120b7072a5f00fca` (2026-12-24T23:29:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b2a547b8133588f186cf189b1be24b0cff0afe0` (2026-12-25T00:22:47Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2756), SQL (1709), Markdown (462), JavaScript (316), Shell (71), JSON (64), YAML (58), Python (9)
+- linguagens: TypeScript (2761), SQL (1712), Markdown (462), JavaScript (316), Shell (71), JSON (64), YAML (58), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5506 |
-| arquivos_codigo | 3080 |
-| linhas_codigo | 590899 |
+| arquivos_total | 5514 |
+| arquivos_codigo | 3085 |
+| linhas_codigo | 592652 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 767 |
 | hooks | 157 |
 | edge_functions | 79 |
-| tabelas | 454 |
-| migrations | 1626 |
+| tabelas | 456 |
+| migrations | 1628 |
 | cron_jobs | 45 |
-| testes | 1209 |
+| testes | 1213 |
 | workflows | 23 |
 | scripts | 306 |
 | docs_md | 462 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (641), src/pages (118), src/contexts (3)
 - hooks: src/hooks (136), src/components (10), src/contexts (4)
 - servicos_logica: src/services (119), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (985), co-localizado (*.test) (156), e2e/ (38)
+- testes: co-localizado (__tests__) (985), co-localizado (*.test) (160), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -423,7 +423,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 13 — ex.: cbo, cnae, curriculos_arquivos
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 83 — ex.: admissao_tokens, admissoes, afastamentos
+- tabelas_com_drift_migration_vs_types: 84 — ex.: admissao_tokens, admissoes, afastamentos
 - rpcs_sem_definicao: 6 — ex.: complete_admission_esocial_event, drenar_fila_limpeza_lgpd, fail_admission_esocial_event
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 20 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
@@ -433,14 +433,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38280 nós · 85227 arestas · 3543 comunidades · grafo do commit `0cd75b7d`
-- comunidades maiores: lucide-react (663), button.tsx (589), cn (573), @tanstack/react-query (532), useEmpresas (532), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (375), vitest (370), contract.ts (281), ColaboradorDetalhesPage.tsx (265), react (255)
+- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `9b2a547b`
+- comunidades maiores: cn (659), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), @tanstack/react-query (491), card.tsx (440), App.tsx (389), ref_node_fs (382), vitest (378), useEmpresas (374), contract.ts (330), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (59)
-- docs/qa/05-PROGRESSO.md (39)
+- .github/workflows/canonical-migrations.yml (60)
+- docs/qa/05-PROGRESSO.md (38)
 - package.json (19)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
@@ -452,8 +452,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
-- scripts/audit-security-config.mjs (7)
-- supabase/config.toml (7)
+- .github/workflows/post-deploy-smoke.yml (6)
+- docs/qa/AUDITORIA-BRANCHES.md (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-25 `9b2a547` chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)
 - 2026-12-24 `0cd75b7` fix(zapp-sync): le status e data_desligamento do colaborador (#1991)
 - 2026-12-24 `cb5cc51` fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)
 - 2026-12-24 `9487c84` fix(edge): ajusta os limites por minuto ao uso real do app (#1985)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `7f7b80b` chore: auditoria de design e plano de 150 etapas de refinamento (#1861)
 - 2026-12-22 `8060320` docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)
 - 2026-12-22 `9f41469` docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)
-- 2026-12-22 `314a1d7` fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0cd75b7dbcb5eef4baa0a0b3120b7072a5f00fca",
+  "commit": "9b2a547b8133588f186cf189b1be24b0cff0afe0",
   "branch": "main",
-  "data_commit": "2026-12-24T23:29:25Z",
+  "data_commit": "2026-12-25T00:22:47Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9b2a547",
+    "data": "2026-12-25",
+    "assunto": "chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)"
+   },
    {
     "sha": "0cd75b7",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "e81373e",
     "data": "2026-12-21",
     "assunto": "fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)"
-   },
-   {
-    "sha": "9bc4c45",
-    "data": "2026-12-21",
-    "assunto": "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)"
    }
   ],
-  "arquivos_mudados_7d": 265,
+  "arquivos_mudados_7d": 275,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 112
+    "mudancas": 124
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/utils/__tests__",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "package.json",
@@ -250,14 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
     "mudancas": 6
    },
@@ -274,7 +266,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/audit-security-config.mjs",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5506,
-  "arquivos_codigo": 3080,
-  "linhas_codigo": 590899,
+  "arquivos_total": 5514,
+  "arquivos_codigo": 3085,
+  "linhas_codigo": 592652,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 767,
   "hooks": 157,
   "edge_functions": 79,
-  "tabelas": 454,
-  "migrations": 1626,
+  "tabelas": 456,
+  "migrations": 1628,
   "cron_jobs": 45,
-  "testes": 1209,
+  "testes": 1213,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 462
@@ -1132,7 +1132,7 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 149
+   "linhas": 177
   },
   "scripts/ci": {
    "arquivos": 20,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 353,
-   "linhas": 45245
+   "arquivos": 358,
+   "linhas": 46970
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1538,7 +1538,7 @@
   }
  ],
  "qualidade": {
-  "any": 288,
+  "any": 284,
   "console_log": 721,
   "ts_ignore": 1,
   "eslint_disable": 4,
@@ -1826,6 +1826,7 @@
    "escalas",
    "esocial_eventos",
    "esocial_lotes",
+   "evento_publicacao_falha",
    "faltas",
    "feedbacks_360",
    "feedbacks_360_consolidacoes",

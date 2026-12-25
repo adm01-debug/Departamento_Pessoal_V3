@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1209,
+ "total": 1213,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1159
+  "unit": 1163
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 156
+   "arquivos": 160
   },
   {
    "padrao": "e2e/",
@@ -10421,11 +10421,29 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 728,
+   "linhas": 1189,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/contrato.ts"
    ],
-   "casos": 55
+   "casos": 75
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
@@ -10439,6 +10457,15 @@
    "casos": 25
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts"
+   ],
+   "casos": 30
+  },
+  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -10447,6 +10474,20 @@
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "tipo": "unit",
+   "linhas": 200,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.test.ts",
@@ -12241,12 +12282,17 @@
   "supabase/functions/_shared/ocr.ts": 1,
   "supabase/functions/_shared/outboundDelivery.ts": 1,
   "supabase/functions/_shared/paginar.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 8,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
   "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 7,
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/http.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/rateLimit.ts": 1,
   "supabase/functions/_shared/registroIa.ts": 1,
   "supabase/functions/_shared/resendDelivery.ts": 1,

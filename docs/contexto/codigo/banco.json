@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1626,
+ "migrations": 1628,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "256 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "257 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -164,7 +164,10 @@
   "dp_mcp_config_safe",
   "dp_security_advisors",
   "dp_slow_queries",
+  "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_rota_entrada",
+  "evento_rota_saude",
   "excecoes_ponto",
   "mv_absenteismo_mensal",
   "mv_afastamento_summary",
@@ -405,13 +408,21 @@
   "enqueue_training_image_request",
   "ensure_single_default_filter",
   "enviar_avaliacao_ao_gestor",
+  "evento_inbox_ao_receber",
+  "evento_inbox_processar",
+  "eventos_cron_valido",
+  "eventos_destino_ativar",
+  "eventos_destino_salvar",
   "eventos_finalizar",
   "eventos_publicar",
   "eventos_receber",
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
+  "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
+  "eventos_rota_testar",
+  "eventos_segredo_destino",
   "eventos_status",
   "feriados_publicar_evento",
   "ferias_bloquear_aprovacao_rh_sem_rh",
@@ -1908,6 +1919,13 @@
    "evento": "update",
    "tabela": "esocial_retornos",
    "funcao": "update_esocial_retornos_updated_at"
+  },
+  {
+   "nome": "trg_evento_inbox_processar",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "evento_inbox",
+   "funcao": "evento_inbox_ao_receber"
   },
   {
    "nome": "trg_exames_agend_updated_at",
@@ -19906,6 +19924,55 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "contratos_produzidos": {
+   "colunas": {
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dono": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261224200000_promo_eventos_kit_0201.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "controle_acesso": {
    "colunas": {
     "area": {
@@ -28158,6 +28225,79 @@
    "criada_em": "20261207130000_promo_eventos_kit.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
+   "triggers": [
+    "trg_evento_inbox_processar"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_inbox_erros": {
+   "colunas": {
+    "erro": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "evento_inbox"
+    },
+    "primeiro_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "resolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_erros_abertos_idx",
+     "colunas": "ultimo_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "evento_id->evento_inbox"
+   ],
+   "criada_em": "20261224200000_promo_eventos_kit_0201.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
@@ -28178,6 +28318,13 @@
      "default": "now()",
      "ref": null
     },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "evento_id": {
      "tipo": "uuid",
      "nn": false,
@@ -28189,6 +28336,13 @@
      "tipo": "bigserial",
      "nn": false,
      "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
      "default": null,
      "ref": null
     },
@@ -28206,9 +28360,23 @@
      "default": null,
      "ref": null
     },
+    "republicado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tipo": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -28217,6 +28385,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "evento_publicacao_falha_aberta_idx",
+     "colunas": "tipo, id",
+     "unico": false
+    },
     {
      "nome": "evento_publicacao_falha_vez_idx",
      "colunas": "criado_em desc",
@@ -28235,7 +28408,12 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "versao",
+     "dados",
+     "ids",
+     "republicado_em"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -43398,6 +43576,11 @@
    "indices": [
     {
      "nome": "idx_outbox_entregas_destino_fk",
+     "colunas": "destino",
+     "unico": false
+    },
+    {
+     "nome": "outbox_entregas_destino_idx",
      "colunas": "destino",
      "unico": false
     },
@@ -67294,6 +67477,11 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_cron_valido",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_finalizar",
    "definida": true,
    "usada_em": 1
@@ -67305,6 +67493,11 @@
   },
   {
    "nome": "eventos_reservar_lote",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_segredo_destino",
    "definida": true,
    "usada_em": 1
   },

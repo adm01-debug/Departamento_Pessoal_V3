@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cd75b7dbc` · branch `main` · 2026-12-24 23:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b2a547b81` · branch `main` · 2026-12-25 00:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -8,7 +8,10 @@
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
 | `_test_ctx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
-| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `adiantamentos_salariais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `adicionais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `admissao_tokens` | [P0-004] Acesso anon corrigido — portador só vê seu próprio token via header. | 18 colunas | migration |
@@ -137,6 +140,7 @@
 | `contrato_token_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `contratos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `contratos_gerados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `controle_acesso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `convenios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `convenios_colaboradores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -195,7 +199,8 @@
 | `etnias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `eventos_rh` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `eventos_variaveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `exames` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -302,12 +307,7 @@
 | `notificacoes` | Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000). | 12 colunas | migration |
 | `notificacoes_admissao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `notificacoes_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `onboarding_colaborador` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `onboarding_documentos_obrigatorios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `onboarding_kits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `onboarding_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `onboarding_template_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| … +536 linhas — lista completa em `context.json` | | | |
+| … +552 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -761,9 +761,10 @@
 - `health_checks.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `afd_geracoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 416/501 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 432/517 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 
