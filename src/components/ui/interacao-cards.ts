@@ -12,7 +12,7 @@
  *   borda    : `border-border/60` → `primary/40` a 500ms (`duration-slower`,
  *              o passo do `@theme` para transição de componente) — a MESMA
  *              transição que suaviza fundo e cor
- *   ícone    : o chip escala 1.05 em 360ms (`duration-slow`) via `group-hover`
+ *   ícone    : o chip escala 1.05 em 200ms (`duration-base`) via `group-hover`
  *   sombra   : NENHUMA mudança — o card mantém o `shadow-card` do repouso
  *   cursor   : só vira `pointer` quando o card realmente navega
  *
@@ -84,7 +84,7 @@ export const CARD_INTERACAO = 'card-interacao hover:border-primary/40';
  * Não é um efeito novo: é o mesmo do `MetricCard`, e existe para o card ganhar
  * um ponto de vida sem animar número, texto ou gráfico.
  */
-export const CARD_INTERACAO_ICONE = 'transition-transform duration-slow group-hover:scale-105';
+export const CARD_INTERACAO_ICONE = 'transition-transform duration-base group-hover:scale-105';
 
 /* ──────────────────────────────────────────────────────────────────────────
  * PERFIL ESTÁTICO — o OPT-OUT da régua, decidido pela ÁREA, não pelo sistema

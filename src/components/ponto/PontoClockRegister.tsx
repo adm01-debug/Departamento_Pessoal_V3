@@ -243,7 +243,10 @@ export function PontoClockRegister({
       // Ponto é sempre registrado (não bloqueamos a jornada por falha de
       // biometria — risco trabalhista), mas a foto só é gravada e a tela
       // nunca afirma identidade confirmada (QA-043).
-      await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      const resultado = await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      // A página devolve `undefined` quando a batida não foi gravada (o erro
+      // já saiu em toast): a tela não comemora um ponto que não existe.
+      if (!resultado) return;
       setScanProgress(100);
       // QA-043: nao existe mais resultado confirmado — nenhuma comparacao
       // automatica de rostos acontece; a foto fica para conferencia humana.

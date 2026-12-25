@@ -416,7 +416,7 @@ export default function PesquisasClimaPage() {
               <NotificationCenter />
               <Button
                 onClick={abrirCriacao}
-                className="h-9 shrink-0 gap-2 rounded-xl px-4 text-[13px] font-semibold shadow-glow-sm"
+                className="h-9 shrink-0 gap-2 rounded-xl px-4 text-[13px] font-semibold shadow-glow"
               >
                 <Plus className="h-4 w-4" aria-hidden /> Nova Pesquisa
               </Button>

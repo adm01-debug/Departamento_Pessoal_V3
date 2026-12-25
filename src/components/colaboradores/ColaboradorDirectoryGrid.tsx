@@ -64,7 +64,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
               animate="visible"
               whileHover={{ y: -2, transition: { duration: 0.2 } }}
               onClick={() => navigate(`/colaboradores/${c.id}`)}
-              className="group cursor-pointer rounded-2xl border border-border/30 bg-card shadow-elevated hover:border-primary/30 hover:shadow-glow-lg transition-all p-4 flex flex-col gap-3"
+              className="group cursor-pointer rounded-2xl border border-border/30 bg-card shadow-elevated hover:border-primary/30 hover:shadow-glow transition-all p-4 flex flex-col gap-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
