@@ -7,12 +7,14 @@ export default {
     extend: {
       padding: { page: 'var(--space-page)' },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'sans-serif'],
-        body: ['"Outfit"', 'sans-serif'],
-        // `sans` explícito: sem ele, `font-sans` cairia no system-ui e criaria
-        // uma identidade tipográfica paralela (design do Muri).
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        // E046: `display` e `body` entregavam a familia um do outro. Agora cada
+        // classe le o token do src/index.css, entao o nome da classe (usado em
+        // ~1.700 lugares) segue intacto e o papel visual e o correto: `display`
+        // = titulos (Outfit), `body`/`sans` = interface (Plus Jakarta Sans).
+        display: ['var(--font-titulo)'],
+        body: ['var(--font-interface)'],
+        sans: ['var(--font-interface)'],
+        mono: ['var(--font-codigo)'],
       },
       colors: {
         border: 'hsl(var(--border))',
