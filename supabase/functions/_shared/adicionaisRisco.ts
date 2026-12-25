@@ -21,6 +21,7 @@ const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
   '2024': 1412.0,
   '2025': 1518.0,
   '2026': 1621.0,
+  '2027': 1743.0, // Decreto nº 13.219/2026
 };
 
 export type GrauInsalubridade = '10' | '20' | '40';
