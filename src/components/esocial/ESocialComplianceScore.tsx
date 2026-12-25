@@ -83,9 +83,9 @@ export function ESocialComplianceScore({
 
           <div className={`w-full p-3 rounded-xl border flex items-start gap-3 ${getScoreBg(score)} border-current/10`}>
             {hasScore && score >= 95 ? (
-              <ShieldCheck className="h-4 w-4 text-success mt-0.5" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-success mt-0.5" />
             ) : (
-              <AlertTriangle className="h-4 w-4 text-warning mt-0.5" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-warning mt-0.5" />
             )}
             <div>
               <p className={`text-[11px] font-bold ${getScoreColor(score)}`}>
