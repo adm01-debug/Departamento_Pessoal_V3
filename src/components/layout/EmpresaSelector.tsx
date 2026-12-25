@@ -77,7 +77,7 @@ export function EmpresaSelector({
           </div>
           <div className="flex-1 min-w-0 text-left">
             <p className="text-xs font-body font-semibold text-primary">Cadastrar Empresa</p>
-            <p className="text-[10px] text-muted-foreground font-body">Clique para começar</p>
+            <p className="text-caption text-muted-foreground font-body">Clique para começar</p>
           </div>
         </Link>
       </div>
@@ -109,7 +109,7 @@ export function EmpresaSelector({
           <p className="text-xs font-body font-medium text-foreground truncate">{empresaNome}</p>
           {/* No header o chip é de uma linha só: o CNPJ é o que estourava a altura. */}
           {!noHeader && (
-            <p className="text-[10px] text-muted-foreground font-body">{empresaAtual?.cnpj || 'Empresa ativa'}</p>
+            <p className="text-caption text-muted-foreground font-body">{empresaAtual?.cnpj || 'Empresa ativa'}</p>
           )}
         </div>
         {temMultiplasEmpresas && (

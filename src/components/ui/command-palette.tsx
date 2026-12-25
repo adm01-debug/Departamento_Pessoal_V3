@@ -561,7 +561,7 @@ export function CommandPalette({
     if (items.length === 0) return null;
     return (
       <>
-        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 font-body">
+        <p className="text-overline text-muted-foreground px-3 py-2 font-body">
           {title}
           <span className="ml-1.5 text-muted-foreground/40">{items.length}</span>
         </p>
@@ -646,9 +646,7 @@ export function CommandPalette({
           <AnimatePresence mode="wait">
             {allItems.length === 0 && !query ? (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 py-4">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 font-body">
-                  Buscas Recentes
-                </p>
+                <p className="text-overline text-muted-foreground px-3 font-body">Buscas Recentes</p>
                 {getRecentSearches().length > 0 ? (
                   getRecentSearches().map((term, i) => (
                     <button
@@ -704,7 +702,7 @@ export function CommandPalette({
               <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↵</kbd> selecionar
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
             <Zap className="h-3 w-3 text-primary" />
             <span className="font-body">Busca Inteligente</span>
           </div>
