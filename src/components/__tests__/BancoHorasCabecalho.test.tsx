@@ -131,30 +131,26 @@ const gatilhoPeriodo = () => screen.getByRole('combobox');
 const botaoMaisFiltros = () => screen.getByRole('button', { name: /mais filtros/i });
 const botaoExportar = () => screen.getByRole('button', { name: /exportar/i });
 
-describe('cabeçalho de Banco de Horas — Exportar em lime', () => {
-  it('é a única ação preenchida: lime, texto escuro e ícone herdando a cor', () => {
+describe('cabeçalho de Banco de Horas — Exportar neutro', () => {
+  it('não é preenchido: borda, fundo transparente e texto do tema', () => {
     render(<Harness />);
     const botao = botaoExportar();
 
-    // Dupla oficial `--primary` / `--primary-foreground` (texto quase-preto).
-    expect(botao).toHaveClass('bg-primary', 'text-primary-foreground', 'border-primary');
-    expect(botao).toHaveClass('font-semibold');
-    // O ícone não declara cor própria: herda o `currentColor` escuro do botão.
-    const icone = botao.querySelector('svg');
-    expect(icone).not.toBeNull();
-    expect(icone?.getAttribute('class') ?? '').not.toMatch(/text-(primary-foreground|muted)/);
+    // O único preenchido da tela é "Lançar horas" (E093).
+    expect(botao).not.toHaveClass('bg-primary');
+    expect(botao).toHaveClass('border', 'border-border', 'bg-transparent', 'text-foreground');
+    expect(botao).toHaveClass('h-9', 'rounded-lg', 'text-control');
   });
 
-  it('hover realça o lime (token oficial) e acende o halo discreto; pressão reduz 2%', () => {
+  it('hover escurece o fundo; pressão reduz 2% e o foco usa o anel do DS', () => {
     render(<Harness />);
     const botao = botaoExportar();
 
-    expect(botao).toHaveClass('hover:bg-primary-glow', 'hover:border-primary-glow');
-    expect(botao).toHaveClass('hover:shadow-glow');
+    expect(botao).toHaveClass('hover:bg-muted');
+    expect(botao).not.toHaveClass('hover:shadow-glow');
     expect(botao).toHaveClass('active:scale-[0.98]');
-    // Transição na faixa pedida (200–250 ms) e foco visível na cor do texto.
-    expect(botao).toHaveClass('duration-base');
-    expect(botao).toHaveClass('focus-visible:ring-primary-foreground');
+    expect(botao).toHaveClass('duration-fast');
+    expect(botao).toHaveClass('focus-visible:ring-ring');
     // Nada de animação contínua: nenhum `animate-*`.
     expect(botao.className).not.toMatch(/\banimate-/);
   });
@@ -175,7 +171,7 @@ describe('cabeçalho de Banco de Horas — período no Select padronizado', () =
     expect(gatilho).toHaveTextContent('Todo o período');
     expect(gatilho.querySelector('svg')).not.toBeNull();
     // Geometria dos três controles da faixa (alinhamento vertical).
-    expect(gatilho).toHaveClass('h-[34px]', 'rounded-[10px]', 'text-[12px]');
+    expect(gatilho).toHaveClass('h-9', 'rounded-lg', 'text-control');
   });
 
   it('abre o menu com os atalhos e aplica o período escolhido', async () => {
@@ -251,7 +247,7 @@ describe('cabeçalho de Banco de Horas — "Mais filtros" com halo no hover', ()
     expect(botao).not.toHaveClass('bg-primary/10');
     expect(botao).not.toHaveClass('text-primary');
     // Mesma altura/raio dos vizinhos.
-    expect(botao).toHaveClass('h-[34px]', 'rounded-[10px]');
+    expect(botao).toHaveClass('h-9', 'rounded-lg');
   });
 
   it('acende borda lime + halo só no hover, com transição de 220 ms', () => {
@@ -260,7 +256,7 @@ describe('cabeçalho de Banco de Horas — "Mais filtros" com halo no hover', ()
 
     expect(botao).toHaveClass('hover:border-primary/40', 'hover:bg-primary/5');
     expect(botao).toHaveClass('hover:shadow-glow');
-    expect(botao).toHaveClass('duration-base');
+    expect(botao).toHaveClass('duration-fast');
     expect(botao.className).not.toMatch(/\banimate-/);
   });
 
