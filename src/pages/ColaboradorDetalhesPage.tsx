@@ -280,11 +280,11 @@ export default function ColaboradorDetalhesPage() {
         }
       >
         {/* Profile Header Summary */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden mb-6">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden mb-6">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
               <div className="relative group">
-                <div className="h-24 w-24 rounded-3xl bg-muted flex items-center justify-center border-2 border-border/30 overflow-hidden">
+                <div className="h-24 w-24 rounded-3xl bg-muted flex items-center justify-center border-2 border-border overflow-hidden">
                   <UserIcon className="h-10 w-10 text-muted-foreground/30" />
                   {colaborador.foto_url && (
                     <img
@@ -335,7 +335,7 @@ export default function ColaboradorDetalhesPage() {
           <AnimatedTabsList
             value={activeMainTab}
             onValueChange={setActiveMainTab}
-            containerClassName="bg-muted/50 rounded-xl p-1 border border-border/30 w-full overflow-x-auto no-scrollbar"
+            containerClassName="bg-muted/50 rounded-xl p-1 border border-border w-full overflow-x-auto no-scrollbar"
             highlightClassName="rounded-lg bg-background shadow-xs"
             listClassName="flex w-full items-center justify-start text-muted-foreground"
           >
@@ -371,33 +371,33 @@ export default function ColaboradorDetalhesPage() {
           <TabsContent value="geral">
             {activeMainTab === 'geral' && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="md:col-span-2 border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+                <Card className="md:col-span-2 border rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
                     <div className="flex items-center gap-2 font-display font-bold text-lg">
                       <Info className="h-5 w-5 text-primary" /> Perfil Executivo
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="space-y-4">
-                        <div className="p-4 bg-muted/20 rounded-2xl border border-border/30">
+                        <div className="p-4 bg-muted/20 rounded-2xl border border-border">
                           <p className="text-xs text-muted-foreground mb-1">Unidade / Local</p>
                           <p className="font-semibold flex items-center gap-2">
                             <MapPin className="h-4 w-4 text-muted-foreground" />
                             {colaborador.cidade} - {colaborador.uf}
                           </p>
                         </div>
-                        <div className="p-4 bg-muted/20 rounded-2xl border border-border/30">
+                        <div className="p-4 bg-muted/20 rounded-2xl border border-border">
                           <p className="text-xs text-muted-foreground mb-1">CBO / Cargo</p>
                           <p className="font-semibold">{colaborador.cargo}</p>
                         </div>
                       </div>
                       <div className="space-y-4">
-                        <div className="p-4 bg-muted/20 rounded-2xl border border-border/30">
+                        <div className="p-4 bg-muted/20 rounded-2xl border border-border">
                           <p className="text-xs text-muted-foreground mb-1">Email Profissional</p>
                           <p className="font-semibold text-sm truncate">
                             {colaborador.email ? pii.email(colaborador.email) : 'Não informado'}
                           </p>
                         </div>
-                        <div className="p-4 bg-muted/20 rounded-2xl border border-border/30">
+                        <div className="p-4 bg-muted/20 rounded-2xl border border-border">
                           <p className="text-xs text-muted-foreground mb-1">Gestor Direto</p>
                           <p className="font-semibold">Nenhum associado</p>
                         </div>
@@ -440,7 +440,7 @@ export default function ColaboradorDetalhesPage() {
                   </Card>
                 )}
 
-                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+                <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
                     <div className="flex items-center gap-2 font-display font-bold text-lg">
                       <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
@@ -464,7 +464,7 @@ export default function ColaboradorDetalhesPage() {
                         {eventosDetalhados.slice(0, 3).map((e) => (
                           <div
                             key={`${e.titulo}-${e.dataFormatada}`}
-                            className="flex items-center gap-3 p-3 rounded-xl border border-border/30 bg-muted/20"
+                            className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20"
                           >
                             <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                               <e.icon className="h-4 w-4 text-primary" />
@@ -496,7 +496,7 @@ export default function ColaboradorDetalhesPage() {
 
           <TabsContent value="pessoal">
             <Tabs value={activePessoalTab} onValueChange={setActivePessoalTab} className="space-y-4">
-              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
+              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border rounded-none w-full justify-start overflow-x-auto no-scrollbar">
                 <TabsTrigger
                   value="identificacao"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -552,7 +552,7 @@ export default function ColaboradorDetalhesPage() {
 
           <TabsContent value="profissional">
             <Tabs value={activeProfissionalTab} onValueChange={setActiveProfissionalTab} className="space-y-4">
-              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
+              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border rounded-none w-full justify-start overflow-x-auto no-scrollbar">
                 <TabsTrigger
                   value="trabalho"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -629,7 +629,7 @@ export default function ColaboradorDetalhesPage() {
 
           <TabsContent value="jornada">
             <Tabs value={activeJornadaTab} onValueChange={setActiveJornadaTab} className="space-y-4">
-              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
+              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border rounded-none w-full justify-start overflow-x-auto no-scrollbar">
                 <TabsTrigger
                   value="ponto"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -679,7 +679,7 @@ export default function ColaboradorDetalhesPage() {
               <FinanceiroPendenciasCard colaboradorId={id!} />
             </div>
             <Tabs value={activeFinanceiroTab} onValueChange={setActiveFinanceiroTab} className="space-y-4">
-              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start">
+              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border rounded-none w-full justify-start">
                 <TabsTrigger
                   value="contas"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -713,7 +713,7 @@ export default function ColaboradorDetalhesPage() {
 
           <TabsContent value="documentos">
             <Tabs value={activeDocumentosTab} onValueChange={setActiveDocumentosTab} className="space-y-4">
-              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start">
+              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border rounded-none w-full justify-start">
                 <TabsTrigger
                   value="compliance"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"

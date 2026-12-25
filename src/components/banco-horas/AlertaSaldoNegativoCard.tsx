@@ -160,7 +160,7 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
       {/* Crédito que passou do prazo do acordo ou do teto não é mais
           compensável — a empresa deve pagar como hora extra. */}
       {apuracoes.length > 0 && (
-        <div className="mt-[7px] border-t border-border/40 pt-[6px]">
+        <div className="mt-[7px] border-t border-border pt-[6px]">
           <p className="mb-[4px] text-[10px] font-medium text-muted-foreground">Vencido ou acima do teto (a pagar)</p>
           <ul className="flex flex-col">
             {apuracoes.slice(0, LIMITE_VISIVEL).map((apuracao) => (
@@ -191,7 +191,7 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
       )}
 
       {restantes > 0 && (
-        <div className="mt-[7px] flex items-center justify-between gap-[8px] border-t border-border/40 pt-[6px]">
+        <div className="mt-[7px] flex items-center justify-between gap-[8px] border-t border-border pt-[6px]">
           <p className="text-[10px] text-muted-foreground">
             + {restantes} {restantes === 1 ? 'outro colaborador' : 'outros colaboradores'}
           </p>
@@ -219,7 +219,7 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
                 {negativos.map((colaborador) => (
                   <li
                     key={colaborador.id}
-                    className="flex min-w-0 items-center gap-[8px] border-b border-border/40 py-[6px] last:border-0"
+                    className="flex min-w-0 items-center gap-[8px] border-b border-border py-[6px] last:border-0"
                   >
                     <UserAvatar name={colaborador.nome} size="sm" className="h-[24px] w-[24px] shrink-0 text-[10px]" />
                     <div className="min-w-0 flex-1">

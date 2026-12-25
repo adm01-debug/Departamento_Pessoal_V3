@@ -373,7 +373,7 @@ export function PontoAdjustmentRequests() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-card px-4 py-6 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-6 text-sm text-muted-foreground">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         Carregando solicitações de ajuste…
       </div>
@@ -481,7 +481,7 @@ export function PontoAdjustmentRequests() {
           <SheetContent
             side="right"
             aria-describedby={undefined}
-            className="w-[min(92vw,360px)] gap-0 border-border/50 p-0 [&>button]:hidden"
+            className="w-[min(92vw,360px)] gap-0 border-border p-0 [&>button]:hidden"
           >
             <CentralAjustesPainel
               solicitacao={ativa}

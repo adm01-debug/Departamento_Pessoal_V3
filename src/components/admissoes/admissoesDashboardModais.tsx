@@ -16,7 +16,7 @@
  * por trás dos números, com os campos que o RH precisa para agir. O modal abre
  * DIRETO nesses dados: o bloco de explicação que precedia a lista (as seções "O
  * que é", "De onde vêm os dados", "Como é calculado", …, com a caixa, a borda
- * `border-border/30` e o fundo `bg-muted/20` próprios) foi removido a pedido —
+ * `border-border` e o fundo `bg-muted/20` próprios) foi removido a pedido —
  * não sobra título intermediário nem faixa vazia no lugar dele.
  *
  * Toda a matemática (contagens, ordenações, dias, SLA) fica no dashboard, que já
@@ -178,7 +178,7 @@ function BlocoAdmissao({
     .join(' · ');
 
   return (
-    <div className="space-y-1.5 rounded-lg border border-border/30 p-2.5">
+    <div className="space-y-1.5 rounded-lg border border-border p-2.5">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-xs font-semibold leading-snug">{admissao.nome}</p>
@@ -353,7 +353,7 @@ function ItemPrioridade({ item, onOpenChange }: { item: PrioridadeDetalhe; onOpe
    */
   const resolver = item.resolver;
   return (
-    <div className="space-y-2.5 rounded-xl border border-border/30 p-3.5">
+    <div className="space-y-2.5 rounded-xl border border-border p-3.5">
       <div className="flex items-center gap-3">
         <item.icon className={cn('h-4 w-4 shrink-0', TONE_TEXT[item.tone])} />
         <span className="min-w-0 flex-1 text-sm font-semibold">{capitalizar(item.label)}</span>
@@ -506,7 +506,7 @@ export function DistribuicaoAreaDialog({
           ) : (
             <ul className="space-y-1.5">
               {areas.map((area) => (
-                <li key={area.nome} className="space-y-1 rounded-lg border border-border/30 p-2.5">
+                <li key={area.nome} className="space-y-1 rounded-lg border border-border p-2.5">
                   <div className="flex items-start gap-2">
                     <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-muted/60 font-display text-[10px] font-medium tabular-nums text-muted-foreground">
                       {area.posicao}
@@ -606,7 +606,7 @@ export function SlaAlertasDialog({
       titleIconClassName="h-5 w-5 text-primary"
       emptyMessage="Nenhum processo em andamento."
       items={[
-        <div key="resumo" className="space-y-1 rounded-xl border border-border/30 p-3.5">
+        <div key="resumo" className="space-y-1 rounded-xl border border-border p-3.5">
           <p className="text-caption font-semibold text-foreground">Resumo agora</p>
           <Campo rotulo="Processos em andamento">
             <span className="font-medium tabular-nums">{dentro.length + risco.length + atrasadas.length}</span>

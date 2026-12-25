@@ -68,13 +68,13 @@ export function JourneySummary({ colaborador, totalEventos, ultimaMovimentacao }
     : null;
 
   return (
-    <Card className="rounded-xl border-border/30">
+    <Card className="rounded-xl">
       <CardHeader className="pt-4 pb-1.5">
         <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
           <BarChart3 className="h-5 w-5 text-primary" /> Resumo da Jornada
         </CardTitle>
       </CardHeader>
-      <CardContent className="divide-y divide-border/20 pt-0">
+      <CardContent className="divide-y divide-border pt-0">
         <Row label="Tempo de empresa" value={tempoCasa} />
         <Row label="Total de eventos" value={totalEventos} />
         <Row label="Última movimentação" value={ultimaData} />

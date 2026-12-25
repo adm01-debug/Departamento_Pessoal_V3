@@ -84,7 +84,7 @@ export function CentralAuditoriaKpis({ resumo, variacoes }: CentralAuditoriaKpis
         <MotionCard
           key={chave}
           {...entradaCard(indice)}
-          className={cn('flex h-full items-center gap-2.5 rounded-xl border border-border/60 p-3', CARD_INTERACAO)}
+          className={cn('flex h-full items-center gap-2.5 rounded-xl border border-border p-3', CARD_INTERACAO)}
         >
           <span
             className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-xl', CARD_INTERACAO_ICONE, TINTA_CHIP[tom])}
@@ -129,7 +129,7 @@ function SeloVariacao({ variacao, inverter }: { variacao: number | null; inverte
       className={cn(
         'ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border px-1.5 py-[1px] text-[10px] leading-none font-semibold tabular-nums',
         neutro
-          ? 'border-border/60 bg-muted/40 text-muted-foreground'
+          ? 'border-border bg-muted/40 text-muted-foreground'
           : bom
             ? 'border-success/30 bg-success/10 text-success'
             : 'border-destructive/30 bg-destructive/10 text-destructive-vivid'
