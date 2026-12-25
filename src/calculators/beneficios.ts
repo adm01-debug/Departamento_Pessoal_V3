@@ -6,7 +6,13 @@
 // `useMargemConsignavel` + `MARGEM_CONSIGNAVEL_TELA` (NewLoanDialog).
 // Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
 // importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
-import { SALARIO_MINIMO_2026, SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR, VA_VR_MAX_DESCONTO_PAT } from './tabelas';
+import {
+  SALARIO_MINIMO_2026,
+  salarioMinimo,
+  SALARIO_FAMILIA_TETO,
+  SALARIO_FAMILIA_VALOR,
+  VA_VR_MAX_DESCONTO_PAT,
+} from './tabelas';
 import { calcularINSS, calcularIRRF } from './impostos';
 import { roundCents, somaCents } from '@/lib/money';
 import { calcularDSR as calcularDSRBase } from './trabalhista-base';
@@ -17,6 +23,8 @@ export interface ParamsDecimo13 {
   mediasVariaveis?: number;
   parcela: 1 | 2;
   dependentes?: number;
+  /** Exercício da competência — seleciona a tabela de INSS/IRRF. */
+  ano: number;
 }
 
 export function calcularDecimo13(params: ParamsDecimo13): {
@@ -27,7 +35,7 @@ export function calcularDecimo13(params: ParamsDecimo13): {
   liquido: number;
   mensagem?: string;
 } {
-  const { salarioBase, mesesTrabalhados, mediasVariaveis = 0, parcela, dependentes = 0 } = params;
+  const { salarioBase, mesesTrabalhados, mediasVariaveis = 0, parcela, dependentes = 0, ano } = params;
   const meses = Math.min(12, Math.max(0, mesesTrabalhados));
 
   if (meses < 1) {
@@ -45,8 +53,8 @@ export function calcularDecimo13(params: ParamsDecimo13): {
   const brutoTotal = Math.round(valorProporcional * 100) / 100;
   const primeiraParcelaJaPaga = Math.round((brutoTotal / 2) * 100) / 100;
 
-  const inss = calcularINSS(brutoTotal);
-  const irrf = calcularIRRF(brutoTotal, dependentes);
+  const inss = calcularINSS(brutoTotal, ano);
+  const irrf = calcularIRRF(brutoTotal, dependentes, 0, false, ano);
   const fgts = Math.trunc((brutoTotal - primeiraParcelaJaPaga) * 0.08 * 100) / 100;
 
   const brutoSegunda = Math.round((brutoTotal - primeiraParcelaJaPaga) * 100) / 100;
@@ -63,7 +71,14 @@ export function calcularDecimo13(params: ParamsDecimo13): {
 // dobro das férias e do 1/3. A fonte da verdade é `periodos_aquisitivos.em_dobra`,
 // mantida por `fn_recalcular_dobra_e_alertas` — aqui a flag chega pronta e a data
 // nunca é recalculada. O abono pecuniário (art. 143) não entra na dobra.
-export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false) {
+export function calcularFerias(
+  salarioBase: number,
+  diasFerias = 30,
+  diasAbono = 0,
+  dependentes = 0,
+  emDobra = false,
+  ano: number
+) {
   const valorDiario = salarioBase / 30;
   const valorFerias = roundCents(valorDiario * diasFerias);
   const tercoConstitucional = roundCents(valorFerias / 3);
@@ -75,8 +90,8 @@ export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono =
 
   // Férias têm tributação separada (exclusiva na fonte); o abono não incide
   const baseTributavel = somaCents([valorFerias, tercoConstitucional, dobraFerias, dobraTerco]);
-  const inss = calcularINSS(baseTributavel);
-  const irrf = calcularIRRF(baseTributavel, dependentes);
+  const inss = calcularINSS(baseTributavel, ano);
+  const irrf = calcularIRRF(baseTributavel, dependentes, 0, false, ano);
 
   const liquido = roundCents(bruto - inss - irrf);
 
@@ -148,26 +163,10 @@ export function calcularPericulosidade(salarioBase: number): number {
 
 export type GrauInsalubridade = 'minimo' | 'medio' | 'maximo';
 
-/**
- * Salário mínimo por exercício — base do adicional de insalubridade (CLT art.
- * 192). Sem tabela por ano o cálculo aplicaria o mínimo de 2026 a qualquer
- * competência. Espelho de `supabase/functions/_shared/adicionaisRisco.ts`.
- */
-export const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
-  '2024': 1412.0,
-  '2025': 1518.0,
-  '2026': SALARIO_MINIMO_2026,
-};
-
-export function calcularInsalubridade(grau: GrauInsalubridade, ano = 2026): number {
+/** CLT art. 192: incide sobre o salário mínimo do exercício, não sobre o contratual. */
+export function calcularInsalubridade(grau: GrauInsalubridade, ano: number): number {
   const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 };
-  const minimo = SALARIO_MINIMO_POR_ANO[String(ano)];
-  if (!minimo) {
-    // Fail-closed como o motor da rescisão: exercício sem mínimo homologado é
-    // erro explícito, nunca o valor do ano errado.
-    throw new Error(`Salário mínimo não homologado para o exercício ${ano}`);
-  }
-  return Math.round(minimo * percentuais[grau] * 100) / 100;
+  return Math.round(salarioMinimo(ano) * percentuais[grau] * 100) / 100;
 }
 
 export function calcularValeAlimentacao(

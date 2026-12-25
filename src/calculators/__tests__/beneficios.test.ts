@@ -24,7 +24,7 @@ import {
 
 describe('calcularDecimo13', () => {
   it('parcela 1 returns half the proportional value with no deductions', () => {
-    const result = calcularDecimo13({ salarioBase: 3000, mesesTrabalhados: 12, parcela: 1 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 12, parcela: 1 });
     expect(result.bruto).toBeCloseTo(1500, 1);
     expect(result.inss).toBe(0);
     expect(result.irrf).toBe(0);
@@ -32,18 +32,18 @@ describe('calcularDecimo13', () => {
   });
 
   it('parcela 2 deducts INSS and IRRF', () => {
-    const result = calcularDecimo13({ salarioBase: 5000, mesesTrabalhados: 12, parcela: 2 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 5000, mesesTrabalhados: 12, parcela: 2 });
     expect(result.inss).toBeGreaterThan(0);
     expect(result.liquido).toBeLessThan(result.bruto);
   });
 
   it('proportional: 6 months = 50% of salary', () => {
-    const result = calcularDecimo13({ salarioBase: 3000, mesesTrabalhados: 6, parcela: 1 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 6, parcela: 1 });
     expect(result.bruto).toBeCloseTo(750, 1);
   });
 
   it('returns zero values when meses < 1', () => {
-    const result = calcularDecimo13({ salarioBase: 3000, mesesTrabalhados: 0, parcela: 1 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 0, parcela: 1 });
     expect(result.bruto).toBe(0);
     expect(result.mensagem).toBeTruthy();
   });
@@ -51,22 +51,22 @@ describe('calcularDecimo13', () => {
 
 describe('calcularFerias', () => {
   it('calculates 1/3 constitutional bonus', () => {
-    const result = calcularFerias(3000, 30);
+    const result = calcularFerias(3000, 30, 0, 0, false, 2026);
     expect(result.tercoConstitucional).toBeCloseTo(1000, 1);
   });
 
   it('bruto includes ferias + terco', () => {
-    const result = calcularFerias(3000, 30, 0);
+    const result = calcularFerias(3000, 30, 0, 0, false, 2026);
     expect(result.bruto).toBeCloseTo(4000, 1);
   });
 
   it('applies INSS and IRRF', () => {
-    const result = calcularFerias(5000, 30);
+    const result = calcularFerias(5000, 30, 0, 0, false, 2026);
     expect(result.inss).toBeGreaterThan(0);
   });
 
   it('liquido < bruto', () => {
-    const result = calcularFerias(5000, 30);
+    const result = calcularFerias(5000, 30, 0, 0, false, 2026);
     expect(result.liquido).toBeLessThan(result.bruto);
   });
 });
@@ -116,14 +116,14 @@ describe('calcularPericulosidade', () => {
 
 describe('calcularInsalubridade', () => {
   it('grau minimo = 10% of salario minimo', () => {
-    const result = calcularInsalubridade('minimo');
+    const result = calcularInsalubridade('minimo', 2026);
     expect(result).toBeGreaterThan(0);
   });
 
   it('grau maximo > grau medio > grau minimo', () => {
-    const min = calcularInsalubridade('minimo');
-    const med = calcularInsalubridade('medio');
-    const max = calcularInsalubridade('maximo');
+    const min = calcularInsalubridade('minimo', 2026);
+    const med = calcularInsalubridade('medio', 2026);
+    const max = calcularInsalubridade('maximo', 2026);
     expect(max).toBeGreaterThan(med);
     expect(med).toBeGreaterThan(min);
   });
