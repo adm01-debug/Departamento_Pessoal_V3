@@ -155,7 +155,7 @@ export function PontoEquipeStatusCard({
       onAnimationComplete={aoConcluirEntrada}
       className="h-full"
     >
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="@container p-3 flex flex-1 flex-col gap-1.5">
           {/* Cabeçalho: ícone do módulo, título e o selo do recorte (hoje). */}
           <div className="flex items-center gap-2 min-w-0">
@@ -263,7 +263,7 @@ export function PontoEquipeStatusCard({
               )}
             </>
           ) : (
-            <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border/60 px-2.5 py-4">
+            <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border px-2.5 py-4">
               <p className="text-[11px] text-muted-foreground font-body text-center">
                 Nenhum colaborador ativo vinculado à empresa.
               </p>

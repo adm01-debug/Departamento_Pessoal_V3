@@ -20,13 +20,15 @@ export function DocumentoTimeline({ documentoId }: DocumentoTimelineProps) {
         .select('*')
         .eq('documento_id', documentoId)
         .order('created_at', { ascending: false });
-      
+
       if (error) throw error;
       return data;
     },
-    enabled: !!documentoId});
+    enabled: !!documentoId,
+  });
 
-  if (isLoading) return <div className="p-4 text-center text-sm text-muted-foreground animate-pulse">Carregando histórico...</div>;
+  if (isLoading)
+    return <div className="p-4 text-center text-sm text-muted-foreground animate-pulse">Carregando histórico...</div>;
 
   return (
     <Card className="border-none shadow-none bg-transparent">
@@ -47,7 +49,9 @@ export function DocumentoTimeline({ documentoId }: DocumentoTimelineProps) {
                   </div>
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center justify-between">
-                      <Badge variant="outline" className="text-[10px] font-mono">v{item.versao}</Badge>
+                      <Badge variant="outline" className="text-[10px] font-mono">
+                        v{item.versao}
+                      </Badge>
                       <span className="text-[10px] text-muted-foreground flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         {format(new Date(item.created_at), "dd MMM yyyy 'às' HH:mm", { locale: ptBR })}

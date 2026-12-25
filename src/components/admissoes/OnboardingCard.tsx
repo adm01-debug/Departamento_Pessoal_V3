@@ -186,7 +186,7 @@ function MenuAcoes({
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
+          className="w-7 shrink-0 text-muted-foreground hover:text-foreground"
           aria-label={`Ações de ${colaborador.nome ?? 'colaborador'}`}
         >
           <MoreVertical className="h-3.5 w-3.5" />
@@ -241,7 +241,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
   return (
     <Card
       className={cn(
-        'group flex h-full flex-col rounded-2xl border border-border/50 bg-card p-3.5 shadow-sm shadow-black/20 transition-all',
+        'group flex h-full flex-col rounded-2xl border border-border bg-card p-3.5 shadow-sm shadow-black/20 transition-all',
         'hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md'
       )}
     >
@@ -391,7 +391,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
       </div>
 
       {/* 4. RODAPÉ — status pills + ações */}
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/40 pt-2.5">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
           <StatusPill
             icon={CheckCircle2}
@@ -416,7 +416,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
           <Button
             variant="outline"
             size="sm"
-            className="h-7 gap-1.5 rounded-lg px-2.5 text-[11px]"
+            className="gap-1.5 rounded-lg px-2.5 text-[11px]"
             onClick={() => acoes.onVerOnboarding(colaborador)}
           >
             <Zap className="h-3.5 w-3.5" /> Ver onboarding

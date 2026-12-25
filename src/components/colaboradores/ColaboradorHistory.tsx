@@ -36,8 +36,8 @@ export function ColaboradorHistory({ colaboradorId }: ColaboradorHistoryProps) {
     );
 
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
-      <CardHeader className="bg-muted/30 border-b border-border/20 py-4 px-6">
+    <Card className="border rounded-2xl overflow-hidden shadow-elevated">
+      <CardHeader className="bg-muted/30 border-b border-border py-4 px-6">
         <CardTitle className="text-sm font-display flex items-center gap-2">
           <History className="h-4 w-4 text-primary" /> Histórico de Alterações (Audit Trail)
         </CardTitle>
@@ -66,7 +66,7 @@ export function ColaboradorHistory({ colaboradorId }: ColaboradorHistoryProps) {
                     <Clock className="h-3 w-3 text-primary" />
                   </div>
 
-                  <div className="bg-muted/20 border border-border/30 rounded-xl p-4 hover:bg-muted/30 transition-colors group">
+                  <div className="bg-muted/20 border border-border rounded-xl p-4 hover:bg-muted/30 transition-colors group">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
                         <Badge
@@ -105,7 +105,7 @@ export function ColaboradorHistory({ colaboradorId }: ColaboradorHistoryProps) {
                           return (
                             <div
                               key={campo}
-                              className="flex flex-wrap items-center gap-2 text-xs bg-background/50 p-2 rounded-lg border border-border/10"
+                              className="flex flex-wrap items-center gap-2 text-xs bg-background/50 p-2 rounded-lg border border-border"
                             >
                               <span className="font-bold flex items-center gap-1 text-primary">
                                 <Tag className="h-3 w-3" /> {campo.replace(/_/g, ' ')}:

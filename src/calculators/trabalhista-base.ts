@@ -4,7 +4,6 @@
 // hora extra fechava diferente do motor da folha.
 import { roundCents } from '@/lib/money';
 
-
 /**
  * Calcula o valor das Horas Extras
  * @param salarioBase Salário base do colaborador
