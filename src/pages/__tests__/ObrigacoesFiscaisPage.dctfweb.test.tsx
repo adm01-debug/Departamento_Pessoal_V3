@@ -101,6 +101,6 @@ describe('ObrigacoesFiscaisPage — aba DCTFWeb (edge dctfweb)', () => {
     renderPage();
     const user = userEvent.setup();
     await user.click(await screen.findByRole('tab', { name: /DCTFWeb/i }));
-    await waitFor(() => expect(screen.getByText('2026-10')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('10/2026')).toBeInTheDocument());
   });
 });

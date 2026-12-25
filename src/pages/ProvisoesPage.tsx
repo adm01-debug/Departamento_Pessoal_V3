@@ -1,3 +1,4 @@
+import { competenciaTexto } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -264,7 +265,7 @@ export default function ProvisoesPage() {
                           </div>
                         </div>
                         <p className="text-data">
-                          <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                          <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
                       </CardContent>
@@ -446,7 +447,7 @@ export default function ProvisoesPage() {
                           <TableCell className="font-medium">
                             {log.created_at ? new Date(log.created_at).toLocaleString('pt-BR') : '-'}
                           </TableCell>
-                          <TableCell>{log.competencia}</TableCell>
+                          <TableCell>{competenciaTexto(log.competencia)}</TableCell>
                           <TableCell>
                             <Badge
                               variant={

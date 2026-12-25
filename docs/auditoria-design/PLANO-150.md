@@ -2215,33 +2215,9 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** E042, E044, E050, E120
 - **Status:** [ ]
 
-### E139 — Mostrar sempre dois centavos nos valores em reais
+[x] [ ]
 
-- **Onda:** 9 Responsivo, textos e formatos
-- **Tipo:** Correção
-- **Problema:** 6 valores montados à mão perdem os centavos, e os cartões de dinheiro de /folha, /provisoes e /holerites arredondam o número animado.
-- **Usuário percebe:** O desconto da folha aparece como "R$ 23.387,6", e o total do cartão, sem centavos, não bate com a tabela.
-- **Evidência:** `src/pages/MovimentacoesPage.tsx:782`; `src/pages/ImportacaoPage.tsx:217`; `src/pages/PlanosSaudePage.tsx:505`; `src/pages/FolhaPage.tsx:42`; `src/pages/HoleritesPage.tsx:187` (trecho da primeira: `Number(p.salario_novo).toLocaleString('pt-BR')`). Contagem: 6 montagens manuais em 4 páginas (Movimentacoes 782, Importacao 217, PlanosSaude 505, 664 e 667, Pensoes 327), 1 formatador local sem centavos e 3 números animados de dinheiro sem decimals.
-- **Mudança:** 1) Em Movimentacoes, Importacao e PlanosSaude, trocar a expressão inteira `x ? \`R$ ${Number(x).toLocaleString('pt-BR')}\` : '—'`por formatCurrency(x) de @/utils/format. Em PensoesPage:324-328, manter a parte do percentual e trocar o resto por formatCurrency(r.valor_fixo). 2) FolhaPage: apagar a função local formatCurrency (perto da linha 42) e importar a de @/utils/format. 3) FolhaPage:164, ProvisoesPage:270 e HoleritesPage:187: acrescentar decimals={2} ao AnimatedNumber, entre value e format. Contagens de pessoas continuam sem decimals. 4) Trocar as montagens que já dão 2 casas pela função única: ValesPage:277, ConveniosPage:224, SegurosVidaPage:415 (const fmt) e DescontosPage:157, esta com formatCurrency(v ?? 0) para manter R$ 0,00 no vazio. 5) Células de tabela com esses valores: whitespace-nowrap text-numeric text-right, e text-right no cabeçalho da mesma coluna. Efeito esperado: valor zero passa de traço para R$ 0,00 e valor ausente aparece como "—". 6) FolhaKPIs:49, depois da E012: acrescentar`decimals={format === formatCurrency ? 2 : 0}` ao AnimatedNumber. Colaboradores continua inteiro. O resto desse cartão é da E012.
-- **Arquivos:** src/components/folha/FolhaKPIs.tsx, src/pages/MovimentacoesPage.tsx, src/pages/ImportacaoPage.tsx, src/pages/PlanosSaudePage.tsx, src/pages/PensoesPage.tsx, src/pages/FolhaPage.tsx, src/pages/ProvisoesPage.tsx, src/pages/HoleritesPage.tsx, src/pages/ValesPage.tsx, src/pages/ConveniosPage.tsx, src/pages/SegurosVidaPage.tsx, src/pages/DescontosPage.tsx
-- **Aceite:** rg -n 'R\$ \$\{Number\(.*toLocaleString\(.pt-BR.\)\}' src/pages = 0 (hoje 6). rg -n 'minimumFractionDigits: 0 \}' src/pages/FolhaPage.tsx = 0 (hoje 1). rg -n 'AnimatedNumber value=\{kpi\.value\} format=' src/pages = 0 (hoje 3). rg -c 'decimals=' src/components/folha/FolhaKPIs.tsx = 1 (hoje sem resultado). Em 1366x768, todo valor em reais de /folha, /provisoes, /holerites, /movimentacoes e /planos-saude tem duas casas, numa linha só e sem corte. Em 375 nenhum cartão corta o valor.
-- **Impacto:** A · **Esforço:** P · **Risco:** B
-- **Depende de:** E012, E044, E089
-- **Status:** [ ]
-
-### E140 — Mostrar a competência em MM/AAAA
-
-- **Onda:** 9 Responsivo, textos e formatos
-- **Tipo:** Correção
-- **Problema:** A competência sai como 2026-12 em cerca de 30 pontos de tela, 10 deles só nas páginas de folha, provisões, bancário, contabilidade e guias.
-- **Usuário percebe:** O mês da folha aparece ao contrário ("2026-12") em uma tela e certo ("12/2026") em outra.
-- **Evidência:** `src/pages/FolhaPage.tsx:212`; `src/pages/FolhaPage.tsx:180`; `src/pages/ProvisoesPage.tsx:466`; `src/pages/ValesPage.tsx:716`; `src/components/descontos/AdiantamentosTable.tsx:38` (trecho da primeira: `font-semibold">{f.competencia}</TableCell>`). Contagem: 10 ocorrências de {x.competencia} cru em FolhaPage, ProvisoesPage, FinanceiroBancarioPage, ContabilidadePage e components/obrigacoes, mais cerca de 20 em outros arquivos, e 1 campo de busca que exige AAAA-MM. 6 arquivos de teste esperam o formato antigo.
-- **Mudança:** Aplicar formatCompetencia de @/utils/format só no texto exibido. value, chave, consulta, exportação e nome de arquivo seguem AAAA-MM. Pontos: FolhaPage 212, 246, 287; ProvisoesPage 466; FinanceiroBancarioPage 283; ContabilidadePage 159; FolhaCompliancePage 185 e 238; ValesPage 716; AdminOperacaoPage 287; DespesasPage 408; AdiantamentosTable 38 e 83; PortalFinanceiroTab 31 (já feita na E102: só conferir); EnviarParaFolhaDialog 107; GuiasTable 66; FgtsDigitalTable 87; DeclaracoesTable 47 e 103; FGTSDigitalDashboard 190; DistribuirHoleritesButton 130; MedidaIntegracoesCard 297 e 315; DescontosDisciplinaresPendentesCard 144 e 168; LancamentosDialog 113; CalculoFolhaWizard 142, 207 e 378. Cuidado: formatCompetencia devolve "—" se receber MM/AAAA. Onde o mesmo componente pode receber os dois formatos (CalculoFolhaWizard e DescontosDisciplinaresPendentesCard:144), usar /^\d{4}-\d{2}/.test(v) ? formatCompetencia(v) : v. Não mexer onde já chega MM/AAAA ou nome do mês: FolhaPagamentoPage, FolhaPipeline, FolhaAuditTimeline, ReabrirFolhaDialog, ObrigacoesFiscaisPage, DarfTab, GerarDctfWebDialog, EspelhosAssinadosPanel, HoleritesTab, FinanceiroResumoCards, PassivoTrabalhistaPage e FGTSDigitalDashboard 88, 105 e 163. Busca de /folha: dica passa a "Filtrar por competência (MM/AAAA)". Antes de chamar useFolha, converter MM/AAAA em AAAA-MM com /^(\d{2})\/(\d{4})$/ e aceitar também AAAA-MM. Células: whitespace-nowrap. Atualizar o texto esperado nos testes: em src/components/**tests**, PortalFinanceiroTab:46 (já atualizado na E102), GuiasTable:33-34, DeclaracoesTable:31, 32 e 62, MedidaIntegracoesCard:110, 112 e 236 (a linha 113 é número de lote e não muda) e DistribuirHoleritesButton:56; em src/pages/**tests**, DespesasEnviarFolha:137 e 156.
-- **Arquivos:** src/pages/FolhaPage.tsx, ProvisoesPage.tsx, FinanceiroBancarioPage.tsx, ContabilidadePage.tsx, FolhaCompliancePage.tsx, ValesPage.tsx, AdminOperacaoPage.tsx, DespesasPage.tsx (todos em src/pages); em src/components, AdiantamentosTable, PortalFinanceiroTab, EnviarParaFolhaDialog, GuiasTable, FgtsDigitalTable, DeclaracoesTable, FGTSDigitalDashboard, DistribuirHoleritesButton, MedidaIntegracoesCard, DescontosDisciplinaresPendentesCard, LancamentosDialog, CalculoFolhaWizard; e os 6 testes citados
-- **Aceite:** rg -n '\{[a-z]+\.competencia\}' src/pages/{Folha,Provisoes,FinanceiroBancario,Contabilidade}Page.tsx src/components/obrigacoes = 0 (hoje 10). rg -n 'AAAA-MM\)' src/pages/FolhaPage.tsx = 0 (hoje 1). Os 6 testes citados passam com o formato novo. Em 1366x768, nenhum texto visível de /folha, /provisoes, /descontos, /vales, /contabilidade, /financeiro-bancario e /obrigacoes-fiscais casa com \b20\d{2}-\d{2}\b. Digitar 12/2026 na busca de /folha acha a folha de dezembro, e 2026-12 continua achando.
-- **Impacto:** A · **Esforço:** M · **Risco:** M
-- **Depende de:** E025
-- **Status:** [ ]
+[x] [ ]
 
 ### E141 — Mostrar datas em dd/mm/aaaa onde hoje sai AAAA-MM-DD
 

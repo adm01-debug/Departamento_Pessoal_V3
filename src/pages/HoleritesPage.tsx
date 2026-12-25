@@ -181,7 +181,7 @@ export default function HoleritesPage() {
                   <CardContent className="p-5">
                     <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
                     <p className="text-2xl font-display font-bold tabular-nums">
-                      <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                      <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                     </p>
                   </CardContent>
                 </Card>

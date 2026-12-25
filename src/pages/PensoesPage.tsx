@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -321,11 +322,7 @@ export default function PensoesPage() {
                       <TableCell>{r.cpf_beneficiario ? pii.cpf(r.cpf_beneficiario) : '-'}</TableCell>
                       <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
                       <TableCell>
-                        {r.percentual
-                          ? `${r.percentual}%`
-                          : r.valor_fixo
-                            ? `R$ ${Number(r.valor_fixo).toLocaleString('pt-BR')}`
-                            : '-'}
+                        {r.percentual ? `${r.percentual}%` : r.valor_fixo ? formatCurrency(r.valor_fixo) : '-'}
                       </TableCell>
                       <TableCell>
                         <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativa' : 'Inativa'}</Badge>
