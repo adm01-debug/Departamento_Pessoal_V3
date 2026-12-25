@@ -292,7 +292,7 @@ export default function ESocialPage() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
           <div className="lg:col-span-3 space-y-6">
-            <div className="grid gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {statsData.map(({ label, value, gradient }, i) => (
                 <motion.div
                   key={label}
@@ -300,9 +300,9 @@ export default function ESocialPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
                 >
-                  <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+                  <Card className="h-full border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
-                    <CardContent className="pt-6">
+                    <CardContent className="p-4">
                       {isLoading ? (
                         <Skeleton className="h-8 w-16" />
                       ) : (
@@ -365,11 +365,11 @@ export default function ESocialPage() {
                   <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
                     <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
                     <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex shrink-0 items-center gap-2.5">
                         <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
                           <FileCheck className="h-4 w-4 text-primary-foreground" />
                         </div>
-                        <CardTitle className="font-display">Eventos eSocial</CardTitle>
+                        <CardTitle className="whitespace-nowrap font-display">Eventos eSocial</CardTitle>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -566,8 +566,8 @@ export default function ESocialPage() {
                           <p className="text-sm mt-1">Crie um novo evento para começar</p>
                         </div>
                       ) : (
-                        <div className="space-y-3">
-                          <div className="flex items-center gap-2 px-3.5 mb-2">
+                        <div className="space-y-2">
+                          <div className="mb-2 flex items-center gap-2 px-3">
                             <Checkbox
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
@@ -584,7 +584,7 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border/60 transition-all group',
+                                'flex items-center justify-between p-3 rounded-xl glass hover:border-border/60 transition-all group',
                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
