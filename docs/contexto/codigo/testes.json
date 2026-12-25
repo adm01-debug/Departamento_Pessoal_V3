@@ -3897,13 +3897,13 @@
   {
    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
    "tipo": "unit",
-   "linhas": 294,
+   "linhas": 308,
    "testa": [
     "src/components/ponto/PontoClockRegister.tsx",
     "src/integrations/supabase/types.ts",
     "src/services/pontoOfflineService.ts"
    ],
-   "casos": 20
+   "casos": 21
   },
   {
    "arquivo": "src/components/__tests__/PontoDashboardCards.test.tsx",
