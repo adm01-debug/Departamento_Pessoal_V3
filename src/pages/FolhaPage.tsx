@@ -151,7 +151,7 @@ export default function FolhaPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
               >
-                <Card className="border border-border/30 rounded-2xl overflow-hidden">
+                <Card className="border rounded-2xl overflow-hidden">
                   <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-4">
                     <div className="flex items-center gap-2 mb-1">
@@ -192,7 +192,7 @@ export default function FolhaPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="hidden md:block rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+              className="hidden md:block rounded-2xl border border-border overflow-hidden shadow-elevated"
             >
               <Table>
                 <TableHeader>
@@ -278,10 +278,7 @@ export default function FolhaPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Card
-                    className="border border-border/30 rounded-2xl overflow-hidden"
-                    onClick={() => navigate('/folha/calcular')}
-                  >
+                  <Card className="border rounded-2xl overflow-hidden" onClick={() => navigate('/folha/calcular')}>
                     <CardContent className="p-4 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="font-display font-bold">{f.competencia}</span>

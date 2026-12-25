@@ -316,7 +316,7 @@ export default function DashboardExecutivoPage() {
                   variants={entradaKpiGlobal}
                   initial="hidden"
                   animate="visible"
-                  className="border border-border/30 rounded-2xl overflow-hidden h-full"
+                  className="border border-border rounded-2xl overflow-hidden h-full"
                 >
                   <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-4">
@@ -380,7 +380,7 @@ export default function DashboardExecutivoPage() {
 
             <TabsContent value="evolucao">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="border border-border/30 rounded-2xl">
+                <Card className="border rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
                   </CardHeader>
@@ -421,7 +421,7 @@ export default function DashboardExecutivoPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border border-border/30 rounded-2xl">
+                <Card className="border rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Turnover Mensal (%)</CardTitle>
                   </CardHeader>
@@ -461,7 +461,7 @@ export default function DashboardExecutivoPage() {
             </TabsContent>
 
             <TabsContent value="custos">
-              <Card className="border border-border/30 rounded-2xl">
+              <Card className="border rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-sm font-display">Evolução de Custos com Pessoal</CardTitle>
                 </CardHeader>
@@ -531,7 +531,7 @@ export default function DashboardExecutivoPage() {
                 />
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="border border-border/30 rounded-2xl">
+                <Card className="border rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Distribuição por Departamento</CardTitle>
                   </CardHeader>
@@ -557,7 +557,7 @@ export default function DashboardExecutivoPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border border-border/30 rounded-2xl">
+                <Card className="border rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
                   </CardHeader>
@@ -585,7 +585,7 @@ export default function DashboardExecutivoPage() {
             <TabsContent value="estrategia" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Personnel Cost Projection */}
-                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+                <Card className="border rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
                     <CardTitle className="text-sm font-display flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-primary" /> Projeção de Fluxo de Caixa (Pessoal)
@@ -637,7 +637,7 @@ export default function DashboardExecutivoPage() {
                 </Card>
 
                 {/* Budget vs Actual */}
-                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+                <Card className="border rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
                     <CardTitle className="text-sm font-display flex items-center gap-2">
                       <Landmark className="h-4 w-4 text-warning" /> Aderência Orçamentária por Depto.
@@ -781,7 +781,7 @@ export default function DashboardExecutivoPage() {
                 empresaId={empresaAtualId ?? undefined}
               />
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="lg:col-span-2 border border-border/30 rounded-2xl">
+                <Card className="lg:col-span-2 border rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display flex items-center gap-2">
                       <Clock className="h-4 w-4" /> Timeline de Auditoria (Real-time)
@@ -791,7 +791,7 @@ export default function DashboardExecutivoPage() {
                     <EventTimeline empresaId={empresaAtualId ?? undefined} />
                   </CardContent>
                 </Card>
-                <Card className="border border-border/30 rounded-2xl">
+                <Card className="border rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Ações Rápidas</CardTitle>
                   </CardHeader>

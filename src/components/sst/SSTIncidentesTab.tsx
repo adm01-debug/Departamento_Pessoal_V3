@@ -142,7 +142,7 @@ export function SSTIncidentesTab() {
         ].map(({ valor, rotulo, Icone, classeIcone, destaque }) => (
           <Card
             key={rotulo}
-            className={`rounded-2xl border-border/30 ${destaque ? 'bg-gradient-to-br from-card to-accent/5' : ''}`}
+            className={`rounded-2xl border-border ${destaque ? 'bg-gradient-to-br from-card to-accent/5' : ''}`}
           >
             <CardContent className="p-4 flex items-center gap-4">
               <div className={`p-3 rounded-xl ${classeIcone}`}>
@@ -157,7 +157,7 @@ export function SSTIncidentesTab() {
         ))}
       </div>
 
-      <Card className="rounded-2xl border-border/30 overflow-hidden">
+      <Card className="rounded-2xl overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
           <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
