@@ -13,7 +13,7 @@
  */
 import type { BancoTarefas } from './banco.ts';
 import type { ModoAssinatura } from './assinatura.ts';
-import { json, lerPostAssinado } from './http.ts';
+import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe } from './http.ts';
 import { lerEnvelope } from './eventos.ts';
 
 export function criarHandlerInbox(opts: {
@@ -22,7 +22,7 @@ export function criarHandlerInbox(opts: {
   modoAssinatura?: ModoAssinatura;
   banco: BancoTarefas;
   agoraMs?: () => number;
-  logErro?: (...args: unknown[]) => void;
+  logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
@@ -41,7 +41,7 @@ export function criarHandlerInbox(opts: {
       return json({ ok: true, ...resultado });
     } catch (erro) {
       // 500 = o remetente tenta de novo; a trava 1 garante que a nova tentativa não duplica.
-      (opts.logErro ?? console.error)('tarefas-inbox: falha ao processar', evento_id, erro);
+      registradorDe(opts.logErro)('tarefas-inbox: falha ao processar', tipo, evento_id, motivoDoErro(erro));
       return json({ erro: 'falha_ao_processar' }, 500);
     }
   };
