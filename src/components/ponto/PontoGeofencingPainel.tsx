@@ -196,7 +196,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
   /* ── Estados sem mapa ───────────────────────────────────────────────────── */
   if (carregando && !unidadeEfetiva) {
     return (
-      <Card className="rounded-2xl border border-border/40 shadow-xs">
+      <Card className="rounded-2xl border shadow-xs">
         <CardContent className="flex min-h-[200px] items-center justify-center gap-2 text-xs text-muted-foreground">
           <Crosshair className="h-4 w-4 animate-pulse" />
           Carregando dados de geolocalização…
@@ -207,7 +207,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
 
   if (!unidadeEfetiva) {
     return (
-      <Card className="rounded-2xl border border-border/40 shadow-xs">
+      <Card className="rounded-2xl border shadow-xs">
         <CardContent className="flex min-h-[200px] flex-col items-center justify-center gap-2 p-6 text-center">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-warning/10 text-warning">
             <ShieldQuestion className="h-5 w-5" />
@@ -284,8 +284,8 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
 
       {/* ── 2 · Mapa (64%) + cards de apoio (36%) ─────────────────────────── */}
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.78fr)_minmax(0,1fr)]">
-        <Card className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border/40 shadow-xs">
-          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2 space-y-0 border-b border-border/40 bg-muted/30 px-4 py-2.5">
+        <Card className="flex min-w-0 flex-col overflow-hidden rounded-2xl border shadow-xs">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2 space-y-0 border-b border-border bg-muted/30 px-4 py-2.5">
             <div className="min-w-0 flex-1 basis-[230px]">
               <CardTitle className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-display">
                 <MapIcon className="h-4 w-4 shrink-0 text-primary" />
@@ -322,7 +322,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
               <Select value={periodo} onValueChange={(valor) => setPeriodo(valor as PeriodoGeo)}>
                 <SelectTrigger
                   aria-label="Período dos registros"
-                  className="h-9 w-[184px] shrink-0 gap-2 whitespace-nowrap rounded-lg border-border/60 bg-background/70 px-3.5 text-[11px] font-medium"
+                  className="h-9 w-[184px] shrink-0 gap-2 whitespace-nowrap rounded-lg border-border bg-background/70 px-3.5 text-[11px] font-medium"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -344,14 +344,14 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                     value={intervalo.inicio}
                     onChange={(valor) => setPersonalizado({ inicio: valor, fim: intervalo.fim })}
                     placeholder="De"
-                    className="h-9 w-[124px] rounded-lg border-border/60 bg-background/70 px-3.5 text-[11px]"
+                    className="h-9 w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
                   />
                   <span className="text-[10px] text-muted-foreground">até</span>
                   <DatePicker
                     value={intervalo.fim}
                     onChange={(valor) => setPersonalizado({ inicio: intervalo.inicio, fim: valor })}
                     placeholder="Até"
-                    className="h-9 w-[124px] rounded-lg border-border/60 bg-background/70 px-3.5 text-[11px]"
+                    className="h-9 w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
                   />
                 </div>
               )}
@@ -361,7 +361,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-9 shrink-0 gap-2 rounded-lg border-border/60 bg-background/70 px-3.5 text-[11px] font-medium"
+                    className="h-9 shrink-0 gap-2 rounded-lg border-border bg-background/70 px-3.5 text-[11px] font-medium"
                   >
                     <Layers className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     Camadas
@@ -454,7 +454,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
 
         <div className="flex min-w-0 flex-col gap-3">
           {/* Conformidade Geográfica — barra horizontal com o success do tema */}
-          <Card className="overflow-hidden rounded-2xl border border-border/40 shadow-xs">
+          <Card className="overflow-hidden rounded-2xl border shadow-xs">
             <CardContent className="p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">

@@ -167,7 +167,7 @@ export function MFASetup() {
 
   if (isLoading) {
     return (
-      <Card className="border border-border/30 shadow-elevated rounded-2xl">
+      <Card className="border shadow-elevated rounded-2xl">
         <CardContent className="p-8 flex justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         </CardContent>
@@ -179,7 +179,7 @@ export function MFASetup() {
     <>
       <div className="space-y-6">
         {/* Status Card */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div
             className={`h-[2px] bg-gradient-to-r ${isEnabled ? 'from-success to-success/70' : 'from-warning to-destructive'}`}
           />
@@ -225,7 +225,7 @@ export function MFASetup() {
             </div>
 
             {isEnabled ? (
-              <div className="flex items-center justify-between p-4 rounded-xl border border-border/30">
+              <div className="flex items-center justify-between p-4 rounded-xl border border-border">
                 <div className="flex items-center gap-3">
                   <Key className="h-4 w-4 text-success" />
                   <div>
@@ -267,7 +267,7 @@ export function MFASetup() {
         </Card>
 
         {/* Security Tips */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-info to-info/70" />
           <CardHeader>
             <CardTitle className="font-display text-base">Dicas de Segurança</CardTitle>

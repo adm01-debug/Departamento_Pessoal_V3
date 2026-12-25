@@ -604,7 +604,7 @@ export function CommandPalette({
                   </div>
                 )}
                 {item.shortcut && (
-                  <kbd className="h-5 min-w-[20px] inline-flex items-center justify-center rounded border border-border/50 bg-muted px-1.5 text-[10px] font-mono text-muted-foreground">
+                  <kbd className="h-5 min-w-[20px] inline-flex items-center justify-center rounded border border-border bg-muted px-1.5 text-[10px] font-mono text-muted-foreground">
                     {item.shortcut}
                   </kbd>
                 )}
@@ -624,9 +624,9 @@ export function CommandPalette({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[560px] p-0 gap-0 glass border-border/50 overflow-hidden rounded-2xl">
+      <DialogContent className="sm:max-w-[560px] p-0 gap-0 glass border-border overflow-hidden rounded-2xl">
         {/* Search input */}
-        <div className="flex items-center gap-3 px-4 border-b border-border/30">
+        <div className="flex items-center gap-3 px-4 border-b border-border">
           <Search className="h-5 w-5 text-muted-foreground shrink-0" />
           <input
             ref={inputRef}
@@ -636,7 +636,7 @@ export function CommandPalette({
             placeholder="Buscar por nome, CPF, CNPJ, páginas..."
             className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground/50"
           />
-          <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border/50 bg-muted px-2 text-[11px] font-mono text-muted-foreground">
+          <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border bg-muted px-2 text-[11px] font-mono text-muted-foreground">
             ESC
           </kbd>
         </div>
@@ -695,13 +695,13 @@ export function CommandPalette({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-border/30 bg-muted/30">
+        <div className="flex items-center justify-between px-4 py-2.5 border-t border-border bg-muted/30">
           <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-body">
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-[10px]">↑↓</kbd> navegar
+              <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↑↓</kbd> navegar
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-[10px]">↵</kbd> selecionar
+              <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↵</kbd> selecionar
             </span>
           </div>
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">

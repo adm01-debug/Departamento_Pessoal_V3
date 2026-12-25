@@ -37,7 +37,7 @@ export function RelatoriosExportTab({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.06 }}
         >
-          <Card className="group border border-border/30 hover:border-border/60 shadow-elevated hover:shadow-glow transition-all duration-300 rounded-2xl overflow-hidden">
+          <Card className="group border hover: shadow-elevated hover:shadow-glow transition-all duration-300 rounded-2xl overflow-hidden">
             <div
               className={cn('h-[2px] bg-gradient-to-r opacity-60 group-hover:opacity-100 transition-opacity', gradient)}
             />
@@ -60,7 +60,7 @@ export function RelatoriosExportTab({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 rounded-xl border-border/50 hover:border-primary/30 hover:bg-primary/5 font-body"
+                  className="flex-1 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 font-body"
                   onClick={() => onExport(id)}
                   disabled={generating === id}
                 >
@@ -81,7 +81,7 @@ export function RelatoriosExportTab({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-xl border-border/50 hover:border-primary/30 hover:bg-primary/5 font-body"
+                    className="rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 font-body"
                     onClick={() => onEmailOpen(id)}
                     aria-label={`Enviar ${title} por e-mail`}
                   >

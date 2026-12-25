@@ -35,7 +35,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             disabled={isLoading}
             className={cn(
               buttonVariants({ variant: 'outline', size: 'sm' }),
-              'gap-2 rounded-xl border-border/50 hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-10 shadow-xs before:bg-primary hover:text-primary-foreground'
+              'gap-2 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-10 shadow-xs before:bg-primary hover:text-primary-foreground'
             )}
             icon={<RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />}
           >
@@ -56,7 +56,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
       <div className="flex flex-col sm:flex-row gap-3 items-center">
         <div
           aria-label="Competência exibida"
-          className="h-11 inline-flex items-center rounded-xl gap-2 px-4 whitespace-nowrap border bg-card/50 shadow-xs border-primary/20 text-primary font-bold text-sm"
+          className="inline-flex items-center rounded-xl gap-2 px-4 whitespace-nowrap border bg-card/50 shadow-xs border-primary/20 text-primary font-bold text-sm"
         >
           <Calendar className="h-4 w-4" />
           {format(new Date(), 'MM/yyyy')}

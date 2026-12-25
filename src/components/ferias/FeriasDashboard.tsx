@@ -48,7 +48,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <Calendar className="h-4 w-4 text-primary" /> Férias nos Últimos 6 Meses
@@ -87,7 +87,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
         </CardContent>
       </Card>
 
-      <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <AlertCircle className="h-4 w-4 text-primary" /> Distribuição por Status
@@ -110,7 +110,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
         </CardContent>
       </Card>
 
-      <Card className="border-border/40 shadow-xs rounded-2xl md:col-span-2">
+      <Card className="shadow-xs rounded-2xl md:col-span-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
           <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <User className="h-4 w-4 text-primary" /> Próximos Colaboradores em Gozo
@@ -119,14 +119,14 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {!proximos.length ? (
-              <p className="text-center py-12 text-muted-foreground font-body col-span-full border-2 border-dashed border-border/20 rounded-2xl">
+              <p className="text-center py-12 text-muted-foreground font-body col-span-full border-2 border-dashed border-border rounded-2xl">
                 Nenhuma férias aprovada para o futuro próximo.
               </p>
             ) : (
               proximos.map((f) => (
                 <div
                   key={f.id}
-                  className="flex items-center justify-between p-4 rounded-2xl border border-border/30 bg-background hover:border-primary/30 hover:shadow-md transition-all group"
+                  className="flex items-center justify-between p-4 rounded-2xl border border-border bg-background hover:border-primary/30 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-2xl bg-primary/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">

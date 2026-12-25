@@ -13,11 +13,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import {
-  getRegimeInfo,
-  type RegimeTributario,
-  type RegimeInfo,
-} from '@/constants/regimes';
+import { getRegimeInfo, type RegimeTributario, type RegimeInfo } from '@/constants/regimes';
 
 export interface EmpresaGrupo {
   id: string;
@@ -60,7 +56,7 @@ export function useGrupo(): UseGrupoReturn {
       const { data, error } = await supabase
         .from('empresas')
         .select(
-          'id, razao_social, nome_fantasia, cnpj, ativa, regime_tributario, aliquota_simples, fap, rat, terceiros, cor_identificacao, ordem_exibicao',
+          'id, razao_social, nome_fantasia, cnpj, ativa, regime_tributario, aliquota_simples, fap, rat, terceiros, cor_identificacao, ordem_exibicao'
         )
         .order('ordem_exibicao', { ascending: true, nullsFirst: false })
         .order('razao_social', { ascending: true });
