@@ -476,6 +476,8 @@ export function PontoClockRegister({
                   strokeWidth="8"
                   fill="transparent"
                   className="text-primary-glow/20"
+                  className="text-primary"
+                  opacity={0.2}
                 />
                 <circle
                   cx="128"
