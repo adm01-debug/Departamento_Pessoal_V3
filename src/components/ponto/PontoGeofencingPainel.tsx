@@ -344,14 +344,14 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                     value={intervalo.inicio}
                     onChange={(valor) => setPersonalizado({ inicio: valor, fim: intervalo.fim })}
                     placeholder="De"
-                    className="w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
+                    className="h-9 w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
                   />
                   <span className="text-[10px] text-muted-foreground">até</span>
                   <DatePicker
                     value={intervalo.fim}
                     onChange={(valor) => setPersonalizado({ inicio: intervalo.inicio, fim: valor })}
                     placeholder="Até"
-                    className="w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
+                    className="h-9 w-[124px] rounded-lg border-border bg-background/70 px-3.5 text-[11px]"
                   />
                 </div>
               )}
@@ -361,7 +361,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
                   <Button
                     variant="outline"
                     size="sm"
-                    className="shrink-0 gap-2 rounded-lg border-border bg-background/70 px-3.5 text-[11px] font-medium"
+                    className="h-9 shrink-0 gap-2 rounded-lg border-border bg-background/70 px-3.5 text-[11px] font-medium"
                   >
                     <Layers className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     Camadas
