@@ -87,7 +87,7 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
       const user = userEvent.setup();
       await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
       // O protocolo é renderizado truncado; a competência e o tipo identificam a linha.
-      await waitFor(() => expect(screen.getByText('2026-11')).toBeInTheDocument());
+      await waitFor(() => expect(screen.getByText('11/2026')).toBeInTheDocument());
       expect(screen.getByText('FGD-17637792')).toBeInTheDocument();
       // Etapa 089 do QA: `gerada` não é mais exibido como se a guia tivesse sido
       // transmitida — o rótulo diz que só foi calculada.
@@ -158,7 +158,7 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
       await user.keyboard('{Escape}');
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
       await user.click(screen.getAllByRole('combobox')[0]);
-      await user.click(await screen.findByText('11/2026'));
+      await user.click(await screen.findByRole('option', { name: '11/2026' }));
       await user.click(screen.getByRole('button', { name: /Registrar guia GFD/i }));
 
       await waitFor(() =>
