@@ -31,7 +31,7 @@ const CLASSE_BOTAO_BARRA =
  * "Exportar" — veste a MESMA pele do botão "+ Novo Ciclo" da própria tela
  * (`NovoCicloDialog`): fundo verde-lima fluorescente com o gradiente
  * `from-primary to-primary-glow`, texto/ícone no escuro de `--primary-foreground`
- * e `shadow-glow-sm`. Nenhuma cor é escolhida "à mão" — são os MESMOS tokens do
+ * e `shadow-glow`. Nenhuma cor é escolhida "à mão" — são os MESMOS tokens do
  * Design System, sem alterar o botão de origem. A borda visível (azul/ciano)
  * sai de cena: fica só uma `border border-transparent`, que não pinta nada e
  * preserva a largura exata que a borda de 1px ocupava. A geometria continua a
@@ -41,7 +41,7 @@ const CLASSE_BOTAO_BARRA =
  */
 const CLASSE_BOTAO_EXPORTAR =
   'h-9 shrink-0 gap-1.5 rounded-lg border border-transparent px-3 text-[13px] font-medium ' +
-  'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm';
+  'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow';
 
 interface AuditoriaFiltrosProps {
   indice?: number;

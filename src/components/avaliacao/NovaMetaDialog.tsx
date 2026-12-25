@@ -129,7 +129,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
       <DialogTrigger asChild>
         <Button
           size="sm"
-          className="gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
+          className="gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow"
         >
           <Plus className="h-4 w-4" /> Nova Meta
         </Button>
