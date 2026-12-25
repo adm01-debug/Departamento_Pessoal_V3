@@ -444,7 +444,7 @@ export default function AdminExtintoresPage() {
                 <k.icon className={`h-5 w-5 ${k.color}`} />
                 <span className="text-xs text-muted-foreground">{k.label}</span>
               </div>
-              <p className="text-2xl font-bold mt-1">{k.value}</p>
+              <p className="text-data mt-1">{k.value}</p>
             </CardContent>
           </Card>
         ))}

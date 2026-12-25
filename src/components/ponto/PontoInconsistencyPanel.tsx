@@ -242,7 +242,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-success-foreground">Tudo em conformidade!</p>
+                    <p className="text-sm font-bold text-foreground">Tudo em conformidade!</p>
                     <p className="text-[10px] text-muted-foreground">
                       {resolvedIds.length} inconsistência(s) tratada(s) ou ocultada(s) nesta tela.
                     </p>
@@ -262,14 +262,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
     <Card className="border-warning/30 bg-warning/5 shadow-xs mb-6 overflow-hidden">
       <div className="h-1 bg-gradient-to-r from-warning/40 via-warning to-warning/40" />
       <CardHeader className="py-3 px-4 flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="text-sm font-display flex items-center gap-2 text-warning-foreground">
-          <Zap className="h-4 w-4 fill-warning" />
+        <CardTitle className="text-sm font-display flex items-center gap-2 text-foreground">
+          <Zap className="h-4 w-4 fill-warning text-warning" />
           Insights de Inteligência: {inconsistencies.length} Conflitos Identificados
         </CardTitle>
-        <Badge
-          variant="outline"
-          className="text-[10px] bg-warning/20 border-warning/30 text-warning-foreground animate-pulse"
-        >
+        <Badge variant="outline" className="text-[10px] bg-warning/20 border-warning/30 text-foreground animate-pulse">
           Resolução Assistida Ativa
         </Badge>
       </CardHeader>
@@ -283,7 +280,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95, x: 20 }}
                 key={inc.id}
-                className="group relative bg-background/95 p-3 rounded-xl border border-border/60 shadow-xs hover:shadow-md transition-all duration-300"
+                className="group relative bg-background/95 p-3 rounded-xl border border-border shadow-xs hover:shadow-md transition-all duration-300"
               >
                 <div className="flex items-start gap-3 mb-3">
                   <div
@@ -315,12 +312,12 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
+                <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                   {podeTratar && inc.tipo === 'forgotten_out' && (
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg"
+                      className="text-[9px] px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -331,11 +328,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
+                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
-                      <CheckCircle className="h-3 w-3" /> Aprovar Exceção
+                      <CheckCircle className="h-3 w-3 text-warning" /> Aprovar Exceção
                     </Button>
                   )}
                   <div className="flex-1" />
@@ -344,7 +341,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     size="icon"
                     aria-label="Ocultar"
                     title="Ocultar desta lista (não grava nada)"
-                    className="h-7 w-7 rounded-lg hover:bg-muted"
+                    className="w-7 rounded-lg hover:bg-muted"
                     onClick={() => handleOcultar(inc.id)}
                   >
                     <EyeOff className="h-3 w-3" />
@@ -356,7 +353,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
           {inconsistencies.length > 6 && !showAll && (
             <motion.div
               layout
-              className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border/60 bg-muted/5"
+              className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-muted/5"
             >
               <p className="text-[11px] text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
@@ -364,7 +361,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <Button
                 variant="link"
                 size="sm"
-                className="h-6 text-[10px] p-0 hovre:no-underline"
+                className="text-[10px] p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa

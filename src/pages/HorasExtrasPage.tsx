@@ -151,15 +151,19 @@ export default function HorasExtrasPage() {
       <PageLayout className="flex w-full flex-col gap-[16px] space-y-0">
         <CabecalhoSolicitacoes onNova={() => setNovaAberta(true)} index={0} />
 
-        <HorasExtrasKpis
-          pendentes={pendentes.length}
-          horasPendentes={horasPendentes}
-          aprovadas={decisoes.aprovadas}
-          horasAprovadas={horasAprovadas}
-          total={doPeriodo.length}
-          decisoes={decisoes}
-          index={0}
-        />
+        {/* No celular os KPIs vêm DEPOIS das solicitações: o gestor abre a tela
+            para aprovar. A partir de 640 px a ordem volta ao padrão. */}
+        <div className="order-last sm:order-none">
+          <HorasExtrasKpis
+            pendentes={pendentes.length}
+            horasPendentes={horasPendentes}
+            aprovadas={decisoes.aprovadas}
+            horasAprovadas={horasAprovadas}
+            total={doPeriodo.length}
+            decisoes={decisoes}
+            index={0}
+          />
+        </div>
 
         <AprovacoesPendentes
           solicitacoes={pendentes}

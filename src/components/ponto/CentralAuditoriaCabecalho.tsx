@@ -90,7 +90,7 @@ export function CentralAuditoriaCabecalho({
   return (
     <header className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+        <span className="grid w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
           <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
         </span>
         <div className="min-w-0">
@@ -110,7 +110,7 @@ export function CentralAuditoriaCabecalho({
               <Select value={periodo} onValueChange={trocarPeriodo}>
                 <SelectTrigger
                   aria-label="Período da trilha de auditoria"
-                  className="h-9 w-full gap-2 rounded-lg border-border/60 bg-background/70 px-2.5 text-[11.5px] font-medium sm:w-[176px]"
+                  className="w-full gap-2 rounded-lg border-border bg-background/70 px-2.5 text-[11.5px] font-medium sm:w-[176px]"
                 >
                   {/* O `div` é necessário: o trigger aplica `[&>span]:line-clamp-1`
                       nos filhos diretos, e `line-clamp` grava `display:-webkit-box`
@@ -161,7 +161,7 @@ export function CentralAuditoriaCabecalho({
                 onChange={(de) => onPersonalizado({ ...personalizado, de })}
                 placeholder="dd/mm/aaaa"
                 aria-label="Data inicial da trilha"
-                className="h-8 w-full rounded-lg border-border/60 bg-background/70 text-[11.5px]"
+                className="h-8 w-full rounded-lg border-border bg-background/70 text-[11.5px]"
               />
             </div>
             <div className="space-y-1">
@@ -172,7 +172,7 @@ export function CentralAuditoriaCabecalho({
                 onChange={(ate) => onPersonalizado({ ...personalizado, ate })}
                 placeholder="dd/mm/aaaa"
                 aria-label="Data final da trilha"
-                className="h-8 w-full rounded-lg border-border/60 bg-background/70 text-[11.5px]"
+                className="h-8 w-full rounded-lg border-border bg-background/70 text-[11.5px]"
               />
             </div>
             <p className="text-[10px] leading-snug text-muted-foreground">
@@ -195,7 +195,7 @@ export function CentralAuditoriaCabecalho({
           variant="outline"
           size="sm"
           onClick={onExportar}
-          className="h-9 gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
+          className="gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Exportar Trilha

@@ -8,6 +8,7 @@ import { ChartColumn } from 'lucide-react';
 import { construirSerieMensal, type DesligamentoLike } from './desligamentosDerivacoes';
 import { entradaCard, EntradaPresenca } from './entradaCards';
 import { CLASSE_ENTRADA_TOOLTIP, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface TurnoverChartProps {
   desligamentos: DesligamentoLike[];
@@ -90,7 +91,7 @@ function TooltipEvolucao({
   const total = payload[0]?.payload?.total ?? 0;
   return (
     <div
-      className={`min-w-[176px] rounded-lg border border-border/60 bg-card p-2.5 shadow-elevated ${CLASSE_ENTRADA_TOOLTIP}`}
+      className={`min-w-[176px] rounded-lg border border-border bg-card p-2.5 shadow-elevated ${CLASSE_ENTRADA_TOOLTIP}`}
     >
       <p className="mb-1.5 font-display text-[11px] font-medium text-foreground">{label}</p>
       <div className="space-y-1">
@@ -107,7 +108,7 @@ function TooltipEvolucao({
           );
         })}
       </div>
-      <div className="mt-1.5 flex items-center justify-between border-t border-border/50 pt-1.5 text-[11px]">
+      <div className="mt-1.5 flex items-center justify-between border-t border-border pt-1.5 text-[11px]">
         <span className="font-medium text-muted-foreground">Total</span>
         <span className="font-display font-semibold tabular-nums text-foreground">{total}</span>
       </div>
@@ -348,10 +349,10 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
           // re-render/filtro, a entrada não reinicia o desenho.
           {...entradaCard(index)}
         >
-          <Card variant="flat" className="rounded-xl border-border/40">
+          <Card variant="flat" className="rounded-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-2 pt-3">
               <div className="flex items-center gap-2.5">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-info/10 text-info">
+                <div className="grid w-9 shrink-0 place-items-center rounded-lg bg-info/10 text-info">
                   <ChartColumn className="h-[18px] w-[18px]" />
                 </div>
                 <div className="min-w-0">
@@ -362,7 +363,7 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
                 </div>
               </div>
               <Select value={meses} onValueChange={setMeses}>
-                <SelectTrigger className="h-8 w-[168px] rounded-lg border-border/40 text-xs">
+                <SelectTrigger className="h-8 w-[168px] rounded-lg border-border text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -403,15 +404,9 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
                           tickLine={false}
                           axisLine={{ stroke: 'hsl(var(--border))', opacity: 0.4 }}
                           interval="preserveStartEnd"
-                          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                          tick={EIXO_GRAFICO}
                         />
-                        <YAxis
-                          allowDecimals={false}
-                          tickLine={false}
-                          axisLine={false}
-                          width={30}
-                          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                        />
+                        <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={30} tick={EIXO_GRAFICO} />
                         <TooltipGrafico
                           cursor={{ stroke: 'hsl(var(--border))', strokeOpacity: 0.5 }}
                           content={<TooltipEvolucao />}

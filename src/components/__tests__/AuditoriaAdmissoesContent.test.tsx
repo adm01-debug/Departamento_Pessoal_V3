@@ -388,7 +388,7 @@ describe('AuditoriaAdmissoesContent', () => {
     // Estado padrão: ação secundária neutra (fundo escuro, borda sutil, texto
     // discreto) e indisponível — nada a limpar.
     expect(limpar()).toBeDisabled();
-    expect(limpar().className).toContain('border-border/40');
+    expect(limpar().className).toContain('border-border');
     expect(limpar().className).toContain('text-muted-foreground');
     expect(limpar().className).not.toContain('bg-primary');
 
@@ -405,7 +405,7 @@ describe('AuditoriaAdmissoesContent', () => {
     fireEvent.click(limpar());
     expect(limpar()).toBeDisabled();
     expect(limpar().className).not.toContain('bg-primary');
-    expect(limpar().className).toContain('border-border/40');
+    expect(limpar().className).toContain('border-border');
   });
 
   it('o destaque de "Limpar filtros" também reage à busca e aos selects', () => {

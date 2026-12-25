@@ -36,7 +36,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
       index={index}
     >
       {!temDados ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-7 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-background/30 px-4 py-7 text-center">
           <Timer className="h-5 w-5 text-muted-foreground/40" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Sem tempo registrado</p>
           <p className="max-w-[210px] text-[10.5px] leading-snug text-muted-foreground">
@@ -52,7 +52,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
               return (
                 <div
                   key={tempo.id}
-                  className="flex min-h-[86px] min-w-0 flex-col items-center justify-center rounded-xl border border-border/40 bg-background/40 px-1.5 py-2 text-center"
+                  className="flex min-h-[86px] min-w-0 flex-col items-center justify-center rounded-xl border border-border bg-background/40 px-1.5 py-2 text-center"
                   title={`${tempo.label}: ${tempo.dias ?? '—'} dias (${tempo.amostra} ${tempo.amostra === 1 ? 'candidato' : 'candidatos'})`}
                 >
                   <span
@@ -76,7 +76,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
 
           {/* Extremos da base (não há recorte de período) — quem segura o funil. */}
           <div className="mt-2 grid grid-cols-2 gap-1.5">
-            <div className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2 py-1.5">
+            <div className="min-w-0 rounded-lg border border-border bg-background/40 px-2 py-1.5">
               <p className="text-[8.5px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Maior permanência
               </p>
@@ -84,7 +84,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
                 {maior?.label} · {maior?.dias}d
               </p>
             </div>
-            <div className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2 py-1.5">
+            <div className="min-w-0 rounded-lg border border-border bg-background/40 px-2 py-1.5">
               <p className="text-[8.5px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Menor permanência
               </p>

@@ -41,7 +41,7 @@ export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelinePro
   if (sorted.length === 0) return null;
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl mb-6">
+    <Card className="border shadow-elevated rounded-2xl mb-6">
       <CardHeader className="pb-3">
         <CardTitle className="text-base font-display flex items-center gap-2">
           <Clock className="h-4 w-4 text-muted-foreground" />

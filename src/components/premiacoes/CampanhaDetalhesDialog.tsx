@@ -46,7 +46,7 @@ function percentual(valor: number | null): string {
 /** Bloco rótulo/valor do resumo (ícone + título + conteúdo). */
 function Bloco({ icone: Icone, label, children }: { icone: typeof Target; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-border/40 bg-muted/10 p-2.5">
+    <div className="flex flex-col gap-1 rounded-lg border border-border bg-muted/10 p-2.5">
       <span className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
         <Icone className="h-3 w-3" /> {label}
       </span>
@@ -147,17 +147,17 @@ export function CampanhaDetalhesDialog({ linha, pagamentos, onClose, onVerPagame
 
           {/* Pagamentos já carregados pela página — somente leitura. */}
           <motion.div variants={cascadeItemVariants}>
-            <div className="overflow-hidden rounded-lg border border-border/40">
+            <div className="overflow-hidden rounded-lg border border-border">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-border/40 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
                     <th className="px-3 py-2 font-semibold">Colaborador</th>
                     <th className="px-3 py-2 font-semibold">Valor</th>
                     <th className="px-3 py-2 font-semibold">Estágio</th>
                     <th className="px-3 py-2 font-semibold">Conciliação</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/25">
+                <tbody className="divide-y divide-border">
                   {daCampanha.map((p) => (
                     <tr key={p.id}>
                       <td className="px-3 py-2">{p.colaborador?.nome_completo ?? '—'}</td>

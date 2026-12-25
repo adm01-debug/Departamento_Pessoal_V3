@@ -74,7 +74,7 @@ function SectionCard({
   badge?: string;
 }) {
   return (
-    <Card className="border-border/60">
+    <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
         <CardTitle className="flex items-center gap-2 text-base font-semibold">
           <Icon className="h-4 w-4 text-primary" />
@@ -201,7 +201,7 @@ export default function AdminOperacaoPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground uppercase">DLQ (fila morta)</p>
-                <p className="text-3xl font-bold mt-1">{totalDlq}</p>
+                <p className="text-data mt-1">{totalDlq}</p>
               </div>
               <ShieldAlert className={`h-8 w-8 ${totalDlq > 0 ? 'text-destructive' : 'text-muted-foreground'}`} />
             </div>
@@ -212,7 +212,7 @@ export default function AdminOperacaoPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground uppercase">Conflitos folha (7d)</p>
-                <p className="text-3xl font-bold mt-1">{totalConflitos}</p>
+                <p className="text-data mt-1">{totalConflitos}</p>
               </div>
               <GitBranch className={`h-8 w-8 ${totalConflitos > 5 ? 'text-yellow-500' : 'text-muted-foreground'}`} />
             </div>
@@ -223,7 +223,7 @@ export default function AdminOperacaoPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground uppercase">Endpoints com falha &gt; 5%</p>
-                <p className="text-3xl font-bold mt-1">{idemFailingHigh}</p>
+                <p className="text-data mt-1">{idemFailingHigh}</p>
               </div>
               <AlertTriangle
                 className={`h-8 w-8 ${idemFailingHigh > 0 ? 'text-destructive' : 'text-muted-foreground'}`}
@@ -250,7 +250,7 @@ export default function AdminOperacaoPage() {
             {dlq.data.map((r) => (
               <div
                 key={r.tipo_tarefa}
-                className="flex items-start justify-between gap-3 p-3 rounded-md border border-border/50"
+                className="flex items-start justify-between gap-3 p-3 rounded-md border border-border"
               >
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-medium">{r.tipo_tarefa}</p>
@@ -281,7 +281,7 @@ export default function AdminOperacaoPage() {
             {conflitos.data.map((r) => (
               <div
                 key={r.competencia}
-                className="flex items-center justify-between p-3 rounded-md border border-border/50"
+                className="flex items-center justify-between p-3 rounded-md border border-border"
               >
                 <div>
                   <p className="font-mono text-sm font-medium">{r.competencia}</p>
@@ -305,7 +305,7 @@ export default function AdminOperacaoPage() {
         ) : (
           <div className="space-y-2">
             {telemetry.data.map((r, i) => (
-              <div key={i} className="p-3 rounded-md border border-border/50">
+              <div key={i} className="p-3 rounded-md border border-border">
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <Badge variant="outline" className="font-mono text-xs">
                     {Number(r.mean_ms).toFixed(1)} ms média
@@ -334,10 +334,7 @@ export default function AdminOperacaoPage() {
         ) : (
           <div className="space-y-2">
             {idem.data.map((r) => (
-              <div
-                key={r.endpoint}
-                className="flex items-center justify-between p-3 rounded-md border border-border/50"
-              >
+              <div key={r.endpoint} className="flex items-center justify-between p-3 rounded-md border border-border">
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-medium truncate">{r.endpoint}</p>
                   <p className="text-xs text-muted-foreground">
@@ -366,7 +363,7 @@ export default function AdminOperacaoPage() {
               return (
                 <div
                   key={r.jobname}
-                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${failed ? 'border-destructive/50' : 'border-border/50'}`}
+                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${failed ? 'border-destructive/50' : 'border-border'}`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -418,7 +415,7 @@ export default function AdminOperacaoPage() {
               return (
                 <div
                   key={a.id}
-                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${isCritical ? 'border-destructive/50 bg-destructive/5' : 'border-border/50'}`}
+                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${isCritical ? 'border-destructive/50 bg-destructive/5' : 'border-border'}`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">

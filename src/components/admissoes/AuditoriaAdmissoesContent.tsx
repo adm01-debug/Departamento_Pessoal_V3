@@ -330,7 +330,7 @@ function DetalheEventoDialog({
 
                   {evento.evento_esocial && (
                     <motion.div variants={cascadeItemVariants}>
-                      <div className="mt-1 rounded-xl border border-border/40 bg-muted/30 p-3">
+                      <div className="mt-1 rounded-xl border border-border bg-muted/30 p-3">
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                           eSocial
                         </p>
@@ -347,7 +347,7 @@ function DetalheEventoDialog({
                   )}
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>
@@ -384,7 +384,7 @@ function BotaoAcao({
           aria-label={label}
           disabled={disabled}
           onClick={onClick}
-          className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+          className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
         >
           <Icon className="h-3.5 w-3.5" />
         </Button>
@@ -428,7 +428,7 @@ function BlocoEstado({
 }) {
   return (
     <motion.div custom={0} variants={cardVariants} initial="hidden" animate="visible">
-      <div className="rounded-2xl border border-border/40 bg-card p-10 text-center shadow-xs">
+      <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-xs">
         <span
           className={cn(
             'mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl',
@@ -560,7 +560,7 @@ export default function AuditoriaAdmissoesContent() {
             <KPICardSkeleton key={card.chave} index={indice} />
           ))}
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border/40 bg-card p-4 shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs">
           <TableSkeleton rows={6} columns={7} />
         </div>
       </div>
@@ -643,7 +643,7 @@ export default function AuditoriaAdmissoesContent() {
               tone={card.tom}
               vividRed
               description={card.descricao}
-              className="rounded-2xl border-border/40 shadow-elevated"
+              className="rounded-2xl border-border shadow-elevated"
             />
           ))}
         </div>
@@ -652,7 +652,7 @@ export default function AuditoriaAdmissoesContent() {
             expansível à esquerda, os quatro selects com largura controlada no
             meio e as ações de largura fixa no fim. Se a tela ficar menor que a
             soma dos mínimos, o container rola na horizontal — nada desce. */}
-        <div className="space-y-3 rounded-2xl border border-border/40 bg-card p-3 shadow-sm">
+        <div className="space-y-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
           <div className="overflow-x-auto">
             <div className="flex items-center gap-2.5">
               {/* Busca — cresce 3× mais que os selects e nunca abaixo de 180px.
@@ -672,7 +672,7 @@ export default function AuditoriaAdmissoesContent() {
                     onChange={(e) => atualizar('termo', e.target.value)}
                     placeholder="Buscar por candidato, ação, responsável ou protocolo..."
                     aria-label="Buscar na trilha de auditoria"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70 pl-9"
+                    className="w-full rounded-xl border-border bg-background/70 pl-9"
                   />
                 </div>
               </motion.div>
@@ -688,7 +688,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.status || VALOR_TODOS} onValueChange={atualizarDeSelect('status')}>
                   <SelectTrigger
                     aria-label="Filtrar por status"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
@@ -711,7 +711,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.etapa || VALOR_TODOS} onValueChange={atualizarDeSelect('etapa')}>
                   <SelectTrigger
                     aria-label="Filtrar por etapa"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Etapa" />
                   </SelectTrigger>
@@ -741,7 +741,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.responsavel || VALOR_TODOS} onValueChange={atualizarDeSelect('responsavel')}>
                   <SelectTrigger
                     aria-label="Filtrar por responsável"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Responsável" />
                   </SelectTrigger>
@@ -766,7 +766,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.periodo} onValueChange={(v) => atualizar('periodo', v as PeriodoAuditoria)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Período" />
                   </SelectTrigger>
@@ -795,7 +795,7 @@ export default function AuditoriaAdmissoesContent() {
                     size="sm"
                     aria-expanded={painelAberto}
                     onClick={() => setPainelAberto((aberto) => !aberto)}
-                    className="h-9 min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+                    className="min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
                     <ChevronDown className={cn('h-3 w-3 transition-transform', painelAberto && 'rotate-180')} />
@@ -823,7 +823,7 @@ export default function AuditoriaAdmissoesContent() {
                       // `border` nos DOIS estados: a caixa não muda de largura ao
                       // alternar (border-box) e a barra não sofre nenhum pulo.
                       'h-9 min-w-[146px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border px-3 text-xs',
-                      temFiltro ? 'cursor-pointer border-transparent' : 'border-border/40 text-muted-foreground'
+                      temFiltro ? 'cursor-pointer border-transparent' : 'border-border text-muted-foreground'
                     )}
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Limpar filtros
@@ -834,7 +834,7 @@ export default function AuditoriaAdmissoesContent() {
           </div>
           {/* Painel avançado — monta só quando "Mais filtros" está aberto */}
           {painelAberto && (
-            <div className="flex flex-wrap items-end gap-2 border-t border-border/40 pt-3">
+            <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
               <div className="flex w-[300px] flex-col gap-1">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Tipo de evento
@@ -842,7 +842,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.tipo || VALOR_TODOS} onValueChange={atualizarDeSelect('tipo')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de evento"
-                    className="h-9 rounded-xl border-border/40 bg-background/60"
+                    className="rounded-xl border-border bg-background/60"
                   >
                     <SelectValue placeholder="Todos os tipos" />
                   </SelectTrigger>
@@ -864,7 +864,7 @@ export default function AuditoriaAdmissoesContent() {
                   value={filtros.de}
                   onChange={(e) => atualizar('de', e.target.value)}
                   aria-label="Data inicial"
-                  className="h-9 w-[156px] rounded-xl border-border/40 bg-background/70"
+                  className="w-[156px] rounded-xl border-border bg-background/70"
                 />
               </div>
 
@@ -875,7 +875,7 @@ export default function AuditoriaAdmissoesContent() {
                   value={filtros.ate}
                   onChange={(e) => atualizar('ate', e.target.value)}
                   aria-label="Data final"
-                  className="h-9 w-[156px] rounded-xl border-border/40 bg-background/70"
+                  className="w-[156px] rounded-xl border-border bg-background/70"
                 />
               </div>
 
@@ -884,7 +884,7 @@ export default function AuditoriaAdmissoesContent() {
                 size="sm"
                 aria-pressed={filtros.somenteComProtocolo}
                 onClick={() => atualizar('somenteComProtocolo', !filtros.somenteComProtocolo)}
-                className="h-9 gap-1.5 rounded-xl px-3 text-xs"
+                className="gap-1.5 rounded-xl px-3 text-xs"
               >
                 <FileCheck2 className="h-3.5 w-3.5" /> Somente com recibo eSocial
               </Button>
@@ -932,11 +932,11 @@ export default function AuditoriaAdmissoesContent() {
 
         {/* 4. BLOCO PRINCIPAL */}
         <motion.div custom={0} variants={cardVariants} initial="hidden" animate="visible">
-          <div className="overflow-hidden rounded-2xl border border-border/40 bg-card shadow-xs">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
             {/* Cabeçalho do bloco — ícone + título + subtítulo + "Ordenar por" */}
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/40 bg-muted/20 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border bg-muted/20 p-4">
               <div className="flex min-w-0 items-start gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                <span className="grid w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                   <History className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
@@ -956,7 +956,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={ordem} onValueChange={(v) => setOrdem(v as OrdemAuditoria)}>
                   <SelectTrigger
                     aria-label="Ordenar a trilha de auditoria"
-                    className="h-9 w-[214px] rounded-xl border-border/40 bg-background/60 text-[12px]"
+                    className="w-[214px] rounded-xl border-border bg-background/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -975,7 +975,7 @@ export default function AuditoriaAdmissoesContent() {
             <div className="overflow-x-auto">
               <Table className="min-w-[1080px]">
                 <TableHeader>
-                  <TableRow className="border-border/40 hover:bg-transparent">
+                  <TableRow className="border-border hover:bg-transparent">
                     <TableHead className="w-[132px] pl-5 text-[10.5px] uppercase tracking-wider">Data/Hora</TableHead>
                     <TableHead className="min-w-[300px] text-[10.5px] uppercase tracking-wider">Evento</TableHead>
                     <TableHead className="w-[224px] text-[10.5px] uppercase tracking-wider">Candidato</TableHead>
@@ -1011,7 +1011,7 @@ export default function AuditoriaAdmissoesContent() {
                       <CascadeTableRow
                         key={evento.id}
                         index={index}
-                        className="border-border/30 transition-colors hover:bg-muted/40"
+                        className="border-border transition-colors hover:bg-muted/40"
                       >
                         {/* Data/Hora */}
                         <TableCell className="pl-5 align-top">
@@ -1053,7 +1053,7 @@ export default function AuditoriaAdmissoesContent() {
                         {/* Candidato — avatar + nome + cargo • departamento */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
-                            <AvatarIniciais nome={evento.candidato} className="mt-0.5 h-7 w-7" />
+                            <AvatarIniciais nome={evento.candidato} className="mt-0.5 w-7" />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.candidato || '—'}
@@ -1099,7 +1099,7 @@ export default function AuditoriaAdmissoesContent() {
                         {/* Responsável — avatar + nome + função */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
-                            <AvatarIniciais nome={evento.responsavel} className="mt-0.5 h-7 w-7" />
+                            <AvatarIniciais nome={evento.responsavel} className="mt-0.5 w-7" />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.responsavel || 'Não atribuído'}
@@ -1132,7 +1132,7 @@ export default function AuditoriaAdmissoesContent() {
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Mais ações"
-                                  className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                  className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
                                 >
                                   <MoreVertical className="h-3.5 w-3.5" />
                                 </Button>
@@ -1185,7 +1185,7 @@ export default function AuditoriaAdmissoesContent() {
 
             {/* Nenhum resultado para o filtro atual (a trilha existe) */}
             {lista.length === 0 && (
-              <div className="flex flex-col items-center gap-2 border-t border-border/40 px-4 py-12 text-center">
+              <div className="flex flex-col items-center gap-2 border-t border-border px-4 py-12 text-center">
                 <Inbox className="h-8 w-8 text-muted-foreground/40" />
                 <p className="text-[12.5px] font-medium text-foreground">Nenhum evento encontrado</p>
                 <p className="max-w-sm text-[11.5px] leading-snug text-muted-foreground">
@@ -1204,7 +1204,7 @@ export default function AuditoriaAdmissoesContent() {
             )}
 
             {/* Rodapé do bloco — contagem do recorte + atalho para os logs do sistema */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/40 bg-muted/20 px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/20 px-4 py-2.5">
               <p className="text-[11px] text-muted-foreground">
                 Exibindo <span className="font-medium tabular-nums text-foreground">{lista.length}</span> de{' '}
                 <span className="font-medium tabular-nums text-foreground">{resumo.total}</span> evento
@@ -1214,7 +1214,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

@@ -315,7 +315,7 @@ export function FilterChip({
                 // semântica do status NÃO desaparece — ela vai para o ÍCONE
                 // (ver o bloco do ícone abaixo), o que mantém o mapa de cores
                 // da faixa sem transformar os chips em pílulas translúcidas.
-                'border-border/60 bg-muted/25 text-muted-foreground hover:border-border/80 hover:bg-muted/40 hover:text-foreground'
+                'border-border bg-muted/25 text-muted-foreground hover:border-border hover:bg-muted/40 hover:text-foreground'
               : // INATIVO BRILHO = casulo COLORIDO da mesma família (borda 25%,
                 // tinta 10%, texto 90%): o repouso não pode virar cinza, senão a
                 // faixa perde o mapa de status e sobra um único chip colorido —
@@ -325,9 +325,9 @@ export function FilterChip({
               ? // INATIVO COMPACTO: casulo escuro próprio (`bg-muted/25` + borda
                 // visível) para a faixa ler como UMA barra de filtros, como na
                 // referência — e não como rótulos soltos sobre o fundo do card.
-                'border-border/60 bg-muted/25 text-muted-foreground hover:border-border/80 hover:bg-muted/40 hover:text-foreground'
+                'border-border bg-muted/25 text-muted-foreground hover:border-border hover:bg-muted/40 hover:text-foreground'
               : // INATIVO PADRÃO (Admissões/Onboarding): fundo do próprio card.
-                'border-border/40 bg-card text-muted-foreground hover:border-border/70 hover:bg-muted/50 hover:text-foreground',
+                'border-border bg-card text-muted-foreground hover:border-border hover:bg-muted/50 hover:text-foreground',
         className
       )}
     >
