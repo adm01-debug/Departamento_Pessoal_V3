@@ -601,7 +601,9 @@ export default function MovimentacoesPage() {
                         <TableCell className="py-2">{t.colaborador?.nome_completo || '—'}</TableCell>
                         <TableCell className="py-2">{t.departamento_anterior?.nome || '—'}</TableCell>
                         <TableCell className="py-2">{t.departamento_novo?.nome || '—'}</TableCell>
-                        <TableCell className="py-2 whitespace-nowrap tabular-nums">{formatDate(t.data_vigencia)}</TableCell>
+                        <TableCell className="py-2 whitespace-nowrap tabular-nums">
+                          {formatDate(t.data_vigencia)}
+                        </TableCell>
                         <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
                             <Button

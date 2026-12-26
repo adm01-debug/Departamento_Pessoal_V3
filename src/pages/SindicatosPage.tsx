@@ -194,7 +194,9 @@ export default function SindicatosPage() {
                     <TableCell className="font-medium">{s.nome}</TableCell>
                     <TableCell>{s.cnpj || '—'}</TableCell>
                     <TableCell>{s.email || s.telefone || '—'}</TableCell>
-                    <TableCell className="whitespace-nowrap tabular-nums">{s.data_base ? formatDate(s.data_base, s.data_base) : '—'}</TableCell>
+                    <TableCell className="whitespace-nowrap tabular-nums">
+                      {s.data_base ? formatDate(s.data_base, s.data_base) : '—'}
+                    </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         <Button

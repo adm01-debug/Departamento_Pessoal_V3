@@ -119,7 +119,8 @@ export function EstagiarioTab({ colaboradorId }: { colaboradorId: string }) {
             <div>
               <p className="text-xs text-muted-foreground">Período</p>
               <p className="font-medium">
-                {formatDate((data as EstagiarioData).data_inicio)} a {(data as EstagiarioData).data_fim ? formatDate((data as EstagiarioData).data_fim) : '...'}
+                {formatDate((data as EstagiarioData).data_inicio)} a{' '}
+                {(data as EstagiarioData).data_fim ? formatDate((data as EstagiarioData).data_fim) : '...'}
               </p>
             </div>
             <div>

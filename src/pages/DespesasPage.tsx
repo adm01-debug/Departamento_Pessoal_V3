@@ -390,7 +390,9 @@ export default function DespesasPage() {
                         {d.descricao}
                       </TableCell>
                       <TableCell className="font-medium whitespace-nowrap">{formatCurrency(Number(d.valor))}</TableCell>
-                      <TableCell className="text-xs whitespace-nowrap tabular-nums">{formatDate(d.data_despesa)}</TableCell>
+                      <TableCell className="text-xs whitespace-nowrap tabular-nums">
+                        {formatDate(d.data_despesa)}
+                      </TableCell>
                       <TableCell>
                         <StatusBadge
                           status={d.status ?? 'pendente'}

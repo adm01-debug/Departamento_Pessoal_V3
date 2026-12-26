@@ -35,7 +35,9 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
                   <TableCell>
                     {formatDate(p.data_inicio)} a {formatDate(p.data_fim)}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap tabular-nums">até {formatDate(p.data_limite_concessao)}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">
+                    até {formatDate(p.data_limite_concessao)}
+                  </TableCell>
                   <TableCell className="font-semibold">
                     {(p.dias_direito ?? 0) - (p.dias_descontados ?? 0)} dias
                   </TableCell>
