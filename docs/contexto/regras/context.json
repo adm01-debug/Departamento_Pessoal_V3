@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2fc9e8eb4038c8ba16b2773713d78cdab291dacf",
+  "sha": "510839b8e49c5f744389abb4d77143709d4f074c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 03:06 UTC",
+  "generated_at": "2026-12-26 07:12 UTC",
   "files_total": 5557,
   "code_files": 4810,
   "code_lines": 711530
@@ -418876,10 +418876,20 @@
   }
  },
  "git": {
-  "sha": "2fc9e8eb4038c8ba16b2773713d78cdab291dacf",
+  "sha": "510839b8e49c5f744389abb4d77143709d4f074c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "510839b",
+    "date": "2026-12-26",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1951)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "2fc9e8e",
     "date": "2026-12-25",
@@ -420298,17 +420308,6 @@
      "docs/auditoria-design/BRIEFING.md",
      "docs/auditoria-design/PADRAO-ALVO.md",
      "docs/auditoria-design/PLANO-150.md"
-    ]
-   },
-   {
-    "sha": "8060320",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)",
-    "files": [
-     "docs/resgate-bd-docker/39867f244a24.sql",
-     "docs/resgate-bd-docker/5f975ac4ba36.sql",
-     "docs/resgate-bd-docker/e5987e3c6f38.sql"
     ]
    }
   ],

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#1951)",
    "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)",
    "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)",
    "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)",
-   "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)",
-   "fix(banco): cron de ASO e de backup parado volta a rodar (#1892)"
+   "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
