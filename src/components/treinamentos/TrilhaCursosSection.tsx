@@ -47,6 +47,8 @@ export function TrilhaCursosSection({
 }) {
   const qc = useQueryClient();
   const [addOpen, setAddOpen] = useState(false);
+  /** Vínculo curso-trilha escolhido para remover; o diálogo só abre com clique explícito. */
+  const [vinculoParaRemover, setVinculoParaRemover] = useState<string | null>(null);
   const addCursoRef = useRef<HTMLButtonElement>(null);
   const [selCurso, setSelCurso] = useState('');
 

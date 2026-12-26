@@ -334,6 +334,31 @@ export function AdesoesBeneficioDialog({
           </div>
         )}
       </DialogContent>
+
+      <ConfirmDialog
+        abertoExterno={!!adesaoParaEncerrar}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setAdesaoParaEncerrar(null);
+        }}
+        titulo={`Encerrar a adesão de ${adesaoParaEncerrar?.colaborador?.nome_completo ?? adesaoParaEncerrar?.colaborador_id ?? ''}?`}
+        descricao={
+          adesaoParaEncerrar?.data_fim
+            ? `O histórico fica guardado, com ${formatData(adesaoParaEncerrar.data_fim)} como fim.`
+            : 'O histórico fica guardado, com a data de hoje como fim.'
+        }
+        textoConfirmar="Encerrar"
+        pendente={!!adesaoParaEncerrar && encerrar.isPending}
+        onConfirm={async () => {
+          if (!adesaoParaEncerrar) return;
+          try {
+            await encerrar.mutateAsync(adesaoParaEncerrar);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setAdesaoParaEncerrar(null);
+          }
+        }}
+      />
     </Dialog>
   );
 }

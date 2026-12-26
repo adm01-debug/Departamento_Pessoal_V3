@@ -61,6 +61,8 @@ interface ConsignadosPanelProps {
 export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps) {
   const qc = useQueryClient();
   const [aberto, setAberto] = useState(false);
+  /** Consignado escolhido para cancelar: o diálogo só abre com clique explícito. */
+  const [consignadoParaCancelar, setConsignadoParaCancelar] = useState<ConsignadoComColaborador | null>(null);
   const [form, setForm] = useState(formVazio);
 
   const consignados = useQuery({
@@ -425,6 +427,28 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
           </TableBody>
         </Table>
       )}
+
+      <ConfirmDialog
+        abertoExterno={!!consignadoParaCancelar}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setConsignadoParaCancelar(null);
+        }}
+        titulo={`Cancelar o consignado de ${consignadoParaCancelar?.colaborador_nome ?? ''}?`}
+        descricao="Não é possível reativar por esta tela."
+        textoConfirmar="Cancelar consignado"
+        textoCancelar="Voltar"
+        pendente={!!consignadoParaCancelar && mudarStatus.isPending}
+        onConfirm={async () => {
+          if (!consignadoParaCancelar) return;
+          try {
+            await mudarStatus.mutateAsync({ id: consignadoParaCancelar.id, status: 'cancelado' });
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setConsignadoParaCancelar(null);
+          }
+        }}
+      />
     </div>
   );
 }

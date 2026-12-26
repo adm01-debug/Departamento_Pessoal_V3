@@ -51,6 +51,8 @@ export default function SegurancaPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const { signOutOutrasSessoes } = useAuth();
   const [encerrandoOutras, setEncerrandoOutras] = useState(false);
+  /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */
+  const [ipParaDesbloquear, setIpParaDesbloquear] = useState<{ id: string; ip_address: string } | null>(null);
   // seguranca--0081: listar as sessões ativas do próprio usuário
   const { user } = useAuth();
   const { data: sessoesAtivas = [] } = useQuery({

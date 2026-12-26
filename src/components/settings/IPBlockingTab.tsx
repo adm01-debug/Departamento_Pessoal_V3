@@ -35,6 +35,8 @@ export function IPBlockingTab() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ ip_address: '', reason: '', permanent: true, hours: '24' });
+  /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */
+  const [ipParaDesbloquear, setIpParaDesbloquear] = useState<{ id: string; ip_address: string } | null>(null);
 
   const { data: blockedIps = [], isLoading } = useQuery({
     queryKey: ['blocked-ips'],
@@ -281,6 +283,28 @@ export function IPBlockingTab() {
           )}
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        abertoExterno={!!ipParaDesbloquear}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setIpParaDesbloquear(null);
+        }}
+        titulo={`Desbloquear o IP ${ipParaDesbloquear?.ip_address ?? ''}?`}
+        descricao="O endereço volta a poder acessar o sistema."
+        textoConfirmar="Desbloquear"
+        reversivel
+        pendente={!!ipParaDesbloquear && desbloquear.isPending}
+        onConfirm={async () => {
+          if (!ipParaDesbloquear) return;
+          try {
+            await desbloquear.mutateAsync(ipParaDesbloquear.id);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setIpParaDesbloquear(null);
+          }
+        }}
+      />
     </motion.div>
   );
 }
