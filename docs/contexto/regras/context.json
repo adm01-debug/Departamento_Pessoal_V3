@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3f335f4bb85b0590a6b86e66581d8f504f1c2b74",
+  "sha": "24051c876a8820227fcdfe4002d9fa615781532c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 16:17 UTC",
+  "generated_at": "2026-12-26 18:08 UTC",
   "files_total": 5571,
   "code_files": 4822,
   "code_lines": 713055
@@ -420896,10 +420896,19 @@
   }
  },
  "git": {
-  "sha": "3f335f4bb85b0590a6b86e66581d8f504f1c2b74",
+  "sha": "24051c876a8820227fcdfe4002d9fa615781532c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "24051c8",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
    {
     "sha": "3f335f4",
     "date": "2026-12-26",
@@ -422334,15 +422343,6 @@
      "src/pages/RecrutamentoPage.tsx",
      "src/pages/RelatoriosPage.tsx"
     ]
-   },
-   {
-    "sha": "75df8bd",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore: reúne a auditoria de design completa em um só documento (#1867)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA-COMPLETA.md"
-    ]
    }
   ],
   "hot_files": [
@@ -422383,6 +422383,10 @@
     4
    ],
    [
+    ".github/workflows/canonical-migrations.yml",
+    3
+   ],
+   [
     "src/components/colaborador-detalhes/BeneficiosTab.tsx",
     3
    ],
@@ -422420,10 +422424,6 @@
    ],
    [
     "src/pages/DashboardPage.tsx",
-    3
-   ],
-   [
-    "src/pages/ESocialPage.tsx",
     3
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f335f4bb85b0590a6b86e66581d8f504f1c2b74` (2026-12-26T15:15:36Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `24051c876a8820227fcdfe4002d9fa615781532c` (2026-12-26T17:53:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39273 nós · 87070 arestas · 3504 comunidades · grafo do commit `3f335f4b`
+- 39273 nós · 87070 arestas · 3504 comunidades · grafo do commit `24051c87`
 - comunidades maiores: lucide-react (651), useEmpresas (596), button.tsx (536), canonical_schema.sql (502), 20260831_corrected_public.sql (492), @tanstack/react-query (462), ref_node_fs (395), vitest (362), contract.ts (314), TreinamentosPage.tsx (275), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251), ColaboradorDetalhesPage.tsx (245)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), todayLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-26 `24051c8` fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)
 - 2026-12-26 `3f335f4` feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)
 - 2026-12-26 `0315f3b` chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)
 - 2026-12-26 `510839b` chore: atualiza o grafo do Graphify [auto] (#1951)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `c95db01` chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)
 - 2026-12-25 `f5fe582` chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)
 - 2026-12-25 `171b09e` fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)
-- 2026-12-25 `110b2a3` fix(design): bordas com uma unica opacidade (E083) (#1990)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

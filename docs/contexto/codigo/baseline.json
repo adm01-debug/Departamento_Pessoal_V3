@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f335f4bb85b0590a6b86e66581d8f504f1c2b74",
+  "commit": "24051c876a8820227fcdfe4002d9fa615781532c",
   "branch": "main",
-  "data_commit": "2026-12-26T15:15:36Z",
+  "data_commit": "2026-12-26T17:53:38Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "24051c8",
+    "data": "2026-12-26",
+    "assunto": "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)"
+   },
    {
     "sha": "3f335f4",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "8c0b85e",
     "data": "2026-12-24",
     "assunto": "fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)"
-   },
-   {
-    "sha": "a39081d",
-    "data": "2026-12-24",
-    "assunto": "fix(auth): trava de login por IP volta a contar (#1896)"
    }
   ],
   "arquivos_mudados_7d": 969,
