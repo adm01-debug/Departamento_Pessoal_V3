@@ -2,6 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { DollarSign, Gift } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { formatCompetencia } from '@/utils/format';
 
 interface PortalFinanceiroTabProps {
   holerites: { competencia: string; total_liquido: number | null; total_proventos: number | null }[];
@@ -28,7 +29,7 @@ export function PortalFinanceiroTab({ holerites, beneficios }: PortalFinanceiroT
                       <DollarSign className="h-4 w-4 text-primary-foreground" />
                     </div>
                     <div>
-                      <p className="font-display font-semibold text-sm">{h.competencia}</p>
+                      <p className="font-display font-semibold text-sm">{formatCompetencia(h.competencia)}</p>
                       <p className="text-xs text-muted-foreground font-body">
                         Bruto:{' '}
                         {(h.total_proventos || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
@@ -36,7 +37,7 @@ export function PortalFinanceiroTab({ holerites, beneficios }: PortalFinanceiroT
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-display font-bold text-success">
+                    <p className="font-display font-bold text-success tabular-nums">
                       {(h.total_liquido || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                     </p>
                     <p className="text-[10px] text-muted-foreground">Líquido</p>
