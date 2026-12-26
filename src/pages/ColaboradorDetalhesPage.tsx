@@ -99,7 +99,7 @@ export default function ColaboradorDetalhesPage() {
   const { exportarPDF } = usePDFExport();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { empresaAtual, isLoading: loadingEmpresas } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
   const [activeMainTab, setActiveMainTab] = useState('geral');
   const [activePessoalTab, setActivePessoalTab] = useState('identificacao');
   const [activeProfissionalTab, setActiveProfissionalTab] = useState('trabalho');

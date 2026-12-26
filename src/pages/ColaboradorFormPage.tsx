@@ -50,7 +50,7 @@ export default function ColaboradorFormPage() {
   // QA 169: inativo não aparece em cadastro novo.
   const { departamentos } = useDepartamentos({ pageSize: 100, apenasAtivos: true });
   const { cargos } = useCargos({ pageSize: 100 });
-  const { empresaAtual, isLoading: loadingEmpresas } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
 
   const {
     data: colaborador,

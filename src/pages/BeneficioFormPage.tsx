@@ -32,7 +32,7 @@ export default function BeneficioFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = !!id;
   const qc = useQueryClient();
-  const { empresaAtual, isLoading: loadingEmpresas } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
   const { criarBeneficio, atualizarBeneficio, tiposBeneficio } = useBeneficios();
 
   const {
