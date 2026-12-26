@@ -37,6 +37,7 @@ import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
