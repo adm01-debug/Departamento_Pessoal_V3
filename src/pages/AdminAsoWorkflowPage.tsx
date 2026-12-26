@@ -18,6 +18,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { PageLayout } from '@/components/layout';
 
 type StatusAso = 'rascunho' | 'emitido_clinica' | 'recebido_rh' | 'validado' | 'arquivado' | 'cancelado';
 
@@ -161,16 +162,11 @@ export default function AdminAsoWorkflowPage() {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <header className="flex items-start justify-between">
-        <div>
-          <h1 className="text-data tracking-tight">ASO Digital</h1>
-          <p className="text-muted-foreground mt-1">
-            Workflow entre clínica parceira e RH — recebimento, validação e arquivamento
-          </p>
-        </div>
-      </header>
-
+    <PageLayout
+      title="ASO Digital"
+      description="Workflow entre clínica parceira e RH — recebimento, validação e arquivamento"
+      backTo={false}
+    >
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
@@ -398,6 +394,6 @@ export default function AdminAsoWorkflowPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </PageLayout>
   );
 }
