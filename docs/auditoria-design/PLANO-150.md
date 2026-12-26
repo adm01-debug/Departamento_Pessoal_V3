@@ -509,7 +509,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'max-w-\[220px\]|size="sm"' src/pages/DespesasPage.tsx` retorna 0 linhas (hoje 7). Em 1366x768 o contêiner da tabela tem scrollWidth igual a clientWidth, inclusive na linha pendente, que tem 4 botões. Cada despesa ocupa uma linha de texto e pelo menos 6 aparecem sem rolar. Em 375 só a tabela rola, dentro do card. `npx vitest run src/pages/__tests__/DespesasEnviarFolha.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E026 — Fazer os totais de FGTS e INSS caberem no cartão
 
