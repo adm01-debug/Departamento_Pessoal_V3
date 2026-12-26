@@ -1807,7 +1807,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -l 'motivoDesabilitado' src/pages/HoleritesPage.tsx src/components/folha/DistribuirHoleritesButton.tsx | wc -l = 2 (hoje 0). Os testes estado-erro-telas-rh e DistribuirHoleritesButton passam. Com a consulta de holerites bloqueada, em 1366x768 e 375 os 3 indicadores mostram '—', nenhum 'R$ 0,00' aparece neles e 'Distribuir em massa' fica desligado. Em 1366, parar o mouse sobre o botão mostra o motivo. Ao tentar de novo com sucesso, valores e botão voltam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E089
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E113 — Trocar o 'Pronto para Envio' fixo por uma situação verdadeira
 
@@ -1821,7 +1821,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'Pronto para Envio|Status SPED' src/pages/ContabilidadePage.tsx = 0 (hoje 2). Em 1366x768 e 375: empresa sem lançamentos mostra 'Sem lançamentos'; com 12 mostra '12 lançamentos para exportar'; com a consulta bloqueada mostra '—'. O texto cabe no cartão sem corte.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E044, E108
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E114 — Mostrar um único aviso, com botão, em Indicadores e Passivo sem dados
 
