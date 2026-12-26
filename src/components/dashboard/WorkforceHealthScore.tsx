@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { Shield, ChevronRight } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 
@@ -129,7 +129,7 @@ export function WorkforceHealthScore({
 
   // Arc drawing — anel compacto num tamanho confortável de leitura, não mais
   // o mínimo forçado pela antiga altura travada à viewport.
-  const size = isCompact ? 140 : 160;
+  const size = isCompact ? 140 : 120;
   const strokeWidth = isCompact ? 11 : 12;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -205,6 +205,7 @@ export function WorkforceHealthScore({
           Resumo automatizado da conformidade do RH. Considera turnover, absenteísmo e integridade de dados.
         </p>
 
+
         {/* Metric breakdown — coluna única no modo compacto: a grade de 2
             colunas dividia a largura já estreita da coluna de detalhes
             pela metade, cortando rótulos como "Absenteísmo" em "A...". */}
@@ -212,6 +213,7 @@ export function WorkforceHealthScore({
 
 
         <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
+
           {metrics.map((m, i) => (
             <motion.button
               key={m.label}
@@ -219,7 +221,8 @@ export function WorkforceHealthScore({
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.8 + i * 0.1 }}
               onClick={() => navigate(m.route)}
-              className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-accent/50 transition-colors text-left group"
+              title={m.label}
+              className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-accent/50 transition-colors text-left group"
             >
               <span className={cn('text-[10px] font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
                 {m.label === 'Cadastros'
@@ -233,7 +236,6 @@ export function WorkforceHealthScore({
                       : `${m.value.toFixed(1)}%`}
               </span>
               <span className="text-caption text-muted-foreground font-body flex-1 truncate">{m.label}</span>
-              <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.button>
           ))}
         </div>
