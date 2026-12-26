@@ -44,7 +44,6 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
       (log.user_email || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden mt-6">
       <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />

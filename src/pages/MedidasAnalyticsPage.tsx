@@ -34,7 +34,6 @@ const TOOLTIP_STYLE = {
   borderRadius: '12px',
 };
 
-
 /** Rótulo do tipo de medida — mesmo vocabulário do módulo de medidas. */
 function rotuloTipo(tipo: string): string {
   return tipoLabels[tipo] ?? tipo;
@@ -156,7 +155,6 @@ export default function MedidasAnalyticsPage() {
       alerta: false,
     },
   ];
-
 
   const semDados = !isLoading && !isError && !periodoInvalido && (resumo?.total_medidas ?? 0) === 0;
 

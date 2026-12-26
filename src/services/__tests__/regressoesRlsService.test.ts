@@ -3,7 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   LIMITE_REGRESSOES,
   chaveRegressao,
-  gerarCsvRegressoes,
   listarRegressoesRls,
   montarPanorama,
   type RegressaoRls,
@@ -100,5 +99,4 @@ describe('regressoesRlsService', () => {
     expect(chaveRegressao(base)).toBe('paises|paises_read|SELECT|USING (true) - unrestricted');
     expect(chaveRegressao({ ...base, cmd: null })).toBe('paises|paises_read||USING (true) - unrestricted');
   });
-
 });

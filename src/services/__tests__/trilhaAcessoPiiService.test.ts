@@ -4,7 +4,6 @@ import {
   listarAcessosPii,
   listarOperadores,
   listarSuspeitosPii,
-  trilhaParaCsv,
   LIMITE_TRILHA,
 } from '../lgpd/trilhaAcessoPiiService';
 
@@ -142,5 +141,4 @@ describe('trilhaAcessoPiiService', () => {
     expect(acaoEhSaidaDeDados('select')).toBe(false);
     expect(acaoEhSaidaDeDados(null)).toBe(false);
   });
-
 });

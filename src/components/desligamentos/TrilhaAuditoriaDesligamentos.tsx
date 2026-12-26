@@ -384,8 +384,6 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     setAte('');
   };
 
-
-
   /* ─── Sem empresa: a trilha é sempre de um escopo ───────────────────────── */
   if (!empresaId) {
     return (
@@ -508,7 +506,6 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                     className="w-full rounded-xl border-border bg-background/70 pl-8 text-xs"
                   />
                 </div>
-
               </div>
             </div>
           </div>
@@ -1111,7 +1108,7 @@ interface DetalheTrilhaProps {
  * ("Antes" × "Depois") e o payload bruto como evidência. Na timeline ele não
  * aparece — lá o que vale é o resumo legível.
  */
-function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, }: DetalheTrilhaProps) {
+function DetalheEventoTrilha({ evento, nomePorId, onOpenChange }: DetalheTrilhaProps) {
   const itens: React.ReactNode[] = [];
 
   if (evento) {

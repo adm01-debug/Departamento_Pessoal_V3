@@ -75,7 +75,6 @@ vi.mock('@/services/auditoriaService', () => ({
   auditoriaService: { listarTrilha: vi.fn(async () => MOCK_LOGS) },
 }));
 
-
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 
 /** Três eventos do MESMO dia — um por caso de selo: Sistema, Concluído e nenhum. */

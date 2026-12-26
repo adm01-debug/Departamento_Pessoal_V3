@@ -31,7 +31,8 @@ const SAIDAS_PERMITIDAS: Record<string, string> = {
   'utils/importacao/excelDownload.ts': 'planilha-modelo vazia da importação, sem dado',
 };
 
-const GERA_ARQUIVO = /createObjectURL\(|\.download\s*=[^=]|setAttribute\('download'|\.save\(\s*[`'"]|\)\.save\(|window\.print\(/;
+const GERA_ARQUIVO =
+  /createObjectURL\(|\.download\s*=[^=]|setAttribute\('download'|\.save\(\s*[`'"]|\)\.save\(|window\.print\(/;
 const RAIZ = join(__dirname, '..', '..');
 
 function arquivos(pasta: string): string[] {

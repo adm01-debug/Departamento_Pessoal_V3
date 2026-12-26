@@ -8,8 +8,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { usePcsEquidade } from '@/hooks/usePcs';
 import { PCS_SITUACAO_LABEL, type PcsSituacao } from '@/types/pcs';
 
-
-
 const brl = (v: number) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 const SITUACAO_CLASS: Record<PcsSituacao, string> = {
@@ -28,7 +26,6 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
   const [encargos, setEncargos] = useState('68');
   const encargosPct = Number.isFinite(Number(encargos)) ? Number(encargos) : 0;
   const { linhas, impacto, isLoading } = usePcsEquidade(planoId, encargosPct);
-
 
   if (!planoId)
     return <p className="p-6 text-sm text-muted-foreground">Selecione um plano para simular o enquadramento.</p>;

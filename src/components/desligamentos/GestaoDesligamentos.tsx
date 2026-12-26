@@ -311,7 +311,6 @@ function TabelaDesligamentos({
   hojeMs: number;
   chaveCascata: string;
 } & AcoesLinha) {
-
   return (
     <div className="overflow-x-auto">
       <Table>
@@ -593,8 +592,6 @@ export function GestaoDesligamentos({
    * filtrada normalmente — só a cascata não reinicia).
    */
   const chaveCascata = `${paginaAtual}|${ordenacao}|${etapa}|${status}|${tipo}|${departamento}|${periodo}`;
-
-
 
   const limparFiltros = () => {
     setBusca('');

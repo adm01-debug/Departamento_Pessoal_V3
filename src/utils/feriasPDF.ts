@@ -1,8 +1,7 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import type { Empresa, Ferias } from '@/types/entities';
+import type { Ferias } from '@/types/entities';
 import { dataLocal } from '@/utils/dateLocal';
 
 interface JsPdfWithAutoTable extends jsPDF {

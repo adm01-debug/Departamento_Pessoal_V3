@@ -7,11 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import {
-  chaveRegressao,
-  listarRegressoesRls,
-  montarPanorama,
-} from '@/services/seguranca/regressoesRlsService';
+import { chaveRegressao, listarRegressoesRls, montarPanorama } from '@/services/seguranca/regressoesRlsService';
 import { formatDateTime } from '@/utils/format';
 
 const ROTULO_MOTIVO: Record<string, string> = {
@@ -22,7 +18,6 @@ const ROTULO_MOTIVO: Record<string, string> = {
 function rotuloMotivo(motivo: string): string {
   return ROTULO_MOTIVO[motivo] ?? motivo;
 }
-
 
 export function RegressoesRlsPanel() {
   const [filtro, setFiltro] = useState('');

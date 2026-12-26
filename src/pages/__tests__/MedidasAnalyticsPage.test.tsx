@@ -169,8 +169,6 @@ describe('MedidasAnalyticsPage', () => {
     expect(chainMedidas.select.mock.calls[0][0] as string).not.toContain('nome_completo');
   });
 
-
-
   it('avisa quando a função do banco recusa o papel, mantendo a apuração das aplicadas', async () => {
     rpcMock.mockResolvedValue({ data: null, error: new Error('forbidden') });
     renderPage();

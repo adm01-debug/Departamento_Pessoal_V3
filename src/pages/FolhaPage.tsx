@@ -9,15 +9,7 @@ import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import {
-  Eye,
-  FileText,
-  DollarSign,
-  TrendingUp,
-  TrendingDown,
-  Banknote,
-  ClipboardList,
-} from 'lucide-react';
+import { Eye, FileText, DollarSign, TrendingUp, TrendingDown, Banknote, ClipboardList } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { FolhaAuditoriaTable } from '@/components/folha/FolhaAuditoriaTable';
 import { CalculoFolhaWizard } from '@/components/folha/CalculoFolhaWizard';

@@ -25,7 +25,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-
 vi.mock('@/components/ui/spinner', () => ({
   Spinner: ({ size }: { size?: string }) => <div data-testid="spinner" data-size={size} />,
 }));
@@ -66,7 +65,6 @@ describe('GlobalAuditLogTab', () => {
     render(<GlobalAuditLogTab />);
     expect(screen.getByText(/Central de Auditoria/)).toBeInTheDocument();
   });
-
 
   it('renders search input', () => {
     vi.mocked(useQuery).mockReturnValue({ data: [], isLoading: false } as never);

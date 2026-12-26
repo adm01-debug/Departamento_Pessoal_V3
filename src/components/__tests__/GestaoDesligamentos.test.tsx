@@ -233,7 +233,6 @@ describe('GestaoDesligamentos — paginação, ordenação e etapa', () => {
     expect(screen.queryByText('Bruno Lima')).toBeNull();
   });
 
-
   it('a busca filtra por nome, cargo, departamento e motivo', () => {
     montar();
 
@@ -242,8 +241,6 @@ describe('GestaoDesligamentos — paginação, ordenação e etapa', () => {
     expect(screen.getByText('Gisele Alves')).toBeInTheDocument();
     expect(screen.queryByText('Zelia Souza')).toBeNull();
   });
-
-
 
   it('mantém a coluna Motivo que a tabela anterior já mostrava', () => {
     montar();

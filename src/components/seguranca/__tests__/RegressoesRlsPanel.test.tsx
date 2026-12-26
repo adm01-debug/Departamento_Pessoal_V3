@@ -110,5 +110,4 @@ describe('RegressoesRlsPanel', () => {
 
     expect(await screen.findByTestId('regressoes-rls-vazio')).toBeInTheDocument();
   });
-
 });

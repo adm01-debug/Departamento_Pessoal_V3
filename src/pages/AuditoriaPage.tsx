@@ -112,9 +112,7 @@ export default function AuditoriaPage() {
         description="Log de auditoria do sistema"
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-info"
-        actions={
-          null
-        }
+        actions={null}
       >
         <div className="flex flex-col md:flex-row gap-4 mb-6">
           <div className="flex-1">

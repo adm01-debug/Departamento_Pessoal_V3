@@ -114,16 +114,3 @@ describe('feriasPDF.gerarRecibo', () => {
 });
 
 // ─── gerarRelatorioKPIs (onda 12) ─────────────────────────────────────────────
-
-import type { FeriasKpiStats } from '../feriasPDF';
-
-const KPI: FeriasKpiStats = {
-  total: 12,
-  pendentes: 3,
-  aprovadas: 5,
-  emGozo: 2,
-  abonoPecuniario: 1,
-  vencidas: 1,
-  periodoLabel: '2026',
-};
-

@@ -8,7 +8,7 @@
  * de filtros, parecer de integridade e o "exportar".
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { addDaysLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { digestDaBatida, normalizarEventos, type LinhaAuditoriaCrua } from '../ponto/centralAuditoria';
 
@@ -26,7 +26,6 @@ vi.mock('sonner', () => ({
 vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'emp-001' } }),
 }));
-
 
 /** O mock de demonstração é usado como FONTE das linhas do cenário. */
 vi.mock('@/mocks/pontoAuditoriaMock', () => ({
@@ -348,8 +347,7 @@ describe('AuditoriaPonto — filtros', () => {
   });
 });
 
-describe('AuditoriaPonto — exportação', () => {
-});
+describe('AuditoriaPonto — exportação', () => {});
 
 describe('AuditoriaPonto — diagramação em duas colunas', () => {
   /**

@@ -68,7 +68,6 @@ export default function AdminTelemetriaPage() {
     staleTime: 10000,
   });
 
-
   const handleCleanup = async () => {
     const threshold = new Date(Date.now() - 604800000).toISOString();
     try {
@@ -86,8 +85,6 @@ export default function AdminTelemetriaPage() {
       toast.error(`Erro ao limpar dados antigos: ${motivo}`);
     }
   };
-
-
 
   // Stats
   const verySlow = rows.filter((r) => r.severity === 'very_slow').length;

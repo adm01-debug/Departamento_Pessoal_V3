@@ -39,7 +39,6 @@ function diaIso(dias: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-
 /**
  * TRILHA DE ACESSO A PII (LGPD art. 37).
  *
@@ -109,7 +108,6 @@ export function TrilhaAcessoPiiTab() {
   if (!empresaId) {
     return <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>;
   }
-
 
   return (
     <div className="space-y-4">

@@ -26,8 +26,6 @@ import { useEffect, useState } from 'react';
 import {
   Braces,
   CalendarClock,
-  Check,
-  Copy,
   FileText,
   Fingerprint,
   ShieldAlert,
@@ -37,7 +35,6 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -187,16 +184,6 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
   const IconeEvidencia = cartao.icone;
   const json = jsonDoEvento(evento);
   const { data, hora } = dataHoraDoEvento(evento.criadoEm);
-
-  const copiar = async () => {
-    try {
-      await navigator.clipboard.writeText(json);
-      setCopiado(true);
-      toast.success('Dados do evento copiados.');
-    } catch {
-      toast.error('O navegador bloqueou a cópia. Selecione o texto manualmente.');
-    }
-  };
 
   return (
     <Card className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border">

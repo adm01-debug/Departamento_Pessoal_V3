@@ -45,7 +45,6 @@ import {
   Simulador13Dialog,
   SimuladorWhatIf,
   CNABDialog,
-  RelatorioContabilDialog,
   RubricasDialog,
   CalculoFolhaWizard,
   PagamentoBancarioWizard,

@@ -194,7 +194,6 @@ export function AnalyticsRecrutamento({
   // relógio do navegador, e o selo afirmaria uma base que não foi lida.
   const temBase = candidaturas.length + vagas.length + candidatos.length > 0;
 
-
   return (
     <div data-analytics-recrutamento className="space-y-3.5 sm:space-y-4">
       {/* Cabeçalho da aba — contexto + data de referência da base + barra de

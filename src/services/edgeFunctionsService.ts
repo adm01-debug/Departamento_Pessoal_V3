@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import { resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
+import { genericBreaker } from '@/lib/circuitBreaker';
 import { retryWithIdempotency } from '@/lib/retry';
 import { CSRF_HEADER_NAME, getCsrfToken } from '@/lib/csrf';
 import { loggerService } from '@/services/loggerService';

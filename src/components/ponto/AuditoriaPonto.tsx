@@ -296,7 +296,6 @@ export function AuditoriaPonto() {
     });
   };
 
-
   return (
     <EntradaPresenca>
       <div className="space-y-3">

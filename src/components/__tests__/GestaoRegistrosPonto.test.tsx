@@ -71,7 +71,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-
 vi.mock('@/services/batidasPontoService', () => ({
   batidasPontoService: { list: vi.fn() },
 }));
@@ -153,7 +152,6 @@ describe('GestaoRegistrosPonto', () => {
     render(<GestaoRegistrosPonto />);
     expect(screen.getByPlaceholderText(/Buscar/i)).toBeInTheDocument();
   });
-
 
   it('renders colaborador name in table when data loaded', () => {
     vi.mocked(useQuery).mockReturnValue({ data: MOCK_REGISTROS, isLoading: false } as never);

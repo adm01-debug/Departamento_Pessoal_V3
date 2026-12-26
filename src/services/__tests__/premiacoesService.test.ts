@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Mock } from 'vitest';
 import { deepChain } from '@/test/deepChain';
-import { premiacoesService, PERIODO_SEM_DATA } from '../premiacoesService';
+import { premiacoesService } from '../premiacoesService';
 import { makeChain } from '@/test/chain';
 import type { CenarioROIInput } from '../premiacoesService';
 

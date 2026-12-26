@@ -12,17 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { contratoTemplateService, type ContratoGerado } from '@/services/contratoTemplateService';
 import { toast } from 'sonner';
-import {
-  Copy,
-  Download,
-  ExternalLink,
-  FileText,
-  ShieldCheck,
-  Search,
-  RefreshCw,
-  Send,
-  History,
-} from 'lucide-react';
+import { Copy, Download, ExternalLink, FileText, ShieldCheck, Search, RefreshCw, Send, History } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
@@ -205,7 +195,6 @@ export default function ContratosGeradosPage() {
       toast.error('Falha ao gerar link de assinatura');
     }
   };
-
 
   return (
     <div className="p-6 space-y-6">

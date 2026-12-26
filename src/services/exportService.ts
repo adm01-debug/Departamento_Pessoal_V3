@@ -1,9 +1,7 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { loggerService } from './loggerService';
-import { toError } from '@/utils/toError';
 import { dataLocal } from '@/utils/dateLocal';
 
 /**

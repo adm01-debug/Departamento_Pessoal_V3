@@ -48,14 +48,7 @@ const AUDITORIA: AuditoriaHub[] = [
 ];
 
 function renderTab(over: Partial<ComponentProps<typeof AuditoriaTab>> = {}) {
-  return render(
-    <AuditoriaTab
-      auditoria={AUDITORIA}
-      pagamentos={[PAGAMENTO]}
-      campanhas={[CAMPANHA]}
-      {...over}
-    />
-  );
+  return render(<AuditoriaTab auditoria={AUDITORIA} pagamentos={[PAGAMENTO]} campanhas={[CAMPANHA]} {...over} />);
 }
 
 beforeEach(() => vi.clearAllMocks());
@@ -143,13 +136,7 @@ describe('AuditoriaTab — timeline funcional', () => {
         created_at: AGORA,
       },
     ];
-    render(
-      <AuditoriaTab
-        auditoria={eventosCategorias}
-        pagamentos={[PAGAMENTO, pagamentoOk]}
-        campanhas={[CAMPANHA]}
-      />
-    );
+    render(<AuditoriaTab auditoria={eventosCategorias} pagamentos={[PAGAMENTO, pagamentoOk]} campanhas={[CAMPANHA]} />);
     const categorias = [
       [/Todas\s*5/, 'bg-primary'],
       [/Campanhas\s*1/, 'bg-[hsl(var(--chart-4))]'],
@@ -209,15 +196,7 @@ describe('AuditoriaTab — timeline funcional', () => {
     const onTentarNovamente = vi.fn();
     const { rerender } = renderTab({ carregando: true });
     expect(screen.getByLabelText('Carregando auditoria')).toBeInTheDocument();
-    rerender(
-      <AuditoriaTab
-        auditoria={[]}
-        pagamentos={[]}
-        campanhas={[]}
-        erro
-        onTentarNovamente={onTentarNovamente}
-      />
-    );
+    rerender(<AuditoriaTab auditoria={[]} pagamentos={[]} campanhas={[]} erro onTentarNovamente={onTentarNovamente} />);
     expect(screen.getByText('Não foi possível carregar a trilha de auditoria')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
     expect(onTentarNovamente).toHaveBeenCalled();

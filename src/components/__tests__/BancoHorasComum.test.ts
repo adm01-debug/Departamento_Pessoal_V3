@@ -15,7 +15,6 @@ import {
   horasComSinal,
   horasDoRegistro,
   lerIntervalo,
-  linhasParaExportacao,
   miniBarras,
   ordenarExtrato,
   recortarPorPeriodo,
@@ -401,4 +400,3 @@ describe('micro-séries dos KPI Cards', () => {
     expect(miniBarras([registro({ data: null })], 'credito')).toEqual([]);
   });
 });
-

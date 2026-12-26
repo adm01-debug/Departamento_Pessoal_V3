@@ -126,7 +126,6 @@ function Harness({
 const gatilhoPeriodo = () => screen.getByRole('combobox');
 const botaoMaisFiltros = () => screen.getByRole('button', { name: /mais filtros/i });
 
-
 describe('cabeçalho de Banco de Horas — período no Select padronizado', () => {
   it('nasce em "Todo o período" com o calendário à esquerda', () => {
     render(<Harness />);

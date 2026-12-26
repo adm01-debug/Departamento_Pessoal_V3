@@ -68,5 +68,4 @@ describe('SSTIncidentesTab', () => {
     render(<SSTIncidentesTab />);
     expect(screen.getByText('Tipo')).toBeInTheDocument();
   });
-
 });

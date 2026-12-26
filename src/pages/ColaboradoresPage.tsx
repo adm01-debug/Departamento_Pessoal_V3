@@ -201,8 +201,6 @@ export default function ColaboradoresPage() {
     },
   ].filter(Boolean) as ActiveFilter[];
 
-
-
   return (
     <>
       <EntityPageContainer<Colaborador>
@@ -234,7 +232,6 @@ export default function ColaboradoresPage() {
               onApplyFilter={aplicarFiltroSalvo}
               className="rounded-xl px-4 shadow-xs bg-card/50"
             />
-
 
             <Button
               onClick={() => navigate('/colaboradores/novo')}

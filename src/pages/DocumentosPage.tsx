@@ -194,7 +194,6 @@ export default function DocumentosPage() {
     }
   };
 
-
   const handleView = async (doc: DocumentoListItem) => {
     setSelectedDocForPreview(doc);
   };

@@ -67,7 +67,6 @@ import { EntradaPresenca, entradaCard } from '@/components/ui/entrada-cards';
 import { BotaoMaisFiltros, SeletorPeriodoBancoHoras } from './FiltrosCabecalhoBancoHoras';
 import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
 
-
 export interface CabecalhoBancoHorasProps {
   /** Recorte de datas da página (o mesmo que alimenta KPIs, gráficos e extrato). */
   periodo: PeriodoExtrato;

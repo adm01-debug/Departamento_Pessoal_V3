@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { criarCandidatura, criarVaga } from './candidatosFixture';
 
@@ -74,5 +74,4 @@ describe('AnalyticsRecrutamento — barra de recorte', () => {
     expect(screen.queryByRole('button', { name: 'Exportar' })).not.toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: 'Período do recorte' })).not.toBeInTheDocument();
   });
-
 });

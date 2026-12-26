@@ -256,7 +256,6 @@ const CHIPS: ReadonlyArray<{ valor: FiltroTipo; rotulo: string; tema: TemaChip }
   { valor: 'negativos', rotulo: 'Negativos', tema: PALETAS_CHIP.amber },
 ];
 
-
 /**
  * Faixa de chips: os quatro recortes com a contagem REAL da lista.
  *
@@ -432,7 +431,6 @@ export function ExtratoBancoHoras({
     onFiltrosChange(FILTROS_EXTRATO_PADRAO);
     setPagina(1);
   }
-
 
   return (
     <EntradaPresenca>

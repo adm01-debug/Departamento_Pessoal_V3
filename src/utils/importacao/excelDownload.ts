@@ -1,14 +1,5 @@
 import type ExcelJS from 'exceljs';
 
-/**
- * O ExcelJS pesa ~930 KB. Carregar por import dinâmico impede que ele entre no
- * chunk da página (import estático vazava para 30+ telas via useExcelExport e
- * ainda duplicava o chunk porque este módulo também era importado sob demanda).
- */
-function loadExcelJS(): Promise<typeof ExcelJS> {
-  return import('exceljs').then((m) => m.default);
-}
-
 export const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 /**

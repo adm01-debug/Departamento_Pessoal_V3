@@ -1,6 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TrilhaAcessoPiiTab } from '../TrilhaAcessoPiiTab';
 
@@ -131,7 +130,6 @@ describe('TrilhaAcessoPiiTab', () => {
       expect(screen.getByText('Nenhum acesso a dado pessoal registrado neste filtro.')).toBeInTheDocument()
     );
   });
-
 });
 
 /**

@@ -188,7 +188,6 @@ export function CentralAuditoriaCabecalho({
             </Button>
           </PopoverContent>
         </Popover>
-
       </div>
     </header>
   );

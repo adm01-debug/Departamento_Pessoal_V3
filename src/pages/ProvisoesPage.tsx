@@ -97,7 +97,6 @@ export default function ProvisoesPage() {
     { principal: 0, inss: 0, fgts: 0, total: 0 }
   );
 
-
   const { data: auditLogs } = useQuery({
     queryKey: ['provisao-logs', empresaAtual?.id],
     queryFn: async () => {

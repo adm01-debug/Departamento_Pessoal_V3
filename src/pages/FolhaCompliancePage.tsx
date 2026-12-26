@@ -56,7 +56,6 @@ const fmtDate = (iso: string | null) =>
 const fmtMoney = (n: number | null | undefined) =>
   n === null || n === undefined ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-
 export default function FolhaCompliancePage() {
   const { empresaAtualId } = useEmpresas();
   const pii = usePiiMask();
@@ -97,7 +96,6 @@ export default function FolhaCompliancePage() {
       );
     });
   }, [data, competencia, acao, q]);
-
 
   return (
     <PageLayout>

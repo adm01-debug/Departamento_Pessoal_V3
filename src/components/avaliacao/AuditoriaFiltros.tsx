@@ -27,7 +27,6 @@ const TODOS = '__todos';
 const CLASSE_BOTAO_BARRA =
   'h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground transition-colors hover:text-foreground';
 
-
 interface AuditoriaFiltrosProps {
   indice?: number;
   filtros: FiltrosAuditoria;
@@ -157,7 +156,6 @@ export function AuditoriaFiltros({
           </button>
         </PopoverContent>
       </Popover>
-
 
       {temFiltro && (
         <Button

@@ -18,11 +18,7 @@ interface RelatoriosListaTabProps {
   onVer: (id: string) => void;
 }
 
-export function RelatoriosListaTab({
-  relatorios,
-  generating,
-  onVer,
-}: RelatoriosListaTabProps) {
+export function RelatoriosListaTab({ relatorios, generating, onVer }: RelatoriosListaTabProps) {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {relatorios.map(({ id, title, description, icon: Icon, gradient }, i) => (

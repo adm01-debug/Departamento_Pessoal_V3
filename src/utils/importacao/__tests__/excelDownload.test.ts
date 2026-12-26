@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const { mockWriteBuffer, mockAddWorksheet, mockAddRow, MockWorkbook } = vi.hoisted(() => {
+const { mockWriteBuffer, MockWorkbook } = vi.hoisted(() => {
   const mockAddRow = vi.fn();
   const mockWs = {
     columns: [] as never[],
@@ -24,7 +24,7 @@ const mockAppendChild = vi.fn();
 const mockRemoveChild = vi.fn();
 const mockClick = vi.fn();
 
-import { downloadWorkbook, buildTabularWorkbook, XLSX_MIME } from '../excelDownload';
+import { downloadWorkbook, XLSX_MIME } from '../excelDownload';
 
 describe('XLSX_MIME', () => {
   it('is the correct OOXML MIME type', () => {
@@ -64,4 +64,3 @@ describe('downloadWorkbook', () => {
     expect(mockRevokeObjectURL).toHaveBeenCalledWith('blob:url');
   });
 });
-

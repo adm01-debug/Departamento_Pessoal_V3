@@ -141,14 +141,7 @@ const AUDITORIA: AuditoriaHub[] = [
 ];
 
 function renderTab(over: Partial<ComponentProps<typeof AuditoriaTab>> = {}) {
-  return render(
-    <AuditoriaTab
-      auditoria={AUDITORIA}
-      pagamentos={[PAGAMENTO]}
-      campanhas={[CAMPANHA]}
-      {...over}
-    />
-  );
+  return render(<AuditoriaTab auditoria={AUDITORIA} pagamentos={[PAGAMENTO]} campanhas={[CAMPANHA]} {...over} />);
 }
 
 const eventoRows = () => [...document.querySelectorAll<HTMLElement>('[data-testid="auditoria-evento"]')];

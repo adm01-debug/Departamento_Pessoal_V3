@@ -561,7 +561,6 @@ export function PerformanceAuditTimeline({ colaboradores = [], empresaId }: Perf
 
   const alterarFiltros = (parcial: Partial<FiltrosAuditoria>) => setFiltros((f) => ({ ...f, ...parcial }));
 
-
   /**
    * Alterna o dia. Três caminhos, todos explícitos:
    *   • `aberto`     → começa o RECOLHIMENTO: o conteúdo permanece montado

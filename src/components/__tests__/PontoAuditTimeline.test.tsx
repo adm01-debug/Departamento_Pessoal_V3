@@ -59,7 +59,6 @@ vi.mock('@/integrations/supabase/client.base', () => ({
   },
 }));
 
-
 import { PontoAuditTimeline } from '../ponto/PontoAuditTimeline';
 
 const MOCK_LOGS = [
@@ -100,7 +99,6 @@ describe('PontoAuditTimeline', () => {
     expect(screen.getByText(/Não foi possível carregar a trilha de auditoria/i)).toBeInTheDocument();
     expect(screen.queryByText(/Nenhum registro de auditoria encontrado/i)).not.toBeInTheDocument();
   });
-
 
   it('renders log acao badge when logs provided', async () => {
     const { useQuery } = await import('@tanstack/react-query');

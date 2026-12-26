@@ -53,7 +53,6 @@ describe('edgeFunctionsService.dispararAlertasDP', () => {
 
 // ─── enviarRelatorioEmail ─────────────────────────────────────────────────────
 
-
 // ─── corte do Bitrix24 (RB-206) ───────────────────────────────────────────────
 
 describe('corte do Bitrix24 (RB-206)', () => {
