@@ -14,8 +14,10 @@ import { usePeriodosAquisitivos } from '@/hooks/usePeriodosAquisitivos';
 import { colaboradorService } from '@/services/colaboradorService';
 import { feriasService } from '@/services/feriasService';
 import { feriasSchema } from '@/schemas/ferias';
+
 import { calculoFerias, type CalculoFeriasResult } from '@/utils/calculoFerias';
 import { formatCurrency } from '@/utils/format';
+
 import { useCalculoFeriasPreview } from '@/hooks/useCalculoFeriasPreview';
 import {
   USO_VAZIO,
@@ -267,7 +269,7 @@ function FeriasFormBody({
               <SelectContent>
                 {periodosDisponiveis.map((p) => (
                   <SelectItem key={p.id} value={p.id}>
-                    {`${p.data_inicio} — ${p.data_fim} (saldo ${Math.max(saldoDe(p), 0)} de ${p.dias_direito} dias, ${p.status})`}
+                    {`${formatDate(p.data_inicio)} — ${formatDate(p.data_fim)} (saldo ${Math.max(saldoDe(p), 0)} de ${p.dias_direito} dias, ${p.status})`}
                   </SelectItem>
                 ))}
               </SelectContent>

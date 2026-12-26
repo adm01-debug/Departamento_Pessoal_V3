@@ -6,7 +6,9 @@
 
 
 
+
       "updatedAt": 1798137139275,
+
 
 
 
@@ -185,6 +187,38 @@
           "editCount": 4,
           "findings": [],
           "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\horas-extras\\horasExtrasComum.ts": {
+          "editCount": 1,
+          "findings": []
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\ColaboradorDetalhesPage.tsx": {
+          "editCount": 1,
+          "findings": [
+            "border-accent-on-rounded:507",
+            "border-accent-on-rounded:513",
+            "border-accent-on-rounded:519",
+            "border-accent-on-rounded:525",
+            "border-accent-on-rounded:531",
+            "border-accent-on-rounded:563",
+            "border-accent-on-rounded:569",
+            "border-accent-on-rounded:575",
+            "border-accent-on-rounded:581",
+            "border-accent-on-rounded:587",
+            "border-accent-on-rounded:593",
+            "border-accent-on-rounded:599",
+            "border-accent-on-rounded:605",
+            "border-accent-on-rounded:640",
+            "border-accent-on-rounded:646",
+            "border-accent-on-rounded:690",
+            "border-accent-on-rounded:696",
+            "border-accent-on-rounded:702",
+            "border-accent-on-rounded:724",
+            "border-accent-on-rounded:730",
+            "border-accent-on-rounded:736",
+            "border-accent-on-rounded:742",
+            "border-accent-on-rounded:748"
+          ]
         }
       }
     }

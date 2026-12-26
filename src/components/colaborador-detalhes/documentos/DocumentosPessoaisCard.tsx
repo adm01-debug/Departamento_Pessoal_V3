@@ -22,6 +22,7 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { FalhaConsulta } from '../FalhaConsulta';
 import { FileUploadField } from './FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+import { formatDate } from '@/utils/format';
 
 const BUCKET = 'documentos-colaboradores';
 
@@ -335,10 +336,10 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
                     </TableCell>
                     <TableCell className="px-2 py-2.5 text-xs text-center">{d.orgao_emissor || '-'}</TableCell>
                     <TableCell className="px-2 py-2.5 text-xs text-muted-foreground text-center">
-                      {d.data_emissao || '-'}
+                      {formatDate(d.data_emissao)}
                     </TableCell>
                     <TableCell className="px-2 py-2.5 text-xs text-muted-foreground text-center">
-                      {d.data_validade || '-'}
+                      {formatDate(d.data_validade)}
                     </TableCell>
                     <TableCell className="px-2 py-2.5 text-right">
                       <div className="flex justify-end gap-0.5">

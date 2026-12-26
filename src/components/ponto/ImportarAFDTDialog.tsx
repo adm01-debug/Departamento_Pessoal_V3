@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { formatDate } from '@/utils/format';
 
 type Tipo = 'AFDT' | 'ACJEF' | 'AEJ';
 
@@ -207,7 +208,7 @@ export function ImportarAFDTDialog() {
                   <>
                     <dt className="text-muted-foreground">Período</dt>
                     <dd className="tabular-nums">
-                      {resultado.periodo.inicio} → {resultado.periodo.fim}
+                      {formatDate(resultado.periodo.inicio)} → {formatDate(resultado.periodo.fim)}
                     </dd>
                   </>
                 )}

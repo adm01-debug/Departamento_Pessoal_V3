@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Trash2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
+import { formatDate } from '@/utils/format';
 
 interface Props {
   colaboradorId: string;
@@ -157,7 +158,7 @@ export function HistoricoContratosTab({ colaboradorId }: Props) {
             )}
             {historico?.map((h) => (
               <TableRow key={h.id}>
-                <TableCell>{h.data_inicio}</TableCell>
+                <TableCell className="whitespace-nowrap tabular-nums">{formatDate(h.data_inicio)}</TableCell>
                 <TableCell>{h.cargo || '—'}</TableCell>
                 <TableCell>{h.departamento || '—'}</TableCell>
                 <TableCell>{h.tipo_contrato || '—'}</TableCell>

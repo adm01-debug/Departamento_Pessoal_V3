@@ -9,6 +9,7 @@ import { Edit2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDadosEstrangeiro, useSalvarDadosEstrangeiro } from '@/hooks/useColaboradorDetalhes';
 import { useSyncedState } from '@/hooks/useSyncedState';
+import { formatDate } from '@/utils/format';
 
 interface EstrangeiroData {
   pais_origem?: string;
@@ -92,7 +93,7 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
                 Data Chegada
               </Label>
               <p className="font-medium" id={`data-chegada-label-${uid}`}>
-                {data.data_chegada || '-'}
+                {formatDate(data.data_chegada)}
               </p>
             </div>
             <div>

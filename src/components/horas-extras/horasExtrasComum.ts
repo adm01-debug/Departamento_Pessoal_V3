@@ -253,9 +253,11 @@ export function formatarHoras(horas: number | string | null | undefined): string
   }
   if (typeof valor !== 'number' || !Number.isFinite(valor)) return '—';
   const totalMinutos = Math.round(valor * 60);
-  const h = Math.trunc(totalMinutos / 60);
-  const m = Math.abs(totalMinutos % 60);
-  return `${h}h${String(m).padStart(2, '0')}`;
+  const sinal = totalMinutos < 0 ? '-' : '';
+  const absoluto = Math.abs(totalMinutos);
+  const h = Math.trunc(absoluto / 60);
+  const m = absoluto % 60;
+  return `${sinal}${h}h${String(m).padStart(2, '0')}`;
 }
 
 /** Soma das horas de uma lista (ignora valores inválidos). */
