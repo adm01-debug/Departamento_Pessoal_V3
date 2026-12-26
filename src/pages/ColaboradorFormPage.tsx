@@ -13,6 +13,8 @@ import { CurrencyInput } from '@/components/ui/currency-input';
 import { CEPInput, type Address } from '@/components/ui/cep-input';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
@@ -28,6 +30,7 @@ import { useCargos } from '@/hooks/useCargos';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
 import { useEmpresas } from '@/hooks';
+import { SearchX } from 'lucide-react';
 import { DefinirPinQuiosqueDialog } from '@/components/ponto/DefinirPinQuiosqueDialog';
 
 type FormData = ColaboradorFormData;
@@ -47,9 +50,14 @@ export default function ColaboradorFormPage() {
   // QA 169: inativo não aparece em cadastro novo.
   const { departamentos } = useDepartamentos({ pageSize: 100, apenasAtivos: true });
   const { cargos } = useCargos({ pageSize: 100 });
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
 
-  const { data: colaborador, isLoading } = useQuery({
+  const {
+    data: colaborador,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
     queryFn: () => colaboradorService.buscarPorId(id!, empresaAtual!.id),
     enabled: isEditing && !!empresaAtual?.id,
@@ -134,12 +142,38 @@ export default function ColaboradorFormPage() {
     setValue('cep', addr.cep);
   };
 
-  if (isLoading)
+  if (isEditing && (isLoading || loadingEmpresas))
     return (
       <div className="flex justify-center p-12">
         <Spinner size="lg" />
       </div>
     );
+
+  if (isEditing && !empresaAtual) {
+    return (
+      <EmptyState
+        title="Selecione uma empresa"
+        description="O colaborador pertence a uma empresa. Escolha a empresa atual no topo da tela."
+      />
+    );
+  }
+
+  if (isEditing && isError) {
+    return (
+      <EstadoErroConsulta titulo="Não foi possível carregar o colaborador" onTentarNovamente={() => void refetch()} />
+    );
+  }
+
+  if (isEditing && colaborador === null) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Colaborador não encontrado"
+        description="O registro pode ter sido removido ou pertencer a outra empresa."
+        secondaryAction={{ label: 'Voltar para Colaboradores', onClick: () => navigate('/colaboradores') }}
+      />
+    );
+  }
 
   const tabs = [
     { id: 'geral', label: 'Dados Gerais', icon: User },

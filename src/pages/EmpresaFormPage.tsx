@@ -10,6 +10,8 @@ import { CNPJInput } from '@/components/ui/cnpj-input';
 import { CEPInput, type Address } from '@/components/ui/cep-input';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Spinner } from '@/components/ui/spinner';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -26,6 +28,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
+import { SearchX } from 'lucide-react';
 
 export default function EmpresaFormPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -37,7 +40,12 @@ export default function EmpresaFormPage() {
   const [activeTab, setActiveTab] = useState('geral');
   const isEditing = !!id;
 
-  const { data: empresa, isLoading } = useQuery<Empresa | null>({
+  const {
+    data: empresa,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<Empresa | null>({
     queryKey: ['empresa', id],
     queryFn: () => empresaService.buscarPorId(id!),
     enabled: isEditing,
@@ -97,12 +105,27 @@ export default function EmpresaFormPage() {
     setValue('cep', addr.cep);
   };
 
-  if (isLoading)
+  if (isEditing && isLoading)
     return (
       <div className="flex justify-center p-12">
         <Spinner size="lg" />
       </div>
     );
+
+  if (isEditing && isError) {
+    return <EstadoErroConsulta titulo="Não foi possível carregar a empresa" onTentarNovamente={() => void refetch()} />;
+  }
+
+  if (isEditing && empresa === null) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Empresa não encontrada"
+        description="O registro pode ter sido removido ou pertencer a outra empresa."
+        secondaryAction={{ label: 'Voltar para Empresas', onClick: () => navigate('/empresas') }}
+      />
+    );
+  }
 
   const tabs = [
     { id: 'geral', label: 'Dados Cadastrais', icon: Building2 },

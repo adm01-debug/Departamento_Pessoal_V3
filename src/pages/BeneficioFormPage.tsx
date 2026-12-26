@@ -11,10 +11,12 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useBeneficios } from '@/hooks/useBeneficios';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { beneficioService } from '@/services/beneficioService';
-import { ArrowLeft, Save } from 'lucide-react';
+import { ArrowLeft, Save, SearchX } from 'lucide-react';
 
 interface BeneficioFormData {
   nome: string;
@@ -30,10 +32,15 @@ export default function BeneficioFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = !!id;
   const qc = useQueryClient();
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
   const { criarBeneficio, atualizarBeneficio, tiposBeneficio } = useBeneficios();
 
-  const { data: beneficioAtual, isPending: carregando } = useQuery({
+  const {
+    data: beneficioAtual,
+    isLoading: carregando,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['beneficio', id, empresaAtual?.id],
     queryFn: () => beneficioService.buscarPorId(id!, empresaAtual!.id),
     enabled: isEdit && !!empresaAtual?.id,
@@ -105,12 +112,24 @@ export default function BeneficioFormPage() {
         title={isEdit ? 'Editar Plano' : 'Novo Plano'}
         icon={<ArrowLeft className="h-5 w-5 cursor-pointer" onClick={() => navigate('/beneficios')} />}
       >
-        {isEdit && carregando ? (
+        {isEdit && (carregando || loadingEmpresas) ? (
           <div className="flex justify-center p-12">
             <Spinner size="lg" />
           </div>
+        ) : isEdit && !empresaAtual ? (
+          <EmptyState
+            title="Selecione uma empresa"
+            description="O benefício pertence a uma empresa. Escolha a empresa atual no topo da tela."
+          />
+        ) : isEdit && isError ? (
+          <EstadoErroConsulta titulo="Não foi possível carregar o benefício" onTentarNovamente={() => void refetch()} />
         ) : isEdit && !beneficioAtual ? (
-          <p className="text-center text-muted-foreground p-12">Benefício não encontrado.</p>
+          <EmptyState
+            icon={SearchX}
+            title="Benefício não encontrado"
+            description="O registro pode ter sido removido ou pertencer a outra empresa."
+            secondaryAction={{ label: 'Voltar para Benefícios', onClick: () => navigate('/beneficios') }}
+          />
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-4xl mx-auto">
             <FormSection title="Definição do Plano" description="Informações básicas do benefício para a empresa">

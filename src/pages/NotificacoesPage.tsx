@@ -340,7 +340,7 @@ export default function NotificacoesPage() {
             ) : filtradas.length === 0 ? (
               <EmptyList entityName="notificação" />
             ) : (
-              <div className="space-y-2 max-w-4xl">
+              <div className="space-y-2">
                 <AnimatePresence>
                   {filtradas.map((n, i) => {
                     const Icon = tipoIcon[n.tipo] || Info;
