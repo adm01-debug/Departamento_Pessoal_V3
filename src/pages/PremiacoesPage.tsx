@@ -869,8 +869,7 @@ export default function PremiacoesPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir rascunho?</AlertDialogTitle>
               <AlertDialogDescription>
-                O rascunho "{rascunhoExcluir?.nome}" e as regras dele serão excluídos permanentemente. Esta ação não
-                pode ser desfeita.
+                O rascunho "{rascunhoExcluir?.nome}" e as regras dele serão excluídos. O RH pode restaurar em Registros excluídos.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

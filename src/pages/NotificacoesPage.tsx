@@ -84,7 +84,6 @@ export default function NotificacoesPage() {
     naoLidas,
     gerarNotificacoesAutomaticas,
     isGerando,
-    limparAntigas,
   } = useNotificacoes();
 
   // Realtime subscription for instant notifications
@@ -214,10 +213,6 @@ export default function NotificacoesPage() {
             >
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">
-              <Trash2 className="h-4 w-4 mr-1" />
-              Limpar Antigas
             </Button>
             {naoLidas > 0 && (
               <Button
