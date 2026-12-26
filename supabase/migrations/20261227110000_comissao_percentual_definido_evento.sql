@@ -1,0 +1,147 @@
+-- Publica comissao.percentual.definido v1 (dono: DP; consumidor: Champions).
+-- O DP resolve a ordem pessoa > cargo > padrao e manda o percentual pronto de cada pessoa.
+--
+-- Para o consumidor vale o aviso de definido_em mais novo, a partir de vigencia_inicio. Por isso cada
+-- mudanca republica, em ordem, a data que mudou e todas as trocas futuras ja marcadas para a pessoa:
+-- senao um aviso com inicio mais cedo apagaria uma regra futura.
+--
+-- Nenhum destino e criado aqui. Sem destino ativo o aviso fica em evento_publicacao_falha, como os demais.
+
+CREATE OR REPLACE FUNCTION public.comissao_publicar_percentual(_colaborador_id uuid, _desde date)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_pessoa record;
+  v_data date;
+  v_vale record;
+  v_anterior text;
+  v_definido timestamptz := '-infinity';
+  v_marca text := _colaborador_id::text || '@' || _desde::text || ';';
+  v_total integer := 0;
+BEGIN
+  -- Os gatilhos rodam no fim da transacao: a mesma pessoa e data so sai uma vez.
+  IF strpos(COALESCE(current_setting('dp.comissao_publicada', true), ''), v_marca) > 0 THEN
+    RETURN 0;
+  END IF;
+  PERFORM set_config('dp.comissao_publicada', COALESCE(current_setting('dp.comissao_publicada', true), '') || v_marca, true);
+
+  SELECT c.id, c.empresa_id, c.cargo_id, c.cargo INTO v_pessoa
+    FROM public.colaboradores c
+   WHERE c.id = _colaborador_id
+     AND (c.status IN ('ativo', 'ferias', 'afastado') OR (c.status = 'pendente' AND c.cadastro_incompleto));
+  IF NOT FOUND THEN
+    RETURN 0;
+  END IF;
+
+  FOR v_data IN
+    WITH regras AS (
+      SELECT r.vigencia_inicio, r.vigencia_fim
+        FROM public.comissao_regras r
+        LEFT JOIN public.cargos k ON k.id = r.cargo_id
+       WHERE r.empresa_id = v_pessoa.empresa_id AND r.arquivado_em IS NULL
+         AND (r.colaborador_id = v_pessoa.id OR r.cargo_id = v_pessoa.cargo_id
+              OR (v_pessoa.cargo_id IS NULL AND lower(btrim(k.nome)) = lower(btrim(v_pessoa.cargo))))
+    )
+    SELECT _desde UNION
+    SELECT vigencia_inicio FROM regras WHERE vigencia_inicio > _desde UNION
+    SELECT vigencia_fim + 1 FROM regras WHERE vigencia_fim + 1 > _desde
+    ORDER BY 1
+  LOOP
+    SELECT * INTO v_vale FROM public.comissao_resolver(v_pessoa.empresa_id, v_pessoa.id, v_data);
+    CONTINUE WHEN v_vale.percentual IS NULL
+      OR v_anterior = concat_ws('|', v_vale.percentual, v_vale.origem, v_vale.regra_id);
+    v_anterior := concat_ws('|', v_vale.percentual, v_vale.origem, v_vale.regra_id);
+    v_definido := GREATEST(clock_timestamp(), v_definido + interval '1 microsecond');
+
+    PERFORM public.eventos_publicar(
+      'comissao.percentual.definido', 'dp',
+      jsonb_build_object(
+        'percentual', v_vale.percentual,
+        'vigencia_inicio', v_data,
+        'origem', v_vale.origem,
+        'definido_em', to_char(v_definido AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')),
+      jsonb_strip_nulls(jsonb_build_object(
+        'dp_colaborador_id', v_pessoa.id::text,
+        'dp_empresa_id', v_pessoa.empresa_id::text,
+        'dp_comissao_regra_id', v_vale.regra_id::text)),
+      'colaborador:' || v_pessoa.id || ':comissao:' || to_char(v_definido AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'));
+    v_total := v_total + 1;
+  END LOOP;
+  RETURN v_total;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.comissao_publicar_percentual(uuid, date) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.comissao_publicar_percentual(uuid, date) TO service_role;
+
+-- Uma vez por pessoa, quando o destino for ligado (carga inicial do consumidor).
+CREATE OR REPLACE FUNCTION public.comissao_publicar_todos(_empresa_id uuid, _desde date)
+RETURNS integer LANGUAGE sql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+  SELECT COALESCE(sum(public.comissao_publicar_percentual(c.id, _desde)), 0)::integer
+    FROM public.colaboradores c WHERE c.empresa_id = _empresa_id;
+$fn$;
+REVOKE ALL ON FUNCTION public.comissao_publicar_todos(uuid, date) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.comissao_publicar_todos(uuid, date) TO service_role;
+
+-- Regra que nasce, encerra, reabre ou e cancelada.
+CREATE OR REPLACE FUNCTION public.fn_comissao_regra_publicar()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_desde date;
+BEGIN
+  IF TG_OP = 'INSERT' OR NEW.arquivado_em IS DISTINCT FROM OLD.arquivado_em THEN
+    v_desde := NEW.vigencia_inicio;
+  ELSIF NEW.vigencia_fim IS DISTINCT FROM OLD.vigencia_fim THEN
+    v_desde := LEAST(NEW.vigencia_fim, OLD.vigencia_fim) + 1;
+  ELSE
+    RETURN NULL;
+  END IF;
+
+  IF NEW.escopo = 'colaborador' THEN
+    PERFORM public.comissao_publicar_percentual(NEW.colaborador_id, v_desde);
+  ELSE
+    PERFORM public.comissao_publicar_percentual(c.id, v_desde)
+       FROM public.colaboradores c JOIN public.cargos k ON k.id = NEW.cargo_id
+      WHERE c.empresa_id = NEW.empresa_id
+        AND (c.cargo_id = NEW.cargo_id OR (c.cargo_id IS NULL AND lower(btrim(c.cargo)) = lower(btrim(k.nome))));
+  END IF;
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_comissao_regra_publicar() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_comissao_regra_publicar ON public.comissao_regras;
+CREATE CONSTRAINT TRIGGER trg_comissao_regra_publicar
+  AFTER INSERT OR UPDATE ON public.comissao_regras DEFERRABLE INITIALLY DEFERRED
+  FOR EACH ROW EXECUTE FUNCTION public.fn_comissao_regra_publicar();
+
+-- Padrao da empresa.
+CREATE OR REPLACE FUNCTION public.fn_comissao_padrao_publicar()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  PERFORM public.comissao_publicar_todos(NEW.empresa_id, (NEW.alterado_em AT TIME ZONE 'America/Sao_Paulo')::date);
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_comissao_padrao_publicar() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_comissao_padrao_publicar ON public.comissao_percentual_historico;
+CREATE CONSTRAINT TRIGGER trg_comissao_padrao_publicar
+  AFTER INSERT ON public.comissao_percentual_historico DEFERRABLE INITIALLY DEFERRED
+  FOR EACH ROW WHEN (NEW.papel = 'padrao') EXECUTE FUNCTION public.fn_comissao_padrao_publicar();
+
+-- Admissao, volta ao trabalho e troca de cargo.
+CREATE OR REPLACE FUNCTION public.fn_comissao_colaborador_publicar()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  IF TG_OP = 'INSERT' OR (NEW.cargo_id, NEW.cargo) IS DISTINCT FROM (OLD.cargo_id, OLD.cargo) OR OLD.status = 'desligado' THEN
+    PERFORM public.comissao_publicar_percentual(
+      NEW.id, GREATEST((now() AT TIME ZONE 'America/Sao_Paulo')::date, NEW.data_admissao));
+  END IF;
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_comissao_colaborador_publicar() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_comissao_colaborador_publicar ON public.colaboradores;
+CREATE CONSTRAINT TRIGGER trg_comissao_colaborador_publicar
+  AFTER INSERT OR UPDATE OF cargo_id, cargo, status ON public.colaboradores DEFERRABLE INITIALLY DEFERRED
+  FOR EACH ROW EXECUTE FUNCTION public.fn_comissao_colaborador_publicar();

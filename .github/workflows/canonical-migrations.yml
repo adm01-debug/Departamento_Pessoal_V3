@@ -705,7 +705,8 @@ jobs:
           20261226210000_pausa_rotinas_de_expurgo.sql \
           20261227090000_base_carga_unica_pessoas.sql \
           20261227093000_relogio_pessoa_em_duas_sedes.sql \
-          20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql
+          20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql \
+          20261227110000_comissao_percentual_definido_evento.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
