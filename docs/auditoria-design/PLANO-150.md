@@ -1859,7 +1859,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n -i 'views de indicadores|refresh diário' src/pages/IndicadoresPessoalPage.tsx` = 0 (hoje 2). `rg -l "'/colaboradores'" src/pages/IndicadoresPessoalPage.tsx src/pages/PassivoTrabalhistaPage.tsx` = 2 arquivos (hoje 0). `rg -c '<EstadoErroConsulta' src/pages/PassivoTrabalhistaPage.tsx` = 1 (hoje sem resultado). `rg -c '<ChartSkeleton' src/pages/PassivoTrabalhistaPage.tsx` = 2 (hoje 1). Sem dados, em 1366x768, cada tela mostra 1 aviso e 1 botão 'Ver colaboradores', sem cartão zerado e sem rolagem. Com a consulta bloqueada, o Passivo mostra 'Tentar novamente' e nenhum R$ 0,00. Com dados, nada muda. Os 3 testes passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E108
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E115 — Pedir confirmação antes de exclusões definitivas em 1 clique
 
