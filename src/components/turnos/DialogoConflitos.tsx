@@ -111,7 +111,7 @@ export function DialogoConflitos({
                               variant="ghost"
                               size="sm"
                               className="h-6 px-1.5 text-[10px]"
-                              onClick={() => setConfirmandoExclusao(null)}
+                              onClick={() => setConfirmandoId(null)}
                               disabled={excluindo}
                             >
                               Cancelar
@@ -121,7 +121,7 @@ export function DialogoConflitos({
                               size="sm"
                               className="h-6 px-1.5 text-[10px]"
                               onClick={() => {
-                                setConfirmandoExclusao(null);
+                                setConfirmandoId(null);
                                 onExcluir(escala.id);
                               }}
                               disabled={excluindo}
@@ -134,7 +134,7 @@ export function DialogoConflitos({
                             variant="ghost"
                             size="sm"
                             className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
-                            onClick={() => setConfirmandoExclusao(escala.id)}
+                            onClick={() => setConfirmandoId(escala.id)}
                             disabled={excluindo}
                           >
                             <Trash2 className="h-3 w-3" aria-hidden />
