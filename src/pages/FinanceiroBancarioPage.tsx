@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -17,7 +18,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { competenciaTexto, formatDate } from '@/utils/format';
 /** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
@@ -528,7 +528,7 @@ export default function FinanceiroBancarioPage() {
                               {formatCurrency(r.valor_total ?? 0)}
                             </TableCell>
                             <TableCell>
-                              <StatusBadge status={r.status ?? 'desconhecido'} variant="success" />
+                              <StatusBadge status={r.status ?? 'desconhecido'} />
                             </TableCell>
                           </TableRow>
                         ))
@@ -571,7 +571,7 @@ export default function FinanceiroBancarioPage() {
                               {formatCurrency(l.valor_total ?? 0)}
                             </TableCell>
                             <TableCell>
-                              <StatusBadge status={l.status ?? 'desconhecido'} variant="success" />
+                              <StatusBadge status={l.status ?? 'desconhecido'} />
                             </TableCell>
                           </TableRow>
                         ))

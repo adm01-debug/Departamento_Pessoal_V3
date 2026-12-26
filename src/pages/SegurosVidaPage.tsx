@@ -861,17 +861,7 @@ export default function SegurosVidaPage() {
                           {s.data_sinistro ? dataLocal(s.data_sinistro.slice(0, 10)).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>
-                          <Badge
-                            variant={
-                              s.status === 'aberto'
-                                ? 'destructive'
-                                : s.status === 'em_analise'
-                                  ? 'secondary'
-                                  : 'default'
-                            }
-                          >
-                            {s.status || 'aberto'}
-                          </Badge>
+                          <StatusBadge status={s.status || 'aberto'} />
                         </TableCell>
                       </TableRow>
                     ))}

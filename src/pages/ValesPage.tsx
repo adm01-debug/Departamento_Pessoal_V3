@@ -4,7 +4,6 @@ import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -407,7 +406,7 @@ export default function ValesPage() {
                           <TableCell>{fmt(r.valor_mensal)}</TableCell>
                           <TableCell>{r.dias_uteis ?? '-'}</TableCell>
                           <TableCell>
-                            <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell className="text-right">
                             <Button
@@ -718,9 +717,7 @@ export default function ValesPage() {
                             {r.data_recarga ? dataLocal(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
                           </TableCell>
                           <TableCell>
-                            <Badge variant={r.status === 'processado' ? 'default' : 'secondary'}>
-                              {r.status || 'pendente'}
-                            </Badge>
+                            <StatusBadge status={r.status || 'pendente'} />
                           </TableCell>
                         </TableRow>
                       ))}

@@ -1,6 +1,6 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AlertTriangle, CheckCircle } from 'lucide-react';
@@ -17,13 +17,6 @@ export type GuiaLinha = {
   status: string | null;
   /** Nulo = guia ainda não tem código de barras FEBRABAN, logo não é pagável. */
   codigo_barras?: string | null;
-};
-
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  vencida: 'bg-destructive/15 text-destructive border-0',
 };
 
 function formatCurrency(v: number) {
@@ -79,14 +72,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                     )}
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      className={cn(
-                        'font-body text-xs',
-                        (vencida ? statusColors.vencida : g.status && statusColors[g.status]) || statusColors.pendente
-                      )}
-                    >
-                      {vencida ? 'Vencida' : g.status ? g.status.charAt(0).toUpperCase() + g.status.slice(1) : '—'}
-                    </Badge>
+                    {vencida || g.status ? <StatusBadge status={vencida ? 'vencida' : (g.status as string)} /> : '—'}
                   </TableCell>
                   <TableCell className="text-xs font-body" data-testid={`guia-pagamento-${g.id}`}>
                     {g.codigo_barras ? (

@@ -2257,7 +2257,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '\bstatusColors?\b\s*[:=]' src -g '*.tsx' = 1, só WorkforceHealthScore (hoje 10). rg -n "'default' : 'destructive'" src/components/esocial/tabs.tsx = 0 (hoje 1). rg -n '\|\| statusColors\.pendente|✅' src/components/obrigacoes/DeclaracoesTable.tsx = 0 (hoje 3). rg -n 'StatusBadge.*variant="success"' src/pages/FinanceiroBancarioPage.tsx src/pages/ContabilidadePage.tsx = 0 (hoje 3). Os testes do item H passam. npm run verificar:layout e npm run verificar:tipografia passam. Em 1366x768, nenhuma situação com underline, toda em maiúsculas ou sem acento em /canal-etica, /descontos, /despesas, /provisoes, /esocial e /colaboradores/:id. Registro com erro nunca aparece verde, e envio simulado do eSocial não aparece vermelho.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E025, E042, E043, E044, E064, E113
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E143 — Dar rótulo em português a tipo, categoria e prioridade nas tabelas
 

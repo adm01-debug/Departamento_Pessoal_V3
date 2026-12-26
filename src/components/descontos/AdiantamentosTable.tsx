@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CheckCircle2, XCircle, Ban } from 'lucide-react';
@@ -38,18 +38,7 @@ export function AdiantamentosTable({
             <TableCell>{fmt(a.valor_solicitado)}</TableCell>
             <TableCell>{a.competencia_desconto}</TableCell>
             <TableCell>
-              <Badge
-                className={cn(
-                  'font-bold uppercase text-[10px] tracking-widest',
-                  a.status === 'pendente' && 'bg-warning/20 text-warning border-warning/30',
-                  a.status === 'aprovado' && 'bg-success/20 text-success border-success/30',
-                  a.status === 'rejeitado' && 'bg-destructive/20 text-destructive border-destructive/30',
-                  a.status === 'pago' && 'bg-primary/20 text-primary border-primary/30',
-                  a.status === 'cancelado' && 'bg-muted text-muted-foreground border-border'
-                )}
-              >
-                {a.status}
-              </Badge>
+              <StatusBadge status={a.status ?? 'pendente'} />
             </TableCell>
             <TableCell className="text-right">
               {a.status === 'pendente' && (
