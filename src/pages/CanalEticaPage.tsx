@@ -1,4 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { useEffect, useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -222,9 +223,11 @@ export default function CanalEticaPage() {
                   {data?.map((r) => (
                     <TableRow key={r.id}>
                       <TableCell className="font-mono text-sm">{r.protocolo}</TableCell>
-                      <TableCell className="capitalize">{r.categoria}</TableCell>
+                      <TableCell>{rotulo(r.categoria)}</TableCell>
                       <TableCell>
-                        <Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>{r.prioridade}</Badge>
+                        <Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>
+                          {rotulo(r.prioridade)}
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         <StatusBadge status={r.status ?? 'pendente'} />
@@ -268,7 +271,8 @@ export default function CanalEticaPage() {
             {selecionada && (
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground">
-                  <span className="capitalize">{selecionada.categoria}</span> · prioridade {selecionada.prioridade} ·{' '}
+                  <span>{rotulo(selecionada.categoria)}</span> · prioridade{' '}
+                  {rotulo(selecionada.prioridade).toLowerCase()} ·{' '}
                   {selecionada.anonimo ? 'anônima' : 'não anônima (identidade não registrada)'}
                 </div>
                 <div>

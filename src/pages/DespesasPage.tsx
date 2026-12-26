@@ -1,4 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -382,9 +383,9 @@ export default function DespesasPage() {
                         {d.colaborador?.nome_completo || '—'}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || d.tipo}</Badge>
+                        <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || rotulo(d.tipo)}</Badge>
                       </TableCell>
-                      <TableCell className="font-body text-sm">{d.categoria}</TableCell>
+                      <TableCell className="font-body text-sm">{rotulo(d.categoria)}</TableCell>
                       <TableCell className="max-w-[120px] truncate" title={d.descricao}>
                         {d.descricao}
                       </TableCell>

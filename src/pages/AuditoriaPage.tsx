@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useMemo, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -239,7 +240,7 @@ export default function AuditoriaPage() {
                       </TableCell>
                       <TableCell>
                         <Badge className={acaoColors[log.acao ?? ''] || 'bg-muted text-muted-foreground border-0'}>
-                          {log.acao}
+                          {rotulo(log.acao)}
                         </Badge>
                       </TableCell>
                       <TableCell className="font-body text-sm">

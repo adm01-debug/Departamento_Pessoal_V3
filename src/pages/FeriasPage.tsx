@@ -19,6 +19,8 @@ import {
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
 import { useFerias } from '@/hooks/useFerias';
+import { useQuery } from '@tanstack/react-query';
+import { colaboradorService } from '@/services';
 import { useFeriasAprovacao } from '@/hooks/useFeriasAprovacao';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useAuth } from '@/contexts';
@@ -93,6 +95,16 @@ export default function FeriasPage() {
   });
 
   useDataAccessLog('ferias', empresaAtual?.id, empresaAtual?.id);
+
+  // Mapa id → nome para o cartão de alertas de pagamento não expor o id interno.
+  const { data: colaboradores = [] } = useQuery({
+    queryKey: ['colaboradores', empresaAtual?.id],
+    queryFn: () => colaboradorService.list(empresaAtual!.id),
+    enabled: !!empresaAtual?.id,
+  });
+  const nomesColaboradores = Object.fromEntries(
+    colaboradores.map((c) => [c.id, c.nome_completo ?? 'Colaborador sem nome'])
+  );
 
   const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar, rejeitando, cancelando } =
     useFeriasAprovacao();
@@ -240,7 +252,7 @@ export default function FeriasPage() {
                     </Label>
                     <Input
                       type="number"
-                      placeholder="5000.00"
+                      placeholder="Ex.: 5000,00"
                       value={calcForm.salario}
                       onChange={(e) => setCalcForm((p) => ({ ...p, salario: e.target.value }))}
                       className="rounded-xl"
@@ -361,7 +373,7 @@ export default function FeriasPage() {
           <TabsContent value="dashboard" className="space-y-6">
             <FeriasAlertasCriticosCard />
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <FeriasAlertasPagamentoCard />
+              <FeriasAlertasPagamentoCard nomesColaboradores={nomesColaboradores} />
               <FeriasReconciliacaoCard />
             </div>
             <FeriasReconciliacaoHistoricoCard />

@@ -2271,7 +2271,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n "\{(j\.tipo|r\.metodo|f\.tipo|r\.tipo \|\| '-')\}" src/pages/{Jornadas,ControleAcesso,Feriados,Escalas}Page.tsx = 0 (hoje 4). rg -n 'storage://|Colaborador: \{row\.colaborador_id\}' src/components/ferias/FeriasAlertasPagamentoCard.tsx = 0 (hoje 2). Teste novo: rotulo('doenca_ocupacional') = 'Doença ocupacional', rotulo('novo_valor') = 'Novo valor', rotulo(null) = '—'. O teste de FeriasAlertasPagamentoCard segue verde. Em 1366x768, nenhuma coluna de tipo, categoria ou prioridade das rotas citadas mostra underline ou palavra sem acento.
 - **Impacto:** A · **Esforço:** G · **Risco:** B
 - **Depende de:** E025, E142
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E144 — Mostrar seguradora e apólice no lugar do código interno do seguro
 

@@ -1,4 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -331,8 +332,8 @@ export default function ContabilidadePage() {
                         <TableRow key={p.id}>
                           <TableCell className="font-mono font-semibold">{p.codigo}</TableCell>
                           <TableCell className="font-body">{p.nome}</TableCell>
-                          <TableCell className="capitalize font-body text-xs">{p.tipo}</TableCell>
-                          <TableCell className="capitalize font-body text-xs">{p.natureza}</TableCell>
+                          <TableCell className="font-body text-xs">{rotulo(p.tipo)}</TableCell>
+                          <TableCell className="font-body text-xs">{rotulo(p.natureza)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

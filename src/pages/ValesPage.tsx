@@ -401,7 +401,7 @@ export default function ValesPage() {
                       {va?.map((r) => (
                         <TableRow key={r.id}>
                           <TableCell className="font-medium">{r.colaborador?.nome_completo || '-'}</TableCell>
-                          <TableCell className="capitalize">{r.tipo || 'VA'}</TableCell>
+                          <TableCell>{rotulo(r.tipo, 'Vale alimentação')}</TableCell>
                           <TableCell>{fmt(r.valor_por_dia)}</TableCell>
                           <TableCell>{fmt(r.valor_mensal)}</TableCell>
                           <TableCell>{r.dias_uteis ?? '-'}</TableCell>

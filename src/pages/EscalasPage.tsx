@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -275,7 +276,7 @@ export default function EscalasPage() {
                   {data?.map((r) => (
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{r.nome}</TableCell>
-                      <TableCell>{r.tipo || '-'}</TableCell>
+                      <TableCell>{rotulo(r.tipo)}</TableCell>
                       <TableCell className="text-right tabular-nums">{r.dias_trabalho ?? '-'}</TableCell>
                       <TableCell className="text-right tabular-nums">{r.dias_folga ?? '-'}</TableCell>
                       <TableCell>

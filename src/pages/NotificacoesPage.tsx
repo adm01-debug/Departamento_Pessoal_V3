@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -440,13 +441,13 @@ export default function NotificacoesPage() {
                     <TableBody>
                       {historicoAlertas.map((a) => (
                         <TableRow key={a.id}>
-                          <TableCell className="font-medium capitalize">{a.tipo}</TableCell>
+                          <TableCell className="font-medium">{rotulo(a.tipo)}</TableCell>
                           <TableCell className="max-w-xs truncate">{a.mensagem}</TableCell>
                           <TableCell>
                             <Badge
                               className={`text-xs ${nivelColors[a.nivel] || 'bg-muted text-muted-foreground'} border-0`}
                             >
-                              {a.nivel}
+                              {rotulo(a.nivel)}
                             </Badge>
                           </TableCell>
                           <TableCell>{a.valor}</TableCell>
