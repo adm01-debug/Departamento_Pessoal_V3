@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -59,6 +60,7 @@ function formatarDataHora(valor?: string | null) {
 }
 
 export default function IndicadoresPessoalPage() {
+  const navigate = useNavigate();
   const { empresaAtualId } = useEmpresas();
   const [janela, setJanela] = useState<Janela>('90');
   const { data, isLoading, isFetching, isError, error, refetch } = useIndicadoresPessoal(
@@ -161,7 +163,7 @@ export default function IndicadoresPessoalPage() {
       />
       <PageLayout
         title="Indicadores de Pessoal"
-        description="Consolidado das views de indicadores — atualizado pelo refresh diário"
+        description="Movimentação, afastamentos e férias, com recálculo automático diário"
         icon={<Activity className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
@@ -204,240 +206,250 @@ export default function IndicadoresPessoalPage() {
           <EmptyState
             icon={Activity}
             title="Sem indicadores no período"
-            description="As views de indicadores são recalculadas todos os dias às 05:00. Assim que houver movimentação de pessoal no período, os números aparecem aqui."
+            description="O recálculo automático roda todos os dias às 05:00. Os números aparecem aqui assim que houver movimentação no período."
             className="mb-6"
+            secondaryAction={{ label: 'Ver colaboradores', onClick: () => navigate('/colaboradores') }}
           />
         )}
 
-        {/* KPI Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-          {isLoading
-            ? Array.from({ length: 4 }).map((_, i) => <KPICardSkeleton key={i} />)
-            : kpis.map((kpi, i) => (
-                <motion.div
-                  key={kpi.label}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <Card className="border rounded-2xl overflow-hidden h-full">
-                    <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className={cn('p-1.5 rounded-lg bg-gradient-to-br', kpi.gradient)}>
-                          <kpi.icon className="h-3.5 w-3.5 text-primary-foreground" />
-                        </div>
-                        {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
-                      </div>
-                      <p className="text-data">{kpi.value}</p>
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
-                        {kpi.delta !== undefined && (
-                          <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-badge px-1.5">
-                            {kpi.delta >= 0 ? (
-                              <ArrowUpRight className="h-3 w-3" />
-                            ) : (
-                              <ArrowDownRight className="h-3 w-3" />
+        {!semDados && !isError && (
+          <>
+            {/* KPI Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+              {isLoading
+                ? Array.from({ length: 4 }).map((_, i) => <KPICardSkeleton key={i} />)
+                : kpis.map((kpi, i) => (
+                    <motion.div
+                      key={kpi.label}
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                    >
+                      <Card className="border rounded-2xl overflow-hidden h-full">
+                        <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
+                        <CardContent className="p-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <div className={cn('p-1.5 rounded-lg bg-gradient-to-br', kpi.gradient)}>
+                              <kpi.icon className="h-3.5 w-3.5 text-primary-foreground" />
+                            </div>
+                            {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
+                          </div>
+                          <p className="text-data">{kpi.value}</p>
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
+                            {kpi.delta !== undefined && (
+                              <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-badge px-1.5">
+                                {kpi.delta >= 0 ? (
+                                  <ArrowUpRight className="h-3 w-3" />
+                                ) : (
+                                  <ArrowDownRight className="h-3 w-3" />
+                                )}
+                                {Math.abs(kpi.delta).toFixed(1)}%
+                              </Badge>
                             )}
-                            {Math.abs(kpi.delta).toFixed(1)}%
-                          </Badge>
-                        )}
-                      </div>
-                      <p className="text-caption text-muted-foreground mt-1 truncate">{kpi.detalhe}</p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-        </div>
+                          </div>
+                          <p className="text-caption text-muted-foreground mt-1 truncate">{kpi.detalhe}</p>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  ))}
+            </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="border rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-heading font-display">Efetivo e movimentação</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <ChartSkeleton />
-              ) : serie.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-12 text-center">Sem série mensal de movimentação.</p>
-              ) : (
-                <ResponsiveContainer width="100%" height={300}>
-                  <ComposedChart data={serie}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                    <YAxis yAxisId="pessoas" tick={EIXO_GRAFICO} />
-                    <YAxis yAxisId="fluxo" orientation="right" tick={EIXO_GRAFICO} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend
-                      wrapperStyle={LEGENDA_GRAFICO}
-                      iconSize={8}
-                      formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                    />
-                    <Bar
-                      yAxisId="fluxo"
-                      dataKey="admissoes"
-                      name="Admissões"
-                      fill="hsl(var(--success))"
-                      radius={[4, 4, 0, 0]}
-                    />
-                    <Bar
-                      yAxisId="fluxo"
-                      dataKey="desligamentos"
-                      name="Desligamentos"
-                      fill="hsl(var(--destructive-vivid))"
-                      radius={[4, 4, 0, 0]}
-                    />
-                    <Line
-                      yAxisId="pessoas"
-                      dataKey="efetivo_fim"
-                      name="Efetivo no fim do mês"
-                      stroke="hsl(var(--chart-1))"
-                      strokeWidth={2}
-                      dot={{ r: 3 }}
-                    />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="border rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-heading font-display">Turnover mensal (%)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <ChartSkeleton />
-              ) : serie.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-12 text-center">Sem série mensal de turnover.</p>
-              ) : (
-                <ResponsiveContainer width="100%" height={300}>
-                  <ComposedChart data={serie}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                    <YAxis tick={EIXO_GRAFICO} unit="%" />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Bar dataKey="turnover_pct" name="Turnover (%)" fill="hsl(var(--warning))" radius={[4, 4, 0, 0]} />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="border rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-heading font-display">Afastamentos por tipo (12 meses)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <ChartSkeleton />
-              ) : afastamentosPorTipo.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-12 text-center">
-                  Nenhum afastamento registrado nos últimos 12 meses.
-                </p>
-              ) : (
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={afastamentosPorTipo} layout="vertical" margin={{ left: 8, right: 16 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
-                    <YAxis type="category" dataKey="tipo" width={120} tick={EIXO_GRAFICO} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Bar dataKey="total" name="Afastamentos" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="border rounded-2xl">
-            <CardHeader>
-              <CardTitle className="text-heading font-display">Cadastros por departamento</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <ChartSkeleton />
-              ) : departamentos.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-12 text-center">
-                  Nenhum cadastro no período selecionado.
-                </p>
-              ) : (
-                <div className="space-y-3" data-testid="departamentos">
-                  {departamentos.slice(0, 8).map((item) => (
-                    <div key={item.departamento}>
-                      <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-body truncate">{item.departamento}</span>
-                        <span className="text-muted-foreground font-display">{item.total}</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary to-primary-glow"
-                          style={{
-                            width: `${maiorDepartamento > 0 ? (item.total / maiorDepartamento) * 100 : 0}%`,
-                          }}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <Card className="border rounded-2xl">
+                <CardHeader>
+                  <CardTitle className="text-heading font-display">Efetivo e movimentação</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {isLoading ? (
+                    <ChartSkeleton />
+                  ) : serie.length === 0 ? (
+                    <p className="text-xs text-muted-foreground py-12 text-center">Sem série mensal de movimentação.</p>
+                  ) : (
+                    <ResponsiveContainer width="100%" height={300}>
+                      <ComposedChart data={serie}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                        <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
+                        <YAxis yAxisId="pessoas" tick={EIXO_GRAFICO} />
+                        <YAxis yAxisId="fluxo" orientation="right" tick={EIXO_GRAFICO} />
+                        <Tooltip contentStyle={TOOLTIP_STYLE} />
+                        <Legend
+                          wrapperStyle={LEGENDA_GRAFICO}
+                          iconSize={8}
+                          formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
                         />
-                      </div>
-                      <div className="flex gap-1.5 mt-1">
-                        <Badge variant="secondary" className="text-badge px-1.5">
-                          {item.ativos} ativos
-                        </Badge>
-                        {item.em_ferias > 0 && (
-                          <Badge variant="outline" className="text-badge px-1.5">
-                            {item.em_ferias} férias
-                          </Badge>
-                        )}
-                        {item.afastados > 0 && (
-                          <Badge variant="outline" className="text-badge px-1.5">
-                            {item.afastados} afastados
-                          </Badge>
-                        )}
-                        {item.desligados > 0 && (
-                          <Badge variant="outline" className="text-badge px-1.5">
-                            {item.desligados} desligados
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                        <Bar
+                          yAxisId="fluxo"
+                          dataKey="admissoes"
+                          name="Admissões"
+                          fill="hsl(var(--success))"
+                          radius={[4, 4, 0, 0]}
+                        />
+                        <Bar
+                          yAxisId="fluxo"
+                          dataKey="desligamentos"
+                          name="Desligamentos"
+                          fill="hsl(var(--destructive-vivid))"
+                          radius={[4, 4, 0, 0]}
+                        />
+                        <Line
+                          yAxisId="pessoas"
+                          dataKey="efetivo_fim"
+                          name="Efetivo no fim do mês"
+                          stroke="hsl(var(--chart-1))"
+                          strokeWidth={2}
+                          dot={{ r: 3 }}
+                        />
+                      </ComposedChart>
+                    </ResponsiveContainer>
+                  )}
+                </CardContent>
+              </Card>
 
-          <Card className="border rounded-2xl lg:col-span-2">
-            <CardHeader>
-              <CardTitle className="text-heading font-display">Maiores saldos de férias</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <ChartSkeleton />
-              ) : topFerias.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-8 text-center">
-                  Nenhum colaborador ativo com saldo apurado.
-                </p>
-              ) : (
-                <div className="divide-y divide-border" data-testid="ferias-lista">
-                  {topFerias.map((colaborador) => (
-                    <div key={colaborador.colaborador_id} className="flex items-center justify-between py-2 gap-3">
-                      <div className="min-w-0">
-                        <p className="text-xs font-body truncate">{colaborador.nome}</p>
-                        <p className="text-caption text-muted-foreground truncate">
-                          {colaborador.departamento} · {Number(colaborador.anos_trabalhados)} ano(s) de casa ·{' '}
-                          {colaborador.gozos_12m} gozo(s) em 12 meses
-                        </p>
-                      </div>
-                      <Badge
-                        variant={colaborador.saldo_dias > 30 ? 'destructive' : 'secondary'}
-                        className="text-caption shrink-0"
-                      >
-                        {Number(colaborador.saldo_dias).toFixed(0)} dias
-                      </Badge>
+              <Card className="border rounded-2xl">
+                <CardHeader>
+                  <CardTitle className="text-heading font-display">Turnover mensal (%)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {isLoading ? (
+                    <ChartSkeleton />
+                  ) : serie.length === 0 ? (
+                    <p className="text-xs text-muted-foreground py-12 text-center">Sem série mensal de turnover.</p>
+                  ) : (
+                    <ResponsiveContainer width="100%" height={300}>
+                      <ComposedChart data={serie}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                        <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
+                        <YAxis tick={EIXO_GRAFICO} unit="%" />
+                        <Tooltip contentStyle={TOOLTIP_STYLE} />
+                        <Bar
+                          dataKey="turnover_pct"
+                          name="Turnover (%)"
+                          fill="hsl(var(--warning))"
+                          radius={[4, 4, 0, 0]}
+                        />
+                      </ComposedChart>
+                    </ResponsiveContainer>
+                  )}
+                </CardContent>
+              </Card>
+
+              <Card className="border rounded-2xl">
+                <CardHeader>
+                  <CardTitle className="text-heading font-display">Afastamentos por tipo (12 meses)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {isLoading ? (
+                    <ChartSkeleton />
+                  ) : afastamentosPorTipo.length === 0 ? (
+                    <p className="text-xs text-muted-foreground py-12 text-center">
+                      Nenhum afastamento registrado nos últimos 12 meses.
+                    </p>
+                  ) : (
+                    <ResponsiveContainer width="100%" height={300}>
+                      <BarChart data={afastamentosPorTipo} layout="vertical" margin={{ left: 8, right: 16 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                        <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
+                        <YAxis type="category" dataKey="tipo" width={120} tick={EIXO_GRAFICO} />
+                        <Tooltip contentStyle={TOOLTIP_STYLE} />
+                        <Bar dataKey="total" name="Afastamentos" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                </CardContent>
+              </Card>
+
+              <Card className="border rounded-2xl">
+                <CardHeader>
+                  <CardTitle className="text-heading font-display">Cadastros por departamento</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {isLoading ? (
+                    <ChartSkeleton />
+                  ) : departamentos.length === 0 ? (
+                    <p className="text-xs text-muted-foreground py-12 text-center">
+                      Nenhum cadastro no período selecionado.
+                    </p>
+                  ) : (
+                    <div className="space-y-3" data-testid="departamentos">
+                      {departamentos.slice(0, 8).map((item) => (
+                        <div key={item.departamento}>
+                          <div className="flex items-center justify-between text-xs mb-1">
+                            <span className="font-body truncate">{item.departamento}</span>
+                            <span className="text-muted-foreground font-display">{item.total}</span>
+                          </div>
+                          <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-gradient-to-r from-primary to-primary-glow"
+                              style={{
+                                width: `${maiorDepartamento > 0 ? (item.total / maiorDepartamento) * 100 : 0}%`,
+                              }}
+                            />
+                          </div>
+                          <div className="flex gap-1.5 mt-1">
+                            <Badge variant="secondary" className="text-badge px-1.5">
+                              {item.ativos} ativos
+                            </Badge>
+                            {item.em_ferias > 0 && (
+                              <Badge variant="outline" className="text-badge px-1.5">
+                                {item.em_ferias} férias
+                              </Badge>
+                            )}
+                            {item.afastados > 0 && (
+                              <Badge variant="outline" className="text-badge px-1.5">
+                                {item.afastados} afastados
+                              </Badge>
+                            )}
+                            {item.desligados > 0 && (
+                              <Badge variant="outline" className="text-badge px-1.5">
+                                {item.desligados} desligados
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              <Card className="border rounded-2xl lg:col-span-2">
+                <CardHeader>
+                  <CardTitle className="text-heading font-display">Maiores saldos de férias</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {isLoading ? (
+                    <ChartSkeleton />
+                  ) : topFerias.length === 0 ? (
+                    <p className="text-xs text-muted-foreground py-8 text-center">
+                      Nenhum colaborador ativo com saldo apurado.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-border" data-testid="ferias-lista">
+                      {topFerias.map((colaborador) => (
+                        <div key={colaborador.colaborador_id} className="flex items-center justify-between py-2 gap-3">
+                          <div className="min-w-0">
+                            <p className="text-xs font-body truncate">{colaborador.nome}</p>
+                            <p className="text-caption text-muted-foreground truncate">
+                              {colaborador.departamento} · {Number(colaborador.anos_trabalhados)} ano(s) de casa ·{' '}
+                              {colaborador.gozos_12m} gozo(s) em 12 meses
+                            </p>
+                          </div>
+                          <Badge
+                            variant={colaborador.saldo_dias > 30 ? 'destructive' : 'secondary'}
+                            className="text-caption shrink-0"
+                          >
+                            {Number(colaborador.saldo_dias).toFixed(0)} dias
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </>
+        )}
 
         {frescor.atrasado && (
           <div
