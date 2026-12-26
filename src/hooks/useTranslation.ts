@@ -19,6 +19,7 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
+import { dataLocal } from '@/utils/dateLocal';
 
 export type Locale = 'pt-BR' | 'en-US' | 'es-ES';
 
@@ -179,7 +180,7 @@ export function useTranslation() {
   /** Formatar data: formatDate(new Date(), 'short') */
   const formatDate = useCallback(
     (date: Date | string | number, options?: Intl.DateTimeFormatOptions): string => {
-      const d = typeof date === 'string' || typeof date === 'number' ? new Date(date) : date;
+      const d = typeof date === 'string' || typeof date === 'number' ? dataLocal(date) : date;
       const opts = options ?? LOCALE_CONFIG[locale].dateFormat;
       return new Intl.DateTimeFormat(locale, opts).format(d);
     },

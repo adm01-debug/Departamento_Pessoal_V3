@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 interface FeriasDashboardProps {
   data: Ferias[];
@@ -24,7 +25,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
   const barData = last6Months.map((month) => {
     const monthStr = format(month, 'MMM', { locale: ptBR });
     const count = data.filter((f) => {
-      const d = new Date(f.data_inicio);
+      const d = dataLocal(f.data_inicio);
       return d.getMonth() === month.getMonth() && d.getFullYear() === month.getFullYear();
     }).length;
     return { name: monthStr, total: count };
@@ -43,8 +44,8 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
   // Próximos em gozo
   const proximos = [...data]
-    .filter((f) => new Date(f.data_inicio) >= new Date() && f.status === 'aprovada')
-    .sort((a, b) => new Date(a.data_inicio).getTime() - new Date(b.data_inicio).getTime())
+    .filter((f) => f.data_inicio >= todayLocalISO() && f.status === 'aprovada')
+    .sort((a, b) => dataLocal(a.data_inicio).getTime() - dataLocal(b.data_inicio).getTime())
     .slice(0, 5);
 
   return (
@@ -138,7 +139,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                         {f.colaborador?.nome_completo}
                       </p>
                       <p className="text-[11px] text-muted-foreground font-body">
-                        {format(new Date(f.data_inicio), 'dd/MM/yyyy')} — {format(new Date(f.data_fim), 'dd/MM/yyyy')}
+                        {format(dataLocal(f.data_inicio), 'dd/MM/yyyy')} — {format(dataLocal(f.data_fim), 'dd/MM/yyyy')}
                       </p>
                     </div>
                   </div>

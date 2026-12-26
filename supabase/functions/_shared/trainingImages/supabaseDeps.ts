@@ -11,7 +11,7 @@
  * contra cobrança duplicada fica no pipeline + `claim_training_image`.
  * ============================================================================
  */
-import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.45.0';
 import {
   TENTATIVAS_MAX_PIPELINE,
   type DepsPipelineCapa,

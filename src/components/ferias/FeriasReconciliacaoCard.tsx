@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { GitCompareArrows, AlertCircle, MailWarning } from 'lucide-react';
 import { useReconciliacaoFolha, type SituacaoReconciliacao } from '@/hooks/ferias/useReconciliacaoFolha';
+import { dataLocal } from '@/utils/dateLocal';
 
 const meta: Record<
   SituacaoReconciliacao,
@@ -52,11 +53,11 @@ export function FeriasReconciliacaoCard() {
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
                       Competência{' '}
-                      {new Date(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
+                      {dataLocal(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
                       {' · '}
                       {row.rubricas_geradas}/{row.rubricas_esperadas} rubricas
                       {' · '}
-                      Início {new Date(row.data_inicio).toLocaleDateString('pt-BR')}
+                      Início {dataLocal(row.data_inicio).toLocaleDateString('pt-BR')}
                     </p>
                   </div>
                 </li>

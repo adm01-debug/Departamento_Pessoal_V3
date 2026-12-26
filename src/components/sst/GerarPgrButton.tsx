@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { FileText, Loader2, Download, ShieldCheck } from 'lucide-react';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface Programa {
   id: string;
@@ -139,8 +140,8 @@ export function GerarPgrButton() {
                       </Badge>
                     </div>
                     <div className="text-xs text-muted-foreground">
-                      Emitido: {new Date(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}
-                      {new Date(p.data_validade).toLocaleDateString('pt-BR')}
+                      Emitido: {dataLocal(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}
+                      {dataLocal(p.data_validade).toLocaleDateString('pt-BR')}
                     </div>
                     {p.hash_sha256 && (
                       <div className="text-[10px] font-mono text-muted-foreground truncate max-w-md">

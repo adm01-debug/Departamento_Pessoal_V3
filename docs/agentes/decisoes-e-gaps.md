@@ -37,13 +37,14 @@
   (inclui `now()`). Nenhuma linha existente e alterada pela migration.
 - **Verificacao (Postgres 15 descartavel, com o corpo real aplicado):**
 
-  | Cenario | `p_ip` enviado | `x-forwarded-for` | Gravado |
-  | --- | --- | --- | --- |
-  | `anon`, sem cabecalho | `1.2.3.4` | ausente | `NULL` |
-  | `authenticated`, com gateway | `9.9.9.9` | `203.0.113.9, 70.41.3.18` | `70.41.3.18` |
+  | Cenario                      | `p_ip` enviado | `x-forwarded-for`         | Gravado      |
+  | ---------------------------- | -------------- | ------------------------- | ------------ |
+  | `anon`, sem cabecalho        | `1.2.3.4`      | ausente                   | `NULL`       |
+  | `authenticated`, com gateway | `9.9.9.9`      | `203.0.113.9, 70.41.3.18` | `70.41.3.18` |
 
   Sidecar `.verify.sql` reprova a funcao se ela voltar a usar `p_ip` fora do `service_role`, se perder
   `x-forwarded-for` ou se `anon` perder `EXECUTE`. Passou.
+
 - **Pendente de aplicacao (regra 8):** a migration `20261205091000_medida_ciencia_ip_do_gateway.sql` entra no
   lote final de `canonical-migrations.yml` e so vai a producao com aprovacao do dono.
 
@@ -95,15 +96,15 @@ migração `20260723113000` (as policies existiam sem o bucket → upload do PDF
 
 Críticos: nenhum bloqueante.
 
-| Gap | Impacto | Situação |
-| --- | --- | --- |
-| `noUnusedLocals:true` pode alertar | Warnings no build | Aceitar ou limpar |
-| CodeQL unused-local (99 restantes) | Ruído no painel GHAS | Fechar em batch (W82 contínuo) |
-| `extract-zip ≤2.0.1`, `sprintf-js ≤1.1.3`, `uuid@8.3.2` em `@lhci/cli`, `basic-ftp` | DevDeps transitivas sem fix upstream (CI read-only) | Aguardar upstream; override de `uuid` para 14 é inválido (`@lhci/cli` exige `^8.3.1`) |
-| `workflows-report.yml` + `GITHUB_TOKEN` | PRs do bot não disparam `pull_request` | Limitação do GitHub; workaround = GitHub App ou PAT (ação do dono) |
-| `admissao_registrar_documento` fora da `RPC_ALLOWLIST` | Tem GRANT para anon/authenticated, acessível via PostgREST sem bridge | Baixo risco (token interno como arg); avaliar entrar na allowlist |
-| Policies `role: public` em `empresas`, `user_empresas`, `auditoria_logs`, `configuracoes_esocial` | Possível acesso sem `auth.uid()` | Auditar corpo USING(); adicionar guard se ausente |
-| Docker images com tags mutáveis (`node:22-alpine`, `nginx:alpine`) | Supply chain | Adicionar digest SHA |
+| Gap                                                                                               | Impacto                                                               | Situação                                                                              |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `noUnusedLocals:true` pode alertar                                                                | Warnings no build                                                     | Aceitar ou limpar                                                                     |
+| CodeQL unused-local (99 restantes)                                                                | Ruído no painel GHAS                                                  | Fechar em batch (W82 contínuo)                                                        |
+| `extract-zip ≤2.0.1`, `sprintf-js ≤1.1.3`, `uuid@8.3.2` em `@lhci/cli`, `basic-ftp`               | DevDeps transitivas sem fix upstream (CI read-only)                   | Aguardar upstream; override de `uuid` para 14 é inválido (`@lhci/cli` exige `^8.3.1`) |
+| `workflows-report.yml` + `GITHUB_TOKEN`                                                           | PRs do bot não disparam `pull_request`                                | Limitação do GitHub; workaround = GitHub App ou PAT (ação do dono)                    |
+| `admissao_registrar_documento` fora da `RPC_ALLOWLIST`                                            | Tem GRANT para anon/authenticated, acessível via PostgREST sem bridge | Baixo risco (token interno como arg); avaliar entrar na allowlist                     |
+| Policies `role: public` em `empresas`, `user_empresas`, `auditoria_logs`, `configuracoes_esocial` | Possível acesso sem `auth.uid()`                                      | Auditar corpo USING(); adicionar guard se ausente                                     |
+| Docker images com tags mutáveis (`node:22-alpine`, `nginx:alpine`)                                | Supply chain                                                          | Adicionar digest SHA                                                                  |
 
 Já resolvidos (mantidos só para não reabrir): rate limiting fail-open do bridge (503 sem SERVICE_KEY);
 `ALTER DEFAULT PRIVILEGES` sem `FOR ROLE` (migration `20261021010000`); migrações `20261015170000` e
@@ -138,11 +139,11 @@ confirme no repo/GitHub antes de agir.
 
 Três tetos diferentes convivem no sistema e nenhum deles cita a fonte legal escolhida:
 
-| Onde | Teto | Base |
-| --- | --- | --- |
-| `src/components/descontos/NewLoanDialog.tsx` (`MARGEM_CONSIGNAVEL_TELA`) | 30% | `colaboradores.salario_base` |
-| `supabase/migrations/20261118235000_consignado_margem_consignavel_trigger.sql` | 35% | `colaboradores.salario_base` |
-| `src/calculators/rescisao.ts:157` e `beneficios` | 35% | salário **líquido** |
+| Onde                                                                           | Teto | Base                         |
+| ------------------------------------------------------------------------------ | ---- | ---------------------------- |
+| `src/components/descontos/NewLoanDialog.tsx` (`MARGEM_CONSIGNAVEL_TELA`)       | 30%  | `colaboradores.salario_base` |
+| `supabase/migrations/20261118235000_consignado_margem_consignavel_trigger.sql` | 35%  | `colaboradores.salario_base` |
+| `src/calculators/rescisao.ts:157` e `beneficios`                               | 35%  | salário **líquido**          |
 
 Hoje não há perda de função: a tela é a mais restritiva, então ela nunca libera o que o trigger recusa — o
 trigger é só o backstop de quem escreve direto na tabela, sem passar pela tela. O teste
@@ -160,13 +161,13 @@ Issue #667 acumula 48 comentários automáticos do CI sem nenhum diagnóstico. O
 **76 passaram, 11 falharam**, e as 11 têm uma causa só: a empresa da sessão E2E não tem os dados que os
 specs leem.
 
-| Medição em 19/11/2026 (MCP do Supabase) | Resultado |
-| --- | --- |
-| `empresas` | 2: `66104399…` TIME PROMO BRINDES (CNPJ `00000000000100`) e `61e7d382…` "E2E SEED LTDA — NAO USAR EM PRODUCAO" (CNPJ `00000000000191`) |
-| `user_empresas` com `is_default` na empresa de seed | só `ed8ba796…` e `7d2cba38…`, criados em 15/10/2026 16:15 junto com a empresa — as contas do E2E |
-| `feedbacks_360` | 6 linhas, **todas** em `66104399…` |
-| `ciclos_avaliacao` | 5 linhas, **todas** em `66104399…` |
-| `candidatos` | 5 linhas, **todos** em `66104399…` |
+| Medição em 19/11/2026 (MCP do Supabase)             | Resultado                                                                                                                              |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `empresas`                                          | 2: `66104399…` TIME PROMO BRINDES (CNPJ `00000000000100`) e `61e7d382…` "E2E SEED LTDA — NAO USAR EM PRODUCAO" (CNPJ `00000000000191`) |
+| `user_empresas` com `is_default` na empresa de seed | só `ed8ba796…` e `7d2cba38…`, criados em 15/10/2026 16:15 junto com a empresa — as contas do E2E                                       |
+| `feedbacks_360`                                     | 6 linhas, **todas** em `66104399…`                                                                                                     |
+| `ciclos_avaliacao`                                  | 5 linhas, **todas** em `66104399…`                                                                                                     |
+| `candidatos`                                        | 5 linhas, **todos** em `66104399…`                                                                                                     |
 
 A empresa de seed tem **zero** ciclo, **zero** feedback 360 e **zero** candidato. Daí as duas cadeias de
 falha:
@@ -197,11 +198,10 @@ Não dá para verificar nenhuma das duas neste container: a suíte autenticada p
 `E2E_USER_*` e do Supabase real. Enquanto isso o `Playwright E2E` segue vermelho na `main` e **não é check
 obrigatório** — o merge não trava, mas nenhum teste de ponta a ponta protege o sistema.
 
-
 ### QA-043 — Biometria do ponto: foto para conferencia humana (03/12/2026)
 
 **Decisao tomada e aplicada:** a validacao biometrica do ponto **deixou de ser automatica**. O sistema
-grava a foto e marca a batida como *pendente de conferencia humana do RH*. Nao existe mais
+grava a foto e marca a batida como _pendente de conferencia humana do RH_. Nao existe mais
 aprovacao/reprovacao de identidade por software.
 
 **Por que:** a rotina `validar-biometria` mandava ao endpoint de chat (`api.deepseek.com`) **uma unica
@@ -218,11 +218,10 @@ mudanca, entao nao existe batida que passou a ser aceita ou barrada — so o rot
 **Efeito colateral bom:** nenhuma foto de rosto sai mais para o provedor de IA (LGPD art. 5, II). Restam as
 duas rotinas de OCR, tratadas na etapa 044.
 
-**Alternativas descartadas:** (a) *desligar* a foto — perde a conferencia humana que hoje existe e nao ha
-ganho; (b) *contratar* api de verificacao facial real — custo novo e contrato, precisa de orcamento do dono.
+**Alternativas descartadas:** (a) _desligar_ a foto — perde a conferencia humana que hoje existe e nao ha
+ganho; (b) _contratar_ api de verificacao facial real — custo novo e contrato, precisa de orcamento do dono.
 Se o dono quiser (b) no futuro, e feature propria: troca o corpo de `validar-biometria` e volta a existir
 veredito automatico, agora legitimo.
-
 
 ### QA-052 — O que cada papel vê de CPF, PIS e salário: decidido no servidor (03/12/2026)
 
@@ -310,6 +309,7 @@ de uma empresa?** A resposta muda quem vê o histórico de ação de cada client
   `authenticated` em `audit_log_unified`, deixando o acesso só por RPC.
 
 Nenhum DDL foi escrito enquanto a decisão não existir.
+
 ### QA-180 — Dois módulos de tradução: fica o hook, sai a pasta `src/i18n` (03/12/2026)
 
 O repositório tinha dois módulos de i18n. Fica `src/hooks/useTranslation.ts` (carrega
@@ -411,17 +411,17 @@ Pré-requisito levantado: o caminho atual gera remessa sem `hash_integridade` e 
 Grep por função fora de `src/calculators/` e de `__tests__` retornou **zero** para as 7 do achado.
 Par vivo conferido, uma por uma, antes de apagar:
 
-| Função removida | Onde a regra roda de verdade |
-| --- | --- |
-| `calcularMultaFGTS` (40%/20%) | `src/utils/rescisaoCalc.ts:342-350` (campos `multaFGTS`) |
-| `calcularAvisoPrevioIndenizado` | `src/utils/rescisaoCalc.ts:269` (`avisoIndenizado`) |
-| `calcularMulta477` (art. 477 §8º) | `src/utils/rescisaoCalc.ts:118` (`multa477`) |
-| `calcularProvisaoFerias` | edge `calcular-provisoes` → RPC `replace_monthly_provisions` (`index.ts:305`) |
-| `calcularProvisao13` | idem |
-| `calcularMargemConsignado` (35%) | `MARGEM_CONSIGNAVEL_TELA`/`_BANCO` em `NewLoanDialog.tsx:20,32` + trigger `trg_consignado_valida_margem` |
+| Função removida                   | Onde a regra roda de verdade                                                                             |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `calcularMultaFGTS` (40%/20%)     | `src/utils/rescisaoCalc.ts:342-350` (campos `multaFGTS`)                                                 |
+| `calcularAvisoPrevioIndenizado`   | `src/utils/rescisaoCalc.ts:269` (`avisoIndenizado`)                                                      |
+| `calcularMulta477` (art. 477 §8º) | `src/utils/rescisaoCalc.ts:118` (`multa477`)                                                             |
+| `calcularProvisaoFerias`          | edge `calcular-provisoes` → RPC `replace_monthly_provisions` (`index.ts:305`)                            |
+| `calcularProvisao13`              | idem                                                                                                     |
+| `calcularMargemConsignado` (35%)  | `MARGEM_CONSIGNAVEL_TELA`/`_BANCO` em `NewLoanDialog.tsx:20,32` + trigger `trg_consignado_valida_margem` |
 
 **`calcularPLR` NÃO foi removida** — e isso é uma divergência consciente do plano. O plano manda
-parar se não houver par vivo (a função passa a ser caso de *ligar*, não de apagar), e não há: PLR não é
+parar se não houver par vivo (a função passa a ser caso de _ligar_, não de apagar), e não há: PLR não é
 calculada em nenhuma tela, `src/utils/folhaCalc.ts`, `_shared` das edges ou no banco (`LIMITE_ISENCAO_PLR`
 e `FAIXAS_PLR_2026` só existem em `calculators/`). Removê-la apagaria a única implementação da tabela
 de IRRF de PLR do sistema. Fica registrada como **lacuna**: PLR está implementada e não está ligada a
@@ -480,11 +480,11 @@ engano.
 
 **Duplicatas reais — mesma função, dois nomes ativos:**
 
-| Função chamada | Fica | Sai | Horário |
-| --- | --- | --- | --- |
-| `purge_expired_idempotency_keys()` | `purge-idempotency-daily` | `purge_expired_idempotency_keys_daily` | 03:00 × 03:15 |
-| `cleanup_security_logs()` | `cleanup-security-logs-daily` | `cleanup-rate-limits-daily` | **ambos 03:30** |
-| — (rotina separada) | `cleanup-ciencia-rate-limits` | — | 07:00, chama `cleanup_ciencia_rate_limits()`, **não** é duplicata |
+| Função chamada                     | Fica                          | Sai                                    | Horário                                                           |
+| ---------------------------------- | ----------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| `purge_expired_idempotency_keys()` | `purge-idempotency-daily`     | `purge_expired_idempotency_keys_daily` | 03:00 × 03:15                                                     |
+| `cleanup_security_logs()`          | `cleanup-security-logs-daily` | `cleanup-rate-limits-daily`            | **ambos 03:30**                                                   |
+| — (rotina separada)                | `cleanup-ciencia-rate-limits` | —                                      | 07:00, chama `cleanup_ciencia_rate_limits()`, **não** é duplicata |
 
 Atenção: o nome `cleanup-rate-limits-daily` **mente** — ele chama `cleanup_security_logs()`, não
 `purge_rate_limits()`. A limpeza de rate limit de verdade é `purge-rate-limits-hourly` (`purge_rate_limits(86400)`),
@@ -513,10 +513,10 @@ respectivamente (para rollback). Nada mais entra.
 **Decisão:** a migration `20261204100000_cron_desduplicacao.sql` remove **só** os dois nomes que a medição da
 187 provou duplicados, mantendo o de menor frequência suficiente:
 
-| Função | Mantém | Remove | Schedule de origem (rollback) |
-| --- | --- | --- | --- |
-| `purge_expired_idempotency_keys()` | `purge-idempotency-daily` (03:00) | `purge_expired_idempotency_keys_daily` | `15 3 * * *` |
-| `cleanup_security_logs()` | `cleanup-security-logs-daily` (03:30) | `cleanup-rate-limits-daily` | `30 3 * * *` |
+| Função                             | Mantém                                | Remove                                 | Schedule de origem (rollback) |
+| ---------------------------------- | ------------------------------------- | -------------------------------------- | ----------------------------- |
+| `purge_expired_idempotency_keys()` | `purge-idempotency-daily` (03:00)     | `purge_expired_idempotency_keys_daily` | `15 3 * * *`                  |
+| `cleanup_security_logs()`          | `cleanup-security-logs-daily` (03:30) | `cleanup-rate-limits-daily`            | `30 3 * * *`                  |
 
 Os dois agendamentos comentados (`refresh-passivo-23h`, `training-image-dispatch`) **não** entram: a 187
 provou que não há função nem segredo para eles.
@@ -569,18 +569,18 @@ Medido em **04/12/2026** direto em `information_schema` / `pg_constraint` / `pg_
 **1) `empresa_id` nullable — 112 tabelas BASE** (o achado dizia 105; contando views seriam 146). O que importa
 nao e a nullable em si, e onde ja existe linha orfa. **10 tabelas tem `empresa_id` NULL de verdade:**
 
-| Tabela | Linhas com `empresa_id` NULL |
-| --- | --- |
-| `audit_log_unified` | 4012 |
-| `audit_log` | 728 |
-| `auditoria_logs` | 590 |
-| `query_telemetry` | 68 |
-| `logs_sistema` | 16 |
-| `rubricas_folha` | **13** |
-| `afastamentos` | **2** |
-| `times` | **2** |
-| `departamentos` | **1** |
-| `backup_logs` | 1 |
+| Tabela              | Linhas com `empresa_id` NULL |
+| ------------------- | ---------------------------- |
+| `audit_log_unified` | 4012                         |
+| `audit_log`         | 728                          |
+| `auditoria_logs`    | 590                          |
+| `query_telemetry`   | 68                           |
+| `logs_sistema`      | 16                           |
+| `rubricas_folha`    | **13**                       |
+| `afastamentos`      | **2**                        |
+| `times`             | **2**                        |
+| `departamentos`     | **1**                        |
+| `backup_logs`       | 1                            |
 
 As seis primeiras sao log/telemetria — NULL nelas e esperado (evento de sistema, sem tenant). **As quatro em
 negrito sao dado de negocio filtrado por `empresa_id` na RLS**: `rubricas_folha` (13), `afastamentos` (2),
@@ -596,12 +596,12 @@ Entrada da 149/150.
 
 **4) Regras de delete em FK — 600 FKs:**
 
-| Regra | FKs |
-| --- | --- |
-| CASCADE | **303** |
-| NO ACTION | 173 |
-| SET NULL | 99 |
-| RESTRICT | 25 |
+| Regra     | FKs     |
+| --------- | ------- |
+| CASCADE   | **303** |
+| NO ACTION | 173     |
+| SET NULL  | 99      |
+| RESTRICT  | 25      |
 
 As maiores fontes de CASCADE sao as piores: **`colaboradores` (76)** e **`empresas` (73)**. Ou seja, apagar um
 colaborador ou uma empresa arrasta, em cascata, o historico ligado a ela. E o achado DB-01 confirmado com
@@ -839,7 +839,7 @@ deslocado, e data que o Postgres recusa devolvia **500**. Agora o corpo passa po
   civil do uso fiscal e o front (`GerarAFDDialog`/`GerarAEJDialog`) pede períodos
   de competência.
 - Campos ausentes continuam com a **mensagem histórica** (`empresa_id,
-  periodo_inicio, periodo_fim são obrigatórios`) e 400, para não mudar o texto que
+periodo_inicio, periodo_fim são obrigatórios`) e 400, para não mudar o texto que
   aparecia na tela.
 - `.strict()` é seguro aqui: as duas funções só consomem esses três campos — ao
   contrário de `distribuir-holerites`, que também lê `idempotency_key`.
@@ -884,7 +884,7 @@ chamam o próprio projeto):
    rede e qualquer exceção caem no mesmo caminho de **403 `CAPTCHA_FAILED`**
    que já existia: fail-closed, o login **não** é liberado.
 2. `_shared/sentry.ts:94` — envio do envelope. Passou por `safeFetch(...,
-   { timeoutMs: 3_000, tag: 'sentry' })`, e a falha continua **engolida** (agora
+{ timeoutMs: 3_000, tag: 'sentry' })`, e a falha continua **engolida** (agora
    com `console.warn` em vez de `console.error`, para não ruído de alarme):
    telemetria não pode derrubar a função.
 
@@ -899,7 +899,7 @@ dois arquivos · `_shared` + `auth-login` = **139/139** · `deno lint` = 1 `any`
 
 ## QA-216 — AdminRoute: esperar os papéis e separar falha técnica de negativa (etapa 216)
 
-**Problema.** `AdminRoute` só olhava `isReady` (a *sessão* resolveu) e `isAdmin`.
+**Problema.** `AdminRoute` só olhava `isReady` (a _sessão_ resolveu) e `isAdmin`.
 `isAdmin` vem do RPC de papéis, que termina **depois** da sessão. Nesse intervalo
 `isAdmin` é `false`, então o admin legítimo via **"Acesso Restrito"** por um instante
 antes de entrar — e, se o RPC falhasse, via "Acesso Restrito" para sempre, sem
@@ -1087,6 +1087,7 @@ código: afirmava o compliance de qualquer empresa sem ler nada dela.
 **Decisão.** O catálogo (texto da norma) ficou em `sstNrAvaliacao.ts`, separado
 da tela. O selo agora é `aplicável` / `não aplicável` / `não avaliado`, sempre
 com o motivo em uma linha:
+
 - **NR-7 e NR-9** — aplicável quando a empresa tem colaborador `ativo`; não
   aplicável quando o count é zero; não avaliado quando a leitura falha.
 - **NR-15** — aplicável se o inventário de riscos tem categoria Físico, Químico
@@ -1193,12 +1194,12 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 
 **Solução:** módulo puro `supabase/functions/_shared/janelaPontoOffline.ts`, aplicado na edge `processar-ponto-offline`, em tres faixas medidas contra o relogio do servidor (nunca o do aparelho):
 
-| Faixa | Regra | Efeito |
-| --- | --- | --- |
-| Futuro | atraso < -5 min | recusada (`rejected_fora_da_janela`), **nao volta para a fila** |
-| Retroativa longa | atraso > 30 dias | recusada igual | 
+| Faixa                    | Regra                    | Efeito                                                                                 |
+| ------------------------ | ------------------------ | -------------------------------------------------------------------------------------- |
+| Futuro                   | atraso < -5 min          | recusada (`rejected_fora_da_janela`), **nao volta para a fila**                        |
+| Retroativa longa         | atraso > 30 dias         | recusada igual                                                                         |
 | Retroativa intermediaria | 72 h < atraso <= 30 dias | **gravada** com `anomalia_detectada` + `justificativa_anomalia` para conferencia do RH |
-| Normal | <= 72 h | gravada |
+| Normal                   | <= 72 h                  | gravada                                                                                |
 
 - `rejected_fora_da_janela` e `marcadas_para_conferencia` entram no `integrityHash` do lote e no `device_metadata` (`atraso_horas`, `janela_aplicada`).
 - Recusa definitiva nao reenfileira: o aparelho nao fica preso mandando a mesma batida invalida.
@@ -1212,9 +1213,9 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 
 **Solução:** `supabase/functions/OCR/authz.ts` (novo) resolve o dono NO BANCO antes de assinar, fail-closed em todos os ramos:
 
-| Bucket | Como resolve a empresa | Quem pode |
-| --- | --- | --- |
-| `documentos` | 1º segmento do caminho (`empresa_id/...`), conferido contra a linha real em `documentos` (`storage_path`) | RH/admin da empresa |
+| Bucket                | Como resolve a empresa                                                                                                                         | Quem pode                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `documentos`          | 1º segmento do caminho (`empresa_id/...`), conferido contra a linha real em `documentos` (`storage_path`)                                      | RH/admin da empresa                                                  |
 | `documentos-admissao` | `admissoes.empresa_id` a partir do `admissao_id` do caminho (aceita o legado `admissao_<id>/...` e o vigente `<empresa_id>/admissao/<id>/...`) | RH/admin da empresa **ou** o próprio candidato (`admissoes.user_id`) |
 
 - Caminho inválido/inventado, bucket fora da allowlist, admissão inexistente, empresa divergente → 403 (nunca 200 vazio).
@@ -1228,13 +1229,13 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 
 **Achados FA-05, FA-06, FA-07.**
 
-| Item | Antes | Agora |
-| --- | --- | --- |
-| (a) "criptografia" | chave derivada de `sb-session-id` (nunca escrito) + userAgent = obfuscação | **mantida como está** (ver decisão abaixo) |
-| (b) logout por inatividade / anomalia | preservava a fila do ponto no aparelho | `limparSessaoLocal()` apaga `ponto_offline_queue` e o banco `ponto-offline-db`; **sincroniza antes, com prazo de 3 s** |
-| (c) retenção | fila crescia sem limite, com foto de rosto | registro descartado após **7 dias** ou **20 tentativas**, com descarte logado (sem CPF/foto) e foto do IndexedDB apagada junto |
+| Item                                                        | Antes                                                                      | Agora                                                                                                                          |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| (a) "criptografia"                                          | chave derivada de `sb-session-id` (nunca escrito) + userAgent = obfuscação | **mantida como está** (ver decisão abaixo)                                                                                     |
+| (b) logout (manual, inatividade, anomalia, sessão expirada) | apagava a fila do ponto, inclusive batida não enviada                      | `enviarOuGuardarBatidas()` envia **antes do `signOut`** (prazo de 3 s); o que sobra fica na fila **sem foto e sem GPS**        |
+| (c) retenção                                                | fila crescia sem limite, com foto de rosto                                 | registro descartado após **7 dias** ou **20 tentativas**, com descarte logado (sem CPF/foto) e foto do IndexedDB apagada junto |
 
-- (b) As duas rotinas de limpeza (logout manual e por inatividade) agora fazem a mesma coisa. `limparSessaoLocalComSync()` tenta enviar a fila primeiro; se a rede falhar ou estourar o prazo, apaga assim mesmo — em tablet de quiosque a PII do colaborador anterior não pode ficar.
+- (b) Revisto em 25/12/2026 (auditoria do front, itens 2 e 6): apagar a fila perdia registro de jornada, e o envio rodava depois do `signOut`, sem token. Agora a batida nunca é apagada na saída; foto de rosto e GPS saem do aparelho sempre. Fica só colaborador, tipo e horário, até o envio ou a validade de (c).
 - (c) `separarExpirados()` é função pura e roda no início de cada sincronização. Registros antigos sem `criado_em` caem no `timestamp` da batida.
 - (a) **DECISÃO DO DONO PENDENTE:** trocar a chave por WebCrypto não exportável **não aumenta** a proteção real contra quem já tem o aparelho desbloqueado (o código que descriptografa fica no mesmo bundle); o ganho seria só contra cópia do `localStorage` para outra máquina. O trade-off é reduzir o conteúdo guardado (perder prova de geolocalização da batida). Mantive o comportamento atual para não regredir funcionalidade sem autorização. Nada foi perdido.
 
@@ -1243,11 +1244,13 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 **Achados FA-15, FA-16.**
 
 **(b) resolvido — o token não sai mais da página:**
+
 - `index.html` e `vercel.json` já traziam `Referrer-Policy: strict-origin-when-cross-origin` — o que manda a ORIGEM no cruzamento, não o caminho. Faltava travar a própria página do segredo.
 - Novo `src/hooks/useNoReferrer.ts` insere `referrer=no-referrer` e `robots=noindex, nofollow` no `<head>` enquanto a página está aberta (e remove ao sair, para não afetar o resto do app).
 - Aplicado em `AssinarContratoPage` e `CienciaMedidaPage`, as duas rotas com token no caminho (`/assinar-contrato/:token`, `/ciencia-medida/:token`). Nenhuma rota, fluxo ou link já enviado foi alterado — contratos pendentes continuam abrindo.
 
 **(a) NÃO resolvido — depende de DDL, vai para o dono (regra 8):**
+
 - Mover o `record_pii_access` para dentro da RPC que entrega o CPF exige que a projeção por papel da **etapa 052** exista no banco; hoje o holerite é lido direto da tabela, sem RPC intermediária, então não há onde pendurar o registro no servidor.
 - O que dá para provar agora: o registro continua no cliente e continua sendo melhor-esforço (`catch {}` mantido, senão a tela quebra). **Não é regressão** — é o mesmo comportamento de antes.
 - Ordem: aplicar a 052 (projeção por papel) → dentro dela, registrar o acesso a PII na mesma transação → aí sim remover o `catch {}` do cliente.
@@ -1300,6 +1303,7 @@ de offset nem de commit.
 
 **Conferência de que não sobrou segredo real.** `git ls-files | xargs grep` pelo padrão de JWT
 sobre todo o repositório devolve três ocorrências, todas sintéticas:
+
 - `e2e/public/api-auth-errors.spec.ts:56` — JWT **expirado** montado no teste;
 - `scripts/ai-context/cenarios.mjs:120` — string de fixture do próprio detector de segredos;
 - `scripts/supabase_snapshot/test_snapshot.py:431` — header `Bearer …abcdefghijklmnop`.
@@ -1319,11 +1323,13 @@ mudanças para o dono, então elas ficam abertas, com o diagnóstico pronto, em 
 Nenhuma foi marcada como concluída no progresso.
 
 ### 031 — Auditores de RLS no CI
+
 Não implementada: exige job novo em `.github/workflows/` que roda os auditores de policy contra
 um Postgres com as migrations aplicadas. É pipeline + possível custo de runner. O conteúdo dos
 auditores já existe; o que falta é o gatilho bloqueante na esteira.
 
 ### 057 — Contrato HTTP compartilhado pelas 68 edges
+
 `_shared/contract.ts` já existe e é usado (`createErrorResponse`, `createValidationErrorResponse`
 em `:131` e `:153`), e `edgeFunctionsService.ts:45-95` já lê `error.code` string e aninhado. O que
 a etapa pede é **tornar obrigatório** por gate de CI que toda edge responda no contrato. Gate
@@ -1331,21 +1337,25 @@ obrigatório + CORS por `EXTRA_ALLOWED_*` = infra e segredo → não aplicado. U
 do contrato continua passando despercebida até rodar o auditor manualmente.
 
 ### 059(b) — Rodada do gitleaks sobre o histórico
+
 A chave foi removida do HEAD (ver QA-059), mas a rodada com `fetch-depth: 0` continua vendo os
 commits anteriores. Resolver exige reescrita de histórico (`filter-repo`) e force-push — proibido
 sem o dono. O `.gitleaksignore` agora tem exceção por caminho, o que estabiliza os dois fixtures
 sintéticos, mas **não** cobre a chave real do histórico.
 
 ### 060 — Ampliar o regex de `audit-security-config.mjs` e o `canonical-sql-diag.yml`
+
 O regex atual não pega todas as formas de segredo embutido, e o `canonical-sql-diag.yml` tolera
 falha (`|| true`). Corrigir os dois transforma o job em bloqueante — é o mesmo caso da 057: a
 mudança vale, mas o efeito é parar merges. Fica para o dono decidir quando ligar o bloqueio.
 
 ### 061 — Job `rls-pre-merge` + branch protection
+
 Job novo em `ci.yml`, configuração de branch protection e a possibilidade de **projeto Supabase de
 teste com custo recorrente**. Custo + infra + branch protection: nenhum dos três é decisão minha.
 
 ### 058 (gate pendente) — Barrar o bypass de MFA no build
+
 O código já está pronto e provado (ver QA-058): `bypassMfaAtivo()` exige `import.meta.env.DEV`, e o
 bundle de produção inlina `DEV` como `!1`. Falta o gate em `scripts/audit-security-config.mjs` e
 `deploy.yml` que **falha o deploy** se `VITE_E2E_BYPASS_MFA` existir em produção — mesmo caso: só
@@ -1508,16 +1518,16 @@ com `relation "public.dp_user_roles" does not exist`, e `dp_user_roles` tambem n
 **Medicao ao vivo no canonico (antes do resgate, canal `mcp_query_sql`).** Tudo ja existe em producao,
 logo as tres migrations sao no-op no canonico:
 
-| Objeto | Estado no canonico |
-| --- | --- |
-| `dp_user_roles`, `dp_data_catalog`, `dp_audit_config`, `dp_environments`, `dp_backup_runbook`, `dp_mcp_config` | 6/6 tabelas (`relkind='r'`) |
-| `dp_audit_log` | particionada (`relkind='p'`) |
-| `dp_audit_log_colaborador`, `dp_audit_log_rh`, `dp_security_advisors`, `dp_slow_queries` | 4/4 views (`relkind='v'`) |
-| 6 funcoes orfas (medidas, rate limit, cron de ferias) + `medidas_analytics_reincidencia` | 6/6 + 1 |
-| triggers `trg_medida_aplicada_integrar` e `trg_medida_esocial_aplicada` | 2/2, com o tgname canonico (a migration usa `CREATE OR REPLACE TRIGGER` com o nome do canonico, nao o nome da funcao) |
-| event trigger de `rls_auto_enable()` | ja ligado, sob o nome `ensure_rls` - o guard da migration procura por `evtfoid`, entao nao duplica |
-| 34 colunas orfas nas 13 tabelas | 34/34 presentes |
-| ACL de `aplicar_medida_folha_ponto`, `enfileirar_esocial_medida_disciplinar`, `medidas_analytics_reincidencia` | ja sem `anon`, com `authenticated` + `service_role` |
+| Objeto                                                                                                         | Estado no canonico                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `dp_user_roles`, `dp_data_catalog`, `dp_audit_config`, `dp_environments`, `dp_backup_runbook`, `dp_mcp_config` | 6/6 tabelas (`relkind='r'`)                                                                                           |
+| `dp_audit_log`                                                                                                 | particionada (`relkind='p'`)                                                                                          |
+| `dp_audit_log_colaborador`, `dp_audit_log_rh`, `dp_security_advisors`, `dp_slow_queries`                       | 4/4 views (`relkind='v'`)                                                                                             |
+| 6 funcoes orfas (medidas, rate limit, cron de ferias) + `medidas_analytics_reincidencia`                       | 6/6 + 1                                                                                                               |
+| triggers `trg_medida_aplicada_integrar` e `trg_medida_esocial_aplicada`                                        | 2/2, com o tgname canonico (a migration usa `CREATE OR REPLACE TRIGGER` com o nome do canonico, nao o nome da funcao) |
+| event trigger de `rls_auto_enable()`                                                                           | ja ligado, sob o nome `ensure_rls` - o guard da migration procura por `evtfoid`, entao nao duplica                    |
+| 34 colunas orfas nas 13 tabelas                                                                                | 34/34 presentes                                                                                                       |
+| ACL de `aplicar_medida_folha_ponto`, `enfileirar_esocial_medida_disciplinar`, `medidas_analytics_reincidencia` | ja sem `anon`, com `authenticated` + `service_role`                                                                   |
 
 **Decisao sobre `20261209200100_versiona_mcp_query_sql`.** Fica fora: a `main` ja cria a versao
 endurecida (somente-leitura, `transaction_read_only`) em `20261210233000_mcp_query_sql_somente_leitura.sql:45`,
@@ -1526,6 +1536,7 @@ que roda depois e substitui. Trazer a versao antiga so reintroduziria o corpo pe
 **Lista fechada (regra 8).** Este PR tambem insere as tres na lista fechada do `canonical-migrations.yml`,
 entao o merge ja as enfileira para o proximo `mode=apply` da `main`. Como sao no-op no canonico (todos os
 objetos medidos ao vivo ja existem), nao ha risco de drift: o valor delas e o replay em banco novo/preview.
+
 ### Consolidacao: tres PRs concorrentes, um so com o melhor de cada
 
 O resgate de `20261209200000` existia em **duas versoes divergentes** em branches de agentes
@@ -1537,29 +1548,30 @@ FUNCTION medidas_analytics_reincidencia` **do dump de 31/07**; a `main` ja tem v
 
 Decisao: este PR fica com o **melhor de cada**:
 
-| Arquivo | Versao adotada | Por que |
-| --- | --- | --- |
-| `20260912141000_versiona_orfas_dp_tabelas_views.sql` + sidecar | #1419 (unica que tem) | cria as 3 views que a assertion fail-closed de 20260912143019 exige |
-| `20261203200500_versiona_colunas_orfas.sql` + sidecar | identicas nas duas | - |
-| `20261209200000_versiona_funcoes_orfas.sql` + sidecar | **#1421** | remove o `CREATE` de `medidas_analytics_reincidencia` (evita a regressao) e mantem o REVOKE/GRANT dela |
+| Arquivo                                                        | Versao adotada        | Por que                                                                                                |
+| -------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------ |
+| `20260912141000_versiona_orfas_dp_tabelas_views.sql` + sidecar | #1419 (unica que tem) | cria as 3 views que a assertion fail-closed de 20260912143019 exige                                    |
+| `20261203200500_versiona_colunas_orfas.sql` + sidecar          | identicas nas duas    | -                                                                                                      |
+| `20261209200000_versiona_funcoes_orfas.sql` + sidecar          | **#1421**             | remove o `CREATE` de `medidas_analytics_reincidencia` (evita a regressao) e mantem o REVOKE/GRANT dela |
 
 As branches das duas PRs ficam intactas (regra de multi-agente): a consolidacao acontece aqui, e as
 duas devem ser fechadas sem merge depois que este PR entrar.
+
 ### Trabalho de outros agentes identificado na auditoria e NAO incorporado (fora de escopo deste PR)
 
 Auditoria byte a byte (blob SHA) das 2.455 branches remotas contra a `main`, em 16/12/2026: 2.283
 branches identicas, 48 com 198 arquivos realmente exclusivos. O que sobrou depois da triagem, com
 ponteiro exato para nao se perder:
 
-| Item | Estado medido | Encaminhamento |
-| --- | --- | --- |
-| `20261207110000_holerite_distribuicoes_tentativas` (+ `.verify`) | blob `29fedd7633`/`74fe52d627`; coluna `holerite_distribuicoes.tentativas` **ausente** no canonico e nao criada por nenhuma migration da `main`; a edge `distribuir-holerites/index.ts:293,320,385` compensa hoje sem a coluna | feature QA-240 (retentativa de holerite com teto) incompleta: exige coluna + indice + mudanca da edge na mesma PR. DDL, regra 8 |
-| `20261210040000_ponto_rep_vincular_lote` (+ `.verify`) | blobs `bc87054eba`/`786171e716`; `public.ponto_rep_vincular_lote(jsonb)` **ausente** no canonico; nenhum arquivo da `main` chama a funcao | etapa 243 parte 2/2 incompleta: a funcao so serve com a edge de `ponto_rep` trocando N updates por 1 chamada. DDL, regra 8 |
-| `20261210051000_trigger_detectar_fraude_ponto` | fora da `main`; **gap vivo em producao confirmado ao vivo em 16/12/2026**: `public.detectar_fraude_ponto(uuid,uuid,numeric,numeric,timestamptz)` existe, `public.security_alerts` tem 0 linhas, nenhum trigger `%fraude%` em `batidas_ponto` e nenhuma funcao `trg_detectar_fraude_ponto` | coberto pela PR aberta #1365. Deteccao de "velocidade impossivel" existe desde 31/08/2026 e nunca foi acionada: `SegurancaPage`/`AdminSecurityPage`/`securityService` funcionam, mas o alerta `PONTO_VELOCIDADE_IMPOSSIVEL` nunca e gerado. DDL, regra 8 |
-| `20261205100100_drop_indices_duplicados_ponto` | fora da `main`; **superada, nao reabrir**: os 5 indices verificados continuam no canonico e o ganho seria marginal de escrita. `DROP INDEX CONCURRENTLY` nao e suportado dentro do pipeline transacional e `DROP INDEX` comum nao bloqueia leitura, entao nao ha ganho de seguranca nem de disponibilidade | familia de indices coberta por #1407 (mergeada na `main`) e pela #1357; encerrar como superada |
-| `20261212010000`/`020000` premiacoes | fora da `main` | coberto pela PR aberta #1439 |
-| `20261212021500_revoke_execute_trigger_profiles` | fora da `main` | coberto pela PR aberta #1434 |
-| `quotaBanco.ts` + teste, `corsAmbiente.test.ts`, `ESocialAIInsights.tsx`, `metabaseService.ts`, 13 assets `src/assets/banks` | obsoletos confirmados por contrato | substitutos na `main` sao superiores (`tetoBancoHoras.ts`, `originSecurity.test.ts`, remocao deliberada dos mocks #471 e da secret key no bundle #1004, decisao em `src/lib/bankBrand.ts:16`) |
+| Item                                                                                                                         | Estado medido                                                                                                                                                                                                                                                                                              | Encaminhamento                                                                                                                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `20261207110000_holerite_distribuicoes_tentativas` (+ `.verify`)                                                             | blob `29fedd7633`/`74fe52d627`; coluna `holerite_distribuicoes.tentativas` **ausente** no canonico e nao criada por nenhuma migration da `main`; a edge `distribuir-holerites/index.ts:293,320,385` compensa hoje sem a coluna                                                                             | feature QA-240 (retentativa de holerite com teto) incompleta: exige coluna + indice + mudanca da edge na mesma PR. DDL, regra 8                                                                                                                          |
+| `20261210040000_ponto_rep_vincular_lote` (+ `.verify`)                                                                       | blobs `bc87054eba`/`786171e716`; `public.ponto_rep_vincular_lote(jsonb)` **ausente** no canonico; nenhum arquivo da `main` chama a funcao                                                                                                                                                                  | etapa 243 parte 2/2 incompleta: a funcao so serve com a edge de `ponto_rep` trocando N updates por 1 chamada. DDL, regra 8                                                                                                                               |
+| `20261210051000_trigger_detectar_fraude_ponto`                                                                               | fora da `main`; **gap vivo em producao confirmado ao vivo em 16/12/2026**: `public.detectar_fraude_ponto(uuid,uuid,numeric,numeric,timestamptz)` existe, `public.security_alerts` tem 0 linhas, nenhum trigger `%fraude%` em `batidas_ponto` e nenhuma funcao `trg_detectar_fraude_ponto`                  | coberto pela PR aberta #1365. Deteccao de "velocidade impossivel" existe desde 31/08/2026 e nunca foi acionada: `SegurancaPage`/`AdminSecurityPage`/`securityService` funcionam, mas o alerta `PONTO_VELOCIDADE_IMPOSSIVEL` nunca e gerado. DDL, regra 8 |
+| `20261205100100_drop_indices_duplicados_ponto`                                                                               | fora da `main`; **superada, nao reabrir**: os 5 indices verificados continuam no canonico e o ganho seria marginal de escrita. `DROP INDEX CONCURRENTLY` nao e suportado dentro do pipeline transacional e `DROP INDEX` comum nao bloqueia leitura, entao nao ha ganho de seguranca nem de disponibilidade | familia de indices coberta por #1407 (mergeada na `main`) e pela #1357; encerrar como superada                                                                                                                                                           |
+| `20261212010000`/`020000` premiacoes                                                                                         | fora da `main`                                                                                                                                                                                                                                                                                             | coberto pela PR aberta #1439                                                                                                                                                                                                                             |
+| `20261212021500_revoke_execute_trigger_profiles`                                                                             | fora da `main`                                                                                                                                                                                                                                                                                             | coberto pela PR aberta #1434                                                                                                                                                                                                                             |
+| `quotaBanco.ts` + teste, `corsAmbiente.test.ts`, `ESocialAIInsights.tsx`, `metabaseService.ts`, 13 assets `src/assets/banks` | obsoletos confirmados por contrato                                                                                                                                                                                                                                                                         | substitutos na `main` sao superiores (`tetoBancoHoras.ts`, `originSecurity.test.ts`, remocao deliberada dos mocks #471 e da secret key no bundle #1004, decisao em `src/lib/bankBrand.ts:16`)                                                            |
 
 Nao ha regressao hoje por causa desses dois primeiros itens: nenhuma funcionalidade da `main` os usa.
 Sao features pela metade de outra sessao, nao perda de trabalho ja entregue.

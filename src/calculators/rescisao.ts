@@ -96,9 +96,9 @@ export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo
   return { valorParcela, parcelas: ref >= 24 ? 5 : ref >= 12 ? 4 : 3 };
 }
 
-export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058) {
-  const inssEmpregado = calcularINSS(salarioBase);
-  const irrfEmpregado = calcularIRRF(salarioBase);
+export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058, ano: number) {
+  const inssEmpregado = calcularINSS(salarioBase, ano);
+  const irrfEmpregado = calcularIRRF(salarioBase, 0, 0, false, ano);
   const fgts = calcularFGTS(salarioBase);
 
   const inssPatronal = Math.trunc(salarioBase * 0.2 * 100) / 100;

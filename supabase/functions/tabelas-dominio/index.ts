@@ -13,15 +13,21 @@
  * Resposta: Cache-Control: public, max-age=300
  */
 
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { cachePublic, cachedFetch, getCacheStats } from '../_shared/cache.ts';
-import { getCorsHeaders, handlePreflight } from '../_shared/contract.ts';
+import { getCorsHeaders, handlePreflight, createErrorResponse, createValidationErrorResponse } from '../_shared/contract.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { ANO_COLUNA, COLUMNS_MAP, ORDER_MAP, SUPPORTED_TYPES, TABLE_MAP, type DomainType } from './mapas.ts';
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
+
+const ParamsSchema = z.object({
+  type: z.string().toLowerCase().pipe(z.enum(SUPPORTED_TYPES)),
+  ano: z.coerce.number().int().min(2000).max(2100).nullish(),
+});
 
 // Inicializa cliente Supabase
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -36,16 +42,11 @@ serve(async (req) => {
   const url = new URL(req.url);
   // `type` vem da querystring (GET) ou do body — o frontend chama via
   // functions.invoke com `body: { type }`.
-  let type = url.searchParams.get('type')?.toLowerCase() as DomainType | null;
+  let tipoBruto: unknown = url.searchParams.get('type') ?? undefined;
   // Exercicio: faixas de INSS/IRRF existem por ano-calendario. Sem isso o
   // frontend recebia a tabela inteira e filtrava em memoria.
-  let ano: number | undefined;
-  const anoParam = url.searchParams.get('ano');
-  if (anoParam !== null) {
-    const n = Number(anoParam);
-    if (Number.isInteger(n) && n >= 2000 && n <= 2100) ano = n;
-  }
-  if ((!type || ano === undefined) && req.method === 'POST') {
+  let anoBruto: unknown = url.searchParams.get('ano') ?? undefined;
+  if ((!tipoBruto || anoBruto === undefined) && req.method === 'POST') {
     // Body só carrega {type} — leitura bounded: soma bytes reais e cancela acima
     // de 1KB mesmo em chunked sem Content-Length (antes do rate-limit).
     try {
@@ -66,17 +67,12 @@ serve(async (req) => {
           }
           text += decoder.decode(value, { stream: true });
         }
-        const body = JSON.parse(text);
-        if (body && typeof body.type === 'string') {
-          type = body.type.toLowerCase() as DomainType;
-        }
-        if (body && (typeof body.ano === 'number' || typeof body.ano === 'string')) {
-          const n = Number(body.ano);
-          if (Number.isInteger(n) && n >= 2000 && n <= 2100) ano = n;
-        }
+        const body = text ? JSON.parse(text) : null;
+        tipoBruto = body?.type ?? tipoBruto;
+        anoBruto = body?.ano ?? anoBruto;
       }
     } catch {
-      /* read interrompido ou JSON inválido — o 400 abaixo cobre */
+      return createErrorResponse('JSON inválido', 400, 'INVALID_JSON', undefined, req);
     }
   }
 
@@ -84,24 +80,10 @@ serve(async (req) => {
   const preflight = handlePreflight(req);
   if (preflight) return preflight;
 
-  // Validação de tipo
-  if (!type || !SUPPORTED_TYPES.includes(type)) {
-    return new Response(
-      JSON.stringify({
-        error: 'Tipo inválido',
-        supported: SUPPORTED_TYPES,
-        example: '/functions/v1/tabelas-dominio?type=cbo',
-      }),
-      {
-        status: 400,
-        headers: {
-          'Content-Type': 'application/json',
-          ...cachePublic(60),
-          ...getCorsHeaders(req),
-        },
-      }
-    );
-  }
+  const entrada = ParamsSchema.safeParse({ type: tipoBruto, ano: anoBruto });
+  if (!entrada.success) return createValidationErrorResponse(entrada.error, req);
+  const { type } = entrada.data;
+  const ano = entrada.data.ano ?? undefined;
 
   try {
     // Endpoint público — throttle por IP (tabelas de domínio são estáticas;

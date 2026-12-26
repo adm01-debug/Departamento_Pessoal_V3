@@ -6,12 +6,16 @@
 // fail-closed, no-store. QA-035: antes o papel era global e as consultas iam
 // com service_role sem filtro de tenant — o RH de um cliente via o volume de
 // fechamentos e de falhas de folha dos demais.
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse, enforceOrigin } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, enforceOrigin, createValidationErrorResponse } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { normalizePayrollAuditAction, PAYROLL_AUDIT_READ_ACTIONS } from './auditActions.ts';
+
+const QuerySchema = z.object({ empresa_id: z.string().trim().pipe(uuidPg('empresa_id inválido')) });
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -72,10 +76,9 @@ Deno.serve(async (req: Request) => {
 
     // Empresa obrigatória: sem ela a resposta voltaria a ser global.
     const url = new URL(req.url);
-    const empresaId = (url.searchParams.get('empresa_id') ?? '').trim();
-    if (!/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(empresaId)) {
-      return createErrorResponse('empresa_id inválido', 400, 'EMPRESA_REQUIRED');
-    }
+    const entrada = QuerySchema.safeParse({ empresa_id: url.searchParams.get('empresa_id') ?? undefined });
+    if (!entrada.success) return createValidationErrorResponse(entrada.error, req);
+    const empresaId = entrada.data.empresa_id;
 
     const authz = await requireRh(admin as unknown as AdminClient, userId, empresaId, req);
     if (authz.denied) return authz.denied;

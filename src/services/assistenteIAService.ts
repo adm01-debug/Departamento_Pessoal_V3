@@ -260,7 +260,7 @@ export const assistenteIAService = {
 function parseErrorMessage(body: string): string | null {
   try {
     const json = JSON.parse(body);
-    return json.error ?? json.message ?? json.detail ?? null;
+    return json.error?.message ?? json.error ?? json.message ?? json.detail ?? null;
   } catch {
     return null;
   }

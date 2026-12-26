@@ -2,11 +2,20 @@
 // Recebe { conteudo: string, nome_arquivo: string, tipo?: 'AFDT'|'ACJEF'|'AEJ' }
 // Retorna { importacao_id, total_linhas, total_registros, total_erros }
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { offsetHorarioBrasilia } from './offsetHorario.ts';
+
+const BodySchema = z.object({
+  conteudo: z.string().min(1, 'conteudo obrigatório'),
+  nome_arquivo: z.string().nullish(),
+  tipo: z.enum(['AFDT', 'ACJEF', 'AEJ']).nullish(),
+  empresa_id: uuidPg('empresa_id deve ser um UUID'),
+});
 
 function err(msg: string, status = 400, code = 'BAD_REQUEST') {
   return new Response(JSON.stringify({ error: msg, code }), {
@@ -136,17 +145,11 @@ serve(async (req: Request): Promise<Response> => {
   const rl = await checkRateLimit(adminRL, { key: `parse-afdt:${userId}`, limit: 10, windowSec: 60 });
   if (!rl.allowed) return rateLimitResponse(rl, req);
 
-  const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
+  const { data: entrada, errorResponse: _pe } = await validateRequest(req, BodySchema);
   if (_pe) return _pe;
-  const body = _pb as { conteudo?: string; nome_arquivo?: string; tipo?: string; empresa_id?: string };
-
-  const conteudo = String(body.conteudo ?? '');
-  const nomeArquivo = String(body.nome_arquivo ?? 'arquivo.txt').slice(0, 255);
-  const tipo = ['AFDT', 'ACJEF', 'AEJ'].includes(String(body.tipo ?? '')) ? body.tipo! : 'AFDT';
-  const empresaId = String(body.empresa_id ?? '').trim();
-
-  if (!conteudo) return err('conteudo obrigatório');
-  if (!empresaId) return err('empresa_id obrigatório');
+  const { conteudo, empresa_id: empresaId } = entrada!;
+  const nomeArquivo = (entrada!.nome_arquivo ?? 'arquivo.txt').slice(0, 255);
+  const tipo = entrada!.tipo ?? 'AFDT';
   if (conteudo.length > 10 * 1024 * 1024) return err('Arquivo maior que 10MB', 413, 'TOO_LARGE');
 
   const admin = createClient(supabaseUrl, serviceKey, {

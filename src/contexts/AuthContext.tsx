@@ -6,6 +6,8 @@ import { sanitizePlainText } from '@/utils/sanitizeHtml';
 import { loggerService } from '@/services/loggerService';
 import { pushNotificationService } from '@/services/pushNotificationService';
 import { queryClient } from '@/lib/queryClient';
+import { enviarOuGuardarBatidas, limparArmazenamentoExcetoBatidas } from '@/lib/sessaoLocal';
+import { toast } from 'sonner';
 import { validatePasswordFull } from '@/utils/passwordPolicy';
 import { papeisDevOverride } from '@/lib/papeisDevOverride';
 
@@ -342,6 +344,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []); // queryClient e supabase são singletons de módulo — deps estáveis, excluídas de propósito
 
   const signOut = useCallback(async () => {
+    // Primeiro de tudo: o envio das batidas pendentes precisa do token.
+    const batidasGuardadas = await enviarOuGuardarBatidas();
     try {
       // Antes de matar a sessão: o cancelamento do push precisa do JWT para
       // desativar a inscrição no banco (RLS por usuário).
@@ -358,7 +362,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await queryClient.removeQueries();
       queryClient.clear();
       try {
-        localStorage.clear();
+        limparArmazenamentoExcetoBatidas();
       } catch {
         /* private browsing */
       }
@@ -366,11 +370,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         sessionStorage.clear();
       } catch {
         /* private browsing */
-      }
-      try {
-        indexedDB.deleteDatabase('ponto-offline-db');
-      } catch {
-        /* ignore */
       }
       try {
         if ('caches' in window) {
@@ -385,6 +384,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setRolesStatus('loading');
       setRolesError(null);
       loggerService.info('User signed out - all local state cleared');
+      if (batidasGuardadas > 0) {
+        toast.warning(
+          `${batidasGuardadas} batida(s) de ponto ainda não enviada(s) ficaram guardadas neste aparelho. Entre de novo com internet e abra a tela de Ponto para enviar.`,
+          { duration: 10000 }
+        );
+      }
     }
   }, []);
 

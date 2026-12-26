@@ -14,7 +14,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
-import { getCorsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { getCorsHeaders, createErrorResponse, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
@@ -70,9 +70,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: pb, errorResponse } = await parseJsonBody(req);
     if (errorResponse) return errorResponse;
     const parsed = BodySchema.safeParse(pb ?? {});
-    if (!parsed.success) {
-      return createErrorResponse('Dados de login inválidos', 400, 'VALIDATION_ERROR', undefined, req);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { email, password, turnstileToken } = parsed.data;
 
     // Turnstile (CAPTCHA) — verificação server-side. Só ativa quando a
