@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a159baca1bbc4651aca0ab961d1de5d2fc49ea3e",
+  "sha": "2fc9e8eb4038c8ba16b2773713d78cdab291dacf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 01:58 UTC",
+  "generated_at": "2026-12-26 03:06 UTC",
   "files_total": 5557,
   "code_files": 4810,
-  "code_lines": 711266
+  "code_lines": 711530
  },
  "version": "1.3.2",
- "facts_hash": "0baf467f02cd2b20",
+ "facts_hash": "2c0490b268f74c12",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -119798,7 +119798,7 @@
   {
    "module": "src/hooks",
    "files": 269,
-   "lines": 33435,
+   "lines": 33522,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -120070,7 +120070,7 @@
   {
    "module": "src/lib",
    "files": 51,
-   "lines": 5064,
+   "lines": 5124,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -120648,7 +120648,7 @@
   {
    "module": "src/services",
    "files": 250,
-   "lines": 52332,
+   "lines": 52437,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -120921,7 +120921,7 @@
     "documentoService.ts: DocumentoListItem, documentoService",
     "dominioAlterdataService.ts: DominioConfig, AlterdataConfig, SyncResult, SyncError, dominioService, alterdataService",
     "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow",
-    "edgeFunctionsService.ts: EdgeFunctionInvokeError, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult, TipoChavePix, ItemPixLote",
+    "edgeFunctionsService.ts: EdgeFunctionErrorField, EdgeFunctionInvokeError, lerCamposDoErro, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult",
     "empresaService.ts: empresaService"
    ],
    "docs": [
@@ -121364,7 +121364,7 @@
   {
    "module": "supabase/functions",
    "files": 363,
-   "lines": 47851,
+   "lines": 47863,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -143445,6 +143445,10 @@
     "text": "Regra: toda soma intermediária acontece em centavos inteiros e o"
    },
    {
+    "file": "src/lib/money.ts",
+    "text": "porque o resíduo do binário é ~1e-13 e a menor fração que deve ser truncada"
+   },
+   {
     "file": "src/lib/motionMode.ts",
     "text": "* Chama `useReducedMotion()` incondicionalmente (regra dos hooks) e só então"
    },
@@ -144426,6 +144430,10 @@
    },
    {
     "file": "src/services/edgeFunctionsService.ts",
+    "text": "recusou (`useServerValidation` nunca entrava no ramo de validação)."
+   },
+   {
+    "file": "src/services/edgeFunctionsService.ts",
     "text": "4xx definitivo (regra de negócio, validação, permissão) prova que a função está de pé:"
    },
    {
@@ -145331,6 +145339,10 @@
    {
     "file": "supabase/functions/_shared/logger.ts",
     "text": "Cada chamada é síncrona e lock-free; performance overhead é mínimo."
+   },
+   {
+    "file": "supabase/functions/_shared/money.ts",
+    "text": "porque o resíduo do binário é ~1e-13 e a menor fração que deve ser truncada"
    },
    {
     "file": "supabase/functions/_shared/ocr.ts",
@@ -197179,6 +197191,10 @@
     "line": "* usavam 20% + 3% + 5,8% fixos, ignorando o cadastro da empresa"
    },
    {
+    "file": "src/lib/money.ts",
+    "line": "* que a IN RFB 2110 não manda truncar: 4,59% dos valores já exatos em centavos"
+   },
+   {
     "file": "src/mocks/colaboradoresMock.ts",
     "line": "const liquido = Math.round(salario * 0.82);"
    },
@@ -197669,6 +197685,10 @@
    {
     "file": "supabase/functions/_shared/inss.ts",
     "line": "[847_555n, 140n], // até 8.475,55 @ 14%"
+   },
+   {
+    "file": "supabase/functions/_shared/money.ts",
+    "line": "* que a IN RFB 2110 não manda truncar: 4,59% dos valores já exatos em centavos"
    },
    {
     "file": "supabase/functions/_shared/rateLimit.ts",
@@ -228333,6 +228353,22 @@
     "name": "trata 504 pelo status do context"
    },
    {
+    "file": "src/hooks/__tests__/useServerValidation.test.ts",
+    "name": "useServerValidation x EdgeFunctionInvokeError"
+   },
+   {
+    "file": "src/hooks/__tests__/useServerValidation.test.ts",
+    "name": "destaca os campos do 422 vindo de EdgeFunctionInvokeError"
+   },
+   {
+    "file": "src/hooks/__tests__/useServerValidation.test.ts",
+    "name": "sem fields, mostra a mensagem do servidor em vez de fingir campo destacado"
+   },
+   {
+    "file": "src/hooks/__tests__/useServerValidation.test.ts",
+    "name": "o corpo aninhado continua tendo precedência sobre os campos da instância"
+   },
+   {
     "file": "src/hooks/__tests__/useSessionTimeout.test.ts",
     "name": "useSessionTimeout"
    },
@@ -230171,6 +230207,30 @@
    {
     "file": "src/lib/__tests__/money.test.ts",
     "name": "reais"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "money — truncCents não derruba centavo por erro de binário"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "valor já exato em centavos atravessa intacto (200 mil valores)"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "os casos que perdiam um centavo"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "FGTS de 8% bate com a conta feita em centavos inteiros (2 milhões de bases)"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "continua TRUNCANDO, nunca arredondando"
+   },
+   {
+    "file": "src/lib/__tests__/money.test.ts",
+    "name": "espelho da edge devolve o mesmo em 50 mil valores, inclusive negativos"
    },
    {
     "file": "src/lib/__tests__/organogramaTree.test.ts",
@@ -238459,6 +238519,22 @@
    {
     "file": "src/services/__tests__/edgeFunctionsService.test.ts",
     "name": "gerarGuiaFgtsDigital chama a edge dedicada com contrato snake_case"
+   },
+   {
+    "file": "src/services/__tests__/edgeFunctionsService.test.ts",
+    "name": "handleInvoke x contrato 422 (_shared/contract.ts)"
+   },
+   {
+    "file": "src/services/__tests__/edgeFunctionsService.test.ts",
+    "name": "carrega code, status e fields[] do 422 para o erro lançado"
+   },
+   {
+    "file": "src/services/__tests__/edgeFunctionsService.test.ts",
+    "name": "descarta fields malformado em vez de entregar item sem field ou message"
+   },
+   {
+    "file": "src/services/__tests__/edgeFunctionsService.test.ts",
+    "name": "erro sem fields não inventa lista vazia"
    },
    {
     "file": "src/services/__tests__/empresaService.test.ts",
@@ -364793,7 +364869,7 @@
   },
   "src/hooks/useServerValidation.ts": {
    "path": "src/hooks/useServerValidation.ts",
-   "lines": 78,
+   "lines": 89,
    "exports": [
     "function useServerValidation"
    ],
@@ -367396,7 +367472,7 @@
   },
   "src/hooks/__tests__/useServerValidation.test.ts": {
    "path": "src/hooks/__tests__/useServerValidation.test.ts",
-   "lines": 157,
+   "lines": 233,
    "is_test": true,
    "tests": [
     "useServerValidation",
@@ -367413,7 +367489,11 @@
     "returns false for non-specifically-handled errors",
     "useServerValidation — erro de edge function",
     "mapeia 422 de FunctionsHttpError para setError de cada campo",
-    "trata 504 pelo status do context"
+    "trata 504 pelo status do context",
+    "useServerValidation x EdgeFunctionInvokeError",
+    "destaca os campos do 422 vindo de EdgeFunctionInvokeError",
+    "sem fields, mostra a mensagem do servidor em vez de fingir campo destacado",
+    "o corpo aninhado continua tendo precedência sobre os campos da instância"
    ]
   },
   "src/hooks/__tests__/useSessionTimeout.test.ts": {
@@ -368955,7 +369035,7 @@
   },
   "src/lib/money.ts": {
    "path": "src/lib/money.ts",
-   "lines": 45,
+   "lines": 57,
    "exports": [
     "type Centavos",
     "function centavos",
@@ -368965,7 +369045,8 @@
     "function somaCents"
    ],
    "rule_comments": [
-    "Regra: toda soma intermediária acontece em centavos inteiros e o"
+    "Regra: toda soma intermediária acontece em centavos inteiros e o",
+    "porque o resíduo do binário é ~1e-13 e a menor fração que deve ser truncada"
    ],
    "doc": "Política única de arredondamento (etapa 114 do QA — ver docs/agentes/arredondamento.md). Regra: toda soma intermediária acontece em centavos inteiros e o arredondamento/truncamento acontece UMA vez, no fim da verba. • tributos e contribuições TRUNCAM (IN RFB 2110/2022, como em _shared/inss.ts) • ver …",
    "calc_fns": [
@@ -368974,6 +369055,9 @@
      "params": "valorReais: number",
      "body": "if (!Number.isFinite(valorReais)) return 0; return centavos(valorReais) / 100;"
     }
+   ],
+   "percents": [
+    "* que a IN RFB 2110 não manda truncar: 4,59% dos valores já exatos em centavos"
    ]
   },
   "src/lib/motionMode.ts": {
@@ -369472,7 +369556,7 @@
   },
   "src/lib/__tests__/money.test.ts": {
    "path": "src/lib/__tests__/money.test.ts",
-   "lines": 54,
+   "lines": 102,
    "is_test": true,
    "doc": "Etapa 114 do QA: política única de arredondamento (ver docs/agentes/arredondamento.md).",
    "tests": [
@@ -369486,7 +369570,13 @@
     "truncCents",
     "roundCents",
     "somaCents",
-    "reais"
+    "reais",
+    "money — truncCents não derruba centavo por erro de binário",
+    "valor já exato em centavos atravessa intacto (200 mil valores)",
+    "os casos que perdiam um centavo",
+    "FGTS de 8% bate com a conta feita em centavos inteiros (2 milhões de bases)",
+    "continua TRUNCANDO, nunca arredondando",
+    "espelho da edge devolve o mesmo em 50 mil valores, inclusive negativos"
    ]
   },
   "src/lib/__tests__/organogramaTree.test.ts": {
@@ -384922,9 +385012,11 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 846,
+   "lines": 875,
    "exports": [
+    "interface EdgeFunctionErrorField",
     "class EdgeFunctionInvokeError",
+    "function lerCamposDoErro",
     "function isDefinitiveIdempotencyFailure",
     "interface ItemCnabRemessa",
     "interface CnabRemessaResult",
@@ -384981,6 +385073,7 @@
    ],
    "rule_comments": [
     "derruba TODAS as chamadas no browser. Correlação, se necessária, deve ir no body.",
+    "recusou (`useServerValidation` nunca entrava no ramo de validação).",
     "4xx definitivo (regra de negócio, validação, permissão) prova que a função está de pé:",
     "não pode contar como falha no circuit breaker compartilhado. 408/429 seguem contando.",
     "* Somente dígitos (11 = CPF, 14 = CNPJ) — a edge recusa máscara. */",
@@ -389800,7 +389893,7 @@
   },
   "src/services/__tests__/edgeFunctionsService.test.ts": {
    "path": "src/services/__tests__/edgeFunctionsService.test.ts",
-   "lines": 356,
+   "lines": 432,
    "is_test": true,
    "errors": [
     "Folha bloqueada"
@@ -389832,7 +389925,11 @@
     "edgeFunctionsService.gerarGuias",
     "envia o contrato da edge: empresa_id + tipo em maiúsculas (todos → TODAS)",
     "mapeia fgts_digital para FGTS_DIGITAL",
-    "gerarGuiaFgtsDigital chama a edge dedicada com contrato snake_case"
+    "gerarGuiaFgtsDigital chama a edge dedicada com contrato snake_case",
+    "handleInvoke x contrato 422 (_shared/contract.ts)",
+    "carrega code, status e fields[] do 422 para o erro lançado",
+    "descarta fields malformado em vez de entregar item sem field ou message",
+    "erro sem fields não inventa lista vazia"
    ]
   },
   "src/services/__tests__/empresaService.test.ts": {
@@ -398313,7 +398410,7 @@
   },
   "supabase/functions/_shared/money.ts": {
    "path": "supabase/functions/_shared/money.ts",
-   "lines": 40,
+   "lines": 52,
    "exports": [
     "type Centavos",
     "function centavos",
@@ -398322,6 +398419,9 @@
     "function roundCents",
     "function somaCents"
    ],
+   "rule_comments": [
+    "porque o resíduo do binário é ~1e-13 e a menor fração que deve ser truncada"
+   ],
    "doc": "Espelho de src/lib/money.ts para as edges (etapa 114 do QA). Ver docs/agentes/arredondamento.md — qualquer mudança aqui precisa passar também pelo original, e o teste de paridade acusa divergência.",
    "calc_fns": [
     {
@@ -398329,6 +398429,9 @@
      "params": "valorReais: number",
      "body": "if (!Number.isFinite(valorReais)) return 0; return centavos(valorReais) / 100;"
     }
+   ],
+   "percents": [
+    "* que a IN RFB 2110 não manda truncar: 4,59% dos valores já exatos em centavos"
    ]
   },
   "supabase/functions/_shared/monitor.ts": {
@@ -418773,10 +418876,25 @@
   }
  },
  "git": {
-  "sha": "a159baca1bbc4651aca0ab961d1de5d2fc49ea3e",
+  "sha": "2fc9e8eb4038c8ba16b2773713d78cdab291dacf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2fc9e8e",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)",
+    "files": [
+     "src/hooks/__tests__/useServerValidation.test.ts",
+     "src/hooks/useServerValidation.ts",
+     "src/lib/__tests__/money.test.ts",
+     "src/lib/money.ts",
+     "src/services/__tests__/edgeFunctionsService.test.ts",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/functions/_shared/money.ts"
+    ]
+   },
    {
     "sha": "a159bac",
     "date": "2026-12-25",
@@ -420191,15 +420309,6 @@
      "docs/resgate-bd-docker/39867f244a24.sql",
      "docs/resgate-bd-docker/5f975ac4ba36.sql",
      "docs/resgate-bd-docker/e5987e3c6f38.sql"
-    ]
-   },
-   {
-    "sha": "9f41469",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)",
-    "files": [
-     "docs/bitrix24/INVENTARIO-SUBSTITUICAO.md"
     ]
    }
   ],

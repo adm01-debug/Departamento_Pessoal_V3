@@ -947,7 +947,7 @@
     "truncCents"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 57,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3726,6 +3726,7 @@
     "AlertaPii",
     "BloqueioLogin",
     "CnabRemessaResult",
+    "EdgeFunctionErrorField",
     "EdgeFunctionInvokeError",
     "EstadoManutencao",
     "EstadoRotinaManutencao",
@@ -3742,10 +3743,11 @@
     "UltimaExecucaoRotina",
     "edgeFunctionsService",
     "isDefinitiveIdempotencyFailure",
+    "lerCamposDoErro",
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 846,
+   "linhas": 875,
    "tabelas": [],
    "rpcs": [],
    "edges": [

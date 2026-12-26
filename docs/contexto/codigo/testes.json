@@ -7155,11 +7155,11 @@
   {
    "arquivo": "src/hooks/__tests__/useServerValidation.test.ts",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 233,
    "testa": [
     "src/hooks/useServerValidation.ts"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/useSessionTimeout.test.ts",
@@ -7493,12 +7493,12 @@
   {
    "arquivo": "src/lib/__tests__/money.test.ts",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 102,
    "testa": [
     "src/lib/money.ts",
     "supabase/functions/_shared/money.ts"
    ],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "src/lib/__tests__/organogramaTree.test.ts",
@@ -8941,12 +8941,12 @@
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.test.ts",
    "tipo": "unit",
-   "linhas": 356,
+   "linhas": 432,
    "testa": [
     "src/lib/circuitBreaker.ts",
     "src/services/edgeFunctionsService.ts"
    ],
-   "casos": 20
+   "casos": 23
   },
   {
    "arquivo": "src/services/__tests__/empresaService.test.ts",

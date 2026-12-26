@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a159baca1bbc4651aca0ab961d1de5d2fc49ea3e",
+  "commit": "2fc9e8eb4038c8ba16b2773713d78cdab291dacf",
   "branch": "main",
-  "data_commit": "2026-12-26T01:49:07Z",
+  "data_commit": "2026-12-26T02:45:24Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2fc9e8e",
+    "data": "2026-12-26",
+    "assunto": "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)"
+   },
    {
     "sha": "a159bac",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "de7406d",
     "data": "2026-12-23",
     "assunto": "fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)"
-   },
-   {
-    "sha": "da34019",
-    "data": "2026-12-23",
-    "assunto": "fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)"
    }
   ],
-  "arquivos_mudados_7d": 949,
+  "arquivos_mudados_7d": 954,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/ui",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -246,10 +246,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/FolhaPagamentoPage.tsx",
     "mudancas": 7
    },
@@ -274,11 +270,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/DashboardPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/FaltasPage.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5539,
   "arquivos_codigo": 3098,
-  "linhas_codigo": 595430,
+  "linhas_codigo": 595694,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1344,7 +1344,7 @@
   },
   "src/hooks": {
    "arquivos": 269,
-   "linhas": 33435
+   "linhas": 33522
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1352,7 +1352,7 @@
   },
   "src/lib": {
    "arquivos": 51,
-   "linhas": 5064
+   "linhas": 5124
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 250,
-   "linhas": 52332
+   "linhas": 52437
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 363,
-   "linhas": 47851
+   "linhas": 47863
   },
   "supabase/tests": {
    "arquivos": 3,

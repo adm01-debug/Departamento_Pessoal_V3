@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a159baca1bbc4651aca0ab961d1de5d2fc49ea3e` (2026-12-26T01:49:07Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2fc9e8eb4038c8ba16b2773713d78cdab291dacf` (2026-12-26T02:45:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5539 |
 | arquivos_codigo | 3098 |
-| linhas_codigo | 595430 |
+| linhas_codigo | 595694 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,8 +433,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39183 nós · 86959 arestas · 3508 comunidades · grafo do commit `a159baca`
-- comunidades maiores: lucide-react (552), useEmpresas (542), button.tsx (528), canonical_schema.sql (502), 20260831_corrected_public.sql (492), client.ts (458), ref_node_fs (420), vitest (419), contract.ts (331), cn (323), TabelaCandidatos.tsx (230), TreinamentosPage.tsx (227)
+- 39185 nós · 86962 arestas · 3430 comunidades · grafo do commit `2fc9e8eb`
+- comunidades maiores: useEmpresas (609), button.tsx (579), cn (548), ref_node_fs (530), lucide-react (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (372), client.ts (340), rateLimit.ts (252), framer-motion (252), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), todayLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -451,9 +451,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - inventario/estado/rotas.json (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
-- src/integrations/supabase/types.ts (7)
 - src/pages/FolhaPagamentoPage.tsx (7)
 - src/schemas/tableColumns.ts (7)
+- src/services/edgeFunctionsService.ts (7)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-26 `2fc9e8e` fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)
 - 2026-12-26 `a159bac` feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)
 - 2026-12-25 `890bda7` fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)
 - 2026-12-25 `4ef18ef` fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `b665126` fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)
 - 2026-12-25 `dc1bf01` fix: ponto não mostra "Ponto Confirmado!" quando a batida falha (#2018)
 - 2026-12-25 `4177b74` fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)
-- 2026-12-24 `673df48` fix(design): E093 — Banco de Horas com um \u00fanico prim\u00e1rio e tabela leg\u00edvel (#2009)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
