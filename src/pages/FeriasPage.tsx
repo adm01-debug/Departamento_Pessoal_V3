@@ -54,6 +54,9 @@ import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView } from '@/utils/calculoFerias';
 import type { UiRecord } from '@/types/uiRecord';
+import type { Ferias } from '@/types/entities';
+import { format } from 'date-fns';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 const statusOptions = [
   { value: 'pendente', label: 'Pendente' },
   { value: 'aprovada', label: 'Aprovada' },
@@ -532,6 +535,66 @@ export default function FeriasPage() {
 
         <FeriasInsights stats={stats} />
       </PageLayout>
+
+      <ConfirmDialog
+        trigger={<span className="hidden" aria-hidden="true" />}
+        titulo={
+          rejeitarAlvo
+            ? `Rejeitar as férias de ${nomeColaborador(rejeitarAlvo)} (${periodoFerias(rejeitarAlvo)})?`
+            : 'Rejeitar solicitação de férias?'
+        }
+        descricao="A solicitação muda de situação assim que você confirmar."
+        textoConfirmar="Rejeitar férias"
+        textoCancelar="Voltar"
+        pendente={!!rejeitarAlvo && rejeitando}
+        abertoExterno={!!rejeitarAlvo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setRejeitarAlvo(null);
+        }}
+        onConfirm={async () => {
+          if (!rejeitarAlvo) return;
+          try {
+            await rejeitar(rejeitarAlvo.id);
+          } finally {
+            setRejeitarAlvo(null);
+          }
+        }}
+      />
+
+      <ConfirmDialog
+        trigger={<span className="hidden" aria-hidden="true" />}
+        titulo={
+          cancelarAlvo
+            ? `Cancelar as férias de ${nomeColaborador(cancelarAlvo)} (${periodoFerias(cancelarAlvo)})?`
+            : 'Cancelar solicitação de férias?'
+        }
+        descricao="A solicitação muda de situação assim que você confirmar."
+        textoConfirmar="Cancelar férias"
+        textoCancelar="Voltar"
+        pendente={!!cancelarAlvo && cancelando}
+        abertoExterno={!!cancelarAlvo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setCancelarAlvo(null);
+        }}
+        onConfirm={async () => {
+          if (!cancelarAlvo) return;
+          try {
+            await cancelar(cancelarAlvo.id);
+          } finally {
+            setCancelarAlvo(null);
+          }
+        }}
+      />
     </>
   );
+}
+
+function nomeColaborador(f: Ferias) {
+  return f.colaborador?.nome_completo?.trim() || 'colaborador sem nome';
+}
+
+function periodoFerias(f: Ferias) {
+  const de = f.data_inicio ? format(new Date(f.data_inicio), 'dd/MM/yyyy') : 'data a definir';
+  const ate = f.data_fim ? format(new Date(f.data_fim), 'dd/MM/yyyy') : 'data a definir';
+  return `${de} a ${ate}`;
 }
