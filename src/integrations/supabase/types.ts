@@ -18791,6 +18791,51 @@ export type Database = {
           },
         ]
       }
+      registros_excluidos: {
+        Row: {
+          dados: Json
+          empresa_id: string | null
+          excluido_em: string
+          excluido_por: string | null
+          id: number
+          lote: number
+          origem: Json
+          registro_id: string | null
+          restaurado_em: string | null
+          restaurado_por: string | null
+          sem_conteudo: boolean
+          tabela: string
+        }
+        Insert: {
+          dados: Json
+          empresa_id?: string | null
+          excluido_em?: string
+          excluido_por?: string | null
+          id?: never
+          lote: number
+          origem?: Json
+          registro_id?: string | null
+          restaurado_em?: string | null
+          restaurado_por?: string | null
+          sem_conteudo?: boolean
+          tabela: string
+        }
+        Update: {
+          dados?: Json
+          empresa_id?: string | null
+          excluido_em?: string
+          excluido_por?: string | null
+          id?: never
+          lote?: number
+          origem?: Json
+          registro_id?: string | null
+          restaurado_em?: string | null
+          restaurado_por?: string | null
+          sem_conteudo?: boolean
+          tabela?: string
+        }
+        Relationships: []
+      }
       registros_ponto: {
         Row: {
           aprovado: boolean | null
