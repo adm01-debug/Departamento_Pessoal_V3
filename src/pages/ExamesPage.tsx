@@ -214,9 +214,9 @@ export default function ExamesPage() {
       >
         <ExameKPIs data={agregados} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-          <div className="lg:col-span-3 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="space-y-4">
+          <div className="space-y-4">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-start">
               <DataTableToolbar
                 search={search}
                 onSearchChange={(v) => {
@@ -252,6 +252,7 @@ export default function ExamesPage() {
                   setResultadoFilter('');
                   setPage(1);
                 }}
+                className="mb-0 w-full sm:flex-1"
               />
               <ExameFormDialog
                 colaboradores={colaboradores}
