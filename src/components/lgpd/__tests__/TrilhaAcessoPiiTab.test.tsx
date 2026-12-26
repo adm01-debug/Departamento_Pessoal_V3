@@ -1,6 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TrilhaAcessoPiiTab } from '../TrilhaAcessoPiiTab';
 
@@ -131,16 +130,6 @@ describe('TrilhaAcessoPiiTab', () => {
       expect(screen.getByText('Nenhum acesso a dado pessoal registrado neste filtro.')).toBeInTheDocument()
     );
   });
-
-  it('CSV sem linha nenhuma avisa em vez de baixar arquivo vazio', async () => {
-    const { toast } = await import('sonner');
-    const user = userEvent.setup();
-    renderTab();
-
-    await waitFor(() => expect(screen.getByTestId('exportar-trilha')).toBeInTheDocument());
-    await user.click(screen.getByTestId('exportar-trilha'));
-    expect(toast.error).toHaveBeenCalledWith('Nada para exportar neste filtro.');
-  });
 });
 
 /**
@@ -217,7 +206,7 @@ describe('TrilhaAcessoPiiTab — histórico de alertas de PII', () => {
     renderTab();
 
     expect(await screen.findByTestId('erro-alertas-pii')).toBeInTheDocument();
-    expect(screen.getByTestId('exportar-trilha')).toBeInTheDocument();
+    expect(screen.getByTestId('recarregar-trilha')).toBeInTheDocument();
   });
 
   it('não mostra bloco de histórico quando não há alerta', async () => {

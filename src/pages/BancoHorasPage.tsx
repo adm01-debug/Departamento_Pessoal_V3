@@ -84,7 +84,6 @@ import {
   type PeriodoExtrato,
   type RegistroBancoHoras,
 } from '@/components/banco-horas/bancoHorasComum';
-import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
 import { useBancoHorasConfig, useEmpresas } from '@/hooks';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useBancoHoras } from '@/hooks/useBancoHoras';
@@ -191,8 +190,6 @@ export default function BancoHorasPage() {
               filtros={filtros}
               onFiltrosChange={setFiltros}
               onLimparFiltros={limparFiltros}
-              onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
-              podeExportar={recorte.length > 0}
               acaoLancamento={
                 <LancamentoBancoHorasDialog registrar={(d) => registrar.mutate(d)} pendente={registrar.isPending} />
               }

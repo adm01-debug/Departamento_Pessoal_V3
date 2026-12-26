@@ -13,7 +13,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { tipoLabels } from '@/components/medidas-disciplinares/medidaFormConstants';
 import { useAuth } from '@/hooks/useAuth';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useExcelExport } from '@/hooks/useExcelExport';
 import {
   CASO_ATENCAO_MIN_MEDIDAS,
   JANELA_PADRAO_MESES,
@@ -24,7 +23,7 @@ import { cn } from '@/lib/utils';
 import { formatDate } from '@/utils/format';
 import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
-import { AlertTriangle, Ban, FileDown, Gavel, RefreshCw, Repeat, ShieldAlert, Users } from 'lucide-react';
+import { AlertTriangle, Ban, Gavel, RefreshCw, Repeat, ShieldAlert, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
@@ -33,18 +32,6 @@ const TOOLTIP_STYLE = {
   border: '1px solid hsl(var(--border))',
   borderRadius: '12px',
 };
-
-const COLUNAS_EXPORT = [
-  'Bloco',
-  'Item',
-  'Medidas aplicadas',
-  'Colaboradores',
-  'Reincidentes',
-  'Suspensões',
-  'Justas causas',
-  'Última medida',
-  'Caso de atenção',
-];
 
 /** Rótulo do tipo de medida — mesmo vocabulário do módulo de medidas. */
 function rotuloTipo(tipo: string): string {
@@ -60,7 +47,6 @@ function rotuloMes(mes: string): string {
 export default function MedidasAnalyticsPage() {
   const { empresaAtual, empresaAtualId, todasEmpresas } = useEmpresas();
   const { hasRole } = useAuth();
-  const { exportarExcel } = useExcelExport();
 
   /**
    * Nome de colaborador é PII: só RH, gestor e admin veem o ranking nominal —
@@ -168,71 +154,6 @@ export default function MedidasAnalyticsPage() {
     },
   ];
 
-  /** Exportação do que está na tela: um registro por linha visível, por bloco. */
-  const dadosExport = useMemo<Record<string, unknown>[]>(() => {
-    const linhas: Record<string, unknown>[] = [];
-    const resumo = aplicado?.resumo;
-    const casosAtencao = aplicado?.casosAtencao ?? 0;
-    if (resumo) {
-      linhas.push({
-        Bloco: 'Resumo',
-        Item: `Período ${formatDate(inicio)} a ${formatDate(fim)}`,
-        'Medidas aplicadas': resumo.total_medidas,
-        Colaboradores: resumo.colaboradores_envolvidos,
-        Reincidentes: resumo.colaboradores_reincidentes,
-        Suspensões: resumo.total_suspensoes,
-        'Justas causas': resumo.total_justas_causas,
-        'Caso de atenção': casosAtencao,
-      });
-    }
-    // Sem permissão de ver nome, o export sai sem o bloco nominal — igual à tela.
-    if (verNomes) {
-      for (const c of aplicado?.porColaborador ?? []) {
-        linhas.push({
-          Bloco: 'Colaborador',
-          Item: c.nome_completo ?? c.colaborador_id,
-          'Medidas aplicadas': c.total,
-          Colaboradores: 1,
-          Reincidentes: c.reincidente ? 1 : 0,
-          Suspensões: c.suspensao,
-          'Justas causas': c.justa_causa,
-          'Última medida': c.ultima_ocorrencia ? formatDate(c.ultima_ocorrencia) : '',
-          'Caso de atenção': c.total >= CASO_ATENCAO_MIN_MEDIDAS ? 'Sim' : 'Não',
-        });
-      }
-    }
-    for (const s of aplicado?.porSetor ?? []) {
-      linhas.push({
-        Bloco: 'Setor',
-        Item: s.setor,
-        'Medidas aplicadas': s.total,
-        Colaboradores: s.colaboradores_envolvidos,
-        Reincidentes: s.reincidentes,
-        Suspensões: s.suspensoes,
-        'Justas causas': s.justas_causas,
-      });
-    }
-    for (const g of aplicado?.porGestor ?? []) {
-      linhas.push({
-        Bloco: 'Gestor',
-        Item: g.gestor_nome,
-        'Medidas aplicadas': g.total,
-        Colaboradores: g.colaboradores_envolvidos,
-        Reincidentes: g.reincidentes,
-        Suspensões: g.suspensoes,
-        'Justas causas': g.justas_causas,
-      });
-    }
-    for (const c of aplicado?.heatmap ?? []) {
-      linhas.push({
-        Bloco: 'Heatmap',
-        Item: `${rotuloMes(c.mes)} · ${rotuloTipo(c.tipo)}`,
-        'Medidas aplicadas': c.total,
-      });
-    }
-    return linhas;
-  }, [aplicado, verNomes, inicio, fim]);
-
   const semDados = !isLoading && !isError && !periodoInvalido && (resumo?.total_medidas ?? 0) === 0;
 
   return (
@@ -248,16 +169,6 @@ export default function MedidasAnalyticsPage() {
         gradient="from-destructive to-warning"
         actions={
           <div className="flex items-end gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-xl"
-              aria-label="Exportar análise"
-              disabled={dadosExport.length === 0}
-              onClick={() => void exportarExcel(`Reincidencia ${inicio} a ${fim}`, dadosExport, COLUNAS_EXPORT)}
-            >
-              <FileDown className="h-4 w-4" />
-            </Button>
             <Button
               variant="outline"
               size="sm"

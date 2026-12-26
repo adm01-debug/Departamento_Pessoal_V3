@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { criarCandidatura, criarVaga } from './candidatosFixture';
 
@@ -57,12 +57,12 @@ function cenario() {
 }
 
 describe('AnalyticsRecrutamento — barra de recorte', () => {
-  it('mostra período, vaga e Exportar junto do título', () => {
+  it('mostra período e vaga junto do título, sem exportação', () => {
     render(<AnalyticsRecrutamento {...cenario()} />);
 
     expect(screen.getByRole('combobox', { name: 'Período do recorte' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Vaga do recorte' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Exportar' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Exportar' })).not.toBeInTheDocument();
     // Padrão do módulo: base inteira, todas as vagas.
     expect(document.body.textContent).toContain('Todo o período');
     expect(document.body.textContent).toContain('Todas as vagas');
@@ -73,20 +73,5 @@ describe('AnalyticsRecrutamento — barra de recorte', () => {
 
     expect(screen.queryByRole('button', { name: 'Exportar' })).not.toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: 'Período do recorte' })).not.toBeInTheDocument();
-  });
-
-  it('Exportar baixa o CSV do recorte que está na tela', async () => {
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-    render(<AnalyticsRecrutamento {...cenario()} />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Exportar' }));
-
-    expect(click).toHaveBeenCalledTimes(1);
-    const blob: Blob = createObjectURL.mock.calls[0][0];
-    expect(blob.type).toBe('text/csv;charset=utf-8;');
-    const csv = await blob.text();
-    expect(csv.replace(/\uFEFF/, '').split(/\r?\n/)[0]).toBe('Bloco,Indicador,Valor,Detalhe');
-    expect(csv).toContain('Total de candidatos');
-    click.mockRestore();
   });
 });

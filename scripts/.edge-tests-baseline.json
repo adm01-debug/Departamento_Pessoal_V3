@@ -1,5 +1,5 @@
 {
-  "total": 30,
+  "total": 28,
   "funcoes": [
     "admin-usuarios",
     "alertas-preditivos",
@@ -13,7 +13,6 @@
     "dctfweb",
     "emprestimo-consignado",
     "eventos-despachante",
-    "exportacao",
     "fgts-digital",
     "gerar-aej",
     "gerar-afd",
@@ -25,7 +24,6 @@
     "pix-lote",
     "process-document-ocr",
     "rateLimit",
-    "relatorio",
     "tabelas-dominio",
     "training-image-dispatch",
     "training-image-generate",

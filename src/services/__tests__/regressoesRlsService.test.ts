@@ -3,7 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   LIMITE_REGRESSOES,
   chaveRegressao,
-  gerarCsvRegressoes,
   listarRegressoesRls,
   montarPanorama,
   type RegressaoRls,
@@ -99,12 +98,5 @@ describe('regressoesRlsService', () => {
     const base = linha({ id: '1', scan_at: '2026-12-06T04:00:00.000Z' });
     expect(chaveRegressao(base)).toBe('paises|paises_read|SELECT|USING (true) - unrestricted');
     expect(chaveRegressao({ ...base, cmd: null })).toBe('paises|paises_read||USING (true) - unrestricted');
-  });
-
-  it('exporta CSV com cabeçalho e ponto e vírgula', () => {
-    const csv = gerarCsvRegressoes([linha({ id: '1', scan_at: '2026-12-06T04:00:00.000Z' })]);
-    const [cabecalho, primeira] = csv.split('\n');
-    expect(cabecalho).toBe('scan_at;tabela;policy_name;cmd;motivo');
-    expect(primeira).toBe('2026-12-06T04:00:00.000Z;paises;paises_read;SELECT;USING (true) - unrestricted');
   });
 });
