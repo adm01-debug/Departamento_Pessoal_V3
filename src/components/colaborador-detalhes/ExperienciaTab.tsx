@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { usePeriodoExperiencia, useSalvarPeriodoExperiencia } from '@/hooks/useColaboradorDetalhes';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { safeErrorMessage } from '@/utils/safeError';
+import { formatDate } from '@/utils/format';
 
 export function ExperienciaTab({
   colaboradorId,
@@ -91,7 +92,7 @@ export function ExperienciaTab({
                 Início
               </Label>
               <p className="font-medium" id={`in-cio-label-${uid}`}>
-                {data.data_inicio}
+                {formatDate(data.data_inicio)}
               </p>
             </div>
             <div>

@@ -81,6 +81,7 @@ import { DadosPessoaisTab } from '@/components/colaborador-detalhes/DadosPessoai
 import { destinoPendencia, destinoEvento, type DestinoDossie } from '@/components/colaborador-detalhes/destinosDossie';
 import { format } from 'date-fns';
 import { parseDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
+import { formatDate } from '@/utils/format';
 import { usePendenciasColaborador } from '@/hooks/usePendenciasColaborador';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -308,7 +309,7 @@ export default function ColaboradorDetalhesPage() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-overline st text-muted-foreground">Admissão</p>
-                  <p className="font-display font-semibold">{colaborador.data_admissao}</p>
+                  <p className="font-display font-semibold">{formatDate(colaborador.data_admissao)}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-overline st text-muted-foreground">Salário Atual</p>

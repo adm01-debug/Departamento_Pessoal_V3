@@ -34,7 +34,7 @@ import {
   DollarSign as DollarIcon,
   Send,
 } from 'lucide-react';
-import { formatCurrency } from '@/utils/format';
+import { formatCurrency, formatDate } from '@/utils/format';
 
 const statusLabels: Record<DespesaStatus, string> = {
   rascunho: 'Rascunho',
@@ -390,7 +390,9 @@ export default function DespesasPage() {
                         {d.descricao}
                       </TableCell>
                       <TableCell className="font-medium whitespace-nowrap">{formatCurrency(Number(d.valor))}</TableCell>
-                      <TableCell className="text-xs whitespace-nowrap">{d.data_despesa}</TableCell>
+                      <TableCell className="text-xs whitespace-nowrap tabular-nums">
+                        {formatDate(d.data_despesa)}
+                      </TableCell>
                       <TableCell>
                         <StatusBadge
                           status={d.status ?? 'pendente'}

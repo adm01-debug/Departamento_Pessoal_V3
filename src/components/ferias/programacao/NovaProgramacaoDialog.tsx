@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useColaboradores } from '@/hooks/useColaboradores';
 import { usePeriodosAquisitivos } from '@/hooks/usePeriodosAquisitivos';
 import { useProgramacaoMutations } from '@/hooks/ferias/useProgramacaoFerias';
+import { formatDate } from '@/utils/format';
 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
@@ -126,7 +127,7 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
                 <SelectContent>
                   {periodos.map((p) => (
                     <SelectItem key={p.id} value={p.id}>
-                      {p.data_inicio} — {p.data_fim} {p.status ? `(${p.status})` : ''}
+                      {formatDate(p.data_inicio)} — {formatDate(p.data_fim)} {p.status ? `(${p.status})` : ''}
                     </SelectItem>
                   ))}
                 </SelectContent>

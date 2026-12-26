@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
 import { usePeriodosAquisitivos } from '@/hooks/useColaboradorDetalhes';
+import { formatDate } from '@/utils/format';
 
 export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
   const { data, isLoading } = usePeriodosAquisitivos(colaboradorId);
@@ -32,9 +33,11 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
               {data.map((p) => (
                 <TableRow key={p.id}>
                   <TableCell>
-                    {p.data_inicio} a {p.data_fim}
+                    {formatDate(p.data_inicio)} a {formatDate(p.data_fim)}
                   </TableCell>
-                  <TableCell>até {p.data_limite_concessao || '—'}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">
+                    até {formatDate(p.data_limite_concessao)}
+                  </TableCell>
                   <TableCell className="font-semibold">
                     {(p.dias_direito ?? 0) - (p.dias_descontados ?? 0)} dias
                   </TableCell>

@@ -2243,7 +2243,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '\{(d\.data_despesa|t\.data_vigencia|h\.data_vigencia|colaborador\.data_admissao)\}' src -g '_.tsx' -g '!_.test.tsx' = 0 (hoje 4). Os 9 testes citados passam com o formato novo. Em 1366x768, nenhum texto visível de /despesas, /movimentacoes, /sindicatos, /ferias e das abas de /colaboradores/:id casa com \b\d{4}-\d{2}-\d{2}\b. O dia exibido é o mesmo gravado no banco. A data fica numa linha só.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E024, E025
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E142 — Mostrar a situação em português e na cor certa pelo StatusBadge
 
@@ -2317,7 +2317,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'Math.trunc\(totalMinutos / 60\)' src/components/horas-extras/horasExtrasComum.ts = 0 (hoje 1). O teste novo passa e os atuais (BancoHorasComum.test.ts:90 e BancoHorasExtrato.test.tsx:141) seguem verdes sem edição. Em /banco-horas a 1366x768, as 3 linhas do cartão "Saldos negativos" têm sinal de menos. Saldo zero continua 0h00, sem sinal.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E147 — Usar o mesmo nome no menu, no título da tela e na aba do navegador
 
