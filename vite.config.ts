@@ -94,6 +94,11 @@ export default defineConfig(({ mode }) => {
           org: process.env.VITE_SENTRY_ORG ?? 'dp-team',
           project: process.env.VITE_SENTRY_PROJECT ?? 'departamento-pessoal-v2',
           authToken: process.env.SENTRY_AUTH_TOKEN,
+          // GUARD: `build.sourcemap` liga os mapas quando há DSN. Sem esta linha
+          // eles ficam em dist/ e são publicados junto com o site — inclusive
+          // quando o envio ao Sentry não roda (build sem SENTRY_AUTH_TOKEN).
+          // Com `delete: true` o plugin nunca grava os mapas na saída.
+          sourcemaps: { delete: true },
           // Associação de commits e registro de deploy no Sentry (intenção original, que
           // estava no nível errado e era ignorada pelo plugin v5). Opt-in: com
           // SENTRY_RELEASE_TRACKING=1 o build cria release/deploy no Sentry e, por padrão,
