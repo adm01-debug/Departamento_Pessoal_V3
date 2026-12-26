@@ -7995,6 +7995,7 @@ export type Database = {
           bairro: string | null
           cep: string | null
           cidade: string | null
+          cnae: string | null
           cnpj: string | null
           complemento: string | null
           cor_identificacao: string | null
@@ -8025,6 +8026,7 @@ export type Database = {
           bairro?: string | null
           cep?: string | null
           cidade?: string | null
+          cnae?: string | null
           cnpj?: string | null
           complemento?: string | null
           cor_identificacao?: string | null
@@ -8056,6 +8058,7 @@ export type Database = {
           bairro?: string | null
           cep?: string | null
           cidade?: string | null
+          cnae?: string | null
           cnpj?: string | null
           complemento?: string | null
           cor_identificacao?: string | null
