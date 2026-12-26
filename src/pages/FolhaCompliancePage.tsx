@@ -8,7 +8,6 @@
  *  - exportação CSV para arquivamento contábil
  */
 import { useMemo, useState } from 'react';
-import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -148,12 +147,11 @@ export default function FolhaCompliancePage() {
   };
 
   return (
-    <PageLayout>
-      <PageTitle title="Compliance da Folha" />
-      <p className="-mt-4 mb-4 text-sm text-muted-foreground">
-        Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256.
-      </p>
-
+    <PageLayout
+      title="Compliance da Folha"
+      description="Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256."
+      icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
+    >
       <div className="mb-6">
         <MetricasFolhaDashboard />
       </div>
@@ -162,7 +160,7 @@ export default function FolhaCompliancePage() {
         <CardHeader className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <CardTitle className="text-base">Eventos auditados</CardTitle>
+            <CardTitle className="text-heading">Eventos auditados</CardTitle>
             <Badge variant="outline" className="ml-2">
               {filtered.length}
             </Badge>
@@ -242,7 +240,7 @@ export default function FolhaCompliancePage() {
                           </span>
                         )}
                         {r.override_esocial && (
-                          <Badge variant="destructive" className="text-[10px]">
+                          <Badge variant="destructive" className="text-badge">
                             override eSocial
                           </Badge>
                         )}
@@ -276,7 +274,7 @@ export default function FolhaCompliancePage() {
                     )}
 
                     {r.integrity_hash && (
-                      <div className="mt-2 flex items-center gap-2 text-[10px]">
+                      <div className="mt-2 flex items-center gap-2 text-caption">
                         <ShieldCheck className="h-3 w-3 text-emerald-500" />
                         <code className="break-all font-mono text-muted-foreground">{r.integrity_hash}</code>
                       </div>

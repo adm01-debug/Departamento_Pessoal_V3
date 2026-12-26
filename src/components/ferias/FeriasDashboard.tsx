@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { format, eachMonthOfInterval, subMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -12,7 +13,7 @@ interface FeriasDashboardProps {
   data: Ferias[];
 }
 
-const COLORS = ['#10b981', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6', '#6366f1'];
+const COLORS = CORES_GRAFICO;
 
 export function FeriasDashboard({ data }: FeriasDashboardProps) {
   // Prepara dados para gráfico de barras (últimos 6 meses)
@@ -51,20 +52,20 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
     <div className="grid gap-6 md:grid-cols-2">
       <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <Calendar className="h-4 w-4 text-primary" /> Férias nos Últimos 6 Meses
           </CardTitle>
         </CardHeader>
-        <CardContent className="h-[300px] pt-4">
+        <CardContent className="p-4 h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1} />
-                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
+                  <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={1} />
+                  <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <TooltipGrafico
@@ -84,11 +85,11 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
       <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <AlertCircle className="h-4 w-4 text-primary" /> Distribuição por Status
           </CardTitle>
         </CardHeader>
-        <CardContent className="h-[300px] pt-4">
+        <CardContent className="p-4 h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">
@@ -113,7 +114,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
       <Card className="shadow-xs rounded-2xl md:col-span-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
-          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <User className="h-4 w-4 text-primary" /> Próximos Colaboradores em Gozo
           </CardTitle>
         </CardHeader>

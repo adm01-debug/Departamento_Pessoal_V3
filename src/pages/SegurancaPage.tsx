@@ -6,6 +6,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
@@ -51,6 +52,8 @@ export default function SegurancaPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const { signOutOutrasSessoes } = useAuth();
   const [encerrandoOutras, setEncerrandoOutras] = useState(false);
+  /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */
+  const [ipParaDesbloquear, setIpParaDesbloquear] = useState<{ id: string; ip_address: string } | null>(null);
   // seguranca--0081: listar as sessões ativas do próprio usuário
   const { user } = useAuth();
   const { data: sessoesAtivas = [] } = useQuery({
@@ -196,25 +199,17 @@ export default function SegurancaPage() {
                 </Badge>
               ) : null}
             </TabsTrigger>
-            <TabsTrigger value="logins" className="rounded-lg py-2">
-              Tentativas de Login
-            </TabsTrigger>
-            <TabsTrigger value="firewall" className="rounded-lg py-2">
-              Firewall (IPs)
-            </TabsTrigger>
-            <TabsTrigger value="geo" className="rounded-lg py-2">
-              Geo-Firewall
-            </TabsTrigger>
-            <TabsTrigger value="policies" className="rounded-lg py-2">
-              Políticas RLS e Selos
-            </TabsTrigger>
+            <TabsTrigger value="logins">Tentativas de Login</TabsTrigger>
+            <TabsTrigger value="firewall">Firewall (IPs)</TabsTrigger>
+            <TabsTrigger value="geo">Geo-Firewall</TabsTrigger>
+            <TabsTrigger value="policies">Políticas RLS e Selos</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-destructive" />
                     Alertas Recentes
                   </CardTitle>
@@ -248,6 +243,9 @@ export default function SegurancaPage() {
                               size="sm"
                               className="text-xs rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+                              disabled={
+                                resolveAlertMutation.isPending && resolveAlertMutation.variables?.id === alert.id
+                              }
                             >
                               Resolver
                             </Button>
@@ -263,7 +261,7 @@ export default function SegurancaPage() {
                   dispositivos sem precisar trocar a senha. */}
               <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <LogOut className="h-5 w-5 text-primary" />
                     Sessões em outros dispositivos
                   </CardTitle>
@@ -319,7 +317,7 @@ export default function SegurancaPage() {
 
               <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <History className="h-5 w-5 text-primary" />
                     Atividade de Login (IPs)
                   </CardTitle>
@@ -358,7 +356,7 @@ export default function SegurancaPage() {
                           dataKey="falha"
                           name="Falha"
                           stackId="a"
-                          fill="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid))"
                           radius={[4, 4, 0, 0]}
                         />
                       </BarChart>
@@ -430,6 +428,9 @@ export default function SegurancaPage() {
                               size="sm"
                               className="h-8 rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+                              disabled={
+                                resolveAlertMutation.isPending && resolveAlertMutation.variables?.id === alert.id
+                              }
                             >
                               Marcar Resolvido
                             </Button>
@@ -531,7 +532,7 @@ export default function SegurancaPage() {
                   ) : (
                     blockedIps?.map((ip) => (
                       <TableRow key={ip.id}>
-                        <TableCell className="font-mono text-sm font-bold">{ip.ip_address}</TableCell>
+                        <TableCell className="font-mono text-sm font-semibold">{ip.ip_address}</TableCell>
                         <TableCell className="text-sm">{ip.reason}</TableCell>
                         <TableCell className="text-xs">{format(new Date(ip.blocked_at), 'dd/MM HH:mm')}</TableCell>
                         <TableCell className="text-xs">
@@ -548,7 +549,8 @@ export default function SegurancaPage() {
                             variant="ghost"
                             size="sm"
                             className="h-8 text-success hover:text-success hover:bg-success/10 rounded-lg gap-2"
-                            onClick={() => unblockMutation.mutate(ip.id)}
+                            onClick={() => setIpParaDesbloquear(ip)}
+                            disabled={unblockMutation.isPending && unblockMutation.variables === ip.id}
                           >
                             <Unlock className="h-3 w-3" /> Desbloquear
                           </Button>
@@ -611,6 +613,28 @@ export default function SegurancaPage() {
             <SelosIntegridadePanel />
           </TabsContent>
         </Tabs>
+
+        <ConfirmDialog
+          abertoExterno={!!ipParaDesbloquear}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setIpParaDesbloquear(null);
+          }}
+          titulo={`Desbloquear o IP ${ipParaDesbloquear?.ip_address ?? ''}?`}
+          descricao="O endereço volta a poder acessar o sistema."
+          textoConfirmar="Desbloquear"
+          reversivel
+          pendente={!!ipParaDesbloquear && unblockMutation.isPending}
+          onConfirm={async () => {
+            if (!ipParaDesbloquear) return;
+            try {
+              await unblockMutation.mutateAsync(ipParaDesbloquear.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setIpParaDesbloquear(null);
+            }
+          }}
+        />
       </PageLayout>
     </>
   );

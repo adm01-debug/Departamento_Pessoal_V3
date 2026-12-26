@@ -41,7 +41,7 @@ export function NotificationCenter() {
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute -top-0.5 -right-0.5 h-5 w-5 bg-destructive text-destructive-foreground rounded-full text-[10px] font-bold flex items-center justify-center ring-2 ring-card"
+              className="absolute -top-0.5 -right-0.5 h-5 w-5 bg-destructive text-destructive-foreground rounded-full text-badge font-bold flex items-center justify-center ring-2 ring-card"
             >
               {naoLidas > 9 ? '9+' : naoLidas}
             </motion.span>
@@ -54,7 +54,7 @@ export function NotificationCenter() {
           <div className="flex items-center gap-2">
             <h3 className="font-display font-semibold text-sm">Notificações</h3>
             {naoLidas > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-badge font-bold">
                 {naoLidas} novas
               </span>
             )}
@@ -64,7 +64,7 @@ export function NotificationCenter() {
               variant="ghost"
               size="sm"
               onClick={() => marcarTodasComoLidas()}
-              className="text-xs  gap-1 text-muted-foreground hover:text-foreground"
+              className="h-7 text-xs  gap-1 text-muted-foreground hover:text-foreground"
             >
               <Check className="h-3 w-3" />
               Marcar todas
@@ -122,7 +122,7 @@ export function NotificationCenter() {
                           {!notif.lida && <div className="h-2 w-2 rounded-full bg-primary shrink-0" />}
                         </div>
                         <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">{notif.mensagem}</p>
-                        <p className="text-[11px] text-muted-foreground/60 font-body mt-1">{timeAgo} atrás</p>
+                        <p className="text-caption text-muted-foreground/60 font-body mt-1">{timeAgo} atrás</p>
                       </div>
                       <Button
                         variant="ghost"
@@ -131,7 +131,7 @@ export function NotificationCenter() {
                           e.stopPropagation();
                           excluirNotificacao(notif.id);
                         }}
-                        className="w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
+                        className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
                         aria-label="Excluir notificação"
                       >
                         <X className="h-3 w-3" />

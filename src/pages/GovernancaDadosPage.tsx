@@ -377,13 +377,9 @@ export default function GovernancaDadosPage() {
       )}
 
       <Tabs defaultValue="catalogo" className="space-y-4">
-        <TabsList className="bg-muted/50 p-1">
-          <TabsTrigger value="catalogo" className="rounded-lg">
-            Catálogo de dados pessoais
-          </TabsTrigger>
-          <TabsTrigger value="auditoria" className="rounded-lg">
-            Política de auditoria
-          </TabsTrigger>
+        <TabsList className="p-1">
+          <TabsTrigger value="catalogo">Catálogo de dados pessoais</TabsTrigger>
+          <TabsTrigger value="auditoria">Política de auditoria</TabsTrigger>
         </TabsList>
 
         <TabsContent value="catalogo" className="mt-0 space-y-4">
@@ -463,7 +459,7 @@ export default function GovernancaDadosPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">
+              <CardTitle className="text-heading">
                 Inventário de dados pessoais
                 {!catalogo.isLoading && !catalogo.isError && (
                   <span className="ml-2 text-sm font-normal text-muted-foreground">
@@ -574,7 +570,7 @@ export default function GovernancaDadosPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Tabelas auditadas</CardTitle>
+              <CardTitle className="text-heading">Tabelas auditadas</CardTitle>
             </CardHeader>
             <CardContent>
               {auditoria.isLoading ? (
@@ -655,7 +651,7 @@ export default function GovernancaDadosPage() {
       </Tabs>
 
       <Dialog open={formAberto} onOpenChange={fecharForm}>
-        <DialogContent className="max-w-xl">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{editando ? 'Editar entrada do catálogo' : 'Nova entrada do catálogo'}</DialogTitle>
           </DialogHeader>

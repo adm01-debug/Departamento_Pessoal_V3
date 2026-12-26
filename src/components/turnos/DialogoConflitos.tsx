@@ -13,12 +13,14 @@
  * lista (um bloco por conflito).
  * ============================================================================
  */
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { CASCADE_SAIDA_RAPIDA, cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import { rotuloDataCompleta } from './turnosCalendario';
 import { normalizarHex } from './turnosCores';
 import { faixaHoraria, type ConflitoEscala, type EscalaRegistro, type TurnoRegistro } from './turnosMetricas';
@@ -46,19 +48,26 @@ export function DialogoConflitos({
   excluindo = false,
 }: DialogoConflitosProps) {
   const turnosPorId = new Map(turnos.map((turno) => [turno.id, turno]));
+  // Um clique em "Excluir" na lista nao apaga nada: a linha vira a confirmacao
+  // e so o segundo clique chama `onExcluir`. Fechar a janela zera o pedido.
+  const [confirmandoId, setConfirmandoId] = useState<string | null>(null);
+  const fechar = (aberto: boolean) => {
+    if (!aberto) setConfirmandoId(null);
+    onOpenChange(aberto);
+  };
 
   return (
     <CascadeDialogFrame
       open={aberto}
-      onOpenChange={onOpenChange}
+      onOpenChange={fechar}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="rounded-none sm:max-w-[600px] sm:rounded-lg"
+      className="sm:max-w-[600px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-heading">
+          <DialogTitle className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-destructive-vivid" aria-hidden />
             Conflitos de escala
           </DialogTitle>
@@ -98,7 +107,7 @@ export function DialogoConflitos({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
+                          className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
                           onClick={() => onExcluir(escala.id)}
                           disabled={excluindo}
                         >
@@ -117,7 +126,7 @@ export function DialogoConflitos({
 
       <motion.div variants={cascadeItemVariants}>
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => fechar(false)}>
             Fechar
           </Button>
         </DialogFooter>

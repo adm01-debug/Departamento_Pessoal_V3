@@ -98,7 +98,7 @@ export function FolhaComposicao({
   return (
     <Card className="border rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+        <CardTitle className="text-heading flex items-center gap-2.5 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">
             <FileText className="h-4 w-4 text-primary-foreground" />
           </div>
@@ -106,7 +106,7 @@ export function FolhaComposicao({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger>
-                <Info className="h-3.5 w-3.5 text-muted-foreground/50 ml-1" />
+                <Info className="h-3.5 w-3.5 text-muted-foreground ml-1" />
               </TooltipTrigger>
               <TooltipContent className="max-w-[250px] text-xs">
                 Detalhamento dos componentes que formam o total da folha de pagamento

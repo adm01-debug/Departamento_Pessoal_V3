@@ -2,6 +2,8 @@ import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
+
 import { cascadeContainerVariants, cascadeOverlayVariants, cascadeShellVariants } from '@/components/ui/cascade-motion';
 
 /**
@@ -16,6 +18,8 @@ export interface TreinamentosCascadeAlertDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   blocks: number;
+  /** Faixa de largura (ver `DialogSize` em `@/lib/larguraJanela`). Omitida = `sm`. */
+  size?: DialogSize;
   className?: string;
   onCloseAutoFocus?: (event: Event) => void;
   children: ReactNode;
@@ -25,6 +29,7 @@ export function TreinamentosCascadeAlertDialog({
   open,
   onOpenChange,
   blocks,
+  size = 'sm',
   className,
   onCloseAutoFocus,
   children,
@@ -68,8 +73,7 @@ export function TreinamentosCascadeAlertDialog({
             >
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
-                  className
+'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-[460px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto border bg-background [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)] shadow-elevated rounded-2xl',                   className
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={cascadeShellVariants(blocks)}

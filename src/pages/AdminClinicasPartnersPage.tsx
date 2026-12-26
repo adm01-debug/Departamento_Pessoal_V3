@@ -205,7 +205,7 @@ export default function AdminClinicasPartnersPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
+              <p className="text-label text-muted-foreground">Total</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.total}</p>
@@ -213,7 +213,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Ativas</CardTitle>
+              <p className="text-label text-muted-foreground">Ativas</p>
             </CardHeader>
             <CardContent>
               <p className="text-data text-success">{kpis.ativas}</p>
@@ -221,7 +221,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Cidades cobertas</CardTitle>
+              <p className="text-label text-muted-foreground">Cidades cobertas</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.cidades}</p>
@@ -229,7 +229,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Com geolocalização</CardTitle>
+              <p className="text-label text-muted-foreground">Com geolocalização</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.comGeo}</p>
@@ -240,13 +240,15 @@ export default function AdminClinicasPartnersPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-2 flex-1 min-w-[240px]">
-              <Search className="h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Buscar por razão social, CNPJ ou cidade..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="max-w-md"
-              />
+              <div className="relative w-full max-w-md">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  placeholder="Buscar por razão social, CNPJ ou cidade..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="pl-9"
+                />
+              </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-36">
                   <SelectValue />
@@ -265,7 +267,7 @@ export default function AdminClinicasPartnersPage() {
                   <Plus className="mr-2 h-4 w-4" /> Nova clínica
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+              <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{editingId ? 'Editar clínica' : 'Nova clínica credenciada'}</DialogTitle>
                 </DialogHeader>
@@ -479,28 +481,30 @@ export default function AdminClinicasPartnersPage() {
                     <TableHead>Tipos de exame</TableHead>
                     <TableHead>SLA</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="w-32 text-right">Ações</TableHead>
+                    <TableHead className="w-36 text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {filtered.map((c) => (
                     <TableRow key={c.id}>
-                      <TableCell>
+                      <TableCell className="py-2">
                         <div className="font-medium">{c.razao_social}</div>
                         {c.nome_fantasia && <div className="text-xs text-muted-foreground">{c.nome_fantasia}</div>}
                       </TableCell>
-                      <TableCell className="font-mono text-xs">{c.cnpj}</TableCell>
-                      <TableCell>
+                      <TableCell className="font-mono text-xs py-2">{c.cnpj}</TableCell>
+                      <TableCell className="py-2">
                         {c.cidade ? (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3" />
-                            {c.cidade}/{c.uf}
+                            <MapPin className="h-3 w-3 shrink-0" />
+                            <span className="max-w-[160px] truncate" title={`${c.cidade}/${c.uf}`}>
+                              {c.cidade}/{c.uf}
+                            </span>
                           </span>
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="py-2">
                         <div className="flex flex-wrap gap-1 max-w-xs">
                           {c.tipos_exame?.slice(0, 3).map((t) => (
                             <Badge key={t} variant="secondary" className="text-xs">
@@ -514,34 +518,45 @@ export default function AdminClinicasPartnersPage() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell>{c.sla_medio_min ? `${c.sla_medio_min} min` : '—'}</TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap py-2">
+                        {c.sla_medio_min ? `${c.sla_medio_min} min` : '—'}
+                      </TableCell>
+                      <TableCell className="py-2">
                         <Badge variant={c.status === 'ativo' ? 'default' : 'secondary'}>{c.status}</Badge>
                       </TableCell>
-                      <TableCell className="text-right">
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label={`Serviços e horários de ${c.razao_social}`}
-                          onClick={() => setClinicaServicos({ id: c.id, razao_social: c.razao_social })}
-                        >
-                          <CalendarClock className="h-4 w-4" />
-                        </Button>
-                        <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <ConfirmDialog
-                          trigger={
-                            <Button size="icon" variant="ghost" aria-label="Excluir">
-                              <Trash2 className="h-4 w-4 text-destructive" />
-                            </Button>
-                          }
-                          titulo={`Remover ${c.razao_social}?`}
-                          descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. Não há como desfazer."
-                          textoConfirmar="Remover"
-                          onConfirm={() => deleteMutation.mutate(c.id)}
-                          pendente={deleteMutation.isPending}
-                        />
+                      <TableCell className="text-right py-2">
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            aria-label={`Serviços e horários de ${c.razao_social}`}
+                            onClick={() => setClinicaServicos({ id: c.id, razao_social: c.razao_social })}
+                          >
+                            <CalendarClock className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            aria-label="Editar"
+                            onClick={() => openEdit(c)}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Excluir">
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                              </Button>
+                            }
+                            titulo={`Remover ${c.razao_social}?`}
+                            descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. Não há como desfazer."
+                            textoConfirmar="Remover"
+                            onConfirm={() => deleteMutation.mutate(c.id)}
+                            pendente={deleteMutation.isPending}
+                          />
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}

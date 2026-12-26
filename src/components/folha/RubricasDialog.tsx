@@ -185,7 +185,7 @@ export function RubricasDialog() {
           <span className="hidden sm:inline">Rubricas</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto rounded-2xl shadow-elevated">
+      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto shadow-elevated">
         <DialogHeader>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <DialogTitle className="flex items-center gap-2">
@@ -332,13 +332,13 @@ export function RubricasDialog() {
               ) : (
                 rubricas?.map((rubrica) => (
                   <TableRow key={rubrica.id} className="hover:bg-muted/30 transition-colors group">
-                    <TableCell className="font-mono font-bold text-primary">{rubrica.codigo}</TableCell>
+                    <TableCell className="font-mono font-semibold text-primary">{rubrica.codigo}</TableCell>
                     <TableCell className="font-medium font-body">{rubrica.descricao}</TableCell>
                     <TableCell>
                       <Badge
                         variant={rubrica.tipo === 'provento' ? 'outline' : 'destructive'}
                         className={cn(
-                          'capitalize font-body text-[10px]',
+                          'capitalize font-body text-caption',
                           rubrica.tipo === 'provento' && 'bg-success/10 text-success border-success/20'
                         )}
                       >
@@ -349,30 +349,27 @@ export function RubricasDialog() {
                       {rubrica.incide_inss ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell className="text-center">
                       {rubrica.incide_fgts ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell className="text-center">
                       {rubrica.incide_irrf ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1">
                         {validarRubricaESocial(rubrica).valid ? (
-                          <Badge
-                            variant="outline"
-                            className="text-success border-success/30 bg-success/5 text-[9px] h-5"
-                          >
+                          <Badge variant="outline" className="text-success border-success/30 bg-success/5 text-badge">
                             Conforme
                           </Badge>
                         ) : (

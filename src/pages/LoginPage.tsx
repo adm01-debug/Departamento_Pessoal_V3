@@ -211,7 +211,7 @@ export default function LoginPage() {
       <PageTitle title="Login" description="Acesse o Sistema de Departamento Pessoal" />
       <div className="min-h-screen flex bg-background">
         {/* Left Panel - Dark branding */}
-        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[hsl(240,24%,5%)]">
+        <div className="dark hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[hsl(240,24%,5%)]">
           {/* Subtle gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-primary/4" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full -translate-y-1/4 translate-x-1/4" />
@@ -441,7 +441,7 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="ti@promobrindes.com.br"
                                 required
-                                className="pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                                className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                               />
                             </div>
                           </div>
@@ -493,7 +493,7 @@ export default function LoginPage() {
                               placeholder="ti@promobrindes.com.br"
                               required
                               autoComplete="username"
-                              className="pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                           </div>
                         </div>
@@ -523,7 +523,7 @@ export default function LoginPage() {
                               placeholder="••••••••"
                               required
                               autoComplete="current-password"
-                              className="pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                             <button
                               type="button"
@@ -631,7 +631,7 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground/50"
+              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground"
             >
               <Shield className="h-3.5 w-3.5" />
               <span className="text-xs font-body">Protegido por criptografia ponta-a-ponta • LGPD Compliant</span>

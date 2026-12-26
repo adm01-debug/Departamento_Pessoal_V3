@@ -92,6 +92,16 @@ export function formatDateLong(input: DateInput, fallback = DEFAULT_FALLBACK): s
   }).format(d);
 }
 
+/**
+ * Competência em `MM/AAAA` a partir do que a tela receber (`2026-12`, `12/2026`
+ * ou Date). O que já está no formato de exibição volta formatado, sem cair em
+ * "—": há tela que recebe as duas formas (E140).
+ */
+export function competenciaTexto(input: DateInput, fallback = DEFAULT_FALLBACK): string {
+  if (typeof input === 'string' && /^\d{2}\/\d{4}$/.test(input)) return input;
+  return formatCompetencia(input, fallback);
+}
+
 /** Formata competência de folha (`YYYY-MM` ou Date) como `07/2026`. */
 export function formatCompetencia(input: DateInput, fallback = DEFAULT_FALLBACK): string {
   if (typeof input === 'string') {

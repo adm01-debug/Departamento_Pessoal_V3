@@ -133,7 +133,7 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
       // é o ajuste que esta modal já tinha e o raio continua o original
       // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima). A cor da
       // borda também é a de antes, e não a do véu padrão.
-      className="border-border sm:max-w-[520px] rounded-none sm:rounded-lg"
+      className="border-border sm:max-w-[520px] sm:rounded-lg"
       // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
       contentClassName="grid gap-3 p-5"
     >
@@ -203,7 +203,7 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
                 value={rascunho.horas_solicitadas}
                 onChange={(e) => setRascunho((r) => ({ ...r, horas_solicitadas: e.target.value }))}
               />
-              <p id="he-horas-ajuda" className="text-[11px] text-muted-foreground" aria-live="polite">
+              <p id="he-horas-ajuda" className="text-caption text-muted-foreground" aria-live="polite">
                 {erroHoras ??
                   (horas > 0 ? `Equivale a ${formatarHoras(horas)}` : 'Passo de meia hora (ex.: 2.5 = 2h30)')}
               </p>

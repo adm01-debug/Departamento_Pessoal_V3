@@ -194,7 +194,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     <div className="flex items-center gap-1 px-2 pb-1">
       <Select value={tipoEnvio} onValueChange={setTipoEnvio}>
         <SelectTrigger
-          className="w-auto gap-1 rounded-lg border-dashed px-2 text-[11px]"
+          className="h-7 w-auto gap-1 rounded-lg border-dashed px-2 text-[11px]"
           aria-label="Tipo do documento"
         >
           <SelectValue />
@@ -220,7 +220,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       <Button
         variant="outline"
         size="sm"
-        className="gap-1 rounded-lg px-2 text-[11px]"
+        className="h-7 gap-1 rounded-lg px-2 text-[11px]"
         disabled={enviando}
         onClick={() => inputArquivo.current?.click()}
       >
@@ -257,7 +257,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <Button
           variant="outline"
           size="sm"
-          className="gap-1 rounded-lg px-2 text-[11px]"
+          className="h-7 gap-1 rounded-lg px-2 text-[11px]"
           onClick={() => void refetch()}
         >
           Tentar de novo
@@ -288,12 +288,12 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <p className="truncate text-xs text-foreground">
                   {rotuloTipo(arquivo.tipo)}
                   {substituido ? (
-                    <span className="ml-2 text-[10px] text-muted-foreground">substituído</span>
+                    <span className="ml-2 text-caption text-muted-foreground">substituído</span>
                   ) : (
                     arquivo.validado && <span className="ml-2 text-success">validado</span>
                   )}
                 </p>
-                <p className="truncate text-[10px] text-muted-foreground">
+                <p className="truncate text-caption text-muted-foreground">
                   {arquivo.nome_arquivo}
                   {tamanho && ` · ${tamanho}`}
                 </p>
@@ -304,14 +304,14 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                     href={linkBloqueado.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg px-2 text-[11px] font-medium leading-7 text-primary underline"
+                    className="h-7 rounded-lg px-2 text-[11px] font-medium leading-7 text-primary underline"
                   >
                     Abrir arquivo
                   </a>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+                    className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
                     disabled={abrindoId === arquivo.id}
                     onClick={() => void renovarLink(arquivo)}
                   >
@@ -327,7 +327,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
+                  className={cn('shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
                   disabled={abrindoId === arquivo.id}
                   onClick={() => void abrir(arquivo)}
                 >
@@ -344,7 +344,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         })}
       </ul>
       {erro && (
-        <p className="flex items-center gap-1 px-2 text-[10px] text-destructive-vivid">
+        <p className="flex items-center gap-1 px-2 text-caption text-destructive-vivid">
           <AlertCircle className="h-3 w-3" /> {erro}
         </p>
       )}

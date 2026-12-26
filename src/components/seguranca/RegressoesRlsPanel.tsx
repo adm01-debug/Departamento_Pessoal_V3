@@ -78,7 +78,7 @@ export function RegressoesRlsPanel() {
     <Card data-testid="painel-regressoes-rls">
       <CardHeader className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
         <div>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="text-heading flex items-center gap-2">
             <ShieldOff className="h-5 w-5 text-orange-500" aria-hidden />
             Regressões de RLS
           </CardTitle>

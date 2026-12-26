@@ -66,7 +66,7 @@ export function DialogoDevolucao({
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="font-display text-base">Devolver para correção</DialogTitle>
+          <DialogTitle>Devolver para correção</DialogTitle>
           <DialogDescription className="text-[11px]">
             {pendencia?.colaborador} · {pendencia?.cicloNome} · {pendencia?.gestorResponsavel}
           </DialogDescription>

@@ -126,7 +126,7 @@ function Coluna({
       className={cn('flex min-w-[260px] flex-1 flex-col border-t-4', cor, isOver && 'ring-2 ring-primary')}
     >
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between text-sm">
+        <CardTitle className="text-heading flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Icon className="h-4 w-4" />
             {titulo}

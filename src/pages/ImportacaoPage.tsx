@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useRef } from 'react';
 import { PageLayout } from '@/components/layout';
@@ -83,9 +84,7 @@ export default function ImportacaoPage() {
                   <FileSpreadsheet className="h-16 w-16 mx-auto text-primary/40 mb-4" />
                   <p className="font-display font-semibold">Arraste ou clique para selecionar</p>
                   <p className="text-sm text-muted-foreground font-body mt-1">Formato: .xlsx</p>
-                  <p className="text-xs text-muted-foreground/60 font-body mt-1">
-                    Máximo 1000 registros por importação
-                  </p>
+                  <p className="text-xs text-muted-foreground font-body mt-1">Máximo 1000 registros por importação</p>
                 </div>
                 <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={handleFile} />
               </CardContent>
@@ -108,7 +107,7 @@ export default function ImportacaoPage() {
 
             <Card className="rounded-2xl">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-display">Colunas Reconhecidas</CardTitle>
+                <CardTitle className="text-heading font-display">Colunas Reconhecidas</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-1.5">
@@ -213,9 +212,7 @@ export default function ImportacaoPage() {
                       <TableCell className="font-body text-xs">{row.cpf ? pii.cpf(row.cpf) : '—'}</TableCell>
                       <TableCell className="font-body text-xs">{row.cargo || '—'}</TableCell>
                       <TableCell className="font-body text-xs">{row.departamento || '—'}</TableCell>
-                      <TableCell className="font-body text-xs">
-                        {row.salario_base ? `R$ ${Number(row.salario_base).toLocaleString('pt-BR')}` : '—'}
-                      </TableCell>
+                      <TableCell className="font-body text-xs">{formatCurrency(row.salario_base)}</TableCell>
                       <TableCell className="text-[10px] text-destructive font-body">{row.erros.join(', ')}</TableCell>
                     </TableRow>
                   ))}
@@ -239,11 +236,7 @@ export default function ImportacaoPage() {
               >
                 Cancelar
               </Button>
-              <Button
-                onClick={handleImport}
-                disabled={!validCount}
-                className="rounded-xl bg-gradient-to-r from-success to-info font-body"
-              >
+              <Button onClick={handleImport} disabled={!validCount} className="rounded-xl font-body">
                 <Upload className="h-4 w-4 mr-2" />
                 Importar {validCount} Colaboradores
               </Button>

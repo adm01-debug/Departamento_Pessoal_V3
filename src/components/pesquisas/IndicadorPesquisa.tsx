@@ -3,7 +3,7 @@
  * PESQUISAS DE CLIMA & eNPS — INDICADOR DA FAIXA DE MÉTRICAS.
  *
  * Anatomia herdada dos KPI Cards do Dashboard Executivo (a referência):
- * `<CardContent className="flex h-full items-center gap-2.5 p-3">` + ícone
+ * `<CardContent className="flex h-full items-center gap-2.5">` + ícone
  * `h-9 w-9 rounded-full` (`h-4 w-4` dentro). O card aqui é um GRID de duas
  * linhas e três colunas, porque a variação não mora mais embaixo do número:
  *
@@ -39,9 +39,9 @@
  * `caixa` (token semântico da métrica, vindo da página), a variação continua em
  * `text-success`, e borda/fundo em gradiente são os que a tela já aprovou.
  *
- * `font-display` é Plus Jakarta Sans — a MESMA família de `font-sans` no
- * `tailwind.config.js`; entra aqui só para o valor carregar a mesma declaração
- * do Dashboard, sem trocar a tipografia da tela.
+ * `font-display` é Outfit (família de título) — a MESMA família de `h1`–`h6`
+ * no `src/index.css` desde a E046; entra aqui só para o valor carregar a mesma
+ * declaração do Dashboard, sem trocar a tipografia da tela.
  *
  * A variação é um texto JÁ FORMATADO ("+25%", "+12 p.p.") — o componente não
  * sabe de onde ela vem: quem monta a página decide (ver `VARIACAO_INDICADORES`

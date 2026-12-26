@@ -30,7 +30,7 @@ interface TurnoverChartProps {
  */
 const CATEGORIAS = [
   { key: 'semJusta', label: 'Sem Justa Causa', color: 'hsl(var(--destructive-vivid))' },
-  { key: 'justa', label: 'Justa Causa', color: 'hsl(var(--destructive))' },
+  { key: 'justa', label: 'Justa Causa', color: 'hsl(var(--chart-2))' },
   { key: 'pedido', label: 'Pedido de Demissão', color: 'hsl(var(--info))' },
   { key: 'acordo', label: 'Acordo', color: 'hsl(var(--warning))' },
   { key: 'termino', label: 'Fim de Contrato', color: 'hsl(var(--xp))' },
@@ -42,7 +42,7 @@ const CATEGORIAS = [
  * módulo (`--info`), mas mais clara/viva para se destacar como a série dominante
  * sobre as linhas secundárias.
  */
-const COR_TOTAL = 'hsl(190 92% 52%)';
+const COR_TOTAL = 'hsl(var(--chart-1))';
 
 /* ─── Temporização da animação de ENTRADA (só deste gráfico) ──────────────────
  * Todas as séries são desenhadas da esquerda p/ a direita ao mesmo tempo, em
@@ -93,12 +93,12 @@ function TooltipEvolucao({
     <div
       className={`min-w-[176px] rounded-lg border border-border bg-card p-2.5 shadow-elevated ${CLASSE_ENTRADA_TOOLTIP}`}
     >
-      <p className="mb-1.5 font-display text-[11px] font-medium text-foreground">{label}</p>
+      <p className="mb-1.5 text-caption font-medium text-foreground">{label}</p>
       <div className="space-y-1">
         {CATEGORIAS.map((c) => {
           const valor = payload.find((p) => p.dataKey === c.key)?.value ?? 0;
           return (
-            <div key={c.key} className="flex items-center justify-between gap-4 text-[11px]">
+            <div key={c.key} className="flex items-center justify-between gap-4 text-caption">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <span className="h-[3px] w-2.5 shrink-0 rounded-full" style={{ backgroundColor: c.color }} />
                 {c.label}
@@ -455,7 +455,7 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
                 {/* Legenda lateral no desktop; quebra para baixo em telas pequenas. */}
                 <ul className="flex flex-wrap gap-x-4 gap-y-1.5 md:w-[150px] md:flex-none md:flex-col md:flex-nowrap md:justify-center md:gap-x-0 md:gap-y-2">
                   {LEGENDA.map((item) => (
-                    <li key={item.label} className="flex items-center gap-2 text-[11px]">
+                    <li key={item.label} className="flex items-center gap-2 text-caption">
                       {item.tipo === 'total' ? (
                         <span className="relative inline-flex h-2.5 w-4 shrink-0 items-center">
                           <span

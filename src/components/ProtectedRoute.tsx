@@ -170,9 +170,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
             <h2 className="text-h3 font-display font-bold tracking-tight">Sessão Segura</h2>
             <div className="flex items-center gap-2">
               <Loader2 className="w-3 h-3 animate-spin text-primary" />
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground animate-pulse">
-                Validando credenciais...
-              </p>
+              <p className="text-overline text-muted-foreground animate-pulse">Validando credenciais...</p>
             </div>
           </div>
 
@@ -200,7 +198,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-10 h-10 animate-spin text-primary opacity-20" />
-          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground animate-pulse">
+          <p className="text-overline text-muted-foreground animate-pulse">
             Verificando autenticação de dois fatores...
           </p>
         </div>
@@ -215,7 +213,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
           <ShieldCheck className="h-10 w-10 text-primary" />
         </div>
         <div className="space-y-2 max-w-sm">
-          <h2 className="text-h2 font-display text-foreground">Verificação em Dois Fatores</h2>
+          <h2 className="text-h3 font-display text-foreground">Verificação em Dois Fatores</h2>
           <p className="text-body text-muted-foreground">
             Sua conta possui autenticação de dois fatores ativa. Informe o código de 6 dígitos do seu app TOTP para
             continuar.

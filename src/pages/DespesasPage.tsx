@@ -202,7 +202,7 @@ export default function DespesasPage() {
       <PageLayout title="Reembolsos & Despesas">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <Receipt className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{despesas.length}</p>
@@ -211,7 +211,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <Clock className="h-8 w-8 text-warning" />
               <div>
                 <p className="text-2xl font-bold">{despesas.filter((d) => d.status === 'pendente').length}</p>
@@ -220,7 +220,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <DollarSign className="h-8 w-8 text-destructive" />
               <div>
                 <p className="text-2xl font-bold">{formatCurrency(totalPendente)}</p>
@@ -229,7 +229,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <CheckCircle className="h-8 w-8 text-success" />
               <div>
                 <p className="text-2xl font-bold">{formatCurrency(totalAprovado)}</p>
@@ -247,7 +247,7 @@ export default function DespesasPage() {
                 Nova Despesa
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg">
+            <DialogContent size="md">
               <DialogHeader>
                 <DialogTitle>Registrar despesa</DialogTitle>
               </DialogHeader>
@@ -387,18 +387,18 @@ export default function DespesasPage() {
                 ) : (
                   despesas.map((d) => (
                     <TableRow key={d.id}>
-                      <TableCell className="font-medium">{d.colaborador?.nome_completo || '—'}</TableCell>
+                      <TableCell className="font-medium max-w-[160px] truncate" title={d.colaborador?.nome_completo}>
+                        {d.colaborador?.nome_completo || '—'}
+                      </TableCell>
                       <TableCell>
                         <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || d.tipo}</Badge>
                       </TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{d.categoria}</Badge>
-                      </TableCell>
-                      <TableCell className="max-w-[220px] truncate" title={d.descricao}>
+                      <TableCell className="font-body text-sm">{d.categoria}</TableCell>
+                      <TableCell className="max-w-[120px] truncate" title={d.descricao}>
                         {d.descricao}
                       </TableCell>
-                      <TableCell className="font-medium">{formatCurrency(Number(d.valor))}</TableCell>
-                      <TableCell className="text-xs">{d.data_despesa}</TableCell>
+                      <TableCell className="font-medium whitespace-nowrap">{formatCurrency(Number(d.valor))}</TableCell>
+                      <TableCell className="text-xs whitespace-nowrap">{d.data_despesa}</TableCell>
                       <TableCell>
                         <Badge variant={statusColors[d.status as DespesaStatus]}>
                           {statusLabels[d.status as DespesaStatus] || d.status}
@@ -414,7 +414,8 @@ export default function DespesasPage() {
                           {d.comprovante_url && (
                             <Button
                               aria-label={`Ver comprovante de ${d.descricao}`}
-                              size="sm"
+                              size="icon"
+                              className="h-8 w-8"
                               variant="ghost"
                               title="Ver comprovante"
                               onClick={() => d.comprovante_url && abrirComprovante(d.comprovante_url)}
@@ -426,19 +427,20 @@ export default function DespesasPage() {
                             <>
                               <Button
                                 aria-label={`Aprovar despesa ${d.descricao}`}
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-success"
+                                className="text-success h-8 w-8"
                                 title="Aprovar"
                                 onClick={() => aprovar.mutate(d.id)}
+                                disabled={aprovar.isPending && aprovar.variables === d.id}
                               >
                                 <CheckCircle className="h-4 w-4" />
                               </Button>
                               <Button
                                 aria-label={`Rejeitar despesa ${d.descricao}`}
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-destructive"
+                                className="text-destructive h-8 w-8"
                                 title="Rejeitar"
                                 onClick={() => setRejectTarget(d.id)}
                               >
@@ -449,9 +451,9 @@ export default function DespesasPage() {
                           {d.status === 'aprovado' && (
                             <>
                               <Button
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-primary"
+                                className="text-primary h-8 w-8"
                                 aria-label={`Enviar ${d.descricao} para a folha`}
                                 title="Enviar para a folha"
                                 onClick={() => setIntegrando(d)}
@@ -460,9 +462,9 @@ export default function DespesasPage() {
                               </Button>
                               <Button
                                 aria-label={`Marcar despesa ${d.descricao} como paga`}
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-primary"
+                                className="text-primary h-8 w-8"
                                 title="Marcar como pago"
                                 disabled={marcarPago.isPending}
                                 onClick={() => marcarPago.mutate(d.id)}
@@ -474,9 +476,9 @@ export default function DespesasPage() {
                           <ConfirmDialog
                             trigger={
                               <Button
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-destructive"
+                                className="text-destructive h-8 w-8"
                                 aria-label={`Excluir despesa ${d.descricao}`}
                                 title={`Excluir despesa ${d.descricao}`}
                               >

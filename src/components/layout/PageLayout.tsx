@@ -66,8 +66,8 @@ export function PageLayout({
       {(title || actions) && (
         <div className="space-y-2">
           <Breadcrumbs className="mb-2" />
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-3 sm:flex-1 sm:basis-72">
               {showBack && (
                 <TooltipProvider>
                   <Tooltip>
@@ -90,11 +90,11 @@ export function PageLayout({
               )}
               {icon && <div className={cn('p-2.5 rounded-xl bg-gradient-to-br shadow-lg', gradient)}>{icon}</div>}
               <div>
-                {title && <h1 className="text-2xl font-display font-medium tracking-tight">{title}</h1>}
+                {title && <h1 className="text-h1">{title}</h1>}
                 {description && <p className="text-muted-foreground font-body mt-0.5">{description}</p>}
               </div>
             </div>
-            {actions && <div className="flex items-center gap-2">{actions}</div>}
+            {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
           </div>
         </div>
       )}

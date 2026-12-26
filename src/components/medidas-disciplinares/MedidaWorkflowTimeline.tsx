@@ -61,7 +61,7 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
   return (
     <Card className="border">
       <CardHeader className="pb-3">
-        <CardTitle className="text-sm flex items-center gap-2">
+        <CardTitle className="text-heading flex items-center gap-2">
           <GitBranch className="h-4 w-4 text-muted-foreground" />
           Timeline do Workflow
         </CardTitle>
@@ -108,7 +108,7 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
                     {l.observacao && (
                       <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{l.observacao}</p>
                     )}
-                    <span className="text-[10px] text-muted-foreground/70">{when}</span>
+                    <span className="text-[10px] text-muted-foreground">{when}</span>
                   </div>
                 </motion.div>
               );

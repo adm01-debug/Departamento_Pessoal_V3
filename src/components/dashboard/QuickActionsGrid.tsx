@@ -76,7 +76,7 @@ export function QuickActionsGrid() {
       className="border border-border shadow-elevated rounded-2xl overflow-hidden"
     >
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+        <CardTitle className="text-heading flex items-center gap-2.5 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
             <Zap className="h-4 w-4 text-primary-foreground" />
           </div>
@@ -84,7 +84,7 @@ export function QuickActionsGrid() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {actions.map((a, i) => (
             <motion.button
               key={a.path}
@@ -106,7 +106,7 @@ export function QuickActionsGrid() {
               </div>
               <div>
                 <p className="text-caption font-display font-semibold leading-tight">{a.label}</p>
-                <p className="text-[9px] text-muted-foreground/50 font-body mt-0.5 hidden sm:block">{a.desc}</p>
+                <p className="text-caption text-muted-foreground/50 font-body mt-0.5 hidden sm:block">{a.desc}</p>
               </div>
             </motion.button>
           ))}

@@ -37,7 +37,7 @@ const DAY_CLASSNAMES = {
   month: 'space-y-0',
   month_grid: 'w-full border-collapse space-y-1',
   weekdays: 'flex',
-  weekday: 'text-muted-foreground rounded-md w-7 font-normal text-[11px]',
+  weekday: 'text-muted-foreground rounded-md w-7 font-normal text-caption',
   week: 'flex w-full mt-1.5',
   day: 'h-7 w-7 text-center text-[12px] p-0 relative',
   day_button: cn(buttonVariants({ variant: 'ghost' }), 'h-7 w-7 p-0 font-normal aria-selected:opacity-100'),

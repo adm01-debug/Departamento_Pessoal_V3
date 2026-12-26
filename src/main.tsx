@@ -8,6 +8,8 @@ import { AuthProvider, NotificationProvider, EmpresaProvider } from '@/contexts'
 import { ErrorBoundary } from '@/errors';
 import { loggerService } from '@/services/loggerService';
 import { instalarFaixasTributarias } from '@/services/faixasTributariasService';
+import { MotionConfig } from 'framer-motion';
+import { MOTION_REDUCED_MODE, sincronizarModoMovimentoDocumento } from '@/lib/motionMode';
 import App from './App';
 import './index.css';
 
@@ -241,6 +243,8 @@ if (import.meta.env.DEV) {
 // cálculo em vez das constantes compiladas. O serviço existia sem chamador:
 // um exercício novo entrava no banco e a folha continuava no ano do build.
 instalarFaixasTributarias();
+// E131: a preferencia de movimento reduzido vale para o app inteiro.
+sincronizarModoMovimentoDocumento();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -249,15 +253,17 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <QueryProvider>
           <BrowserRouter>
             <ThemeProvider>
-              <ToastProvider>
-                <AuthProvider>
-                  <NotificationProvider>
-                    <EmpresaProvider>
-                      <App />
-                    </EmpresaProvider>
-                  </NotificationProvider>
-                </AuthProvider>
-              </ToastProvider>
+              <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
+                <ToastProvider>
+                  <AuthProvider>
+                    <NotificationProvider>
+                      <EmpresaProvider>
+                        <App />
+                      </EmpresaProvider>
+                    </NotificationProvider>
+                  </AuthProvider>
+                </ToastProvider>
+              </MotionConfig>
             </ThemeProvider>
           </BrowserRouter>
         </QueryProvider>

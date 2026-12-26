@@ -96,7 +96,7 @@ export function TotaisHorasCard({ resumo, periodoAtivo, index = 0 }: TotaisHoras
       */
     >
       {semMovimento ? (
-        <p className="py-[6px] text-[11px] leading-snug text-muted-foreground">
+        <p className="py-[6px] text-caption leading-snug text-muted-foreground">
           Nenhum lançamento no recorte selecionado.
         </p>
       ) : (
@@ -107,8 +107,8 @@ export function TotaisHorasCard({ resumo, periodoAtivo, index = 0 }: TotaisHoras
                 <div className="mb-[4px] flex items-baseline justify-between gap-[8px]">
                   <div className="flex min-w-0 items-baseline gap-[6px]">
                     <span className={cn('h-2 w-2 shrink-0 rounded-full', CORES_BARRA[barra.chave].ponto)} aria-hidden />
-                    <span className="text-[11px] font-medium leading-tight text-foreground">{barra.rotulo}</span>
-                    <span className="truncate text-[10px] leading-tight text-muted-foreground">
+                    <span className="text-caption font-medium leading-tight text-foreground">{barra.rotulo}</span>
+                    <span className="truncate text-caption leading-tight text-muted-foreground">
                       {pluralLancamentos(barra.lancamentos)}
                     </span>
                   </div>

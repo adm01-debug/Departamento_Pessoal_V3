@@ -456,7 +456,7 @@ export default function RecrutamentoPage() {
         icon={<UserSearch className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Dialog open={vagaDialogOpen && !!vagaEditandoId} onOpenChange={setVagaDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="rounded-xl shadow-lg" onClick={abrirNovaVaga}>
@@ -464,7 +464,7 @@ export default function RecrutamentoPage() {
                   Nova Vaga
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+              <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{vagaEditandoId ? 'Editar Vaga' : 'Anunciar Nova Vaga'}</DialogTitle>
                 </DialogHeader>
@@ -649,8 +649,8 @@ export default function RecrutamentoPage() {
             </div>
 
             {activeTab === 'pipeline' && (
-              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
-                <div className="relative min-w-0 md:w-80">
+              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto 2xl:flex-row 2xl:items-center">
+                <div className="relative min-w-0 md:flex-1 2xl:w-80 2xl:flex-none">
                   <Search
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                     aria-hidden
@@ -661,7 +661,7 @@ export default function RecrutamentoPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar candidatos por nome, vaga, habilidade..."
                     aria-label="Buscar candidatos"
-                    className="h-10 rounded-xl pl-9 pr-20 text-xs"
+                    className="h-9 rounded-xl pl-9 pr-20 text-xs"
                   />
                   {busca ? (
                     <button
@@ -678,7 +678,7 @@ export default function RecrutamentoPage() {
                   </kbd>
                 </div>
 
-                <div className="flex items-center gap-2 md:w-64">
+                <div className="flex items-center gap-2 md:w-auto 2xl:w-auto">
                   <Filter className="h-4 w-4 text-muted-foreground" aria-hidden />
                   <Select value={selectedVagaId} onValueChange={setSelectedVagaId}>
                     <SelectTrigger aria-label="Filtrar por vaga" className="rounded-xl">
@@ -1003,7 +1003,7 @@ export default function RecrutamentoPage() {
             if (!o) setCandidatoParaVaga(null);
           }}
         >
-          <DialogContent className="max-w-md">
+          <DialogContent size="sm">
             <DialogHeader>
               <DialogTitle>Adicionar {candidatoParaVaga?.nome} a uma vaga</DialogTitle>
             </DialogHeader>

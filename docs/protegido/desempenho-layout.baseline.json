@@ -245,7 +245,7 @@
       "ancoras": [
         {
           "id": "titulo-dialog",
-          "trecho": "<DialogTitle className=\"truncate font-display text-base\">{item.avaliado}</DialogTitle>"
+          "trecho": "<DialogTitle className=\"truncate\">"
         },
         {
           "id": "cabecalho",
@@ -279,7 +279,7 @@
       "ancoras": [
         {
           "id": "titulo-dialog",
-          "trecho": "<DialogTitle className=\"font-display text-base\">"
+          "trecho": "<DialogTitle>"
         },
         {
           "id": "modo-edicao",
@@ -529,7 +529,7 @@
       "ancoras": [
         {
           "id": "dialog-devolucao",
-          "trecho": "<DialogTitle className=\"font-display text-base\">Devolver para correção</DialogTitle>"
+          "trecho": "<DialogTitle>Devolver para correção</DialogTitle>"
         },
         {
           "id": "justificativa-obrigatoria",

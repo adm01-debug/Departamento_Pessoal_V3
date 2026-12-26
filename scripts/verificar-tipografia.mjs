@@ -10,17 +10,36 @@
  *     (`R$`, `formatCurrency`, `Intl.NumberFormat`, `toLocaleString`…).
  *  3. As famílias oficiais deixaram de ser carregadas em `index.html`.
  *
+ *  4. Catraca de estilo (`scripts/estilo-catraca.mjs`): tamanho de texto fora
+ *     da escala (E148) e cor crua — classe do Tailwind, hexadecimal, rgb() e
+ *     text-white (E149). Cada arquivo tem um teto em
+ *     `scripts/.estilo-baseline.json`; subir o número reprova o comando.
+ *
  * Também lista (sem falhar) os `font-mono` fora dos arquivos técnicos
- * conhecidos — sinal para revisão, não bloqueio.
+ * conhecidos e as regras cuja contagem caiu — sinal para revisão, não bloqueio.
  *
  * Uso: npm run verificar:tipografia
+ *      npm run verificar:tipografia -- --write   (regrava o baseline após reduzir dívida)
  * ============================================================================
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+
+import { arquivoValeParaCatraca, compararComTetos, contarEstilo, descreverFalha } from './estilo-catraca.mjs';
 
 const RAIZ = process.cwd();
 const SRC = join(RAIZ, 'src');
+
+const CAMINHO_TETOS = join(RAIZ, 'scripts/.estilo-baseline.json');
+const ESCREVER_TETOS = process.argv.includes('--write');
+/** Teto usado quando o arquivo de tetos ainda não existe. */
+const carregarTetos = () => {
+  try {
+    return JSON.parse(readFileSync(CAMINHO_TETOS, 'utf8'));
+  } catch {
+    return {};
+  }
+};
 
 const EXCECOES_FONT_FAMILY = new Set([
   // HTML de e-mail transacional (fora da aplicação; Arial por compatibilidade).
@@ -109,6 +128,30 @@ for (const [arquivo, qtd] of Object.entries(foraDoAllowlist)) {
   avisos.push(`${arquivo} — ${qtd}× font-mono fora da lista técnica (revise se é código/hash).`);
 }
 
+/* 5 · catraca de estilo (E148 tamanho + E149 cor crua) */
+const contagens = {};
+for (const arquivo of caminhar(SRC)) {
+  const relativo = rel(arquivo);
+  if (!arquivoValeParaCatraca(relativo)) continue;
+  const conta = contarEstilo(readFileSync(arquivo, 'utf8'), relativo);
+  if (Object.keys(conta).length) contagens[relativo] = conta;
+}
+const tetos = carregarTetos();
+const catraca = compararComTetos(contagens, tetos);
+
+if (ESCREVER_TETOS) {
+  const ordenado = Object.fromEntries(Object.entries(contagens).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(CAMINHO_TETOS, JSON.stringify(ordenado, null, 2) + '\n');
+  console.log(`\nBaseline de estilo gravado: ${Object.keys(ordenado).length} arquivo(s) com dívida medida.`);
+} else {
+  for (const falha of catraca.falhas) erros.push(descreverFalha(falha));
+  for (const reducao of catraca.reducoes) {
+    avisos.push(
+      `${reducao.arquivo} — regra "${reducao.regra}" caiu de ${reducao.teto} para ${reducao.atual} (abaixe o teto com --write).`
+    );
+  }
+}
+
 console.log(`\nTipografia — ${totalMono} uso(s) de font-mono (conteúdo técnico esperado).`);
 for (const aviso of avisos) console.log(`  aviso: ${aviso}`);
 
@@ -119,4 +162,3 @@ if (erros.length) {
 }
 
 console.log('\nRESULTADO: OK — famílias oficiais, escala e valores numéricos em conformidade.');
-

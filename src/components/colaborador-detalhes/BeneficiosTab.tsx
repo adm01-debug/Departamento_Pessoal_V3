@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { FormField, FormSelect } from '@/components/forms';
 import { useForm, Controller } from 'react-hook-form';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface BeneficiosTabProps {
   colaboradorId: string;
@@ -39,8 +40,12 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
     },
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [removendo, setRemovendo] = useState<string | null>(null);
+  // `desvincularBeneficio` é a mutateAsync do hook: o pendente fica em estado
+  // local para o ConfirmDialog não fechar no meio do envio.
+  const [removendoAgora, setRemovendoAgora] = useState(false);
 
-  const { register, handleSubmit, reset, watch, control } = useForm<VinculoForm>({
+  const { register, handleSubmit, reset, watch, control, formState } = useForm<VinculoForm>({
     defaultValues: {
       tipo_beneficio_id: '',
       valor: 0,
@@ -54,6 +59,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
   const selectedPlan = planosDisponiveis.find((p) => p.id === selectedPlanId) ?? null;
 
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const beneficioDe = (id: string | null) => (id ? (beneficios.find((b) => b.id === id) ?? null) : null);
 
   const onVincular = async (data: VinculoForm) => {
     await vincularBeneficio({
@@ -85,7 +92,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
               <Plus className="h-4 w-4" /> Vincular Benefício
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]">
+          <DialogContent size="md">
             <DialogHeader>
               <DialogTitle>Vincular Benefício ao Colaborador</DialogTitle>
             </DialogHeader>
@@ -119,8 +126,13 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                 <FormField label="Data Início" type="date" {...register('data_inicio')} />
               </div>
 
-              <Button type="submit" className="w-full rounded-xl mt-4">
-                Vincular Agora
+              <Button
+                type="submit"
+                className="w-full rounded-xl mt-4"
+                disabled={formState.isSubmitting}
+                aria-busy={formState.isSubmitting || undefined}
+              >
+                {formState.isSubmitting ? 'Salvando…' : 'Vincular Agora'}
               </Button>
             </form>
           </DialogContent>
@@ -175,7 +187,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                     <TableCell className="font-body text-destructive font-semibold text-sm text-right tabular-nums">
                       {formatCurrency(b.desconto)}
                     </TableCell>
-                    <TableCell className="font-body text-[10px] text-center">
+                    <TableCell className="font-body text-caption text-center">
                       <div className="flex items-center justify-center gap-1 text-muted-foreground">
                         <Calendar className="h-3 w-3" />
                         {b.data_inicio ? new Date(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
@@ -185,8 +197,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                       <Badge
                         className={
                           b.status_vinculo === 'ativo'
-                            ? 'bg-success/15 text-success border-0 text-[10px] rounded-full'
-                            : 'bg-muted text-muted-foreground border-0 text-[10px] rounded-full'
+                            ? 'bg-success/15 text-success border-0 text-caption rounded-full'
+                            : 'bg-muted text-muted-foreground border-0 text-caption rounded-full'
                         }
                       >
                         {b.status_vinculo === 'ativo' ? 'Ativo' : 'Inativo'}
@@ -198,7 +210,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                         size="icon"
                         aria-label="Excluir"
                         className="rounded-xl text-destructive hover:bg-destructive/10 h-8 w-8"
-                        onClick={() => desvincularBeneficio(b.id)}
+                        onClick={() => setRemovendo(b.id)}
                         title="Remover Benefício"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -211,6 +223,29 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
           </Table>
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        abertoExterno={!!removendo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setRemovendo(null);
+        }}
+        titulo={`Desvincular ${beneficioDe(removendo)?.tipo_beneficio?.nome ?? 'este benefício'} deste colaborador?`}
+        descricao="O vínculo é apagado. Para voltar, será preciso vincular de novo."
+        textoConfirmar="Desvincular"
+        pendente={removendoAgora}
+        onConfirm={async () => {
+          if (!removendo) return;
+          setRemovendoAgora(true);
+          try {
+            await desvincularBeneficio(removendo);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setRemovendoAgora(false);
+            setRemovendo(null);
+          }
+        }}
+      />
     </div>
   );
 }

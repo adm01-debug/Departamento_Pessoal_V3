@@ -140,7 +140,7 @@ export function ConfiguracoesGeraisTab() {
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display flex items-center gap-2 text-xl">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Moon className="h-5 w-5 text-primary" /> Adicional Noturno
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -199,7 +199,7 @@ export function ConfiguracoesGeraisTab() {
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <CardTitle className="font-display flex items-center gap-2 text-xl">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Database className="h-5 w-5 text-primary" /> Parâmetros de Backend
               </CardTitle>
               <CardDescription className="font-body text-sm mt-1">
@@ -212,9 +212,9 @@ export function ConfiguracoesGeraisTab() {
                   <Plus className="h-4 w-4" /> Nova Config
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-md">
+              <DialogContent className="max-w-md">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Nova Chave de Configuração</DialogTitle>
+                  <DialogTitle>Nova Chave de Configuração</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
@@ -271,7 +271,7 @@ export function ConfiguracoesGeraisTab() {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30 border-b border-border">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
+                    <TableHead className="font-display font-semibold pl-6">Chave</TableHead>
                     <TableHead className="font-display font-semibold">Valor</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Atualizado em</TableHead>
                     <TableHead className="w-[80px] text-right pr-6"></TableHead>
@@ -280,7 +280,7 @@ export function ConfiguracoesGeraisTab() {
                 <TableBody>
                   {configs.map((c) => (
                     <TableRow key={c.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-mono text-[11px] font-bold text-primary pl-6 py-4">
+                      <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6 py-4">
                         {c.chave}
                       </TableCell>
                       <TableCell>
@@ -356,9 +356,9 @@ export function ConfiguracoesGeraisTab() {
       </Card>
 
       <Dialog open={editando !== null} onOpenChange={(aberto) => !aberto && setEditando(null)}>
-        <DialogContent className="rounded-2xl max-w-md">
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display">Editar {editando?.chave}</DialogTitle>
+            <DialogTitle>Editar {editando?.chave}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-4">
             <div className="space-y-2">

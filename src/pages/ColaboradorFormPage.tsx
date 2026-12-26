@@ -162,7 +162,7 @@ export default function ColaboradorFormPage() {
         icon={<User className="h-5 w-5 text-primary-foreground" />}
         backTo="/colaboradores"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
@@ -188,7 +188,7 @@ export default function ColaboradorFormPage() {
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="rounded-lg font-body data-[state=active]:bg-card data-[state=active]:shadow-xs px-6 gap-2"
+                className="font-body data-[state=active]:bg-card data-[state=active]:shadow-xs px-6 gap-2"
               >
                 <tab.icon className="h-4 w-4" />
                 <span className="hidden sm:inline">{tab.label}</span>
@@ -210,7 +210,7 @@ export default function ColaboradorFormPage() {
                       <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border relative group cursor-pointer hover:bg-muted/80 transition-colors">
                         <Camera className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
                         <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity flex items-center justify-center">
-                          <span className="text-[10px] font-bold uppercase text-primary">Alterar Foto</span>
+                          <span className="text-overline text-primary">Alterar Foto</span>
                         </div>
                       </div>
                       <Badge variant="outline" className="rounded-full">

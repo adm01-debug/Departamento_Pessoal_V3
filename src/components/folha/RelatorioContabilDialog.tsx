@@ -128,9 +128,9 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
           <span className="hidden sm:inline">Conciliação Contábil</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-primary" />
             Exportar para Contabilidade (Analítico)
           </DialogTitle>

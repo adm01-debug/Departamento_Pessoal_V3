@@ -68,7 +68,7 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Atestados de Saúde Ocupacional</CardTitle>
+        <CardTitle className="text-heading">Atestados de Saúde Ocupacional</CardTitle>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button size="sm">

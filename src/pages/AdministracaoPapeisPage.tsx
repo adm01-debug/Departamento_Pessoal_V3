@@ -172,13 +172,9 @@ export default function AdministracaoPapeisPage() {
         )}
 
         <Tabs defaultValue="papeis" className="space-y-4">
-          <TabsList className="bg-muted/50 p-1">
-            <TabsTrigger value="papeis" className="rounded-lg">
-              Papéis de acesso
-            </TabsTrigger>
-            <TabsTrigger value="gateway" className="rounded-lg">
-              Gateway MCP
-            </TabsTrigger>
+          <TabsList className="p-1">
+            <TabsTrigger value="papeis">Papéis de acesso</TabsTrigger>
+            <TabsTrigger value="gateway">Gateway MCP</TabsTrigger>
           </TabsList>
 
           <TabsContent value="papeis" className="mt-0 space-y-4">
@@ -224,7 +220,7 @@ export default function AdministracaoPapeisPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Usuários e papéis</CardTitle>
+                <CardTitle className="text-heading">Usuários e papéis</CardTitle>
                 <CardDescription>
                   Os usuários são identificados pelo identificador de conta: a tabela de perfis só libera o registro do
                   próprio usuário, então nome e e-mail de terceiros não chegam a esta tela.
@@ -335,7 +331,7 @@ export default function AdministracaoPapeisPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Histórico de concessões</CardTitle>
+                <CardTitle className="text-heading">Histórico de concessões</CardTitle>
                 <CardDescription>
                   Quem concedeu, quando, e o que foi revogado. Revogar não apaga a linha: o registro de que o acesso
                   existiu é o que permite auditar o período.
@@ -397,7 +393,7 @@ export default function AdministracaoPapeisPage() {
           <TabsContent value="gateway" className="mt-0 space-y-4">
             <Card className={CORES_CONEXAO[gateway.conexao.estado]}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="text-heading flex items-center gap-2">
                   <Plug className="h-4 w-4" aria-hidden="true" /> {gateway.conexao.rotulo}
                 </CardTitle>
                 <CardDescription>{gateway.conexao.descricao}</CardDescription>
@@ -446,7 +442,7 @@ export default function AdministracaoPapeisPage() {
               gateway.grupos.map((grupo) => (
                 <Card key={grupo.id}>
                   <CardHeader>
-                    <CardTitle className="text-base">
+                    <CardTitle className="text-heading">
                       {grupo.rotulo}
                       <span className="ml-2 text-sm font-normal text-muted-foreground">{grupo.itens.length}</span>
                     </CardTitle>
@@ -482,7 +478,7 @@ export default function AdministracaoPapeisPage() {
         </Tabs>
 
         <Dialog open={formAberto} onOpenChange={fecharForm}>
-          <DialogContent className="max-w-lg">
+          <DialogContent size="md">
             <DialogHeader>
               <DialogTitle>Conceder papel de acesso</DialogTitle>
             </DialogHeader>

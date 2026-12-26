@@ -140,7 +140,7 @@ export default function AssistenteIAPage() {
                   <div className="p-5 rounded-3xl bg-gradient-to-br from-primary/10 to-primary-glow/10 mb-6">
                     <Sparkles className="h-10 w-10 text-primary" />
                   </div>
-                  <h2 className="text-h2 font-display font-bold mb-2">Olá! Sou o Assistente DP</h2>
+                  <h2 className="text-h3 font-display font-bold mb-2">Olá! Sou o Assistente DP</h2>
                   <p className="text-body text-muted-foreground font-body max-w-md mb-6">
                     Posso ajudar com dúvidas trabalhistas, cálculos de rescisão, férias, INSS, IRRF e muito mais.
                   </p>
@@ -188,7 +188,7 @@ export default function AssistenteIAPage() {
                           <p
                             className={cn(
                               'text-[10px] mt-1.5',
-                              msg.role === 'user' ? 'text-primary-foreground/50' : 'text-muted-foreground/50'
+                              msg.role === 'user' ? 'text-primary-foreground/50' : 'text-muted-foreground'
                             )}
                           >
                             {msg.timestamp.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}

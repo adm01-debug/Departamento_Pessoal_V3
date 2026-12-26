@@ -84,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8  h-9"
+            className="h-11 rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8  h-9"
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -207,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
+            className="h-11 rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -349,7 +349,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8  h-9"
+            className="h-11 rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8  h-9"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -420,7 +420,7 @@ export function AlertasKpiTab() {
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <CardTitle className="font-display text-xl flex items-center gap-2">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Bell className="h-5 w-5 text-warning" /> Monitoramento de Indicadores
               </CardTitle>
               <CardDescription className="font-body text-sm mt-1">
@@ -433,9 +433,9 @@ export function AlertasKpiTab() {
                   <Plus className="h-4 w-4" /> Novo Alerta
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-md">
+              <DialogContent className="max-w-md">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Configurar Limite de Indicador</DialogTitle>
+                  <DialogTitle>Configurar Limite de Indicador</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
@@ -510,7 +510,7 @@ export function AlertasKpiTab() {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30 border-b border-border">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Tipo de Indicador</TableHead>
+                    <TableHead className="font-display font-semibold pl-6">Tipo de Indicador</TableHead>
                     <TableHead className="font-display font-semibold">Limite Atenção</TableHead>
                     <TableHead className="font-display font-semibold">Limite Crítico</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Última Alteração</TableHead>
@@ -520,7 +520,7 @@ export function AlertasKpiTab() {
                 <TableBody>
                   {alertasConfig.map((a) => (
                     <TableRow key={a.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-body font-bold capitalize pl-6 py-4">
+                      <TableCell className="font-body font-bold capitalize pl-6">
                         {a.tipo?.replace(/_/g, ' ')}
                       </TableCell>
                       <TableCell>
@@ -603,7 +603,7 @@ export function IntegracoesTab() {
           <div className="h-[2px] bg-gradient-to-r from-success to-success/60" />
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-display flex items-center gap-2">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <div className="w-6 h-6 rounded bg-success/10 flex items-center justify-center">
                   <Plug className="w-3.5 h-3.5 text-success" />
                 </div>
@@ -654,7 +654,7 @@ export function IntegracoesTab() {
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display text-xl flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Plug className="h-5 w-5 text-primary" /> Atividade de Integração
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -671,7 +671,7 @@ export function IntegracoesTab() {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30 border-b border-border">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Nome</TableHead>
+                    <TableHead className="font-display font-semibold pl-6">Nome</TableHead>
                     <TableHead className="font-display font-semibold">Tipo de Conector</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">
@@ -682,7 +682,7 @@ export function IntegracoesTab() {
                 <TableBody>
                   {integracoes.map((i) => (
                     <TableRow key={i.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-body font-bold pl-6 py-4">{i.nome}</TableCell>
+                      <TableCell className="font-body font-bold pl-6">{i.nome}</TableCell>
                       <TableCell className="text-xs text-muted-foreground font-mono">{i.tipo || '-'}</TableCell>
                       <TableCell className="text-center">
                         <Badge
@@ -755,7 +755,7 @@ export function WebhooksLogsTab() {
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display text-xl flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Webhook className="h-5 w-5 text-primary" /> Atividade de Webhooks
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -772,7 +772,7 @@ export function WebhooksLogsTab() {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30 border-b border-border">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Endpoint/URL</TableHead>
+                    <TableHead className="font-display font-semibold pl-6">Endpoint/URL</TableHead>
                     <TableHead className="font-display font-semibold">Evento</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell pr-6 text-right">
@@ -783,7 +783,7 @@ export function WebhooksLogsTab() {
                 <TableBody>
                   {webhooksLogs.map((w) => (
                     <TableRow key={w.id} className="hover:bg-accent/10 transition-colors">
-                      <TableCell className="font-mono text-[10px] max-w-[200px] truncate pl-6 py-4 text-muted-foreground">
+                      <TableCell className="font-mono text-[10px] max-w-[200px] truncate pl-6 text-muted-foreground">
                         {urlByWebhookId.get(w.webhook_id ?? '') || '-'}
                       </TableCell>
                       <TableCell className="text-xs font-bold text-foreground">{w.evento || '-'}</TableCell>

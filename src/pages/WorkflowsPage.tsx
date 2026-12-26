@@ -4,6 +4,7 @@ import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -212,32 +213,32 @@ export default function WorkflowsPage() {
         </div>
 
         <Tabs defaultValue="definicoes">
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
                 Workflows
               </TabsTrigger>
-              <TabsTrigger value="execucoes" className="rounded-lg font-body">
+              <TabsTrigger value="execucoes" className="font-body">
                 Execuções
               </TabsTrigger>
-              <TabsTrigger value="pipeline" className="rounded-lg font-body">
+              <TabsTrigger value="pipeline" className="font-body">
                 Pipeline
               </TabsTrigger>
-              <TabsTrigger value="designer" className="rounded-lg font-body">
+              <TabsTrigger value="designer" className="font-body">
                 <GitBranch className="h-3 w-3 mr-1" />
                 Designer
               </TabsTrigger>
             </TabsList>
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body sm:w-auto">
                   <Plus className="mr-2 h-4 w-4" />
                   Novo Workflow
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className="max-w-lg">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Novo Workflow de Aprovação</DialogTitle>
+                  <DialogTitle>Novo Workflow de Aprovação</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -341,7 +342,7 @@ export default function WorkflowsPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                    className="w-full rounded-xl font-body"
                     onClick={() => criar.mutate()}
                     disabled={!form.nome || criar.isPending}
                   >
@@ -380,7 +381,7 @@ export default function WorkflowsPage() {
                         <div className="flex justify-between items-start">
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{tipoIcons[w.tipo] || '⚙️'}</span>
-                            <CardTitle className="text-sm font-display">{w.nome}</CardTitle>
+                            <CardTitle className="text-heading font-display">{w.nome}</CardTitle>
                           </div>
                           <Badge
                             className={
@@ -517,6 +518,7 @@ export default function WorkflowsPage() {
                                       e_ev.stopPropagation();
                                       aprovar.mutate(e.id);
                                     }}
+                                    disabled={aprovar.isPending && aprovar.variables === e.id}
                                   >
                                     <CheckCircle className="h-3 w-3 mr-1" />
                                     Aprovar
@@ -529,6 +531,7 @@ export default function WorkflowsPage() {
                                       e_ev.stopPropagation();
                                       rejeitar.mutate(e.id);
                                     }}
+                                    disabled={rejeitar.isPending && rejeitar.variables === e.id}
                                   >
                                     <XCircle className="h-3 w-3 mr-1" />
                                     Rejeitar
@@ -712,15 +715,17 @@ export default function WorkflowsPage() {
                 Fechar Rastro
               </Button>
               {selectedExec?.status === 'pendente' && (
-                <Button
-                  className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                <MutationButton
+                  mutation={aprovar}
+                  className="rounded-xl font-body"
                   onClick={() => {
                     aprovar.mutate(selectedExec.id!);
                     setShowLog(false);
                   }}
+                  pendingLabel="Enviando…"
                 >
                   Forçar Aprovação
-                </Button>
+                </MutationButton>
               )}
             </DialogFooter>
           </DialogContent>

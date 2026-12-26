@@ -41,7 +41,7 @@ export function NotificationsDialog({
         <DialogHeader className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle className="text-xl font-display font-bold">Central de Notificações</DialogTitle>
+              <DialogTitle>Central de Notificações</DialogTitle>
               <DialogDescription>Histórico de aprovações e ações do sistema.</DialogDescription>
             </div>
             <Button variant="ghost" size="sm" onClick={onMarkAllRead} className="text-xs">
@@ -76,7 +76,7 @@ export function NotificationsDialog({
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className="font-bold text-sm">{n.titulo}</h4>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-caption text-muted-foreground">
                           {format(new Date(n.created_at), 'dd/MM/yyyy HH:mm')}
                         </span>
                       </div>

@@ -137,7 +137,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
                 <span
                   className={cn(
                     'text-[8.5px] font-semibold uppercase tracking-[0.1em]',
-                    ehHoje ? 'text-primary' : 'text-muted-foreground/80'
+                    ehHoje ? 'text-primary' : 'text-muted-foreground'
                   )}
                 >
                   {abreviacaoDiaSemana(data)}
@@ -154,7 +154,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
 
               <div className="min-w-0">
                 {visiveis.length === 0 ? (
-                  <p className="py-1 text-[9.5px] leading-snug text-muted-foreground/70">
+                  <p className="py-1 text-[9.5px] leading-snug text-muted-foreground">
                     Nenhuma turma agendada para este dia.
                   </p>
                 ) : (
@@ -189,7 +189,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
                             ) : null}
                           </span>
                           <ArrowRight
-                            className="h-3 w-3 shrink-0 text-muted-foreground/50 transition-transform duration-200 group-hover:translate-x-0.5"
+                            className="h-3 w-3 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
                             aria-hidden
                           />
                         </button>

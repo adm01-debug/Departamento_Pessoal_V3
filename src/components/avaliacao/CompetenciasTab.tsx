@@ -117,7 +117,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
     <Card className="rounded-2xl border-border shadow-elevated" data-testid="competencias-tab">
       <CardHeader className="flex flex-row items-start justify-between gap-3">
         <div>
-          <CardTitle className="flex items-center gap-2 font-display text-base">
+          <CardTitle className="flex items-center gap-2 text-heading">
             <Award className="h-4 w-4 text-primary" />
             Competências avaliadas
           </CardTitle>

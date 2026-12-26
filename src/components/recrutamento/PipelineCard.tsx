@@ -226,15 +226,12 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
         <span
           className={cn(
             'ml-auto inline-flex items-center gap-0.5 text-[10.5px] font-semibold tabular-nums',
-            cand.nota_geral ? 'text-warning' : 'text-muted-foreground/70'
+            cand.nota_geral ? 'text-warning' : 'text-muted-foreground'
           )}
           title={cand.nota_geral ? `Avaliação ${cand.nota_geral}` : 'Sem avaliação'}
         >
           <Star
-            className={cn(
-              'h-3 w-3 shrink-0',
-              cand.nota_geral ? 'fill-warning text-warning' : 'text-muted-foreground/40'
-            )}
+            className={cn('h-3 w-3 shrink-0', cand.nota_geral ? 'fill-warning text-warning' : 'text-muted-foreground')}
           />
           {cand.nota_geral ?? 'S/N'}
         </span>
@@ -347,7 +344,7 @@ export function DraggablePipelineCard({
         className={cn(
           // `pan-y`: rolagem vertical (página/lista) continua nativa; o arraste
           // horizontal intencional inicia o DnD, sem "roubar" o scroll no toque.
-          'touch-pan-y rounded-xl outline-hidden focus-visible:ring-2 focus-visible:ring-primary/50',
+          'touch-pan-y rounded-xl outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
           isDragging && 'opacity-30'
         )}
       >

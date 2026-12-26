@@ -79,9 +79,8 @@ export default function BeneficiosPage() {
         title="Benefícios"
         description="Gestão estratégica e análise de custos de benefícios"
         icon={<Gift className="h-5 w-5 text-primary-foreground" />}
-        gradient="from-xp to-store"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -90,25 +89,21 @@ export default function BeneficiosPage() {
             >
               <Settings className="h-4 w-4" /> Regras
             </Button>
-            <Button
-              onClick={() => navigate('/beneficios/novo')}
-              size="sm"
-              className="rounded-xl bg-gradient-to-r from-xp to-store hover:opacity-90 shadow-lg font-body"
-            >
+            <Button onClick={() => navigate('/beneficios/novo')} size="sm" className="rounded-xl font-body">
               Novo Benefício
             </Button>
           </div>
         }
       >
         <Tabs defaultValue="dashboard" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="dashboard" className="rounded-lg gap-2">
+          <TabsList className="p-1">
+            <TabsTrigger value="dashboard" className="gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="gestao" className="rounded-lg gap-2">
+            <TabsTrigger value="gestao" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Planos
             </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg gap-2">
+            <TabsTrigger value="auditoria" className="gap-2">
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>
@@ -269,7 +264,7 @@ export default function BeneficiosPage() {
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
-                <CardTitle className="text-sm font-display flex items-center justify-between">
+                <CardTitle className="text-heading font-display flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-primary" /> Histórico de Movimentações de Benefícios
                   </div>

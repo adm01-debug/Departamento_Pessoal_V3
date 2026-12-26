@@ -37,15 +37,15 @@ function MarcoLinha({
         <Icon className="h-4 w-4" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-medium leading-tight">{titulo}</p>
-        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">{subtitulo}</p>
+        <p className="text-caption font-medium leading-tight">{titulo}</p>
+        <p className="text-caption text-muted-foreground leading-tight mt-0.5">{subtitulo}</p>
       </div>
       <div className="flex items-center gap-3 shrink-0">
         <Badge variant={variant} size="sm">
           {status}
         </Badge>
         {data && (
-          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="flex items-center gap-1 text-caption text-muted-foreground">
             <Calendar className="h-3 w-3 shrink-0" /> {data}
           </span>
         )}
@@ -121,7 +121,7 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
           <Clock className="h-5 w-5 text-primary mt-0.5" />
           <div>
             <p className="text-sm font-display font-medium">Jornada Interna</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Marcos da jornada na empresa</p>
+            <p className="text-caption text-muted-foreground mt-0.5">Marcos da jornada na empresa</p>
           </div>
         </div>
 

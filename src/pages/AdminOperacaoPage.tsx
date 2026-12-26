@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/PageTitle';
+import { PageLayout } from '@/components/layout';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -76,7 +76,7 @@ function SectionCard({
   return (
     <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Icon className="h-4 w-4 text-primary" />
           {title}
         </CardTitle>
@@ -183,17 +183,16 @@ export default function AdminOperacaoPage() {
   const criticalAlerts = alerts.data?.filter((a) => a.severity === 'critical' || a.severity === 'high').length ?? 0;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
-        <PageTitle
-          title="Operação — Painel Consolidado"
-          description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
-        />
+    <PageLayout
+      title="Operação"
+      description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
+      backTo={false}
+      actions={
         <Button onClick={refetchAll} variant="outline" size="sm" className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
-      </div>
-
+      }
+    >
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
@@ -466,7 +465,7 @@ export default function AdminOperacaoPage() {
       <BackupHealthSection />
 
       <UnifiedAuditSection />
-    </div>
+    </PageLayout>
   );
 }
 

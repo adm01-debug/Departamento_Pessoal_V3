@@ -8,6 +8,7 @@ import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { EpiKPIs, EpiCategoryChart, EpiCatalogoTable, EpiEntregasTable } from '@/components/epis';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -242,11 +243,11 @@ export default function EPIsPage() {
         <EpiKPIs stats={stats} />
 
         <Tabs defaultValue="epis" className="space-y-4">
-          <TabsList className="rounded-xl">
-            <TabsTrigger value="epis" className="rounded-lg gap-1.5">
+          <TabsList>
+            <TabsTrigger value="epis" className="gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})
             </TabsTrigger>
-            <TabsTrigger value="entregas" className="rounded-lg gap-1.5">
+            <TabsTrigger value="entregas" className="gap-1.5">
               <Package className="h-3.5 w-3.5" /> Entregas ({entregas.length})
             </TabsTrigger>
           </TabsList>
@@ -282,9 +283,7 @@ export default function EPIsPage() {
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle className="font-display">
-                          {editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}
-                        </DialogTitle>
+                        <DialogTitle>{editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
@@ -380,7 +379,7 @@ export default function EPIsPage() {
                 ) : (
                   <EpiCatalogoTable
                     data={filteredEpis}
-                    onExcluir={(id) => excluirEpi.mutate(id)}
+                    onExcluir={(id) => excluirEpi.mutateAsync(id).catch(() => undefined)}
                     onEditar={abrirEdicaoEpi}
                   />
                 )}
@@ -410,7 +409,7 @@ export default function EPIsPage() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle className="font-display">Registrar Entrega de EPI</DialogTitle>
+                    <DialogTitle>Registrar Entrega de EPI</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
@@ -469,13 +468,15 @@ export default function EPIsPage() {
                         id={idCampo11}
                       />
                     </div>
-                    <Button
+                    <MutationButton
+                      mutation={criarEntrega}
                       className="w-full rounded-xl"
                       onClick={() => criarEntrega.mutate(formEntrega)}
                       disabled={!formEntrega.epi_id || !formEntrega.colaborador_id || !formEntrega.data_entrega}
+                      pendingLabel="Registrando…"
                     >
                       Registrar Entrega
-                    </Button>
+                    </MutationButton>
                   </div>
                 </DialogContent>
               </Dialog>

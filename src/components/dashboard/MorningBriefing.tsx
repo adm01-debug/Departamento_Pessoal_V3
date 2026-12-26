@@ -119,7 +119,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
     return (
       <Card className="border-destructive/50 bg-destructive/5 shadow-none">
         <CardHeader className="pb-2">
-          <CardTitle className="text-destructive flex items-center gap-2 text-base">
+          <CardTitle className="text-heading text-destructive flex items-center gap-2">
             <ShieldAlert className="h-5 w-5" />
             Erro de Esquema (Banco Externo)
           </CardTitle>
@@ -155,7 +155,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
       <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-primary/5 to-transparent rounded-full -translate-y-1/2 translate-x-1/4" />
 
       <CardHeader className="relative pb-2">
-        <CardTitle className="flex items-center gap-3 text-h3 font-display">
+        <CardTitle className="text-heading flex items-center gap-3 font-display">
           <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow">
             <Coffee className="h-5 w-5 text-primary-foreground" />
           </div>
@@ -276,7 +276,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               size="sm"
               disabled={!!runningAction || !empresaId}
               onClick={handleAlertas}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+              className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'alertas' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -292,7 +292,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               onClick={() =>
                 handleAction('cache', () => edgeFunctionsService.cache({ action: 'invalidate' }), 'Cache limpo!')
               }
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+              className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'cache' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -306,7 +306,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               size="sm"
               disabled={!!runningAction}
               onClick={() => handleAction('limpeza', edgeFunctionsService.limpezaDados, 'Limpeza concluída!')}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+              className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'limpeza' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -320,7 +320,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               size="sm"
               disabled={!!runningAction}
               onClick={() => handleAction('health', edgeFunctionsService.healthcheck, 'Sistema saudável!')}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+              className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'health' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

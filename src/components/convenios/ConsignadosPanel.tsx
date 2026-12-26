@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Banknote, Plus, RotateCcw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
@@ -61,6 +62,8 @@ interface ConsignadosPanelProps {
 export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps) {
   const qc = useQueryClient();
   const [aberto, setAberto] = useState(false);
+  /** Consignado escolhido para cancelar: o diálogo só abre com clique explícito. */
+  const [consignadoParaCancelar, setConsignadoParaCancelar] = useState<ConsignadoComColaborador | null>(null);
   const [form, setForm] = useState(formVazio);
 
   const consignados = useQuery({
@@ -207,7 +210,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                   <Plus className="mr-2 h-4 w-4" /> Novo consignado
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-lg">
+              <DialogContent size="md">
                 <DialogHeader>
                   <DialogTitle>Contratar consignado</DialogTitle>
                 </DialogHeader>
@@ -389,6 +392,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                             size="sm"
                             data-testid={`suspender-${c.id}`}
                             onClick={() => mudarStatus.mutate({ id: c.id, status: 'suspenso' })}
+                            disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                           >
                             Suspender
                           </Button>
@@ -400,6 +404,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           size="sm"
                           data-testid={`reativar-${c.id}`}
                           onClick={() => mudarStatus.mutate({ id: c.id, status: 'ativo' })}
+                          disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Reativar
                         </Button>
@@ -409,7 +414,8 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           variant="ghost"
                           size="sm"
                           data-testid={`cancelar-${c.id}`}
-                          onClick={() => mudarStatus.mutate({ id: c.id, status: 'cancelado' })}
+                          onClick={() => setConsignadoParaCancelar(c)}
+                          disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Cancelar
                         </Button>
@@ -422,6 +428,28 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
           </TableBody>
         </Table>
       )}
+
+      <ConfirmDialog
+        abertoExterno={!!consignadoParaCancelar}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setConsignadoParaCancelar(null);
+        }}
+        titulo={`Cancelar o consignado de ${consignadoParaCancelar?.colaborador_nome ?? ''}?`}
+        descricao="Não é possível reativar por esta tela."
+        textoConfirmar="Cancelar consignado"
+        textoCancelar="Voltar"
+        pendente={!!consignadoParaCancelar && mudarStatus.isPending}
+        onConfirm={async () => {
+          if (!consignadoParaCancelar) return;
+          try {
+            await mudarStatus.mutateAsync({ id: consignadoParaCancelar.id, status: 'cancelado' });
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setConsignadoParaCancelar(null);
+          }
+        }}
+      />
     </div>
   );
 }

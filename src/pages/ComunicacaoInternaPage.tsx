@@ -235,7 +235,7 @@ export default function ComunicacaoInternaPage() {
                 </div>
                 <p className="text-sm text-muted-foreground font-body line-clamp-3">{c.conteudo}</p>
                 <div className="flex items-center gap-4 mt-2">
-                  <span className="text-[11px] text-muted-foreground/60 flex items-center gap-1">
+                  <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                     <Clock className="h-3 w-3" />
                     {new Date(c.created_at).toLocaleDateString('pt-BR')}
                   </span>
@@ -245,6 +245,7 @@ export default function ComunicacaoInternaPage() {
                       size="sm"
                       className="text-[11px] rounded-lg text-primary"
                       onClick={() => marcarLido.mutate(c.id)}
+                      disabled={marcarLido.isPending && marcarLido.variables === c.id}
                     >
                       <Eye className="h-3 w-3 mr-1" />
                       Marcar como lido
@@ -398,7 +399,7 @@ export default function ComunicacaoInternaPage() {
                     </Button>
                   </DialogTrigger>
                 )}
-                <DialogContent className="sm:max-w-lg">
+                <DialogContent size="md">
                   <DialogHeader>
                     <DialogTitle>{editandoId ? 'Editar Comunicado' : 'Novo Comunicado'}</DialogTitle>
                   </DialogHeader>

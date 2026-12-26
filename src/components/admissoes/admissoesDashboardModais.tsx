@@ -182,7 +182,7 @@ function BlocoAdmissao({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-xs font-semibold leading-snug">{admissao.nome}</p>
-          <p className="text-[11px] leading-snug text-muted-foreground">
+          <p className="text-caption leading-snug text-muted-foreground">
             {contexto || 'Cargo e departamento não informados nesta admissão'}
           </p>
         </div>
@@ -508,7 +508,7 @@ export function DistribuicaoAreaDialog({
               {areas.map((area) => (
                 <li key={area.nome} className="space-y-1 rounded-lg border border-border p-2.5">
                   <div className="flex items-start gap-2">
-                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-muted/60 font-display text-[10px] font-medium tabular-nums text-muted-foreground">
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-muted/60 text-body text-numeric font-medium tabular-nums text-muted-foreground">
                       {area.posicao}
                     </span>
                     {/* Sem `truncate`: o nome da área aparece sempre inteiro. */}
@@ -524,7 +524,7 @@ export function DistribuicaoAreaDialog({
                       valor e, quando quebra, as linhas seguintes precisam usar a
                       largura inteira do card — indentação à esquerda no valor era
                       justamente o que deixava o vão vazio. */}
-                  <p className="text-[11px] leading-snug text-muted-foreground">
+                  <p className="text-caption leading-snug text-muted-foreground">
                     {area.posicao === 1 ? 'Área com mais admissões' : `${area.posicao}ª área em volume`}
                     {' · '}
                     {area.variacao === null

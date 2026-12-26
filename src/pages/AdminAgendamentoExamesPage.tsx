@@ -249,7 +249,7 @@ export default function AdminAgendamentoExamesPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
+              <p className="text-label text-muted-foreground">Total</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.total}</p>
@@ -257,7 +257,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Agendados</CardTitle>
+              <p className="text-label text-muted-foreground">Agendados</p>
             </CardHeader>
             <CardContent>
               <p className="text-data text-primary">{kpis.agendados}</p>
@@ -265,7 +265,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Próximos 7 dias</CardTitle>
+              <p className="text-label text-muted-foreground">Próximos 7 dias</p>
             </CardHeader>
             <CardContent>
               <p className="text-data text-warning">{kpis.proximos7d}</p>
@@ -273,7 +273,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Realizados</CardTitle>
+              <p className="text-label text-muted-foreground">Realizados</p>
             </CardHeader>
             <CardContent>
               <p className="text-data text-success">{kpis.realizados}</p>
@@ -293,11 +293,11 @@ export default function AdminAgendamentoExamesPage() {
                   <Plus className="mr-2 h-4 w-4" /> Novo agendamento
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto">
+              <DialogContent size="lg" className="max-h-[92vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>Novo agendamento por geolocalização</DialogTitle>
+                  <DialogTitle className="pr-8">Novo agendamento por geolocalização</DialogTitle>
                 </DialogHeader>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
                     <Label htmlFor={idCampo1}>Colaborador *</Label>
                     <Select value={colaboradorId} onValueChange={setColaboradorId}>
@@ -357,7 +357,7 @@ export default function AdminAgendamentoExamesPage() {
                     <Label htmlFor={idCampo6}>Longitude *</Label>
                     <Input value={lng} onChange={(e) => setLng(e.target.value)} placeholder="-46.6333" id={idCampo6} />
                   </div>
-                  <div className="md:col-span-2 flex gap-2">
+                  <div className="md:col-span-2 flex flex-wrap gap-2">
                     <Button type="button" variant="outline" onClick={usarLocalizacaoAtual}>
                       <Navigation className="mr-2 h-4 w-4" /> Usar minha localização
                     </Button>

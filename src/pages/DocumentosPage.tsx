@@ -281,10 +281,7 @@ export default function DocumentosPage() {
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-primary"
         actions={
-          <Button
-            onClick={() => setShowUpload(true)}
-            className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
-          >
+          <Button onClick={() => setShowUpload(true)} className="rounded-xl font-body">
             <Upload className="h-4 w-4 mr-2" />
             Upload
           </Button>
@@ -477,13 +474,13 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForOcr(null);
           }}
         >
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
                   <Sparkles className="h-5 w-5" />
                 </div>
-                <DialogTitle className="font-display">Análise de Documento (IA)</DialogTitle>
+                <DialogTitle>Análise de Documento (IA)</DialogTitle>
               </div>
               <DialogDescription>
                 Processando o arquivo <span className="font-semibold">{selectedDocForOcr?.nome || 'documento'}</span>{' '}
@@ -556,9 +553,9 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForTimeline(null);
           }}
         >
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display">Histórico do Documento</DialogTitle>
+              <DialogTitle>Histórico do Documento</DialogTitle>
             </DialogHeader>
             {selectedDocForTimeline && <DocumentoTimeline documentoId={selectedDocForTimeline.id} />}
             <DialogFooter>
@@ -580,7 +577,7 @@ export default function DocumentosPage() {
         <Dialog open={showUpload} onOpenChange={setShowUpload}>
           <DialogContent className="rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="font-display">Enviar Documento</DialogTitle>
+              <DialogTitle>Enviar Documento</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
@@ -640,7 +637,7 @@ export default function DocumentosPage() {
                     <div>
                       <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                       <p className="text-sm text-muted-foreground">Arraste ou clique para selecionar</p>
-                      <p className="text-[10px] text-muted-foreground/60 mt-1">PDF, PNG, JPG até 10MB</p>
+                      <p className="text-[10px] text-muted-foreground mt-1">PDF, PNG, JPG até 10MB</p>
                     </div>
                   )}
                 </div>
@@ -657,11 +654,7 @@ export default function DocumentosPage() {
               <Button variant="outline" onClick={() => setShowUpload(false)} className="rounded-xl">
                 Cancelar
               </Button>
-              <Button
-                onClick={handleUpload}
-                disabled={uploading}
-                className="rounded-xl bg-gradient-to-r from-warning to-primary"
-              >
+              <Button onClick={handleUpload} disabled={uploading} className="rounded-xl">
                 {uploading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
                 Enviar Documento
               </Button>

@@ -103,7 +103,7 @@ export function MetricasFolhaDashboard() {
 
       <Card className="md:col-span-2">
         <CardHeader>
-          <CardTitle className="text-sm">Idempotência por endpoint</CardTitle>
+          <CardTitle className="text-heading">Idempotência por endpoint</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {Object.entries(data.idempotency.by_endpoint).length === 0 && (
@@ -119,7 +119,7 @@ export function MetricasFolhaDashboard() {
 
       <Card className="md:col-span-2">
         <CardHeader>
-          <CardTitle className="text-sm">Eventos de folha por ação</CardTitle>
+          <CardTitle className="text-heading">Eventos de folha por ação</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {Object.entries(data.folha_audit.by_acao).length === 0 && (
@@ -157,12 +157,12 @@ function Kpi({ title, value, icon, hint }: { title: string; value: number; icon:
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-xs font-medium text-muted-foreground">{title}</CardTitle>
+        <p className="text-label text-muted-foreground">{title}</p>
         {icon}
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-semibold">{value}</div>
-        {hint && <p className="text-[10px] text-muted-foreground">{hint}</p>}
+        {hint && <p className="text-caption text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
   );

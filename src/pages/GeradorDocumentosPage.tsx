@@ -359,7 +359,7 @@ export default function GeradorDocumentosPage() {
                       {category}
                     </Badge>
                   </div>
-                  <CardTitle className="text-sm font-display mt-3">{title}</CardTitle>
+                  <CardTitle className="text-heading font-display mt-3">{title}</CardTitle>
                   <CardDescription className="text-xs font-body">{description}</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-0">
@@ -375,9 +375,9 @@ export default function GeradorDocumentosPage() {
 
         {/* Generation Dialog */}
         <Dialog open={!!selectedTemplate} onOpenChange={() => setSelectedTemplate(null)}>
-          <DialogContent className="rounded-2xl max-w-md">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display flex items-center gap-2">
+              <DialogTitle className="flex items-center gap-2">
                 {template && (
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', template.gradient)}>
                     <template.icon className="h-4 w-4 text-primary-foreground" />
@@ -453,7 +453,7 @@ export default function GeradorDocumentosPage() {
               <Button
                 onClick={() => handleGenerate('download')}
                 disabled={generating || !selectedColaborador}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                className="rounded-xl font-body"
               >
                 {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Download className="h-4 w-4 mr-2" />}
                 Gerar PDF

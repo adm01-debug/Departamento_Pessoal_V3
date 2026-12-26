@@ -24,10 +24,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           <CardContent className="p-3 flex items-center gap-3">
             <User className="h-4 w-4 text-primary" />
             <div>
-              <Label
-                className="text-[9px] uppercase text-muted-foreground font-bold"
-                htmlFor={`trabalhador-label-${uid}`}
-              >
+              <Label className="text-overline text-muted-foreground" htmlFor={`trabalhador-label-${uid}`}>
                 Trabalhador
               </Label>
               <p className="text-xs font-bold" id={`trabalhador-label-${uid}`}>
@@ -40,10 +37,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           <CardContent className="p-3 flex items-center gap-3">
             <Calendar className="h-4 w-4 text-primary" />
             <div>
-              <Label
-                className="text-[9px] uppercase text-muted-foreground font-bold"
-                htmlFor={`per-odo-apura-o-label-${uid}`}
-              >
+              <Label className="text-overline text-muted-foreground" htmlFor={`per-odo-apura-o-label-${uid}`}>
                 Período Apuração
               </Label>
               <p className="text-xs font-bold" id={`per-odo-apura-o-label-${uid}`}>
@@ -59,9 +53,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           <div className="bg-muted/50 px-4 py-2 border-b flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Hash className="h-3 w-3 text-muted-foreground" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                Demonstrativo: {dm.ideDmDev}
-              </span>
+              <span className="text-overline text-muted-foreground">Demonstrativo: {dm.ideDmDev}</span>
             </div>
             <CheckCircle2 className="h-3.5 w-3.5 text-success" />
           </div>
@@ -117,7 +109,7 @@ export function S1210Pagamentos({ dados }: { dados: Record<string, unknown> }) {
                 </div>
                 <div>
                   <p className="text-sm font-bold font-display">Data de Pagamento: {p.dtPgto}</p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
+                  <p className="text-overline text-muted-foreground">
                     {p.tpPgto === '1' ? 'Ajuste Salarial' : 'Remuneração Mensal / Folha'}
                   </p>
                 </div>

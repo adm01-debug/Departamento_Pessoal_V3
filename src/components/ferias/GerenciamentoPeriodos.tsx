@@ -198,9 +198,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
               <Button
                 onClick={openCreate}
                 disabled={!selectedColabId}
-                className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2 font-display py-6 px-8"
+                className="h-9 gap-2 rounded-lg px-4 text-control"
               >
-                <Plus className="h-5 w-5" /> Novo Período
+                <Plus className="h-4 w-4" /> Novo Período
               </Button>
             </div>
           </div>
@@ -209,7 +209,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
 
       <Card className="shadow-xs rounded-2xl overflow-hidden">
         <CardHeader className="bg-muted/30 pb-4 flex flex-row items-center justify-between">
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
             Períodos Aquisitivos
           </CardTitle>

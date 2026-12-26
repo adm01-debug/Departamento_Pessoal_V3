@@ -564,14 +564,14 @@ export default function RelatoriosPage() {
       >
         <Tabs defaultValue="analytics">
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
-            <TabsList className="rounded-xl">
-              <TabsTrigger value="analytics" className="rounded-lg font-body">
+            <TabsList>
+              <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
-              <TabsTrigger value="exportar" className="rounded-lg font-body">
+              <TabsTrigger value="exportar" className="font-body">
                 📥 Exportar
               </TabsTrigger>
-              <TabsTrigger value="agendados" className="rounded-lg font-body">
+              <TabsTrigger value="agendados" className="font-body">
                 ⏰ Agendamentos
               </TabsTrigger>
             </TabsList>
@@ -608,9 +608,9 @@ export default function RelatoriosPage() {
             if (!o) setEmailDialog(null);
           }}
         >
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 font-display">
+              <DialogTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5" /> Enviar Relatório por Email
               </DialogTitle>
             </DialogHeader>
@@ -637,7 +637,7 @@ export default function RelatoriosPage() {
               <Button
                 onClick={handleSendEmail}
                 disabled={sendingEmail || !emailTo.trim()}
-                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                className="w-full rounded-xl font-body"
               >
                 {sendingEmail ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
                 {sendingEmail ? 'Enviando...' : 'Enviar por Email'}

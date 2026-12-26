@@ -23,10 +23,7 @@ export function S2210SST({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-4 flex items-start gap-3">
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
-              <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
-                htmlFor={`trabalhador-acidentado-label-${uid}`}
-              >
+              <Label className="text-overline text-muted-foreground" htmlFor={`trabalhador-acidentado-label-${uid}`}>
                 Trabalhador Acidentado
               </Label>
               <p className="font-display font-bold text-sm" id={`trabalhador-acidentado-label-${uid}`}>
@@ -41,16 +38,13 @@ export function S2210SST({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-4 flex items-start gap-3">
             <Calendar className="h-4 w-4 text-destructive mt-1" />
             <div>
-              <Label
-                className="text-[10px] uppercase text-destructive font-bold tracking-wider"
-                htmlFor={`data-do-acidente-cat-label-${uid}`}
-              >
+              <Label className="text-overline text-destructive" htmlFor={`data-do-acidente-cat-label-${uid}`}>
                 Data do Acidente (CAT)
               </Label>
               <p className="font-display font-bold text-sm text-destructive" id={`data-do-acidente-cat-label-${uid}`}>
                 {d.dtAcid || '-'}
               </p>
-              <p className="text-[10px] text-destructive/70 italic">Horário: {d.hrAcid || 'Não informado'}</p>
+              <p className="text-caption text-destructive/70 italic">Horário: {d.hrAcid || 'Não informado'}</p>
             </div>
           </CardContent>
         </Card>
@@ -64,7 +58,7 @@ export function S2210SST({ dados }: { dados: Record<string, unknown> }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`tipo-de-acidente-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`tipo-de-acidente-label-${uid}`}>
               Tipo de Acidente
             </Label>
             <div className="flex items-center gap-2" id={`tipo-de-acidente-label-${uid}`}>
@@ -76,7 +70,7 @@ export function S2210SST({ dados }: { dados: Record<string, unknown> }) {
           </div>
 
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`iniciativa-da-cat-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`iniciativa-da-cat-label-${uid}`}>
               Iniciativa da CAT
             </Label>
             <p className="text-xs font-semibold" id={`iniciativa-da-cat-label-${uid}`}>
@@ -85,7 +79,7 @@ export function S2210SST({ dados }: { dados: Record<string, unknown> }) {
           </div>
 
           <div className="sm:col-span-2 space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`local-do-acidente-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`local-do-acidente-label-${uid}`}>
               Local do Acidente
             </Label>
             <p className="text-xs font-semibold italic" id={`local-do-acidente-label-${uid}`}>

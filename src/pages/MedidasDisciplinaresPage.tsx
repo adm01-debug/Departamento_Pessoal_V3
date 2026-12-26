@@ -24,6 +24,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { medidasDisciplinaresService } from '@/services';
 import { colaboradorService } from '@/services';
@@ -208,14 +209,19 @@ export default function MedidasDisciplinaresPage() {
       >
         <MedidasKPIs stats={stats} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          <div className="lg:col-span-2">
-            <MedidasTimeline medidas={medidas} onMarcarCiencia={(id) => marcarCiencia.mutate(id)} />
+        {/* Sem registros a grade só desenharia um buraco: a linha do tempo
+            devolve nada e a escala de gravidade mostraria apenas zeros, que os
+            indicadores acima já trazem. */}
+        {medidas.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div className="lg:col-span-2">
+              <MedidasTimeline medidas={medidas} onMarcarCiencia={(id) => marcarCiencia.mutate(id)} />
+            </div>
+            <div>
+              <MedidasGravityScale medidas={medidas} />
+            </div>
           </div>
-          <div>
-            <MedidasGravityScale medidas={medidas} />
-          </div>
-        </div>
+        )}
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
           <DataTableToolbar
@@ -235,14 +241,15 @@ export default function MedidasDisciplinaresPage() {
                 Nova Medida
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+            <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
+                <DialogTitle>Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
-                <Button
+                <MutationButton
+                  mutation={criar}
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
                   disabled={
@@ -253,7 +260,7 @@ export default function MedidasDisciplinaresPage() {
                   }
                 >
                   Registrar Medida Disciplinar
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -271,7 +278,7 @@ export default function MedidasDisciplinaresPage() {
               <MedidasTable
                 data={filtered}
                 onMarcarCiencia={(id) => marcarCiencia.mutate(id)}
-                onExcluir={(id) => excluir.mutate(id)}
+                onExcluir={(id) => excluir.mutateAsync(id).catch(() => undefined)}
                 onGerarPDF={(id) => gerarPDF.mutate(id)}
                 onAbrirDocumento={(path) => abrirDocumento.mutate(path)}
                 onAbrirContestacao={(m) => setContestMedida(m)}

@@ -417,7 +417,7 @@ export default function MedidasAnalyticsPage() {
         {/* Ranking por colaborador */}
         <Card className="border rounded-2xl mb-4">
           <CardHeader className="flex flex-row items-center justify-between gap-2">
-            <CardTitle className="text-sm font-display">Reincidência por colaborador</CardTitle>
+            <CardTitle className="text-heading font-display">Reincidência por colaborador</CardTitle>
             {verNomes && porColaborador.length > 0 && (
               <Badge variant="outline" className="text-[10px]">
                 {porColaborador.length} colaboradores
@@ -495,7 +495,7 @@ export default function MedidasAnalyticsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
           <Card className="border rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Medidas aplicadas por setor</CardTitle>
+              <CardTitle className="text-heading font-display">Medidas aplicadas por setor</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -510,7 +510,12 @@ export default function MedidasAnalyticsPage() {
                       <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
                       <YAxis type="category" dataKey="setor" width={120} tick={EIXO_GRAFICO} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
-                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} />
+                      <Bar
+                        dataKey="total"
+                        name="Aplicadas"
+                        fill="hsl(var(--destructive-vivid))"
+                        radius={[0, 4, 4, 0]}
+                      />
                       <Bar
                         dataKey="reincidentes"
                         name="Reincidentes"
@@ -526,7 +531,7 @@ export default function MedidasAnalyticsPage() {
 
           <Card className="border rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Medidas aplicadas por gestor</CardTitle>
+              <CardTitle className="text-heading font-display">Medidas aplicadas por gestor</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -541,7 +546,7 @@ export default function MedidasAnalyticsPage() {
                       <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
                       <YAxis type="category" dataKey="gestor_nome" width={120} tick={EIXO_GRAFICO} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
-                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                       <Bar
                         dataKey="reincidentes"
                         name="Reincidentes"
@@ -559,7 +564,7 @@ export default function MedidasAnalyticsPage() {
         {/* Heatmap mensal */}
         <Card className="border rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-sm font-display">Heatmap mensal por tipo de medida</CardTitle>
+            <CardTitle className="text-heading font-display">Heatmap mensal por tipo de medida</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? (

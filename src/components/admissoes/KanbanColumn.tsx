@@ -110,7 +110,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
                   </h3>
                   <span
                     className={cn(
-                      'ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums',
+                      'ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-body text-numeric font-semibold tabular-nums',
                       tom.veu,
                       items.length === 0 && 'opacity-60'
                     )}
@@ -118,7 +118,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
                     {items.length}
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug text-muted-foreground/80">
+                <p className="mt-0.5 line-clamp-1 text-caption leading-snug text-muted-foreground/80">
                   {coluna.descricao}
                 </p>
               </div>

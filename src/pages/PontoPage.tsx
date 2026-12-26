@@ -95,6 +95,11 @@ export default function PontoPage() {
   // "Ver todas"): os ids vêm de `ACOES_CARDS_PONTO` e as três ações levam à
   // aba de gestão, onde está a tabela completa.
   const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
+  // E092: cada pendencia leva a aba que de fato a trata.
+  const irParaPendencia = useCallback((destino: 'ajustes' | 'registros') => {
+    setAbaAtiva(destino);
+    setAbaPrincipal('gestao');
+  }, []);
   const [abaAtiva, setAbaAtiva] = useState('overview');
 
   const qPontoCfg = useQuery({
@@ -465,7 +470,7 @@ export default function PontoPage() {
         icon={<Clock className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary/60 to-primary/90"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {offlineBatidasCount > 0 && (
               <Badge variant="destructive" className="animate-pulse gap-1.5 py-1.5 px-3 rounded-xl">
                 <WifiOff className="h-3.5 w-3.5" />
@@ -511,7 +516,7 @@ export default function PontoPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60">
-                <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-muted-foreground font-body">
+                <DropdownMenuLabel className="text-overline text-muted-foreground font-body">
                   Operação
                 </DropdownMenuLabel>
                 {podeGerirPonto && <GerarAFDDialog />}
@@ -540,36 +545,26 @@ export default function PontoPage() {
           </div>
         }
       >
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-6 bg-primary/5 border border-primary/20 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4"
-        >
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary/20 rounded-xl text-primary">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                Ambiente Certificado MTP 671/21
-              </p>
-              <p className="text-[10px] text-muted-foreground">
-                Integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
+        {/* Aviso em uma linha: como caixa de 70px ele era a primeira coisa que
+            quem abre a tela para bater o ponto via. Sem fundo, borda nem padding. */}
+        <div className="h-5 flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <p>ambiente certificado MTP 671/21</p>
+          <p className="hidden md:inline">
+            — integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
+          </p>
+          <div className="hidden items-center gap-2 md:flex">
             <Badge
               variant="outline"
-              className="text-[9px] font-bold bg-success/10 text-success border-success/30 px-2 py-1"
+              className="text-caption font-bold bg-success/10 text-success border-success/30 px-2 py-1"
             >
               REP-P HOMOLOGADO
             </Badge>
-            <Badge variant="outline" className="text-[9px] font-bold bg-info/10 text-info border-info/30 px-2 py-1">
+            <Badge variant="outline" className="text-badge font-bold bg-info/10 text-info border-info/30 px-2 py-1">
               BIOMETRIA ATIVA
             </Badge>
           </div>
-        </motion.div>
+        </div>
 
         {carregandoPonto ? (
           <div className="space-y-4" data-testid="ponto-carregando" aria-busy="true">
@@ -590,22 +585,22 @@ export default function PontoPage() {
             onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
             className="space-y-6"
           >
-            <TabsList className="bg-muted/50 p-1 rounded-xl">
+            <TabsList className="p-1">
               <TabsTrigger
                 value="meu-ponto"
-                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                className="data-[state=active]:bg-background data-[state=active]:shadow-xs"
               >
                 Meu Ponto
               </TabsTrigger>
               <TabsTrigger
                 value="gestao"
-                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
+                className="data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
               >
                 Gestão da Equipe
                 {!!kpisGestao?.inconsistencias && (
                   <Badge
                     variant="destructive"
-                    className="h-4 w-4 p-0 flex items-center justify-center text-[10px] animate-bounce"
+                    className="h-5 min-w-5 px-1 p-0 flex items-center justify-center text-badge animate-bounce"
                   >
                     {kpisGestao.inconsistencias}
                   </Badge>
@@ -613,10 +608,15 @@ export default function PontoPage() {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="meu-ponto" className="space-y-6">
+            <TabsContent value="meu-ponto" className="data-[state=active]:flex flex-col gap-6">
               {/* Indicadores pessoais dos últimos 7 dias (pontualidade, média
                 diária, saldo da semana, dias com registro). */}
-              <PontoIndicadoresKpi registrosSemana={registrosSemana} />
+              {/* No celular os indicadores descem: quem abre a tela quer o
+                relógio e os botões de batida. Não recebem foco, então a ordem
+                do teclado continua a mesma. */}
+              <div className="order-last lg:order-none">
+                <PontoIndicadoresKpi registrosSemana={registrosSemana} />
+              </div>
               <div className="grid gap-6 lg:grid-cols-3">
                 <PontoClockRegister
                   time={time}
@@ -658,7 +658,7 @@ export default function PontoPage() {
                   jornadasAbertas={resumoEquipe.emJornada}
                   ajustesPendentes={ajustesPendentes}
                   colaboradoresSemRegistro={resumoEquipe.semBatida}
-                  onRevisar={irParaGestao}
+                  onRevisar={irParaPendencia}
                 />
                 <PontoFechamentoCard
                   inicio={periodoCompetencia.inicio}
@@ -669,15 +669,11 @@ export default function PontoPage() {
                   onAcompanhar={irParaGestao}
                 />
               </div>
-              <div className="mt-6">
-                <PontoStreakCard colaboradorId={colaboradorId} />
-              </div>
+              <PontoStreakCard colaboradorId={colaboradorId} />
               {/* Horas trabalhadas nos ultimos 7 dias dia a dia: o card ja existia
                   com testes, mas nenhuma tela o usava. Le `registrosSemana` da
                   propria pagina e "Ver relatorio" leva para a aba de gestao. */}
-              <div className="mt-6">
-                <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
-              </div>
+              <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
 
@@ -689,7 +685,7 @@ export default function PontoPage() {
                       <Zap className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Assiduidade</p>
+                      <p className="text-overline text-muted-foreground">Assiduidade</p>
                       <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.assiduidade.toFixed(1)}%` : '—'}</p>
                     </div>
                   </CardContent>
@@ -700,7 +696,7 @@ export default function PontoPage() {
                       <AlertCircle className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Inconsistências</p>
+                      <p className="text-overline text-muted-foreground">Inconsistências</p>
                       <p className="text-lg font-bold">{kpisGestao ? kpisGestao.inconsistencias : '—'}</p>
                     </div>
                   </CardContent>
@@ -711,7 +707,7 @@ export default function PontoPage() {
                       <BrainCircuit className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Horas Extras (7 dias)</p>
+                      <p className="text-overline text-muted-foreground">Horas Extras (7 dias)</p>
                       <p className="text-lg font-bold">{kpisGestao ? kpisGestao.horasExtras : '—'}</p>
                     </div>
                   </CardContent>
@@ -722,7 +718,7 @@ export default function PontoPage() {
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Compliance</p>
+                      <p className="text-overline text-muted-foreground">Compliance</p>
                       <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.compliance.toFixed(1)}%` : '—'}</p>
                     </div>
                   </CardContent>
@@ -730,29 +726,29 @@ export default function PontoPage() {
               </div>
 
               <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
-                <TabsList className="bg-muted/30 p-1 mb-6">
-                  <TabsTrigger value="overview" className="gap-2">
+                <TabsList className="p-1 mb-6">
+                  <TabsTrigger value="overview" className="gap-1.5 px-2">
                     <BarChart3 className="h-4 w-4" /> Visão Geral
                   </TabsTrigger>
-                  <TabsTrigger value="geofencing" className="gap-2">
+                  <TabsTrigger value="geofencing" className="gap-1.5 px-2">
                     <MapIcon className="h-4 w-4" /> Geofencing
                   </TabsTrigger>
-                  <TabsTrigger value="registros" className="gap-2">
+                  <TabsTrigger value="registros" className="gap-1.5 px-2">
                     <ClipboardList className="h-4 w-4" /> Registros
                   </TabsTrigger>
-                  <TabsTrigger value="ajustes" className="gap-2">
+                  <TabsTrigger value="ajustes" className="gap-1.5 px-2">
                     <Settings className="h-4 w-4" /> Ajustes
                   </TabsTrigger>
-                  <TabsTrigger value="auditoria" className="gap-2">
+                  <TabsTrigger value="auditoria" className="gap-1.5 px-2">
                     <ShieldCheck className="h-4 w-4" /> Auditoria
                   </TabsTrigger>
-                  <TabsTrigger value="espelhos-papel" className="gap-2">
+                  <TabsTrigger value="espelhos-papel" className="gap-1.5 px-2">
                     <FileSignature className="h-4 w-4" /> Espelhos em papel
                   </TabsTrigger>
-                  <TabsTrigger value="espelhos-assinados" className="gap-2">
+                  <TabsTrigger value="espelhos-assinados" className="gap-1.5 px-2">
                     <ShieldCheck className="h-4 w-4" /> Espelhos assinados
                   </TabsTrigger>
-                  <TabsTrigger value="arquivos-fiscais" className="gap-2">
+                  <TabsTrigger value="arquivos-fiscais" className="gap-1.5 px-2">
                     <FileDigit className="h-4 w-4" /> Arquivos fiscais
                   </TabsTrigger>
                 </TabsList>
@@ -765,12 +761,12 @@ export default function PontoPage() {
                   <PontoGeofencingPainel empresaId={empresaAtual?.id} />
                 </TabsContent>
 
-                <TabsContent value="registros" className="space-y-4">
-                  <PontoAdjustmentRequests />
+                <TabsContent value="registros" className="space-y-6">
+                  <GestaoRegistrosPonto />
                 </TabsContent>
 
-                <TabsContent value="ajustes" className="space-y-6">
-                  <GestaoRegistrosPonto />
+                <TabsContent value="ajustes" className="space-y-4">
+                  <PontoAdjustmentRequests />
                 </TabsContent>
 
                 <TabsContent value="auditoria">

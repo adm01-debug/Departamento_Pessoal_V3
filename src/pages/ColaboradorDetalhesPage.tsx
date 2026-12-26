@@ -219,7 +219,7 @@ export default function ColaboradorDetalhesPage() {
         icon={<Users className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -309,11 +309,15 @@ export default function ColaboradorDetalhesPage() {
                   <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
+                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-overline st text-muted-foreground">Admissão</p>
                   <p className="font-display font-semibold">{colaborador.data_admissao}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Salário Atual</p>
+                  <p className="text-overline st text-muted-foreground">Salário Atual</p>
                   <p className="font-display font-semibold text-primary">
                     {Number(colaborador.salario_base).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </p>

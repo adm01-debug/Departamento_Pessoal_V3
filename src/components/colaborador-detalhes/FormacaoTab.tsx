@@ -101,7 +101,7 @@ export function FormacaoTab({
   return (
     <Card className={hideHeader ? 'border-0 bg-transparent shadow-none' : undefined}>
       <CardHeader className={`flex flex-row items-center ${hideHeader ? 'justify-end px-0 pt-0' : 'justify-between'}`}>
-        {!hideHeader && <CardTitle className="text-lg">Formação Acadêmica</CardTitle>}
+        {!hideHeader && <CardTitle className="text-heading">Formação Acadêmica</CardTitle>}
         <Dialog
           open={open}
           onOpenChange={(v) => {
