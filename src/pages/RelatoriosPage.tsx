@@ -1,31 +1,21 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId } from 'react';
+import { useState } from 'react';
 import { PageLayout } from '@/components/layout';
-import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText, Loader2, Mail, Send } from 'lucide-react';
+import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-import { useExcelExport } from '@/hooks/useExcelExport';
-import { usePDFExport } from '@/hooks/usePDFExport';
 import { RelatoriosAnalyticsTab } from '@/components/relatorios/RelatoriosAnalyticsTab';
-import { RelatoriosExportTab, type ReportDef } from '@/components/relatorios/RelatoriosExportTab';
+import { RelatoriosListaTab, type ReportDef } from '@/components/relatorios/RelatoriosListaTab';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { RelatoriosAgendadosTab } from '@/components/relatorios/RelatoriosAgendadosTab';
+import { RelatorioNaTelaDialog, type RelatorioAberto } from '@/components/relatorios/RelatorioNaTelaDialog';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
-import { auditoriaService } from '@/services/auditoriaService';
-import { toCsv } from '@/utils/csv';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const relatorios: ReportDef[] = [
@@ -35,7 +25,6 @@ const relatorios: ReportDef[] = [
     description: 'Colaboradores ativos com dados completos',
     icon: Users,
     gradient: 'from-info to-info/70',
-    emailEnabled: true,
   },
   {
     id: 'folha',
@@ -43,7 +32,6 @@ const relatorios: ReportDef[] = [
     description: 'Relatório detalhado da folha',
     icon: DollarSign,
     gradient: 'from-success to-success/70',
-    emailEnabled: true,
   },
   {
     id: 'ferias',
@@ -51,7 +39,6 @@ const relatorios: ReportDef[] = [
     description: 'Colaboradores com férias próximas ou vencidas',
     icon: Calendar,
     gradient: 'from-warning to-warning/70',
-    emailEnabled: true,
   },
   {
     id: 'aniversariantes',
@@ -59,7 +46,6 @@ const relatorios: ReportDef[] = [
     description: 'Aniversariantes do mês',
     icon: Cake,
     gradient: 'from-destructive to-destructive/70',
-    emailEnabled: false,
   },
   {
     id: 'turnover',
@@ -67,7 +53,6 @@ const relatorios: ReportDef[] = [
     description: 'Análise de rotatividade',
     icon: TrendingUp,
     gradient: 'from-primary to-primary/70',
-    emailEnabled: false,
   },
   {
     id: 'encargos',
@@ -75,7 +60,6 @@ const relatorios: ReportDef[] = [
     description: 'Resumo INSS, FGTS, IRRF',
     icon: FileText,
     gradient: 'from-info to-primary',
-    emailEnabled: false,
   },
   {
     id: 'folha_analitica',
@@ -83,15 +67,8 @@ const relatorios: ReportDef[] = [
     description: 'Colaboradores x rubricas, com bases de INSS/FGTS/IRRF',
     icon: BarChart3,
     gradient: 'from-success to-primary',
-    emailEnabled: false,
   },
 ];
-
-const EMAIL_REPORT_TYPE = {
-  colaboradores: 'lista_colaboradores',
-  folha: 'folha_resumo',
-  ferias: 'ferias_proximas',
-} as const;
 
 /**
  * Leitura paginada do PostgREST — sem `.range()` a consulta para no teto de
@@ -365,33 +342,12 @@ async function fetchReportData(id: string, empresaId?: string) {
   }
 }
 
-function exportCSV(title: string, rows: Record<string, unknown>[], columns: string[]) {
-  if (!rows.length) {
-    toast.info('Sem dados');
-    return;
-  }
-  const blob = new Blob([toCsv(rows, columns, { delimiter: ';' })], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${title.replace(/\s/g, '_')}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-  toast.success('CSV exportado!');
-}
-
 export default function RelatoriosPage() {
   const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'exportar', 'agendados']);
-  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
-  const { exportarExcel } = useExcelExport();
-  const { exportarPDF } = usePDFExport();
   const pii = usePiiMask();
-  const [exportFormat, setExportFormat] = useState('csv');
-  const [emailDialog, setEmailDialog] = useState<string | null>(null);
-  const [emailTo, setEmailTo] = useState('');
-  const [sendingEmail, setSendingEmail] = useState(false);
+  const [aberto, setAberto] = useState<RelatorioAberto | null>(null);
 
   const {
     data: analytics,
@@ -491,7 +447,7 @@ export default function RelatoriosPage() {
     },
   });
 
-  const handleExport = async (id: string) => {
+  const verRelatorio = async (id: string) => {
     if (!empresaAtual?.id) {
       toast.error('Selecione uma empresa');
       return;
@@ -499,64 +455,16 @@ export default function RelatoriosPage() {
     setGenerating(id);
     try {
       const r = await fetchReportData(id, empresaAtual.id);
-      // Export carrega dados pessoais: trilha LGPD + mesma visão mascarada da tela.
-      void registrarAcessoPII('relatorios', 'export', {
+      // Relatório mostra dado pessoal: trilha LGPD + a mesma visão mascarada das telas.
+      void registrarAcessoPII('relatorios', 'select', {
         empresaId: empresaAtual.id,
         registroCount: r.rows.length,
       });
-      const rows = r.rows.map((row) => pii.deep(row) as Record<string, unknown>);
-      if (exportFormat === 'excel') {
-        exportarExcel(r.title, rows, r.columns);
-      } else if (exportFormat === 'pdf') {
-        exportarPDF(r.title, rows, r.columns);
-      } else {
-        exportCSV(r.title, rows, r.columns);
-      }
-
-      await auditoriaService.registrarEvento({
-        tabela: 'relatorios',
-        acao: 'EXPORT',
-        registro_id: id,
-        dados_novos: {
-          formato: exportFormat,
-          titulo: r.title,
-          registros: r.rows.length,
-        },
-        empresa_id: empresaAtual.id,
-      });
+      setAberto({ ...r, rows: r.rows.map((row) => pii.deep(row) as Record<string, unknown>) });
     } catch (e: unknown) {
-      toast.error(safeErrorMessage(e, 'Erro ao gerar relatório.'));
+      toast.error(safeErrorMessage(e, 'Erro ao carregar o relatório.'));
     } finally {
       setGenerating(null);
-    }
-  };
-
-  const handleSendEmail = async () => {
-    if (!emailDialog || !emailTo || !empresaAtual?.id) return;
-    const tipoRelatorio = EMAIL_REPORT_TYPE[emailDialog as keyof typeof EMAIL_REPORT_TYPE];
-    if (!tipoRelatorio) {
-      toast.error('Este relatório ainda não possui entrega por e-mail configurada.');
-      return;
-    }
-    setSendingEmail(true);
-    try {
-      const resposta = await edgeFunctionsService.enviarRelatorioEmail({
-        tipoRelatorio,
-        formato: 'csv',
-        emailDestinatario: emailTo.trim(),
-        empresaId: empresaAtual.id,
-        competencia: tipoRelatorio === 'folha_resumo' ? currentCompetenciaLocal() : undefined,
-      });
-      if (!resposta || typeof resposta !== 'object' || !('success' in resposta) || resposta.success !== true) {
-        throw new Error('O provedor não confirmou o envio do relatório.');
-      }
-      toast.success('O provedor confirmou o envio do relatório.');
-      setEmailDialog(null);
-      setEmailTo('');
-    } catch (e: unknown) {
-      toast.error(safeErrorMessage(e, 'Erro ao gerar relatório.'));
-    } finally {
-      setSendingEmail(false);
     }
   };
 
@@ -565,7 +473,7 @@ export default function RelatoriosPage() {
       <PageTitle title="Relatórios" description="Relatórios gerenciais" />
       <PageLayout
         title="Relatórios"
-        description="Dashboards, tendências e exportações"
+        description="Dashboards, tendências e listagens na tela"
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
@@ -575,23 +483,10 @@ export default function RelatoriosPage() {
               <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
-              <TabsTrigger value="exportar" className="font-body">
-                📥 Exportar
-              </TabsTrigger>
-              <TabsTrigger value="agendados" className="font-body">
-                ⏰ Agendamentos
+              <TabsTrigger value="relatorios" className="font-body">
+                ?? Relat?rios
               </TabsTrigger>
             </TabsList>
-            <Select value={exportFormat} onValueChange={setExportFormat}>
-              <SelectTrigger className="w-[130px] rounded-xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="csv">📄 CSV</SelectItem>
-                <SelectItem value="excel">📊 Excel</SelectItem>
-                <SelectItem value="pdf">📋 PDF</SelectItem>
-              </SelectContent>
-            </Select>
           </div>
           <TabsContent value="analytics">
             {erroAnalytics ? (
@@ -603,62 +498,11 @@ export default function RelatoriosPage() {
               <RelatoriosAnalyticsTab analytics={analytics} />
             )}
           </TabsContent>
-          <TabsContent value="exportar">
-            <RelatoriosExportTab
-              relatorios={relatorios}
-              exportFormat={exportFormat}
-              generating={generating}
-              onExport={handleExport}
-              onEmailOpen={setEmailDialog}
-            />
-          </TabsContent>
-          <TabsContent value="agendados">
-            <RelatoriosAgendadosTab empresaId={empresaAtual?.id || ''} />
+          <TabsContent value="relatorios">
+            <RelatoriosListaTab relatorios={relatorios} generating={generating} onVer={verRelatorio} />
           </TabsContent>
         </Tabs>
-        <Dialog
-          open={!!emailDialog}
-          onOpenChange={(o) => {
-            if (!o) setEmailDialog(null);
-          }}
-        >
-          <DialogContent className="max-w-md">
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <Mail className="h-5 w-5" /> Enviar Relatório por Email
-              </DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label className="font-body" htmlFor={`destinat-rio-label-${uid}`}>
-                  Destinatário
-                </Label>
-                <Input
-                  type="email"
-                  placeholder="email@empresa.com"
-                  value={emailTo}
-                  onChange={(e) => setEmailTo(e.target.value)}
-                  className="rounded-xl"
-                  id={`destinat-rio-label-${uid}`}
-                />
-              </div>
-              <p className="text-sm text-muted-foreground font-body">
-                Relatório:{' '}
-                <span className="font-semibold text-foreground">
-                  {relatorios.find((r) => r.id === emailDialog)?.title}
-                </span>
-              </p>
-              <Button
-                onClick={handleSendEmail}
-                disabled={sendingEmail || !emailTo.trim()}
-                className="w-full rounded-xl font-body"
-              >
-                {sendingEmail ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
-                {sendingEmail ? 'Enviando...' : 'Enviar por Email'}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <RelatorioNaTelaDialog relatorio={aberto} onFechar={() => setAberto(null)} />
       </PageLayout>
     </>
   );

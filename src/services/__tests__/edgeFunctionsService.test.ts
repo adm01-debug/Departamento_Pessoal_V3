@@ -53,37 +53,6 @@ describe('edgeFunctionsService.dispararAlertasDP', () => {
 
 // ─── enviarRelatorioEmail ─────────────────────────────────────────────────────
 
-describe('edgeFunctionsService.enviarRelatorioEmail', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockResendExecute.mockImplementation((fn: (v?: unknown) => unknown) => fn());
-  });
-
-  it('calls invoke with "enviar-relatorio" and uses resendBreaker', async () => {
-    mockInvoke.mockResolvedValue({ data: { success: true, status: 'sucesso' }, error: null });
-    const params = {
-      tipoRelatorio: 'folha_resumo' as const,
-      formato: 'csv' as const,
-      emailDestinatario: 'rh@empresa.com',
-      empresaId: 'emp-1',
-      competencia: '2026-07',
-    };
-    const result = await edgeFunctionsService.enviarRelatorioEmail(params);
-    expect(mockInvoke).toHaveBeenCalledWith('enviar-relatorio', {
-      body: {
-        tipoRelatorio: 'folha_resumo',
-        formato: 'csv',
-        emailDestinatario: 'rh@empresa.com',
-        parametros: { empresaId: 'emp-1', competencia: '2026-07' },
-      },
-      headers: { 'x-csrf-token': expect.any(String) },
-    });
-    expect(mockResendExecute).toHaveBeenCalled();
-    expect(mockGenericExecute).not.toHaveBeenCalled();
-    expect(result).toEqual({ success: true, status: 'sucesso' });
-  });
-});
-
 // ─── corte do Bitrix24 (RB-206) ───────────────────────────────────────────────
 
 describe('corte do Bitrix24 (RB-206)', () => {
