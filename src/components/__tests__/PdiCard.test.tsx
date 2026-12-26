@@ -167,17 +167,13 @@ describe('PdiCard — ações (região F)', () => {
     expect(screen.queryByRole('button', { name: /Ver PDI/ })).not.toBeInTheDocument();
   });
 
-  // AJUSTADO NO RESGATE: na muri o menu só aparecia com `onFiltrarColaborador`.
-  // A main passou a ter `Exportar PDF` dentro dele (PdiCard.tsx:280), que não
-  // depende de prop nenhuma — o menu existe sempre e NÃO é controle morto. O que
-  // segue valendo, e é o que este caso prova: item de filtro só com o handler.
-  it('o menu traz Exportar PDF sempre e o filtro por colaborador só com handler', async () => {
+  it('o menu só existe quando há ação nele: sem handler não há botão', async () => {
     const { rerender } = render(<PdiCard item={item()} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Mais ações do PDI' }));
-    expect(screen.getByRole('menuitem', { name: /Exportar PDF/ })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitem', { name: /Filtrar por este colaborador/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Mais ações do PDI' })).not.toBeInTheDocument();
 
     rerender(<PdiCard item={item()} onFiltrarColaborador={vi.fn()} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Mais ações do PDI' }));
     expect(screen.getByRole('menuitem', { name: /Filtrar por este colaborador/ })).toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /Exportar/ })).not.toBeInTheDocument();
   });
 });

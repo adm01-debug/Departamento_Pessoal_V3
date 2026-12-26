@@ -56,7 +56,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/services/auditoriaService', () => ({
   auditoriaService: { listarTrilha: vi.fn(), listar: vi.fn() },
 }));
-vi.mock('@/services/exportService', () => ({ exportPontoCSV: vi.fn() }));
 
 describe('componentes com estado vazio — falha de leitura (etapa 078)', () => {
   it('Riscos ambientais (SST) não exibe categorias vazias quando a consulta falhou', async () => {

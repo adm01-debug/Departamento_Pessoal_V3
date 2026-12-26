@@ -50,11 +50,9 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { EntradaPresenca } from '@/components/ui/entrada-cards';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { supabase } from '@/integrations/supabase/client';
-import { exportPontoCSV } from '@/services/exportService';
 import { auditoriaService } from '@/services/auditoriaService';
 import { CentralAuditoriaCabecalho } from './CentralAuditoriaCabecalho';
 import { CentralAuditoriaKpis } from './CentralAuditoriaKpis';
@@ -63,7 +61,6 @@ import { CentralAuditoriaTimeline } from './CentralAuditoriaTimeline';
 import { CentralAuditoriaDetalhes } from './CentralAuditoriaDetalhes';
 import {
   TAMANHO_PAGINA_AUDITORIA,
-  dataHoraDoEvento,
   entidadesDosEventos,
   evidenciaDoEvento,
   evidenciasDosEventos,
@@ -73,7 +70,6 @@ import {
   normalizarEventos,
   operacoesDosEventos,
   paginarAuditoria,
-  responsavelDoEvento,
   responsaveisDosEventos,
   resumoAuditoria,
   rotuloDoPeriodoAuditoria,
@@ -300,33 +296,6 @@ export function AuditoriaPonto() {
     });
   };
 
-  const exportar = async () => {
-    if (filtrados.length === 0) {
-      toast.info('Não há eventos para exportar neste recorte.');
-      return;
-    }
-    try {
-      const pareceres = await evidenciasDosEventos(filtrados);
-      const linhas = filtrados.map((evento) => {
-        const { data: dia, hora } = dataHoraDoEvento(evento.criadoEm);
-        return {
-          data: dia,
-          hora,
-          responsavel: responsavelDoEvento(evento),
-          operacao: evento.acao,
-          entidade: evento.tabela,
-          registro_id: evento.registroId ?? '',
-          integridade: pareceres.get(evento.id)?.rotulo ?? 'Sem comprovação',
-          campos_alterados: (evento.camposAlterados ?? []).join(' | '),
-        };
-      });
-      exportPontoCSV(linhas, 'trilha-auditoria-ponto.csv');
-      toast.success(`${linhas.length} evento(s) exportado(s).`);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Falha ao exportar a trilha.');
-    }
-  };
-
   return (
     <EntradaPresenca>
       <div className="space-y-3">
@@ -335,7 +304,6 @@ export function AuditoriaPonto() {
           personalizado={personalizado}
           onPeriodo={trocarPeriodo}
           onPersonalizado={trocarPersonalizado}
-          onExportar={exportar}
         />
 
         {/* ── DUAS COLUNAS (~69% / ~31% a partir de `xl`) ───────────────────

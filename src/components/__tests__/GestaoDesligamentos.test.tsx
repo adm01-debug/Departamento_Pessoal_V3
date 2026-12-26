@@ -149,8 +149,6 @@ const DESLIGAMENTOS: DesligamentoLike[] = [
 ];
 
 function montar(over: Partial<ComponentProps<typeof GestaoDesligamentos>> = {}) {
-  const onExportarSelecionados = vi.fn();
-  const onFiltradosChange = vi.fn();
   const onOpenDetalhes = vi.fn();
   render(
     <GestaoDesligamentos
@@ -159,12 +157,10 @@ function montar(over: Partial<ComponentProps<typeof GestaoDesligamentos>> = {}) 
       onNovo={vi.fn()}
       onExcluir={vi.fn()}
       onCalcular={vi.fn()}
-      onFiltradosChange={onFiltradosChange}
-      onExportarSelecionados={onExportarSelecionados}
       {...over}
     />
   );
-  return { onExportarSelecionados, onFiltradosChange, onOpenDetalhes };
+  return { onOpenDetalhes };
 }
 
 const ordenarPor = (rotulo: string) => {
@@ -237,49 +233,13 @@ describe('GestaoDesligamentos — paginação, ordenação e etapa', () => {
     expect(screen.queryByText('Bruno Lima')).toBeNull();
   });
 
-  it('devolve ao pai os ids do recorte na tela (é o que o cabeçalho exporta)', () => {
-    const { onFiltradosChange } = montar();
-
-    expect(onFiltradosChange).toHaveBeenCalled();
-    expect(onFiltradosChange.mock.calls.at(-1)?.[0]).toEqual(['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7']);
-
-    fireEvent.click(screen.getByRole('button', { name: /Cálculo/ }));
-
-    expect(onFiltradosChange.mock.calls.at(-1)?.[0]).toEqual(['d2', 'd3']);
-  });
-
   it('a busca filtra por nome, cargo, departamento e motivo', () => {
-    const { onFiltradosChange } = montar();
+    montar();
 
     fireEvent.change(screen.getByPlaceholderText(/buscar/i), { target: { value: 'marketing' } });
 
-    expect(onFiltradosChange.mock.calls.at(-1)?.[0]).toEqual(['d7']);
     expect(screen.getByText('Gisele Alves')).toBeInTheDocument();
     expect(screen.queryByText('Zelia Souza')).toBeNull();
-  });
-
-  it('a linha marcada no checkbox ganha uma ação de verdade (exportar seleção)', () => {
-    const { onExportarSelecionados } = montar();
-
-    // Sem seleção não existe barra de ação.
-    expect(screen.queryByRole('button', { name: 'Exportar selecionados' })).toBeNull();
-
-    fireEvent.click(screen.getByLabelText('Selecionar Bruno Lima'));
-
-    expect(screen.getByText('processo selecionado')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Exportar selecionados' }));
-
-    expect(onExportarSelecionados).toHaveBeenCalledWith(['d2']);
-  });
-
-  it('"Selecionar página" marca só as linhas visíveis', () => {
-    const { onExportarSelecionados } = montar();
-
-    fireEvent.click(screen.getByLabelText('Selecionar página'));
-    fireEvent.click(screen.getByRole('button', { name: 'Exportar selecionados' }));
-
-    // As 5 da página 1 — não as 7 da base.
-    expect(onExportarSelecionados).toHaveBeenCalledWith(['d1', 'd2', 'd3', 'd4', 'd5']);
   });
 
   it('mantém a coluna Motivo que a tabela anterior já mostrava', () => {

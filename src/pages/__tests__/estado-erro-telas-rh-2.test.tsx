@@ -50,7 +50,6 @@ vi.mock('@/components/layout', () => ({
   PageLayout: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => <div /> }));
-vi.mock('@/components/banco-horas/exportarBancoHoras', () => ({ exportarExtratoBancoHoras: vi.fn() }));
 
 function renderizar(ui: ReactNode) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
