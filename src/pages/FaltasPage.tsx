@@ -98,7 +98,9 @@ export default function FaltasPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [statusFilter, setStatusFilter] = useState('todos');
+  /** Falta escolhida para rejeitar: o diálogo só abre com clique explícito. */
 
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<FaltaPendente | null>(null);
   const { data: faltas = [], isLoading } = useQuery({
     queryKey: ['faltas', empresaAtual?.id],
     queryFn: () => faltasService.listar(empresaAtual!.id),
@@ -476,7 +478,7 @@ export default function FaltasPage() {
                               variant="ghost"
                               aria-label="Rejeitar"
                               className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-                              onClick={() => rejeitar.mutate(f.id)}
+                              onClick={() => setRejeitarAlvo(f)}
                               disabled={rejeitar.isPending && rejeitar.variables === f.id}
                               title="Rejeitar"
                             >

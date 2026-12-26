@@ -91,7 +91,18 @@ export default function FeriasPage() {
 
   useDataAccessLog('ferias', empresaAtual?.id, empresaAtual?.id);
 
-  const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar } = useFeriasAprovacao();
+  const {
+    aprovarGestor,
+    aprovarRH,
+    enviarContabilidade,
+    rejeitar,
+    cancelar,
+    rejeitando,
+    cancelando,
+  } = useFeriasAprovacao();
+  /** Solicitação escolhida para rejeitar/cancelar: o diálogo só abre com clique explícito. */
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<Ferias | null>(null);
+  const [cancelarAlvo, setCancelarAlvo] = useState<Ferias | null>(null);
 
   const handleOpenSolicitar = (open: boolean) => {
     setOpenSolicitar(open);
@@ -410,8 +421,8 @@ export default function FeriasPage() {
                     onAprovarGestor={(id) => aprovarGestor(id)}
                     onAprovarRH={(id) => aprovarRH(id)}
                     onEnviarContabilidade={(id) => enviarContabilidade(id)}
-                    onRejeitar={(id) => rejeitar(id)}
-                    onCancelar={(id) => cancelar(id)}
+                    onRejeitar={(id) => setRejeitarAlvo(ferias.find((f) => f.id === id) ?? null)}
+                    onCancelar={(id) => setCancelarAlvo(ferias.find((f) => f.id === id) ?? null)}
                   />
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 px-2">

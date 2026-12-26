@@ -1873,7 +1873,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'onClick=\{\(\) => (desvincularBeneficio\(b\.id\)|encerrar\.mutate\(a\)|desbloquear\.mutate\(ip\.id\)|unblockMutation\.mutate\(ip\.id\)|mudarStatus\.mutate\(\{ id: c\.id, status: .cancelado. \}\))\}|v\.seguro_vida_id && desvincular\.mutate|^ +desvincular\.mutate\(id\);|alterarStatus\.mutate\(\{ id: pesquisa\.id, status: .encerrada. \}\)' src/components/colaborador-detalhes/BeneficiosTab.tsx src/components/beneficios/AdesoesBeneficioDialog.tsx src/components/settings/IPBlockingTab.tsx src/pages/SegurancaPage.tsx src/components/convenios/ConsignadosPanel.tsx src/pages/SegurosVidaPage.tsx src/components/treinamentos/TrilhaCursosSection.tsx src/pages/PesquisasClimaPage.tsx = 0 (hoje 8). Os testes ConsignadosPanel, AdesoesBeneficioDialog e PesquisasClimaJanelasCascata passam. Em 1366x768 e 375, nas 8 ações, o primeiro clique abre o diálogo com a pessoa ou o item, cancelar não grava nada e só um diálogo aparece durante o envio. Suspender um consignado e publicar uma pesquisa não abrem esses diálogos.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E115
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E117 — Confirmar a rejeição de férias, faltas, horas extras e workflows
 
