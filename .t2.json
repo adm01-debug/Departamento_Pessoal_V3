@@ -1,0 +1,1 @@
+{"compilerOptions":{"jsx":"preserve","target":"esnext","module":"esnext","moduleResolution":"bundler","noEmit":true,"skipLibCheck":true,"allowJs":false},"files":["src/pages/AdminCatPage.tsx"]}
