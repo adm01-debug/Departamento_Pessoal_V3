@@ -63,8 +63,8 @@ DROP TRIGGER IF EXISTS registros_excluidos_sem_truncate ON public.registros_excl
 CREATE TRIGGER registros_excluidos_sem_truncate BEFORE TRUNCATE ON public.registros_excluidos
   FOR EACH STATEMENT EXECUTE FUNCTION public.registros_excluidos_imutavel();
 
--- Guarda a linha. TG_ARGV[0] = 'sem_conteudo' para credenciais: fica o registro
--- de que foi excluída, nunca o segredo.
+-- Guarda a linha. TG_ARGV[0] = 'sem_conteudo' para credenciais: ficam os dados
+-- que identificam o registro, nunca o segredo (por isso não se restaura).
 CREATE OR REPLACE FUNCTION public.arquivar_registro_excluido()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'public' AS $f$
 DECLARE
@@ -72,6 +72,11 @@ DECLARE
   v_omitir  boolean := TG_NARGS > 0 AND TG_ARGV[0] = 'sem_conteudo';
   v_empresa uuid;
 BEGIN
+  IF v_omitir THEN
+    SELECT COALESCE(jsonb_object_agg(k.key, k.value), '{}'::jsonb) INTO v_dados
+      FROM jsonb_each(v_dados) k
+     WHERE k.key !~* '(secret|segredo|token|hash|key|chave|pass|senha|pin|cod|endpoint|auth|p256dh|cred|public|challenge|backup|valu|valor|config)';
+  END IF;
   v_empresa := CASE WHEN TG_TABLE_NAME = 'empresas' THEN (v_dados->>'id')::uuid
                     ELSE NULLIF(v_dados->>'empresa_id', '')::uuid END;
   IF v_empresa IS NULL AND v_dados->>'colaborador_id' IS NOT NULL THEN
@@ -83,7 +88,7 @@ BEGIN
     (lote, tabela, registro_id, empresa_id, dados, sem_conteudo, excluido_por, origem)
   VALUES (
     pg_catalog.txid_current(), TG_TABLE_NAME, v_dados->>'id', v_empresa,
-    CASE WHEN v_omitir THEN '{}'::jsonb ELSE v_dados END, v_omitir, auth.uid(),
+    v_dados, v_omitir, auth.uid(),
     jsonb_strip_nulls(jsonb_build_object(
       'papel',   COALESCE(auth.role(), session_user::text),
       'metodo',  NULLIF(current_setting('request.method', true), ''),
@@ -138,6 +143,7 @@ DECLARE
   -- Contador/fila técnica sem informação de negócio: o descarte faz parte do uso.
   c_tecnicas CONSTANT text[] := ARRAY['rate_limits','ciencia_rate_limits','login_rate_limits',
     'idempotency_keys','govbr_auth_state','webauthn_challenges','colaboradores_pin_origem',
+    'query_telemetry','metricas_processamento',
     'registros_excluidos'];
   -- Credencial: registra que foi excluída, sem guardar o segredo.
   c_segredos CONSTANT text[] := ARRAY['user_mfa','webauthn_credentials','password_history',

@@ -79,12 +79,7 @@ export default function NotificacoesPage() {
   const [filtroTipo, setFiltroTipo] = useState('todos');
   const [filtroStatus, setFiltroStatus] = useState('todas');
   const [busca, setBusca] = useState('');
-  const {
-    notificacoes: notificacoesHook,
-    naoLidas,
-    gerarNotificacoesAutomaticas,
-    isGerando,
-  } = useNotificacoes();
+  const { notificacoes: notificacoesHook, naoLidas, gerarNotificacoesAutomaticas, isGerando } = useNotificacoes();
 
   // Realtime subscription for instant notifications
   useEffect(() => {

@@ -1,5 +1,4 @@
-import type {
-  ArchiveRestore, LucideIcon } from 'lucide-react';
+import type { ArchiveRestore, LucideIcon } from 'lucide-react';
 import {
   Database,
   Repeat,

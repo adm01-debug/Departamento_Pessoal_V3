@@ -59,7 +59,7 @@ SELECT CASE WHEN n=4 THEN 'ok restaurou com os filhos' ELSE 'FALHOU restaurou '|
 SELECT CASE WHEN count(*)=3 THEN 'ok filhos voltaram' ELSE 'FALHOU' END FROM epis_fichas_itens;
 RESET ROLE;
 SELECT id AS rid FROM registros_excluidos WHERE tabela='user_roles' \gset
-SELECT CASE WHEN dados='{}' THEN 'ok segredo omitido' ELSE 'FALHOU' END FROM registros_excluidos WHERE tabela='user_mfa';
+SELECT CASE WHEN dados ? 'id' AND dados::text NOT LIKE '%segredo%' THEN 'ok segredo omitido' ELSE 'FALHOU' END FROM registros_excluidos WHERE tabela='user_mfa';
 SET ROLE authenticated;
 SELECT espera_erro('SELECT restaurar_registro_excluido('||:rid||')','sem permiss');
 SET t.uid='00000000-0000-0000-0000-00000000000a';

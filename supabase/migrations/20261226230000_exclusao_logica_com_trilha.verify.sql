@@ -4,7 +4,8 @@ SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE 'FALHOU: sem trilha de exclusão: '
   FROM pg_class c
  WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition
    AND c.relname NOT IN ('rate_limits','ciencia_rate_limits','login_rate_limits','idempotency_keys',
-     'govbr_auth_state','webauthn_challenges','colaboradores_pin_origem','registros_excluidos')
+     'govbr_auth_state','webauthn_challenges','colaboradores_pin_origem','query_telemetry',
+     'metricas_processamento','registros_excluidos')
    AND (SELECT count(*) FROM pg_trigger g WHERE g.tgrelid = c.oid AND g.tgenabled <> 'D'
          AND g.tgname IN ('zz_exclusao_logica','zz_exclusao_logica_inicio','zz_exclusao_logica_uma_por_vez','zz_exclusao_logica_sem_truncate')) <> 4;
 -- 2) A trilha não é acessível pela API e as funções estão com a permissão certa.
