@@ -67,7 +67,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
   ];
 
   return (
-    <div className="max-w-2xl space-y-4">
+    <div className="max-w-4xl mx-auto space-y-6">
       <Card className="border rounded-2xl">
         <CardHeader>
           <CardTitle className="text-heading font-display flex items-center gap-2">

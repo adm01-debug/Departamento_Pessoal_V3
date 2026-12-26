@@ -39,7 +39,27 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
   });
 
   const totalAsos = validos + vencendo + vencidos;
-  const healthRate = totalAsos > 0 ? (validos / totalAsos) * 100 : 100;
+  const healthRate = totalAsos > 0 ? (validos / totalAsos) * 100 : null;
+  const naMeta = healthRate !== null && Math.round(healthRate) >= 95;
+  const tom = healthRate === null ? 'muted' : naMeta ? 'success' : vencidos > 0 ? 'destructive' : 'warning';
+  const tomSelo = {
+    texto:
+      tom === 'success'
+        ? 'text-success'
+        : tom === 'destructive'
+          ? 'text-destructive'
+          : tom === 'warning'
+            ? 'text-warning'
+            : 'text-muted-foreground',
+    barra:
+      tom === 'success'
+        ? 'bg-success'
+        : tom === 'destructive'
+          ? 'bg-destructive'
+          : tom === 'warning'
+            ? 'bg-warning'
+            : 'bg-muted-foreground',
+  };
 
   const items = [
     {
@@ -80,11 +100,12 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
   ];
 
   return (
-    <div className="space-y-6 mb-8">
+    <div className="space-y-4 mb-6">
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         {items.map(({ label, value, icon: Icon, gradient, shadow }, i) => (
           <motion.div
             key={label}
+            className={cn(i === 4 && 'col-span-2 md:col-span-1')}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.05, type: 'spring', stiffness: 100 }}
@@ -96,21 +117,23 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
               <div className={cn('h-[3px] bg-gradient-to-r', gradient)} />
 
 
+
               <CardContent className="p-5 flex flex-col items-center text-center">
+
 
 
                 <div
                   className={cn(
-                    'p-3 rounded-2xl bg-gradient-to-br mb-3 group-hover:scale-110 transition-transform duration-300',
+                    'p-2 shrink-0 rounded-xl bg-gradient-to-br group-hover:scale-110 transition-transform duration-300',
                     gradient
                   )}
                 >
-                  <Icon className="h-6 w-6 text-white" />
+                  <Icon className="h-5 w-5 text-white" />
                 </div>
-                <p className="text-2xl font-bold font-display tracking-tight">{value}</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1 opacity-80">
-                  {label}
-                </p>
+                <div className="min-w-0">
+                  <p className="text-2xl font-bold font-display tracking-tight">{value}</p>
+                  <p className="mt-1 text-caption text-muted-foreground">{label}</p>
+                </div>
               </CardContent>
             </Card>
           </motion.div>
@@ -122,6 +145,7 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
 
 
 
+
         <Card className="border-border bg-card/60 backdrop-blur-md shadow-xs rounded-3xl overflow-hidden">
 
 
@@ -129,9 +153,12 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
 
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+
               <div className="flex items-center gap-4 flex-1">
-                <div className="p-4 bg-green-500/10 rounded-3xl">
-                  <TrendingUp className="h-8 w-8 text-green-600" />
+                <div className="p-2 shrink-0 rounded-lg bg-muted">
+                  <TrendingUp
+                    className={cn('h-5 w-5', healthRate === null ? 'text-muted-foreground' : tomSelo.texto)}
+                  />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-foreground">Índice de Conformidade SST</h4>
@@ -142,23 +169,46 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
               </div>
 
               <div className="flex-1 w-full max-w-md">
-                <div className="flex justify-between items-end mb-2.5">
-                  <span className="text-sm font-bold text-green-700">{Math.round(healthRate)}% Adequado</span>
-                  <span className="text-[10px] text-muted-foreground uppercase font-bold">Meta: 95%</span>
+                <div className="flex flex-wrap justify-between items-end gap-2 mb-2.5">
+                  {healthRate === null ? (
+                    <span className="text-sm font-bold text-muted-foreground">— Sem ASO cadastrado</span>
+                  ) : (
+                    <span className={cn('text-sm font-bold', tomSelo.texto)}>
+                      {Math.round(healthRate)}% dos ASOs válidos
+                    </span>
+                  )}
+                  <span className="text-caption text-muted-foreground font-medium">Meta: 95%</span>
                 </div>
-                <Progress value={healthRate} className="h-3 bg-green-100 rounded-full" />
+                <Progress
+                  value={healthRate ?? 0}
+                  className="h-3 bg-muted rounded-full"
+                  indicatorClassName={(healthRate === null ? 'bg-muted-foreground' : tomSelo.barra) + ' rounded-full'}
+                />
                 <div className="mt-3 flex items-center justify-between">
                   <div className="flex gap-4">
-                    <span className="text-[10px] flex items-center gap-1.5 font-medium text-muted-foreground">
-                      <div className="w-1.5 h-1.5 rounded-full bg-green-500" /> {validos} ASOs Válidos
+                    <span className="text-caption flex items-center gap-1.5 font-medium text-muted-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-success" /> {validos} ASOs Válidos
                     </span>
-                    <span className="text-[10px] flex items-center gap-1.5 font-medium text-muted-foreground">
-                      <div className="w-1.5 h-1.5 rounded-full bg-red-500" /> {vencidos} Vencidos
+                    <span className="text-caption flex items-center gap-1.5 font-medium text-muted-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-destructive" /> {vencidos} Vencidos
                     </span>
                   </div>
-                  <Badge variant="outline" className="text-[9px] bg-green-50 border-green-200 text-green-700 h-5">
-                    ESTÁVEL
-                  </Badge>
+                  {healthRate !== null && (
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        'text-badge h-6 gap-1',
+                        naMeta
+                          ? 'bg-success/10 border-success/30 text-success'
+                          : vencidos > 0
+                            ? 'bg-destructive/10 border-destructive/30 text-destructive'
+                            : 'bg-warning/10 border-warning/30 text-warning'
+                      )}
+                    >
+                      {naMeta ? <CheckCircle className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
+                      {naMeta ? 'Na meta' : 'Abaixo da meta'}
+                    </Badge>
+                  )}
                 </div>
               </div>
             </div>

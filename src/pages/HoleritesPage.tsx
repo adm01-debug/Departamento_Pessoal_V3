@@ -131,8 +131,18 @@ export default function HoleritesPage() {
         description="Gestão de demonstrativos de pagamento por competência"
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-blue-600 to-indigo-600"
-        actions={<DistribuirHoleritesButton competencia={mesFiltro} />}
+        actions={
+          <DistribuirHoleritesButton
+            competencia={mesFiltro}
+            motivoDesabilitado={
+              isError ? 'Os holerites não carregaram. Tente novamente antes de distribuir.' : undefined
+            }
+          />
+        }
       >
+
+
+
 
 
 
@@ -171,6 +181,7 @@ export default function HoleritesPage() {
                   className="rounded-xl h-11"
                 />
               </div>
+
 
 
 

@@ -74,7 +74,7 @@ export default function ImportacaoPage() {
         gradient="from-info to-success"
       >
         {step === 'upload' && (
-          <div className="max-w-xl mx-auto space-y-4">
+          <div className="max-w-4xl mx-auto space-y-6">
             <Card className="rounded-2xl">
               <CardContent className="p-8">
                 <div
