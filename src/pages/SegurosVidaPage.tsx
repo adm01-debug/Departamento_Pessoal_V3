@@ -708,9 +708,7 @@ export default function SegurosVidaPage() {
                             size="icon"
                             aria-label={`Desvincular seguro de vida de ${v.colaborador?.nome_completo || 'colaborador'}`}
                             title="Desvincular seguro de vida"
-                            onClick={() =>
-                              v.seguro_vida_id && desvincular.mutate({ id: v.id, seguroVidaId: v.seguro_vida_id })
-                            }
+                            onClick={() => setVinculoParaRemover(v)}
                             disabled={desvincular.isPending && desvincular.variables?.id === v.id}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />

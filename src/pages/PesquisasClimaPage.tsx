@@ -370,7 +370,7 @@ export default function PesquisasClimaPage() {
 
   function encerrar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Encerrar pesquisa')) return;
-    alterarStatus.mutate({ id: pesquisa.id, status: 'encerrada' });
+    setPesquisaParaEncerrar(pesquisa);
   }
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
@@ -966,6 +966,7 @@ export default function PesquisasClimaPage() {
                     const pesquisa = resultados;
                     setResultados(null);
                     encerrar(pesquisa);
+                    /* o diálogo de confirmação continua na lista */
                   }}
                 >
                   Encerrar pesquisa

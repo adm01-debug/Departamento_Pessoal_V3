@@ -41,6 +41,9 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [removendo, setRemovendo] = useState<string | null>(null);
+  // `desvincularBeneficio` é a mutateAsync do hook: o pendente fica em estado
+  // local para o ConfirmDialog não fechar no meio do envio.
+  const [removendoAgora, setRemovendoAgora] = useState(false);
 
   const { register, handleSubmit, reset, watch, control, formState } = useForm<VinculoForm>({
     defaultValues: {
@@ -229,14 +232,16 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
         titulo={`Desvincular ${beneficioDe(removendo)?.tipo_beneficio?.nome ?? 'este benefício'} deste colaborador?`}
         descricao="O vínculo é apagado. Para voltar, será preciso vincular de novo."
         textoConfirmar="Desvincular"
-        pendente={!!removendo && desvincularBeneficio.isPending}
+        pendente={removendoAgora}
         onConfirm={async () => {
           if (!removendo) return;
+          setRemovendoAgora(true);
           try {
             await desvincularBeneficio(removendo);
           } catch {
             /* toast no onError da mutation */
           } finally {
+            setRemovendoAgora(false);
             setRemovendo(null);
           }
         }}

@@ -172,7 +172,7 @@ export function TrilhaCursosSection({
         categoriaPorCurso={categoriaPorCurso}
         onRemover={(id) => {
           if (bloquearEscritaTreinamentos('Desvincular curso da trilha')) return;
-          desvincular.mutate(id);
+          setVinculoParaRemover(id);
         }}
       />
 

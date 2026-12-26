@@ -75,6 +75,8 @@ export function AdesoesBeneficioDialog({
   const [novoColaborador, setNovoColaborador] = useState('');
   const [inicio, setInicio] = useState('');
   const [valor, setValor] = useState('');
+  /** Adesão escolhida para encerrar: o diálogo só abre com clique explícito. */
+  const [adesaoParaEncerrar, setAdesaoParaEncerrar] = useState<AdesaoRow | null>(null);
 
   const { data: adesoes = [], isLoading } = useQuery({
     queryKey: ['beneficio-adesoes', beneficioId],
@@ -301,8 +303,7 @@ export function AdesoesBeneficioDialog({
                               size="sm"
                               className="rounded-xl font-body h-8 text-xs"
                               aria-label={`Encerrar adesão de ${nome}`}
-                              disabled={encerrar.isPending}
-                              onClick={() => encerrar.mutate(a)}
+                              onClick={() => setAdesaoParaEncerrar(a)}
                             >
                               Encerrar
                             </Button>

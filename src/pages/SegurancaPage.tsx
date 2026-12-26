@@ -546,7 +546,7 @@ export default function SegurancaPage() {
                             variant="ghost"
                             size="sm"
                             className="h-8 text-success hover:text-success hover:bg-success/10 rounded-lg gap-2"
-                            onClick={() => unblockMutation.mutate(ip.id)}
+                            onClick={() => setIpParaDesbloquear(ip)}
                             disabled={unblockMutation.isPending && unblockMutation.variables === ip.id}
                           >
                             <Unlock className="h-3 w-3" /> Desbloquear

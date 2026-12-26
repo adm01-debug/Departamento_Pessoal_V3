@@ -411,7 +411,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           variant="ghost"
                           size="sm"
                           data-testid={`cancelar-${c.id}`}
-                          onClick={() => mudarStatus.mutate({ id: c.id, status: 'cancelado' })}
+                          onClick={() => setConsignadoParaCancelar(c)}
                           disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Cancelar
