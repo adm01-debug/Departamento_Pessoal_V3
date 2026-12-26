@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -233,9 +234,6 @@ export default function AdminAgendamentoExamesPage() {
       }).length ?? 0;
     return { total, agendados, realizados, proximos7d };
   }, [agendamentos]);
-
-  const statusColor = (s: string): 'default' | 'destructive' | 'secondary' =>
-    s === 'realizado' ? 'default' : s === 'cancelado' || s === 'faltou' ? 'destructive' : 'secondary';
 
   return (
     <>
@@ -475,7 +473,10 @@ export default function AdminAgendamentoExamesPage() {
                       <TableCell>{new Date(a.data_agendada).toLocaleString('pt-BR')}</TableCell>
                       <TableCell className="font-mono">{a.distancia_km ? `${a.distancia_km} km` : '—'}</TableCell>
                       <TableCell>
-                        <Badge variant={statusColor(a.status)}>{a.status}</Badge>
+                        <StatusBadge
+                          status={a.status}
+                          tom={a.status === 'cancelado' || a.status === 'faltou' ? 'error' : undefined}
+                        />
                       </TableCell>
                       <TableCell className="text-right">
                         {STATUS_EM_ABERTO.includes(a.status) ? (

@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useEffect, useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -117,9 +118,6 @@ export default function CanalEticaPage() {
     setTratamento({ status: r.status || 'aberto', resposta: r.resposta || '' });
   };
 
-  const statusColor = (s: string | null) =>
-    s === 'resolvido' ? 'default' : s === 'em_analise' ? 'secondary' : 'outline';
-
   return (
     <>
       <PageTitle title="Canal de Ética" description="Canal de denúncias e ética" />
@@ -229,7 +227,7 @@ export default function CanalEticaPage() {
                         <Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>{r.prioridade}</Badge>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={statusColor(r.status)}>{r.status || 'pendente'}</Badge>
+                        <StatusBadge status={r.status ?? 'pendente'} />
                       </TableCell>
                       <TableCell>{r.anonimo ? 'Sim' : 'Não'}</TableCell>
                       <TableCell>{r.created_at ? new Date(r.created_at).toLocaleDateString('pt-BR') : '-'}</TableCell>

@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { formatDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
 import { useEffect, useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
@@ -518,14 +519,7 @@ export default function LGPDPage() {
                             </TableCell>
                             <TableCell className="font-body text-sm">{tipoSolicitacao[s.tipo] || s.tipo}</TableCell>
                             <TableCell>
-                              <Badge
-                                className={cn(
-                                  'font-body text-xs',
-                                  (s.status && statusColors[s.status]) || statusColors.pendente
-                                )}
-                              >
-                                {s.status}
-                              </Badge>
+                              <StatusBadge status={s.status ?? 'pendente'} />
                             </TableCell>
                             <TableCell
                               className={cn('text-xs font-body', prazoCritico && 'text-destructive font-semibold')}

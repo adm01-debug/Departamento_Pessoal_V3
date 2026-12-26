@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -28,16 +29,17 @@ import { format } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { rotuloCompactoTipoAfastamento } from '@/constants/tiposAfastamento';
 
-const statusColors: Record<string, string> = {
-  ativo: 'bg-info/10 text-info border-info/20',
-  aprovado: 'bg-success/10 text-success border-success/20',
-  finalizado: 'bg-muted text-muted-foreground border-border',
-  encerrado: 'bg-muted text-muted-foreground border-border',
-  pendente: 'bg-warning/10 text-warning border-warning/20',
-  aguardando_inss: 'bg-warning/10 text-warning border-warning/20',
-  prorrogado: 'bg-warning/10 text-warning border-warning/20',
-  cancelado: 'bg-destructive/10 text-destructive border-destructive/20',
-  rejeitado: 'bg-destructive/10 text-destructive border-destructive/20',
+/** Situações do afastamento e o tom. `ativo` continua azul, como antes (E142). */
+const TONS_AFASTAMENTO: Record<string, 'info' | 'success' | 'warning' | 'error' | 'default'> = {
+  ativo: 'info',
+  aprovado: 'success',
+  finalizado: 'default',
+  encerrado: 'default',
+  pendente: 'warning',
+  aguardando_inss: 'warning',
+  prorrogado: 'warning',
+  cancelado: 'error',
+  rejeitado: 'error',
 };
 
 type AfastamentoItem = AfastamentoCrudItem & { documentos_count?: number | null };
@@ -164,11 +166,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
               </TableCell>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  <Badge
-                    className={`capitalize shadow-none ${statusColors[af.status ?? ''] || 'bg-muted text-muted-foreground'}`}
-                  >
-                    {af.status}
-                  </Badge>
+                  <StatusBadge status={af.status ?? '—'} tom={TONS_AFASTAMENTO[af.status ?? '']} />
                   {(af.documentos_count ?? 0) > 0 && (
                     <TooltipProvider>
                       <Tooltip>
