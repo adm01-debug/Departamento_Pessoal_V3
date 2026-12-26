@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
 import { Badge } from './badge';
-import { motion } from 'framer-motion';
 
 type StatusVariant = 'success' | 'warning' | 'error' | 'info' | 'default';
 
@@ -159,9 +158,7 @@ export function StatusBadge({ status, variant, tom, label, size = 'md', pulse = 
   if (tomFinal) {
     const tons = TONS[tomFinal];
     return (
-      <motion.span
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
+      <span
         className={cn(
           'inline-flex items-center gap-1.5 rounded-full font-body font-medium',
           tons.bg,
@@ -179,7 +176,7 @@ export function StatusBadge({ status, variant, tom, label, size = 'md', pulse = 
           )}
         />
         {rotulo}
-      </motion.span>
+      </span>
     );
   }
 
