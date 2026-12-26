@@ -15,7 +15,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { competenciaTexto, formatCurrency, formatDate } from '@/utils/format';
+import { competenciaTexto, formatDate } from '@/utils/format';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Receipt, DollarSign, Building2, Plus, FileText, Shield, Loader2, Zap, Calculator, Key } from 'lucide-react';
