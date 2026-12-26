@@ -355,9 +355,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // qa154_encerrar_empresa (etapa 154 — encerra/arquiva a empresa numa
   // transacao: carimba data e motivo, desativa, revoga os vinculos em
   // user_empresas e grava a auditoria; SECURITY DEFINER com guarda is_admin()
-  // por dentro). Chamada so pela tela /empresas. Subir este numero exige
-  // justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 143, "rpc allowlist com tamanho esperado");
+  // por dentro). Chamada so pela tela /empresas. 143 -> 145:
+  // listar_registros_excluidos e restaurar_registro_excluido (trilha de
+  // exclusoes, tela /registros-excluidos; pode_gerir_rh/is_admin por dentro e a
+  // tabela sem acesso direto). Subir este numero exige justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 145, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

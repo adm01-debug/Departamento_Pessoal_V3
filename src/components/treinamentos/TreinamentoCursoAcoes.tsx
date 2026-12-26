@@ -90,7 +90,7 @@ export function TreinamentoCursoAcoes({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir curso?</AlertDialogTitle>
             <AlertDialogDescription>
-              O curso “{nome}” será removido permanentemente do catálogo. Esta ação não pode ser desfeita.
+              O curso “{nome}” será removido do catálogo. O RH pode restaurar em Registros excluídos.
             </AlertDialogDescription>
           </AlertDialogHeader>
         </TreinamentosCascadeItem>
