@@ -51,12 +51,6 @@ const prioridadeLabels: Record<ThreadPrioridade, string> = {
   alta: 'Alta',
   urgente: 'Urgente',
 };
-const statusColors: Record<ThreadStatus, 'secondary' | 'default' | 'outline'> = {
-  aberto: 'secondary',
-  respondido: 'default',
-  resolvido: 'outline',
-  arquivado: 'outline',
-};
 const statusLabels: Record<ThreadStatus, string> = {
   aberto: 'Aberto',
   respondido: 'Respondido',
@@ -327,7 +321,7 @@ export default function CanalContabilidadePage() {
                       >
                         <div className="flex justify-between items-start gap-2">
                           <p className="font-medium text-sm truncate flex-1">{t.assunto}</p>
-                          <Badge variant={statusColors[t.status as ThreadStatus]} className="text-xs">
+                          <StatusBadge status={t.status}>
                             {statusLabels[t.status as ThreadStatus]}
                           </Badge>
                         </div>

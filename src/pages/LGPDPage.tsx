@@ -46,12 +46,6 @@ import {
   Fingerprint,
 } from 'lucide-react';
 
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  em_andamento: 'bg-info/15 text-info border-0',
-  concluida: 'bg-success/15 text-success border-0',
-  recusada: 'bg-destructive/15 text-destructive border-0',
-};
 const tipoConsentimento: Record<string, string> = {
   dados_pessoais: 'Dados Pessoais',
   dados_sensiveis: 'Dados Sensíveis',

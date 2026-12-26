@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -33,16 +34,6 @@ import {
   Send,
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/format';
-
-const statusColors: Record<DespesaStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-  rascunho: 'outline',
-  pendente: 'secondary',
-  aprovado: 'default',
-  rejeitado: 'destructive',
-  integrado_folha: 'default',
-  pago: 'default',
-  cancelado: 'outline',
-};
 
 const statusLabels: Record<DespesaStatus, string> = {
   rascunho: 'Rascunho',
@@ -400,9 +391,10 @@ export default function DespesasPage() {
                       <TableCell className="font-medium whitespace-nowrap">{formatCurrency(Number(d.valor))}</TableCell>
                       <TableCell className="text-xs whitespace-nowrap">{d.data_despesa}</TableCell>
                       <TableCell>
-                        <Badge variant={statusColors[d.status as DespesaStatus]}>
-                          {statusLabels[d.status as DespesaStatus] || d.status}
-                        </Badge>
+                        <StatusBadge
+                          status={d.status ?? 'pendente'}
+                          label={statusLabels[d.status as DespesaStatus] || undefined}
+                        />
                         {d.status === 'integrado_folha' && d.folha_id && competenciaPorFolha.get(d.folha_id) ? (
                           <span className="ml-2 text-xs text-muted-foreground">
                             {competenciaPorFolha.get(d.folha_id)}
