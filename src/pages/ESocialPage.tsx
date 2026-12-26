@@ -172,7 +172,14 @@ export default function ESocialPage() {
     toast.success('XML exportado com sucesso');
   };
 
-  const statusVariant = (s: string) => (s === 'enviado' ? 'success' : s === 'erro' ? 'error' : 'warning');
+  const statusVariant = (s: string) =>
+    s === 'enviado' || s === 'sucesso' || s === 'transmitido' || s === 'processado_com_sucesso'
+      ? 'success'
+      : s === 'erro' || s === 'falhou'
+        ? 'error'
+        : s === 'simulado' || (s === 'processando' && 'info')
+          ? 'info'
+          : 'warning';
   const errosObj = (erros: ESocialEvento['erros']): Record<string, unknown> | null =>
     erros && typeof erros === 'object' && !Array.isArray(erros) ? (erros as Record<string, unknown>) : null;
   const errosMensagem = (erros: ESocialEvento['erros']): string => {
@@ -626,7 +633,7 @@ export default function ESocialPage() {
                               <div className="flex items-center gap-2">
                                 <StatusBadge
                                   status={e.status || 'pendente'}
-                                  variant={statusVariant(e.status || 'pendente')}
+                                  tom={statusVariant(e.status || 'pendente')}
                                 />
                                 <div className="flex gap-1">
                                   <TooltipProvider>

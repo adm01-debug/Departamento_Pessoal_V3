@@ -100,9 +100,7 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                         {eventos.find((e) => e.id === log.evento_id)?.tipo_evento || 'S-XXXX'}
                       </td>
                       <td className="px-4 py-3">
-                        <Badge variant={log.status === 'enviado' ? 'default' : 'destructive'} className="rounded-md">
-                          {log.status}
-                        </Badge>
+                        <StatusBadge status={log.status} tom={statusVariant(log.status)} />
                       </td>
                       <td className="px-4 py-3 text-muted-foreground">{log.duracao_ms}ms</td>
                       <td className="px-4 py-3 text-right">
@@ -450,7 +448,7 @@ export function ESocialEventDetailsDialog({
                 <span className="text-overline text-muted-foreground">Status</span>
                 <StatusBadge
                   status={selectedEvento?.status || 'pendente'}
-                  variant={statusVariant(selectedEvento?.status || 'pendente')}
+                  tom={statusVariant(selectedEvento?.status || 'pendente')}
                 />
               </CardContent>
             </Card>

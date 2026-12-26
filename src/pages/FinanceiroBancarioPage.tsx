@@ -528,7 +528,7 @@ export default function FinanceiroBancarioPage() {
                               {formatCurrency(r.valor_total ?? 0)}
                             </TableCell>
                             <TableCell>
-                              <StatusBadge status={r.status ?? 'desconhecido'} variant="success" />
+                              <StatusBadge status={r.status ?? 'desconhecido'} />
                             </TableCell>
                           </TableRow>
                         ))
@@ -571,7 +571,7 @@ export default function FinanceiroBancarioPage() {
                               {formatCurrency(l.valor_total ?? 0)}
                             </TableCell>
                             <TableCell>
-                              <StatusBadge status={l.status ?? 'desconhecido'} variant="success" />
+                              <StatusBadge status={l.status ?? 'desconhecido'} />
                             </TableCell>
                           </TableRow>
                         ))

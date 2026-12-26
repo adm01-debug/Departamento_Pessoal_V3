@@ -297,7 +297,7 @@ export default function ContabilidadePage() {
                               {formatCurrency(l.valor ?? 0)}
                             </TableCell>
                             <TableCell>
-                              <StatusBadge status={l.status ?? 'desconhecido'} variant="success" />
+                              <StatusBadge status={l.status ?? 'desconhecido'} />
                             </TableCell>
                           </TableRow>
                         ))
