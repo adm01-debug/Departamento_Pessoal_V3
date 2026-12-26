@@ -305,14 +305,12 @@ const AdminRegimentoInternoPage = () => {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-start justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-primary" /> Regimento Interno de SST
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold flex items-center gap-2">
+          <ShieldCheck className="h-6 w-6 text-primary" /> Regimento Interno de SST
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256.
+        </p>
         <Dialog open={showNew} onOpenChange={setShowNew}>
           <DialogTrigger asChild>
             <Button className="gap-2">

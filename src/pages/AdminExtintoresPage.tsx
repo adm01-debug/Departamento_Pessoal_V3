@@ -324,13 +324,11 @@ export default function AdminExtintoresPage() {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Flame className="h-5 w-5 shrink-0 text-primary" />
-            Gestão de Extintores (NR-23)
-          </h1>
-          <p className="text-muted-foreground mt-1">Inventário, inspeções periódicas e vencimentos.</p>
-        </div>
+        <h1 className="text-3xl font-bold flex items-center gap-2">
+          <Flame className="h-5 w-5 shrink-0 text-primary" />
+          Gestão de Extintores (NR-23)
+        </h1>
+        <p className="text-muted-foreground mt-1">Inventário, inspeções periódicas e vencimentos.</p>
         <Dialog open={openNovo} onOpenChange={fecharDialogExtintor}>
           <DialogTrigger asChild>
             <Button>

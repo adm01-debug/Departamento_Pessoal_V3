@@ -253,15 +253,13 @@ export default function AdminCatPage() {
   return (
     <div className="p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <ShieldAlert className="h-5 w-7 text-destructive" />
-            CAT Eletrônica (S-2210)
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal.
-          </p>
-        </div>
+        <h1 className="text-3xl font-bold flex items-center gap-2">
+          <ShieldAlert className="h-5 w-7 text-destructive" />
+          CAT Eletrônica (S-2210)
+        </h1>
+        <p className="text-muted-foreground text-sm">
+          Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal.
+        </p>
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>
             <Button>
