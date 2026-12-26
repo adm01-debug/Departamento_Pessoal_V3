@@ -735,7 +735,11 @@ export default function WorkflowsPage() {
 
         <ConfirmDialog
           trigger={<span className="hidden" aria-hidden="true" />}
-          titulo={rejeitarAlvo ? `Rejeitar ${rejeitarAlvo.workflow?.nome || 'este processo'}?` : 'Rejeitar este processo?'}
+          titulo={
+            rejeitarAlvo
+              ? `Rejeitar ${nomeDoProcesso(rejeitarAlvo)}?`
+              : 'Rejeitar este processo?'
+          }
           descricao="A execução muda de situação assim que você confirmar."
           textoConfirmar="Rejeitar processo"
           textoCancelar="Voltar"
@@ -756,4 +760,10 @@ export default function WorkflowsPage() {
       </PageLayout>
     </>
   );
+}
+
+/** Nome do processo da execução — `workflow` vem como objeto livre do banco. */
+function nomeDoProcesso(execucao: LooseRow<'workflows_execucoes'>) {
+  const nome = (execucao.workflow as { nome?: string | null } | null | undefined)?.nome;
+  return nome?.trim() || 'este processo';
 }
