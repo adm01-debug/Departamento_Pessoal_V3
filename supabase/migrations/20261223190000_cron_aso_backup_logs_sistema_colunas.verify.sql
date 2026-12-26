@@ -104,3 +104,12 @@ SELECT CASE
   THEN 'FALHOU: cron de ASO/backup ausente ou inativo'
   ELSE 'ok'
 END;
+
+-- 5) A lista fechada de notificacoes aceita os dois avisos e nao perdeu os antigos.
+SELECT CASE WHEN count(*) = 1 THEN 'ok' ELSE 'FALHOU: chk_notificacoes_tipo sem os avisos de ASO/backup' END
+  FROM pg_constraint
+ WHERE conrelid = 'public.notificacoes'::regclass AND conname = 'chk_notificacoes_tipo'
+   AND pg_get_constraintdef(oid) LIKE '%aso_vencendo%'
+   AND pg_get_constraintdef(oid) LIKE '%backup_parado%'
+   AND pg_get_constraintdef(oid) LIKE '%ferias_pagamento_d5%'
+   AND pg_get_constraintdef(oid) LIKE '%sst_regimento_pendente%';
