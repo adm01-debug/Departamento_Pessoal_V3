@@ -39,12 +39,23 @@ export function useServerValidation<T extends FieldValues>() {
       status?: number;
     };
 
-    const errorCode = serverError?.error?.code;
+    // `EdgeFunctionInvokeError` (services/edgeFunctionsService.ts) já abriu o
+    // corpo do 422 e expõe `code`/`fields` na própria instância, não aninhados
+    // em `error`. Sem este ramo o erro caía no fallback e o formulário só via
+    // um toast genérico, mesmo com a edge function devolvendo os campos.
+    const planoCode =
+      typeof (raw as { code?: unknown })?.code === 'string' ? (raw as { code: string }).code : undefined;
+    const planoFields = Array.isArray((raw as { fields?: unknown })?.fields)
+      ? (raw as { fields: ValidationErrorField[] }).fields
+      : undefined;
+
+    const errorCode = serverError?.error?.code ?? planoCode;
+    const campos = serverError?.error?.fields ?? planoFields;
     const errorMessage = serverError?.error?.message || serverError?.message || 'Ocorreu um erro inesperado.';
 
     // 1. Validation Errors (422)
-    if (errorCode === 'VALIDATION_ERROR' && serverError.error?.fields && setError) {
-      serverError.error?.fields.forEach((err: ValidationErrorField) => {
+    if (errorCode === 'VALIDATION_ERROR' && campos && setError) {
+      campos.forEach((err: ValidationErrorField) => {
         setError(err.field as Path<T>, {
           type: 'server',
           message: err.message,
