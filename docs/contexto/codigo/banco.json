@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1630,
+ "migrations": 1638,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -265,6 +265,7 @@
   "anonimizar_dados_pessoais",
   "aplicar_medida_folha_ponto",
   "aprovar_despesa",
+  "arquivar_comissao_regra",
   "asos_auto_marcar_agendamento_realizado",
   "asos_validar_restricoes",
   "asos_validar_transicao_status",
@@ -317,8 +318,13 @@
   "colaborador_usa_relogio_por_id",
   "colaboradores_leitura",
   "colaboradores_publicar_evento",
+  "comissao_percentual_efetivo",
   "comissao_percentual_vigente",
   "comissao_pode_ajustar",
+  "comissao_por_colaborador",
+  "comissao_regras_listar",
+  "comissao_regras_protege",
+  "comissao_resolver",
   "consumir_pendencias_medida_no_holerite",
   "contrato_assinar_por_token",
   "contrato_consultar_por_token",
@@ -385,6 +391,7 @@
   "eh_feriado_fixo_br",
   "empresa_do_colaborador",
   "empresas_folha_automatica",
+  "encerrar_comissao_regra",
   "encrypt_contas_bancarias_fields",
   "encrypt_dados_bancarios",
   "encrypt_pii",
@@ -443,6 +450,7 @@
   "fn_candidatura_set_empresa",
   "fn_cleanup_old_logs",
   "fn_colab_cpf_hash",
+  "fn_colaborador_conclui_cadastro",
   "fn_colaborador_sync_cargo_texto",
   "fn_consignado_valida_margem",
   "fn_consolidar_batidas",
@@ -453,6 +461,7 @@
   "fn_fila_dlq_check",
   "fn_folha_itens_bloquear_pos_pagamento",
   "fn_folha_optimistic_lock",
+  "fn_importar_colaboradores_bitrix",
   "fn_link_gov_br_account",
   "fn_pensoes_set_empresa",
   "fn_ponto_rep_funcionario_cpf_last4",
@@ -669,6 +678,7 @@
   "run_lgpd_purge",
   "run_rls_tests",
   "salvar_comissao_percentual",
+  "salvar_comissao_regra",
   "salvar_whatsapp_config",
   "seal_enforce",
   "search_audit_unified",
@@ -1431,6 +1441,13 @@
    "funcao": "fn_colab_cpf_hash"
   },
   {
+   "nome": "trg_colaborador_conclui_cadastro",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "colaboradores",
+   "funcao": "fn_colaborador_conclui_cadastro"
+  },
+  {
    "nome": "trg_colaborador_sync_cargo_texto",
    "quando": "before",
    "evento": "insert or update of cargo_id",
@@ -1471,6 +1488,20 @@
    "evento": "update or delete",
    "tabela": "comissao_percentual_historico",
    "funcao": "audit_log_append_only"
+  },
+  {
+   "nome": "tr_comissao_regras_protege",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "comissao_regras",
+   "funcao": "comissao_regras_protege"
+  },
+  {
+   "nome": "tr_comissao_regras_protege_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "comissao_regras",
+   "funcao": "comissao_regras_protege"
   },
   {
    "nome": "trigger_comissoes_updated_at",
@@ -5708,6 +5739,30 @@
    "rls": true,
    "policies": [
     {
+     "nome": "ajustes_ponto_restrito_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ajustes_ponto_restrito_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ajustes_ponto_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ajustes_ponto_restrito_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "ajustes_ponto_tenant_all",
      "comando": "all",
      "para": "authenticated",
@@ -8642,6 +8697,30 @@
    "rls": true,
    "policies": [
     {
+     "nome": "banco_horas_restrito_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "banco_horas_restrito_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "banco_horas_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "banco_horas_restrito_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "banco_horas_tenant",
      "comando": "all",
      "para": "authenticated",
@@ -9097,6 +9176,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "batidas_ponto_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "batidas_ponto_tenant_select",
      "comando": "select",
@@ -14442,6 +14527,13 @@
      "default": null,
      "ref": null
     },
+    "cadastro_incompleto": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "cargo": {
      "tipo": "text",
      "nn": false,
@@ -14633,7 +14725,7 @@
     },
     "cpf": {
      "tipo": "char(11)",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -14717,7 +14809,7 @@
     },
     "data_admissao": {
      "tipo": "date",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -15151,7 +15243,7 @@
     },
     "nome_mae": {
      "tipo": "text",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -15707,6 +15799,11 @@
    ],
    "indices": [
     {
+     "nome": "colaboradores_empresa_bitrix_key",
+     "colunas": "empresa_id, bitrix_id",
+     "unico": true
+    },
+    {
      "nome": "colaboradores_empresa_cpf_key",
      "colunas": "empresa_id, cpf",
      "unico": true
@@ -16048,7 +16145,8 @@
      "cpf_encrypted",
      "rg_encrypted",
      "salario_encrypted",
-     "metadata"
+     "metadata",
+     "cadastro_incompleto"
     ],
     "so_no_types": []
    },
@@ -16089,6 +16187,7 @@
     "tr_auto_start_workflow_on_hiring",
     "tr_increment_version_colab",
     "trg_colab_cpf_hash",
+    "trg_colaborador_conclui_cadastro",
     "trg_colaborador_sync_cargo_texto",
     "trg_colaboradores_publicar_evento",
     "trigger_lgpd_limpeza_desligamento",
@@ -16476,6 +16575,188 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "comissao_regras": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivado_por_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cargo_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "cargos"
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "colaboradores"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_por_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "encerrada_por_regra_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "comissao_regras"
+    },
+    "encerrado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrado_por_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escopo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "percentual": {
+     "tipo": "numeric(6,3)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vigencia_fim": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vigencia_inicio": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "comissao_regras_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_comissao_regras_alvo",
+     "colunas": "empresa_id, COALESCE(colaborador_id, cargo_id",
+     "unico": false
+    },
+    {
+     "nome": "uq_comissao_regras_aberta",
+     "colunas": "empresa_id, COALESCE(colaborador_id, cargo_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "cargo_id->cargos",
+    "colaborador_id->colaboradores",
+    "empresa_id->empresas",
+    "encerrada_por_regra_id->comissao_regras"
+   ],
+   "criada_em": "20261225110000_comissao_regras_cargo_pessoa.sql",
+   "colunas_types": {
+    "arquivado_em": "string | null",
+    "arquivado_por_email": "string | null",
+    "cargo_id": "string | null",
+    "colaborador_id": "string | null",
+    "criado_em": "string",
+    "criado_por": "string | null",
+    "criado_por_email": "string | null",
+    "empresa_id": "string",
+    "encerrada_por_regra_id": "string | null",
+    "encerrado_em": "string | null",
+    "encerrado_por_email": "string | null",
+    "escopo": "string",
+    "id": "string",
+    "motivo": "string | null",
+    "percentual": "number",
+    "vigencia_fim": "string | null",
+    "vigencia_inicio": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "tr_comissao_regras_protege",
+    "tr_comissao_regras_protege_truncate"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "comissoes": {
    "colunas": {
@@ -33916,6 +34197,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "folhas_pagamento_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "folhas_pagamento_tenant",
      "comando": "all",
      "para": "authenticated",
@@ -35756,6 +36043,18 @@
      "tipo": "permissive"
     },
     {
+     "nome": "historico_calculos_folha_restrito_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "historico_calculos_folha_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "historico_calculos_rh",
      "comando": "all",
      "para": "authenticated",
@@ -36619,6 +36918,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "holerite_distribuicoes_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -38149,6 +38454,30 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "itens_folha_restrito_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "itens_folha_restrito_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "itens_folha_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "itens_folha_restrito_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -43837,6 +44166,24 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "parametros_comissao_sem_delete_direto",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "parametros_comissao_sem_insert_direto",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "parametros_comissao_sem_update_direto",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "parametros_sistema_read",
      "comando": "select",
@@ -52387,6 +52734,30 @@
      "tipo": "permissive"
     },
     {
+     "nome": "provisoes_mensais_restrito_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "provisoes_mensais_restrito_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "provisoes_mensais_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "provisoes_mensais_restrito_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "provisoes_mensais_tenant_select",
      "comando": "select",
      "para": "authenticated",
@@ -54544,6 +54915,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "registros_ponto_restrito_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "registros_ponto_tenant",
      "comando": "all",

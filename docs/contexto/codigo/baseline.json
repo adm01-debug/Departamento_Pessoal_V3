@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "510839b8e49c5f744389abb4d77143709d4f074c",
+  "commit": "0315f3b8afa4928a1bd74c1d615caf5f0051ac0a",
   "branch": "main",
-  "data_commit": "2026-12-26T06:44:49Z",
+  "data_commit": "2026-12-26T13:51:42Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0315f3b",
+    "data": "2026-12-26",
+    "assunto": "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)"
+   },
    {
     "sha": "510839b",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "308941b",
     "data": "2026-12-23",
     "assunto": "fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)"
-   },
-   {
-    "sha": "0994298",
-    "data": "2026-12-24",
-    "assunto": "chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)"
    }
   ],
-  "arquivos_mudados_7d": 954,
+  "arquivos_mudados_7d": 966,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 60
+    "mudancas": 61
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -238,7 +238,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 8
    },
    {
@@ -246,15 +246,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/FolhaPagamentoPage.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 7
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5539,
+  "arquivos_total": 5551,
   "arquivos_codigo": 3098,
-  "linhas_codigo": 595694,
+  "linhas_codigo": 595802,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 767,
   "hooks": 157,
   "edge_functions": 79,
-  "tabelas": 456,
-  "migrations": 1630,
+  "tabelas": 457,
+  "migrations": 1638,
   "cron_jobs": 45,
   "testes": 1220,
   "workflows": 23,
@@ -1348,7 +1348,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28328
+   "linhas": 28417
   },
   "src/lib": {
    "arquivos": 51,
@@ -1372,7 +1372,7 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10704
+   "linhas": 10723
   },
   "src/services": {
    "arquivos": 250,
@@ -1438,11 +1438,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26830
+   "linhas": 26919
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4492
+   "linhas": 4511
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

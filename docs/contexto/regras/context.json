@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "510839b8e49c5f744389abb4d77143709d4f074c",
+  "sha": "0315f3b8afa4928a1bd74c1d615caf5f0051ac0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 07:12 UTC",
-  "files_total": 5557,
-  "code_files": 4810,
-  "code_lines": 711530
+  "generated_at": "2026-12-26 14:07 UTC",
+  "files_total": 5569,
+  "code_files": 4820,
+  "code_lines": 712536
  },
  "version": "1.3.2",
- "facts_hash": "2c0490b268f74c12",
+ "facts_hash": "fd4543a1f6e9a42f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -412,7 +412,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1714,
+   ".sql": 1724,
    ".ts": 1441,
    ".tsx": 1333,
    ".mjs": 289,
@@ -43253,6 +43253,136 @@
     "comment": "",
     "origin": "migration"
    },
+   "comissao_regras": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "UUID NOT NULL REFERENCES public.empresas(id)",
+      "fk": "empresas.id",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "escopo",
+      "type": "TEXT NOT NULL CHECK (escopo IN ('cargo', 'colaborador'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "cargo_id",
+      "type": "UUID REFERENCES public.cargos(id)",
+      "fk": "cargos.id",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "colaborador_id",
+      "type": "UUID REFERENCES public.colaboradores(id)",
+      "fk": "colaboradores.id",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "percentual",
+      "type": "NUMERIC(6,3) NOT NULL CHECK (percentual >= 0 AND percentual <= 100)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "vigencia_inicio",
+      "type": "DATE NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "vigencia_fim",
+      "type": "DATE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "TEXT CHECK (char_length(motivo) <= 500)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "criado_por",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "criado_por_email",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "encerrado_por_email",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "encerrado_em",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "encerrada_por_regra_id",
+      "type": "UUID REFERENCES public.comissao_regras(id) DEFERRABLE INITIALLY DEFERRED",
+      "fk": "comissao_regras.id",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "arquivado_por_email",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT comissao_regras_alvo_chk CHECK ( (escopo = 'cargo' AND cargo_id IS NOT NULL AND colaborador_id IS NULL) OR (escopo = 'colaborador' AND colaborador_id IS NOT NULL AND cargo_id IS NULL) )",
+     "CONSTRAINT comissao_regras_vigencia_chk CHECK (vigencia_fim IS NULL OR vigencia_fim >= vigencia_inicio)"
+    ],
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -54876,6 +55006,266 @@
     "src": "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql"
    },
    {
+    "name": "parametros_comissao_sem_insert_direto",
+    "table": "parametros_sistema",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "nome NOT LIKE 'comissao.%'",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "parametros_comissao_sem_update_direto",
+    "table": "parametros_sistema",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "nome NOT LIKE 'comissao.%'",
+    "check": "nome NOT LIKE 'comissao.%'",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "parametros_comissao_sem_delete_direto",
+    "table": "parametros_sistema",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "nome NOT LIKE 'comissao.%'",
+    "check": "",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "comissao_regras_select",
+    "table": "comissao_regras",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.comissao_pode_ajustar(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "folhas_pagamento_restrito_select",
+    "table": "folhas_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid()) OR public.folha_do_colaborador(id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_select",
+    "table": "itens_folha",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_insert",
+    "table": "itens_folha",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_update",
+    "table": "itens_folha",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "check": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_delete",
+    "table": "itens_folha",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "holerite_distribuicoes_restrito_select",
+    "table": "holerite_distribuicoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = holerite_distribuicoes.folha_id)) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "historico_calculos_folha_restrito_select",
+    "table": "historico_calculos_folha",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "historico_calculos_folha_restrito_insert",
+    "table": "historico_calculos_folha",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_select",
+    "table": "provisoes_mensais",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_insert",
+    "table": "provisoes_mensais",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_update",
+    "table": "provisoes_mensais",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_delete",
+    "table": "provisoes_mensais",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "registros_ponto_restrito_select",
+    "table": "registros_ponto",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = registros_ponto.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = registros_ponto.col …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "batidas_ponto_restrito_select",
+    "table": "batidas_ponto",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_select",
+    "table": "ajustes_ponto",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.sou_o_colaborador(colab …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_insert",
+    "table": "ajustes_ponto",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.sou_o_colaborador(colab …",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_update",
+    "table": "ajustes_ponto",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id))",
+    "check": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id))",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_delete",
+    "table": "ajustes_ponto",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id))",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_select",
+    "table": "banco_horas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_insert",
+    "table": "banco_horas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_update",
+    "table": "banco_horas",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "check": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_delete",
+    "table": "banco_horas",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -59022,6 +59412,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql"
+   },
+   {
+    "name": "tr_comissao_regras_protege",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "comissao_regras",
+    "function": "comissao_regras_protege",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "tr_comissao_regras_protege_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "comissao_regras",
+    "function": "comissao_regras_protege",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "trg_colaborador_conclui_cadastro",
+    "when": "BEFORE UPDATE",
+    "table": "colaboradores",
+    "function": "fn_colaborador_conclui_cadastro",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -70184,7 +70601,7 @@
     "args": "c public.colaboradores",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH cargo AS ( SELECT g.id, g.nome, g.cbo, g.nivel_hierarquico FROM public.cargos g WHERE g.id = c.cargo_id OR (c.cargo_id IS NULL AND (g.empresa_id = c.empresa_id OR g.empresa_id IS NULL) AND lower(btrim(g.nome)) = lower(btrim(c.cargo))) ORDER BY (g.id = c.cargo_id) DESC, (g.empresa_id IS NOT NULL) DESC, g.ativo DESC NULLS LAST, g.created_at, g.id LIMIT 1 ), depto AS ( SELECT d.id, d.nome, d.responsavel_id FROM public.departamentos d WHERE d.empresa_id = c.empresa_id AND lower(btrim(d.nome)) = lower(btrim(c.departamento)) ORDER BY d.ativo DESC NULLS LAST, d.created_at, d.id LIMIT 1 ) SELECT jsonb_build_object( 'colaborador_id', c.id, 'empresa_id', c.empresa_id, 'matricula', c.matricula, 'n …",
@@ -70546,10 +70963,10 @@
     "args": "_empresa_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT _empresa_id IS NOT NULL AND ( public.is_admin(auth.uid()) OR EXISTS ( SELECT 1 FROM public.comissao_percentual_autorizados a WHERE a.empresa_id = _empresa_id AND a.user_id = auth.uid() AND a.revogado_em IS NULL ) );",
+    "body": "SELECT _empresa_id IS NOT NULL AND ( public.is_admin(auth.uid()) OR public.pode_gerir_rh(_empresa_id) OR EXISTS ( SELECT 1 FROM public.comissao_percentual_autorizados a WHERE a.empresa_id = _empresa_id AND a.user_id = auth.uid() AND a.revogado_em IS NULL ) );",
     "raises": [],
     "tables": [
      "comissao_percentual_autorizados"
@@ -71017,6 +71434,182 @@
      "evento_destinos",
      "outbox",
      "outbox_entregas",
+     "v_id"
+    ]
+   },
+   "comissao_regras_protege": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RAISE EXCEPTION 'regras de comissao nao se apagam: encerre ou arquive'; END IF; IF (NEW.id, NEW.empresa_id, NEW.escopo, NEW.cargo_id, NEW.colaborador_id, NEW.percentual, NEW.vigencia_inicio, NEW.motivo, NEW.criado_por, NEW.criado_por_email, NEW.criado_em) IS DISTINCT FROM (OLD.id, OLD.empresa_id, OLD.escopo, OLD.cargo_id, OLD.colaborador_id, OLD.percentual, OLD.vigencia_inicio, OLD.motivo, OLD.criado_por, OLD.criado_por_email, OLD.criado_em) THEN RAISE EXCEPTION 'regra de comissao e imutavel: crie uma nova'; END IF; IF OLD.arquivado_em IS NOT NULL THEN RAISE EXCEPTION 'regra arquivada nao muda'; END IF; IF OLD.vigencia_fim IS NOT NULL AND NEW.vigencia_fim IS D …",
+    "raises": [
+     "regras de comissao nao se apagam: encerre ou arquive",
+     "regra de comissao e imutavel: crie uma nova",
+     "regra arquivada nao muda",
+     "vigencia encerrada nao muda"
+    ],
+    "tables": [
+     "OLD",
+     "comissao_regras"
+    ]
+   },
+   "salvar_comissao_regra": {
+    "args": "_empresa_id uuid, _escopo text, _alvo_id uuid, _percentual numeric, _inicio date, _motivo text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid := gen_random_uuid(); v_email text; BEGIN IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ajustar comissao' USING ERRCODE = '42501'; END IF; IF _percentual IS NULL OR _percentual < 0 OR _percentual > 100 THEN RAISE EXCEPTION 'percentual deve estar entre 0 e 100' USING ERRCODE = '22023'; END IF; IF _inicio IS NULL OR _alvo_id IS NULL THEN RAISE EXCEPTION 'alvo e inicio da vigencia sao obrigatorios' USING ERRCODE = '22023'; END IF; IF NOT coalesce(CASE _escopo WHEN 'cargo' THEN EXISTS (SELECT 1 FROM public.cargos c WHERE c.id = _alvo_id AND c.empresa_id = _empresa_id) WHEN 'colaborador' THEN EXISTS (SELECT 1 FROM publ …",
+    "raises": [
+     "sem permissao para ajustar comissao",
+     "percentual deve estar entre 0 e 100",
+     "alvo e inicio da vigencia sao obrigatorios",
+     "cargo ou colaborador nao encontrado nesta empresa",
+     "ja existe regra para este periodo: escolha um inicio posterior ou cancele a regra"
+    ],
+    "tables": [
+     "auth",
+     "cargos",
+     "colaboradores",
+     "comissao_regras",
+     "v_email"
+    ]
+   },
+   "encerrar_comissao_regra": {
+    "args": "_regra_id uuid, _fim date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r public.comissao_regras%ROWTYPE; BEGIN SELECT * INTO r FROM public.comissao_regras WHERE id = _regra_id FOR UPDATE; IF NOT coalesce(public.comissao_pode_ajustar(r.empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ajustar comissao' USING ERRCODE = '42501'; END IF; IF r.arquivado_em IS NOT NULL OR r.vigencia_fim IS NOT NULL THEN RAISE EXCEPTION 'regra ja encerrada ou cancelada' USING ERRCODE = '22023'; END IF; IF _fim IS NULL OR _fim < r.vigencia_inicio THEN RAISE EXCEPTION 'o fim nao pode ser anterior ao inicio da regra' USING ERRCODE = '22023'; END IF; UPDATE public.comissao_regras SET vigencia_fim = _fim, encerrado_em = now(), encerrado_por_email = (SELECT u.email FROM a …",
+    "raises": [
+     "sem permissao para ajustar comissao",
+     "regra ja encerrada ou cancelada",
+     "o fim nao pode ser anterior ao inicio da regra"
+    ],
+    "tables": [
+     "auth",
+     "comissao_regras",
+     "r"
+    ]
+   },
+   "arquivar_comissao_regra": {
+    "args": "_regra_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r public.comissao_regras%ROWTYPE; BEGIN SELECT * INTO r FROM public.comissao_regras WHERE id = _regra_id FOR UPDATE; IF NOT coalesce(public.comissao_pode_ajustar(r.empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ajustar comissao' USING ERRCODE = '42501'; END IF; IF r.arquivado_em IS NOT NULL THEN RAISE EXCEPTION 'regra ja cancelada' USING ERRCODE = '22023'; END IF; IF r.vigencia_inicio < (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN RAISE EXCEPTION 'regra que ja valeu nao pode ser cancelada: encerre' USING ERRCODE = '22023'; END IF; IF EXISTS ( SELECT 1 FROM public.comissao_regras s WHERE s.empresa_id = r.empresa_id AND COALESCE(s.colaborador_id, s.cargo_id) = COAL …",
+    "raises": [
+     "sem permissao para ajustar comissao",
+     "regra ja cancelada",
+     "regra que ja valeu nao pode ser cancelada: encerre",
+     "cancele antes a regra mais nova"
+    ],
+    "tables": [
+     "auth",
+     "comissao_regras",
+     "r"
+    ]
+   },
+   "comissao_resolver": {
+    "args": "_empresa_id uuid, _colaborador_id uuid, _data date",
+    "returns": "TABLE (percentual numeric, origem text, regra_id uuid, vigencia_inicio date)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH colab AS ( SELECT c.id, c.cargo_id, c.cargo FROM public.colaboradores c WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id ), vigentes AS ( SELECT r.* FROM public.comissao_regras r WHERE r.empresa_id = _empresa_id AND r.arquivado_em IS NULL AND r.vigencia_inicio <= _data AND (r.vigencia_fim IS NULL OR r.vigencia_fim >= _data) ), candidatas AS ( SELECT 1 AS ordem, v.percentual, 'pessoa'::text AS origem, v.id, v.vigencia_inicio FROM vigentes v JOIN colab ON v.colaborador_id = colab.id UNION ALL SELECT 2, v.percentual, 'cargo', v.id, v.vigencia_inicio FROM colab JOIN public.cargos k ON k.empresa_id = _empresa_id AND (k.id = colab.cargo_id OR (colab.cargo_id IS NULL AND lower(btrim …",
+    "raises": [],
+    "tables": [
+     "candidatas",
+     "cargos",
+     "colab",
+     "colaboradores",
+     "comissao_percentual_historico",
+     "comissao_regras",
+     "parametros_sistema",
+     "vigentes"
+    ]
+   },
+   "comissao_percentual_efetivo": {
+    "args": "_empresa_id uuid, _colaborador_id uuid, _data date DEFAULT NULL",
+    "returns": "TABLE (percentual numeric, origem text, regra_id uuid, vigencia_inicio date)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id AND c.user_id = auth.uid()) THEN RAISE EXCEPTION 'sem permissao para ler esta comissao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT * FROM public.comissao_resolver( _empresa_id, _colaborador_id, coalesce(_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date)); END;",
+    "raises": [
+     "sem permissao para ler esta comissao"
+    ],
+    "tables": [
+     "colaboradores",
+     "comissao_resolver"
+    ]
+   },
+   "comissao_por_colaborador": {
+    "args": "_empresa_id uuid",
+    "returns": "TABLE (colaborador_id uuid, nome text, cargo text, percentual numeric, origem text, vigencia_inicio date)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ler a comissao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT c.id, c.nome_completo::text, c.cargo::text, e.percentual, e.origem, e.vigencia_inicio FROM public.colaboradores c CROSS JOIN LATERAL public.comissao_resolver( _empresa_id, c.id, (now() AT TIME ZONE 'America/Sao_Paulo')::date) e WHERE c.empresa_id = _empresa_id AND c.status <> 'desligado' ORDER BY c.nome_completo; END;",
+    "raises": [
+     "sem permissao para ler a comissao"
+    ],
+    "tables": [
+     "LATERAL",
+     "colaboradores"
+    ]
+   },
+   "comissao_regras_listar": {
+    "args": "_empresa_id uuid",
+    "returns": "TABLE (\n  id uuid, escopo text, alvo_id uuid, alvo_nome text, percentual numeric,\n  vigencia_inicio date, vigencia_fim date, situacao text, motivo text,\n  criado_por_email text, criado_em timestamptz, encerrado_por_email text, arquivado_por_email text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ler a comissao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT r.id, r.escopo, COALESCE(r.colaborador_id, r.cargo_id), COALESCE(c.nome_completo, k.nome)::text, r.percentual, r.vigencia_inicio, r.vigencia_fim, CASE WHEN r.arquivado_em IS NOT NULL THEN 'cancelada' WHEN r.vigencia_inicio > h.hoje THEN 'futura' WHEN r.vigencia_fim < h.hoje THEN 'encerrada' ELSE 'vigente' END, r.motivo, r.criado_por_email, r.criado_em, r.encerrado_por_email, r.arquivado_por_email FROM public.comissao_regras r LEFT JOIN public.colaboradores c ON c.id = r.colaborador_id LEFT JOIN public.cargos k ON …",
+    "raises": [
+     "sem permissao para ler a comissao"
+    ],
+    "tables": [
+     "cargos",
+     "colaboradores",
+     "comissao_regras"
+    ]
+   },
+   "fn_colaborador_conclui_cadastro": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.cadastro_incompleto AND NEW.cpf IS NOT NULL AND NEW.nome_mae IS NOT NULL AND NEW.data_admissao IS NOT NULL AND NEW.salario_base > 0 THEN NEW.cadastro_incompleto := false; END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": []
+   },
+   "fn_importar_colaboradores_bitrix": {
+    "args": "p_empresa uuid, p_linhas jsonb, p_arquivar uuid[] DEFAULT '{}'",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE r record; v_email text; v_id uuid; v_novos int := 0; v_atualizados int := 0; v_ignorados int := 0; v_arquivados int := 0; BEGIN UPDATE public.colaboradores SET status = 'desligado', metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('arquivado', 'registro de exemplo') WHERE id = ANY (p_arquivar) AND bitrix_id IS NULL AND NOT COALESCE(metadata, '{}'::jsonb) ? 'arquivado'; GET DIAGNOSTICS v_arquivados = ROW_COUNT; FOR r IN SELECT * FROM jsonb_to_recordset(p_linhas) AS x( bitrix_id text, nome text, ativo boolean, email text, celular text, telefone text, cargo text, departamento text, data_admissao date, data_nascimento date) LOOP IF NULLIF(btrim(r.bitrix_id), '') IS NULL O …",
+    "raises": [],
+    "tables": [
+     "colaboradores",
+     "jsonb_to_recordset",
      "v_id"
     ]
    },
@@ -79499,6 +80092,30 @@
     "src": "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql"
    },
    {
+    "name": "uq_comissao_regras_aberta",
+    "table": "comissao_regras",
+    "columns": "empresa_id, COALESCE(colaborador_id, cargo_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "idx_comissao_regras_alvo",
+    "table": "comissao_regras",
+    "columns": "empresa_id, COALESCE(colaborador_id, cargo_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "colaboradores_empresa_bitrix_key",
+    "table": "colaboradores",
+    "columns": "empresa_id, bitrix_id",
+    "unique": true,
+    "where": "WHERE bitrix_id IS NOT NULL",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -82188,6 +82805,14 @@
    "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.verify.sql",
+   "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+   "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
+   "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
+   "supabase/migrations/20261225120000_folha_ponto_restritos_rh.verify.sql",
+   "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+   "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
+   "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -82698,6 +83323,7 @@
    "comissao_percentual_autorizados": "forced",
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
+   "comissao_regras": "forced",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -97538,6 +98164,150 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "comissao_regras",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "comissao_regras",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_regras_protege",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_resolver",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "salvar_comissao_regra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "encerrar_comissao_regra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_comissao_regra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_percentual_efetivo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_por_colaborador",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_regras_listar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "salvar_comissao_regra",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "encerrar_comissao_regra",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_comissao_regra",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_percentual_efetivo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_por_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_regras_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_importar_colaboradores_bitrix",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_importar_colaboradores_bitrix",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -100863,6 +101633,101 @@
     "function": "qa154_encerrar_empresa",
     "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
     "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "regras de comissao nao se apagam: encerre ou arquive",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "regra de comissao e imutavel: crie uma nova",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "regra arquivada nao muda",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "vigencia encerrada nao muda",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "sem permissao para ajustar comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "percentual deve estar entre 0 e 100",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "alvo e inicio da vigencia sao obrigatorios",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "cargo ou colaborador nao encontrado nesta empresa",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "ja existe regra para este periodo: escolha um inicio posterior ou cancele a regra",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "encerrar_comissao_regra",
+    "msg": "sem permissao para ajustar comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "encerrar_comissao_regra",
+    "msg": "regra ja encerrada ou cancelada",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "encerrar_comissao_regra",
+    "msg": "o fim nao pode ser anterior ao inicio da regra",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "sem permissao para ajustar comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "regra ja cancelada",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "regra que ja valeu nao pode ser cancelada: encerre",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "cancele antes a regra mais nova",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_percentual_efetivo",
+    "msg": "sem permissao para ler esta comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_por_colaborador",
+    "msg": "sem permissao para ler a comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_listar",
+    "msg": "sem permissao para ler a comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
    },
    {
     "function": "acesso_pode",
@@ -119097,8 +119962,8 @@
   },
   {
    "module": "scripts",
-   "files": 335,
-   "lines": 58784,
+   "files": 337,
+   "lines": 58925,
    "tables": [
     "a",
     "anexos",
@@ -120544,7 +121409,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10704,
+   "lines": 10723,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -121628,8 +122493,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1630,
-   "lines": 123709,
+   "files": 1638,
+   "lines": 124555,
    "tables": [
     "colaboradores",
     "documentos",
@@ -130247,6 +131112,7 @@
    "colaboradores_historico",
    "colaboradores_pin",
    "colaboradores_pin_origem",
+   "comissao_regras",
    "comissoes",
    "competencias_matriz",
    "condicoes_ingresso",
@@ -146939,6 +147805,10 @@
    {
     "file": "supabase/migrations/20261219120000_colaboradores_check_valores.sql",
     "text": "salario_base >= 0        (schema: .min(0, 'Salario deve ser positivo'))"
+   },
+   {
+    "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
+    "text": ") = 3 THEN 'ok' ELSE 'FALHOU: policies restritivas de comissao.* = ' || count(*)::text END"
    },
    {
     "file": "supabase/rollback/20261015090000_ninebox_finalizacao_e_potencial.rollback-seguranca.sql",
@@ -171263,6 +172133,66 @@
     "table": "contratos_produzidos",
     "column": "criado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "escopo",
+    "rule": "obrigatório; CHECK escopo IN ('cargo', 'colaborador')"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "cargo_id",
+    "rule": "FK → cargos.id"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "colaborador_id",
+    "rule": "FK → colaboradores.id"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "percentual",
+    "rule": "obrigatório; CHECK percentual >= 0 AND percentual <= 100"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "vigencia_inicio",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "motivo",
+    "rule": "CHECK char_length(motivo) <= 500"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "encerrada_por_regra_id",
+    "rule": "FK → comissao_regras.id"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT comissao_regras_alvo_chk CHECK ( (escopo = 'cargo' AND cargo_id IS NOT NULL AND colaborador_id IS NULL) OR (escopo = 'colaborador' AND colaborador_id IS NOT NULL AND cargo_id IS NULL) )"
+   },
+   {
+    "table": "comissao_regras",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT comissao_regras_vigencia_chk CHECK (vigencia_fim IS NULL OR vigencia_fim >= vigencia_inicio)"
    },
    {
     "table": "chave_mestra_registro",
@@ -260465,6 +261395,266 @@
     "src": "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql"
    },
    {
+    "name": "parametros_comissao_sem_insert_direto",
+    "table": "parametros_sistema",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "nome NOT LIKE 'comissao.%'",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "parametros_comissao_sem_update_direto",
+    "table": "parametros_sistema",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "nome NOT LIKE 'comissao.%'",
+    "check": "nome NOT LIKE 'comissao.%'",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "parametros_comissao_sem_delete_direto",
+    "table": "parametros_sistema",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "nome NOT LIKE 'comissao.%'",
+    "check": "",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "comissao_regras_select",
+    "table": "comissao_regras",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.comissao_pode_ajustar(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "folhas_pagamento_restrito_select",
+    "table": "folhas_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid()) OR public.folha_do_colaborador(id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_select",
+    "table": "itens_folha",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_insert",
+    "table": "itens_folha",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_update",
+    "table": "itens_folha",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "check": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "itens_folha_restrito_delete",
+    "table": "itens_folha",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "holerite_distribuicoes_restrito_select",
+    "table": "holerite_distribuicoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = holerite_distribuicoes.folha_id)) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "historico_calculos_folha_restrito_select",
+    "table": "historico_calculos_folha",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "historico_calculos_folha_restrito_insert",
+    "table": "historico_calculos_folha",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_select",
+    "table": "provisoes_mensais",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_insert",
+    "table": "provisoes_mensais",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_update",
+    "table": "provisoes_mensais",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "provisoes_mensais_restrito_delete",
+    "table": "provisoes_mensais",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "registros_ponto_restrito_select",
+    "table": "registros_ponto",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = registros_ponto.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = registros_ponto.col …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "batidas_ponto_restrito_select",
+    "table": "batidas_ponto",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_select",
+    "table": "ajustes_ponto",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.sou_o_colaborador(colab …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_insert",
+    "table": "ajustes_ponto",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.sou_o_colaborador(colab …",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_update",
+    "table": "ajustes_ponto",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id))",
+    "check": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id))",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "ajustes_ponto_restrito_delete",
+    "table": "ajustes_ponto",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id))",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_select",
+    "table": "banco_horas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_insert",
+    "table": "banco_horas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_update",
+    "table": "banco_horas",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "check": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "banco_horas_restrito_delete",
+    "table": "banco_horas",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
+    "check": "",
+    "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -264611,6 +265801,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql"
+   },
+   {
+    "name": "tr_comissao_regras_protege",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "comissao_regras",
+    "function": "comissao_regras_protege",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "tr_comissao_regras_protege_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "comissao_regras",
+    "function": "comissao_regras_protege",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "name": "trg_colaborador_conclui_cadastro",
+    "when": "BEFORE UPDATE",
+    "table": "colaboradores",
+    "function": "fn_colaborador_conclui_cadastro",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -275773,7 +276990,7 @@
     "args": "c public.colaboradores",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
     "security_definer": false,
     "search_path": true,
     "body": "WITH cargo AS ( SELECT g.id, g.nome, g.cbo, g.nivel_hierarquico FROM public.cargos g WHERE g.id = c.cargo_id OR (c.cargo_id IS NULL AND (g.empresa_id = c.empresa_id OR g.empresa_id IS NULL) AND lower(btrim(g.nome)) = lower(btrim(c.cargo))) ORDER BY (g.id = c.cargo_id) DESC, (g.empresa_id IS NOT NULL) DESC, g.ativo DESC NULLS LAST, g.created_at, g.id LIMIT 1 ), depto AS ( SELECT d.id, d.nome, d.responsavel_id FROM public.departamentos d WHERE d.empresa_id = c.empresa_id AND lower(btrim(d.nome)) = lower(btrim(c.departamento)) ORDER BY d.ativo DESC NULLS LAST, d.created_at, d.id LIMIT 1 ) SELECT jsonb_build_object( 'colaborador_id', c.id, 'empresa_id', c.empresa_id, 'matricula', c.matricula, 'n …",
@@ -276135,10 +277352,10 @@
     "args": "_empresa_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT _empresa_id IS NOT NULL AND ( public.is_admin(auth.uid()) OR EXISTS ( SELECT 1 FROM public.comissao_percentual_autorizados a WHERE a.empresa_id = _empresa_id AND a.user_id = auth.uid() AND a.revogado_em IS NULL ) );",
+    "body": "SELECT _empresa_id IS NOT NULL AND ( public.is_admin(auth.uid()) OR public.pode_gerir_rh(_empresa_id) OR EXISTS ( SELECT 1 FROM public.comissao_percentual_autorizados a WHERE a.empresa_id = _empresa_id AND a.user_id = auth.uid() AND a.revogado_em IS NULL ) );",
     "raises": [],
     "tables": [
      "comissao_percentual_autorizados"
@@ -276606,6 +277823,182 @@
      "evento_destinos",
      "outbox",
      "outbox_entregas",
+     "v_id"
+    ]
+   },
+   "comissao_regras_protege": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RAISE EXCEPTION 'regras de comissao nao se apagam: encerre ou arquive'; END IF; IF (NEW.id, NEW.empresa_id, NEW.escopo, NEW.cargo_id, NEW.colaborador_id, NEW.percentual, NEW.vigencia_inicio, NEW.motivo, NEW.criado_por, NEW.criado_por_email, NEW.criado_em) IS DISTINCT FROM (OLD.id, OLD.empresa_id, OLD.escopo, OLD.cargo_id, OLD.colaborador_id, OLD.percentual, OLD.vigencia_inicio, OLD.motivo, OLD.criado_por, OLD.criado_por_email, OLD.criado_em) THEN RAISE EXCEPTION 'regra de comissao e imutavel: crie uma nova'; END IF; IF OLD.arquivado_em IS NOT NULL THEN RAISE EXCEPTION 'regra arquivada nao muda'; END IF; IF OLD.vigencia_fim IS NOT NULL AND NEW.vigencia_fim IS D …",
+    "raises": [
+     "regras de comissao nao se apagam: encerre ou arquive",
+     "regra de comissao e imutavel: crie uma nova",
+     "regra arquivada nao muda",
+     "vigencia encerrada nao muda"
+    ],
+    "tables": [
+     "OLD",
+     "comissao_regras"
+    ]
+   },
+   "salvar_comissao_regra": {
+    "args": "_empresa_id uuid, _escopo text, _alvo_id uuid, _percentual numeric, _inicio date, _motivo text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid := gen_random_uuid(); v_email text; BEGIN IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ajustar comissao' USING ERRCODE = '42501'; END IF; IF _percentual IS NULL OR _percentual < 0 OR _percentual > 100 THEN RAISE EXCEPTION 'percentual deve estar entre 0 e 100' USING ERRCODE = '22023'; END IF; IF _inicio IS NULL OR _alvo_id IS NULL THEN RAISE EXCEPTION 'alvo e inicio da vigencia sao obrigatorios' USING ERRCODE = '22023'; END IF; IF NOT coalesce(CASE _escopo WHEN 'cargo' THEN EXISTS (SELECT 1 FROM public.cargos c WHERE c.id = _alvo_id AND c.empresa_id = _empresa_id) WHEN 'colaborador' THEN EXISTS (SELECT 1 FROM publ …",
+    "raises": [
+     "sem permissao para ajustar comissao",
+     "percentual deve estar entre 0 e 100",
+     "alvo e inicio da vigencia sao obrigatorios",
+     "cargo ou colaborador nao encontrado nesta empresa",
+     "ja existe regra para este periodo: escolha um inicio posterior ou cancele a regra"
+    ],
+    "tables": [
+     "auth",
+     "cargos",
+     "colaboradores",
+     "comissao_regras",
+     "v_email"
+    ]
+   },
+   "encerrar_comissao_regra": {
+    "args": "_regra_id uuid, _fim date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r public.comissao_regras%ROWTYPE; BEGIN SELECT * INTO r FROM public.comissao_regras WHERE id = _regra_id FOR UPDATE; IF NOT coalesce(public.comissao_pode_ajustar(r.empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ajustar comissao' USING ERRCODE = '42501'; END IF; IF r.arquivado_em IS NOT NULL OR r.vigencia_fim IS NOT NULL THEN RAISE EXCEPTION 'regra ja encerrada ou cancelada' USING ERRCODE = '22023'; END IF; IF _fim IS NULL OR _fim < r.vigencia_inicio THEN RAISE EXCEPTION 'o fim nao pode ser anterior ao inicio da regra' USING ERRCODE = '22023'; END IF; UPDATE public.comissao_regras SET vigencia_fim = _fim, encerrado_em = now(), encerrado_por_email = (SELECT u.email FROM a …",
+    "raises": [
+     "sem permissao para ajustar comissao",
+     "regra ja encerrada ou cancelada",
+     "o fim nao pode ser anterior ao inicio da regra"
+    ],
+    "tables": [
+     "auth",
+     "comissao_regras",
+     "r"
+    ]
+   },
+   "arquivar_comissao_regra": {
+    "args": "_regra_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r public.comissao_regras%ROWTYPE; BEGIN SELECT * INTO r FROM public.comissao_regras WHERE id = _regra_id FOR UPDATE; IF NOT coalesce(public.comissao_pode_ajustar(r.empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ajustar comissao' USING ERRCODE = '42501'; END IF; IF r.arquivado_em IS NOT NULL THEN RAISE EXCEPTION 'regra ja cancelada' USING ERRCODE = '22023'; END IF; IF r.vigencia_inicio < (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN RAISE EXCEPTION 'regra que ja valeu nao pode ser cancelada: encerre' USING ERRCODE = '22023'; END IF; IF EXISTS ( SELECT 1 FROM public.comissao_regras s WHERE s.empresa_id = r.empresa_id AND COALESCE(s.colaborador_id, s.cargo_id) = COAL …",
+    "raises": [
+     "sem permissao para ajustar comissao",
+     "regra ja cancelada",
+     "regra que ja valeu nao pode ser cancelada: encerre",
+     "cancele antes a regra mais nova"
+    ],
+    "tables": [
+     "auth",
+     "comissao_regras",
+     "r"
+    ]
+   },
+   "comissao_resolver": {
+    "args": "_empresa_id uuid, _colaborador_id uuid, _data date",
+    "returns": "TABLE (percentual numeric, origem text, regra_id uuid, vigencia_inicio date)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH colab AS ( SELECT c.id, c.cargo_id, c.cargo FROM public.colaboradores c WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id ), vigentes AS ( SELECT r.* FROM public.comissao_regras r WHERE r.empresa_id = _empresa_id AND r.arquivado_em IS NULL AND r.vigencia_inicio <= _data AND (r.vigencia_fim IS NULL OR r.vigencia_fim >= _data) ), candidatas AS ( SELECT 1 AS ordem, v.percentual, 'pessoa'::text AS origem, v.id, v.vigencia_inicio FROM vigentes v JOIN colab ON v.colaborador_id = colab.id UNION ALL SELECT 2, v.percentual, 'cargo', v.id, v.vigencia_inicio FROM colab JOIN public.cargos k ON k.empresa_id = _empresa_id AND (k.id = colab.cargo_id OR (colab.cargo_id IS NULL AND lower(btrim …",
+    "raises": [],
+    "tables": [
+     "candidatas",
+     "cargos",
+     "colab",
+     "colaboradores",
+     "comissao_percentual_historico",
+     "comissao_regras",
+     "parametros_sistema",
+     "vigentes"
+    ]
+   },
+   "comissao_percentual_efetivo": {
+    "args": "_empresa_id uuid, _colaborador_id uuid, _data date DEFAULT NULL",
+    "returns": "TABLE (percentual numeric, origem text, regra_id uuid, vigencia_inicio date)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id AND c.user_id = auth.uid()) THEN RAISE EXCEPTION 'sem permissao para ler esta comissao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT * FROM public.comissao_resolver( _empresa_id, _colaborador_id, coalesce(_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date)); END;",
+    "raises": [
+     "sem permissao para ler esta comissao"
+    ],
+    "tables": [
+     "colaboradores",
+     "comissao_resolver"
+    ]
+   },
+   "comissao_por_colaborador": {
+    "args": "_empresa_id uuid",
+    "returns": "TABLE (colaborador_id uuid, nome text, cargo text, percentual numeric, origem text, vigencia_inicio date)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ler a comissao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT c.id, c.nome_completo::text, c.cargo::text, e.percentual, e.origem, e.vigencia_inicio FROM public.colaboradores c CROSS JOIN LATERAL public.comissao_resolver( _empresa_id, c.id, (now() AT TIME ZONE 'America/Sao_Paulo')::date) e WHERE c.empresa_id = _empresa_id AND c.status <> 'desligado' ORDER BY c.nome_completo; END;",
+    "raises": [
+     "sem permissao para ler a comissao"
+    ],
+    "tables": [
+     "LATERAL",
+     "colaboradores"
+    ]
+   },
+   "comissao_regras_listar": {
+    "args": "_empresa_id uuid",
+    "returns": "TABLE (\n  id uuid, escopo text, alvo_id uuid, alvo_nome text, percentual numeric,\n  vigencia_inicio date, vigencia_fim date, situacao text, motivo text,\n  criado_por_email text, criado_em timestamptz, encerrado_por_email text, arquivado_por_email text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN RAISE EXCEPTION 'sem permissao para ler a comissao' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT r.id, r.escopo, COALESCE(r.colaborador_id, r.cargo_id), COALESCE(c.nome_completo, k.nome)::text, r.percentual, r.vigencia_inicio, r.vigencia_fim, CASE WHEN r.arquivado_em IS NOT NULL THEN 'cancelada' WHEN r.vigencia_inicio > h.hoje THEN 'futura' WHEN r.vigencia_fim < h.hoje THEN 'encerrada' ELSE 'vigente' END, r.motivo, r.criado_por_email, r.criado_em, r.encerrado_por_email, r.arquivado_por_email FROM public.comissao_regras r LEFT JOIN public.colaboradores c ON c.id = r.colaborador_id LEFT JOIN public.cargos k ON …",
+    "raises": [
+     "sem permissao para ler a comissao"
+    ],
+    "tables": [
+     "cargos",
+     "colaboradores",
+     "comissao_regras"
+    ]
+   },
+   "fn_colaborador_conclui_cadastro": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.cadastro_incompleto AND NEW.cpf IS NOT NULL AND NEW.nome_mae IS NOT NULL AND NEW.data_admissao IS NOT NULL AND NEW.salario_base > 0 THEN NEW.cadastro_incompleto := false; END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": []
+   },
+   "fn_importar_colaboradores_bitrix": {
+    "args": "p_empresa uuid, p_linhas jsonb, p_arquivar uuid[] DEFAULT '{}'",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE r record; v_email text; v_id uuid; v_novos int := 0; v_atualizados int := 0; v_ignorados int := 0; v_arquivados int := 0; BEGIN UPDATE public.colaboradores SET status = 'desligado', metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('arquivado', 'registro de exemplo') WHERE id = ANY (p_arquivar) AND bitrix_id IS NULL AND NOT COALESCE(metadata, '{}'::jsonb) ? 'arquivado'; GET DIAGNOSTICS v_arquivados = ROW_COUNT; FOR r IN SELECT * FROM jsonb_to_recordset(p_linhas) AS x( bitrix_id text, nome text, ativo boolean, email text, celular text, telefone text, cargo text, departamento text, data_admissao date, data_nascimento date) LOOP IF NULLIF(btrim(r.bitrix_id), '') IS NULL O …",
+    "raises": [],
+    "tables": [
+     "colaboradores",
+     "jsonb_to_recordset",
      "v_id"
     ]
    },
@@ -279421,6 +280814,101 @@
     "function": "qa154_encerrar_empresa",
     "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
     "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "regras de comissao nao se apagam: encerre ou arquive",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "regra de comissao e imutavel: crie uma nova",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "regra arquivada nao muda",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_protege",
+    "msg": "vigencia encerrada nao muda",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "sem permissao para ajustar comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "percentual deve estar entre 0 e 100",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "alvo e inicio da vigencia sao obrigatorios",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "cargo ou colaborador nao encontrado nesta empresa",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "salvar_comissao_regra",
+    "msg": "ja existe regra para este periodo: escolha um inicio posterior ou cancele a regra",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "encerrar_comissao_regra",
+    "msg": "sem permissao para ajustar comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "encerrar_comissao_regra",
+    "msg": "regra ja encerrada ou cancelada",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "encerrar_comissao_regra",
+    "msg": "o fim nao pode ser anterior ao inicio da regra",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "sem permissao para ajustar comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "regra ja cancelada",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "regra que ja valeu nao pode ser cancelada: encerre",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "arquivar_comissao_regra",
+    "msg": "cancele antes a regra mais nova",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_percentual_efetivo",
+    "msg": "sem permissao para ler esta comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_por_colaborador",
+    "msg": "sem permissao para ler a comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "comissao_regras_listar",
+    "msg": "sem permissao para ler a comissao",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
    },
    {
     "function": "acesso_pode",
@@ -286932,6 +288420,7 @@
    "dp_has_role",
    "empresa_do_colaborador",
    "foldername",
+   "folha_do_colaborador",
    "get_auth_empresa_id",
    "get_user_empresa_ids",
    "get_user_empresas",
@@ -287186,19 +288675,23 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em",
+     "authenticated: public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.i"
     ],
     "INSERT": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em",
+     "authenticated: public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.i"
     ],
     "UPDATE": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em",
+     "authenticated: public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.i"
     ],
     "DELETE": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em",
+     "authenticated: public.pode_gerir_rh((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id)) OR public.i"
     ]
    },
    "anotacoes_colaborador": {
@@ -287616,22 +289109,26 @@
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr",
-     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid())"
+     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid())",
+     "authenticated: public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborad"
     ],
     "INSERT": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr",
+     "authenticated: public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborad"
     ],
     "UPDATE": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr",
+     "authenticated: public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborad"
     ],
     "DELETE": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
-     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr"
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id AND c.empresa_id = public.get_auth_empr",
+     "authenticated: public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborad"
     ]
    },
    "banco_horas_config": {
@@ -287654,7 +289151,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
-     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid())"
+     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid())",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id) OR public.sou_o_cola"
     ],
     "INSERT": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))"
@@ -288384,6 +289882,15 @@
     "DELETE": []
    },
    "comissao_percentual_historico": {
+    "rls": "forced",
+    "SELECT": [
+     "authenticated: public.comissao_pode_ajustar(empresa_id)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "comissao_regras": {
     "rls": "forced",
     "SELECT": [
      "authenticated: public.comissao_pode_ajustar(empresa_id)"
@@ -290248,6 +291755,7 @@
      "authenticated: public.pode_gerir_rh(empresa_id)",
      "authenticated: public.pode_gerir_pessoas(empresa_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.folha_itens fi JOIN public.colaboradores c ON c.id = fi.colaborador_id WHERE fi.folha_id = folh",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid()) OR public.folha_do_colaborador(id)",
      "authenticated: public.pode_gerir_rh(empresa_id)"
     ],
     "INSERT": [
@@ -290476,10 +291984,12 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.pode_gerir_rh(empresa_id)",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
      "authenticated: (\"empresa_id\" = ((\"auth\".\"jwt\"() ->> 'empresa_id'::\"text\"))::\"uuid\")"
     ],
     "INSERT": [
      "authenticated: public.pode_gerir_rh(empresa_id)",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
      "authenticated: (\"empresa_id\" = ((\"auth\".\"jwt\"() ->> 'empresa_id'::\"text\"))::\"uuid\")"
     ],
     "UPDATE": [
@@ -290595,6 +292105,7 @@
    "holerite_distribuicoes": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = holerite_distribuicoes.folha_id)) OR pu",
      "authenticated: (EXISTS ( SELECT 1 FROM (\"public\".\"folhas_pagamento\" \"fp\" JOIN \"public\".\"user_empresas\" \"ue\" ON ((\"ue\".\"empresa_id\" = \"fp\".\"e"
     ],
     "INSERT": [],
@@ -290759,15 +292270,19 @@
    "itens_folha": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_adm",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"folhas_pagamento\" \"f\" WHERE ((\"f\".\"id\" = \"itens_folha\".\"folha_id\") AND (\"f\".\"empresa_id\" IN ( SELE"
     ],
     "INSERT": [
+     "authenticated: public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_adm",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"folhas_pagamento\" \"f\" WHERE ((\"f\".\"id\" = \"itens_folha\".\"folha_id\") AND (\"f\".\"empresa_id\" IN ( SELE"
     ],
     "UPDATE": [
+     "authenticated: public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_adm",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"folhas_pagamento\" \"f\" WHERE ((\"f\".\"id\" = \"itens_folha\".\"folha_id\") AND (\"f\".\"empresa_id\" IN ( SELE"
     ],
     "DELETE": [
+     "authenticated: public.pode_gerir_rh((SELECT f.empresa_id FROM public.folhas_pagamento f WHERE f.id = itens_folha.folha_id)) OR public.is_adm",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"folhas_pagamento\" \"f\" WHERE ((\"f\".\"id\" = \"itens_folha\".\"folha_id\") AND (\"f\".\"empresa_id\" IN ( SELE"
     ]
    },
@@ -291421,13 +292936,16 @@
      "authenticated: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)"
     ],
     "INSERT": [
-     "authenticated: public.rls_tenant_or_admin(empresa_id)"
+     "authenticated: public.rls_tenant_or_admin(empresa_id)",
+     "authenticated: nome NOT LIKE 'comissao.%'"
     ],
     "UPDATE": [
-     "authenticated: public.rls_tenant_or_admin(empresa_id)"
+     "authenticated: public.rls_tenant_or_admin(empresa_id)",
+     "authenticated: nome NOT LIKE 'comissao.%'"
     ],
     "DELETE": [
-     "authenticated: public.rls_tenant_or_admin(empresa_id)"
+     "authenticated: public.rls_tenant_or_admin(empresa_id)",
+     "authenticated: nome NOT LIKE 'comissao.%'"
     ]
    },
    "password_history": {
@@ -292335,21 +293853,25 @@
      "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid()))",
      "public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_empresas.empresa_id = provisoes_mensais.empresa_id AND user_empresas.user_id ",
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid())",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"user_empresas\" WHERE ((\"user_empresas\".\"empresa_id\" = \"provisoes_mensais\".\"empresa_id\") AND (\"user"
     ],
     "INSERT": [
      "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid()))",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"user_empresas\" WHERE ((\"user_empresas\".\"empresa_id\" = \"provisoes_mensais\".\"empresa_id\") AND (\"user"
     ],
     "UPDATE": [
      "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid()))",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"user_empresas\" WHERE ((\"user_empresas\".\"empresa_id\" = \"provisoes_mensais\".\"empresa_id\") AND (\"user"
     ],
     "DELETE": [
      "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid()))",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.is_admin(auth.uid())",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))",
      "public: (EXISTS ( SELECT 1 FROM \"public\".\"user_empresas\" WHERE ((\"user_empresas\".\"empresa_id\" = \"provisoes_mensais\".\"empresa_id\") AND (\"user"
     ]
@@ -292559,7 +294081,8 @@
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = registros_ponto.colaborador_id AND c.empresa_id = public.get_auth_",
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid())",
-     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND ( public.sou_o_colaborador(colaborador_id) OR public.pode_ger"
+     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND ( public.sou_o_colaborador(colaborador_id) OR public.pode_ger",
+     "authenticated: public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = registros_ponto.colab"
     ],
     "INSERT": [
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
@@ -294582,6 +296105,7 @@
    "scripts/simulacao/verify_bridge_contract.cjs",
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/tests/audit-edge-authz.test.mjs",
+   "scripts/tests/fixtures-cadastro-bitrix.sql",
    "scripts/training-images-homolog/homolog.mjs",
    "scripts/training-images-homolog/scheduler-enable.sql",
    "scripts/training-images-local/autoqueue.test.sql",
@@ -295059,6 +296583,8 @@
    "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
    "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
+   "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+   "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -295110,6 +296636,7 @@
    "anonimizar_dados_pessoais",
    "aplicar_medida_folha_ponto",
    "aprovar_despesa",
+   "arquivar_comissao_regra",
    "assinar_aviso_ferias",
    "assinar_desligamento",
    "assinar_espelho_ponto",
@@ -295143,8 +296670,12 @@
    "colaborador_usa_relogio",
    "colaborador_usa_relogio_por_id",
    "colaboradores_publicar_evento",
+   "comissao_percentual_efetivo",
    "comissao_percentual_vigente",
    "comissao_pode_ajustar",
+   "comissao_por_colaborador",
+   "comissao_regras_listar",
+   "comissao_resolver",
    "consumir_pendencias_medida_no_holerite",
    "contrato_assinar_por_token",
    "contrato_consultar_por_token",
@@ -295198,6 +296729,7 @@
    "edge_rate_limit_check_dual",
    "empresa_do_colaborador",
    "empresas_folha_automatica",
+   "encerrar_comissao_regra",
    "encrypt_contas_bancarias_fields",
    "encrypt_dados_bancarios",
    "encrypt_pii",
@@ -295411,6 +296943,7 @@
    "rpc_colaboradores_rh",
    "run_lgpd_purge",
    "salvar_comissao_percentual",
+   "salvar_comissao_regra",
    "salvar_whatsapp_config",
    "seal_enforce",
    "search_audit_unified",
@@ -310342,6 +311875,150 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "comissao_regras",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "comissao_regras",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_regras_protege",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_resolver",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "salvar_comissao_regra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "encerrar_comissao_regra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_comissao_regra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_percentual_efetivo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_por_colaborador",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comissao_regras_listar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "salvar_comissao_regra",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "encerrar_comissao_regra",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_comissao_regra",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_percentual_efetivo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_por_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_regras_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_importar_colaboradores_bitrix",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_importar_colaboradores_bitrix",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -313095,6 +314772,7 @@
    "ponto_rep_horarios",
    "comissao_percentual_historico",
    "comissao_percentual_autorizados",
+   "comissao_regras",
    "feedbacks_360_aprovacoes_gestor",
    "feedbacks_360_consolidacoes"
   ],
@@ -315061,6 +316739,10 @@
    "evento_inbox_erros": [],
    "contratos_produzidos": [
     "criado_em"
+   ],
+   "comissao_regras": [
+    "criado_em",
+    "criado_por"
    ],
    "chave_mestra_registro": [
     "criado_em"
@@ -318900,7 +320582,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "432/517 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "433/518 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
   ]
  },
  "manual": [],
@@ -325865,6 +327547,11 @@
     "notify"
    ]
   },
+  "scripts/tests/asserts-cadastro-bitrix.sql": {
+   "path": "scripts/tests/asserts-cadastro-bitrix.sql",
+   "lines": 39,
+   "is_test": true
+  },
   "scripts/tests/audit-baseline-portabilidade.test.mjs": {
    "path": "scripts/tests/audit-baseline-portabilidade.test.mjs",
    "lines": 61,
@@ -326202,6 +327889,12 @@
     "derive: --max-pending não numérico reprova em vez de desligar o gate",
     "derive: roda com espaço no caminho e por symlink (antes saía 0 sem saída)"
    ]
+  },
+  "scripts/tests/fixtures-cadastro-bitrix.sql": {
+   "path": "scripts/tests/fixtures-cadastro-bitrix.sql",
+   "lines": 102,
+   "is_test": true,
+   "uses_service_role": true
   },
   "scripts/tests/healthcheck-bridge-cors.test.mjs": {
    "path": "scripts/tests/healthcheck-bridge-cors.test.mjs",
@@ -380990,7 +382683,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4492,
+   "lines": 4511,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -418421,6 +420114,43 @@
    "path": "supabase/migrations/20261224200000_promo_eventos_kit_0201.verify.sql",
    "lines": 92
   },
+  "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql": {
+   "path": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+   "lines": 417,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql": {
+   "path": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
+   "lines": 16,
+   "rule_comments": [
+    ") = 3 THEN 'ok' ELSE 'FALHOU: policies restritivas de comissao.* = ' || count(*)::text END"
+   ]
+  },
+  "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql": {
+   "path": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
+   "lines": 116
+  },
+  "supabase/migrations/20261225120000_folha_ponto_restritos_rh.verify.sql": {
+   "path": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.verify.sql",
+   "lines": 40
+  },
+  "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql": {
+   "path": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+   "lines": 172,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql": {
+   "path": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
+   "lines": 29
+  },
+  "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql": {
+   "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "lines": 36
+  },
+  "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql": {
+   "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql",
+   "lines": 20
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -418876,10 +420606,34 @@
   }
  },
  "git": {
-  "sha": "510839b8e49c5f744389abb4d77143709d4f074c",
+  "sha": "0315f3b8afa4928a1bd74c1d615caf5f0051ac0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0315f3b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/automation.config.json",
+     "scripts/tests/asserts-cadastro-bitrix.sql",
+     "scripts/tests/fixtures-cadastro-bitrix.sql",
+     "scripts/tests/migrations-cadastro-bitrix.sh",
+     "scripts/tests/migrations-p0-zz-comissao-regras.sh",
+     "src/integrations/supabase/types.ts",
+     "src/schemas/tableColumns.ts",
+     "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+     "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
+     "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
+     "supabase/migrations/20261225120000_folha_ponto_restritos_rh.verify.sql",
+     "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+     "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
+     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql"
+    ]
+   },
    {
     "sha": "510839b",
     "date": "2026-12-26",
@@ -420297,24 +422051,12 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "7f7b80b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore: auditoria de design e plano de 150 etapas de refinamento (#1861)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    10
+    9
    ],
    [
     "src/pages/FaltasPage.tsx",

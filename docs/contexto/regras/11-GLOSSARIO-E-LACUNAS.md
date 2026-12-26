@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `510839b8e4` · branch `main` · 2026-12-26 07:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0315f3b8af` · branch `main` · 2026-12-26 14:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -115,6 +115,7 @@
 | `colaboradores_pin_origem` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `comissao_percentual_autorizados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `comissao_percentual_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `comissao_regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `comissoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `competencias_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `competencias_matriz` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -306,8 +307,7 @@
 | `ninebox_permissoes_homologacao` | Excecao de homologacao do 9-box: quem, fora da regra padrao, pode aprovar avaliacao de colaborador, com validade por expira_em. Lida apenas por funcoes SECURITY DEFINER (pode_aprovar_colaborador). RLS habilitada sem policies e intencional: zero acesso via API. | 4 colunas | migration |
 | `notificacoes` | Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000). | 12 colunas | migration |
 | `notificacoes_admissao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `notificacoes_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +553 linhas — lista completa em `context.json` | | | |
+| … +554 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -764,7 +764,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 432/517 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 433/518 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 

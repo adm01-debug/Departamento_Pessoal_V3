@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `510839b8e4` · branch `main` · 2026-12-26 07:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0315f3b8af` · branch `main` · 2026-12-26 14:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `provisoes_mensais` | Usuários podem ver provisões da sua empresa | SELECT | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
 | `provisoes_mensais` | Usuários podem inserir provisões na sua empresa | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |
 | `provisoes_mensais` | Usuários podem atualizar provisões da sua empresa | UPDATE | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
-| … +935 linhas — lista completa em `context.json` | | | | | | |
+| … +961 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4776 linhas — lista completa em `context.json` | | |
+| … +4788 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -737,6 +737,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_colaboradores_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `colaboradores` | `colaboradores_publicar_evento` |  |
 | trg_ferias_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `ferias` | `ferias_publicar_evento` |  |
 | trigger_provisao_holerite | AFTER INSERT OR UPDATE OF TOTAL_PROVENTOS | `holerites` | `calcular_provisao_do_holerite` |  |
+| tr_comissao_regras_protege | BEFORE UPDATE OR DELETE | `comissao_regras` | `comissao_regras_protege` |  |
+| tr_comissao_regras_protege_truncate | BEFORE TRUNCATE | `comissao_regras` | `comissao_regras_protege` |  |
+| trg_colaborador_conclui_cadastro | BEFORE UPDATE | `colaboradores` | `fn_colaborador_conclui_cadastro` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -920,10 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_enforce_folha_pagamento_hash | BEFORE INSERT OR UPDATE | `folhas_pagamento` | `enforce_folha_pagamento_hash` |  |
 | trg_enforce_holerite_signed_hash | BEFORE INSERT OR UPDATE | `holerites` | `enforce_holerite_signed_hash` |  |
 | trg_epi_item_ca | BEFORE INSERT OR UPDATE | `epis_fichas_itens` | `validate_epi_item_ca` |  |
-| trg_epis_fichas_updated | BEFORE UPDATE | `epis_fichas` | `update_updated_at_column` |  |
-| trg_esocial_transmissao_logs_no_delete | BEFORE DELETE | `esocial_transmissao_logs` | `audit_log_append_only` |  |
-| trg_esocial_transmissao_logs_no_update | BEFORE UPDATE | `esocial_transmissao_logs` | `audit_log_append_only` |  |
-| … +202 linhas — lista completa em `context.json` | | | | |
+| … +205 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1172,6 +1172,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `qa154_encerrar_empresa` | QA-154: empresa % nao encontrada | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
 | `qa154_encerrar_empresa` | QA-154: empresa % ja encerrada em % | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
 | `qa154_encerrar_empresa` | QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
+| `comissao_regras_protege` | regras de comissao nao se apagam: encerre ou arquive | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `comissao_regras_protege` | regra de comissao e imutavel: crie uma nova | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `comissao_regras_protege` | regra arquivada nao muda | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `comissao_regras_protege` | vigencia encerrada nao muda | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `salvar_comissao_regra` | sem permissao para ajustar comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `salvar_comissao_regra` | percentual deve estar entre 0 e 100 | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `salvar_comissao_regra` | alvo e inicio da vigencia sao obrigatorios | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `salvar_comissao_regra` | cargo ou colaborador nao encontrado nesta empresa | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `salvar_comissao_regra` | ja existe regra para este periodo: escolha um inicio posterior ou cancele a regra | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `encerrar_comissao_regra` | sem permissao para ajustar comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `encerrar_comissao_regra` | regra ja encerrada ou cancelada | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `encerrar_comissao_regra` | o fim nao pode ser anterior ao inicio da regra | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `arquivar_comissao_regra` | sem permissao para ajustar comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `arquivar_comissao_regra` | regra ja cancelada | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `arquivar_comissao_regra` | regra que ja valeu nao pode ser cancelada: encerre | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `arquivar_comissao_regra` | cancele antes a regra mais nova | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `comissao_percentual_efetivo` | sem permissao para ler esta comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `comissao_por_colaborador` | sem permissao para ler a comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `comissao_regras_listar` | sem permissao para ler a comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -1210,26 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_conferir_coluna` | coluna % (%) cheia: % de % cartoes | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_coluna` | responsavel % ja tem % de % cartoes em andamento no quadro % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_varrer_atrasos` | varrer_atrasos_sem_data | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_aplicar_colaborador` | colaborador_sem_id | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_aplicar_acesso` | acesso_sem_colaborador_sistema_ou_perfil | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_aplicar_carteira` | carteira_sem_empresa | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_avaliar_folha` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_processar_evento` | evento sem evento_id ou tipo | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_processar_evento` | calendario_feriado_sem_data | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_processar_evento` | calendario_feriado_alterado_sem_id | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_processar_evento` | tarefa_solicitada_incompleta | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_cronometro` | sem permissão na tarefa % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_cronometro` | tarefa % está fechada | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_cronometro` | minutos fora de 1..1440 | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_cronometro` | ação % desconhecida | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_robo_antes_de_gravar` | coluna % não é do quadro % do robô | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_robo_acao` | coluna % não existe ou está desligada | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_robo_acao` | modelo de aviso % não aprovado | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_robo_acao` | kit de eventos ausente: aviso não sai | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_robo_acao` | kit de eventos ausente: pedido a % não sai | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_robo_acao` | ação de robô desconhecida: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `_purge_audit_log_internal` | Retenção mínima de 30 dias | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +318 linhas — lista completa em `context.json` | | |
+| … +337 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -6979,4 +6979,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1548 linhas — lista completa em `context.json` | |
+| … +1549 linhas — lista completa em `context.json` | |
