@@ -36,6 +36,7 @@ const BeneficioFormPage = lazy(() => import('@/pages/BeneficioFormPage'));
 const RelatoriosPage = lazy(() => import('@/pages/RelatoriosPage'));
 const ESocialPage = lazy(() => import('@/pages/ESocialPage'));
 const ConfiguracoesPage = lazy(() => import('@/pages/ConfiguracoesPage'));
+const ComissoesPage = lazy(() => import('@/pages/ComissoesPage'));
 const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'));
 const AdmissoesPage = lazy(() => import('@/pages/AdmissoesPage'));
 const AfastamentosPage = lazy(() => import('@/pages/AfastamentosPage'));
@@ -390,6 +391,8 @@ export default function App() {
           }
         />
         <Route path="perfil" element={<LazyPage Component={PerfilPage} />} />
+        {/* Acesso decidido no banco (comissao_pode_ajustar) + MFA, dentro da pagina. */}
+        <Route path="comissoes" element={<LazyPage Component={ComissoesPage} />} />
         <Route
           path="configuracoes"
           element={

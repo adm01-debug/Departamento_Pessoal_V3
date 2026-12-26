@@ -4455,6 +4455,95 @@ export type Database = {
           },
         ]
       }
+      comissao_regras: {
+        Row: {
+          arquivado_em: string | null
+          arquivado_por_email: string | null
+          cargo_id: string | null
+          colaborador_id: string | null
+          criado_em: string
+          criado_por: string | null
+          criado_por_email: string | null
+          empresa_id: string
+          encerrada_por_regra_id: string | null
+          encerrado_em: string | null
+          encerrado_por_email: string | null
+          escopo: string
+          id: string
+          motivo: string | null
+          percentual: number
+          vigencia_fim: string | null
+          vigencia_inicio: string
+        }
+        Insert: {
+          arquivado_em?: string | null
+          arquivado_por_email?: string | null
+          cargo_id?: string | null
+          colaborador_id?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          criado_por_email?: string | null
+          empresa_id: string
+          encerrada_por_regra_id?: string | null
+          encerrado_em?: string | null
+          encerrado_por_email?: string | null
+          escopo: string
+          id?: string
+          motivo?: string | null
+          percentual: number
+          vigencia_fim?: string | null
+          vigencia_inicio: string
+        }
+        Update: {
+          arquivado_em?: string | null
+          arquivado_por_email?: string | null
+          cargo_id?: string | null
+          colaborador_id?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          criado_por_email?: string | null
+          empresa_id?: string
+          encerrada_por_regra_id?: string | null
+          encerrado_em?: string | null
+          encerrado_por_email?: string | null
+          escopo?: string
+          id?: string
+          motivo?: string | null
+          percentual?: number
+          vigencia_fim?: string | null
+          vigencia_inicio?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_regras_cargo_id_fkey"
+            columns: ["cargo_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissao_regras_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissao_regras_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissao_regras_encerrada_por_regra_id_fkey"
+            columns: ["encerrada_por_regra_id"]
+            isOneToOne: false
+            referencedRelation: "comissao_regras"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       competencias_config: {
         Row: {
           ativo: boolean | null
@@ -24629,6 +24718,30 @@ export type Database = {
       }
     }
     Functions: {
+      arquivar_comissao_regra: {
+        Args: { _regra_id: string }
+        Returns: undefined
+      }
+      comissao_percentual_efetivo: {
+        Args: { _empresa_id: string; _colaborador_id: string; _data?: string | null }
+        Returns: Json
+      }
+      comissao_por_colaborador: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      comissao_regras_listar: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      encerrar_comissao_regra: {
+        Args: { _regra_id: string; _fim: string }
+        Returns: undefined
+      }
+      salvar_comissao_regra: {
+        Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
+        Returns: string
+      }
       dp_telemetria_listar: {
         Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
         Returns: {

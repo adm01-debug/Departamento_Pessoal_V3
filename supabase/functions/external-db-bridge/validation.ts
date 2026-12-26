@@ -175,6 +175,10 @@ export const RPC_ALLOWLIST = new Set<string>([
   // 20261215140000_comissao_percentual_parametro.sql.
   "comissao_pode_ajustar", "comissao_percentual_vigente",
   "salvar_comissao_percentual", "autorizar_comissao_percentual",
+  // Comissao por cargo e por pessoa (20261225110000): todas checam
+  // comissao_pode_ajustar() por dentro.
+  "comissao_por_colaborador", "comissao_regras_listar",
+  "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
