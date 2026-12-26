@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 157,
+ "total": 158,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -103,6 +103,29 @@
    "usado_por_arquivos": [
     "src/components/avaliacao/CancelamentoFeedbackResumo.tsx",
     "src/components/avaliacao/CartaoFeedbackCanonico.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/comissoes/useComissaoPorColaborador.ts",
+   "hooks_exportados": [
+    "useComissaoPorColaborador"
+   ],
+   "linhas": 16,
+   "dominio": "components/comissoes",
+   "tabelas": [],
+   "rpcs": [
+    "comissao_por_colaborador"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+    "src/components/comissoes/ComissaoRegrasCard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -2039,7 +2062,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 150,
+   "usado_por": 151,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",

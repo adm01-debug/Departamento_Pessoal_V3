@@ -12007,7 +12007,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "tr_increment_version_cargos"
@@ -67629,6 +67629,11 @@
    "usada_em": 1
   },
   {
+   "nome": "arquivar_comissao_regra",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "assinar_aviso_ferias",
    "definida": true,
    "usada_em": 1
@@ -67720,6 +67725,16 @@
   },
   {
    "nome": "comissao_pode_ajustar",
+   "definida": true,
+   "usada_em": 2
+  },
+  {
+   "nome": "comissao_por_colaborador",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "comissao_regras_listar",
    "definida": true,
    "usada_em": 1
   },
@@ -67835,6 +67850,11 @@
   },
   {
    "nome": "empresas_folha_automatica",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "encerrar_comissao_regra",
    "definida": true,
    "usada_em": 1
   },
@@ -68265,6 +68285,11 @@
   },
   {
    "nome": "salvar_comissao_percentual",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "salvar_comissao_regra",
    "definida": true,
    "usada_em": 1
   },

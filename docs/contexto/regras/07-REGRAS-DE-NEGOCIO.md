@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b63648bf9b` · branch `main` · 2026-12-26 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a403acd92e` · branch `main` · 2026-12-26 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1734,7 +1734,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
-| … +322 linhas — lista completa em `context.json` | | | |
+| … +323 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3446,6 +3446,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const dataValidade = dataLocalDoEvento(validade); const dias = Math.round((dataValidade.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24)); const validadeBR = dataValidade.toLocaleDateString('pt-BR'); if (dias < 0) { alertas.push({ id, titulo, sub: `Venceu em ${validadeBR}`, tone: 'destructive', badgeLabel: 'Vencido' }); } else if (dias <= DIAS_ALERTA_VALIDADE) { alertas.push({ id, titulo, sub: `Vence em ${dias} dia${dias === 1 ? '' : 's'} (${validadeBR})`, tone: 'warning', badgeLabel: 'Em bre …
   ```
+- **ComissaoPorColaboradorCard({ empresaId }: { empresaId?: string })** — `src/components/comissoes/ComissaoPorColaboradorCard.tsx`
+  ```
+  const [busca, setBusca] = useState(''); const { data = [], isLoading, error, refetch } = useComissaoPorColaborador(empresaId); const termo = busca.trim().toLowerCase(); const linhas = data.filter((l) => !termo || `${l.nome} ${l.cargo}`.toLowerCase().includes(termo)); return ( <Card className="rounded-2xl"> <CardHeader> <CardTitle className="font-display">Quanto cada pessoa ganha hoje</CardTitle> <CardDescription>A regra da pessoa vale acima da do cargo, que vale acima do padrão.</CardDescription …
+  ```
+- **ComissaoRegrasCard({ empresaId }: { empresaId?: string })** — `src/components/comissoes/ComissaoRegrasCard.tsx`
+  ```
+  const qc = useQueryClient(); const [escopo, setEscopo] = useState<'cargo' | 'colaborador'>('cargo'); const [alvo, setAlvo] = useState(''); const [percentual, setPercentual] = useState(''); const [inicio, setInicio] = useState(todayLocalISO()); const [motivo, setMotivo] = useState(''); const cargos = useQuery({ queryKey: ['comissao-cargos', empresaId], queryFn: async () => { const { data, error } = await supabase .from('cargos') .select('id, nome') .eq('empresa_id', empresaId!) .order('nome'); if …
+  ```
+- **chaveComissao(parte: 'por-colaborador' | 'regras', empresaId?: string)** — `src/components/comissoes/tipos.ts`
+  ```
+  
+  ```
 - **calcular()** — `src/components/contabilidade/ProvisoesTab.tsx`
   ```
   if (!empresaId) return; setCalculando(true); try { await provisoesService.calcularProvisoesMensais(empresaId, competencia); await queryClient.invalidateQueries({ queryKey: ['provisoes-folha', empresaId, competencia] }); toast.success('Provisões calculadas e gravadas.'); } catch (error) { toast.error(safeErrorMessage(error, 'Não foi possível calcular as provisões.')); } finally { setCalculando(false); }
@@ -4049,6 +4061,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **formatCurrency(v: number | null)** — `src/pages/CargosPage.tsx`
   ```
   (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  ```
+- **ComissoesConteudo()** — `src/pages/ComissoesPage.tsx`
+  ```
+  const { empresaAtual } = useEmpresas(); const empresaId = empresaAtual?.id; // Quem decide é o banco (admin, RH da empresa ou autorizado). Mesma chave do ComissaoConfigTab. const acesso = useQuery({ queryKey: ['comissao-pode-ajustar', empresaId], queryFn: async () => { const { data, error } = await supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! }); if (error) throw error; return data === true; }, enabled: !!empresaId, }); if (!empresaId) return <EmptyState title="Nenhuma empresa …
+  ```
+- **ComissoesPage()** — `src/pages/ComissoesPage.tsx`
+  ```
+  return ( <MfaGate> <PageTitle title="Comissões" description="Percentual de comissão por padrão, cargo e pessoa" /> <PageLayout title="Comissões" description="Padrão, exceções por cargo e por pessoa, com vigência" icon={<Percent className="h-5 w-5 text-primary-foreground" />} > <ComissoesConteudo /> </PageLayout> </MfaGate> );
   ```
 - **gerarLancamentos()** — `src/pages/ContabilidadePage.tsx`
   ```
@@ -6150,6 +6170,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Erro ao registrar alteração | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
 | Motivo é obrigatório | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
 | Salário deve ser maior que zero | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
+|  className= | `src/components/comissoes/ComissaoRegrasCard.tsx` |
+| Informe o início da vigência. | `src/components/comissoes/ComissaoRegrasCard.tsx` |
+| Informe um percentual entre 0 e 100. | `src/components/comissoes/ComissaoRegrasCard.tsx` |
+| Nenhuma empresa selecionada | `src/components/comissoes/ComissaoRegrasCard.tsx` |
 | A taxa mensal deve ficar entre 0% e 15%. | `src/components/convenios/ConsignadosPanel.tsx` |
 | Escolha o colaborador. | `src/components/convenios/ConsignadosPanel.tsx` |
 | Informe a instituição financeira. | `src/components/convenios/ConsignadosPanel.tsx` |
@@ -6213,11 +6237,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | O navegador bloqueou a cópia. Selecione o texto manualmente. | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
 | PIN deve ter de 4 a 6 dígitos | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
 | PINs não conferem | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
-| Divergência: batidas na assinatura ${v.total_batidas_original ??  | `src/components/ponto/EspelhosAssinadosPanel.tsx` |
-| >             {erro}             <Button size= | `src/components/ponto/EspelhosPapelPanel.tsx` |
-| Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
-| Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +938 linhas — lista completa em `context.json` | |
+| … +942 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6230,6 +6250,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `src/components/ferias/FeriasActions.tsx` |
 | `rh` | `src/components/ferias/FeriasTable.tsx` |
 | `rh` | `src/components/integracoes/ConfigPanels.tsx` |
+| `rh` | `src/components/layout/AppSidebar.tsx` |
 | `rh` | `src/components/layout/MobileQuickActions.tsx` |
 | `gestor` | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | `rh` | `src/components/ponto/GestaoRegistrosPonto.tsx` |
@@ -6305,7 +6326,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13305 testes em 1171 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13311 testes em 1172 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6609,7 +6630,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
-| … +871 linhas — lista completa em `context.json` | | |
+| … +872 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6984,4 +7005,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1557 linhas — lista completa em `context.json` | |
+| … +1558 linhas — lista completa em `context.json` | |

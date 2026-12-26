@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b63648bf9b25194f30e7b19069c486464e438a16",
+  "sha": "a403acd92e74ec318e7abdd8e967ca26b2f6f3f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 21:10 UTC",
-  "files_total": 5571,
-  "code_files": 4822,
-  "code_lines": 713081
+  "generated_at": "2026-12-26 23:11 UTC",
+  "files_total": 5577,
+  "code_files": 4828,
+  "code_lines": 713659
  },
  "version": "1.3.2",
- "facts_hash": "bcb4b63bca904f46",
+ "facts_hash": "052661ae54984ebb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,8 +413,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1724,
-   ".ts": 1443,
-   ".tsx": 1333,
+   ".ts": 1445,
+   ".tsx": 1337,
    ".mjs": 289,
    ".js": 15,
    ".cjs": 12,
@@ -71119,6 +71119,7 @@
     "raises": [],
     "tables": [
      "asos",
+     "auth",
      "colaboradores",
      "logs_sistema",
      "notificacoes",
@@ -71133,10 +71134,11 @@
     "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; BEGIN FOR v_alerta IN SELECT empresa_id, empresa_nome, last_backup_at, hours_since FROM public.alert_stale_backup() WHERE empresa_id IS NOT NULL LOOP FOR v_user IN SELECT DISTINCT ur.user_id FROM public.user_roles ur JOIN public.user_empresas ue ON ue.user_id = ur.user_id WHERE ue.empresa_id = v_alerta.empresa_id AND ur.role IN ('admin', 'rh') LOOP INSERT INTO public.notificacoes ( user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, data_referencia, lida ) SELECT v_user.user_id, v_alerta.empresa_id, 'backup_parado', '💾 Backup sem execução há mais de 24h', format( 'O último backup de %s terminou em %s (%s h atrás). …",
+    "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; BEGIN FOR v_alerta IN SELECT empresa_id, empresa_nome, last_backup_at, hours_since FROM public.alert_stale_backup() WHERE empresa_id IS NOT NULL LOOP FOR v_user IN SELECT DISTINCT ur.user_id FROM public.user_roles ur JOIN public.user_empresas ue ON ue.user_id = ur.user_id JOIN auth.users au ON au.id = ur.user_id WHERE ue.empresa_id = v_alerta.empresa_id AND ur.role IN ('admin', 'rh') LOOP INSERT INTO public.notificacoes ( user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, data_referencia, lida ) SELECT v_user.user_id, v_alerta.empresa_id, 'backup_parado', '💾 Backup sem execução há mais de 24h', format( 'O último …",
     "raises": [],
     "tables": [
      "alert_stale_backup",
+     "auth",
      "logs_sistema",
      "notificacoes",
      "user_empresas",
@@ -106588,6 +106590,47 @@
    },
    {
     "path": "",
+    "file": "src/pages/ComissoesPage.tsx",
+    "component": "ComissoesPage",
+    "tables_transitive": [
+     "cargos",
+     "comissao_percentual_autorizados",
+     "comissao_percentual_historico",
+     "empresas",
+     "ferias",
+     "notificacoes",
+     "parametros_sistema",
+     "periodos_aquisitivos",
+     "push_subscriptions",
+     "v_colaboradores_pii_projetada",
+     "versao_banco"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "arquivar_comissao_regra",
+     "autorizar_comissao_percentual",
+     "comissao_pode_ajustar",
+     "comissao_por_colaborador",
+     "comissao_regras_listar",
+     "encerrar_comissao_regra",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "log_frontend_error",
+     "rpc_colaboradores_rh",
+     "salvar_comissao_percentual",
+     "salvar_comissao_regra",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 108
+   },
+   {
+    "path": "",
     "file": "src/pages/ComunicacaoInternaPage.tsx",
     "component": "ComunicacaoInternaPage",
     "tables_transitive": [
@@ -117688,6 +117731,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "comissoes",
+    "component": "LazyPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "comunicacao-interna",
     "component": "PermissionRoute",
     "guard": "",
@@ -118382,7 +118432,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1336,
+  "components_count": 1340,
   "hooks": [
    {
     "name": "useContacts",
@@ -118391,6 +118441,10 @@
    {
     "name": "useHistoricoFeedback",
     "file": "src/components/avaliacao/useHistoricoFeedback.ts"
+   },
+   {
+    "name": "useComissaoPorColaborador",
+    "file": "src/components/comissoes/useComissaoPorColaborador.ts"
    },
    {
     "name": "useEntradaCascataDashboard",
@@ -120183,7 +120237,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 1268,
+   "lines": 1271,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -120307,8 +120361,8 @@
   },
   {
    "module": "src/components",
-   "files": 1336,
-   "lines": 257489,
+   "files": 1340,
+   "lines": 257881,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -121118,8 +121172,8 @@
   },
   {
    "module": "src/pages",
-   "files": 193,
-   "lines": 65832,
+   "files": 195,
+   "lines": 66007,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -121241,8 +121295,8 @@
     "ColaboradorDetalhesPage.tsx: ColaboradorDetalhesPage",
     "ColaboradorFormPage.tsx: ColaboradorFormPage",
     "ColaboradoresPage.tsx: ColaboradoresPage",
-    "ComunicacaoInternaPage.tsx: ComunicacaoInternaPage",
-    "ConfiguracoesPage.tsx: ConfiguracoesPage"
+    "ComissoesPage.tsx: ComissoesPage",
+    "ComunicacaoInternaPage.tsx: ComunicacaoInternaPage"
    ],
    "docs": [
     "DashboardPage.tsx: DashboardPage — Modular Executive Dashboard (V26)",
@@ -121329,6 +121383,7 @@
     "src/pages/ColaboradorDetalhesPage.tsx",
     "src/pages/ColaboradorFormPage.tsx",
     "src/pages/ColaboradoresPage.tsx",
+    "src/pages/ComissoesPage.tsx",
     "src/pages/ComunicacaoInternaPage.tsx",
     "src/pages/ConfiguracoesPage.tsx",
     "src/pages/ContabilidadePage.tsx",
@@ -121369,8 +121424,7 @@
     "src/pages/JornadasPage.tsx",
     "src/pages/LGPDPage.tsx",
     "src/pages/LocaisTrabalhoPage.tsx",
-    "src/pages/LoginPage.tsx",
-    "src/pages/LotacoesPage.tsx"
+    "src/pages/LoginPage.tsx"
    ]
   },
   {
@@ -122232,7 +122286,7 @@
   {
    "module": "supabase/functions",
    "files": 363,
-   "lines": 47863,
+   "lines": 47869,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -122497,7 +122551,7 @@
   {
    "module": "supabase/migrations",
    "files": 1638,
-   "lines": 124581,
+   "lines": 124583,
    "tables": [
     "colaboradores",
     "documentos",
@@ -123182,6 +123236,7 @@
    },
    "cargos": {
     "select": [
+     "src/components/comissoes/ComissaoRegrasCard.tsx",
      "src/components/pcs/PcsAvaliacaoTab.tsx",
      "src/pages/MovimentacoesPage.tsx",
      "src/services/sst/documentosTecnicosService.ts"
@@ -129611,6 +129666,9 @@
    "aprovar_despesa": [
     "src/services/despesaService.ts"
    ],
+   "arquivar_comissao_regra": [
+    "src/components/comissoes/ComissaoRegrasCard.tsx"
+   ],
    "assinar_aviso_ferias": [
     "src/hooks/useAssinarAvisoFerias.ts"
    ],
@@ -129668,7 +129726,14 @@
     "src/pages/PontoKioskPage.tsx"
    ],
    "comissao_pode_ajustar": [
-    "src/components/settings/ComissaoConfigTab.tsx"
+    "src/components/settings/ComissaoConfigTab.tsx",
+    "src/pages/ComissoesPage.tsx"
+   ],
+   "comissao_por_colaborador": [
+    "src/components/comissoes/useComissaoPorColaborador.ts"
+   ],
+   "comissao_regras_listar": [
+    "src/components/comissoes/ComissaoRegrasCard.tsx"
    ],
    "complete_admission_esocial_event": [
     "src/services/esocialService.ts"
@@ -129744,6 +129809,9 @@
    ],
    "empresas_folha_automatica": [
     "supabase/functions/processar-agendamentos/folhaAutomatica.ts"
+   ],
+   "encerrar_comissao_regra": [
+    "src/components/comissoes/ComissaoRegrasCard.tsx"
    ],
    "encrypt_dados_bancarios": [
     "supabase/functions/upload-certificado/index.ts"
@@ -130073,6 +130141,9 @@
    ],
    "salvar_comissao_percentual": [
     "src/components/settings/ComissaoConfigTab.tsx"
+   ],
+   "salvar_comissao_regra": [
+    "src/components/comissoes/ComissaoRegrasCard.tsx"
    ],
    "salvar_whatsapp_config": [
     "supabase/functions/whatsapp-config/index.ts"
@@ -136082,6 +136153,22 @@
     "msg": "Salário deve ser maior que zero"
    },
    {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "msg": "Informe o início da vigência."
+   },
+   {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "msg": "Informe um percentual entre 0 e 100."
+   },
+   {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "msg": "Nenhuma empresa selecionada"
+   },
+   {
     "file": "src/components/convenios/ConsignadosPanel.tsx",
     "msg": "A taxa mensal deve ficar entre 0% e 15%."
    },
@@ -140132,6 +140219,10 @@
     "value": "rh"
    },
    {
+    "file": "src/components/layout/AppSidebar.tsx",
+    "value": "rh"
+   },
+   {
     "file": "src/components/layout/MobileQuickActions.tsx",
     "value": "rh"
    },
@@ -142376,6 +142467,10 @@
    {
     "file": "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
     "text": "regra — o formulário sozinho não protege o dado gravado."
+   },
+   {
+    "file": "src/components/comissoes/tipos.ts",
+    "text": "O prefixo 'parametros-comissao' faz o salvamento do padrão (ComissaoConfigTab)"
    },
    {
     "file": "src/components/contratos/ContratosVencendoPanel.tsx",
@@ -147111,6 +147206,10 @@
    },
    {
     "file": "supabase/functions/external-db-bridge/validation.ts",
+    "text": "Comissao por cargo e por pessoa (20261225110000): todas checam"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/validation.ts",
     "text": "dentro; a empresa nao e apagada (prazo legal de guarda do dado"
    },
    {
@@ -147124,10 +147223,6 @@
    {
     "file": "supabase/functions/external-db-bridge/validation.ts",
     "text": "as duas verificam permissão/lockout por dentro (ver"
-   },
-   {
-    "file": "supabase/functions/external-db-bridge/validation.ts",
-    "text": "sendo a fonte única da regra de autorização. Ver"
    },
    {
     "file": "supabase/functions/fechar-folha/index.ts",
@@ -178961,6 +179056,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "field": "situacao",
+    "value": "cancelada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "field": "situacao",
+    "value": "vigente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "field": "situacao",
+    "value": "vigente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/comissoes/tipos.ts",
+    "field": "situacao",
+    "value": "vigente",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/contratos/ContratosVencendoPanel.tsx",
     "field": "status",
     "value": "assinado",
@@ -193669,6 +193788,24 @@
     "body": "const dataValidade = dataLocalDoEvento(validade); const dias = Math.round((dataValidade.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24)); const validadeBR = dataValidade.toLocaleDateString('pt-BR'); if (dias < 0) { alertas.push({ id, titulo, sub: `Venceu em ${validadeBR}`, tone: 'destructive', badgeLabel: 'Vencido' }); } else if (dias <= DIAS_ALERTA_VALIDADE) { alertas.push({ id, titulo, sub: `Vence em ${dias} dia${dias === 1 ? '' : 's'} (${validadeBR})`, tone: 'warning', badgeLabel: 'Em bre …"
    },
    {
+    "file": "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+    "name": "ComissaoPorColaboradorCard",
+    "params": "{ empresaId }: { empresaId?: string }",
+    "body": "const [busca, setBusca] = useState(''); const { data = [], isLoading, error, refetch } = useComissaoPorColaborador(empresaId); const termo = busca.trim().toLowerCase(); const linhas = data.filter((l) => !termo || `${l.nome} ${l.cargo}`.toLowerCase().includes(termo)); return ( <Card className=\"rounded-2xl\"> <CardHeader> <CardTitle className=\"font-display\">Quanto cada pessoa ganha hoje</CardTitle> <CardDescription>A regra da pessoa vale acima da do cargo, que vale acima do padrão.</CardDescription …"
+   },
+   {
+    "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+    "name": "ComissaoRegrasCard",
+    "params": "{ empresaId }: { empresaId?: string }",
+    "body": "const qc = useQueryClient(); const [escopo, setEscopo] = useState<'cargo' | 'colaborador'>('cargo'); const [alvo, setAlvo] = useState(''); const [percentual, setPercentual] = useState(''); const [inicio, setInicio] = useState(todayLocalISO()); const [motivo, setMotivo] = useState(''); const cargos = useQuery({ queryKey: ['comissao-cargos', empresaId], queryFn: async () => { const { data, error } = await supabase .from('cargos') .select('id, nome') .eq('empresa_id', empresaId!) .order('nome'); if …"
+   },
+   {
+    "file": "src/components/comissoes/tipos.ts",
+    "name": "chaveComissao",
+    "params": "parte: 'por-colaborador' | 'regras', empresaId?: string",
+    "body": ""
+   },
+   {
     "file": "src/components/contabilidade/ProvisoesTab.tsx",
     "name": "calcular",
     "params": "",
@@ -194573,6 +194710,18 @@
     "name": "formatCurrency",
     "params": "v: number | null",
     "body": "(v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });"
+   },
+   {
+    "file": "src/pages/ComissoesPage.tsx",
+    "name": "ComissoesConteudo",
+    "params": "",
+    "body": "const { empresaAtual } = useEmpresas(); const empresaId = empresaAtual?.id; // Quem decide é o banco (admin, RH da empresa ou autorizado). Mesma chave do ComissaoConfigTab. const acesso = useQuery({ queryKey: ['comissao-pode-ajustar', empresaId], queryFn: async () => { const { data, error } = await supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! }); if (error) throw error; return data === true; }, enabled: !!empresaId, }); if (!empresaId) return <EmptyState title=\"Nenhuma empresa …"
+   },
+   {
+    "file": "src/pages/ComissoesPage.tsx",
+    "name": "ComissoesPage",
+    "params": "",
+    "body": "return ( <MfaGate> <PageTitle title=\"Comissões\" description=\"Percentual de comissão por padrão, cargo e pessoa\" /> <PageLayout title=\"Comissões\" description=\"Padrão, exceções por cargo e por pessoa, com vigência\" icon={<Percent className=\"h-5 w-5 text-primary-foreground\" />} > <ComissoesConteudo /> </PageLayout> </MfaGate> );"
    },
    {
     "file": "src/pages/ContabilidadePage.tsx",
@@ -232595,6 +232744,30 @@
    {
     "file": "src/pages/__tests__/ColaboradoresPage.test.tsx",
     "name": "não oferece mais "
+   },
+   {
+    "file": "src/pages/__tests__/ComissoesPage.test.tsx",
+    "name": "ComissoesPage"
+   },
+   {
+    "file": "src/pages/__tests__/ComissoesPage.test.tsx",
+    "name": "nega quem o banco não autoriza e não pede os dados"
+   },
+   {
+    "file": "src/pages/__tests__/ComissoesPage.test.tsx",
+    "name": "mostra a taxa de cada pessoa com a origem"
+   },
+   {
+    "file": "src/pages/__tests__/ComissoesPage.test.tsx",
+    "name": "mostra o vazio quando não há exceção"
+   },
+   {
+    "file": "src/pages/__tests__/ComissoesPage.test.tsx",
+    "name": "não salva sem escolher o alvo"
+   },
+   {
+    "file": "src/pages/__tests__/ComissoesPage.test.tsx",
+    "name": "encerra regra vigente só depois de confirmar"
    },
    {
     "file": "src/pages/__tests__/ComunicacaoInternaPage.test.tsx",
@@ -277702,6 +277875,7 @@
     "raises": [],
     "tables": [
      "asos",
+     "auth",
      "colaboradores",
      "logs_sistema",
      "notificacoes",
@@ -277716,10 +277890,11 @@
     "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; BEGIN FOR v_alerta IN SELECT empresa_id, empresa_nome, last_backup_at, hours_since FROM public.alert_stale_backup() WHERE empresa_id IS NOT NULL LOOP FOR v_user IN SELECT DISTINCT ur.user_id FROM public.user_roles ur JOIN public.user_empresas ue ON ue.user_id = ur.user_id WHERE ue.empresa_id = v_alerta.empresa_id AND ur.role IN ('admin', 'rh') LOOP INSERT INTO public.notificacoes ( user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, data_referencia, lida ) SELECT v_user.user_id, v_alerta.empresa_id, 'backup_parado', '💾 Backup sem execução há mais de 24h', format( 'O último backup de %s terminou em %s (%s h atrás). …",
+    "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; BEGIN FOR v_alerta IN SELECT empresa_id, empresa_nome, last_backup_at, hours_since FROM public.alert_stale_backup() WHERE empresa_id IS NOT NULL LOOP FOR v_user IN SELECT DISTINCT ur.user_id FROM public.user_roles ur JOIN public.user_empresas ue ON ue.user_id = ur.user_id JOIN auth.users au ON au.id = ur.user_id WHERE ue.empresa_id = v_alerta.empresa_id AND ur.role IN ('admin', 'rh') LOOP INSERT INTO public.notificacoes ( user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, data_referencia, lida ) SELECT v_user.user_id, v_alerta.empresa_id, 'backup_parado', '💾 Backup sem execução há mais de 24h', format( 'O último …",
     "raises": [],
     "tables": [
      "alert_stale_backup",
+     "auth",
      "logs_sistema",
      "notificacoes",
      "user_empresas",
@@ -288293,13 +288468,18 @@
      "concluido": [
       "compara:src/components/avaliacao/pdiComum.ts"
      ],
+     "cancelada": [
+      "compara:src/components/comissoes/ComissaoRegrasCard.tsx"
+     ],
+     "vigente": [
+      "compara:src/components/comissoes/ComissaoRegrasCard.tsx",
+      "escreve:src/components/comissoes/tipos.ts",
+      "escreve:src/components/premiacoes/premiacoesComum.ts"
+     ],
      "revogado": [
       "compara:src/components/ponto/EspelhosAssinadosPanel.tsx"
      ],
      "futura": [
-      "escreve:src/components/premiacoes/premiacoesComum.ts"
-     ],
-     "vigente": [
       "escreve:src/components/premiacoes/premiacoesComum.ts"
      ],
      "encerrada": [
@@ -328650,7 +328830,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 791,
+   "lines": 794,
    "exports": [
     "function App"
    ],
@@ -329104,6 +329284,12 @@
     },
     {
      "path": "perfil",
+     "component": "LazyPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "comissoes",
      "component": "LazyPage",
      "guard": "",
      "roles": []
@@ -345345,6 +345531,118 @@
     "não envia nada enquanto a recontratação está em andamento"
    ]
   },
+  "src/components/comissoes/ComissaoPorColaboradorCard.tsx": {
+   "path": "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+   "lines": 69,
+   "exports": [
+    "function ComissaoPorColaboradorCard"
+   ],
+   "calc_fns": [
+    {
+     "name": "ComissaoPorColaboradorCard",
+     "params": "{ empresaId }: { empresaId?: string }",
+     "body": "const [busca, setBusca] = useState(''); const { data = [], isLoading, error, refetch } = useComissaoPorColaborador(empresaId); const termo = busca.trim().toLowerCase(); const linhas = data.filter((l) => !termo || `${l.nome} ${l.cargo}`.toLowerCase().includes(termo)); return ( <Card className=\"rounded-2xl\"> <CardHeader> <CardTitle className=\"font-display\">Quanto cada pessoa ganha hoje</CardTitle> <CardDescription>A regra da pessoa vale acima da do cargo, que vale acima do padrão.</CardDescription …"
+    }
+   ]
+  },
+  "src/components/comissoes/ComissaoRegrasCard.tsx": {
+   "path": "src/components/comissoes/ComissaoRegrasCard.tsx",
+   "lines": 262,
+   "exports": [
+    "function ComissaoRegrasCard"
+   ],
+   "tables": [
+    {
+     "table": "cargos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cargos": [
+     "empresa_id",
+     "id",
+     "nome"
+    ]
+   },
+   "rpc": [
+    "arquivar_comissao_regra",
+    "comissao_regras_listar",
+    "encerrar_comissao_regra",
+    "salvar_comissao_regra"
+   ],
+   "errors": [
+    " className=",
+    "Informe o início da vigência.",
+    "Informe um percentual entre 0 e 100.",
+    "Nenhuma empresa selecionada"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "cancelada",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "vigente",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "vigente",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "ComissaoRegrasCard",
+     "params": "{ empresaId }: { empresaId?: string }",
+     "body": "const qc = useQueryClient(); const [escopo, setEscopo] = useState<'cargo' | 'colaborador'>('cargo'); const [alvo, setAlvo] = useState(''); const [percentual, setPercentual] = useState(''); const [inicio, setInicio] = useState(todayLocalISO()); const [motivo, setMotivo] = useState(''); const cargos = useQuery({ queryKey: ['comissao-cargos', empresaId], queryFn: async () => { const { data, error } = await supabase .from('cargos') .select('id, nome') .eq('empresa_id', empresaId!) .order('nome'); if …"
+    }
+   ]
+  },
+  "src/components/comissoes/tipos.ts": {
+   "path": "src/components/comissoes/tipos.ts",
+   "lines": 40,
+   "exports": [
+    "interface ComissaoColaborador",
+    "interface ComissaoRegra",
+    "const ORIGEM_LABEL",
+    "const chaveComissao",
+    "const formatarData",
+    "const formatarTaxa"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "vigente",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "O prefixo 'parametros-comissao' faz o salvamento do padrão (ComissaoConfigTab)"
+   ],
+   "calc_fns": [
+    {
+     "name": "chaveComissao",
+     "params": "parte: 'por-colaborador' | 'regras', empresaId?: string",
+     "body": ""
+    }
+   ]
+  },
+  "src/components/comissoes/useComissaoPorColaborador.ts": {
+   "path": "src/components/comissoes/useComissaoPorColaborador.ts",
+   "lines": 16,
+   "exports": [
+    "function useComissaoPorColaborador"
+   ],
+   "rpc": [
+    "comissao_por_colaborador"
+   ],
+   "hooks": [
+    "useComissaoPorColaborador"
+   ]
+  },
   "src/components/contabilidade/ProvisoesTab.tsx": {
    "path": "src/components/contabilidade/ProvisoesTab.tsx",
    "lines": 137,
@@ -350567,7 +350865,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 881,
+   "lines": 886,
    "exports": [
     "const menuGroups",
     "function AppSidebar"
@@ -350599,6 +350897,9 @@
      "value": "ativo",
      "kind": "filtra"
     }
+   ],
+   "role_checks": [
+    "rh"
    ],
    "rule_comments": [
     "RLS/permissão → some silenciosamente"
@@ -376426,6 +376727,28 @@
     }
    ]
   },
+  "src/pages/ComissoesPage.tsx": {
+   "path": "src/pages/ComissoesPage.tsx",
+   "lines": 59,
+   "exports": [
+    "function ComissoesPage"
+   ],
+   "rpc": [
+    "comissao_pode_ajustar"
+   ],
+   "calc_fns": [
+    {
+     "name": "ComissoesConteudo",
+     "params": "",
+     "body": "const { empresaAtual } = useEmpresas(); const empresaId = empresaAtual?.id; // Quem decide é o banco (admin, RH da empresa ou autorizado). Mesma chave do ComissaoConfigTab. const acesso = useQuery({ queryKey: ['comissao-pode-ajustar', empresaId], queryFn: async () => { const { data, error } = await supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! }); if (error) throw error; return data === true; }, enabled: !!empresaId, }); if (!empresaId) return <EmptyState title=\"Nenhuma empresa …"
+    },
+    {
+     "name": "ComissoesPage",
+     "params": "",
+     "body": "return ( <MfaGate> <PageTitle title=\"Comissões\" description=\"Percentual de comissão por padrão, cargo e pessoa\" /> <PageLayout title=\"Comissões\" description=\"Padrão, exceções por cargo e por pessoa, com vigência\" icon={<Percent className=\"h-5 w-5 text-primary-foreground\" />} > <ComissoesConteudo /> </PageLayout> </MfaGate> );"
+    }
+   ]
+  },
   "src/pages/ComunicacaoInternaPage.tsx": {
    "path": "src/pages/ComunicacaoInternaPage.tsx",
    "lines": 605,
@@ -381056,6 +381379,19 @@
     "mostra estado de erro quando useColaboradores() retorna error",
     "o filtro de status oferece ",
     "não oferece mais "
+   ]
+  },
+  "src/pages/__tests__/ComissoesPage.test.tsx": {
+   "path": "src/pages/__tests__/ComissoesPage.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "ComissoesPage",
+    "nega quem o banco não autoriza e não pede os dados",
+    "mostra a taxa de cada pessoa com a origem",
+    "mostra o vazio quando não há exceção",
+    "não salva sem escolher o alvo",
+    "encerra regra vigente só depois de confirmar"
    ]
   },
   "src/pages/__tests__/ComunicacaoInternaPage.test.tsx": {
@@ -407325,7 +407661,7 @@
   },
   "supabase/functions/external-db-bridge/validation.test.ts": {
    "path": "supabase/functions/external-db-bridge/validation.test.ts",
-   "lines": 495,
+   "lines": 497,
    "is_test": true,
    "errors": [
     "FALHOU: ",
@@ -407344,9 +407680,9 @@
     "rotinas de lockout, IP, rate-limit e manutenção não atravessam o bridge.",
     "consumir_pendencias_medida_no_holerite (leva ao holerite o desconto",
     "de comissao (20261215140000_comissao_percentual_parametro.sql -- leitura",
+    "justificar a RPC nova. 143 -> 148: comissao por cargo e pessoa",
     "nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist",
-    "11. P1-013: body.single — validação de tipos e bounds",
-    "Documenta comportamento: cliente deve estar preparado para PGRST116"
+    "11. P1-013: body.single — validação de tipos e bounds"
    ],
    "doc": "Bateria adversarial da camada de validação do external-db-bridge. Roda com: deno test validation.test.ts Objetivo: provar que injeção/bypass são rejeitados e que os identificadores legítimos do PostgREST continuam aceitos. Centenas de cenários.",
    "tests": [
@@ -407385,7 +407721,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 515,
+   "lines": 519,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -407434,11 +407770,11 @@
     "(Todas as tabelas de negócio; para leitura, RLS externo protege.)",
     "Somente RPCs explicitamente listadas são invocáveis via bridge.",
     "Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.",
+    "Comissao por cargo e por pessoa (20261225110000): todas checam",
     "dentro; a empresa nao e apagada (prazo legal de guarda do dado",
     "Consome a pendencia de desconto disciplinar no holerite da competencia",
     "\"Aplicar desconto\" recebe 403.",
-    "as duas verificam permissão/lockout por dentro (ver",
-    "sendo a fonte única da regra de autorização. Ver"
+    "as duas verificam permissão/lockout por dentro (ver"
    ],
    "doc": "external-db-bridge — camada de validação de segurança (extraída para ser testável em isolamento). Fonte única da verdade: index.ts importa daqui e a suíte validation.test.ts exercita centenas de cenários adversariais.",
    "percents": [
@@ -420383,7 +420719,7 @@
   },
   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql": {
    "path": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
-   "lines": 236,
+   "lines": 238,
    "uses_service_role": true
   },
   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql": {
@@ -420896,10 +421232,31 @@
   }
  },
  "git": {
-  "sha": "b63648bf9b25194f30e7b19069c486464e438a16",
+  "sha": "a403acd92e74ec318e7abdd8e967ca26b2f6f3f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a403acd",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "src/App.tsx",
+     "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+     "src/components/comissoes/ComissaoRegrasCard.tsx",
+     "src/components/comissoes/tipos.ts",
+     "src/components/comissoes/useComissaoPorColaborador.ts",
+     "src/components/layout/AppSidebar.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/ComissoesPage.tsx",
+     "src/pages/__tests__/ComissoesPage.test.tsx",
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/functions/external-db-bridge/validation.ts",
+     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
+    ]
+   },
    {
     "sha": "b63648b",
     "date": "2026-12-26",
@@ -422329,23 +422686,12 @@
     "files": [
      "docs/auditoria/atualizacao-2026-12-14/orfaos.md"
     ]
-   },
-   {
-    "sha": "de7406d",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/lib/__tests__/utils.cn.test.ts",
-     "src/lib/utils.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    8
+    7
    ],
    [
     "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -422378,6 +422724,14 @@
    [
     "src/components/ponto/PontoClockRegister.tsx",
     4
+   ],
+   [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+    3
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -422413,14 +422767,6 @@
    ],
    [
     "src/pages/ContabilidadePage.tsx",
-    3
-   ],
-   [
-    "src/pages/DashboardExecutivoPage.tsx",
-    3
-   ],
-   [
-    "src/pages/DashboardPage.tsx",
     3
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b63648bf9b25194f30e7b19069c486464e438a16",
+  "commit": "a403acd92e74ec318e7abdd8e967ca26b2f6f3f3",
   "branch": "main",
-  "data_commit": "2026-12-26T20:43:51Z",
+  "data_commit": "2026-12-26T22:40:19Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a403acd",
+    "data": "2026-12-26",
+    "assunto": "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)"
+   },
    {
     "sha": "b63648b",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "cb5cc51",
     "data": "2026-12-24",
     "assunto": "fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)"
-   },
-   {
-    "sha": "9487c84",
-    "data": "2026-12-24",
-    "assunto": "fix(edge): ajusta os limites por minuto ao uso real do app (#1985)"
    }
   ],
-  "arquivos_mudados_7d": 969,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "pasta": "src/components/dashboard",
@@ -227,6 +227,10 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 9
    },
    {
@@ -234,7 +238,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
     "mudancas": 6
    },
@@ -271,6 +275,10 @@
    },
    {
     "arquivo": "infra/github/action-pins.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/pages/ContabilidadePage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/DashboardPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/FaltasPage.tsx",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5553,
-  "arquivos_codigo": 3100,
-  "linhas_codigo": 596321,
-  "rotas": 125,
+  "arquivos_total": 5559,
+  "arquivos_codigo": 3106,
+  "linhas_codigo": 596921,
+  "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 104,
-  "modulos": 101,
-  "componentes": 767,
-  "hooks": 157,
+  "itens_menu": 105,
+  "modulos": 102,
+  "componentes": 770,
+  "hooks": 158,
   "edge_functions": 79,
   "tabelas": 457,
   "migrations": 1638,
   "cron_jobs": 45,
-  "testes": 1221,
+  "testes": 1222,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1316,7 +1316,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 791
+   "linhas": 794
   },
   "src/assets": {
    "arquivos": 1,
@@ -1327,8 +1327,8 @@
    "linhas": 3378
   },
   "src/components": {
-   "arquivos": 1336,
-   "linhas": 257489
+   "arquivos": 1340,
+   "linhas": 257881
   },
   "src/constants": {
    "arquivos": 11,
@@ -1348,7 +1348,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28417
+   "linhas": 28441
   },
   "src/lib": {
    "arquivos": 53,
@@ -1363,8 +1363,8 @@
    "linhas": 10297
   },
   "src/pages": {
-   "arquivos": 193,
-   "linhas": 65832
+   "arquivos": 195,
+   "linhas": 66007
   },
   "src/providers": {
    "arquivos": 6,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 363,
-   "linhas": 47863
+   "linhas": 47869
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,7 +1438,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26919
+   "linhas": 26943
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",

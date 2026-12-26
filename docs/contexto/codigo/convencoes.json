@@ -3,17 +3,17 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (118)",
+   "src/pages (119)",
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (641)",
-   "src/pages (118)",
+   "src/components (643)",
+   "src/pages (119)",
    "src/contexts (3)"
   ],
   "hooks": [
    "src/hooks (136)",
-   "src/components (10)",
+   "src/components (11)",
    "src/contexts (4)"
   ],
   "servicos_logica": [
@@ -22,7 +22,7 @@
    "src/lib (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (991)",
+   "co-localizado (__tests__) (992)",
    "co-localizado (*.test) (162)",
    "e2e/ (38)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 26,
  "extensao_componentes": [
-  ".tsx (767)"
+  ".tsx (770)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)",
    "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)",
    "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)",
    "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)",
-   "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)",
-   "chore: atualiza o grafo do Graphify [auto] (#1951)"
+   "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

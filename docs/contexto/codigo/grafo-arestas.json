@@ -132,6 +132,7 @@
    "src/pages/ColaboradorDetalhesPage.tsx",
    "src/pages/ColaboradorFormPage.tsx",
    "src/pages/ColaboradoresPage.tsx",
+   "src/pages/ComissoesPage.tsx",
    "src/pages/ComunicacaoInternaPage.tsx",
    "src/pages/ConfiguracoesPage.tsx",
    "src/pages/ContabilidadePage.tsx",
@@ -2128,6 +2129,40 @@
   "src/components/colaboradores/index.ts": [
    "src/components/colaboradores/ColaboradorFilters.tsx",
    "src/components/colaboradores/ColaboradorHistory.tsx"
+  ],
+  "src/components/comissoes/ComissaoPorColaboradorCard.tsx": [
+   "src/components/comissoes/tipos.ts",
+   "src/components/comissoes/useComissaoPorColaborador.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/sync-error-state.tsx",
+   "src/components/ui/table.tsx"
+  ],
+  "src/components/comissoes/ComissaoRegrasCard.tsx": [
+   "src/components/comissoes/tipos.ts",
+   "src/components/comissoes/useComissaoPorColaborador.ts",
+   "src/components/forms/index.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/date-picker.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/sync-error-state.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/utils/dateLocal.ts",
+   "src/utils/safeError.ts"
+  ],
+  "src/components/comissoes/useComissaoPorColaborador.ts": [
+   "src/components/comissoes/tipos.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/contabilidade/ProvisoesTab.tsx": [
    "src/components/ui/button.tsx",
@@ -7810,6 +7845,19 @@
    "src/services/loggerService.ts",
    "src/services/piiAccessLogService.ts",
    "src/types/entities.ts"
+  ],
+  "src/pages/ComissoesPage.tsx": [
+   "src/components/MfaGate.tsx",
+   "src/components/PageTitle.tsx",
+   "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
+   "src/components/comissoes/ComissaoRegrasCard.tsx",
+   "src/components/layout/index.ts",
+   "src/components/settings/ComissaoConfigTab.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/sync-error-state.tsx",
+   "src/hooks/useEmpresas.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/ComunicacaoInternaPage.tsx": [
    "src/components/PageTitle.tsx",

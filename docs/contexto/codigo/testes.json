@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1221,
+ "total": 1222,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1171
+  "unit": 1172
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 991
+   "arquivos": 992
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7899,6 +7899,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/pages/__tests__/ComissoesPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/pages/ComissoesPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/pages/__tests__/ComunicacaoInternaPage.test.tsx",
    "tipo": "unit",
    "linhas": 145,
@@ -10944,7 +10953,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
    "tipo": "unit",
-   "linhas": 495,
+   "linhas": 497,
    "testa": [
     "supabase/functions/external-db-bridge/access.ts",
     "supabase/functions/external-db-bridge/request-schema.ts",
@@ -12131,6 +12140,7 @@
   "src/pages/CienciaMedidaPage.tsx": 1,
   "src/pages/ColaboradorFormPage.tsx": 1,
   "src/pages/ColaboradoresPage.tsx": 1,
+  "src/pages/ComissoesPage.tsx": 1,
   "src/pages/ComunicacaoInternaPage.tsx": 1,
   "src/pages/ContabilidadePage.tsx": 1,
   "src/pages/ContratosGeradosPage.tsx": 1,
@@ -12539,6 +12549,7 @@
    "src/components/animate-ui/primitives/animate/tabs.tsx",
    "src/components/animate-ui/primitives/effects/highlight.tsx",
    "src/components/avaliacao/useHistoricoFeedback.ts",
+   "src/components/comissoes/useComissaoPorColaborador.ts",
    "src/components/dashboard/useMorningBriefing.ts",
    "src/components/turnos/useTurnosEscalas.ts",
    "src/contexts/index.ts",

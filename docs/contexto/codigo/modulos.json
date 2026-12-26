@@ -2085,6 +2085,78 @@
    ]
   },
   {
+   "modulo": "components/comissoes",
+   "arquivos": 4,
+   "testes": 0,
+   "linhas": 387,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useComissaoPorColaborador"
+   ],
+   "hooks_definidos": [
+    "useComissaoPorColaborador"
+   ],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "cargos"
+   ],
+   "rpcs": [
+    "arquivar_comissao_regra",
+    "comissao_por_colaborador",
+    "comissao_regras_listar",
+    "encerrar_comissao_regra",
+    "log_frontend_error",
+    "salvar_comissao_regra"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "alert"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "cargos"
+    ],
+    "rpcs": [
+     "arquivar_comissao_regra",
+     "comissao_por_colaborador",
+     "comissao_regras_listar",
+     "encerrar_comissao_regra",
+     "salvar_comissao_regra"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/forms",
+    "components/ui",
+    "integrations/supabase",
+    "utils"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "sonner"
+   ]
+  },
+  {
    "modulo": "components/contabilidade",
    "arquivos": 1,
    "testes": 1,
@@ -3994,6 +4066,7 @@
    "importado_por_outros_modulos": [
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/comissoes",
     "components/settings",
     "pages"
    ],
@@ -4211,7 +4284,7 @@
    "modulo": "components/layout",
    "arquivos": 15,
    "testes": 4,
-   "linhas": 2646,
+   "linhas": 2651,
    "itens_menu": [],
    "telas": [
     "/"
@@ -8400,6 +8473,7 @@
     "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/comissoes",
     "components/contabilidade",
     "components/contratacao",
     "components/contratos",
@@ -10192,7 +10266,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 6,
    "testes": 5,
-   "linhas": 27687,
+   "linhas": 27711,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10235,6 +10309,7 @@
     "components/beneficios",
     "components/clinicas",
     "components/colaborador-detalhes",
+    "components/comissoes",
     "components/contratacao",
     "components/dashboard",
     "components/descontos",
@@ -10502,9 +10577,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 124,
+   "arquivos": 125,
    "testes": 0,
-   "linhas": 55268,
+   "linhas": 55327,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10527,6 +10602,7 @@
     "Centros de Custo",
     "Clínicas Parceiras",
     "Colaboradores",
+    "Comissões",
     "Compliance Folha",
     "Comunicação",
     "Configurações",
@@ -10653,6 +10729,7 @@
     "/colaboradores/:id",
     "/colaboradores/editar/:id",
     "/colaboradores/novo",
+    "/comissoes",
     "/comunicacao-interna",
     "/configuracoes",
     "/configuracoes/contratos-templates",
@@ -10736,7 +10813,7 @@
     "/workflows"
    ],
    "rotas_http": [],
-   "componentes": 118,
+   "componentes": 119,
    "hooks_locais": [
     "useASOs",
     "useAcessoBancarioAuditoria",
@@ -10785,6 +10862,7 @@
     "useColaboradores",
     "useColaboradoresEquipePonto",
     "useColetoresPonto",
+    "useComissaoPorColaborador",
     "useCompetenciasColaborador",
     "useConcluirTarefa",
     "useConfiguracoesIntervalo",
@@ -11397,6 +11475,7 @@
     "alert_stale_backup",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "arquivar_comissao_regra",
     "assinar_aviso_ferias",
     "assinar_desligamento",
     "assinar_espelho_ponto",
@@ -11407,6 +11486,8 @@
     "colaborador_usa_relogio",
     "colaborador_usa_relogio_por_id",
     "comissao_pode_ajustar",
+    "comissao_por_colaborador",
+    "comissao_regras_listar",
     "complete_admission_esocial_event",
     "consumir_pendencias_medida_no_holerite",
     "contrato_assinar_por_token",
@@ -11424,6 +11505,7 @@
     "dp_telemetria_listar",
     "dp_telemetria_purgar",
     "editar_feedback_seguro",
+    "encerrar_comissao_regra",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
@@ -11486,6 +11568,7 @@
     "revogar_espelho_ponto",
     "rpc_colaboradores_rh",
     "salvar_comissao_percentual",
+    "salvar_comissao_regra",
     "search_audit_unified",
     "sec_audit_policies",
     "sec_verify_seals_admin",
@@ -11533,6 +11616,7 @@
     "VITE_AUTH_GOOGLE_ENABLED",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_E2E_BYPASS_MFA",
     "VITE_GESTAO_MOCK",
     "VITE_HOMOLOG_ORIGEM",
     "VITE_LAYOUT_MOCK",
@@ -11688,6 +11772,7 @@
      "clinicas_proximas",
      "colaborador_usa_relogio",
      "colaborador_usa_relogio_por_id",
+     "comissao_pode_ajustar",
      "contrato_assinar_por_token",
      "contrato_consultar_por_token",
      "contrato_preview_url_por_token",
@@ -11735,6 +11820,7 @@
     "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/comissoes",
     "components/contabilidade",
     "components/contratacao",
     "components/contratos",
@@ -11811,7 +11897,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 69,
+   "testes": 70,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13570,6 +13656,7 @@
     "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/comissoes",
     "components/contabilidade",
     "components/contratos",
     "components/convenios",
