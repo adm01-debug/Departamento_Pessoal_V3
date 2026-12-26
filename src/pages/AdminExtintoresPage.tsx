@@ -94,7 +94,7 @@ const TIPOS = [
 ];
 
 const statusVariant = (s: string) =>
-  s === 'ATIVO' ? 'default' : s === 'VENCIDO' ? 'destructive' : s === 'MANUTENCAO' ? 'secondary' : 'outline';
+  s === 'ATIVO' ? 'success' : s === 'VENCIDO' ? 'error' : s === 'MANUTENCAO' ? 'warning' : 'default';
 
 export default function AdminExtintoresPage() {
   const idCampo1 = useId();
