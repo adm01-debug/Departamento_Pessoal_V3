@@ -81,7 +81,11 @@ test.describe('Cleanup do seed E2E (W60 — executa antes do logout)', () => {
       .eq('empresa_id', seedEmpresaId);
     expect(folhasErr, 'leitura das folhas da empresa sintética não deve falhar').toBeNull();
     for (const folha of folhas ?? []) {
-      const { error } = await client.from('folhas_pagamento').delete().eq('id', folha.id);
+      const { error } = await client
+        .from('folhas_pagamento')
+        .delete()
+        .eq('id', folha.id)
+        .eq('empresa_id', seedEmpresaId);
       expect(error, 'exclusão da folha sintética não deve falhar').toBeNull();
     }
 
