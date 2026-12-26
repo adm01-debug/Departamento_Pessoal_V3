@@ -1,4 +1,4 @@
-import { assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
+import { assertEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
 import { calcIRRF } from './irrf.ts';
 
 // Referências calculadas pela implementação do front
@@ -58,4 +58,17 @@ Deno.test('calcIRRF nos casos de férias e 13º de 2026', () => {
   assertEquals(calcIRRF(4000, 0, '2026-12'), 0);
   // 13º de R$ 10.000: desconto simplificado substitui o INSS, não soma com ele
   assertEquals(calcIRRF(10000, 0, '2026-12'), 1569.55);
+});
+
+// Exercício sem tabela homologada FALHA, não cai na tabela do ano vizinho.
+// Antes `calcIRRF(5000, 0, '2027-01')` devolvia o imposto da tabela de 2026 em
+// silêncio, enquanto `calcularINSS(5000, '2027-01')` recusava a mesma
+// competência — front e edge agora erram juntos e para o mesmo lado.
+Deno.test('calcIRRF recusa exercício sem tabela homologada', () => {
+  assertThrows(
+    () => calcIRRF(5000, 0, '2027-01'),
+    Error,
+    'Tabela IRRF não homologada para a referência 2027-01',
+  );
+  assertThrows(() => calcIRRF(5000, 0, '2024-12'), Error, 'Tabela IRRF não homologada');
 });
