@@ -4,6 +4,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -614,13 +615,7 @@ export default function CalculadoraRescisaoPage() {
                   <Label htmlFor={idCampo2} className="font-body text-xs">
                     CPF
                   </Label>
-                  <Input
-                    value={form.cpf}
-                    onChange={(e) => set('cpf', e.target.value)}
-                    className="rounded-xl"
-                    placeholder="000.000.000-00"
-                    id={idCampo2}
-                  />
+                  <CPFInput value={form.cpf} onChange={(v) => set('cpf', v)} className="rounded-xl" id={idCampo2} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">

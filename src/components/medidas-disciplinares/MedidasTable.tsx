@@ -25,6 +25,7 @@ import { safeHref } from '@/utils/safeUrl';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { motivoBloqueioEdicao, podeEditarMedida } from './medidaEdicao';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { formatarCpfDigitacao } from '@/lib/masks';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Adv. Verbal',
@@ -167,12 +168,12 @@ export function MedidasTable({
                           <TooltipContent className="text-xs">
                             <div>
                               {m.testemunha_1_nome}
-                              {m.testemunha_1_cpf && ` (${m.testemunha_1_cpf})`}
+                              {m.testemunha_1_cpf && ` (${formatarCpfDigitacao(m.testemunha_1_cpf)})`}
                             </div>
                             {m.testemunha_2_nome && (
                               <div>
                                 {m.testemunha_2_nome}
-                                {m.testemunha_2_cpf && ` (${m.testemunha_2_cpf})`}
+                                {m.testemunha_2_cpf && ` (${formatarCpfDigitacao(m.testemunha_2_cpf)})`}
                               </div>
                             )}
                           </TooltipContent>
