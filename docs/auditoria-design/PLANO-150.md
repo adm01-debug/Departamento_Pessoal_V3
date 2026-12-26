@@ -256,7 +256,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'ChevronRight|grid-cols-2' src/components/dashboard/WorkforceHealthScore.tsx` = 0 (hoje 3). Em /dashboard, a 375, 1280, 1366 e 1920 px, Turnover, Absenteísmo, Passivo e Férias aparecem inteiros, sem reticências (`scrollWidth <= clientWidth` em cada rótulo). Em 1366x768 o cartão fica no máximo 32 px mais alto do que hoje (de 317 para 349 px na simulação). O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E011 — Empilhar cada etapa do processamento da folha para acabar com a sobreposição
 
@@ -344,7 +344,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'max-w-\[(220|160)px\]' src/components/colaboradores/ColaboradorTable.tsx` = 4 (hoje sem resultado). Em /colaboradores, a 1366x768, com nome de 80 caracteres, Status e Ações ficam visíveis sem rolagem lateral e as linhas têm até 60 px. O nome completo aparece ao passar o mouse. Todo CPF e todo selo ocupam uma linha. Em 1920 px o nome mostra até 320 px. O teste citado passa.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E015 — Encaixar a barra de filtros de candidatos na tela, com 'Limpar filtros' visível
 
@@ -366,7 +366,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '"flex flex-nowrap items-center gap-2"' src/components/admissoes/GestaoCandidatos.tsx` = 0 (hoje 1). Em /admissoes, aba Gestão de Candidatos, a 1280 e a 1366x768, tudo fica em uma linha, 'Limpar filtros' aparece inteiro e `main.scrollWidth <= main.clientWidth`. Em 375 px a busca ocupa a primeira linha, os filtros quebram abaixo e a página não rola para o lado. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E016 — Manter Cancelar e Criar Admissão sempre visíveis na janela Nova Admissão
 
@@ -382,7 +382,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'sticky -bottom-5' src/components/admissoes/NovaAdmissaoDialog.tsx` = 1 (hoje sem resultado). Em /admissoes, ao abrir Nova Admissão a 1366x768 e a 375x812, Cancelar e Criar Admissão aparecem inteiros sem rolar. Rolando até o fim, o campo Observações fica todo visível acima do rodapé, e o rodapé continua colado na borda de baixo. Durante a rolagem nenhum campo aparece por cima dos botões. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E017 — Conter os cartões da jornada de integração na largura do celular
 
@@ -397,7 +397,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'grid grid-cols-1 gap-4 sm:grid-cols-2' src/pages/OnboardingPage.tsx` = 1 (hoje sem resultado). Em /onboarding, a 375 px, com nome comum e com nome de 80 caracteres, `main.scrollWidth <= main.clientWidth`, e o percentual, a data e 'Ver onboarding' aparecem inteiros. Em 1366x768 e 1920 px a grade continua com 3 colunas.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E018 — Trazer o menu de ações de Desligamentos para dentro da tabela em 1366
 
@@ -411,7 +411,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "hidden 2xl:table-cell" src/components/desligamentos/GestaoDesligamentos.tsx` retorna 2 (hoje não retorna nada). Em 1366x768 a tabela não rola na horizontal, o menu de ações aparece inteiro, nome e cargo ficam em uma linha cada, e a linha tem até 80 px mesmo com nome de 80 letras. Em 1536 e 1920 a coluna Motivo aparece e a tabela não rola. Clicar na linha em 1366 mostra o motivo no detalhe, no bloco Observações.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E019 — Mostrar inteiro o Valor Total Rescisões no indicador de Desligamentos
 
@@ -425,7 +425,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "font-bold truncate" src/components/desligamentos/DesligamentoKPIs.tsx` retorna 0 linhas (hoje 1). Em 375, 768, 1024, 1280 e 1366, 'R$ 123.456,78' aparece inteiro dentro do card. Em 375 e 768 nenhum card fica sozinho com espaço vazio ao lado. Em 1366 e 1920 os 5 cards ficam em uma fileira. `npx vitest run src/components/__tests__/DesligamentoKPIs.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E020 — Eliminar o vazio de 350 px entre indicadores e abas em Férias
 
@@ -469,7 +469,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "52rem|10\.5rem" src/components/turnos/CalendarioSemanal.tsx` retorna 0 linhas (hoje 4). Em 1366x768, com o menu aberto, as 7 colunas aparecem inteiras até o domingo, sem rolagem horizontal, e 'Administrativo' não é cortado. Em 1920 a grade continua ocupando o card. Em 375 a rolagem fica dentro do card, com o nome fixo à esquerda. `npx vitest run src/components/turnos/__tests__/CalendarioSemanal.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
@@ -2225,7 +2225,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c 'text-base md:text-control' src/components/ui/input.tsx src/components/ui/textarea.tsx src/components/ui/select.tsx = 1 em cada (hoje 0). O comando da mudança = 0 (hoje 48). npm run verificar:layout e npm run verificar:tipografia passam. Em 375, getComputedStyle(campo).fontSize = 16px em /admissoes (Nova Admissão), /colaboradores/novo e /despesas. Em 1366x768 e 1920, 14px e altura de 36 px sem mudança.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E050, E120
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
