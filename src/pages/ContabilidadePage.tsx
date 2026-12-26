@@ -88,6 +88,14 @@ export default function ContabilidadePage() {
   const planoContas = contabilQuery.data?.planoContas ?? EMPTY_PLA;
   const folhas = contabilQuery.data?.folhas ?? EMPTY_FLS;
   const loading = contabilQuery.isPending && !!empresaId;
+  const statusSped =
+    loading || contabilQuery.isError || !empresaId
+      ? '—'
+      : lancamentos.length === 0
+        ? 'Sem lançamentos'
+        : lancamentos.length === 1
+          ? '1 lançamento para exportar'
+          : `${lancamentos.length} lançamentos para exportar`;
 
   const loadData = () => {
     void contabilQuery.refetch();
@@ -213,8 +221,8 @@ export default function ContabilidadePage() {
                   <Zap className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-body">Status SPED</p>
-                  <p className="text-heading">Pronto para Envio</p>
+                  <p className="text-xs text-muted-foreground font-body">SPED</p>
+                  <p className="text-heading tabular-nums">{statusSped}</p>
                 </div>
               </CardContent>
             </Card>
