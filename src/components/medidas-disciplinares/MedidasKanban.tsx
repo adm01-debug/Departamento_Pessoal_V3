@@ -33,6 +33,7 @@ import { CITACAO_ART_474, excedeTetoSuspensao } from '@/schemas/medidasIntegraca
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { dataLocal } from '@/utils/dateLocal';
 
 type Status =
   'rascunho' | 'aguardando_gestor' | 'aguardando_rh' | 'aguardando_juridico' | 'aplicada' | 'rejeitada' | 'arquivada';
@@ -100,7 +101,7 @@ function CardMedida({ medida }: { medida: Medida }) {
       </p>
       <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{medida.descricao}</p>
       <p className="mt-2 text-[10px] text-muted-foreground">
-        {format(new Date(medida.data_ocorrencia), 'dd/MM/yyyy', { locale: ptBR })}
+        {format(dataLocal(medida.data_ocorrencia), 'dd/MM/yyyy', { locale: ptBR })}
       </p>
     </div>
   );

@@ -16,6 +16,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from './useEmpresas';
 import { useAuth } from '@/contexts';
 import { formatDateLocalISO } from '@/utils/dateLocal';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 /** Janela de apuração (primeiro e último dia, em `YYYY-MM-DD`). */
 export interface PeriodoApuracao {
@@ -82,15 +83,18 @@ export function useColaboradoresEquipePonto() {
     queryKey: ['ponto-equipe-ativa', empresaId],
     queryFn: async (): Promise<ColaboradorEquipe[]> => {
       if (!empresaId) return [];
-      const { data, error } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id, nome_completo')
-        .eq('empresa_id', empresaId)
-        .eq('status', 'ativo')
-        .order('nome_completo')
-        .limit(1000);
-      if (error) throw error;
-      return (data ?? []) as ColaboradorEquipe[];
+      return lerTodasAsPaginas(
+        (inicio, fim) =>
+          supabase
+            .from('v_colaboradores_pii_projetada')
+            .select('id, nome_completo')
+            .eq('empresa_id', empresaId)
+            .eq('status', 'ativo')
+            .order('nome_completo')
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<ColaboradorEquipe>>,
+        'equipe do ponto'
+      );
     },
     enabled: !!empresaId,
     staleTime: STALE_TIME_RESUMO,
@@ -114,9 +118,10 @@ export function usePodeGerirPonto() {
 /**
  * Registros de ponto da empresa na janela informada (mês corrente por padrão).
  *
- * `limit(5000)` é teto de segurança: uma empresa de 200 pessoas × 31 dias gera
- * ~6.200 linhas, então o card agrega o que veio e o "*" fica explícito no
- * `select` (só as colunas do resumo, sem `hash_digital`/`metadata`).
+ * Lê todas as páginas: uma empresa de 200 pessoas × 31 dias gera ~6.200 linhas
+ * e o PostgREST corta em 1.000 sem erro, o que deixava os totais do painel
+ * menores que o real. O `select` traz só as colunas do resumo, sem
+ * `hash_digital`/`metadata`.
  */
 export function useRegistrosPontoEmpresa(periodo: PeriodoApuracao) {
   const { empresaAtual } = useEmpresas();
@@ -126,18 +131,21 @@ export function useRegistrosPontoEmpresa(periodo: PeriodoApuracao) {
     queryKey: ['ponto-registros-competencia', empresaId, periodo.inicio, periodo.fim],
     queryFn: async (): Promise<RegistroPontoResumo[]> => {
       if (!empresaId) return [];
-      const { data, error } = await supabase
-        .from('registros_ponto')
-        .select(
-          'id, colaborador_id, data, entrada_1, saida_1, entrada_2, saida_2, horas_trabalhadas, horas_extras, horas_falta, atraso_minutos'
-        )
-        .eq('empresa_id', empresaId)
-        .gte('data', periodo.inicio)
-        .lte('data', periodo.fim)
-        .order('data', { ascending: false })
-        .limit(5000);
-      if (error) throw error;
-      return (data ?? []) as RegistroPontoResumo[];
+      return lerTodasAsPaginas(
+        (inicio, fim) =>
+          supabase
+            .from('registros_ponto')
+            .select(
+              'id, colaborador_id, data, entrada_1, saida_1, entrada_2, saida_2, horas_trabalhadas, horas_extras, horas_falta, atraso_minutos'
+            )
+            .eq('empresa_id', empresaId)
+            .gte('data', periodo.inicio)
+            .lte('data', periodo.fim)
+            .order('data', { ascending: false })
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<RegistroPontoResumo>>,
+        'registros de ponto'
+      );
     },
     enabled: !!empresaId,
     staleTime: STALE_TIME_RESUMO,

@@ -26,9 +26,13 @@ export const webhookSchema = z
     event: z.string().min(1, 'Evento é obrigatório').max(128),
     data: z.record(z.string(), z.unknown()),
     timestamp: z.string().datetime().optional(),
-    version: z.string().optional().default('v1'),
+    version: z.enum(['v1', 'v2']).optional().default('v1'),
   })
-  .strict();
+  .strict()
+  .refine((b) => b.version !== 'v2' || b.timestamp !== undefined, {
+    message: 'timestamp é obrigatório na v2',
+    path: ['timestamp'],
+  });
 
 export const healthcheckSchema = z.object({}).strict();
 
@@ -50,8 +54,14 @@ export const holeriteSchema = z.object({
   competencia: z
     .string()
     .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM')
-    .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), {
-      message: 'Tabela INSS homologada somente para competências de 2025 e 2026',
+    // O schema valida a FORMA da competência, não a homologação da tabela.
+    // Antes era `startsWith('2025-') || startsWith('2026-')`: a virada do
+    // exercício derrubava a geração de holerite com 400 antes de qualquer
+    // cálculo, e publicar as faixas do novo ano em `faixas_inss`/`faixas_irrf`
+    // não resolvia. Quem recusa exercício sem tabela homologada é o motor
+    // (_shared/inss.ts e _shared/irrf.ts), com mensagem que diz qual tabela falta.
+    .refine((value) => Number(value.slice(0, 4)) >= 2025, {
+      message: 'Competência anterior a 2025 não é suportada',
     }),
 });
 

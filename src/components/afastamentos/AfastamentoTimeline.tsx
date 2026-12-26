@@ -6,6 +6,7 @@ import { afastamentoService } from '@/services/afastamentoService';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Spinner } from '@/components/ui/spinner';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface AfastamentoTimelineProps {
   afastamentoId: string;
@@ -57,7 +58,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   <span className="text-[10px] text-muted-foreground uppercase font-semibold">Início</span>
                   <div className="flex items-center gap-1.5 text-sm font-medium">
                     <Calendar className="h-3 w-3 text-muted-foreground" />
-                    {afastamento?.data_inicio ? format(new Date(afastamento.data_inicio), 'dd/MM/yyyy') : '-'}
+                    {afastamento?.data_inicio ? format(dataLocal(afastamento.data_inicio), 'dd/MM/yyyy') : '-'}
                   </div>
                 </div>
                 <div className="space-y-1">
@@ -65,7 +66,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   <div className="flex items-center gap-1.5 text-sm font-medium">
                     <Clock className="h-3 w-3 text-muted-foreground" />
                     {afastamento?.data_fim_prevista
-                      ? format(new Date(afastamento.data_fim_prevista), 'dd/MM/yyyy')
+                      ? format(dataLocal(afastamento.data_fim_prevista), 'dd/MM/yyyy')
                       : '-'}
                   </div>
                 </div>
@@ -101,7 +102,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                       <div className="flex items-center justify-center md:justify-start gap-2">
                         <Calendar className="h-4 w-4 text-muted-foreground" />
                         <span className="text-sm font-medium line-through opacity-60">
-                          Até {prorr.data_fim_anterior ? format(new Date(prorr.data_fim_anterior), 'dd/MM/yyyy') : '-'}
+                          Até {prorr.data_fim_anterior ? format(dataLocal(prorr.data_fim_anterior), 'dd/MM/yyyy') : '-'}
                         </span>
                       </div>
                     </div>
@@ -119,7 +120,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                       </p>
                       <div className="flex items-center justify-center md:justify-end gap-2">
                         <span className="text-base font-bold text-orange-700">
-                          Até {prorr.data_fim_nova ? format(new Date(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
+                          Até {prorr.data_fim_nova ? format(dataLocal(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
                         </span>
                         <Badge className="bg-orange-500 text-white border-none text-[10px] h-5">EXTENDIDO</Badge>
                       </div>
@@ -202,7 +203,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   <div className="space-y-3">
                     <div>
                       <p className="text-sm font-bold text-blue-900">
-                        {format(new Date(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
+                        {format(dataLocal(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
                       </p>
                       <div className="flex flex-wrap gap-2 mt-1.5">
                         <Badge variant="outline" className="text-[9px] bg-blue-100/50 border-blue-200 text-blue-700">

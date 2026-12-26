@@ -24,7 +24,7 @@
  * NÃO executa geração real enquanto as flags estiverem desligadas.
  * ============================================================================
  */
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
 import { getCorsHeaders, handlePreflight } from '../_shared/contract.ts';
 import { checkRateLimitDuplo } from '../_shared/rateLimit.ts';
 import { gerarCapaDeTreinamento } from '../_shared/trainingImages/pipeline.ts';

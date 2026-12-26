@@ -1,3 +1,4 @@
+import { dataLocal } from '@/utils/dateLocal';
 /**
  * ============================================================================
  * GESTÃO DE DESEMPENHO — derivações compartilhadas.
@@ -98,9 +99,8 @@ export function contarItens(itens: unknown[], agora: number = Date.now()): Conta
 }
 
 /**
- * Formata o período de um ciclo exatamente como a área já exibia
- * (`new Date(valor).toLocaleDateString('pt-BR')`), preservando o comportamento
- * atual de fuso — nenhuma mudança de exibição.
+ * Formata o período de um ciclo em dd/mm/aaaa, no dia LOCAL (coluna DATE não
+ * recua um dia em UTC-3).
  */
 export function formatarPeriodo(inicio: unknown, fim: unknown): string {
   return `${formatarData(inicio)} - ${formatarData(fim)}`;
@@ -108,9 +108,9 @@ export function formatarPeriodo(inicio: unknown, fim: unknown): string {
 
 export function formatarData(data: unknown): string {
   if (!data) return '—';
-  const ms = new Date(String(data)).getTime();
+  const ms = dataLocal(String(data)).getTime();
   if (!Number.isFinite(ms)) return '—';
-  return new Date(String(data)).toLocaleDateString('pt-BR');
+  return new Date(ms).toLocaleDateString('pt-BR');
 }
 
 /**

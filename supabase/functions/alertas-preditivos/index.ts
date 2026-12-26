@@ -35,7 +35,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
-import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
+import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
@@ -99,11 +99,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: raw, errorResponse } = await parseJsonBody(req);
     if (errorResponse) return errorResponse;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return new Response(JSON.stringify({ error: 'Payload inválido' }), {
-        status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { empresaId, mode } = parsed.data;
 
     const authz = await requireRh(supabase, userData.user.id, empresaId, req);

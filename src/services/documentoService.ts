@@ -1,6 +1,7 @@
 import type { ListOptions, ListResponse } from './baseService';
 import { BaseService } from './baseService';
 import type { Documento } from '@/types/entities';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 /** Documento com o join de colaborador e metadados de storage opcionais retornados pelo Supabase. */
 export interface DocumentoListItem extends Documento {
@@ -30,17 +31,15 @@ class DocumentoService extends BaseService<Documento> {
 
   async listarDocumentos(empresaId: string, colaboradorId?: string): Promise<DocumentoListItem[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    let query = this.getQuery()
-      .select('*, colaborador:colaboradores(id, nome_completo, cpf)')
-      .eq('empresa_id', empresaId)
-      .order('created_at', { ascending: false })
-      .limit(200);
-
-    if (colaboradorId) query = query.eq('colaborador_id', colaboradorId);
-
-    const { data, error } = await query;
-    if (error) throw error;
-    return (data as DocumentoListItem[]) || [];
+    return lerTodasAsPaginas((inicio, fim) => {
+      let query = this.getQuery()
+        .select('*, colaborador:colaboradores(id, nome_completo, cpf)')
+        .eq('empresa_id', empresaId)
+        .order('created_at', { ascending: false })
+        .order('id');
+      if (colaboradorId) query = query.eq('colaborador_id', colaboradorId);
+      return query.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<DocumentoListItem>>;
+    }, 'documentos');
   }
 }
 

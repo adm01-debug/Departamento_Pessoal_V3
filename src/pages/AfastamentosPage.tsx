@@ -49,6 +49,7 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { dataLocal } from '@/utils/dateLocal';
 
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
@@ -96,7 +97,7 @@ export default function AfastamentosPage() {
     const data = months.map((m) => ({ name: m, total: 0 }));
 
     afastamentos.forEach((af) => {
-      const date = new Date(af.data_inicio);
+      const date = dataLocal(af.data_inicio);
       const monthIndex = date.getMonth();
       data[monthIndex].total += 1;
     });
@@ -269,12 +270,12 @@ export default function AfastamentosPage() {
                       colaborador: af.colaborador?.nome_completo || '-',
                       tipo: rotuloTipoAfastamento(af.tipo),
                       cid: af.cid || '-',
-                      inicio: format(new Date(af.data_inicio), 'dd/MM/yyyy'),
-                      fim: format(new Date(af.data_fim_prevista), 'dd/MM/yyyy'),
+                      inicio: format(dataLocal(af.data_inicio), 'dd/MM/yyyy'),
+                      fim: format(dataLocal(af.data_fim_prevista), 'dd/MM/yyyy'),
                       dias: af.dias_total ?? 0,
                       status: af.status ?? '-',
                       diasInss: af.dias_inss || 0,
-                      pericia: af.data_pericia ? format(new Date(af.data_pericia), 'dd/MM/yyyy') : '-',
+                      pericia: af.data_pericia ? format(dataLocal(af.data_pericia), 'dd/MM/yyyy') : '-',
                     }));
 
                     void registrarAcessoPII('afastamentos', 'export', {
@@ -355,10 +356,10 @@ export default function AfastamentosPage() {
                               </Badge>
                             </TableCell>
                             <TableCell>
-                              {p.data_fim_anterior ? format(new Date(p.data_fim_anterior), 'dd/MM/yyyy') : '-'}
+                              {p.data_fim_anterior ? format(dataLocal(p.data_fim_anterior), 'dd/MM/yyyy') : '-'}
                             </TableCell>
                             <TableCell className="font-semibold text-primary">
-                              {p.data_fim_nova ? format(new Date(p.data_fim_nova), 'dd/MM/yyyy') : '-'}
+                              {p.data_fim_nova ? format(dataLocal(p.data_fim_nova), 'dd/MM/yyyy') : '-'}
                             </TableCell>
                             <TableCell className="text-center text-xs text-muted-foreground">
                               {format(new Date(p.created_at), 'dd/MM/yyyy')}
@@ -398,7 +399,7 @@ export default function AfastamentosPage() {
                               {af.data_pericia ? (
                                 <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-medium">
                                   <CalendarIcon className="h-3 w-3" />
-                                  <span>Perícia: {format(new Date(af.data_pericia), 'dd/MM/yyyy')}</span>
+                                  <span>Perícia: {format(dataLocal(af.data_pericia), 'dd/MM/yyyy')}</span>
                                 </div>
                               ) : (
                                 <div className="flex items-center gap-1.5 text-[10px] text-warning font-semibold">

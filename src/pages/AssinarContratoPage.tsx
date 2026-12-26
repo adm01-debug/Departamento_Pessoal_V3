@@ -13,6 +13,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
 import { formatarCpfDigitacao } from '@/lib/masks';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface ContratoInfo {
   contrato_id: string;
@@ -324,13 +325,13 @@ export default function AssinarContratoPage() {
             {info.data_inicio && (
               <p>
                 <span className="text-muted-foreground">Início da vigência: </span>
-                {new Date(info.data_inicio).toLocaleDateString('pt-BR')}
+                {dataLocal(info.data_inicio).toLocaleDateString('pt-BR')}
               </p>
             )}
             {info.data_fim && (
               <p>
                 <span className="text-muted-foreground">Fim previsto: </span>
-                {new Date(info.data_fim).toLocaleDateString('pt-BR')}
+                {dataLocal(info.data_fim).toLocaleDateString('pt-BR')}
               </p>
             )}
             {info.sha256 && (

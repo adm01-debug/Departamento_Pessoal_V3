@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
-import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { BACKUP_AUDIT_READ_ACTIONS } from './backupAudit.ts';
@@ -149,7 +149,7 @@ serve(async (req: Request): Promise<Response> => {
     ]);
     const targetTables = (tables ?? [...ALLOWED_TABLES]).filter((t) => ALLOWED_TABLES.has(t));
     if (targetTables.length === 0) {
-      return createErrorResponse('Nenhuma tabela válida para backup', 422, 'VALIDATION_ERROR', undefined, req);
+      return createFieldErrorResponse('tables', 'Nenhuma tabela válida para backup', req);
     }
 
     if (action === 'status') {
@@ -183,7 +183,7 @@ serve(async (req: Request): Promise<Response> => {
 
     // action === 'run' — executa backup escopado por empresa (obrigatório)
     if (!empresaId) {
-      return createErrorResponse('empresaId é obrigatório para executar backup', 422, 'VALIDATION_ERROR', undefined, req);
+      return createFieldErrorResponse('empresaId', 'empresaId é obrigatório para executar backup', req);
     }
 
     const startedAtMs = Date.now();

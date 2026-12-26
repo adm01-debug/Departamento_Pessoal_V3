@@ -8,7 +8,7 @@ const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 describe('férias em dobra — art. 137 da CLT', () => {
   it('sem a flag o resultado é o de sempre (dobra zero)', () => {
-    const r = calcularFerias(3000, 30, 0);
+    const r = calcularFerias(3000, 30, 0, 0, false, 2026);
     expect(r.emDobra).toBe(false);
     expect(r.dobraFerias).toBe(0);
     expect(r.dobraTerco).toBe(0);
@@ -18,7 +18,7 @@ describe('férias em dobra — art. 137 da CLT', () => {
   });
 
   it('com a flag, férias e 1/3 dobram e o bruto vira 8.000', () => {
-    const r = calcularFerias(3000, 30, 0, 0, true);
+    const r = calcularFerias(3000, 30, 0, 0, true, 2026);
     expect(r.emDobra).toBe(true);
     expect(r.valorFerias).toBe(3000);
     expect(r.tercoConstitucional).toBe(1000);
@@ -30,14 +30,14 @@ describe('férias em dobra — art. 137 da CLT', () => {
   });
 
   it('INSS e IRRF incidem sobre a base dobrada', () => {
-    const simples = calcularFerias(3000, 30, 0);
-    const dobrada = calcularFerias(3000, 30, 0, 0, true);
+    const simples = calcularFerias(3000, 30, 0, 0, false, 2026);
+    const dobrada = calcularFerias(3000, 30, 0, 0, true, 2026);
     expect(dobrada.inss).toBeGreaterThan(simples.inss);
     expect(dobrada.liquido).toBe(round2(dobrada.bruto - dobrada.inss - dobrada.irrf));
   });
 
   it('o abono pecuniário não dobra', () => {
-    const r = calcularFerias(3000, 20, 10, 0, true);
+    const r = calcularFerias(3000, 20, 10, 0, true, 2026);
     expect(r.valorAbono).toBe(1000);
     expect(r.tercoAbono).toBe(333.33);
     expect(r.dobraFerias).toBe(2000);
@@ -46,7 +46,7 @@ describe('férias em dobra — art. 137 da CLT', () => {
   });
 
   it('o wrapper da tela repassa a flag do período aquisitivo', () => {
-    const r = calculoFerias.calcular({ salarioBase: 3000, diasFerias: 30, emDobra: true });
+    const r = calculoFerias.calcular({ ano: 2026, salarioBase: 3000, diasFerias: 30, emDobra: true });
     expect(r.emDobra).toBe(true);
     expect(r.bruto).toBe(8000);
     expect(r.feriasPagas).toBe(6000);
@@ -66,7 +66,7 @@ describe('férias em dobra — art. 137 da CLT', () => {
       terco: round2(tc + tc),
       bruto: round2(vf + tc + vf + tc + va + ta),
     };
-    const front = calcularFerias(salario, dias, abono, 0, true);
+    const front = calcularFerias(salario, dias, abono, 0, true, 2026);
     expect(front.feriasPagas).toBe(edgePago.ferias);
     expect(front.tercoPago).toBe(edgePago.terco);
     expect(front.bruto).toBe(edgePago.bruto);
