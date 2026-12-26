@@ -19,7 +19,6 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { AlertTriangle, FileText, Plus, Send, ShieldAlert, Clock, Skull, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { catParaForm, opcaoValida, podeEditarCat, prazoLimiteCat, vazioParaNull } from './adminCatEdicao';
-import { PageLayout } from '@/components/layout';
 
 const CAT_FORM_COLUMNS =
   'colaborador_id,data_acidente,hora_acidente,tipo_acidente,tipo_cat,cid_principal,parte_corpo_atingida,agente_causador,local_acidente,tipo_local,situacao_geradora,minutos_trabalhados_antes,houve_afastamento,dias_afastamento_estimado,houve_obito,houve_internacao,ultimo_dia_trabalhado,observacoes';
@@ -252,12 +251,17 @@ export default function AdminCatPage() {
   );
 
   return (
-    <PageLayout
-      title="CAT Eletrônica (S-2210)"
-      description="Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal."
-      icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
-      backTo={false}
-      actions={
+    <div className="p-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold flex items-center gap-2">
+            <ShieldAlert className="h-5 w-7 text-destructive" />
+            CAT Eletrônica (S-2210)
+          </h1>
+          <p className="text-muted-foreground text-sm">
+            Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal.
+          </p>
+        </div>
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>
             <Button>
@@ -406,7 +410,7 @@ export default function AdminCatPage() {
             </form>
           </DialogContent>
         </Dialog>
-      }
+      </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {kpi('Total', dashboard.total_cats, FileText, 'text-primary')}
@@ -488,6 +492,6 @@ export default function AdminCatPage() {
           )}
         </CardContent>
       </Card>
-    </PageLayout>
+    </div>
   );
 }
