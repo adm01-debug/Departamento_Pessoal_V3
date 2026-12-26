@@ -32,7 +32,7 @@ export function DctfTable({ data }: DctfTableProps) {
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Data Envio</TableHead>
-            <TableHead className="font-display">Valor Total</TableHead>
+            <TableHead className="font-display text-right">Valor Total</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -52,7 +52,7 @@ export function DctfTable({ data }: DctfTableProps) {
                 <TableCell className="font-body text-sm">
                   {d.data_transmissao ? new Date(d.data_transmissao).toLocaleDateString('pt-BR') : '—'}
                 </TableCell>
-                <TableCell className="font-body font-semibold">
+                <TableCell className="font-body font-semibold text-right tabular-nums">
                   {d.total_debitos ? formatCurrency(Number(d.total_debitos)) : '—'}
                 </TableCell>
               </TableRow>
@@ -86,7 +86,7 @@ export function SefipTable({ data }: SefipTableProps) {
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Arquivo</TableHead>
-            <TableHead className="font-display">Ações</TableHead>
+            <TableHead className="font-display text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -113,7 +113,7 @@ export function SefipTable({ data }: SefipTableProps) {
                     '—'
                   )}
                 </TableCell>
-                <TableCell>
+                <TableCell className="text-right">
                   {s.conteudo && (
                     <Button
                       size="sm"

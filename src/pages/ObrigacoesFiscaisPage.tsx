@@ -570,7 +570,7 @@ export default function ObrigacoesFiscaisPage() {
                   </p>
                   <Dialog open={openFgtsDigital} onOpenChange={setOpenFgtsDigital}>
                     <DialogTrigger asChild>
-                      <Button className="rounded-xl">
+                      <Button variant="outline" className="rounded-xl">
                         <Plus className="h-4 w-4 mr-1" />
                         Registrar guia GFD
                       </Button>
@@ -677,6 +677,7 @@ export default function ObrigacoesFiscaisPage() {
                     Receita continua no portal.
                   </p>
                   <Button
+                    variant="outline"
                     className="rounded-xl font-body gap-1.5"
                     data-testid="abrir-gerar-dctf"
                     onClick={() => setOpenDctf(true)}
