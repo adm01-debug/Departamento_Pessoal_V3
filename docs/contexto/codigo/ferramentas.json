@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2774)",
+   "TypeScript (2776)",
    "SQL (1724)",
    "Markdown (470)",
    "JavaScript (316)",
@@ -2336,6 +2336,10 @@
     "arquivos": 1
    },
    {
+    "host": "p.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "production.invalid",
     "arquivos": 1
    },
@@ -2401,6 +2405,14 @@
    },
    {
     "host": "updates.push.services.mozilla.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.promogifts.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "x.app",
     "arquivos": 1
    },
    {

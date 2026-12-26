@@ -19,11 +19,11 @@
   "servicos_logica": [
    "src/services (119)",
    "src/utils (47)",
-   "src/schemas (30)"
+   "src/lib (30)"
   ],
   "testes": [
    "co-localizado (__tests__) (991)",
-   "co-localizado (*.test) (161)",
+   "co-localizado (*.test) (162)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)",
    "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)",
    "chore: atualiza o grafo do Graphify [auto] (#1951)",
    "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)",
-   "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)",
-   "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)"
+   "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

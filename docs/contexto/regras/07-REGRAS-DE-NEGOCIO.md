@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0315f3b8af` · branch `main` · 2026-12-26 14:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f335f4bb8` · branch `main` · 2026-12-26 16:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4002,6 +4002,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (retryAfterSeconds !== undefined && retryAfterSeconds > 0) { return Math.min(retryAfterSeconds * 1000, maxDelayMs); } const exponential = baseDelayMs * Math.pow(2, attempt - 1); const jitter = exponential * jitterRatio * (Math.random() * 2 - 1); return Math.min(Math.max(exponential + jitter, 0), maxDelayMs);
   ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
+  ```
+  if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = mascararValor(item, profundidade + 1); } return saida;
+  ```
 - **generateId()** — `src/lib/utils.ts`
   ```
   return Math.random().toString(36).substring(2, 9);
@@ -5515,7 +5519,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ENTRADA_SIMULADOR_PASSO` | `0.06` | `src/components/premiacoes/simuladorEntrada.ts` |
 | `VAGAS_VISIVEIS` | `4` | `src/components/recrutamento/AnalyticsVagas.tsx` |
 | `BLOCOS_CASCATA` | `5` | `src/components/recrutamento/CandidatoDetalhesDialog.tsx` |
-| … +493 linhas — lista completa em `context.json` | | |
+| … +498 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5610,6 +5614,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const RASCUNHO_VALIDADE_MS = 60 * 60 * 1000;` | `src/integrations/supabase/client.ts` |
 | `const TIMEOUT = 2000;` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `window.setTimeout(() => verificar(true), 5000);` | `src/lib/detectorReactDuplicado.ts` |
+| `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `const em30Dias = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/DashboardPage.tsx` |
 | `gcTime: 15 * 60 * 1000,` | `src/pages/DashboardPage.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/DashboardPage.tsx` |
@@ -6300,7 +6305,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13274 testes em 1170 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13305 testes em 1171 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6368,6 +6373,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/FeedbacksDerivacoes.test.tsx` | 31 | feedbacksComum — tipo do feedback (texto livre) · normaliza os quatro tipos reais, aceitando caixa e rótulo por extenso · cai em gestor sem valor utilizável (nunca inventa categoria) · agrupa subordinado no chip de Gestor … |
 | `src/components/__tests__/centralAjustes.test.ts` | 31 | statusAjuste · traduz os nomes gravados no banco para os três estados da tela · trata valores sem decisão como pendente · riscoDoAjuste … |
 | `src/lib/cursor.test.ts` | 31 | encodeCursor · encode/decodes string values correctly · encode/decodes numeric values correctly · encode/decodes null values correctly … |
+| `src/lib/sentryPrivacidade.test.ts` | 31 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/schemas/__tests__/manutencaoObservabilidade.test.ts` | 31 | catálogo de rotinas de manutenção · cobre exatamente as duas rotinas sem porta de entrada · marca como expurgo só a rotina que apaga linha · toda rotina traz o texto de confirmação dizendo o que vai acontecer … |
 | `src/services/__tests__/auditoriaService.test.ts` | 31 | auditoriaService.listarTrilha · usa a RPC unificada com tenant e filtros explícitos · aceita escopo global apenas como pedido explícito para a RPC autoritativa · rejeita limites fora do contrato antes de consultar o banco … |
 | `src/services/__tests__/edgeFunctionsService.test.ts` | 31 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
@@ -6603,8 +6609,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
-| `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
-| … +870 linhas — lista completa em `context.json` | | |
+| … +871 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6694,6 +6699,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | intocada quando está dentro do limite — nunca reconstrói um novo Response | `public/sw-custom.js` |
 | cacheada — o SW apenas observa a resposta passar. | `public/sw-custom.js` |
 | Primeira rota por PERMISSAO, nao por papel: a matriz | `src/App.tsx` |
+| por mês somando todos os sistemas e não tem limite de taxa por projeto. | `src/main.tsx` |
 | Observabilidade indisponível não pode impedir o app de abrir. | `src/main.tsx` |
 | Clickjacking defense-in-depth: só quebra o frame em produção e apenas | `src/main.tsx` |
 | PWA Service Worker Registration — produção apenas. Um SW ativo em dev | `src/main.tsx` |
@@ -6978,5 +6984,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1549 linhas — lista completa em `context.json` | |
+| … +1557 linhas — lista completa em `context.json` | |

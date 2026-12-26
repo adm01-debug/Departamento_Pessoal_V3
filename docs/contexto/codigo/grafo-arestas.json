@@ -7072,6 +7072,7 @@
    "src/errors/index.ts",
    "src/index.css",
    "src/lib/detectorReactDuplicado.ts",
+   "src/lib/sentryPrivacidade.ts",
    "src/providers/index.ts",
    "src/services/faixasTributariasService.ts",
    "src/services/loggerService.ts"

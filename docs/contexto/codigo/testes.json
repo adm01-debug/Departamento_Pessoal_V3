@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1220,
+ "total": 1221,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1170
+  "unit": 1171
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 161
+   "arquivos": 162
   },
   {
    "padrao": "e2e/",
@@ -7630,6 +7630,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/sentryPrivacidade.test.ts",
+   "tipo": "unit",
+   "linhas": 272,
+   "testa": [
+    "src/lib/sentryPrivacidade.ts"
+   ],
+   "casos": 21
+  },
+  {
    "arquivo": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
    "tipo": "unit",
    "linhas": 50,
@@ -12090,6 +12099,7 @@
   "src/lib/reciboAssinaturaPdf.ts": 1,
   "src/lib/regrasTrabalhistas.ts": 1,
   "src/lib/retry.ts": 2,
+  "src/lib/sentryPrivacidade.ts": 1,
   "src/lib/sessaoLocal.ts": 1,
   "src/lib/supabaseResult.ts": 1,
   "src/lib/tracedService.ts": 1,
