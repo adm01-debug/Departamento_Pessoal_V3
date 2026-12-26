@@ -1733,7 +1733,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'rounded-3xl|items-center text-center' src/components/sst/SSTKPIs.tsx = 0 (hoje 3), rg -n '<Button variant="default">' src/components/sst/GerarPgrButton.tsx = 0 (hoje 1) e rg -n 'text-\[10px\]' src/components/sst/SSTKPIs.tsx src/components/sst/SSTEPIsTab.tsx = 0 (hoje 7). Em 1366x768 cada indicador tem até 96px e a aba Exames mostra pelo menos 4 linhas da tabela sem rolar. O cabeçalho tem 1 botão primário. Em 375 nenhum indicador fica sozinho em meia linha. Em 1920 os 5 indicadores ficam em uma linha.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E042, E044, E063, E077, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E107 — Usar a largura da tela em Perfil, Portal e Notificações
 
@@ -1747,7 +1747,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'max-w-2xl space-y|max-w-xl mx-auto|space-y-2 max-w-4xl' src/pages/PerfilPage.tsx src/pages/ImportacaoPage.tsx src/pages/NotificacoesPage.tsx src/components/portal/PortalMeusDadosTab.tsx = 0 (hoje 4). Em 1920 os formulários têm 896px e sobras iguais dos dois lados. Em 1366 a lista de notificações termina alinhada à barra de filtros. Em 375 nenhuma das 4 telas rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 7 — Estados e retorno
 
@@ -1777,7 +1777,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg --files-without-match EstadoErroConsulta src/pages/ColaboradorFormPage.tsx src/pages/EmpresaFormPage.tsx src/pages/ColaboradorDetalhesPage.tsx src/pages/BeneficioFormPage.tsx | wc -l = 0 (hoje 4). Em 1366x768 e 375, /colaboradores/editar/00000000-0000-4000-8000-000000000000 mostra 'Colaborador não encontrado' e o botão de voltar, sem 'Salvar Alterações'. Com a consulta bloqueada, as 4 telas mostram 'Tentar novamente'. /colaboradores/novo abre o formulário normal.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E110 — Encerrar o esqueleto infinito do Dashboard SST
 
@@ -1791,7 +1791,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'isLoading \|\| !data' src/pages/AdminSstDashboardPage.tsx = 0 (hoje 1). Com a consulta bloqueada, em 1366x768 e 375 o esqueleto some e aparece 'Tentar novamente'. Sem empresa aparece 'Selecione uma empresa'. Com dados, o painel abre como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E058
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E111 — Parar de exibir '100% Adequado' e 'Estável' sem nenhum ASO
 
@@ -1805,7 +1805,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n ': 100;' src/components/sst/SSTKPIs.tsx src/pages/AdminSstDashboardPage.tsx = 0 (hoje 2) e rg -n 'ESTÁVEL|% Adequado' src/components/sst/SSTKPIs.tsx = 0 (hoje 2). O teste SSTKPIs passa. Em 1366x768 e 375: empresa sem ASO mostra '—' e 'Sem ASO cadastrado', sem verde no índice, em /sst e /admin/sst/dashboard. Com 9 válidos de 10 o selo é 'Abaixo da meta'.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E043, E106, E110
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E112 — Não mostrar R$ 0,00 quando os holerites falham ao carregar
 
@@ -1819,7 +1819,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -l 'motivoDesabilitado' src/pages/HoleritesPage.tsx src/components/folha/DistribuirHoleritesButton.tsx | wc -l = 2 (hoje 0). Os testes estado-erro-telas-rh e DistribuirHoleritesButton passam. Com a consulta de holerites bloqueada, em 1366x768 e 375 os 3 indicadores mostram '—', nenhum 'R$ 0,00' aparece neles e 'Distribuir em massa' fica desligado. Em 1366, parar o mouse sobre o botão mostra o motivo. Ao tentar de novo com sucesso, valores e botão voltam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E089
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E113 — Trocar o 'Pronto para Envio' fixo por uma situação verdadeira
 
@@ -1833,7 +1833,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'Pronto para Envio|Status SPED' src/pages/ContabilidadePage.tsx = 0 (hoje 2). Em 1366x768 e 375: empresa sem lançamentos mostra 'Sem lançamentos'; com 12 mostra '12 lançamentos para exportar'; com a consulta bloqueada mostra '—'. O texto cabe no cartão sem corte.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E044, E108
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E114 — Mostrar um único aviso, com botão, em Indicadores e Passivo sem dados
 

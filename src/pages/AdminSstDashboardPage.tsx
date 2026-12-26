@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Progress } from '@/components/ui/progress';
@@ -33,9 +35,9 @@ interface DashboardData {
 }
 
 export default function AdminSstDashboardPage() {
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['sst-dashboard-sla', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -45,13 +47,15 @@ export default function AdminSstDashboardPage() {
     },
   });
 
-  if (isLoading || !data) {
+  const pageProps = {
+    title: 'Dashboard SST',
+    description: 'SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6',
+    backTo: false as const,
+  };
+
+  if (loadingEmpresas || isLoading) {
     return (
-      <PageLayout
-        title="Dashboard SST"
-        description="SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6"
-        backTo={false}
-      >
+      <PageLayout {...pageProps}>
         <div className="grid gap-4 md:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-32" />
@@ -61,8 +65,38 @@ export default function AdminSstDashboardPage() {
     );
   }
 
+  if (!empresaAtual) {
+    return (
+      <PageLayout {...pageProps}>
+        <EmptyState
+          title="Selecione uma empresa"
+          description="O painel de SST mostra os dados de uma empresa por vez."
+        />
+      </PageLayout>
+    );
+  }
+
+  if (isError) {
+    return (
+      <PageLayout {...pageProps}>
+        <EstadoErroConsulta
+          titulo="Não foi possível carregar o Dashboard SST"
+          onTentarNovamente={() => void refetch()}
+        />
+      </PageLayout>
+    );
+  }
+
+  if (!data) {
+    return (
+      <PageLayout {...pageProps}>
+        <EmptyState title="Sem dados de SST para esta empresa" />
+      </PageLayout>
+    );
+  }
+
   const conformidade =
-    data.asos.total > 0 ? Math.round(((data.asos.total - data.asos.vencidos) / data.asos.total) * 100) : 100;
+    data.asos.total > 0 ? Math.round(((data.asos.total - data.asos.vencidos) / data.asos.total) * 100) : null;
 
   return (
     <PageLayout
@@ -78,13 +112,20 @@ export default function AdminSstDashboardPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-baseline gap-3">
-            <span className="text-data">{conformidade}%</span>
-            <span className="text-sm text-muted-foreground">
-              {data.asos.total - data.asos.vencidos} de {data.asos.total} válidos
-            </span>
-          </div>
-          <Progress value={conformidade} className="mt-4" />
+          {conformidade === null ? (
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="text-data text-muted-foreground">—</span>
+              <span className="text-sm text-muted-foreground">Sem ASO cadastrado</span>
+            </div>
+          ) : (
+            <div className="flex items-baseline gap-3">
+              <span className="text-data">{conformidade}%</span>
+              <span className="text-sm text-muted-foreground">
+                {data.asos.total - data.asos.vencidos} de {data.asos.total} válidos
+              </span>
+            </div>
+          )}
+          <Progress value={conformidade ?? 0} className="mt-4" />
         </CardContent>
       </Card>
 

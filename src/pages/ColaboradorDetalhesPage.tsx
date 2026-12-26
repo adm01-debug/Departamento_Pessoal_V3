@@ -14,6 +14,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { colaboradorService } from '@/services';
 
 // text-foreground troca o limao da skin, que no tema claro fica ~1,1:1.
@@ -80,6 +82,7 @@ import { AfastamentosTab } from '@/components/colaborador-detalhes/AfastamentosT
 import { DadosPessoaisTab } from '@/components/colaborador-detalhes/DadosPessoaisTab';
 import { destinoPendencia, destinoEvento, type DestinoDossie } from '@/components/colaborador-detalhes/destinosDossie';
 import { format } from 'date-fns';
+import { SearchX } from 'lucide-react';
 import { parseDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
 import { formatDate } from '@/utils/format';
 import { usePendenciasColaborador } from '@/hooks/usePendenciasColaborador';
@@ -96,7 +99,7 @@ export default function ColaboradorDetalhesPage() {
   const { exportarPDF } = usePDFExport();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
   const [activeMainTab, setActiveMainTab] = useState('geral');
   const [activePessoalTab, setActivePessoalTab] = useState('identificacao');
   const [activeProfissionalTab, setActiveProfissionalTab] = useState('trabalho');
@@ -107,7 +110,12 @@ export default function ColaboradorDetalhesPage() {
   const [pendenciasAberto, setPendenciasAberto] = useState(false);
   const [eventosAberto, setEventosAberto] = useState(false);
 
-  const { data: colaborador, isLoading } = useQuery({
+  const {
+    data: colaborador,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
     queryFn: () => colaboradorService.buscarPorId(id!, empresaAtual!.id),
     enabled: !!id && !!empresaAtual?.id,
@@ -203,13 +211,38 @@ export default function ColaboradorDetalhesPage() {
     onClick: () => irPara(destinoEvento(e.tipo)),
   }));
 
-  if (isLoading)
+  if (isLoading || loadingEmpresas)
     return (
       <div className="flex items-center justify-center h-64">
         <Spinner />
       </div>
     );
-  if (!colaborador) return <div className="p-6">Colaborador não encontrado</div>;
+
+  if (!empresaAtual) {
+    return (
+      <EmptyState
+        title="Selecione uma empresa"
+        description="O colaborador pertence a uma empresa. Escolha a empresa atual no topo da tela."
+      />
+    );
+  }
+
+  if (isError) {
+    return (
+      <EstadoErroConsulta titulo="Não foi possível carregar o colaborador" onTentarNovamente={() => void refetch()} />
+    );
+  }
+
+  if (!colaborador) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Colaborador não encontrado"
+        description="O registro pode ter sido removido ou pertencer a outra empresa."
+        secondaryAction={{ label: 'Voltar para Colaboradores', onClick: () => navigate('/colaboradores') }}
+      />
+    );
+  }
 
   return (
     <>

@@ -78,7 +78,7 @@ export function GerarPgrButton() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default">
+        <Button variant="outline">
           <FileText className="h-4 w-4 mr-2" />
           Gerar PGR (NR-01)
         </Button>

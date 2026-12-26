@@ -233,7 +233,11 @@ export default function PerfilPage() {
         icon={<User className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
       >
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-4xl mx-auto space-y-6"
+        >
           <Card className="border rounded-2xl shadow-elevated">
             <CardHeader>
               <CardTitle className="font-display flex items-center gap-2">

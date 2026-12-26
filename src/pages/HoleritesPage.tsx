@@ -131,7 +131,14 @@ export default function HoleritesPage() {
         description="Gestão de demonstrativos de pagamento por competência"
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-blue-600 to-indigo-600"
-        actions={<DistribuirHoleritesButton competencia={mesFiltro} />}
+        actions={
+          <DistribuirHoleritesButton
+            competencia={mesFiltro}
+            motivoDesabilitado={
+              isError ? 'Os holerites não carregaram. Tente novamente antes de distribuir.' : undefined
+            }
+          />
+        }
       >
         <div className="space-y-6">
           {/* Filtros em uma linha acima dos indicadores: como quadro lateral quase vazio
@@ -181,7 +188,11 @@ export default function HoleritesPage() {
                   <CardContent className="p-5">
                     <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
                     <p className="text-2xl font-display font-bold tabular-nums">
-                      <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
+                      {isError ? (
+                        <span className="text-muted-foreground">—</span>
+                      ) : (
+                        <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
+                      )}
                     </p>
                   </CardContent>
                 </Card>
@@ -200,8 +211,9 @@ export default function HoleritesPage() {
                   <p className="text-sm text-muted-foreground animate-pulse">Carregando demonstrativos...</p>
                 </div>
               ) : isError ? (
-                <div className="py-10">
+                <div>
                   <EstadoErroConsulta
+                    variante="compacto"
                     data-testid="holerites-erro"
                     titulo="Não foi possível carregar os holerites"
                     descricao="Os demonstrativos desta competência não chegaram. Isto não significa que o colaborador não tenha holerite gerado."
