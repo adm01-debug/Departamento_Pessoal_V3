@@ -9,7 +9,9 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { formatarCpfDigitacao } from '@/lib/masks';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
@@ -218,9 +220,9 @@ export default function PensoesPage() {
                 </div>
                 <div>
                   <Label htmlFor={idCampo3}>CPF Beneficiário</Label>
-                  <Input
+                  <CPFInput
                     value={form.cpf_beneficiario}
-                    onChange={(e) => setForm((p) => ({ ...p, cpf_beneficiario: e.target.value }))}
+                    onChange={(v) => setForm((p) => ({ ...p, cpf_beneficiario: v }))}
                     id={idCampo3}
                   />
                 </div>
@@ -320,7 +322,13 @@ export default function PensoesPage() {
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{r.colaboradores?.nome_completo || '-'}</TableCell>
                       <TableCell>{r.beneficiario}</TableCell>
-                      <TableCell>{r.cpf_beneficiario ? pii.cpf(r.cpf_beneficiario) : '-'}</TableCell>
+                      <TableCell>
+                        {r.cpf_beneficiario
+                          ? pii.canViewPii
+                            ? formatarCpfDigitacao(r.cpf_beneficiario)
+                            : pii.cpf(r.cpf_beneficiario)
+                          : '-'}
+                      </TableCell>
                       <TableCell>{rotulo(r.tipo)}</TableCell>
                       <TableCell>
                         {r.percentual ? `${r.percentual}%` : r.valor_fixo ? formatCurrency(r.valor_fixo) : '-'}

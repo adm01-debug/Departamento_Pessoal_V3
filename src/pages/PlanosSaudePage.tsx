@@ -11,7 +11,9 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { formatarCpfDigitacao } from '@/lib/masks';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
@@ -100,11 +102,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                 </div>
                 <div>
                   <Label htmlFor={idCampo2}>CPF</Label>
-                  <Input
-                    value={form.cpf}
-                    onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}
-                    id={idCampo2}
-                  />
+                  <CPFInput value={form.cpf} onChange={(v) => setForm((p) => ({ ...p, cpf: v }))} id={idCampo2} />
                 </div>
                 <div>
                   <Label htmlFor={idCampo3}>Parentesco</Label>
@@ -148,7 +146,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
             {ativos.map((b) => (
               <div key={b.id} className="flex items-center gap-2 text-sm p-1.5 rounded bg-background">
                 <span className="flex-1">
-                  {b.nome} {b.cpf ? `(${pii.cpf(b.cpf)})` : ''}
+                  {b.nome} {b.cpf ? `(${pii.canViewPii ? formatarCpfDigitacao(b.cpf) : pii.cpf(b.cpf)})` : ''}
                 </span>
                 <Badge variant="outline" className="text-xs">
                   {b.tipo || b.parentesco || '—'}

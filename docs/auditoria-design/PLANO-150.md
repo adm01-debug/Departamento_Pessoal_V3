@@ -2303,7 +2303,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o '<CPFInput' nos 8 arquivos dos campos (4 componentes e 4 páginas, sem cpf-input.tsx) soma 9 (hoje 0). git diff não mostra src/hooks/usePiiMask.ts. Os testes CPFInput, NovaAdmissaoDialog, CandidatoFormDialog, DependentesTab e PensoesPage seguem verdes. npm run verificar:layout e npm run verificar:tipografia passam. Digitar 12345678901 em cada campo mostra 123.456.789-01 em 1366x768 e 375, e o valor enviado tem 11 dígitos. Tabelas de /pensoes e dependentes, testemunhas em /medidas-disciplinares e PDF da rescisão mostram 000.000.000-00. Perfil sem permissão continua vendo o CPF mascarado.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E120
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E146 — Mostrar o sinal de menos em saldos negativos abaixo de 1 hora
 
