@@ -6,7 +6,9 @@
 --   3. visoes e tabelas do ponto continuam abertas ao gestor;
 --   4. arquivos de pessoa: RH e a propria pessoa;
 --   5. cargos (tem salario de referencia): RH e o ocupante; os nomes saem por cargos_publicos;
---   6. a matriz de permissoes acompanha.
+--   6. a matriz de permissoes acompanha;
+--   7. a pessoa le as proprias ferias, afastamentos e dependentes;
+--   8. avisos, resumo do ponto e funcoes de folha, admissao e aprovacao conferem o papel.
 
 -- 1. TABELA --------------------------------------------------------------------
 -- audit-migration-style: allow-silent-drop recriada logo abaixo, mais restrita
@@ -269,7 +271,7 @@ DECLARE
 BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
     'ajustes_ponto', 'periodos_aquisitivos', 'periodos_experiencia', 'transferencias', 'anotacoes_colaborador',
-    'onboarding_colaborador', 'treinamento_participantes', 'formacoes_academicas'] LOOP
+    'onboarding_colaborador', 'treinamento_participantes', 'formacoes_academicas', 'sst_exposicao_riscos'] LOOP
     -- audit-migration-style: allow-silent-drop policy criada por esta propria migration, para reaplicar
     EXECUTE format('DROP POLICY IF EXISTS equipe_do_gestor ON public.%I', v_tabela);
     EXECUTE format('CREATE POLICY equipe_do_gestor ON public.%I FOR ALL TO authenticated
@@ -278,6 +280,18 @@ BEGIN
   END LOOP;
 END
 $equipe$;
+
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS equipe_do_gestor ON public.onboarding_tarefas;
+CREATE POLICY equipe_do_gestor ON public.onboarding_tarefas FOR ALL TO authenticated
+  USING (onboarding_id IN (SELECT o.id FROM public.onboarding_colaborador o JOIN public.colaboradores_publicos p ON p.id = o.colaborador_id
+                            WHERE public.pode_gerir_pessoas(p.empresa_id)))
+  WITH CHECK (onboarding_id IN (SELECT o.id FROM public.onboarding_colaborador o JOIN public.colaboradores_publicos p ON p.id = o.colaborador_id
+                            WHERE public.pode_gerir_pessoas(p.empresa_id)));
+
+-- O gatilho confere a empresa da pessoa lendo colaboradores: precisa ler com o dono da funcao.
+ALTER FUNCTION public.colaborador_lotacoes_valida_tenant() SECURITY DEFINER;
+REVOKE ALL ON FUNCTION public.colaborador_lotacoes_valida_tenant() FROM PUBLIC, anon, authenticated;
 
 -- Mesma regra da 20261225120000, sem depender de o gestor ler a tabela de colaboradores.
 -- audit-migration-style: allow-silent-drop recriadas logo abaixo com a mesma regra
@@ -320,7 +334,12 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalo
       -- {empresa}/{medida}/... e {empresa}/{medida}.pdf
       OR (_bucket IN ('medidas-contestacoes', 'medidas-disciplinares') AND EXISTS (
             SELECT 1 FROM public.medidas_disciplinares m
-             WHERE m.id::text = split_part(split_part(_nome, '/', 2), '.', 1) AND public.sou_o_colaborador(m.colaborador_id)));
+             WHERE m.id::text = split_part(split_part(_nome, '/', 2), '.', 1) AND public.sou_o_colaborador(m.colaborador_id)))
+      -- {empresa}/{despesa}/...: quem aprova (gestor) e quem pediu
+      OR (_bucket = 'comprovantes-despesas' AND (
+            COALESCE(public.pode_gerir_pessoas(public.storage_path_empresa_id(_nome)), false)
+            OR EXISTS (SELECT 1 FROM public.despesas d
+                        WHERE d.id::text = split_part(_nome, '/', 2) AND public.sou_o_colaborador(d.colaborador_id))));
 $fn$;
 REVOKE ALL ON FUNCTION public.pode_ver_arquivo_de_pessoa(text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.pode_ver_arquivo_de_pessoa(text, text) TO authenticated, service_role;
@@ -331,11 +350,13 @@ DROP POLICY IF EXISTS arquivos_de_pessoa_rh_ou_dono ON storage.objects;
 CREATE POLICY arquivos_de_pessoa_rh_ou_dono ON storage.objects AS RESTRICTIVE FOR ALL TO authenticated
   USING (bucket_id <> ALL (ARRAY['documentos', 'documentos-admissao', 'documentos-colaboradores', 'afastamentos',
            'contratacao', 'contratos-trabalho', 'medidas-disciplinares', 'medidas-contestacoes', 'ferias-avisos',
-           'recrutamento-curriculos', 'relatorios-privados', 'contabilidade-anexos', 'assinaturas'])
+           'recrutamento-curriculos', 'relatorios-privados', 'contabilidade-anexos', 'assinaturas',
+           'comprovantes-despesas'])
          OR public.pode_ver_arquivo_de_pessoa(bucket_id, name))
   WITH CHECK (bucket_id <> ALL (ARRAY['documentos', 'documentos-admissao', 'documentos-colaboradores', 'afastamentos',
            'contratacao', 'contratos-trabalho', 'medidas-disciplinares', 'medidas-contestacoes', 'ferias-avisos',
-           'recrutamento-curriculos', 'relatorios-privados', 'contabilidade-anexos', 'assinaturas'])
+           'recrutamento-curriculos', 'relatorios-privados', 'contabilidade-anexos', 'assinaturas',
+           'comprovantes-despesas'])
          OR public.pode_ver_arquivo_de_pessoa(bucket_id, name));
 
 -- Anexo de contestacao: RH ou quem enviou.
@@ -375,3 +396,88 @@ UPDATE public.permissions
  WHERE role = 'gestor' AND allowed
    AND (resource, action) IN (('folha', 'read'), ('colaboradores', 'update'), ('admissoes', 'read'),
                               ('admissoes', 'update'), ('desligamentos', 'read'));
+
+-- 7. A PROPRIA PESSOA -----------------------------------------------------------
+DO $propria$
+DECLARE
+  v_tabela text;
+BEGIN
+  FOREACH v_tabela IN ARRAY ARRAY['ferias', 'afastamentos', 'dependentes'] LOOP
+    -- audit-migration-style: allow-silent-drop policy criada por esta propria migration, para reaplicar
+    EXECUTE format('DROP POLICY IF EXISTS leitura_da_propria_pessoa ON public.%I', v_tabela);
+    EXECUTE format('CREATE POLICY leitura_da_propria_pessoa ON public.%I FOR SELECT TO authenticated
+                      USING (public.sou_o_colaborador(colaborador_id))', v_tabela);
+  END LOOP;
+END
+$propria$;
+
+-- 8. AVISOS, RESUMO DO PONTO E FUNCOES -------------------------------------------
+-- Aviso e de quem recebe. Incluir para outra pessoa continua como antes.
+-- audit-migration-style: allow-silent-drop policies criadas nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS notificacoes_do_destinatario_select ON public.notificacoes;
+CREATE POLICY notificacoes_do_destinatario_select ON public.notificacoes AS RESTRICTIVE FOR SELECT TO authenticated
+  USING (user_id = auth.uid() OR public.is_admin(auth.uid()));
+-- audit-migration-style: allow-silent-drop recriada logo abaixo nesta migration
+DROP POLICY IF EXISTS notificacoes_do_destinatario_update ON public.notificacoes;
+CREATE POLICY notificacoes_do_destinatario_update ON public.notificacoes AS RESTRICTIVE FOR UPDATE TO authenticated
+  USING (user_id = auth.uid() OR public.is_admin(auth.uid()))
+  WITH CHECK (user_id = auth.uid() OR public.is_admin(auth.uid()));
+-- audit-migration-style: allow-silent-drop recriada logo abaixo nesta migration
+DROP POLICY IF EXISTS notificacoes_do_destinatario_delete ON public.notificacoes;
+CREATE POLICY notificacoes_do_destinatario_delete ON public.notificacoes AS RESTRICTIVE FOR DELETE TO authenticated
+  USING (user_id = auth.uid() OR public.is_admin(auth.uid()));
+
+-- O resumo do dia nasce das batidas: quem gere pessoas ajusta, so o RH exclui.
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS registros_ponto_restrito_update ON public.registros_ponto;
+CREATE POLICY registros_ponto_restrito_update ON public.registros_ponto AS RESTRICTIVE FOR UPDATE TO authenticated
+  USING (public.pode_gerir_pessoas(empresa_id)) WITH CHECK (public.pode_gerir_pessoas(empresa_id));
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS registros_ponto_restrito_delete ON public.registros_ponto;
+CREATE POLICY registros_ponto_restrito_delete ON public.registros_ponto AS RESTRICTIVE FOR DELETE TO authenticated
+  USING (public.pode_gerir_rh(empresa_id));
+
+-- Faixas salariais do plano de cargos: so quem gere o plano.
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS pcs_grades_so_quem_gere ON public.pcs_grades;
+CREATE POLICY pcs_grades_so_quem_gere ON public.pcs_grades AS RESTRICTIVE FOR SELECT TO authenticated
+  USING (public.pcs_pode_gerir_plano(plano_id));
+
+-- Troca so a condicao de acesso de cada funcao; o resto do corpo fica igual ao que esta no banco.
+-- Em get_indicadores_pessoal, tambem a situacao vira texto: sem isso a funcao falhava para todos.
+DO $funcoes$
+DECLARE
+  f record;
+  v_def text;
+BEGIN
+  FOR f IN
+    SELECT * FROM (VALUES
+      ('public.pcs_simular_impacto(uuid,numeric)', 'public.pcs_pode_ver_plano(', 'public.pcs_pode_gerir_plano('),
+      ('public.pcs_grades_mercado(uuid)', 'public.pcs_pode_ver_plano(', 'public.pcs_pode_gerir_plano('),
+      ('public.contrato_montar_variaveis(uuid)',
+       'public.user_belongs_to_empresa(auth.uid(), (v->''admissao''->>''empresa_id'')::uuid)',
+       'COALESCE(public.pode_gerir_rh((v->''admissao''->>''empresa_id'')::uuid), false)'),
+      ('public.get_indicadores_pessoal(uuid,integer,integer)',
+       'public.user_belongs_to_empresa(auth.uid(), p_empresa_id)',
+       'COALESCE(public.pode_gerir_pessoas(p_empresa_id), false)'),
+      ('public.get_indicadores_pessoal(uuid,integer,integer)',
+       'COALESCE(h.status, ''sem status'')', 'COALESCE(h.status::text, ''sem status'')'),
+      ('public.aprovar_despesa(uuid,text)',
+       'empresa_id IN (SELECT get_user_empresas(auth.uid()))', 'public.pode_gerir_pessoas(empresa_id)'),
+      ('public.rejeitar_despesa(uuid,text)',
+       'empresa_id IN (SELECT get_user_empresas(auth.uid()))', 'public.pode_gerir_pessoas(empresa_id)'),
+      ('public.medida_aprovar(uuid,text)',
+       'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)',
+       '(COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = ''aguardando_gestor'''
+       || ' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))')
+    ) t(funcao, de, para)
+  LOOP
+    v_def := pg_get_functiondef(f.funcao::regprocedure);
+    CONTINUE WHEN strpos(v_def, f.para) > 0 AND strpos(v_def, f.de) = 0;
+    IF strpos(v_def, f.de) = 0 THEN
+      RAISE EXCEPTION '% mudou: a condicao de acesso esperada nao foi encontrada', f.funcao;
+    END IF;
+    EXECUTE replace(v_def, f.de, f.para);
+  END LOOP;
+END
+$funcoes$;

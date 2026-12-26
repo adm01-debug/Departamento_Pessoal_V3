@@ -77,7 +77,7 @@ BEGIN
       ('admissoes', 'rh', 'rh', 'rh', 'rh'),
       ('documentos_admissao', 'rh', 'rh', 'rh', 'rh'),
       ('notificacoes_admissao', 'rh', 'rh', 'rh', 'rh'),
-      ('tarefas_onboarding', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('tarefas_onboarding', 'rh', 'rh', 'rh', 'rh'),
       ('candidatos', 'rh', 'rh', 'rh', 'rh'),
       ('candidaturas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
       ('curriculos_arquivos', 'rh', 'rh', 'rh', 'rh'),
@@ -92,9 +92,9 @@ BEGIN
       ('sst_cat_testemunhas', 'rh', 'rh', 'rh', 'rh'),
       ('documentos_afastamento', 'rh', 'rh', 'rh', 'rh'),
       ('prorrogacoes_afastamento', 'rh', 'rh', 'rh', 'rh'),
-      ('ferias_aprovacoes', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('ferias_aprovacoes', 'rh', 'rh', 'rh', 'rh'),
       ('ferias_arquivos', 'rh', 'rh', 'rh', 'rh'),
-      ('historico_ferias', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('historico_ferias', 'rh', 'rh', 'rh', 'rh'),
       -- Registro de uma pessoa: ela le o proprio; quem gere pessoas le tudo e altera.
       ('beneficiarios_seguro', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('beneficio_movimentacoes', 'proprio_rh', 'rh', 'rh', 'rh'),
@@ -139,7 +139,7 @@ BEGIN
       ('metas_okrs', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       ('pdis', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       -- Autoatendimento: a pessoa abre o proprio pedido, sempre pendente; so quem gere aprova.
-      ('despesas', 'proprio', 'proprio_pendente', 'pessoas', 'pessoas'),
+      ('despesas', 'proprio', 'proprio_pendente', 'proprio_pendente', 'pessoas'),
       ('ferias_solicitacoes', 'proprio', 'proprio_pendente', 'pessoas', 'pessoas'),
       ('solicitacoes_hora_extra', 'proprio', 'proprio_pendente', 'pessoas', 'pessoas'),
       -- Autoatendimento sem aprovacao: assinatura, inscricao em curso e consentimento LGPD.

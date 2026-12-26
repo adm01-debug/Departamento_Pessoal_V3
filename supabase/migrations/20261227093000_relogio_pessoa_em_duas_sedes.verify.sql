@@ -8,3 +8,5 @@ SELECT CASE WHEN count(*) = 1 THEN 'ok' ELSE 'FALHOU: conversor nao junta as sed
 SELECT CASE WHEN bool_or(has_function_privilege('authenticated', oid, 'EXECUTE')) THEN 'FALHOU: conversor exposto' ELSE 'ok' END
   FROM pg_proc WHERE pronamespace = 'public'::regnamespace
    AND proname IN ('ponto_rep_converter_dia', 'ponto_rep_juntar_sedes', 'ponto_rep_marcacoes_do_dia');
+SELECT CASE WHEN prosrc LIKE '%ponto_rep_empresa:%' AND prosrc LIKE '%EXCEPTION WHEN OTHERS%' THEN 'ok' ELSE 'FALHOU: fila do relogio sem isolamento por dia' END
+  FROM pg_proc WHERE oid = 'public.ponto_rep_processar_dias(uuid,integer)'::regprocedure;

@@ -130,6 +130,11 @@ BEGIN
      AND NEW.cpf IS NOT NULL AND NEW.nome_mae IS NOT NULL
      AND NEW.data_admissao IS NOT NULL AND NEW.tipo_contrato IS NOT NULL AND NEW.salario_base > 0 THEN
     NEW.cadastro_incompleto := false;
+    -- Quem veio da carga ja trabalha: completo e ainda pendente, assume a situacao informada nela.
+    IF NEW.status = 'pendente' AND OLD.status = 'pendente'
+       AND NEW.metadata ->> 'situacao_na_carga' IN ('ativo', 'ferias', 'afastado') THEN
+      NEW.status := (NEW.metadata ->> 'situacao_na_carga')::public.status_colaborador;
+    END IF;
   END IF;
   RETURN NEW;
 END
@@ -219,8 +224,42 @@ $fn$;
 REVOKE ALL ON FUNCTION public.colaborador_campo_preenchivel(text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.colaborador_campo_preenchivel(text) TO service_role;
 
+CREATE OR REPLACE FUNCTION public.cpf_digitos_conferem(_cpf text)
+RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $fn$
+  SELECT _cpf ~ '^[0-9]{11}$' AND _cpf !~ '^(.)\1{10}$' AND (
+    SELECT bool_and(((s.soma * 10) % 11) % 10 = substr(_cpf, s.n, 1)::int)
+      FROM (SELECT d.n, (SELECT sum(substr(_cpf, i, 1)::int * (d.n + 1 - i)) FROM generate_series(1, d.n - 1) i) AS soma
+              FROM (VALUES (10), (11)) d(n)) s);
+$fn$;
+REVOKE ALL ON FUNCTION public.cpf_digitos_conferem(text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.cpf_digitos_conferem(text) TO service_role;
+
+-- O valor serve para o campo? Data so em AAAA-MM-DD (o banco le 05/03 como 3 de maio); CPF com digito
+-- certo; numero, opcao e codigo no formato da coluna.
+CREATE OR REPLACE FUNCTION public.colaborador_valor_aceito(_campo text, _valor text)
+RETURNS boolean LANGUAGE plpgsql STABLE SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_tipo regtype := (SELECT a.atttypid FROM pg_attribute a
+                      WHERE a.attrelid = 'public.colaboradores'::regclass AND a.attname = _campo AND NOT a.attisdropped);
+BEGIN
+  IF v_tipo = 'date'::regtype AND _valor !~ '^\d{4}-\d{2}-\d{2}$' THEN
+    RETURN false;
+  END IF;
+  IF _campo = 'cpf' AND NOT public.cpf_digitos_conferem(_valor) THEN
+    RETURN false;
+  END IF;
+  PERFORM jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object(_campo, _valor));
+  RETURN true;
+EXCEPTION WHEN data_exception OR invalid_text_representation THEN
+  RETURN false;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.colaborador_valor_aceito(text, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.colaborador_valor_aceito(text, text) TO service_role;
+
 -- O RH escolhe: a origem (uma das registradas) ou outro valor. A escolha vai para o cadastro
--- quando o campo existe em colaboradores; nos demais, fica so registrada.
+-- quando o campo existe em colaboradores; nos demais, fica so registrada. Escolher "dp" mantem o
+-- cadastro como esta agora, mesmo que ele tenha mudado depois de a conferencia abrir.
 CREATE OR REPLACE FUNCTION public.colaborador_conferencia_resolver(
   _conferencia_id uuid, _origem text, _valor text DEFAULT NULL, _observacao text DEFAULT NULL
 ) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
@@ -243,12 +282,21 @@ BEGIN
       RAISE EXCEPTION 'informe o valor escolhido' USING ERRCODE = '22023';
     END IF;
   ELSIF v_conf.valores ? _origem THEN
-    v_valor := NULLIF(v_conf.valores ->> _origem, '');
+    v_valor := NULLIF(btrim(v_conf.valores ->> _origem), '');
+    IF v_valor IS NULL THEN
+      RAISE EXCEPTION 'esta origem nao tem valor: escolha outra' USING ERRCODE = '22023';
+    END IF;
   ELSE
     RAISE EXCEPTION 'origem desconhecida nesta conferencia' USING ERRCODE = '22023';
   END IF;
 
-  IF public.colaborador_campo_preenchivel(v_conf.campo) THEN
+  IF _origem <> 'dp' AND public.colaborador_campo_preenchivel(v_conf.campo) THEN
+    IF v_conf.campo IN ('cpf', 'pis_pasep') THEN
+      v_valor := regexp_replace(v_valor, '\D', '', 'g');
+    END IF;
+    IF NOT public.colaborador_valor_aceito(v_conf.campo, v_valor) THEN
+      RAISE EXCEPTION 'valor invalido para este campo' USING ERRCODE = '22023';
+    END IF;
     EXECUTE format(
       'UPDATE public.colaboradores c SET %1$I = r.%1$I
          FROM jsonb_populate_record(NULL::public.colaboradores, $1) r
@@ -305,18 +353,8 @@ REVOKE ALL ON public.vw_colaboradores_situacao_cadastro FROM PUBLIC, anon, authe
 GRANT SELECT ON public.vw_colaboradores_situacao_cadastro TO authenticated, service_role;
 
 -- 6. IMPORTACAO UNICA ----------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.cpf_digitos_conferem(_cpf text)
-RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $fn$
-  SELECT _cpf ~ '^[0-9]{11}$' AND _cpf !~ '^(.)\1{10}$' AND (
-    SELECT bool_and(((s.soma * 10) % 11) % 10 = substr(_cpf, s.n, 1)::int)
-      FROM (SELECT d.n, (SELECT sum(substr(_cpf, i, 1)::int * (d.n + 1 - i)) FROM generate_series(1, d.n - 1) i) AS soma
-              FROM (VALUES (10), (11)) d(n)) s);
-$fn$;
-REVOKE ALL ON FUNCTION public.cpf_digitos_conferem(text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.cpf_digitos_conferem(text) TO service_role;
-
 -- p_pessoas: [{ "ref": "chave da linha", "situacao": "ativo|ferias|afastado|desligado",
---   "gestor_ref": "ref ou id do gestor",
+--   "gestor_ref": "ref da carga ou id do gestor",
 --   "dados": { colunas de colaboradores },
 --   "conta": {...}, "contato_emergencia": {...}, "deficiencia": {...}, "experiencia": {...},
 --   "formacao": {...},                              -- uma linha de cada tabela ligada
@@ -326,7 +364,8 @@ GRANT EXECUTE ON FUNCTION public.cpf_digitos_conferem(text) TO service_role;
 --
 -- Reconhece a pessoa pelo id, pelo codigo do Bitrix ou pelo CPF; nunca pelo nome. Contradicao nao
 -- grava: a pessoa fica fora e aparece em "problemas". Dado ausente fica vazio, nunca com valor
--- automatico. Repetir nao duplica, nao reativa e nao troca o que ja estava preenchido.
+-- automatico. Repetir nao duplica, nao muda a situacao e nao troca o que ja estava preenchido: o que
+-- vier diferente vira conferencia.
 CREATE OR REPLACE FUNCTION public.fn_importar_pessoas_carga_unica(
   p_empresa uuid, p_pessoas jsonb, p_arquivar uuid[] DEFAULT '{}', p_gravar boolean DEFAULT false
 ) RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path = pg_catalog, public, extensions, pg_temp AS $fn$
@@ -395,12 +434,10 @@ BEGIN
         IF NOT public.colaborador_campo_preenchivel(k) THEN
           v_prob := v_prob || jsonb_build_object('ref', v_ref, 'tipo', 'campo_desconhecido', 'campo', k, 'bloqueia', true);
         END IF;
-        -- Data, numero ou opcao que o campo nao aceita: aponta o campo, sem repetir o valor.
-        BEGIN
-          PERFORM jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object(k, v_dados -> k));
-        EXCEPTION WHEN data_exception OR invalid_text_representation THEN
+        -- Aponta o campo, sem repetir o valor.
+        IF NOT public.colaborador_valor_aceito(k, v_dados ->> k) THEN
           v_prob := v_prob || jsonb_build_object('ref', v_ref, 'tipo', 'valor_invalido', 'campo', k, 'bloqueia', true);
-        END;
+        END IF;
       END LOOP;
     END LOOP;
 
@@ -418,8 +455,11 @@ BEGIN
       SELECT jsonb_build_object('ref', ref, 'tipo', 'id_invalido', 'bloqueia', true) FROM _carga
        WHERE dados ? 'id' AND dados ->> 'id' !~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
       UNION ALL
-      SELECT jsonb_build_object('ref', ref, 'tipo', 'cpf_invalido', 'bloqueia', true) FROM _carga
-       WHERE cpf IS NOT NULL AND NOT public.cpf_digitos_conferem(cpf)
+      SELECT jsonb_build_object('ref', ref, 'tipo', 'sem_identificador', 'bloqueia', true) FROM _carga
+       WHERE cpf IS NULL AND bitrix_id IS NULL AND NOT dados ? 'id'
+      UNION ALL
+      SELECT jsonb_build_object('ref', ref, 'tipo', 'situacao_contradiz_desligamento', 'campo', 'data_desligamento', 'bloqueia', true) FROM _carga
+       WHERE situacao <> 'desligado' AND dados ? 'data_desligamento'
       UNION ALL
       SELECT jsonb_build_object('ref', ref, 'tipo', 'cpf_repetido_na_carga', 'bloqueia', true) FROM _carga
        WHERE cpf IN (SELECT cpf FROM _carga WHERE cpf IS NOT NULL GROUP BY cpf HAVING count(*) > 1)
@@ -526,6 +566,33 @@ BEGIN
     SELECT v_prob || COALESCE(jsonb_agg(jsonb_build_object('ref', ref, 'tipo', 'matricula_repetida', 'campo', 'matricula', 'bloqueia', false)), '[]')
       INTO v_prob FROM limpa;
 
+    -- PIS repetido nao impede, mas o relogio nao reconhece ninguem por ele.
+    SELECT v_prob || COALESCE(jsonb_agg(jsonb_build_object('ref', c.ref, 'tipo', 'pis_repetido', 'campo', 'pis_pasep', 'bloqueia', false)), '[]')
+      INTO v_prob FROM _carga c
+     WHERE NOT c.bloqueada AND c.dados ? 'pis_pasep' AND (
+           (SELECT count(*) FROM _carga x WHERE x.dados ->> 'pis_pasep' = c.dados ->> 'pis_pasep') > 1
+        OR EXISTS (SELECT 1 FROM public.colaboradores d WHERE d.empresa_id = p_empresa AND d.id IS DISTINCT FROM c.id
+                    AND regexp_replace(d.pis_pasep, '\D', '', 'g') = c.dados ->> 'pis_pasep'));
+
+    -- Prova uma a uma: o que o banco recusar tira so aquela pessoa, com o nome da regra.
+    FOR r IN SELECT to_jsonb(c) FROM _carga c WHERE NOT bloqueada AND id IS NULL ORDER BY ref LOOP
+      BEGIN
+        v_nova := jsonb_populate_record(NULL::public.colaboradores, (r -> 'dados') || jsonb_build_object(
+          'id', COALESCE((r -> 'dados' ->> 'id')::uuid, gen_random_uuid()), 'empresa_id', p_empresa,
+          'created_at', now(), 'updated_at', now(), 'cargo', 'x', 'departamento', 'x',
+          'salario_base', COALESCE(r -> 'dados' -> 'salario_base', '0'), 'periculosidade', false,
+          'cadastro_incompleto', true, 'status', 'pendente'));
+        INSERT INTO public.colaboradores SELECT (v_nova).*;
+        RAISE EXCEPTION USING ERRCODE = 'P0E02', MESSAGE = 'prova';
+      EXCEPTION
+        WHEN SQLSTATE 'P0E02' THEN NULL;
+        WHEN integrity_constraint_violation OR data_exception THEN
+          GET STACKED DIAGNOSTICS k = CONSTRAINT_NAME;
+          v_prob := v_prob || jsonb_build_object('ref', r ->> 'ref', 'tipo', 'recusada_pelo_banco', 'campo', NULLIF(k, ''), 'bloqueia', true);
+          UPDATE _carga SET bloqueada = true WHERE ref = r ->> 'ref';
+      END;
+    END LOOP;
+
     -- Id de cada um antes de gravar: o gestor entra no mesmo comando.
     SELECT COALESCE(jsonb_object_agg(ref, COALESCE(id, (dados ->> 'id')::uuid, gen_random_uuid())), '{}')
       INTO v_mapa FROM _carga WHERE NOT bloqueada;
@@ -537,8 +604,12 @@ BEGIN
       v_dados := r -> 'dados';
 
       IF r ->> 'gestor_ref' IS NOT NULL THEN
-        IF v_mapa ? (r ->> 'gestor_ref') AND r ->> 'gestor_ref' <> v_ref THEN
-          v_dados := v_dados || jsonb_build_object('supervisor_id', v_mapa ->> (r ->> 'gestor_ref'));
+        k := COALESCE(
+          v_mapa ->> (r ->> 'gestor_ref'),
+          (SELECT v_mapa ->> c.ref FROM _carga c WHERE NOT c.bloqueada AND c.dados ->> 'id' = r ->> 'gestor_ref'),
+          (SELECT c.id::text FROM public.colaboradores c WHERE c.empresa_id = p_empresa AND c.id::text = r ->> 'gestor_ref'));
+        IF k IS NOT NULL AND k <> v_id::text THEN
+          v_dados := v_dados || jsonb_build_object('supervisor_id', k);
         ELSE
           v_prob := v_prob || jsonb_build_object('ref', v_ref, 'tipo', 'gestor_nao_encontrado', 'campo', 'supervisor_id', 'bloqueia', false);
         END IF;
@@ -557,7 +628,9 @@ BEGIN
           'departamento', COALESCE(v_dados ->> 'departamento', 'A definir'),
           'salario_base', COALESCE(v_dados -> 'salario_base', '0'),
           'periculosidade', COALESCE(v_dados -> 'periculosidade', 'false'),
-          'moeda', 'BRL', 'moeda_base', 'BRL', 'version', 1, 'metadata', '{}'::jsonb,
+          'moeda', 'BRL', 'moeda_base', 'BRL', 'version', 1,
+          'metadata', CASE WHEN v_completa OR v_sit = 'desligado' THEN '{}'::jsonb
+                           ELSE jsonb_build_object('situacao_na_carga', v_sit) END,
           'cadastro_incompleto', NOT v_completa,
           'status', CASE WHEN v_completa OR v_sit = 'desligado' THEN v_sit ELSE 'pendente' END));
         v_novas := v_novas || v_nova;
@@ -569,22 +642,39 @@ BEGIN
          WHERE COALESCE(to_jsonb(v_atual) ->> e.key, '') = ''
             OR (e.key IN ('cargo', 'departamento') AND to_jsonb(v_atual) ->> e.key = 'A definir' AND e.value #>> '{}' <> 'A definir')
             OR (e.key = 'salario_base' AND v_atual.salario_base = 0 AND (e.value #>> '{}')::numeric > 0);
-        IF v_sit = 'desligado' AND v_atual.status::text <> 'desligado' THEN
-          v_patch := v_patch || '{"status":"desligado"}';
+        -- Situacao nunca muda aqui: pendente segue o cadastro; o resto o RH confere.
+        IF v_atual.status::text = 'pendente' AND v_atual.cadastro_incompleto AND v_sit <> 'desligado' THEN
+          IF v_atual.metadata ->> 'situacao_na_carga' IS DISTINCT FROM v_sit THEN
+            v_patch := v_patch || jsonb_build_object('metadata',
+              COALESCE(v_atual.metadata, '{}'::jsonb) || jsonb_build_object('situacao_na_carga', v_sit));
+          END IF;
+        ELSIF v_atual.status::text <> v_sit THEN
+          v_dados := v_dados || jsonb_build_object('status', v_sit);
         END IF;
         INSERT INTO public.colaboradores_conferencia (empresa_id, colaborador_id, campo, valores)
         SELECT p_empresa, v_id, e.key, jsonb_build_object('dp', to_jsonb(v_atual) ->> e.key, 'carga', e.value #>> '{}')
-          FROM jsonb_each(v_dados - ARRAY['id', 'supervisor_id'] - ARRAY(SELECT jsonb_object_keys(v_patch))) e
+          FROM jsonb_each(v_dados - 'id' - ARRAY(SELECT jsonb_object_keys(v_patch))) e
          WHERE to_jsonb(jsonb_populate_record(v_atual, jsonb_build_object(e.key, e.value))) -> e.key
                IS DISTINCT FROM to_jsonb(v_atual) -> e.key
            AND NOT EXISTS (SELECT 1 FROM public.colaboradores_conferencia f
                             WHERE f.colaborador_id = v_id AND f.campo = e.key
                               AND (f.situacao = 'pendente' OR f.valores ->> 'carga' = e.value #>> '{}'));
+        IF jsonb_typeof(r -> 'extra' -> 'conta') = 'object' AND EXISTS (
+             SELECT 1 FROM public.contas_bancarias b WHERE b.colaborador_id = v_id AND b.principal
+                AND (b.agencia IS DISTINCT FROM r -> 'extra' -> 'conta' ->> 'agencia' OR b.conta IS DISTINCT FROM r -> 'extra' -> 'conta' ->> 'conta')) THEN
+          v_prob := v_prob || jsonb_build_object('ref', v_ref, 'tipo', 'conta_diferente_do_cadastro', 'campo', 'conta', 'bloqueia', false);
+        END IF;
         IF v_patch <> '{}'::jsonb THEN
+          BEGIN
           EXECUTE (SELECT format('UPDATE public.colaboradores c SET %s FROM jsonb_populate_record(NULL::public.colaboradores, $1) n WHERE c.id = $2',
                                  string_agg(format('%1$I = n.%1$I', key), ', ')) FROM jsonb_object_keys(v_patch) key)
             USING v_patch, v_id;
           v_atualizadas := v_atualizadas + 1;
+          EXCEPTION WHEN integrity_constraint_violation OR data_exception THEN
+            GET STACKED DIAGNOSTICS k = CONSTRAINT_NAME;
+            v_prob := v_prob || jsonb_build_object('ref', v_ref, 'tipo', 'recusada_pelo_banco', 'campo', NULLIF(k, ''), 'bloqueia', true);
+            UPDATE _carga SET bloqueada = true WHERE ref = v_ref;
+          END;
         ELSE
           v_iguais := v_iguais + 1;
         END IF;
