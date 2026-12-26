@@ -945,7 +945,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--space-(section|element|compact)' src/index.css = nenhuma (hoje 3). rg -c -- '--space-page: 1rem' src/index.css = 1 (hoje nenhuma). Em /colaboradores, o main computa padding lateral de 16px em 375 e de 24px em 768, 1366 e 1920. Em /avaliacao a 375 a página não ganha rolagem lateral. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 3 — Fontes e proporções globais
 
