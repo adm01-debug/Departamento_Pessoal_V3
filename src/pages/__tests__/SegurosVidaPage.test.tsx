@@ -4,6 +4,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import SegurosVidaPage from '@/pages/SegurosVidaPage';
+import { segurosColaboradoresService } from '@/services/tabelasComplementaresService';
 
 type Call = { table: string; op: string; args: unknown[] };
 const calls: Call[] = [];
@@ -73,6 +74,7 @@ describe('SegurosVidaPage — editar apólice', () => {
     updateRows = [{ id: 'seg-1' }];
     roles = ['rh'];
     vinculos = [];
+    vi.mocked(segurosColaboradoresService.listar).mockResolvedValue([]);
     vi.mocked(toast.success).mockClear();
     vi.mocked(toast.error).mockClear();
   });
@@ -184,7 +186,9 @@ describe('SegurosVidaPage — excluir e permissões', () => {
   });
 
   it('aba Colaboradores mostra seguradora e apólice no lugar do id interno', async () => {
-    vinculos = [{ id: 'sc-1', seguro_vida_id: 'seg-1', colaborador: { nome_completo: 'Ana Souza' } }];
+    vi.mocked(segurosColaboradoresService.listar).mockResolvedValue([
+      { id: 'sc-1', seguro_vida_id: 'seg-1', colaborador: { nome_completo: 'Ana Souza' } },
+    ] as never);
     renderPage();
     await screen.findByText('Seguradora A');
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Colaboradores' }));
