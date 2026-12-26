@@ -1,4 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useEffect, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -579,7 +580,7 @@ export default function ComunicacaoInternaPage() {
                           <TableCell className="font-mono text-xs">{d.protocolo?.slice(0, 8)}</TableCell>
                           <TableCell>
                             <Badge variant="outline" className="text-[10px]">
-                              {d.categoria}
+                              {rotulo(d.categoria)}
                             </Badge>
                           </TableCell>
                           <TableCell>

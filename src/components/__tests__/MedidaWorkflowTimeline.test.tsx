@@ -103,7 +103,7 @@ describe('MedidaWorkflowTimeline', () => {
   it('renders status transition badge', () => {
     mockUseQuery.mockReturnValue({ data: [MOCK_LOG[0]], isLoading: false });
     render(<MedidaWorkflowTimeline medidaId="m-1" />);
-    expect(screen.getByText('Rascunho')).toBeInTheDocument();
+    expect(screen.getByText('rascunho')).toBeInTheDocument();
     expect(screen.getByText('pendente_aprovacao')).toBeInTheDocument();
   });
 
