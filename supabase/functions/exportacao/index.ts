@@ -3,7 +3,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
-import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
@@ -100,7 +100,7 @@ serve(async (req) => {
     // quadro salarial inteiro legível por qualquer pessoa autenticada.
     const { data: isAdm } = await admin.rpc('is_admin', { _user_id: userId });
     if (!empresaId && !isAdm) {
-      return createErrorResponse('empresaId é obrigatório', 400, 'EMPRESA_REQUIRED');
+      return createFieldErrorResponse('empresaId', 'empresaId é obrigatório', req);
     }
     if (empresaId) {
       const authz = await requireRh(admin, userId, empresaId, req);

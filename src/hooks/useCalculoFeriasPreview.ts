@@ -24,14 +24,15 @@ export function useCalculoFeriasPreview({
   emDobra = false,
   enabled = true,
 }: Params): CalculoFeriasResult | null {
+  const ano = new Date().getFullYear();
   return useMemo(() => {
     if (!enabled) return null;
     if (!salarioBase || salarioBase <= 0) return null;
     if (!diasFerias || diasFerias <= 0) return null;
     try {
-      return calculoFerias.calcular({ salarioBase, diasFerias, diasAbono, dependentesIrrf, emDobra });
+      return calculoFerias.calcular({ salarioBase, diasFerias, diasAbono, dependentesIrrf, emDobra, ano });
     } catch {
       return null;
     }
-  }, [enabled, salarioBase, diasFerias, diasAbono, dependentesIrrf, emDobra]);
+  }, [enabled, salarioBase, diasFerias, diasAbono, dependentesIrrf, emDobra, ano]);
 }

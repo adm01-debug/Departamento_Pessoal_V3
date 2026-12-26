@@ -3,6 +3,9 @@
 // (src/schemas/esocial/naoPeriodicosValidators.ts) — aqui ela só é exportada e
 // reaproveitada, sem uma terceira versão.
 
+import { differenceInYears } from 'date-fns';
+import { dataLocal } from '@/utils/dateLocal';
+
 /** CF/88 art. 7º, XXXIII: proibido trabalho a menores de 16, salvo aprendiz a partir de 14. */
 export const IDADE_MINIMA_TRABALHO = 14;
 export const IDADE_MINIMA_SEM_APRENDIZ = 16;
@@ -15,11 +18,11 @@ export function idadeNaAdmissao(
   admissao: string | Date | null | undefined
 ): number | null {
   if (!nascimento || !admissao) return null;
-  const nasc = new Date(nascimento);
-  const adm = new Date(admissao);
+  const nasc = dataLocal(nascimento);
+  const adm = dataLocal(admissao);
   if (isNaN(nasc.getTime()) || isNaN(adm.getTime())) return null;
   if (adm < nasc) return -1;
-  return Math.floor((adm.getTime() - nasc.getTime()) / (365.25 * 86_400_000));
+  return differenceInYears(adm, nasc);
 }
 
 export function faixaIdade(idade: number | null): FaixaIdade | null {

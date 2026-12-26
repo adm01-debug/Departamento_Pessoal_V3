@@ -1,6 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { colaboradorSchema } from '@/schemas/colaborador';
 import { SALARIO_MINIMO_2026 } from '@/calculators/tabelas';
+
+// O piso acompanha o ano corrente: sem data fixa estes casos quebrariam na virada.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 1) });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const base = () => ({
   nome_completo: 'Maria da Silva',

@@ -1,4 +1,5 @@
 import { toast } from 'sonner';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface PDIData {
   titulo?: string | null;
@@ -56,7 +57,7 @@ export async function gerarPDIPDF(colaborador: string, pdi: PDIData) {
     body: [
       [
         pdi.acao || 'Ação principal',
-        pdi.prazo ? new Date(pdi.prazo).toLocaleDateString('pt-BR') : '—',
+        pdi.prazo ? dataLocal(pdi.prazo).toLocaleDateString('pt-BR') : '—',
         pdi.status || 'Pendente',
       ],
     ],

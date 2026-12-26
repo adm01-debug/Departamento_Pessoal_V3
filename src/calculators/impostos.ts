@@ -29,6 +29,10 @@ function tabelaPorAno<T>(tabelas: Record<number, T>, ano: number, imposto: 'INSS
   return tabela as T;
 }
 
+/** Tabela vigente no exercício: a publicada pelo RH no banco ou, sem ela, a do código. */
+export const tabelaINSS = (ano: number) => tabelaPorAno(INSS_POR_ANO, ano, 'INSS');
+export const tabelaIRRF = (ano: number) => tabelaPorAno(IRRF_POR_ANO, ano, 'IRRF');
+
 /** Faixas lidas do banco, por imposto e exercício. Ver `carregarFaixasDoBanco`. */
 const faixasPublicadas: {
   INSS?: Record<number, { faixas: typeof FAIXAS_INSS_2026; teto: number }>;
@@ -131,10 +135,10 @@ export function irrfDoBanco(
 // tabela por ano-calendário. Ano sem tabela homologada FALHA (etapa 111 do QA):
 // antes caía na tabela mais próxima e inventava o imposto, enquanto a edge
 // recusava o mesmo caso — front e edge agora erram juntos e para o mesmo lado.
-export function calcularINSS(salarioBruto: number, ano = 2026): number {
+export function calcularINSS(salarioBruto: number, ano: number): number {
   if (!(salarioBruto > 0)) return 0; // captura também NaN/negativos
 
-  const { faixas, teto } = tabelaPorAno(INSS_POR_ANO, ano, 'INSS');
+  const { faixas, teto } = tabelaINSS(ano);
 
   const baseCents = BigInt(Math.round(salarioBruto * 100));
   const tetoCents = BigInt(Math.round(teto * 100));
@@ -162,7 +166,7 @@ export function calcularIRRF(
   outrasDeducoes = 0,
   // Pensão alimentícia recebida é isenta de IRRF (Art. 6°, XXXIII, Lei 7.713/88)
   isPensaoAlimenticia = false,
-  ano = 2026
+  ano: number
 ): number {
   if (!(salarioBruto > 0)) return 0; // captura também NaN/negativos
   if (isPensaoAlimenticia) return 0; // rendimento isento — sem incidência de IRRF
@@ -170,7 +174,7 @@ export function calcularIRRF(
   const descontoINSS = calcularINSS(salarioBruto, ano);
 
   // Tabela por ano-calendário, exata (sem cair no ano vizinho — etapa 111).
-  const { faixas, simplificado } = tabelaPorAno(IRRF_POR_ANO, ano, 'IRRF');
+  const { faixas, simplificado } = tabelaIRRF(ano);
 
   // Opção 1: Deduções Legais
   const baseCalculoLegal = salarioBruto - descontoINSS - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes;

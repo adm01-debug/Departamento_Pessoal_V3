@@ -30,6 +30,7 @@ import { AnalyticsSection } from '@/components/dashboard/AnalyticsSection';
 import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { useRealtimeDashboard } from '@/hooks/useRealtimeDashboard';
 import { formatCompetenciaLocal } from '@/utils/dateLocal';
+import { calcularPassivoColaborador } from '@/calculators/passivoTrabalhista';
 import { HealthTrendCard } from '@/components/admin/HealthTrendCard';
 import { useExecutiveKPIs } from '@/hooks/useExecutiveDashboard';
 import { HeadcountOverviewCard } from '@/components/dashboard/HeadcountOverviewCard';
@@ -144,11 +145,13 @@ function useDashboardStats(enabled: boolean) {
         supabase
           .from('v_colaboradores_pii_projetada')
           .select('id, salario_proj, data_admissao')
+          .eq('empresa_id', empresaAtualId)
           .eq('status', 'ativo')
           .then((r) => unwrap(r, 'dashboard:passivo')),
         supabase
           .from('ferias')
-          .select('colaborador_id, data_fim')
+          .select('colaborador_id, data_fim, status')
+          .eq('empresa_id', empresaAtualId)
           .neq('status', 'cancelada')
           .then((r) => unwrap(r, 'dashboard:feriasColaboradores')),
         supabase
@@ -184,33 +187,16 @@ function useDashboardStats(enabled: boolean) {
       // Absenteísmo = dias faltados no mês / (ativos × 22 dias úteis) × 100
       const absenteismoVal = ((absenteismoData?.[0]?.dias_faltados ?? 0) / ((colaboradoresAtivos || 1) * 22)) * 100;
 
-      // Passivo Total Estimation (Simplified from PassivoTrabalhistaPage)
-      let passivoTotal = 0;
-      if (colabsAll) {
-        colabsAll.forEach((c) => {
-          const salario = Number(c.salario_proj || 0);
-          if (salario === 0) return;
-
-          // 13th pro-rata
-          const startOfYear = new Date(now.getFullYear(), 0, 1);
-          const admissionDate = new Date(c.data_admissao);
-          const calcStart = admissionDate > startOfYear ? admissionDate : startOfYear;
-          const months = now.getMonth() - calcStart.getMonth() + 12 * (now.getFullYear() - calcStart.getFullYear()) + 1;
-          passivoTotal += (salario / 12) * Math.min(months, 12);
-
-          // Vacation pro-rata estimation
-          const employeeFerias = feriasAll?.filter((f) => f.colaborador_id === c.id) || [];
-          const lastFeriasEnd =
-            employeeFerias.length > 0
-              ? new Date(Math.max(...employeeFerias.map((f) => new Date(f.data_fim).getTime())))
-              : admissionDate;
-          const diffMs = now.getTime() - lastFeriasEnd.getTime();
-          const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
-          const accruedDays = Math.floor(diffDays / 30) * 2.5;
-          passivoTotal += (salario / 30) * accruedDays * 1.3333; // vacations + 1/3
+      // Mesma função da página Passivo Trabalhista, para os dois números baterem.
+      const passivoTotal = (colabsAll ?? []).reduce((acc, c) => {
+        const passivo = calcularPassivoColaborador({
+          salario: Number(c.salario_proj || 0),
+          dataAdmissao: c.data_admissao,
+          ferias: (feriasAll ?? []).filter((f) => f.colaborador_id === c.id),
+          hoje: now,
         });
-        passivoTotal *= 1.358; // + average charges (INSS Patronal + FGTS + RAT + S)
-      }
+        return acc + (passivo?.total ?? 0);
+      }, 0);
 
       return {
         colaboradoresAtivos: colaboradoresAtivos || 0,

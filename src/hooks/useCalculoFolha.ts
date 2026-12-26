@@ -30,13 +30,14 @@ export function useCalculoFolha() {
       empresaId: string;
       competencia: string;
       salarioBase: number;
-      params?: CalculoParams;
+      params?: Omit<CalculoParams, 'ano'>;
     }) => {
       setIsCalculando(true);
 
       try {
         const res = folhaCalc.processar(salarioBase, {
           ...params,
+          ano: Number(competencia.slice(0, 4)),
           percentualNoturno: params?.percentualNoturno ?? (await parametrosFolhaService.percentualNoturno()),
         });
         setResultado(res);

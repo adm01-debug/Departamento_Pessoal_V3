@@ -26,9 +26,13 @@ export const webhookSchema = z
     event: z.string().min(1, 'Evento é obrigatório').max(128),
     data: z.record(z.string(), z.unknown()),
     timestamp: z.string().datetime().optional(),
-    version: z.string().optional().default('v1'),
+    version: z.enum(['v1', 'v2']).optional().default('v1'),
   })
-  .strict();
+  .strict()
+  .refine((b) => b.version !== 'v2' || b.timestamp !== undefined, {
+    message: 'timestamp é obrigatório na v2',
+    path: ['timestamp'],
+  });
 
 export const healthcheckSchema = z.object({}).strict();
 

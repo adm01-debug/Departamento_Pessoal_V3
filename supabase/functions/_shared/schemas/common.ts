@@ -25,13 +25,21 @@ export const metricasSchema = z.object({
   empresaId: uuidPg('ID da empresa deve ser um UUID válido'),
 });
 
+/**
+ * Webhook de entrada. `v1` é o contrato original (e o padrão de quem não manda
+ * `version`), em descontinuação; `v2` exige `timestamp` do evento. Versão
+ * desconhecida é recusada: antes era processada como v1 em silêncio.
+ */
 export const webhookSchema = z.object({
   event_id: z.string().min(1, 'event_id é obrigatório para idempotência').max(128),
   event: z.string().min(1, 'Evento é obrigatório').max(128),
   data: z.record(z.any()),
   timestamp: z.string().datetime().optional(),
-  version: z.string().optional().default('v1'),
-}).strict();
+  version: z.enum(['v1', 'v2']).optional().default('v1'),
+}).strict().refine((b) => b.version !== 'v2' || b.timestamp !== undefined, {
+  message: 'timestamp é obrigatório na v2',
+  path: ['timestamp'],
+});
 
 export const healthcheckSchema = z.object({}).strict();
 

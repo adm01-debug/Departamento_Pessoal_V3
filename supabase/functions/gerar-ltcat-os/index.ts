@@ -4,7 +4,7 @@ import { z } from "npm:zod@3.23.8";
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 
 const OSSchema = z.object({
   tipo: z.literal("os"),
@@ -232,9 +232,7 @@ Deno.serve(async (req) => {
     if (_pe) return _pe;
     const body = _pb;
     const parsed = Schema.safeParse(body);
-    if (!parsed.success) {
-      return new Response(JSON.stringify({ error: "validation", detail: parsed.error.flatten() }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const input = parsed.data;
 
     // Emite OS/LTCAT oficial e grava em bucket privado: ação de RH.

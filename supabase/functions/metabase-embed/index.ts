@@ -18,13 +18,20 @@
  * falta da contratação do Metabase.
  */
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createFieldErrorResponse, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { isConfiguredDashboard } from './dashboardAccess.ts';
 
 const TTL_SEGUNDOS = 600;
 const ID_MAXIMO = 10_000_000;
+
+const BodySchema = z.object({
+  empresaId: uuidPg('empresaId deve ser um UUID'),
+  dashboardId: z.coerce.number().int().positive().max(ID_MAXIMO),
+});
 
 function base64Url(input: string | Uint8Array): string {
   const bytes = typeof input === 'string' ? new TextEncoder().encode(input) : input;
@@ -92,19 +99,9 @@ export async function handler(req: Request): Promise<Response> {
   }
   const userId = userData.user.id;
 
-  let empresaId: string | undefined;
-  let dashboardIdBruto: unknown;
-  try {
-    const body = await req.json();
-    if (typeof body?.empresaId === 'string') empresaId = body.empresaId;
-    dashboardIdBruto = body?.dashboardId;
-  } catch { /* corpo inválido é tratado abaixo */ }
-
-  if (!empresaId) return createErrorResponse('empresaId é obrigatório', 422, 'VALIDATION_ERROR');
-  const dashboardId = Number(dashboardIdBruto);
-  if (!Number.isInteger(dashboardId) || dashboardId <= 0 || dashboardId > ID_MAXIMO) {
-    return createErrorResponse('dashboardId inválido', 422, 'VALIDATION_ERROR');
-  }
+  const { data: entrada, errorResponse } = await validateRequest(req, BodySchema);
+  if (errorResponse) return errorResponse;
+  const { empresaId, dashboardId } = entrada!;
 
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -123,7 +120,7 @@ export async function handler(req: Request): Promise<Response> {
   if (!rl.allowed) return rateLimitResponse(rl, req);
 
   if (!isConfiguredDashboard(dashboardId)) {
-    return createErrorResponse('Dashboard não habilitado para embed', 422, 'VALIDATION_ERROR');
+    return createFieldErrorResponse('dashboardId', 'Dashboard não habilitado para embed', req);
   }
 
   const siteUrl = (Deno.env.get('METABASE_SITE_URL') ?? '').replace(/\/+$/, '');

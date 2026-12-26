@@ -187,7 +187,10 @@ async function gravarFilaPreservando(idsEnviados: string[], falhas: OfflineRegis
   const atual = stored ? await decryptQueue(stored) : [];
   const novas = atual.filter((r) => !idsEnviados.includes(r.id));
   const idsNovos = new Set(novas.map((r) => r.id));
-  const restante = [...novas, ...falhas.filter((f) => !idsNovos.has(f.id))];
+  // Volta a versão que está na fila, não a do lote: a do lote leva a foto embutida
+  // e devolveria foto e GPS que a saída do sistema acabou de retirar.
+  const naFila = new Map(atual.map((r) => [r.id, r]));
+  const restante = [...novas, ...falhas.filter((f) => !idsNovos.has(f.id)).map((f) => naFila.get(f.id) ?? f)];
   if (restante.length === 0) {
     localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
   } else {
@@ -597,6 +600,37 @@ export const pontoOfflineService = {
     } finally {
       syncEmAndamento = false;
     }
+  },
+
+  /**
+   * Saída do sistema: a batida pendente continua no aparelho para ser enviada no
+   * próximo acesso, mas sem foto de rosto e sem localização. Devolve quantas ficaram.
+   */
+  reterSomenteBatidas: async (): Promise<number> => {
+    let retidas = 0;
+    const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
+    if (stored) {
+      const fila = await decryptQueue(stored);
+      if (fila.length === 0) {
+        preservarFilaIlegivel(stored);
+        localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+      } else {
+        const minima = fila.map(
+          ({ latitude: _lat, longitude: _lng, precisao: _prec, foto_base64: _foto, has_photo_in_idb: _idb, ...r }) => r
+        );
+        localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await encryptQueue(minima));
+        retidas = minima.length;
+      }
+    }
+    try {
+      // `clear` e não `deleteDatabase`: com conexão aberta nesta aba o delete fica
+      // bloqueado e trava a próxima abertura do banco.
+      const db = await pontoOfflineService.openDB();
+      await db.clear('photos');
+    } catch {
+      /* IndexedDB indisponível: não há foto guardada */
+    }
+    return retidas;
   },
 
   getQueueSize: async (): Promise<number> => {

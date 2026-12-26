@@ -1,7 +1,13 @@
 import { Decimal } from 'decimal.js';
-import { calcularINSS as _inss, calcularIRRF as _irrf, calcularFGTS as _fgts } from '@/calculators/impostos';
+import {
+  calcularINSS as _inss,
+  calcularIRRF as _irrf,
+  calcularFGTS as _fgts,
+  tabelaINSS,
+  tabelaIRRF,
+} from '@/calculators/impostos';
 import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
-import { FAIXAS_INSS_2026, FAIXAS_IRRF_2026, DEDUCAO_DEPENDENTE_IRRF } from '@/calculators/tabelas';
+import { DEDUCAO_DEPENDENTE_IRRF } from '@/calculators/tabelas';
 
 // Configure Decimal for financial precision
 Decimal.set({ precision: 20, rounding: Decimal.ROUND_HALF_UP });
@@ -52,7 +58,7 @@ export interface CalculoParams {
   // genérica (ex.: pensão alimentícia — já aparece como evento próprio).
   deducoesIrrf?: number;
   // Ano-calendário da competência — seleciona a tabela INSS/IRRF correta.
-  ano?: number;
+  ano: number;
   // Etapa 129/130/131 (rubricas_folha.incide_*): a rubrica declara em qual base
   // o provento entra. Ausente = incide (comportamento historico), para que
   // evento sem rubrica cadastrada nao mude de resultado.
@@ -69,31 +75,27 @@ export interface EventoCalculoFolha {
   incideFgts?: boolean;
 }
 
-const TETO_INSS = FAIXAS_INSS_2026[FAIXAS_INSS_2026.length - 1].limite;
-
-function descreverFaixaInss(salarioBruto: number): string {
-  if (salarioBruto >= TETO_INSS) return 'Teto (14%)';
-  const faixa =
-    FAIXAS_INSS_2026.find((f, i) => {
-      const limiteAnterior = i === 0 ? 0 : FAIXAS_INSS_2026[i - 1].limite;
-      return salarioBruto > limiteAnterior && salarioBruto <= f.limite;
-    }) || FAIXAS_INSS_2026[FAIXAS_INSS_2026.length - 1];
+function descreverFaixaInss(salarioBruto: number, ano: number): string {
+  const { faixas, teto } = tabelaINSS(ano);
+  if (salarioBruto >= teto) return 'Teto (14%)';
+  const faixa = faixas.find((f) => salarioBruto <= f.limite) || faixas[faixas.length - 1];
 
   return `${(faixa.aliquota * 100).toFixed(1).replace('.0', '')}%`;
 }
 
-function descreverFaixaIrrf(base: number): string {
-  if (base <= FAIXAS_IRRF_2026[0].limite) return 'Isento';
-  for (const f of FAIXAS_IRRF_2026) {
+function descreverFaixaIrrf(base: number, ano: number): string {
+  const { faixas } = tabelaIRRF(ano);
+  if (base <= faixas[0].limite) return 'Isento';
+  for (const f of faixas) {
     if (base <= f.limite) return `${(f.aliquota * 100).toFixed(1).replace('.0', '')}%`;
   }
   return '27.5%';
 }
 
 export const folhaCalc = {
-  calcularINSS: (salarioBruto: number, ano = 2026): { valor: number; faixa: string } => ({
+  calcularINSS: (salarioBruto: number, ano: number): { valor: number; faixa: string } => ({
     valor: _inss(salarioBruto, ano),
-    faixa: descreverFaixaInss(salarioBruto),
+    faixa: descreverFaixaInss(salarioBruto, ano),
   }),
 
   calcularIRRF: (
@@ -101,11 +103,11 @@ export const folhaCalc = {
     inss: number,
     dependentes = 0,
     outrasDeducoes = 0,
-    ano = 2026
+    ano: number
   ): { valor: number; faixa: string } => {
     const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, ano);
     const base = salarioBruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes;
-    return { valor, faixa: descreverFaixaIrrf(base) };
+    return { valor, faixa: descreverFaixaIrrf(base, ano) };
   },
 
   calcularFGTS: (salarioBruto: number): number => _fgts(salarioBruto),
@@ -114,7 +116,7 @@ export const folhaCalc = {
   calcularDSR,
   calcular13Salario,
 
-  processar: (salarioBase: number, params: CalculoParams = {}): CalculoResultado => {
+  processar: (salarioBase: number, params: CalculoParams): CalculoResultado => {
     const {
       adicionais = 0,
       descontosExtras = 0,
@@ -130,7 +132,7 @@ export const folhaCalc = {
       diasUteis = 26,
       domingosFeriados = 4,
       deducoesIrrf = 0,
-      ano = 2026,
+      ano,
       eventos = [],
     } = params;
 

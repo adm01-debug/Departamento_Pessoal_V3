@@ -25,6 +25,7 @@ import { format, startOfYear, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { LucideIcon } from 'lucide-react';
 import { Gauge, HeartHandshake, SlidersHorizontal, Smile } from 'lucide-react';
+import { dataLocal } from '@/utils/dateLocal';
 
 /* ─── Modelo lido pela tela ─────────────────────────────────────────────────── */
 
@@ -254,7 +255,7 @@ export interface MetricasPesquisas {
 function dataDeReferencia(pesquisa: PesquisaListada): number {
   const bruto = pesquisa.data_fim ?? pesquisa.data_inicio ?? pesquisa.created_at ?? null;
   if (!bruto) return 0;
-  const data = new Date(bruto);
+  const data = dataLocal(bruto);
   return Number.isNaN(data.getTime()) ? 0 : data.getTime();
 }
 

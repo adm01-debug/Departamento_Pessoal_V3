@@ -15,6 +15,7 @@ function makeItem(overrides: Record<string, unknown> = {}) {
     id: 'item-1',
     folha_id: 'folha-1',
     colaborador_id: 'colab-1',
+    folha: { competencia: '2026-05' },
     colaborador: {
       id: 'colab-1',
       nome_completo: 'João Silva',

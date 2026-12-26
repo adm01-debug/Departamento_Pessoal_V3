@@ -21,6 +21,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useGerarComunicadoColetivas, baixarComunicadoColetivas } from '@/hooks/ferias/useGerarComunicadoColetivas';
 import { toast } from 'sonner';
+import { dataLocal } from '@/utils/dateLocal';
 
 type Coletiva = {
   id: string;
@@ -141,8 +142,8 @@ export function FeriasColetivasTab() {
                 return (
                   <TableRow key={c.id}>
                     <TableCell className="font-mono text-sm">
-                      {format(new Date(c.data_inicio), 'dd/MM/yy', { locale: ptBR })} →{' '}
-                      {format(new Date(c.data_fim), 'dd/MM/yy', { locale: ptBR })}
+                      {format(dataLocal(c.data_inicio), 'dd/MM/yy', { locale: ptBR })} →{' '}
+                      {format(dataLocal(c.data_fim), 'dd/MM/yy', { locale: ptBR })}
                     </TableCell>
                     <TableCell>{c.dias}</TableCell>
                     <TableCell className="text-sm text-muted-foreground">

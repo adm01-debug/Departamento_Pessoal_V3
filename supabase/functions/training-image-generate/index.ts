@@ -27,8 +27,9 @@
  * tabela e a resposta só sai depois de concluído/recusado.
  * ============================================================================
  */
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
-import { createErrorResponse, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
+import { createErrorResponse, getCorsHeaders, handlePreflight, validateRequest } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { checkRateLimitDuplo, rateLimitDuploResponse } from '../_shared/rateLimit.ts';
 import { validarAllowlist } from '../_shared/trainingImages/allowlist.ts';
@@ -52,7 +53,7 @@ import {
 import type { TrainingContentType } from '../_shared/trainingImages/types.ts';
 
 /** Só estes dois tipos geram imagem; os demais herdam do curso. */
-const TIPOS_COM_GERACAO: readonly TrainingContentType[] = ['course', 'learning_path'];
+const TIPOS_COM_GERACAO = ['course', 'learning_path'] as const satisfies readonly TrainingContentType[];
 const PAPEIS_AUTORIZADOS = new Set(['admin', 'rh']);
 
 function json(payload: unknown, status: number, req: Request): Response {
@@ -66,23 +67,11 @@ function json(payload: unknown, status: number, req: Request): Response {
   });
 }
 
-interface CorpoGeracao {
-  empresa_id: string;
-  content_type: TrainingContentType;
-  content_id: string;
-}
-
-function lerCorpo(body: unknown): CorpoGeracao | null {
-  if (!body || typeof body !== 'object') return null;
-  const dados = body as Record<string, unknown>;
-  const empresaId = String(dados.empresa_id ?? '').trim();
-  const contentType = String(dados.content_type ?? '').trim() as TrainingContentType;
-  const contentId = String(dados.content_id ?? '').trim();
-  if (!isUuid(empresaId) || !isUuid(contentId)) return null;
-  if (!TIPOS_COM_GERACAO.includes(contentType)) return null;
-  return { empresa_id: empresaId, content_type: contentType, content_id: contentId };
-}
-
+const BodySchema = z.object({
+  empresa_id: z.string().trim().refine(isUuid, 'empresa_id deve ser um UUID'),
+  content_type: z.enum(TIPOS_COM_GERACAO),
+  content_id: z.string().trim().refine(isUuid, 'content_id deve ser um UUID'),
+});
 
 /* ─── Portas do pipeline ──────────────────────────────────────────────────── */
 // Implementação compartilhada com o worker automático:
@@ -130,19 +119,9 @@ Deno.serve(async (req) => {
     } = await supabase.auth.getUser();
     if (!user) return json({ error: 'NAO_AUTENTICADO' }, 401, req);
 
-    const { body, errorResponse } = await parseJsonBody(req, 4 * 1024);
+    const { data, errorResponse } = await validateRequest(req, BodySchema, 4 * 1024);
     if (errorResponse) return errorResponse;
-
-    const entrada = lerCorpo(body);
-    if (!entrada) {
-      return createErrorResponse(
-        'Informe empresa_id, content_type (course|learning_path) e content_id válidos.',
-        422,
-        'DADOS_INVALIDOS',
-        undefined,
-        req
-      );
-    }
+    const entrada = data!;
 
     // ── Integração desligada por padrão: nada é reivindicado, nada é cobrado.
     const apiKey = Deno.env.get('OPENAI_API_KEY') ?? '';

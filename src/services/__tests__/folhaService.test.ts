@@ -12,13 +12,13 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)) },
 }));
 
-// Helper: thenable chain for select → order → limit → (optional eq) → await
+// Helper: thenable chain for select → order → range → (optional eq) → await
 function setupListChain(data: unknown, error: { message: string; code?: string } | null = null) {
   const response = { data, error };
   const chain: Record<string, unknown> = {};
   chain.eq = vi.fn().mockReturnValue(chain);
   chain.order = vi.fn().mockReturnValue(chain);
-  chain.limit = vi.fn().mockReturnValue(chain);
+  chain.range = vi.fn().mockReturnValue(chain);
   chain.then = (fn: (v?: unknown) => unknown) => Promise.resolve(response).then(fn);
   chain.catch = (fn: (v?: unknown) => unknown) => Promise.resolve(response).catch(fn);
   chain.finally = (fn: (v?: unknown) => unknown) => Promise.resolve(response).finally(fn);
@@ -72,10 +72,15 @@ describe('folhaService.list', () => {
     expect(chain.order).toHaveBeenCalledWith('competencia', { ascending: false });
   });
 
-  it('limits to 500 records', async () => {
+  it('lê a página seguinte quando a primeira volta cheia', async () => {
     const { chain } = setupListChain([]);
-    await folhaService.list(undefined, EMPRESA_ID);
-    expect(chain.limit).toHaveBeenCalledWith(500);
+    const cheia = Array.from({ length: 1000 }, (_, i) => ({ id: `r${i}` }));
+    const paginas = [cheia, [{ id: 'ultima' }]];
+    chain.then = (fn: (v?: unknown) => unknown) => Promise.resolve({ data: paginas.shift(), error: null }).then(fn);
+    const result = await folhaService.list(undefined, EMPRESA_ID);
+    expect(result).toHaveLength(1001);
+    expect(chain.range).toHaveBeenNthCalledWith(1, 0, 999);
+    expect(chain.range).toHaveBeenNthCalledWith(2, 1000, 1999);
   });
 
   it('throws on DB error', async () => {
