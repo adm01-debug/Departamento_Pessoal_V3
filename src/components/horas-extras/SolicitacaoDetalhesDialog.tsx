@@ -127,6 +127,13 @@ export function SolicitacaoDetalhesDialog({
   const nome = registro ? nomeDoColaborador(registro) : '';
   const departamento = registro ? departamentoDoColaborador(registro) : null;
 
+  /** Entrega o veredito negativo ao dono do estado, depois da confirmação. */
+  const confirmarRejeicao = () => {
+    if (!registro || !onRejeitar) return;
+    setConfirmandoRejeicao(false);
+    onRejeitar(registro);
+  };
+
   /**
    * O bloco "Decisão" só existe depois do veredito. A condição sai do REGISTRO
    * (e não da prop) para não mudar no meio da animação de saída — `blocks` é o
