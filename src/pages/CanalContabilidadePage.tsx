@@ -1,5 +1,5 @@
-import { useId, useState } from 'react';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
@@ -322,10 +322,7 @@ export default function CanalContabilidadePage() {
                       >
                         <div className="flex justify-between items-start gap-2">
                           <p className="font-medium text-sm truncate flex-1">{t.assunto}</p>
-                          <StatusBadge
-                            status={t.status}
-                            label={statusLabels[t.status as ThreadStatus] || undefined}
-                          />
+                          <StatusBadge status={t.status} label={statusLabels[t.status as ThreadStatus] || undefined} />
                         </div>
                         <div className="flex justify-between items-center mt-1 text-xs text-muted-foreground">
                           <span>

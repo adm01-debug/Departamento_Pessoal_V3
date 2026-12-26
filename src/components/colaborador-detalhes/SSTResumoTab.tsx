@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -143,7 +143,10 @@ function LinhaRisco({ risco }: { risco: RiscoSSTColaborador }) {
         {risco.epi_eficaz === null ? (
           <Badge variant="outline">Eficácia do EPI não avaliada</Badge>
         ) : (
-          <StatusBadge status={risco.epi_eficaz ? 'sucesso' : 'erro'} label={risco.epi_eficaz ? 'EPI eficaz' : 'EPI não eficaz'} />
+          <StatusBadge
+            status={risco.epi_eficaz ? 'sucesso' : 'erro'}
+            label={risco.epi_eficaz ? 'EPI eficaz' : 'EPI não eficaz'}
+          />
         )}
         {risco.status_esocial !== null && <StatusBadge status={risco.status_esocial} />}
       </span>

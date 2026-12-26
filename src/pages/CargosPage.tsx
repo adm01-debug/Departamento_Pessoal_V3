@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { useCallback, useState } from 'react';
 import { useCargos } from '@/hooks/useCargos';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

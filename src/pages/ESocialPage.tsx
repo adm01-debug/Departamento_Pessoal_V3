@@ -1,8 +1,8 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   FileCheck,
@@ -578,7 +578,8 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
+                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',
+                                e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
                               <div className="flex items-center gap-4">

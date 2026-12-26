@@ -1,5 +1,5 @@
-import { competenciaTexto } from '@/utils/format';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { competenciaTexto } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -461,11 +461,7 @@ export default function ProvisoesPage() {
                               <StatusBadge
                                 status={log.status}
                                 tom={
-                                  log.status === 'CONCLUIDO'
-                                    ? 'success'
-                                    : log.status === 'ERRO'
-                                      ? 'error'
-                                      : 'warning'
+                                  log.status === 'CONCLUIDO' ? 'success' : log.status === 'ERRO' ? 'error' : 'warning'
                                 }
                                 className="text-badge px-1.5"
                               />

@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { useQuery } from '@tanstack/react-query';
 import { medidasDisciplinaresService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

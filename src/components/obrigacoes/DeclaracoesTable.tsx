@@ -1,5 +1,5 @@
-import { competenciaTexto } from '@/utils/format';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -95,14 +95,16 @@ export function SefipTable({ data }: SefipTableProps) {
                 <TableCell>
                   <StatusBadge status={s.status ?? 'pendente'} />
                 </TableCell>
-                <TableCell className="font-body text-sm">{s.conteudo ? (
-                  <span className="inline-flex items-center gap-1">
-                    <CheckCircle className="h-4 w-4 text-success" aria-hidden />
-                    Disponível
-                  </span>
-                ) : (
-                  '—'
-                )}</TableCell>
+                <TableCell className="font-body text-sm">
+                  {s.conteudo ? (
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle className="h-4 w-4 text-success" aria-hidden />
+                      Disponível
+                    </span>
+                  ) : (
+                    '—'
+                  )}
+                </TableCell>
                 <TableCell>
                   {s.conteudo && (
                     <Button

@@ -74,7 +74,7 @@ describe('SSTDocumentosTecnicosTab', () => {
     expect(screen.getByText('v2')).toBeInTheDocument();
     expect(screen.getByText('Operador de Empilhadeira')).toBeInTheDocument();
     expect(screen.getByText('deadbeefcafe…')).toBeInTheDocument();
-    expect(screen.getByText('ativa')).toBeInTheDocument();
+    expect(screen.getByText('Ativa')).toBeInTheDocument();
   });
 
   it('baixa o PDF por URL assinada nova (a da geração vale só 5 min)', async () => {

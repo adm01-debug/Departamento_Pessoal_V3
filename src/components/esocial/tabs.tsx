@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useState } from 'react';
 /**
  * Sub-componentes de abas do ESocialPage.
@@ -21,7 +22,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { StatusBadge } from '@/components/ui/status-badge';
 import {
   RefreshCw,
   Key,

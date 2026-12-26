@@ -1,5 +1,5 @@
-import { formatCurrency } from '@/utils/format';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { formatCurrency } from '@/utils/format';
 import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';

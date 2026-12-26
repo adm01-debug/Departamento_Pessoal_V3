@@ -1,5 +1,5 @@
-import { useState, useCallback, useId } from 'react';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { useState, useCallback, useId } from 'react';
 import { useLocaisTrabalho } from '@/hooks/useLocaisTrabalho';
 import type { Tables } from '@/integrations/supabase/types';
 import { Card, CardContent } from '@/components/ui/card';

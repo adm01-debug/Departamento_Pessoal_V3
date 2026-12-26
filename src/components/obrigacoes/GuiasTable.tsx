@@ -1,5 +1,5 @@
-import { competenciaTexto } from '@/utils/format';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -71,11 +71,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                     )}
                   </TableCell>
                   <TableCell>
-                    {vencida || g.status ? (
-                      <StatusBadge status={vencida ? 'vencida' : (g.status as string)} />
-                    ) : (
-                      '—'
-                    )}
+                    {vencida || g.status ? <StatusBadge status={vencida ? 'vencida' : (g.status as string)} /> : '—'}
                   </TableCell>
                   <TableCell className="text-xs font-body" data-testid={`guia-pagamento-${g.id}`}>
                     {g.codigo_barras ? (
