@@ -41,6 +41,7 @@ import {
 } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateTablePayload } from '@/schemas/validate';
+import { StatusBadge } from '@/components/ui/status-badge';
 
 type Documento = {
   id: string;
@@ -508,13 +509,7 @@ const AdminRegimentoInternoPage = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <Badge
-                      variant={
-                        d.status === 'PUBLICADO' ? 'default' : d.status === 'ARQUIVADO' ? 'outline' : 'secondary'
-                      }
-                    >
-                      {d.status}
-                    </Badge>
+                    <StatusBadge status={d.status} />
                     {d.status === 'RASCUNHO' && (
                       <>
                         <Button size="sm" variant="outline" onClick={() => abrirEdicao(d)} className="gap-1">

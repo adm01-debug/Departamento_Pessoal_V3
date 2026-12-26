@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Download, FileText, Fingerprint, RefreshCw, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { StatusBadge, type StatusVariant } from '@/components/ui/status-badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -209,7 +209,11 @@ export function SSTDocumentosTecnicosTab() {
                           <Hash valor={o.hash_sha256} />
                         </TableCell>
                         <TableCell>
-                          <Badge variant={VARIANTE_STATUS[o.status] ?? 'secondary'}>{o.status}</Badge>
+                          <StatusBadge
+                            status={o.status}
+                            tom={VARIANTE_STATUS[o.status] as StatusVariant}
+                            label={o.status}
+                          />
                         </TableCell>
                         <TableCell className="text-right">
                           <BotaoBaixar path={o.arquivo_path} />
@@ -278,7 +282,11 @@ export function SSTDocumentosTecnicosTab() {
                           <Hash valor={l.hash_sha256} />
                         </TableCell>
                         <TableCell>
-                          <Badge variant={VARIANTE_STATUS[l.status] ?? 'secondary'}>{l.status}</Badge>
+                          <StatusBadge
+                            status={l.status}
+                            tom={VARIANTE_STATUS[l.status] as StatusVariant}
+                            label={l.status}
+                          />
                         </TableCell>
                         <TableCell className="text-right">
                           <BotaoBaixar path={l.arquivo_path} />

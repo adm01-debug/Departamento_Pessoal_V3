@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -11,7 +12,6 @@ import { contabilidadeService, folhaService } from '@/services';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { competenciaTexto, formatDate } from '@/utils/format';
 import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
@@ -299,7 +299,7 @@ export default function ContabilidadePage() {
                               {formatCurrency(l.valor ?? 0)}
                             </TableCell>
                             <TableCell>
-                              <StatusBadge status={l.status ?? 'desconhecido'} variant="success" />
+                              <StatusBadge status={l.status ?? 'desconhecido'} />
                             </TableCell>
                           </TableRow>
                         ))

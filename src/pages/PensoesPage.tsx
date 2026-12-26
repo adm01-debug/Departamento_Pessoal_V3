@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -6,7 +7,6 @@ import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -325,7 +325,7 @@ export default function PensoesPage() {
                         {r.percentual ? `${r.percentual}%` : r.valor_fixo ? formatCurrency(r.valor_fixo) : '-'}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativa' : 'Inativa'}</Badge>
+                        <StatusBadge status={r.ativo ? 'ativa' : 'inativa'} />
                       </TableCell>
                       <TableCell>
                         {podeGerir && (

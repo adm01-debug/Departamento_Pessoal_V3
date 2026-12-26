@@ -91,7 +91,7 @@ describe('MedidaWorkflowTimeline', () => {
     mockUseQuery.mockReturnValue({ data: MOCK_LOG, isLoading: false });
     render(<MedidaWorkflowTimeline medidaId="m-1" />);
     expect(screen.getByText('Enviada para aprovação')).toBeInTheDocument();
-    expect(screen.getByText('Aprovada')).toBeInTheDocument();
+    expect(screen.getAllByText('Aprovada').length).toBeGreaterThan(0);
   });
 
   it('renders observacao when present', () => {
@@ -103,7 +103,8 @@ describe('MedidaWorkflowTimeline', () => {
   it('renders status transition badge', () => {
     mockUseQuery.mockReturnValue({ data: [MOCK_LOG[0]], isLoading: false });
     render(<MedidaWorkflowTimeline medidaId="m-1" />);
-    expect(screen.getByText('rascunho → pendente_aprovacao')).toBeInTheDocument();
+    expect(screen.getByText('rascunho')).toBeInTheDocument();
+    expect(screen.getByText('pendente_aprovacao')).toBeInTheDocument();
   });
 
   it('uses correct queryKey with medidaId', () => {

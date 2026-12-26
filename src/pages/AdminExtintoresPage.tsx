@@ -1,10 +1,10 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -94,7 +94,7 @@ const TIPOS = [
 ];
 
 const statusVariant = (s: string) =>
-  s === 'ATIVO' ? 'default' : s === 'VENCIDO' ? 'destructive' : s === 'MANUTENCAO' ? 'secondary' : 'outline';
+  s === 'ATIVO' ? 'success' : s === 'VENCIDO' ? 'error' : s === 'MANUTENCAO' ? 'warning' : 'default';
 
 export default function AdminExtintoresPage() {
   const idCampo1 = useId();
@@ -485,7 +485,7 @@ export default function AdminExtintoresPage() {
                     <TableCell>{dataLocal(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>{dataLocal(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
-                      <Badge variant={statusVariant(e.status)}>{e.status}</Badge>
+                      <StatusBadge status={e.status} tom={statusVariant(e.status)} />
                     </TableCell>
                     <TableCell>
                       <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">

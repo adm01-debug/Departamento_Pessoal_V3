@@ -34,8 +34,8 @@ describe('DctfTable', () => {
 
   it('renders status badges', () => {
     render(<DctfTable data={DCTF_DATA} />);
-    expect(screen.getByText('paga')).toBeInTheDocument();
-    expect(screen.getByText('pendente')).toBeInTheDocument();
+    expect(screen.getByText('Paga')).toBeInTheDocument();
+    expect(screen.getByText('Pendente')).toBeInTheDocument();
   });
 
   it('shows — when data_envio is null', () => {
@@ -64,7 +64,7 @@ describe('SefipTable', () => {
 
   it('shows disponível icon for records with arquivo_url', () => {
     render(<SefipTable data={SEFIP_DATA} />);
-    expect(screen.getByText('✅ Disponível')).toBeInTheDocument();
+    expect(screen.getByText('Disponível')).toBeInTheDocument();
   });
 
   it('shows Baixar button when arquivo_url present', () => {
