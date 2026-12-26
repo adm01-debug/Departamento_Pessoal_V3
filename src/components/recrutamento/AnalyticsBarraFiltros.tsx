@@ -122,15 +122,6 @@ export function AnalyticsBarraFiltros({
           `BOTAO_ACAO` (em vez de as duas regras disputarem no CSS gerado).
           O que NÃO vem do Sincronizar: altura, raio, padding, tipografia,
           espaçamento do ícone e a largura — todos seguem no `BOTAO_ACAO`. */}
-      <FlowHoverButton
-        type="button"
-        onClick={onExportar}
-        className={cn(BOTAO_ACAO, 'justify-center', FLOW_BOTAO_ACAO)}
-        title="Exportar o recorte atual em CSV"
-        icon={<Download className="h-[14px] w-[14px] shrink-0 text-muted-foreground" aria-hidden />}
-      >
-        Exportar
-      </FlowHoverButton>
 
       {/* Marca discreta de que os painéis estão recortados (só quando estão). */}
       {filtrando && (
