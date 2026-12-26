@@ -791,7 +791,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -cU '^\s*body \{[^}]*font-size: var\(--text-body\)' src/index.css` = 1 (hoje sem resultado). Em 1366x768 e 375, getComputedStyle(document.body).fontSize = 14px e o do html = 16px. Em /admin/sst/extintores, "Carregando..." aparece em 14px. Conferir /dashboard, /colaboradores e /folha: nenhum texto cortado ou sobreposto. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E046 — Fazer títulos usarem Outfit e textos usarem Plus Jakarta em todo o sistema
 
