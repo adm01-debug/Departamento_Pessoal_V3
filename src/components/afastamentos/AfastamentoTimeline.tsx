@@ -95,9 +95,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                 <CardContent className="py-4 px-4 space-y-4">
                   <div className="flex flex-col md:flex-row items-center gap-4 justify-between p-4 bg-warning/10 rounded-xl border border-border">
                     <div className="flex-1 text-center md:text-left">
-                      <p className="text-caption text-muted-foreground font-bold mb-1">
-                        Período Anterior
-                      </p>
+                      <p className="text-caption text-muted-foreground font-bold mb-1">Período Anterior</p>
                       <div className="flex items-center justify-center md:justify-start gap-2">
                         <Calendar className="h-4 w-4 text-muted-foreground" />
                         <span className="text-sm font-medium line-through opacity-60">
@@ -114,14 +112,14 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                     </div>
 
                     <div className="flex-1 text-center md:text-right">
-                      <p className="text-caption text-muted-foreground font-bold mb-1">
-                        Novo Período
-                      </p>
+                      <p className="text-caption text-muted-foreground font-bold mb-1">Novo Período</p>
                       <div className="flex items-center justify-center md:justify-end gap-2">
                         <span className="text-base font-bold text-foreground">
                           Até {prorr.data_fim_nova ? format(new Date(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
                         </span>
-                        <Badge variant="outline" className="border-transparent bg-warning text-warning-foreground">Estendido</Badge>
+                        <Badge variant="outline" className="border-transparent bg-warning text-warning-foreground">
+                          Estendido
+                        </Badge>
                       </div>
                     </div>
                   </div>
@@ -158,9 +156,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                     <div className="space-y-2 pt-2">
                       <div className="flex items-center gap-2">
                         <AlertCircle className="h-3.5 w-3.5 text-warning" />
-                        <span className="text-caption text-muted-foreground font-semibold">
-                          Justificativa Médica
-                        </span>
+                        <span className="text-caption text-muted-foreground font-semibold">Justificativa Médica</span>
                       </div>
                       <p className="text-xs text-foreground bg-muted/30 p-3 rounded-lg border-l-4 border-warning italic">
                         "{prorr.motivo}"

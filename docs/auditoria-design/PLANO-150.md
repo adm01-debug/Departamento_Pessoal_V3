@@ -236,7 +236,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '(orange|blue)-[0-9]|bg-white|text-white' src/components/afastamentos/AfastamentoTimeline.tsx` = 0 (hoje 36 linhas). `rg -o 'text-\[(9|10|11)px\]' src/components/afastamentos/AfastamentoTimeline.tsx` = 0 (hoje 19). `rg -n 'EXTENDIDO|text-primary font-semibold' src/components/afastamentos/AfastamentoTimeline.tsx` = 0 (hoje 2). Em /afastamentos, menu da linha > Ver Linha do Tempo, com prorrogação e perícia cadastradas: todo texto tem contraste de 4,5:1 ou mais nos dois temas e nenhum bloco branco aparece no escuro. O teste AfastamentoTimeline passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E010 — Mostrar o nome dos 4 indicadores no cartão Saúde RH do Dashboard
 
