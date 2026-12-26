@@ -32,7 +32,6 @@ export function DataTableToolbar({
   searchPlaceholder = 'Buscar...',
   onAdd,
   addLabel = 'Novo',
-  onExport,
   filters,
   onClearFilters,
   onRefresh,

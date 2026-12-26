@@ -62,7 +62,6 @@ export function AuditoriaFiltros({
   responsaveis,
   ativos,
   onLimpar,
-  onExportar,
   exportando = false,
 }: AuditoriaFiltrosProps) {
   const temFiltro = filtros.busca.trim() !== '' || ativos > 0;

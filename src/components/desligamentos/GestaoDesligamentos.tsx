@@ -306,17 +306,11 @@ interface AcoesLinha {
 function TabelaDesligamentos({
   itens,
   hojeMs,
-  selecionados,
-  onToggleTodos,
-  onToggleLinha,
   chaveCascata,
   ...acoes
 }: {
   itens: DesligamentoLike[];
   hojeMs: number;
-  selecionados: Set<string>;
-  onToggleTodos: (marcar: boolean) => void;
-  onToggleLinha: (id: string) => void;
   chaveCascata: string;
 } & AcoesLinha) {
   const idsPagina = itens.map((d) => String(d.id));
@@ -327,13 +321,6 @@ function TabelaDesligamentos({
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
-            <TableHead className="w-10 pr-0">
-              <Checkbox
-                checked={todosMarcados}
-                onCheckedChange={(v) => onToggleTodos(v === true)}
-                aria-label="Selecionar página"
-              />
-            </TableHead>
             <TableHead className={HEAD_CLASS}>Colaborador</TableHead>
             <TableHead className={HEAD_CLASS}>Cargo / Departamento</TableHead>
             <TableHead className={HEAD_CLASS}>Data</TableHead>
@@ -358,13 +345,6 @@ function TabelaDesligamentos({
                 className="group cursor-pointer border-b border-border transition-colors hover:bg-muted/20"
                 onClick={() => acoes.onOpenDetalhes(d)}
               >
-                <TableCell className="py-2.5 pr-0" onClick={(e) => e.stopPropagation()}>
-                  <Checkbox
-                    checked={selecionados.has(id)}
-                    onCheckedChange={() => onToggleLinha(id)}
-                    aria-label={`Selecionar ${d.colaborador?.nome_completo ?? ''}`}
-                  />
-                </TableCell>
                 <TableCell className="py-2.5">
                   <div className="flex items-center gap-2.5">
                     <ColaboradorAvatar nome={d.colaborador?.nome_completo} />
@@ -513,7 +493,6 @@ interface GestaoDesligamentosProps {
   /** Vem da faixa de atenção: filtra só os processos que precisam de att. */
   atencaoAtiva?: boolean;
   onLimparAtencao?: () => void;
-  onFiltradosChange?: (ids: string[]) => void;
 }
 
 export function GestaoDesligamentos({
@@ -525,8 +504,6 @@ export function GestaoDesligamentos({
   onCalcular,
   atencaoAtiva,
   onLimparAtencao,
-  onFiltradosChange,
-  onExportarSelecionados,
 }: GestaoDesligamentosProps) {
   const agora = useMemo(() => new Date(), []);
   const hojeMs = useMemo(() => new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime(), [agora]);
@@ -542,7 +519,7 @@ export function GestaoDesligamentos({
   const [ordenacao, setOrdenacao] = useState('recentes');
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState(5);
-  const [selecionados, setSelecionados] = useState<Set<string>>(new Set());
+  const [ setSelecionados] = useState<Set<string>>(new Set());
   const [, startTransition] = useTransition();
 
   const opcoesDepartamento = useMemo(
@@ -796,9 +773,6 @@ export function GestaoDesligamentos({
                     <TabelaDesligamentos
                       itens={visiveis}
                       hojeMs={hojeMs}
-                      selecionados={selecionados}
-                      onToggleTodos={toggleTodos}
-                      onToggleLinha={toggleLinha}
                       chaveCascata={chaveCascata}
                       onOpenDetalhes={onOpenDetalhes}
                       onCalcular={onCalcular}

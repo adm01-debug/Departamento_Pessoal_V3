@@ -29,7 +29,7 @@
  * ============================================================================
  */
 import { useRef, useState } from 'react';
-import { CalendarDays, Download, ShieldCheck } from 'lucide-react';
+import { CalendarDays, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DatePicker } from '@/components/ui/date-picker';
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover';
@@ -57,7 +57,6 @@ export function CentralAuditoriaCabecalho({
   personalizado,
   onPeriodo,
   onPersonalizado,
-  onExportar,
 }: CentralAuditoriaCabecalhoProps) {
   /** Painel de datas — aberto pelo item do MENU, nunca pelo gatilho. */
   const [painelAberto, setPainelAberto] = useState(false);

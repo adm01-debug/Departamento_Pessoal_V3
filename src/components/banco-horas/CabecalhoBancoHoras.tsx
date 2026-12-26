@@ -62,40 +62,11 @@ import type { ReactNode } from 'react';
  * ============================================================================
  */
 import { motion } from 'framer-motion';
-import { Download, Scale } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Scale } from 'lucide-react';
 import { EntradaPresenca, entradaCard } from '@/components/ui/entrada-cards';
-import { cn } from '@/lib/utils';
 import { BotaoMaisFiltros, SeletorPeriodoBancoHoras } from './FiltrosCabecalhoBancoHoras';
 import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
 
-/**
- * ── "EXPORTAR" — BOTÃO NEUTRO DA FAIXA ─────────────────────────────────
- *
- * A ação principal da tela passou a ser "Lançar horas" (E093). O Exportar era
- * o único botão preenchido da faixa, então havia dois lime no cabeçalho: ele
- * e o "Lançar horas". Agora o Exportar veste a mesma geometria do período e do
- * "Mais filtros" e fica neutro:
- *
- *   • `h-9 rounded-lg text-control`, borda `--border`, fundo transparente e
- *     texto `--foreground`: mesmo peso visual dos outros dois controles;
- *   • hover apenas escurece o fundo (`hover:bg-muted`), sem halo e sem troca
- *     de cor — halo ficou só para o "Mais filtros";
- *   • `active:scale-[0.98]` na pressão (2%, o mesmo passo dos CTAs), sem pulso
- *     contínuo em nenhum estado;
- *   • foco de teclado com anel INTERNO em `--ring`, o anel padrão do DS (aqui ele
- *     já não conflita com o fundo, que é o do card);
- *   • `duration-fast` (220 ms) — o passo de micro-interação da régua global de
- *     movimento (`docs/motion-regua-global.md`).
- */
-const CLASSES_EXPORTAR = cn(
-  'h-9 shrink-0 gap-[8px] rounded-lg px-4 text-control',
-  'border border-border bg-transparent text-foreground',
-  'transition-all duration-fast',
-  'hover:bg-muted',
-  'active:scale-[0.98]',
-  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
-);
 
 export interface CabecalhoBancoHorasProps {
   /** Recorte de datas da página (o mesmo que alimenta KPIs, gráficos e extrato). */
@@ -120,8 +91,6 @@ export function CabecalhoBancoHoras({
   filtros,
   onFiltrosChange,
   onLimparFiltros,
-  onExportar,
-  podeExportar = true,
   acaoLancamento,
   index = 0,
 }: CabecalhoBancoHorasProps) {

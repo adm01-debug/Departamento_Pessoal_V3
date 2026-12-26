@@ -9,7 +9,6 @@ import {
   ChevronLeft,
   ChevronRight,
   DollarSign,
-  Download,
   FileSearch,
   FileText,
   Plug,
@@ -496,7 +495,6 @@ export function AuditoriaTab({
   carregando = false,
   erro = false,
   onTentarNovamente,
-  onExportar,
 }: AuditoriaTabProps) {
   const { user } = useAuth();
   const [filtros, setFiltros] = useState<FiltrosAuditoria>(FILTROS_AUDITORIA_INICIAIS);

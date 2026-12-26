@@ -154,7 +154,6 @@ export default function DesligamentosPage() {
                 onCalcular={() => navigate('/calculadora-rescisao')}
                 atencaoAtiva={soAtencao}
                 onLimparAtencao={() => setSoAtencao(false)}
-                onFiltradosChange={aoFiltrar}
               />
             </div>
           </TabsContent>

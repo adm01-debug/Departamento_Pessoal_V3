@@ -20,7 +20,7 @@
  * idêntico ao de antes, sem estado novo.
  * ============================================================================
  */
-import { Download, FileText, Filter, History } from 'lucide-react';
+import { FileText, Filter, History } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -57,7 +57,6 @@ export function PainelAuditoriaRoi({
   onPeriodoFiltroChange,
   onCampanhaFiltroChange,
   onStatusFiltroChange,
-  onExportar,
   periodos,
   campanhas,
   statusOpcoes,

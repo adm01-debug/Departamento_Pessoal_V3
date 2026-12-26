@@ -45,7 +45,6 @@ export function AnalyticsBarraFiltros({
   vagas,
   onPeriodo,
   onVaga,
-  onExportar,
 }: {
   filtros: FiltrosAnalytics;
   /** Vagas disponíveis no recorte do módulo (`titulo` é o rótulo do item). */

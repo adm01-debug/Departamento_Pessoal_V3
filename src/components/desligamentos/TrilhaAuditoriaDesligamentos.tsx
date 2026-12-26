@@ -63,8 +63,6 @@ import {
   Building2,
   CalendarDays,
   ChevronDown,
-  Copy,
-  Download,
   Fingerprint,
   History,
   Inbox,
@@ -73,7 +71,6 @@ import {
   User,
   X,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { MotionCard, entradaCard, EntradaPresenca } from './entradaCards';
@@ -87,9 +84,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { AnimatedCascadeDialog } from '@/components/ui/animated-cascade-dialog';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { cn } from '@/lib/utils';
-import { exportPontoCSV } from '@/services/exportService';
 import { auditoriaService, type TrilhaAuditoriaRegistro } from '@/services/auditoriaService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { SyncErrorState } from '@/components/ui/sync-error-state';
 import {
   acaoTrilhaMeta,
@@ -119,7 +114,6 @@ import {
   resultadoDoEvento,
   resumoTrilha,
   responsavelDoEvento,
-  textoDoEvento,
   tituloDoEvento,
   usuariosDaTrilha,
   type EventoTrilha,
@@ -390,52 +384,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     setAte('');
   };
 
-  /** Exportação real da trilha FILTRADA (CSV, reusando o exportador do produto). */
-  const handleExportar = () => {
-    if (filtrados.length === 0) {
-      toast.info('Nada para exportar: nenhum evento com os filtros atuais.');
-      return;
-    }
-    try {
-      // O CSV leva nome, e-mail e identificadores do autor de cada evento: o
-      // mesmo acesso a PII que a exportacao Excel desta pagina ja registra
-      // (DesligamentosPage.tsx:105). Sem isto a trilha seria um caminho para
-      // extrair esses dados sem deixar registro.
-      void registrarAcessoPII('desligamentos', 'export', {
-        empresaId,
-        registroCount: filtrados.length,
-      });
-      exportPontoCSV(
-        filtrados.map((evento) => {
-          const responsavel = responsavelDoEvento(evento, nomePorId);
-          return {
-            data_hora: formatarDataHora(evento.criadoEm),
-            evento: tituloDoEvento(evento),
-            categoria: CATEGORIA_POR_CHAVE[categoriaDoEvento(evento)].label,
-            nivel: nivelDoEvento(evento),
-            usuario: responsavel.nome,
-            email: evento.userEmail ?? '',
-            acao: evento.acao ?? '',
-            entidade: evento.tabela ?? '',
-            registro_id: evento.registroId ?? '',
-          };
-        }),
-        'trilha-auditoria-desligamentos.csv'
-      );
-      toast.success(`${filtrados.length} evento(s) exportado(s).`);
-    } catch (erro) {
-      toast.error(erro instanceof Error ? erro.message : 'Falha ao exportar a trilha.');
-    }
-  };
 
-  const copiarEvento = async (evento: EventoTrilha) => {
-    try {
-      await navigator.clipboard.writeText(textoDoEvento(evento));
-      toast.success('Dados do evento copiados.');
-    } catch {
-      toast.error('Não foi possível copiar os dados do evento.');
-    }
-  };
 
   /* ─── Sem empresa: a trilha é sempre de um escopo ───────────────────────── */
   if (!empresaId) {
@@ -1162,7 +1111,7 @@ interface DetalheTrilhaProps {
  * ("Antes" × "Depois") e o payload bruto como evidência. Na timeline ele não
  * aparece — lá o que vale é o resumo legível.
  */
-function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: DetalheTrilhaProps) {
+function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, }: DetalheTrilhaProps) {
   const itens: React.ReactNode[] = [];
 
   if (evento) {
