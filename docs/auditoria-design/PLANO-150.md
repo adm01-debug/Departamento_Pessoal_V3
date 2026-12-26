@@ -1721,7 +1721,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'rounded-3xl|items-center text-center' src/components/sst/SSTKPIs.tsx = 0 (hoje 3), rg -n '<Button variant="default">' src/components/sst/GerarPgrButton.tsx = 0 (hoje 1) e rg -n 'text-\[10px\]' src/components/sst/SSTKPIs.tsx src/components/sst/SSTEPIsTab.tsx = 0 (hoje 7). Em 1366x768 cada indicador tem até 96px e a aba Exames mostra pelo menos 4 linhas da tabela sem rolar. O cabeçalho tem 1 botão primário. Em 375 nenhum indicador fica sozinho em meia linha. Em 1920 os 5 indicadores ficam em uma linha.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E042, E044, E063, E077, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E107 — Usar a largura da tela em Perfil, Portal e Notificações
 
@@ -1735,7 +1735,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'max-w-2xl space-y|max-w-xl mx-auto|space-y-2 max-w-4xl' src/pages/PerfilPage.tsx src/pages/ImportacaoPage.tsx src/pages/NotificacoesPage.tsx src/components/portal/PortalMeusDadosTab.tsx = 0 (hoje 4). Em 1920 os formulários têm 896px e sobras iguais dos dois lados. Em 1366 a lista de notificações termina alinhada à barra de filtros. Em 375 nenhuma das 4 telas rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 7 — Estados e retorno
 
