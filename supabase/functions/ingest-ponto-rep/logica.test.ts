@@ -44,7 +44,7 @@ Deno.test('sem CPF cai para PIS e depois matrícula', () => {
     { colaborador_id: 'c1', metodo: 'pis' });
   assertEquals(vincular(func({ matricula: ' 0012 ', nome: 'JOSE  da Silva' }), [colab('c1', { matricula: '0012', nome_completo: 'José da Silva' })]),
     { colaborador_id: 'c1', metodo: 'matricula' });
-  assertEquals(vincular(func({ matricula: '0012', data_admissao: '2024-01-02' }), [colab('c1', { matricula: '0012', data_admissao: '2024-01-02' })]),
+  assertEquals(vincular(func({ matricula: '0012', nome: null, data_admissao: '2024-01-02' }), [colab('c1', { matricula: '0012', data_admissao: '2024-01-02' })]),
     { colaborador_id: 'c1', metodo: 'matricula' });
 });
 
@@ -60,6 +60,9 @@ Deno.test('mesma matrícula com CPF ou PIS diferente é outra pessoa', () => {
 Deno.test('matrícula sozinha não liga ninguém: precisa de segunda prova', () => {
   assertEquals(vincular(func({ matricula: '12', nome: 'Ana Souza' }), [colab('c1', { matricula: '12', nome_completo: 'Bia Lima' })]), null);
   assertEquals(vincular(func({ matricula: '12', nome: null }), [colab('c1', { matricula: '12' })]), null);
+  // Mesma admissão com nome diferente é turma contratada junta, não a mesma pessoa.
+  assertEquals(vincular(func({ matricula: '12', nome: 'Ana Souza', data_admissao: '2024-01-02' }),
+    [colab('c1', { matricula: '12', nome_completo: 'Bia Lima', data_admissao: '2024-01-02' })]), null);
 });
 
 Deno.test('chave ambígua não vincula e não tenta a próxima', () => {

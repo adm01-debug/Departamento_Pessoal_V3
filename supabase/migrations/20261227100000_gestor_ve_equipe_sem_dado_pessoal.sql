@@ -444,7 +444,7 @@ CREATE POLICY pcs_grades_so_quem_gere ON public.pcs_grades AS RESTRICTIVE FOR SE
   USING (public.pcs_pode_gerir_plano(plano_id));
 
 -- Troca so a condicao de acesso de cada funcao; o resto do corpo fica igual ao que esta no banco.
--- Em get_indicadores_pessoal, tambem a situacao vira texto: sem isso a funcao falhava para todos.
+-- Em get_indicadores_pessoal, tambem a situacao e o tipo de afastamento viram texto: sem isso a funcao falhava para todos.
 DO $funcoes$
 DECLARE
   f record;
@@ -462,6 +462,8 @@ BEGIN
        'COALESCE(public.pode_gerir_pessoas(p_empresa_id), false)'),
       ('public.get_indicadores_pessoal(uuid,integer,integer)',
        'COALESCE(h.status, ''sem status'')', 'COALESCE(h.status::text, ''sem status'')'),
+      ('public.get_indicadores_pessoal(uuid,integer,integer)',
+       'COALESCE(a.tipo_afastamento, ''Não informado'')', 'COALESCE(a.tipo_afastamento::text, ''Não informado'')'),
       ('public.aprovar_despesa(uuid,text)',
        'empresa_id IN (SELECT get_user_empresas(auth.uid()))', 'public.pode_gerir_pessoas(empresa_id)'),
       ('public.rejeitar_despesa(uuid,text)',

@@ -137,8 +137,8 @@ function documentoDiferente(a: string | null | undefined, b: string | null | und
  * colaborador; chave que casa com dois fica pendente para decisão humana.
  *
  * O mesmo número de matrícula pode ser de pessoas diferentes em cada sede: CPF ou
- * PIS diferente recusa, e a matrícula ainda pede uma segunda prova (mesma data de
- * admissão ou mesmo nome). Sem ela, o RH decide na tela de vínculos.
+ * PIS ou nome diferente recusa, e a matrícula ainda pede uma segunda prova (mesma
+ * data de admissão ou mesmo nome). Sem ela, o RH decide na tela de vínculos.
  */
 export function vincular(func: FuncionarioEnvio, colaboradores: ColaboradorChave[]): Vinculo {
   const tentativas: Array<['cpf' | 'pis' | 'matricula', string, (c: ColaboradorChave) => string]> = [
@@ -155,9 +155,10 @@ export function vincular(func: FuncionarioEnvio, colaboradores: ColaboradorChave
       if (metodo !== 'cpf' && documentoDiferente(func.cpf, c.cpf)) return null;
       if (metodo === 'matricula') {
         if (documentoDiferente(func.pis, c.pis_pasep)) return null;
+        const [nomeRelogio, nomeDp] = [nomeSimples(func.nome), nomeSimples(c.nome_completo)];
+        if (nomeRelogio && nomeDp && nomeRelogio !== nomeDp) return null;
         const mesmaAdmissao = !!func.data_admissao && func.data_admissao === c.data_admissao;
-        const mesmoNome = nomeSimples(func.nome) !== '' && nomeSimples(func.nome) === nomeSimples(c.nome_completo);
-        if (!mesmaAdmissao && !mesmoNome) return null;
+        if (!mesmaAdmissao && !(nomeRelogio && nomeRelogio === nomeDp)) return null;
       }
       return { colaborador_id: c.id, metodo };
     }
