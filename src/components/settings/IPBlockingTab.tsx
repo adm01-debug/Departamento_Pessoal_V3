@@ -3,6 +3,7 @@ import type { TablesInsert } from '@/integrations/supabase/types';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -35,6 +36,8 @@ export function IPBlockingTab() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ ip_address: '', reason: '', permanent: true, hours: '24' });
+  /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */
+  const [ipParaDesbloquear, setIpParaDesbloquear] = useState<{ id: string; ip_address: string } | null>(null);
 
   const { data: blockedIps = [], isLoading } = useQuery({
     queryKey: ['blocked-ips'],
@@ -267,7 +270,7 @@ export function IPBlockingTab() {
                           variant="ghost"
                           aria-label="Remover"
                           className="w-7 text-success"
-                          onClick={() => desbloquear.mutate(ip.id)}
+                          onClick={() => setIpParaDesbloquear(ip)}
                           disabled={desbloquear.isPending && desbloquear.variables === ip.id}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -281,6 +284,28 @@ export function IPBlockingTab() {
           )}
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        abertoExterno={!!ipParaDesbloquear}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setIpParaDesbloquear(null);
+        }}
+        titulo={`Desbloquear o IP ${ipParaDesbloquear?.ip_address ?? ''}?`}
+        descricao="O endereço volta a poder acessar o sistema."
+        textoConfirmar="Desbloquear"
+        reversivel
+        pendente={!!ipParaDesbloquear && desbloquear.isPending}
+        onConfirm={async () => {
+          if (!ipParaDesbloquear) return;
+          try {
+            await desbloquear.mutateAsync(ipParaDesbloquear.id);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setIpParaDesbloquear(null);
+          }
+        }}
+      />
     </motion.div>
   );
 }

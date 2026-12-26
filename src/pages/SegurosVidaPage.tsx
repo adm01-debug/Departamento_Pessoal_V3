@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { MutationButton } from '@/components/ui/MutationButton';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -183,6 +184,12 @@ export default function SegurosVidaPage() {
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
   const [tab, setTab] = useState('seguros');
+  /** Vínculo escolhido para desvincular: o diálogo só abre com clique explícito. */
+  const [vinculoParaRemover, setVinculoParaRemover] = useState<{
+    id: string;
+    seguro_vida_id: string | null;
+    colaborador?: { nome_completo: string | null } | null;
+  } | null>(null);
   const [excluirAlvo, setExcluirAlvo] = useState<{ id: string; seguradora: string | null } | null>(null);
   const [expandedSeguro, setExpandedSeguro] = useState<string | null>(null);
 
@@ -708,9 +715,7 @@ export default function SegurosVidaPage() {
                             size="icon"
                             aria-label={`Desvincular seguro de vida de ${v.colaborador?.nome_completo || 'colaborador'}`}
                             title="Desvincular seguro de vida"
-                            onClick={() =>
-                              v.seguro_vida_id && desvincular.mutate({ id: v.id, seguroVidaId: v.seguro_vida_id })
-                            }
+                            onClick={() => setVinculoParaRemover(v)}
                             disabled={desvincular.isPending && desvincular.variables?.id === v.id}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
@@ -909,6 +914,30 @@ export default function SegurosVidaPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <ConfirmDialog
+        abertoExterno={!!vinculoParaRemover}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setVinculoParaRemover(null);
+        }}
+        titulo={`Desvincular ${vinculoParaRemover?.colaborador?.nome_completo ?? 'esta pessoa'} do seguro de vida?`}
+        descricao="A pessoa sai deste seguro. Para voltar, será preciso vincular de novo."
+        textoConfirmar="Desvincular"
+        pendente={!!vinculoParaRemover && desvincular.isPending}
+        onConfirm={async () => {
+          if (!vinculoParaRemover?.seguro_vida_id) return;
+          try {
+            await desvincular.mutateAsync({
+              id: vinculoParaRemover.id,
+              seguroVidaId: vinculoParaRemover.seguro_vida_id,
+            });
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setVinculoParaRemover(null);
+          }
+        }}
+      />
     </PageLayout>
   );
 }

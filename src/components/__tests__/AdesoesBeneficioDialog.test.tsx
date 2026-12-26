@@ -191,7 +191,10 @@ describe('AdesoesBeneficioDialog', () => {
   it('encerrar marca ativo=false e preenche data_fim', async () => {
     const user = userEvent.setup();
     montar();
+    // E116: o clique na linha só abre a confirmação; a gravação vem do botão do diálogo.
     await user.click(await screen.findByLabelText('Encerrar adesão de Ana Silva Santos'));
+    expect(chamadas.some((c) => c.op === 'update')).toBe(false);
+    await user.click(await screen.findByRole('button', { name: /^encerrar$/i }));
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Adesão encerrada.'));
     const update = chamadas.find((c) => c.op === 'update');
     expect(update?.tabela).toBe('beneficios_colaboradores');
@@ -204,6 +207,7 @@ describe('AdesoesBeneficioDialog', () => {
     respostas.mutateRows = [];
     montar();
     await user.click(await screen.findByLabelText('Encerrar adesão de Ana Silva Santos'));
+    await user.click(await screen.findByRole('button', { name: /^encerrar$/i }));
     await waitFor(() =>
       expect(toast.error).toHaveBeenCalledWith('Nada foi alterado: sem permissão de escrita nesta adesão.')
     );

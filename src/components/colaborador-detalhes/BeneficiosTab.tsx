@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { FormField, FormSelect } from '@/components/forms';
 import { useForm, Controller } from 'react-hook-form';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface BeneficiosTabProps {
   colaboradorId: string;
@@ -39,6 +40,10 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
     },
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [removendo, setRemovendo] = useState<string | null>(null);
+  // `desvincularBeneficio` é a mutateAsync do hook: o pendente fica em estado
+  // local para o ConfirmDialog não fechar no meio do envio.
+  const [removendoAgora, setRemovendoAgora] = useState(false);
 
   const { register, handleSubmit, reset, watch, control, formState } = useForm<VinculoForm>({
     defaultValues: {
@@ -54,6 +59,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
   const selectedPlan = planosDisponiveis.find((p) => p.id === selectedPlanId) ?? null;
 
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const beneficioDe = (id: string | null) => (id ? (beneficios.find((b) => b.id === id) ?? null) : null);
 
   const onVincular = async (data: VinculoForm) => {
     await vincularBeneficio({
@@ -203,7 +210,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                         size="icon"
                         aria-label="Excluir"
                         className="rounded-xl text-destructive hover:bg-destructive/10 h-8 w-8"
-                        onClick={() => desvincularBeneficio(b.id)}
+                        onClick={() => setRemovendo(b.id)}
                         title="Remover Benefício"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -216,6 +223,29 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
           </Table>
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        abertoExterno={!!removendo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setRemovendo(null);
+        }}
+        titulo={`Desvincular ${beneficioDe(removendo)?.tipo_beneficio?.nome ?? 'este benefício'} deste colaborador?`}
+        descricao="O vínculo é apagado. Para voltar, será preciso vincular de novo."
+        textoConfirmar="Desvincular"
+        pendente={removendoAgora}
+        onConfirm={async () => {
+          if (!removendo) return;
+          setRemovendoAgora(true);
+          try {
+            await desvincularBeneficio(removendo);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setRemovendoAgora(false);
+            setRemovendo(null);
+          }
+        }}
+      />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
@@ -51,6 +52,8 @@ export default function SegurancaPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const { signOutOutrasSessoes } = useAuth();
   const [encerrandoOutras, setEncerrandoOutras] = useState(false);
+  /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */
+  const [ipParaDesbloquear, setIpParaDesbloquear] = useState<{ id: string; ip_address: string } | null>(null);
   // seguranca--0081: listar as sessões ativas do próprio usuário
   const { user } = useAuth();
   const { data: sessoesAtivas = [] } = useQuery({
@@ -546,7 +549,7 @@ export default function SegurancaPage() {
                             variant="ghost"
                             size="sm"
                             className="h-8 text-success hover:text-success hover:bg-success/10 rounded-lg gap-2"
-                            onClick={() => unblockMutation.mutate(ip.id)}
+                            onClick={() => setIpParaDesbloquear(ip)}
                             disabled={unblockMutation.isPending && unblockMutation.variables === ip.id}
                           >
                             <Unlock className="h-3 w-3" /> Desbloquear
@@ -610,6 +613,28 @@ export default function SegurancaPage() {
             <SelosIntegridadePanel />
           </TabsContent>
         </Tabs>
+
+        <ConfirmDialog
+          abertoExterno={!!ipParaDesbloquear}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setIpParaDesbloquear(null);
+          }}
+          titulo={`Desbloquear o IP ${ipParaDesbloquear?.ip_address ?? ''}?`}
+          descricao="O endereço volta a poder acessar o sistema."
+          textoConfirmar="Desbloquear"
+          reversivel
+          pendente={!!ipParaDesbloquear && unblockMutation.isPending}
+          onConfirm={async () => {
+            if (!ipParaDesbloquear) return;
+            try {
+              await unblockMutation.mutateAsync(ipParaDesbloquear.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setIpParaDesbloquear(null);
+            }
+          }}
+        />
       </PageLayout>
     </>
   );
