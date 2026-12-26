@@ -1,5 +1,4 @@
 /**
-import { StatusBadge } from '@/components/ui/status-badge';
  * ============================================================================
  * TURNOS & ESCALAS — VISUALIZAÇÃO EM LISTA.
  * ============================================================================
@@ -40,6 +39,7 @@ import { StatusBadge } from '@/components/ui/status-badge';
  * sem emenda e cobre as linhas que passam por baixo do cabeçalho.
  * ============================================================================
  */
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useMemo } from 'react';
 import { ChevronRight, ListX } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
