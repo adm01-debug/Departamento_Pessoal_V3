@@ -34,7 +34,7 @@ describe('DctfTable', () => {
 
   it('renders status badges', () => {
     render(<DctfTable data={DCTF_DATA} />);
-    expect(screen.getByText('Pago')).toBeInTheDocument();
+    expect(screen.getByText('Paga')).toBeInTheDocument();
     expect(screen.getByText('Pendente')).toBeInTheDocument();
   });
 

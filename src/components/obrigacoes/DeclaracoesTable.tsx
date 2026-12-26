@@ -7,6 +7,15 @@ import { CheckCircle, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Tables } from '@/integrations/supabase/types';
 
+/** O status da DCTFWeb é singular/plural da declaração, não da guia. */
+const ROTULOS_DCTF: Record<string, string> = {
+  paga: 'Paga',
+  gerada: 'Gerada',
+  enviada: 'Enviada',
+  processada: 'Processada',
+  pendente: 'Pendente',
+};
+
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
@@ -39,7 +48,7 @@ export function DctfTable({ data }: DctfTableProps) {
               <TableRow key={d.id} className="hover:bg-accent/30 transition-colors">
                 <TableCell className="font-body font-medium">{competenciaTexto(d.competencia)}</TableCell>
                 <TableCell>
-                  <StatusBadge status={d.status ?? 'pendente'} />
+                  <StatusBadge status={d.status ?? 'pendente'} label={ROTULOS_DCTF[d.status ?? '']} />
                 </TableCell>
                 <TableCell className="font-body text-sm">
                   {d.data_transmissao ? new Date(d.data_transmissao).toLocaleDateString('pt-BR') : '—'}

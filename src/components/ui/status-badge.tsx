@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { Badge } from './badge';
 
-type StatusVariant = 'success' | 'warning' | 'error' | 'info' | 'default';
+export type StatusVariant = 'success' | 'warning' | 'error' | 'info' | 'default';
 
 const TONS: Record<StatusVariant, { dot: string; bg: string; text: string }> = {
   success: { dot: 'bg-success', bg: 'bg-success/10', text: 'text-success' },
@@ -23,6 +23,7 @@ const SITUACOES: Record<string, StatusVariant> = {
   concluida: 'success',
   pago: 'success',
   paga: 'success',
+  disponivel: 'success',
   quitado: 'success',
   reembolsada: 'success',
   resolvido: 'success',
