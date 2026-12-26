@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "24051c876a8820227fcdfe4002d9fa615781532c",
+  "commit": "b63648bf9b25194f30e7b19069c486464e438a16",
   "branch": "main",
-  "data_commit": "2026-12-26T17:53:38Z",
+  "data_commit": "2026-12-26T20:43:51Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b63648b",
+    "data": "2026-12-26",
+    "assunto": "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)"
+   },
    {
     "sha": "24051c8",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "9487c84",
     "data": "2026-12-24",
     "assunto": "fix(edge): ajusta os limites por minuto ao uso real do app (#1985)"
-   },
-   {
-    "sha": "8c0b85e",
-    "data": "2026-12-24",
-    "assunto": "fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)"
    }
   ],
   "arquivos_mudados_7d": 969,

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)",
    "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)",
    "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)",
    "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)",
-   "chore: atualiza o grafo do Graphify [auto] (#1951)",
-   "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)"
+   "chore: atualiza o grafo do Graphify [auto] (#1951)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

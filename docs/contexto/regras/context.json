@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "24051c876a8820227fcdfe4002d9fa615781532c",
+  "sha": "b63648bf9b25194f30e7b19069c486464e438a16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 18:08 UTC",
+  "generated_at": "2026-12-26 21:10 UTC",
   "files_total": 5571,
   "code_files": 4822,
-  "code_lines": 713055
+  "code_lines": 713081
  },
  "version": "1.3.2",
- "facts_hash": "2f25ae4463a36df2",
+ "facts_hash": "bcb4b63bca904f46",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71115,7 +71115,7 @@
     "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_aso RECORD; v_user RECORD; v_titulo TEXT; v_msg TEXT; v_count INT := 0; BEGIN FOR v_aso IN SELECT a.id, a.empresa_id, a.colaborador_id, a.data_validade, a.tipo, c.nome_completo, (a.data_validade - CURRENT_DATE) AS dias FROM public.asos a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.data_validade IS NOT NULL AND COALESCE(c.status, '') <> 'desligado' AND a.data_validade <= CURRENT_DATE + 7 LOOP IF v_aso.dias < 0 THEN v_titulo := '🚨 ASO vencido (NR-07)'; v_msg := format( 'O ASO de %s venceu em %s, há %s dia(s). Exame vencido impede manter o colaborador em atividade de risco.', COALESCE(v_aso.nome_completo, v_aso.colaborador_id::text), to_char(v_aso.data_validade, 'DD …",
+    "body": "DECLARE v_aso RECORD; v_user RECORD; v_titulo TEXT; v_msg TEXT; v_count INT := 0; BEGIN FOR v_aso IN SELECT a.id, a.empresa_id, a.colaborador_id, a.data_validade, a.tipo, c.nome_completo, (a.data_validade - CURRENT_DATE) AS dias FROM public.asos a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.data_validade IS NOT NULL AND c.status IS DISTINCT FROM 'desligado' AND a.data_validade <= CURRENT_DATE + 7 LOOP IF v_aso.dias < 0 THEN v_titulo := '🚨 ASO vencido (NR-07)'; v_msg := format( 'O ASO de %s venceu em %s, há %s dia(s). Exame vencido impede manter o colaborador em atividade de risco.', COALESCE(v_aso.nome_completo, v_aso.colaborador_id::text), to_char(v_aso.data_validade, 'DD …",
     "raises": [],
     "tables": [
      "asos",
@@ -122497,7 +122497,7 @@
   {
    "module": "supabase/migrations",
    "files": 1638,
-   "lines": 124555,
+   "lines": 124581,
    "tables": [
     "colaboradores",
     "documentos",
@@ -277698,7 +277698,7 @@
     "src": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_aso RECORD; v_user RECORD; v_titulo TEXT; v_msg TEXT; v_count INT := 0; BEGIN FOR v_aso IN SELECT a.id, a.empresa_id, a.colaborador_id, a.data_validade, a.tipo, c.nome_completo, (a.data_validade - CURRENT_DATE) AS dias FROM public.asos a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.data_validade IS NOT NULL AND COALESCE(c.status, '') <> 'desligado' AND a.data_validade <= CURRENT_DATE + 7 LOOP IF v_aso.dias < 0 THEN v_titulo := '🚨 ASO vencido (NR-07)'; v_msg := format( 'O ASO de %s venceu em %s, há %s dia(s). Exame vencido impede manter o colaborador em atividade de risco.', COALESCE(v_aso.nome_completo, v_aso.colaborador_id::text), to_char(v_aso.data_validade, 'DD …",
+    "body": "DECLARE v_aso RECORD; v_user RECORD; v_titulo TEXT; v_msg TEXT; v_count INT := 0; BEGIN FOR v_aso IN SELECT a.id, a.empresa_id, a.colaborador_id, a.data_validade, a.tipo, c.nome_completo, (a.data_validade - CURRENT_DATE) AS dias FROM public.asos a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.data_validade IS NOT NULL AND c.status IS DISTINCT FROM 'desligado' AND a.data_validade <= CURRENT_DATE + 7 LOOP IF v_aso.dias < 0 THEN v_titulo := '🚨 ASO vencido (NR-07)'; v_msg := format( 'O ASO de %s venceu em %s, há %s dia(s). Exame vencido impede manter o colaborador em atividade de risco.', COALESCE(v_aso.nome_completo, v_aso.colaborador_id::text), to_char(v_aso.data_validade, 'DD …",
     "raises": [],
     "tables": [
      "asos",
@@ -420383,12 +420383,12 @@
   },
   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql": {
    "path": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
-   "lines": 219,
+   "lines": 236,
    "uses_service_role": true
   },
   "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql": {
    "path": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
-   "lines": 107,
+   "lines": 116,
    "uses_service_role": true
   },
   "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql": {
@@ -420896,10 +420896,20 @@
   }
  },
  "git": {
-  "sha": "24051c876a8820227fcdfe4002d9fa615781532c",
+  "sha": "b63648bf9b25194f30e7b19069c486464e438a16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b63648b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)",
+    "files": [
+     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
+     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql"
+    ]
+   },
    {
     "sha": "24051c8",
     "date": "2026-12-26",
@@ -422330,29 +422340,12 @@
      "src/lib/__tests__/utils.cn.test.ts",
      "src/lib/utils.ts"
     ]
-   },
-   {
-    "sha": "da34019",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ui/tabs.tsx",
-     "src/pages/FaltasPage.tsx",
-     "src/pages/RecrutamentoPage.tsx",
-     "src/pages/RelatoriosPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    9
-   ],
-   [
-    "src/pages/FaltasPage.tsx",
-    5
+    8
    ],
    [
     "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -422364,6 +422357,10 @@
    ],
    [
     "src/pages/AfastamentosPage.tsx",
+    4
+   ],
+   [
+    "src/pages/FaltasPage.tsx",
     4
    ],
    [
