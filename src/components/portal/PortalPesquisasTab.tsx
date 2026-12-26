@@ -9,11 +9,12 @@
  */
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarClock, EyeOff, MessageSquarePlus } from 'lucide-react';
+import { CalendarClock, EyeOff, MessageSquareHeart, MessageSquarePlus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { ResponderPesquisaDialog } from '@/components/pesquisas/ResponderPesquisaDialog';
 import { temaTipo, type PesquisaListada } from '@/components/pesquisas/pesquisasComum';
@@ -78,7 +79,14 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
   return (
     <div className="space-y-4" data-testid="portal-pesquisas">
       {!abertas.length ? (
-        <p className="py-6 text-sm text-muted-foreground">Nenhuma pesquisa aberta para você responder agora.</p>
+        <Card>
+          <EmptyState
+            className="py-8"
+            icon={MessageSquareHeart}
+            title="Nenhuma pesquisa aberta para você responder agora."
+            description="Quando o RH abrir uma pesquisa, ela aparece aqui."
+          />
+        </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {abertas.map((pesquisa) => {

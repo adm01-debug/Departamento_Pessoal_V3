@@ -265,13 +265,6 @@ export default function DocumentosPage() {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
-  const POR_PAGINA = 25;
-  const totalPaginas = Math.max(1, Math.ceil((filtered?.length ?? 0) / POR_PAGINA));
-  const paginaAtual = Math.min(pagina, totalPaginas);
-  const inicio = (paginaAtual - 1) * POR_PAGINA;
-  const fim = Math.min(inicio + POR_PAGINA, filtered?.length ?? 0);
-  const paginaDocumentos = filtered?.slice(inicio, fim) ?? [];
-
   const filtered = documentos?.filter((d) => {
     const searchMatch =
       !search ||
@@ -280,6 +273,13 @@ export default function DocumentosPage() {
     const tipoMatch = tipoFilter === 'todos' || d.tipo === tipoFilter;
     return searchMatch && tipoMatch;
   });
+
+  const POR_PAGINA = 25;
+  const totalPaginas = Math.max(1, Math.ceil((filtered?.length ?? 0) / POR_PAGINA));
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const inicio = (paginaAtual - 1) * POR_PAGINA;
+  const fim = Math.min(inicio + POR_PAGINA, filtered?.length ?? 0);
+  const paginaDocumentos = filtered?.slice(inicio, fim) ?? [];
 
   return (
     <>
