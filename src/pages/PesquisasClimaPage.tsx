@@ -163,6 +163,7 @@ export default function PesquisasClimaPage() {
   const [resultados, setResultados] = useState<PesquisaListada | null>(null);
   /** Pesquisa escolhida para encerrar: o diálogo só abre com clique explícito. */
   const [pesquisaParaEncerrar, setPesquisaParaEncerrar] = useState<PesquisaListada | null>(null);
+  const [pesquisaParaExcluir, setPesquisaParaExcluir] = useState<PesquisaListada | null>(null);
   const [respondendo, setRespondendo] = useState<PesquisaListada | null>(null);
   /** Texto da pergunta sendo redigida no rascunho aberto. */
   const [novaPergunta, setNovaPergunta] = useState('');
@@ -377,9 +378,7 @@ export default function PesquisasClimaPage() {
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Excluir pesquisa')) return;
-    void excluir.mutateAsync(pesquisa.id).catch(() => {
-      /* toast no onError da mutation */
-    });
+    setPesquisaParaExcluir(pesquisa);
   }
 
   function limparFiltros() {
@@ -998,6 +997,26 @@ export default function PesquisasClimaPage() {
               /* toast no onError da mutation */
             } finally {
               setPesquisaParaEncerrar(null);
+            }
+          }}
+        />
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaExcluir}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaExcluir(null);
+          }}
+          titulo={`Excluir a pesquisa ${pesquisaParaExcluir?.titulo ?? ''}?`}
+          descricao="A pesquisa, as perguntas e as respostas registradas saem do sistema e não podem ser recuperadas."
+          pendente={!!pesquisaParaExcluir && excluir.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaExcluir) return;
+            try {
+              await excluir.mutateAsync(pesquisaParaExcluir.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaExcluir(null);
             }
           }}
         />

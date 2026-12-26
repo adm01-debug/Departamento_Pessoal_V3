@@ -228,7 +228,13 @@ export default function NotificacoesPage() {
               titulo="Apagar as notificações lidas com mais de 30 dias?"
               descricao="Elas saem da lista e não podem ser recuperadas."
               textoConfirmar="Apagar"
-              onConfirm={() => limparAntigas()}
+              onConfirm={async () => {
+                try {
+                  await limparAntigas();
+                } catch {
+                  /* erro já sinalizado pelo toast da mutation */
+                }
+              }}
               pendente={limpandoAntigas}
             />
             {naoLidas > 0 && (

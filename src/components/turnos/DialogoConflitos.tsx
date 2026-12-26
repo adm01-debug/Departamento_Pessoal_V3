@@ -106,6 +106,7 @@ export function DialogoConflitos({
                         {turno?.nome ?? escala.turno?.nome ?? 'Turno'} · {faixaHoraria(turno ?? escala.turno ?? null)}
                       </span>
 
+
                       {podeGerenciar && (
                         <Button
                           variant="ghost"
@@ -118,6 +119,7 @@ export function DialogoConflitos({
                           Excluir
                         </Button>
                       )}
+
 
                     </li>
                   );
