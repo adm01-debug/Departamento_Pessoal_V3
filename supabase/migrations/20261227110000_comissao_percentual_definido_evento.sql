@@ -31,7 +31,8 @@ BEGIN
   SELECT c.id, c.empresa_id, c.cargo_id, c.cargo INTO v_pessoa
     FROM public.colaboradores c
    WHERE c.id = _colaborador_id
-     AND (c.status IN ('ativo', 'ferias', 'afastado') OR (c.status = 'pendente' AND c.cadastro_incompleto));
+     -- Quem saiu ainda recebe o que muda ate a data da saida: vale para o acerto das vendas dele.
+     AND (c.status <> 'desligado' OR c.data_desligamento IS NULL OR _desde <= c.data_desligamento);
   IF NOT FOUND THEN
     RETURN 0;
   END IF;
@@ -79,7 +80,8 @@ $fn$;
 REVOKE ALL ON FUNCTION public.comissao_publicar_percentual(uuid, date) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.comissao_publicar_percentual(uuid, date) TO service_role;
 
--- Uma vez por pessoa, quando o destino for ligado (carga inicial do consumidor).
+-- Uma vez por pessoa, quando o destino for ligado (carga inicial do consumidor). Rodar sozinha e
+-- confirmar logo: ate o fim da transacao, quem salva cadastro ou regra espera a trava.
 CREATE OR REPLACE FUNCTION public.comissao_publicar_todos(_empresa_id uuid, _desde date)
 RETURNS integer LANGUAGE sql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
   SELECT COALESCE(sum(public.comissao_publicar_percentual(c.id, _desde)), 0)::integer
@@ -94,6 +96,7 @@ RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, 
 DECLARE
   v_desde date;
 BEGIN
+  PERFORM pg_advisory_xact_lock(hashtextextended('comissao_publicar', 0));  -- antes de escolher as pessoas
   IF TG_OP = 'INSERT' OR NEW.arquivado_em IS DISTINCT FROM OLD.arquivado_em THEN
     v_desde := NEW.vigencia_inicio;
   ELSIF NEW.vigencia_fim IS DISTINCT FROM OLD.vigencia_fim THEN
@@ -124,6 +127,7 @@ CREATE CONSTRAINT TRIGGER trg_comissao_regra_publicar
 CREATE OR REPLACE FUNCTION public.fn_comissao_padrao_publicar()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
 BEGIN
+  PERFORM pg_advisory_xact_lock(hashtextextended('comissao_publicar', 0));  -- antes de escolher as pessoas
   PERFORM public.comissao_publicar_todos(NEW.empresa_id, (NEW.alterado_em AT TIME ZONE 'America/Sao_Paulo')::date);
   RETURN NULL;
 END
@@ -143,12 +147,14 @@ DECLARE
   v_desde date;
 BEGIN
   IF TG_OP = 'INSERT'
-     OR (NEW.data_admissao IS NOT NULL AND NEW.data_admissao IS DISTINCT FROM OLD.data_admissao)
-     OR (OLD.status = 'pendente' AND NOT OLD.cadastro_incompleto AND NEW.status <> 'pendente') THEN
+     OR (OLD.data_admissao IS NULL AND NEW.data_admissao IS NOT NULL)
+     OR NEW.data_admissao < OLD.data_admissao THEN
     -- Vale desde a admissao, mesmo que o cadastro tenha chegado depois dela.
     v_desde := COALESCE(NEW.data_admissao, v_hoje);
-  ELSIF (NEW.cargo_id, NEW.cargo, NEW.empresa_id) IS DISTINCT FROM (OLD.cargo_id, OLD.cargo, OLD.empresa_id)
-     OR (OLD.status = 'desligado' AND NEW.status <> 'desligado') THEN
+  ELSIF OLD.status = 'desligado' AND NEW.status <> 'desligado' THEN
+    v_desde := GREATEST(LEAST(v_hoje, OLD.data_desligamento + 1), NEW.data_admissao);
+  ELSIF (NEW.cargo_id, NEW.cargo, NEW.empresa_id) IS DISTINCT FROM (OLD.cargo_id, OLD.cargo, OLD.empresa_id) THEN
+    -- De hoje em diante: venda passada fica com o percentual do cargo que a pessoa tinha.
     v_desde := GREATEST(v_hoje, NEW.data_admissao);
   ELSE
     RETURN NULL;
@@ -169,6 +175,7 @@ CREATE CONSTRAINT TRIGGER trg_comissao_colaborador_publicar
 CREATE OR REPLACE FUNCTION public.fn_comissao_cargo_publicar()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
 BEGIN
+  PERFORM pg_advisory_xact_lock(hashtextextended('comissao_publicar', 0));  -- antes de escolher as pessoas
   PERFORM public.comissao_publicar_percentual(c.id, (now() AT TIME ZONE 'America/Sao_Paulo')::date)
      FROM public.colaboradores c
     WHERE c.empresa_id = NEW.empresa_id AND c.cargo_id IS NULL
