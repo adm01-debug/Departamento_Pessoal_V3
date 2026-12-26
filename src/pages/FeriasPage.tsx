@@ -94,15 +94,8 @@ export default function FeriasPage() {
 
   useDataAccessLog('ferias', empresaAtual?.id, empresaAtual?.id);
 
-  const {
-    aprovarGestor,
-    aprovarRH,
-    enviarContabilidade,
-    rejeitar,
-    cancelar,
-    rejeitando,
-    cancelando,
-  } = useFeriasAprovacao();
+  const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar, rejeitando, cancelando } =
+    useFeriasAprovacao();
   /** Solicitação escolhida para rejeitar/cancelar: o diálogo só abre com clique explícito. */
   const [rejeitarAlvo, setRejeitarAlvo] = useState<Ferias | null>(null);
   const [cancelarAlvo, setCancelarAlvo] = useState<Ferias | null>(null);

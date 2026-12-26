@@ -233,16 +233,14 @@ export function SolicitacaoDetalhesDialog({
               </Button>
               {pendente && confirmandoRejeicao && onRejeitar && (
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <p className="text-caption text-muted-foreground sm:mr-1">
-                    Rejeitar as horas extras de {nome}?
-                  </p>
+                  <p className="text-caption text-muted-foreground sm:mr-1">Rejeitar as horas extras de {nome}?</p>
                   <Button variant="ghost" onClick={() => setConfirmandoRejeicao(false)}>
                     Voltar
                   </Button>
                   <Button
                     variant="outline"
                     className="border-danger/45 bg-danger/10 text-danger hover:bg-danger/20 hover:text-danger-hover"
-                    onClick={() => onRejeitar(registro)}
+                    onClick={confirmarRejeicao}
                   >
                     <X className="mr-1 h-3.5 w-3.5" />
                     Confirmar rejeição

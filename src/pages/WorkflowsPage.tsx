@@ -735,11 +735,7 @@ export default function WorkflowsPage() {
 
         <ConfirmDialog
           trigger={<span className="hidden" aria-hidden="true" />}
-          titulo={
-            rejeitarAlvo
-              ? `Rejeitar ${nomeDoProcesso(rejeitarAlvo)}?`
-              : 'Rejeitar este processo?'
-          }
+          titulo={rejeitarAlvo ? `Rejeitar ${nomeDoProcesso(rejeitarAlvo)}?` : 'Rejeitar este processo?'}
           descricao="A execução muda de situação assim que você confirmar."
           textoConfirmar="Rejeitar processo"
           textoCancelar="Voltar"
