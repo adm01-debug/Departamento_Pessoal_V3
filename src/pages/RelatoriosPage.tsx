@@ -449,7 +449,7 @@ export default function RelatoriosPage() {
     try {
       const r = await fetchReportData(id, empresaAtual.id);
       // Relatório mostra dado pessoal: trilha LGPD + a mesma visão mascarada das telas.
-      void registrarAcessoPII('relatorios', 'view', {
+      void registrarAcessoPII('relatorios', 'select', {
         empresaId: empresaAtual.id,
         registroCount: r.rows.length,
       });

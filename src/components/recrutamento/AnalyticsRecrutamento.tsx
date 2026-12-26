@@ -31,7 +31,7 @@ import { AnalyticsIndicadores } from './AnalyticsIndicadores';
  * ABA ANALYTICS — dashboard analítico do Recrutamento & Seleção
  *
  * Composição em quatro faixas, como na referência aprovada:
- *   0. Topo ......... barra de recorte (período · vaga · exportar) + data da base;
+ *   0. Topo ......... barra de recorte (período · vaga) + data da base;
  *   1. KPIs ......... vagas, candidatos, processos ativos e conversão;
  *   2. Visão geral .. funil por etapa, evolução mensal e origens;
  *   3. Operação ..... tempo por etapa, pontos de atenção e vagas;
@@ -197,7 +197,7 @@ export function AnalyticsRecrutamento({
   return (
     <div data-analytics-recrutamento className="space-y-3.5 sm:space-y-4">
       {/* Cabeçalho da aba — contexto + data de referência da base + barra de
-          recorte (período · vaga · exportar) alinhada à direita. */}
+          recorte (período · vaga) alinhada à direita. */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <div className="min-w-0">
           <h2 className="font-display text-[15px] font-semibold tracking-tight text-foreground">
@@ -208,8 +208,7 @@ export function AnalyticsRecrutamento({
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          {/* Sem base (ou com a leitura falhada) não há o que recortar nem o que
-              exportar — a barra só aparece quando existe dado para ela operar. */}
+          {/* Sem base (ou com a leitura falhada) não há o que recortar — a barra só aparece quando existe dado para ela operar. */}
           {temBase && !erro && (
             <AnalyticsBarraFiltros
               filtros={filtrosEfetivos}

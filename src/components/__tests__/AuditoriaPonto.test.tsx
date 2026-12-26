@@ -347,7 +347,6 @@ describe('AuditoriaPonto — filtros', () => {
   });
 });
 
-describe('AuditoriaPonto — exportação', () => {});
 
 describe('AuditoriaPonto — diagramação em duas colunas', () => {
   /**

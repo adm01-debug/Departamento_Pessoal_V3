@@ -12,7 +12,6 @@ import { auditoriaService } from '@/services/auditoriaService';
 import { AtividadeUsuarioPanel } from '@/components/auditoria/AtividadeUsuarioPanel';
 import { usuariosDaTrilha } from '@/components/auditoria/atividadeUsuario';
 import { Shield, Eye, Clock, User, Database } from 'lucide-react';
-import { useExcelExport } from '@/hooks/useExcelExport';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -52,7 +51,6 @@ export default function AuditoriaPage() {
   const [acaoFilter, setAcaoFilter] = useState('todos');
   const [selectedLog, setSelectedLog] = useState<AuditLogRow | null>(null);
 
-  useExcelExport();
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id || '';
 

@@ -76,8 +76,6 @@ export interface CabecalhoBancoHorasProps {
   onFiltrosChange: (filtros: FiltrosExtrato) => void;
   /** Zera período, busca e tipo de uma vez. */
   onLimparFiltros: () => void;
-  /** Exporta o recorte atual em CSV (ação já existente na página). */
-  /** Sem lançamentos no recorte não há o que exportar. */
   /** ponto-jorn-0036: ação de lançar horas; ausente = botão não aparece. */
   acaoLancamento?: ReactNode;
   /** Posição do bloco na fila de entrada (0 = abre a página). */

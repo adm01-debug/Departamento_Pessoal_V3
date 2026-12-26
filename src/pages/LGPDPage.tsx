@@ -24,7 +24,6 @@ import { AlertasPiiPanel } from '@/components/lgpd/AlertasPiiPanel';
 import { TrilhaAcessoPiiTab } from '@/components/lgpd/TrilhaAcessoPiiTab';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
-import { useExportacaoDados } from '@/hooks/useExportacaoDados';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -115,7 +114,6 @@ const PAGE_SIZE = 25;
 export default function LGPDPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
-  useExportacaoDados();
   const now = useNow();
   const qc = useQueryClient();
   const [openSol, setOpenSol] = useState(false);

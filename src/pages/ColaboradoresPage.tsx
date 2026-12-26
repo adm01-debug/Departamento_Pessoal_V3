@@ -11,8 +11,6 @@ import { UserAvatar } from '@/components/ui/user-avatar';
 import { Eye, Edit, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useExcelExport } from '@/hooks/useExcelExport';
-import { usePDFExport } from '@/hooks/usePDFExport';
 import { useColaboradores } from '@/hooks/useColaboradores';
 import { useAuth } from '@/hooks/useAuth';
 import { useQuery } from '@tanstack/react-query';
@@ -33,8 +31,6 @@ import { useSavedFilters } from '@/hooks/useSavedFilters';
 
 export default function ColaboradoresPage() {
   const navigate = useNavigate();
-  useExcelExport();
-  usePDFExport();
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   // Tabela segue sendo o padrão (é o que o RH já conhece); a grade de cartões

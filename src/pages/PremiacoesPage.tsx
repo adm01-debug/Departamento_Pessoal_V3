@@ -124,7 +124,6 @@ export default function PremiacoesPage() {
   const [rascunhoExcluir, setRascunhoExcluir] = React.useState<{ id: string; nome: string } | null>(null);
   const [activeTab, setActiveTab] = React.useState('campanhas');
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
-  const [] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
 
   // Estado da aba Campanhas: filtros (busca/status/período/ordenação), página
   // local e a campanha aberta no diálogo de detalhes.

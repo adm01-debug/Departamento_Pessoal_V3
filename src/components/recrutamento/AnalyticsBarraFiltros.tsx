@@ -108,18 +108,6 @@ export function AnalyticsBarraFiltros({
         </SelectContent>
       </Select>
 
-      {/* Exportar — CSV do que está na tela, no recorte atual. Sem largura
-          mínima: o botão é do tamanho do próprio rótulo (ícone + texto).
-          A ONDA de hover é a do botão "Sincronizar" do Dashboard principal —
-          mesma implementação (`ui/flow-hover-button.tsx`), mesma cor de onda e
-          mesmas classes de movimento (`FLOW_BOTAO_ACAO`, copiado 1:1 de
-          `dashboard/DashboardHeader.tsx`). O `cn()` é obrigatório aqui: é ele
-          que faz `hover:bg-primary/5` / `hover:border-primary/30` do token da
-          animação substituírem `hover:bg-muted/50` / `hover:border-border` do
-          `BOTAO_ACAO` (em vez de as duas regras disputarem no CSS gerado).
-          O que NÃO vem do Sincronizar: altura, raio, padding, tipografia,
-          espaçamento do ícone e a largura — todos seguem no `BOTAO_ACAO`. */}
-
       {/* Marca discreta de que os painéis estão recortados (só quando estão). */}
       {filtrando && (
         <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[10.5px] font-medium leading-none text-primary">

@@ -514,7 +514,6 @@ export function GestaoDesligamentos({
   const [ordenacao, setOrdenacao] = useState('recentes');
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState(5);
-  const [] = useState<Set<string>>(new Set());
   const [, startTransition] = useTransition();
 
   const opcoesDepartamento = useMemo(

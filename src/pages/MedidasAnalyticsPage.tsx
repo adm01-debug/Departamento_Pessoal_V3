@@ -13,7 +13,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { tipoLabels } from '@/components/medidas-disciplinares/medidaFormConstants';
 import { useAuth } from '@/hooks/useAuth';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useExcelExport } from '@/hooks/useExcelExport';
 import {
   CASO_ATENCAO_MIN_MEDIDAS,
   JANELA_PADRAO_MESES,
@@ -48,7 +47,6 @@ function rotuloMes(mes: string): string {
 export default function MedidasAnalyticsPage() {
   const { empresaAtual, empresaAtualId, todasEmpresas } = useEmpresas();
   const { hasRole } = useAuth();
-  useExcelExport();
 
   /**
    * Nome de colaborador é PII: só RH, gestor e admin veem o ranking nominal —

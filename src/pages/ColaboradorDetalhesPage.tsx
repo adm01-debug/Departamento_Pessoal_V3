@@ -4,7 +4,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { usePDFExport } from '@/hooks/usePDFExport';
 import { useProximosEventos } from '@/hooks/useProximosEventos';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -92,7 +91,6 @@ import {
 
 export default function ColaboradorDetalhesPage() {
   const pii = usePiiMask();
-  usePDFExport();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { empresaAtual } = useEmpresas();

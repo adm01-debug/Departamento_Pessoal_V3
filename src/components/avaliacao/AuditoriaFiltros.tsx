@@ -13,10 +13,9 @@ import { entradaCard } from './entradaCards';
  * AUDITORIA — BARRA DE FILTROS (topo da aba).
  *
  * Ordem da referência: busca · Módulo · Ação · Responsável · Período ·
- * Mais filtros · Exportar. TODAS as opções nascem dos registros REAIS carregados
+ * Mais filtros. TODAS as opções nascem dos registros REAIS carregados
  * pela consulta de `audit_log` (módulos = tabelas cobertas, ações = valores
- * presentes, responsáveis = e-mails distintos). Nada é decorativo: "Exportar"
- * grava o CSV pelo serviço de exportação do projeto e "Mais filtros" traz dois
+ * presentes, responsáveis = e-mails distintos). Nada é decorativo: "Mais filtros" traz dois
  * recortes que o dado sustenta (registro e campo alterado).
  * ============================================================================
  */

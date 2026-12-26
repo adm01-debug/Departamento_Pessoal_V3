@@ -418,9 +418,8 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
 
           {/* 1. FAIXA 1 — CABEÇALHO EM DOIS BLOCOS:
               A) INFORMAÇÕES — ícone + título + descrição + métricas (esquerda);
-              B) CONTROLES   — período (De/Até), busca e "Exportar Trilha" na
-                 MESMA linha, com "Exportar Trilha" imediatamente à direita da
-                 busca (8px). "Mais filtros" NÃO mora aqui: ele fecha a faixa de
+              B) CONTROLES   — período (De/Até), e busca na
+                 MESMA linha. "Mais filtros" NÃO mora aqui: ele fecha a faixa de
                  filtros da FAIXA 2, depois de "Todos os níveis".
             O botão "Limpar" fica FORA do cabeçalho, como no modelo.
 
@@ -429,7 +428,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
             fica bem mais estreito que a tela). A coluna do texto tem PISO
             (`minmax(430px,1fr)`) para a descrição nunca quebrar; não cabendo os
             controles ao lado, o grupo INTEIRO desce para uma segunda linha —
-            período e o par busca + "Exportar Trilha" viajam juntos. */}
+            período e busca viajam juntos. */}
           <div className="grid grid-cols-1 gap-3 border-b border-border px-4 py-3 @min-[1120px]:grid-cols-[minmax(430px,1fr)_auto] @min-[1120px]:items-center @min-[1120px]:gap-3">
             {/* BLOCO A — ícone + título + descrição + métricas */}
             <div className="flex min-w-0 items-start gap-2.5">
@@ -468,9 +467,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               </div>
             </div>
 
-            {/* BLOCO B — período (De/Até) + busca + "Exportar Trilha", tudo na
-              MESMA linha. O par busca + "Exportar Trilha" é um sub-grupo
-              inseparável: em telas estreitas eles descem JUNTOS. */}
+            {/* BLOCO B — período (De/Até) + busca, na MESMA linha. */}
             <div className="flex min-w-0 flex-wrap items-center gap-2.5 @min-[1120px]:flex-nowrap @min-[1120px]:justify-end">
               {/* Período (De/Até) */}
               <div className="flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2">
@@ -494,7 +491,6 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 />
               </div>
 
-              {/* Par INSEPARÁVEL: busca + "Exportar Trilha" (8px entre eles). */}
               <div className="flex min-w-0 items-center gap-2">
                 <div className="relative min-w-[150px] flex-1 @min-[1120px]:w-[220px] @min-[1120px]:flex-none">
                   <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />

@@ -17,8 +17,6 @@ import { motion } from 'framer-motion';
 
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
-import { useExcelExport } from '@/hooks/useExcelExport';
-import { usePDFExport } from '@/hooks/usePDFExport';
 import { useFolha } from '@/hooks/useFolha';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 
@@ -29,8 +27,6 @@ function formatCurrency(value: number): string {
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
-  useExcelExport();
-  usePDFExport();
   const { folhas, isLoading } = useFolha(competencia || undefined);
 
   // Summary KPIs from loaded data
