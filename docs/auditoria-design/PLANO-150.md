@@ -1594,7 +1594,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-4|lg:col-span-3|sm:items-center justify-between' src/pages/ExamesPage.tsx` = 0 (hoje 3). `rg -n "'bg-accent'" src/components/exames/ExameTipoChart.tsx` = 0 (hoje 1). Em 1366x768: tabela com cerca de 1062px e sem rolagem lateral, linhas de até 48px, ao menos 6 exames visíveis, busca com o texto inteiro e o topo de 'Novo Exame' igual ao dos filtros. Em 1920 não sobra coluna vazia. Em 375 os cartões seguem iguais. Testes ExameTable e ExameTipoChart passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E042, E075, E081, E082
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E099 — Mostrar mais colaboradores por tela em Provisões
 
@@ -1613,7 +1613,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'bg-muted/20 p-4 rounded-2xl|<input$' src/pages/ProvisoesPage.tsx` = 0 (hoje 2). `rg -n 'font-display font-bold tabular-nums text-primary' src/pages/ProvisoesPage.tsx` = 0 (hoje 1). Em 1366x768, sem o gráfico de tendência (menos de 2 meses calculados) e sem o aviso de salário faltando: ao menos 7 linhas inteiras de até 48px. Na aba Logs a barra de referência não aparece. Em 375 nada estoura a lateral.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E061, E072, E076, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E100 — Alinhar valores à direita e destacar guias vencidas em Obrigações Fiscais
 
@@ -1628,7 +1628,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '>Pagamento<' src/components/obrigacoes/GuiasTable.tsx` = 0 (hoje 1). `rg -n "'Total FGTS'|'Total INSS'|'Vencidas'" src/components/obrigacoes/ObrigacoesKPIs.tsx` = 0 (hoje 3). `rg -l 'text-right tabular-nums' src/components/obrigacoes | wc -l` = 3 (hoje 0). Em 1366x768: 'Guias vencidas' é o primeiro indicador, valores à direita nas 3 tabelas, 1 botão limão por aba, linhas de até 48px e ao menos 1 linha visível em FGTS Digital. Em 375 os totais cabem no cartão e nenhum indicador fica com buraco ao lado. Testes de obrigações passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E026, E075, E076, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E101 — Mostrar 8 documentos por tela, com paginação, em Documentos
 
@@ -1648,7 +1648,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'AppPagination' src/pages/DocumentosPage.tsx` = 2 ou mais (hoje nada). `rg -n 'font-medium flex items-center gap-2">|<div className="flex gap-1">' src/pages/DocumentosPage.tsx` = 0 (hoje 2). Em 1366x768: linhas de até 48px, ao menos 8 documentos visíveis, nome longo em 1 linha, ícones alinhados à direita e tabela sem rolagem lateral. Com 66 documentos há 3 páginas, e filtrar volta à primeira.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E075, E077, E081, E083
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E102 — Destacar o Registrar Ponto na primeira tela do portal
 
@@ -1671,7 +1671,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'w-20 h-20|grid gap-3 md:grid-cols-2' src/components/portal/PortalOverviewTab.tsx` = 0 (hoje 2). `rg -n '\{h\.competencia\}' src/components/portal/PortalFinanceiroTab.tsx` = 0 (hoje 1). `rg -c 'EmptyState' src/components/portal/PortalPesquisasTab.tsx` = 2 ou mais (hoje nada). Em 375x812: 'Registrar Ponto' acima de y=640, preenchido e com 44px; nome do perfil sem corte; os 8 atalhos em 4 fileiras com o rótulo inteiro. Em 1366: os 3 botões da Visão Geral terminam na mesma linha e os atalhos seguem em 4 colunas. Testes do portal passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E075, E076, E077
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 6 — Demais telas
 

@@ -14,39 +14,39 @@ interface ObrigacoesKPIsProps {
 export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, guiasVencidas }: ObrigacoesKPIsProps) {
   const items = [
     {
+      label: 'Guias vencidas',
+      value: guiasVencidas,
+      icon: AlertTriangle,
+      gradient: 'from-destructive to-destructive/70',
+      span: 'col-span-2 xl:col-span-1',
+    },
+    {
+      label: 'FGTS, todas as guias',
+      value: totalFgts,
+      icon: DollarSign,
+      gradient: 'from-success to-success/70',
+      span: 'xl:col-span-1',
+    },
+    {
+      label: 'INSS, todas as guias',
+      value: totalInss,
+      icon: Building2,
+      gradient: 'from-warning to-warning/70',
+      span: 'xl:col-span-1',
+    },
+    {
       label: 'DCTFWeb',
       value: dctfCount,
       icon: FileText,
       gradient: 'from-primary to-primary-glow',
-      span: 'lg:col-span-3 xl:col-span-1',
+      span: 'md:col-span-3 xl:col-span-1',
     },
     {
       label: 'SEFIP',
       value: sefipCount,
       icon: Receipt,
       gradient: 'from-info to-info/70',
-      span: 'lg:col-span-3 xl:col-span-1',
-    },
-    {
-      label: 'Total FGTS',
-      value: totalFgts,
-      icon: DollarSign,
-      gradient: 'from-success to-success/70',
-      span: 'col-span-2 xl:col-span-1',
-    },
-    {
-      label: 'Total INSS',
-      value: totalInss,
-      icon: Building2,
-      gradient: 'from-warning to-warning/70',
-      span: 'col-span-2 xl:col-span-1',
-    },
-    {
-      label: 'Vencidas',
-      value: guiasVencidas,
-      icon: AlertTriangle,
-      gradient: 'from-destructive to-destructive/70',
-      span: 'col-span-2 xl:col-span-1',
+      span: 'md:col-span-3 xl:col-span-1',
     },
   ];
 
@@ -56,7 +56,9 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
 
 
 
+
     <div className="grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)] gap-3 mb-6">
+
       {items.map(({ label, value, icon: Icon, gradient, span }, i) => (
 
 

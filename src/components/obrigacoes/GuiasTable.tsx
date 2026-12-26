@@ -39,11 +39,11 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
         <TableHeader>
           <TableRow className="bg-muted/30">
             <TableHead className="font-display">Competência</TableHead>
-            <TableHead className="font-display">Valor</TableHead>
+            <TableHead className="font-display text-right">Valor</TableHead>
             <TableHead className="font-display">Vencimento</TableHead>
             <TableHead className="font-display">Status</TableHead>
-            <TableHead className="font-display">Pagamento</TableHead>
-            <TableHead className="font-display">Ações</TableHead>
+            <TableHead className="font-display">Código de barras</TableHead>
+            <TableHead className="font-display text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -59,7 +59,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
                   <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
-                  <TableCell className="font-body font-semibold">
+                  <TableCell className="font-body font-semibold text-right tabular-nums">
                     {g.valor_total ? formatCurrency(Number(g.valor_total)) : '—'}
                   </TableCell>
                   <TableCell className="font-body text-sm">

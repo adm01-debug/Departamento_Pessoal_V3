@@ -28,6 +28,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { motion, AnimatePresence } from 'framer-motion';
 import { SignatureCanvas } from '@/components/ui/signature/SignatureCanvas';
 import { validateTablePayload } from '@/schemas/validate';
+
+const ROTULOS_TIPO_DOCUMENTO: Record<string, string> = {
+  comprovante_endereco: 'Comprovante de endereço',
+  aso: 'ASO',
+  ctps: 'CTPS',
+};
+
+function rotuloTipoDocumento(tipo: string | null | undefined): string {
+  if (!tipo) return '—';
+  return ROTULOS_TIPO_DOCUMENTO[tipo] ?? tipo;
+}
 const BUCKET = 'documentos';
 const TIPOS_DOCUMENTO = ['Atestado', 'Certificado', 'Comprovante', 'Contrato', 'RG', 'CPF', 'Outro'];
 
@@ -339,8 +350,8 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                     <div>
                       <p className="text-sm font-medium font-body truncate max-w-[200px] sm:max-w-md">{doc.nome}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <Badge variant="outline" className="text-[9px] h-4 px-1">
-                          {doc.tipo}
+                        <Badge variant="outline" className="text-label h-4 px-1">
+                          {rotuloTipoDocumento(doc.tipo)}
                         </Badge>
                         <span className="text-[10px] text-muted-foreground">
                           {doc.created_at ? new Date(doc.created_at).toLocaleDateString('pt-BR') : '—'}
