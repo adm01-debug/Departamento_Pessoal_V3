@@ -161,6 +161,8 @@ export default function PesquisasClimaPage() {
   const [editando, setEditando] = useState<PesquisaListada | null>(null);
   const [form, setForm] = useState<FormPesquisa>(FORM_VAZIO);
   const [resultados, setResultados] = useState<PesquisaListada | null>(null);
+  /** Pesquisa escolhida para encerrar: o diálogo só abre com clique explícito. */
+  const [pesquisaParaEncerrar, setPesquisaParaEncerrar] = useState<PesquisaListada | null>(null);
   const [respondendo, setRespondendo] = useState<PesquisaListada | null>(null);
   /** Texto da pergunta sendo redigida no rascunho aberto. */
   const [novaPergunta, setNovaPergunta] = useState('');
@@ -370,7 +372,7 @@ export default function PesquisasClimaPage() {
 
   function encerrar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Encerrar pesquisa')) return;
-    alterarStatus.mutate({ id: pesquisa.id, status: 'encerrada' });
+    setPesquisaParaEncerrar(pesquisa);
   }
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
@@ -966,6 +968,7 @@ export default function PesquisasClimaPage() {
                     const pesquisa = resultados;
                     setResultados(null);
                     encerrar(pesquisa);
+                    /* o diálogo de confirmação continua na lista */
                   }}
                 >
                   Encerrar pesquisa
@@ -975,6 +978,27 @@ export default function PesquisasClimaPage() {
             </DialogFooter>
           </motion.div>
         </CascadeDialogFrame>
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaEncerrar}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaEncerrar(null);
+          }}
+          titulo={`Encerrar a pesquisa ${pesquisaParaEncerrar?.titulo ?? ''}?`}
+          descricao="Ela deixa de receber respostas e não pode ser reaberta por esta tela."
+          textoConfirmar="Encerrar"
+          pendente={!!pesquisaParaEncerrar && alterarStatus.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaEncerrar) return;
+            try {
+              await alterarStatus.mutateAsync({ id: pesquisaParaEncerrar.id, status: 'encerrada' });
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaEncerrar(null);
+            }
+          }}
+        />
       </>
     </MotionConfig>
   );
