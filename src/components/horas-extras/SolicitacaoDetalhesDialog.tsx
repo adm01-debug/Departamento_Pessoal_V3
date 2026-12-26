@@ -109,9 +109,30 @@ export function SolicitacaoDetalhesDialog({
   const [registro, setRegistro] = useState(solicitacao);
   if (solicitacao && solicitacao !== registro) setRegistro(solicitacao);
 
+  /**
+   * CONFIRMAÇÃO NO PRÓPRIO RODAPÉ (E117) — o primeiro clique em "Rejeitar" só
+   * arma a pergunta; quem chama `onRejeitar` é o clique em "Confirmar
+   * rejeição". Trocar de solicitação (novo `id`) ou fechar a janela desarma,
+   * então o aviso nunca aparece numa solicitação diferente da escolhida.
+   */
+  const [confirmandoRejeicao, setConfirmandoRejeicao] = useState(false);
+  const [idConfirmacao, setIdConfirmacao] = useState<string | null>(null);
+  const idAtual = registro?.id ?? null;
+  if (idAtual !== idConfirmacao) {
+    setIdConfirmacao(idAtual);
+    if (confirmandoRejeicao) setConfirmandoRejeicao(false);
+  }
+
   const pendente = registro ? statusDe(registro.status) === 'pendente' : false;
   const nome = registro ? nomeDoColaborador(registro) : '';
   const departamento = registro ? departamentoDoColaborador(registro) : null;
+
+  /** Entrega o veredito negativo ao dono do estado, depois da confirmação. */
+  const confirmarRejeicao = () => {
+    if (!registro || !onRejeitar) return;
+    setConfirmandoRejeicao(false);
+    onRejeitar(registro);
+  };
 
   /**
    * O bloco "Decisão" só existe depois do veredito. A condição sai do REGISTRO
@@ -208,10 +229,32 @@ export function SolicitacaoDetalhesDialog({
           {/* ÚLTIMO BLOCO — rodapé: "Fechar" e, enquanto pendente, a decisão. */}
           <motion.div variants={cascadeItemVariants}>
             <DialogFooter className="gap-2 sm:justify-between">
-              <Button variant="ghost" onClick={() => onOpenChange(false)}>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setConfirmandoRejeicao(false);
+                  onOpenChange(false);
+                }}
+              >
                 Fechar
               </Button>
-              {pendente && (onAprovar || onRejeitar) && (
+              {pendente && confirmandoRejeicao && onRejeitar && (
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <p className="text-caption text-muted-foreground sm:mr-1">Rejeitar as horas extras de {nome}?</p>
+                  <Button variant="ghost" onClick={() => setConfirmandoRejeicao(false)}>
+                    Voltar
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-danger/45 bg-danger/10 text-danger hover:bg-danger/20 hover:text-danger-hover"
+                    onClick={confirmarRejeicao}
+                  >
+                    <X className="mr-1 h-3.5 w-3.5" />
+                    Confirmar rejeição
+                  </Button>
+                </div>
+              )}
+              {pendente && !confirmandoRejeicao && (onAprovar || onRejeitar) && (
                 <div className="flex flex-col gap-2 sm:flex-row">
                   {/* Os DOIS botões são o MESMO `Button variant="outline"` com o
                       MESMO ícone, tamanho, raio, padding e peso de fonte — a
@@ -225,7 +268,7 @@ export function SolicitacaoDetalhesDialog({
                     <Button
                       variant="outline"
                       className="border-danger/45 bg-danger/10 text-danger hover:bg-danger/20 hover:text-danger-hover"
-                      onClick={() => onRejeitar(registro)}
+                      onClick={() => setConfirmandoRejeicao(true)}
                     >
                       <X className="mr-1 h-3.5 w-3.5" />
                       Rejeitar
