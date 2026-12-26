@@ -101560,9 +101560,13 @@
             {
               "file": "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.colaboradores_leitura",
@@ -101888,9 +101892,13 @@
             {
               "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.salvar_comissao_percentual"
@@ -108072,9 +108080,13 @@
             {
               "file": "supabase/migrations/20261214160000_folha_recursao_policies.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110706,7 +110718,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 100,
+          "code_total_files": 102,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -113234,9 +113246,13 @@
             {
               "file": "supabase/migrations/20261215190000_faltas_rls_por_papel.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
+              "hits": 12
             }
           ],
-          "code_total_files": 23,
+          "code_total_files": 24,
           "cron": [],
           "db": [
             "public.bloquear_aprovacao_ponto_sem_rh",
@@ -113449,7 +113465,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 68,
+          "code_total_files": 70,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -118285,9 +118301,13 @@
             {
               "file": "supabase/migrations/20261215190000_faltas_rls_por_papel.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.colaborador_usa_relogio_por_id",
