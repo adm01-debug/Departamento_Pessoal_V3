@@ -37,6 +37,7 @@ import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
@@ -856,7 +857,7 @@ export default function SegurosVidaPage() {
                       <TableRow key={s.id}>
                         <TableCell>{s.seguro?.seguradora || '-'}</TableCell>
                         <TableCell className="font-medium">{s.colaborador?.nome_completo || '-'}</TableCell>
-                        <TableCell className="capitalize">{s.tipo || '-'}</TableCell>
+                        <TableCell>{rotulo(s.tipo)}</TableCell>
                         <TableCell>
                           {s.data_sinistro ? new Date(s.data_sinistro).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>

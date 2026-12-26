@@ -90,6 +90,6 @@ describe('CustoBeneficiosPorTipo', () => {
       },
     ]);
     montar(<CustoBeneficiosPorTipo empresaId="emp-1" />);
-    expect(await screen.findByText('gympass corporativo')).toBeInTheDocument();
+    expect(await screen.findByText('Gympass corporativo')).toBeInTheDocument();
   });
 });

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { rotulo } from '@/constants/rotulos';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
@@ -23,7 +24,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
       return acc;
     }, {});
 
-    const chartData = Object.entries(tiposCount).map(([name, value]) => ({ name, value }));
+    const chartData = Object.entries(tiposCount).map(([name, value]) => ({ name: rotulo(name), value }));
     const costData = beneficios
       .map((b) => ({
         name: b.nome,

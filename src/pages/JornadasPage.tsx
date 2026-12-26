@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useId, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -282,7 +283,7 @@ export default function JornadasPage() {
                   <TableRow key={j.id}>
                     <TableCell className="font-medium">{j.nome}</TableCell>
                     <TableCell>
-                      <Badge variant="outline">{j.tipo}</Badge>
+                      <Badge variant="outline">{rotulo(j.tipo)}</Badge>
                     </TableCell>
                     <TableCell>
                       {j.horario_entrada} — {j.horario_saida}

@@ -1,4 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -320,7 +321,7 @@ export default function PensoesPage() {
                       <TableCell className="font-medium">{r.colaboradores?.nome_completo || '-'}</TableCell>
                       <TableCell>{r.beneficiario}</TableCell>
                       <TableCell>{r.cpf_beneficiario ? pii.cpf(r.cpf_beneficiario) : '-'}</TableCell>
-                      <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
+                      <TableCell>{rotulo(r.tipo)}</TableCell>
                       <TableCell>
                         {r.percentual ? `${r.percentual}%` : r.valor_fixo ? formatCurrency(r.valor_fixo) : '-'}
                       </TableCell>

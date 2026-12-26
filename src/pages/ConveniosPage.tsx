@@ -1,4 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { formatCurrency } from '@/utils/format';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
@@ -329,7 +330,7 @@ export default function ConveniosPage() {
                       {data?.map((r) => (
                         <TableRow key={r.id}>
                           <TableCell className="font-medium">{r.nome}</TableCell>
-                          <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
+                          <TableCell>{rotulo(r.tipo)}</TableCell>
                           <TableCell>{r.limite_global ? fmt(Number(r.limite_global)) : '-'}</TableCell>
                           <TableCell>
                             <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />

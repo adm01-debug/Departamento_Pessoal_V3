@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -400,7 +401,7 @@ export default function WorkflowsPage() {
                         {w.descricao && <p className="text-xs text-muted-foreground mb-3 font-body">{w.descricao}</p>}
                         <div className="flex items-center justify-between">
                           <Badge variant="outline" className="text-[10px] font-body">
-                            {w.tipo}
+                            {rotulo(w.tipo)}
                           </Badge>
                           <ConfirmDialog
                             trigger={

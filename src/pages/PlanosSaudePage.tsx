@@ -1,4 +1,5 @@
 import { formatCurrency } from '@/utils/format';
+import { rotulo } from '@/constants/rotulos';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -506,7 +507,7 @@ export default function PlanosSaudePage() {
                         <TableCell className="font-medium">{p.operadora || '—'}</TableCell>
                         <TableCell>{p.numero_carteirinha || '—'}</TableCell>
                         <TableCell>
-                          <Badge variant="outline">{p.tipo_plano || '—'}</Badge>
+                          <Badge variant="outline">{rotulo(p.tipo_plano)}</Badge>
                         </TableCell>
                         <TableCell>{formatCurrency(p.valor_mensal)}</TableCell>
                         <TableCell>
