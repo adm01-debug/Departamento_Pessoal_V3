@@ -51,7 +51,6 @@ interface AuditoriaFiltrosProps {
   responsaveis: { valor: string; rotulo: string }[];
   ativos: number;
   onLimpar: () => void;
-  onExportar: () => void;
   exportando?: boolean;
 }
 
@@ -176,10 +175,6 @@ export function AuditoriaFiltros({
         </PopoverContent>
       </Popover>
 
-      <Button type="button" size="sm" onClick={onExportar} disabled={exportando} className={CLASSE_BOTAO_EXPORTAR}>
-        <Download className="h-3.5 w-3.5 shrink-0" />
-        Exportar
-      </Button>
 
       {temFiltro && (
         <Button

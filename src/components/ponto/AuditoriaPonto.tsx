@@ -335,7 +335,6 @@ export function AuditoriaPonto() {
           personalizado={personalizado}
           onPeriodo={trocarPeriodo}
           onPersonalizado={trocarPersonalizado}
-          onExportar={exportar}
         />
 
         {/* ── DUAS COLUNAS (~69% / ~31% a partir de `xl`) ───────────────────

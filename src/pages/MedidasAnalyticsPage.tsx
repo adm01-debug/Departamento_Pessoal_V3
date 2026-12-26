@@ -252,16 +252,6 @@ export default function MedidasAnalyticsPage() {
               variant="outline"
               size="sm"
               className="rounded-xl"
-              aria-label="Exportar análise"
-              disabled={dadosExport.length === 0}
-              onClick={() => void exportarExcel(`Reincidencia ${inicio} a ${fim}`, dadosExport, COLUNAS_EXPORT)}
-            >
-              <FileDown className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-xl"
               aria-label="Atualizar análise"
               disabled={isFetching}
               onClick={() => recarregar()}

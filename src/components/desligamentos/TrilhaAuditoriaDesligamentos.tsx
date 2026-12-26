@@ -560,14 +560,6 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   />
                 </div>
 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleExportar}
-                  className="h-9  shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
-                >
-                  <Download className="h-3.5 w-3.5" /> Exportar Trilha
-                </Button>
               </div>
             </div>
           </div>
@@ -847,7 +839,6 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
         onOpenChange={(aberto) => {
           if (!aberto) setDetalhe(null);
         }}
-        onCopiar={copiarEvento}
       />
     </>
   );
@@ -1161,7 +1152,6 @@ interface DetalheTrilhaProps {
   evento: EventoTrilha | null;
   nomePorId: Map<string, string>;
   onOpenChange: (aberto: boolean) => void;
-  onCopiar: (evento: EventoTrilha) => void;
 }
 
 /**
@@ -1262,14 +1252,6 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
 
     itens.push(
       <BlocoTrilha key="tecnico" titulo="Dados técnicos" icone={Braces}>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => onCopiar(evento)}
-          className="h-8 gap-1.5 rounded-xl border-border text-[11px]"
-        >
-          <Copy className="h-3.5 w-3.5" /> Copiar dados do evento
-        </Button>
         <div className="mt-3 space-y-3">
           <JsonTrilha titulo="Payload anterior" valor={evento.antes} />
           <JsonTrilha titulo="Payload novo" valor={evento.depois} />

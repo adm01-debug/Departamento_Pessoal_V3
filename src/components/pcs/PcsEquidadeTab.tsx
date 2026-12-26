@@ -107,10 +107,6 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
           <p className="pb-2 text-xs text-muted-foreground">
             Inclui INSS patronal, RAT, terceiros, FGTS e provisões de férias/13º.
           </p>
-          <Button variant="outline" className="md:ml-auto" onClick={exportar} disabled={linhas.length === 0}>
-            <FileSpreadsheet className="mr-2 h-4 w-4" />
-            Exportar XLSX
-          </Button>
         </CardContent>
       </Card>
 

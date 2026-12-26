@@ -716,10 +716,6 @@ export function ExtratoBancoHoras({
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end" className="w-[212px]">
-                                <DropdownMenuItem onSelect={() => void copiarResumo(registro)}>
-                                  <Copy className="mr-2 h-3.5 w-3.5" aria-hidden />
-                                  Copiar resumo
-                                </DropdownMenuItem>
                                 <DropdownMenuItem onSelect={() => aplicar({ busca: nome })}>
                                   <Search className="mr-2 h-3.5 w-3.5" aria-hidden />
                                   Filtrar por este colaborador

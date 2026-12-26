@@ -237,14 +237,6 @@ export default function AdminTelemetriaPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleExportCSV}>
-              <Download className="h-3.5 w-3.5 mr-1.5" />
-              CSV
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleExportPDF}>
-              <FileText className="h-3.5 w-3.5 mr-1.5" />
-              PDF
-            </Button>
             <Button variant="outline" size="sm" onClick={handleCleanup}>
               <Trash2 className="h-3.5 w-3.5 mr-1.5" />
               Limpar +7d

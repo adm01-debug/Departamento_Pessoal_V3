@@ -291,22 +291,6 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-info/10"
-                    onClick={() => exportData('csv')}
-                  >
-                    <Download className="h-3 w-3" /> CSV
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-[10px] gap-1 rounded-none hover:bg-destructive/10"
-                    onClick={() => exportData('pdf')}
-                  >
-                    <FileText className="h-3 w-3" /> PDF
-                  </Button>
                 </div>
               </div>
             </div>

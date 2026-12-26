@@ -52,7 +52,6 @@ export function AnalyticsBarraFiltros({
   vagas: { id: string; titulo: string }[];
   onPeriodo: (periodo: PeriodoAnalytics) => void;
   onVaga: (vagaId: string) => void;
-  onExportar: () => void;
 }) {
   const ordenadas = [...vagas].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
   const filtrando = temFiltroAtivo(filtros);

@@ -201,9 +201,6 @@ export default function FolhaCompliancePage() {
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
               {isRefetching ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Atualizar'}
             </Button>
-            <Button size="sm" onClick={handleExport}>
-              <Download className="mr-2 h-4 w-4" /> CSV
-            </Button>
           </div>
         </CardHeader>
 

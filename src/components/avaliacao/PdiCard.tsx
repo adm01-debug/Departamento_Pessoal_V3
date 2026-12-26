@@ -285,20 +285,6 @@ export function PdiCard({
               <DropdownMenuContent align="end" className="w-56">
                 {/* Exportação em PDF que existia no botão da página antiga
                         (`gerarPDIPDF`) — mesmos campos, mesma função. */}
-                <DropdownMenuItem
-                  className="text-xs"
-                  onClick={() =>
-                    void gerarPDIPDF(item.colaborador || 'Colaborador', {
-                      titulo: item.titulo,
-                      competencia: item.competencia,
-                      acao: item.acao,
-                      prazo: (item.pdi as { prazo?: string | null })?.prazo ?? null,
-                      status: (item.pdi as { status?: string | null })?.status ?? null,
-                    })
-                  }
-                >
-                  <FileDown className="mr-2 h-3.5 w-3.5" /> Exportar PDF
-                </DropdownMenuItem>
                 {onFiltrarColaborador && item.colaboradorId && (
                   <DropdownMenuItem className="text-xs" onClick={() => onFiltrarColaborador(item)}>
                     Filtrar por este colaborador

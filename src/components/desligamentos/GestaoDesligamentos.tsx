@@ -523,7 +523,6 @@ interface GestaoDesligamentosProps {
   onFiltradosChange?: (ids: string[]) => void;
   /** Ação das linhas marcadas no checkbox (obrigatória: caixa sem ação é
    * controle morto). Recebe os IDs selecionados. */
-  onExportarSelecionados: (ids: string[]) => void;
 }
 
 export function GestaoDesligamentos({
@@ -798,15 +797,6 @@ export function GestaoDesligamentos({
                 {selecionados.size === 1 ? 'processo selecionado' : 'processos selecionados'}
               </span>
               <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 gap-2 rounded-lg border-border font-body text-xs"
-                  onClick={() => onExportarSelecionados(Array.from(selecionados))}
-                >
-                  <FileSpreadsheet className="h-3.5 w-3.5" />
-                  Exportar selecionados
-                </Button>
                 <button
                   type="button"
                   onClick={() => setSelecionados(new Set())}

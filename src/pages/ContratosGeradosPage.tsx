@@ -260,9 +260,6 @@ export default function ContratosGeradosPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={exportarCsv} disabled={loading || !filtrados.length}>
-            <FileSpreadsheet className="h-4 w-4 mr-2" /> Exportar CSV
-          </Button>
           <Button variant="outline" onClick={() => void carregar()} disabled={loading}>
             <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} /> Atualizar
           </Button>

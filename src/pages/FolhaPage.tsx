@@ -85,29 +85,6 @@ export default function FolhaPage() {
         gradient="from-primary-glow to-primary"
         actions={
           <div className="flex items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl font-body hidden sm:flex gap-1.5"
-                  disabled={!folhas?.length}
-                >
-                  <Download className="h-4 w-4" />
-                  Exportar
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl">
-                <DropdownMenuItem onClick={handleExportExcel} className="gap-2 cursor-pointer">
-                  <FileSpreadsheet className="h-4 w-4 text-success" />
-                  Excel (.xlsx)
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleExportPDF} className="gap-2 cursor-pointer">
-                  <FileText className="h-4 w-4 text-destructive" />
-                  PDF (.pdf)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
             <CalculoFolhaWizard competencia={currentCompetenciaLocal()} />
           </div>
         }

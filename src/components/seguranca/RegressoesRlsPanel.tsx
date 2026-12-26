@@ -90,15 +90,6 @@ export function RegressoesRlsPanel() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => baixarCsv(panorama.achados)}
-            data-testid="exportar-regressoes-rls"
-          >
-            <Download className="mr-1 h-4 w-4" aria-hidden />
-            CSV
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
             onClick={() => void refetch()}
             disabled={isRefetching}
             data-testid="recarregar-regressoes-rls"

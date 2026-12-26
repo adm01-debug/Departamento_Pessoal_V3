@@ -121,22 +121,6 @@ export default function DesligamentosPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => {
-                void registrarAcessoPII('desligamentos', 'export', {
-                  empresaId: empresaAtual?.id,
-                  registroCount: filtered.length,
-                });
-                exportarDesligamentosExcel(filtered);
-              }}
-              className="rounded-xl font-body"
-              disabled={filtered.length === 0}
-            >
-              <FileSpreadsheet className="h-4 w-4 mr-2" />
-              Exportar Excel
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
               onClick={() => navigate('/calculadora-rescisao')}
               className="rounded-xl font-body"
             >
@@ -210,7 +194,6 @@ export default function DesligamentosPage() {
                 atencaoAtiva={soAtencao}
                 onLimparAtencao={() => setSoAtencao(false)}
                 onFiltradosChange={aoFiltrar}
-                onExportarSelecionados={exportarSelecionados}
               />
             </div>
           </TabsContent>

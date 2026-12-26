@@ -434,16 +434,6 @@ export default function DocumentosPage() {
                         >
                           <History className="h-4 w-4" />
                         </Button>
-                        <Button
-                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-xl hover:bg-success/10"
-                          onClick={() => handleDownload(doc)}
-                          title="Download"
-                        >
-                          <Download className="h-4 w-4" />
-                        </Button>
                         <ConfirmDialog
                           trigger={
                             <Button
@@ -518,20 +508,6 @@ export default function DocumentosPage() {
                       {ocrResult.extractedText || ocrResult.text}
                     </pre>
                   )}
-                  <Button
-                    className="w-full rounded-xl gap-2"
-                    disabled={!(ocrResult.extractedText || ocrResult.text)}
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(ocrResult.extractedText || ocrResult.text);
-                        toast.success('Texto extraído copiado para a área de transferência');
-                      } catch {
-                        toast.error('Não foi possível copiar o texto extraído');
-                      }
-                    }}
-                  >
-                    <Copy className="h-4 w-4" /> Copiar texto extraído
-                  </Button>
                 </div>
               ) : (
                 <div className="text-center text-muted-foreground p-8">

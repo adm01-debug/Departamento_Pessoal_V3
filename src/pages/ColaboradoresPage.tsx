@@ -323,24 +323,6 @@ export default function ColaboradoresPage() {
               className="rounded-xl px-4 shadow-xs bg-card/50"
             />
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="h-9  rounded-xl gap-2 px-4 shadow-xs bg-card/50">
-                  <Download className="h-4 w-4" />
-                  <span>Exportar Dados</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl w-48">
-                <DropdownMenuItem onClick={handleExportExcel} className="gap-2 cursor-pointer py-2.5">
-                  <FileSpreadsheet className="h-4 w-4 text-success" />
-                  Excel (.xlsx)
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleExportPDF} className="gap-2 cursor-pointer py-2.5">
-                  <FileText className="h-4 w-4 text-destructive" />
-                  PDF (.pdf)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
 
             <Button
               onClick={() => navigate('/colaboradores/novo')}

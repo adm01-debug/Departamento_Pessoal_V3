@@ -13,7 +13,6 @@ interface DataTableToolbarProps {
   searchPlaceholder?: string;
   onAdd?: () => void;
   addLabel?: string;
-  onExport?: () => void;
   filters?: Array<{
     key: string;
     label: string;
@@ -157,17 +156,6 @@ export function DataTableToolbar({
               </Button>
             )}
 
-            {onExport && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onExport}
-                className="h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
-              >
-                <Download className="h-4 w-4" />
-                <span className="hidden lg:inline">Exportar</span>
-              </Button>
-            )}
 
             {onAdd && (
               <Button

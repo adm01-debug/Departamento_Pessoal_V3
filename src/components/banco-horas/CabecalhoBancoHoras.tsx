@@ -107,9 +107,7 @@ export interface CabecalhoBancoHorasProps {
   /** Zera período, busca e tipo de uma vez. */
   onLimparFiltros: () => void;
   /** Exporta o recorte atual em CSV (ação já existente na página). */
-  onExportar: () => void;
   /** Sem lançamentos no recorte não há o que exportar. */
-  podeExportar?: boolean;
   /** ponto-jorn-0036: ação de lançar horas; ausente = botão não aparece. */
   acaoLancamento?: ReactNode;
   /** Posição do bloco na fila de entrada (0 = abre a página). */
@@ -155,16 +153,6 @@ export function CabecalhoBancoHoras({
             onFiltrosChange={onFiltrosChange}
             onLimpar={onLimparFiltros}
           />
-          <Button
-            variant="outline"
-            onClick={onExportar}
-            disabled={!podeExportar}
-            title="Exporta os lançamentos do período selecionado em CSV"
-            className={CLASSES_EXPORTAR}
-          >
-            <Download className="h-[15px] w-[15px]" aria-hidden />
-            Exportar
-          </Button>
           {acaoLancamento}
         </div>
       </motion.header>

@@ -321,7 +321,6 @@ export default function FolhaPagamentoPage() {
           )}
           {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
           {resumo?.id && <CNABDialog folhaId={resumo.id} />}
-          {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
         </div>
 
         <FolhaKPIs resumo={resumo} isLoading={isLoading} />

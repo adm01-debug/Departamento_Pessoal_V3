@@ -626,7 +626,6 @@ export function PerformanceAuditTimeline({ colaboradores = [], empresaId }: Perf
         responsaveis={responsaveis}
         ativos={filtrosAtivos(filtros)}
         onLimpar={() => setFiltros(FILTROS_VAZIOS)}
-        onExportar={exportar}
         exportando={exportando}
       />
 

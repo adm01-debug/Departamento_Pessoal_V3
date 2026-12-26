@@ -47,7 +47,6 @@ interface CentralAuditoriaCabecalhoProps {
   personalizado: RecortePersonalizado;
   onPeriodo: (periodo: PeriodoAuditoria) => void;
   onPersonalizado: (recorte: RecortePersonalizado) => void;
-  onExportar: () => void;
 }
 
 /** Rótulo de campo do painel de datas — a mesma régua do painel de detalhes. */
@@ -191,15 +190,6 @@ export function CentralAuditoriaCabecalho({
           </PopoverContent>
         </Popover>
 
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onExportar}
-          className="gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
-        >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
-          Exportar Trilha
-        </Button>
       </div>
     </header>
   );

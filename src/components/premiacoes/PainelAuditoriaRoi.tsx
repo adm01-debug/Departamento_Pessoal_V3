@@ -36,7 +36,6 @@ interface PainelAuditoriaRoiProps {
   onCampanhaFiltroChange: (valor: string) => void;
   onStatusFiltroChange: (valor: string) => void;
   /** Exportação real (CSV/PDF) — o mesmo `handleExport` do módulo. */
-  onExportar: (formato: 'csv' | 'pdf') => void;
   /** Períodos REAIS disponíveis (`data_pagamento`, 'AAAA-MM') — sem isto o
    *  seletor listaria meses inventados e exportaria outro período. */
   periodos: { valor: string; label: string }[];
@@ -124,22 +123,6 @@ export function PainelAuditoriaRoi({
                 ))}
               </select>
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-[10px] font-medium uppercase rounded-xl"
-              onClick={() => onExportar('csv')}
-            >
-              <Download className="mr-1 h-3 w-3" /> CSV
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-[10px] font-medium uppercase rounded-xl"
-              onClick={() => onExportar('pdf')}
-            >
-              <FileText className="mr-1 h-3 w-3" /> PDF
-            </Button>
           </div>
         </div>
       </CardHeader>

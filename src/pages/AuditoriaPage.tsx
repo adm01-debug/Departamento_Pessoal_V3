@@ -134,16 +134,7 @@ export default function AuditoriaPage() {
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-info"
         actions={
-          <Button
-            variant="outline"
-            size="sm"
-            className="rounded-xl gap-2 font-body"
-            onClick={handleExport}
-            disabled={!filtered?.length}
-          >
-            <FileSpreadsheet className="h-4 w-4 text-success" />
-            Exportar Logs
-          </Button>
+          null
         }
       >
         <div className="flex flex-col md:flex-row gap-4 mb-6">

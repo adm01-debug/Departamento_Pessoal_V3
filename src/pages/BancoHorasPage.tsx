@@ -191,8 +191,6 @@ export default function BancoHorasPage() {
               filtros={filtros}
               onFiltrosChange={setFiltros}
               onLimparFiltros={limparFiltros}
-              onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
-              podeExportar={recorte.length > 0}
               acaoLancamento={
                 <LancamentoBancoHorasDialog registrar={(d) => registrar.mutate(d)} pendente={registrar.isPending} />
               }

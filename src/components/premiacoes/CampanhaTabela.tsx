@@ -67,7 +67,6 @@ interface CampanhaTabelaProps {
   ordenacaoAtual: OrdenacaoCampanha;
   onAbrirDetalhes: (linha: MetricasCampanha) => void;
   onVerPagamentos: () => void;
-  onExportar: () => void;
   /** Texto do estado vazio (muda quando há filtros ativos). */
   mensagemVazia: string;
   /** Ações de rascunho (lançar/excluir) só para quem é RH ou admin. */
@@ -255,7 +254,6 @@ function LinhaCampanha({
   linha: MetricasCampanha;
   onAbrirDetalhes: (linha: MetricasCampanha) => void;
   onVerPagamentos: () => void;
-  onExportar: () => void;
   podeGerir: boolean;
   onLancarRascunho: (id: string) => void;
   onExcluirRascunho: (id: string, nome: string) => void;
@@ -440,9 +438,6 @@ function LinhaCampanha({
               <DropdownMenuItem onClick={onVerPagamentos} className="gap-2 text-xs">
                 <DollarSign className="h-3.5 w-3.5" /> Ver pagamentos da campanha
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={onExportar} className="gap-2 text-xs">
-                <Download className="h-3.5 w-3.5" /> Exportar relatório
-              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -609,7 +604,6 @@ export function CampanhaTabela({
                     indice={indiceLinha}
                     onAbrirDetalhes={onAbrirDetalhes}
                     onVerPagamentos={onVerPagamentos}
-                    onExportar={onExportar}
                     podeGerir={podeGerir}
                     onLancarRascunho={onLancarRascunho}
                     onExcluirRascunho={onExcluirRascunho}

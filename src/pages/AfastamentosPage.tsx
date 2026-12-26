@@ -236,68 +236,6 @@ export default function AfastamentosPage() {
                 </ScrollArea>
               </DropdownMenuContent>
             </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Baixar" className="shadow-xs" title="Exportar Dados">
-                  <Download className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Exportar Relatório</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={async () => {
-                    if (!empresaAtual?.id) {
-                      toast.error('Selecione uma empresa para exportar o relatório');
-                      return;
-                    }
-                    void registrarAcessoPII('afastamentos', 'export', {
-                      empresaId: empresaAtual?.id,
-                    });
-                    await afastamentoService.exportarRelatorio(empresaAtual!.id, {
-                      empresa_id: empresaAtual!.id,
-                      status: filtros.status as StatusAfastamento | undefined,
-                      tipo: selectedTipo ?? undefined,
-                    });
-                    toast.success('Relatório exportado com sucesso em CSV');
-                  }}
-                >
-                  <Download className="h-4 w-4 mr-2" /> CSV (Planilha)
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={async () => {
-                    const dataToExport = filteredAfastamentos.map((af) => ({
-                      colaborador: af.colaborador?.nome_completo || '-',
-                      tipo: rotuloTipoAfastamento(af.tipo),
-                      cid: af.cid || '-',
-                      inicio: format(dataLocal(af.data_inicio), 'dd/MM/yyyy'),
-                      fim: format(dataLocal(af.data_fim_prevista), 'dd/MM/yyyy'),
-                      dias: af.dias_total ?? 0,
-                      status: af.status ?? '-',
-                      diasInss: af.dias_inss || 0,
-                      pericia: af.data_pericia ? format(dataLocal(af.data_pericia), 'dd/MM/yyyy') : '-',
-                    }));
-
-                    void registrarAcessoPII('afastamentos', 'export', {
-                      empresaId: empresaAtual?.id,
-                      registroCount: dataToExport.length,
-                    });
-                    try {
-                      await gerarAfastamentosPDF('Relatório de Afastamentos e Auditoria Detalhada', dataToExport, {
-                        cid: filtros.cid,
-                        status: filtros.status,
-                        tipo: selectedTipo ?? undefined,
-                      });
-                      toast.success('Exportação PDF concluída com excelência');
-                    } catch (e) {
-                      toast.error('Erro ao gerar PDF avançado');
-                    }
-                  }}
-                >
-                  <FileText className="h-4 w-4 mr-2" /> PDF (Auditoria Detalhada 10/10)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
         </div>
 

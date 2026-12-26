@@ -443,45 +443,6 @@ export default function PremiacoesPage() {
               {/* Exportação do relatório de pagamentos: o período vem das datas
                   REAIS (`data_pagamento`), com entrada própria para quem não tem
                   data, e o download registra o acesso a PII. */}
-              <motion.div
-                {...entradaCard(indiceEntrada('navegacao', 1))}
-                className="flex min-w-0 shrink-0 flex-wrap items-center gap-2"
-              >
-                <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3">
-                  <Filter className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                  <select
-                    className="bg-transparent text-[11px] font-medium outline-hidden border-none"
-                    value={periodoEfetivo}
-                    onChange={(e) =>
-                      setPeriodoFiltro(
-                        e.target.value === '' ? null : { ym: e.target.value, empresaId: empresaAtual?.id }
-                      )
-                    }
-                    aria-label="Filtrar exportação por período"
-                  >
-                    <option value="">Todos os Períodos</option>
-                    {periodosDisponiveis.map(([ym, label]) => (
-                      <option key={ym} value={ym}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <Button
-                  variant="outline"
-                  className="h-9  gap-2 rounded-xl text-[11px] font-semibold uppercase"
-                  onClick={() => handleExport('csv')}
-                >
-                  <Download className="h-3.5 w-3.5" /> CSV
-                </Button>
-                <Button
-                  variant="outline"
-                  className="h-9  gap-2 rounded-xl text-[11px] font-semibold uppercase"
-                  onClick={() => handleExport('pdf')}
-                >
-                  <FileText className="h-3.5 w-3.5" /> PDF
-                </Button>
-              </motion.div>
 
               {podeGerirCampanhas && (
                 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
@@ -768,7 +729,6 @@ export default function PremiacoesPage() {
                   ordenacaoAtual={filtros.ordenacao}
                   onAbrirDetalhes={setDetalhe}
                   onVerPagamentos={() => irParaAba('pagamentos')}
-                  onExportar={() => handleExport('csv')}
                   mensagemVazia={mensagemVazia}
                   podeGerir={podeGerirCampanhas}
                   onLancarRascunho={(id) => lancarRascunho.mutate(id)}
@@ -826,7 +786,6 @@ export default function PremiacoesPage() {
                 periodos={periodosDisponiveis.map(([ym, label]) => ({ valor: ym, label }))}
                 campanhas={campanhasPainel}
                 statusOpcoes={statusPainel}
-                onExportar={(formato) => void handleExport(formato, painelPeriodo)}
                 onVerHistorico={setPagamentoHistorico}
               />
               <AuditoriaTab
@@ -836,7 +795,6 @@ export default function PremiacoesPage() {
                 carregando={loadAuditoria}
                 erro={erroAuditoria}
                 onTentarNovamente={() => void recarregarAuditoria()}
-                onExportar={handleExport}
               />
             </TabsContent>
           </Tabs>

@@ -226,7 +226,6 @@ export function AnalyticsRecrutamento({
               vagas={vagas}
               onPeriodo={(periodo: PeriodoAnalytics) => setFiltros((atual) => ({ ...atual, periodo }))}
               onVaga={(vagaId) => setFiltros((atual) => ({ ...atual, vagaId }))}
-              onExportar={exportar}
             />
           )}
           {temBase && !erro && !carregando && (

@@ -509,18 +509,6 @@ export function ESocialEventDetailsDialog({
                 <pre className="text-[10px] p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Copiar"
-                  className="absolute top-2 right-2  w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
-                  onClick={() => {
-                    void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
-                    toast.success('JSON copiado');
-                  }}
-                >
-                  <RefreshCw className="h-3.5 w-3.5" />
-                </Button>
               </div>
             </div>
 

@@ -221,10 +221,6 @@ export function TrilhaAcessoPiiTab() {
               {eventos.isFetching ? <Spinner className="h-4 w-4" /> : <RefreshCw className="h-4 w-4" />}
               <span className="ml-2">Atualizar</span>
             </Button>
-            <Button variant="outline" size="sm" onClick={exportar} data-testid="exportar-trilha">
-              <FileDown className="h-4 w-4" />
-              <span className="ml-2">CSV</span>
-            </Button>
           </div>
         </CardHeader>
 
