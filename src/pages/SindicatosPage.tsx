@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { formatDate } from '@/utils/format';
 
 export default function SindicatosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -193,7 +194,9 @@ export default function SindicatosPage() {
                     <TableCell className="font-medium">{s.nome}</TableCell>
                     <TableCell>{s.cnpj || '—'}</TableCell>
                     <TableCell>{s.email || s.telefone || '—'}</TableCell>
-                    <TableCell>{s.data_base || '—'}</TableCell>
+                    <TableCell className="whitespace-nowrap tabular-nums">
+                      {s.data_base ? formatDate(s.data_base, s.data_base) : '—'}
+                    </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         <Button

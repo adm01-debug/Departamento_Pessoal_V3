@@ -70,6 +70,7 @@ import {
 import { AlertasPreditivosWidget } from './analytics/AlertasPreditivosWidget';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { validateTablePayload } from '@/schemas/validate';
+import { formatDate } from '@/utils/format';
 export type { PendenciaSummary } from './analytics/widgets';
 
 /* ─── Exports ─── */
@@ -173,7 +174,7 @@ export function AnalyticsSection({
           const status = payload.new.status;
           if (status === 'aprovado' || status === 'recusado') {
             toast.info(`Solicitação de Ponto ${status === 'aprovado' ? 'aprovada' : 'recusada'}.`, {
-              description: `Ajuste para ${payload.new.data_ponto} processado.`,
+              description: `Ajuste para ${formatDate(payload.new.data_ponto)} processado.`,
               icon:
                 status === 'aprovado' ? (
                   <CheckCircle2 className="h-4 w-4 text-success" />

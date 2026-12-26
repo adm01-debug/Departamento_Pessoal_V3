@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 import { useMedidasDisciplinaresColaborador } from '@/hooks';
 import { useConsentimentosColaborador } from '@/hooks/useComplianceColaborador';
+import { formatDate } from '@/utils/format';
 
 function Secao({
   titulo,
@@ -46,7 +47,7 @@ export function ComplianceTab({ colaboradorId }: { colaboradorId: string }) {
           {(medidas ?? []).map((m) => (
             <div key={m.id} className="flex items-center justify-between text-sm p-2 rounded-lg bg-muted/20">
               <span>
-                {m.tipo} — {m.data_ocorrencia}
+                {m.tipo} — {formatDate(m.data_ocorrencia)}
               </span>
               <Badge variant={m.gravidade === 'grave' ? 'destructive' : 'secondary'}>{m.gravidade}</Badge>
             </div>
