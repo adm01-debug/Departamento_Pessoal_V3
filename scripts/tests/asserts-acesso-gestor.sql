@@ -1,0 +1,68 @@
+-- Provas de acesso por papel sobre a estrutura real, com dados ficticios. Roda em BEGIN..ROLLBACK.
+\set ON_ERROR_STOP 1
+CREATE FUNCTION pg_temp.espera(ok boolean, msg text) RETURNS text LANGUAGE plpgsql AS
+  $$ BEGIN IF ok IS NOT TRUE THEN RAISE EXCEPTION 'FALHOU: %', msg; END IF; RETURN 'ok: ' || msg; END $$;
+SET LOCAL session_replication_role=replica;
+INSERT INTO registros_ponto(empresa_id,colaborador_id,data,entrada_1) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','2026-12-01','08:00');
+INSERT INTO batidas_ponto(empresa_id,colaborador_id,data,hora,ordem,tipo) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','2026-12-01','08:00',1,'entrada');
+INSERT INTO ajustes_ponto SELECT * FROM jsonb_populate_record(NULL::ajustes_ponto,'{"id":"00000000-0000-4000-8000-0000000000e1","colaborador_id":"00000000-0000-4000-8000-0000000000c9","registro_ponto_id":"00000000-0000-4000-8000-0000000000e2","status":"pendente","tipo":"x","motivo":"x","campo":"x","campo_alterado":"x","valor_novo":"x","created_at":"2026-12-01","updated_at":"2026-12-01"}');
+INSERT INTO faltas(empresa_id,colaborador_id,data,tipo,cid) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','2026-12-02','atestado_medico','Z00');
+INSERT INTO cargos(id,empresa_id,nome,salario_base) VALUES ('00000000-0000-4000-8000-0000000000ca','00000000-0000-4000-8000-0000000000a1','Gerente',9000);
+UPDATE colaboradores SET cargo_id='00000000-0000-4000-8000-0000000000ca' WHERE id='00000000-0000-4000-8000-0000000000c9';
+INSERT INTO storage.buckets(id,name) SELECT x,x FROM unnest(ARRAY['documentos','documentos-colaboradores','afastamentos','ferias-avisos','comprovantes-despesas','sst-programas']) x ON CONFLICT DO NOTHING;
+INSERT INTO storage.objects(bucket_id,name) VALUES
+ ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c9/rg.pdf'),
+ ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c4/rg.pdf'),
+ ('afastamentos','00000000-0000-4000-8000-0000000000a1/x/atestado.pdf'),
+ ('sst-programas','00000000-0000-4000-8000-0000000000a1/pgr.pdf');
+SET LOCAL session_replication_role=origin;
+
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
+SELECT 'papel: gestor';
+SELECT pg_temp.espera((SELECT count(*)=1 AND bool_and(user_id=auth.uid()) FROM colaboradores), 'tabela de colaboradores: so a propria linha');
+SELECT pg_temp.espera((SELECT count(*)=3 FROM v_colaboradores_pii_projetada), 'lista a equipe');
+SELECT pg_temp.espera((SELECT nome_completo='Outro Ficticio' AND cargo='Vendedor' AND departamento='Vendas' FROM v_colaboradores_pii_projetada WHERE id='00000000-0000-4000-8000-0000000000c9'), 've nome, cargo e setor');
+SELECT pg_temp.espera((SELECT cpf_proj='***.***.**-****' AND pis_proj='***********' AND salario_proj IS NULL AND conta IS NULL AND agencia IS NULL AND pix_chave IS NULL AND rg IS NULL AND cpf_last4 IS NULL AND cpf_hash IS NULL AND data_nascimento IS NULL AND nome_mae IS NULL AND celular IS NULL FROM v_colaboradores_pii_projetada WHERE id='00000000-0000-4000-8000-0000000000c9'), 'sem CPF, PIS, salario, conta, PIX, RG, nascimento e telefone');
+SELECT pg_temp.espera((SELECT array_agg(k ORDER BY k) <@ ARRAY['id','empresa_id','user_id','nome_completo','nome_social','foto_url','matricula','email_corporativo','status','cargo','cargo_id','departamento','supervisor_id','gestor_ferias_id','time_id','unidade','local_trabalho','local_trabalho_id','data_admissao','data_desligamento','jornada_id','jornada_semanal','jornada_horas_mensais','horario_entrada','horario_saida','intervalo_minutos','created_at','updated_at','version']
+   FROM colaboradores_visiveis() c, jsonb_each(to_jsonb(c)) e(k,v) WHERE c.id='00000000-0000-4000-8000-0000000000c9' AND v<>'null'), 'nenhuma outra coluna sai preenchida');
+SELECT pg_temp.espera((SELECT cpf_proj='11111111111' FROM v_colaboradores_pii_projetada WHERE user_id=auth.uid()), 've o proprio cadastro inteiro');
+SELECT pg_temp.espera((SELECT count(*)=1 FROM registros_ponto) AND (SELECT count(*)=1 FROM batidas_ponto) AND (SELECT count(*)=1 FROM ajustes_ponto), 've o ponto e os ajustes da equipe');
+SELECT pg_temp.espera((SELECT nome_completo='Outro Ficticio' FROM vw_batidas_dia) AND (SELECT count(*)=1 FROM vw_folha_ponto_mensal) AND (SELECT total_colaboradores=3 FROM vw_dashboard_time), 'visoes do ponto com o nome da equipe');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM faltas), 'nao ve atestado');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM cargos) AND (SELECT count(*)=1 FROM cargos_publicos), 'nome do cargo sim, salario de referencia nao');
+SELECT pg_temp.espera((SELECT array_agg(bucket_id ORDER BY bucket_id)=ARRAY['sst-programas'] FROM storage.objects), 'nao abre arquivo de pessoa');
+SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores_publicos), 'diretorio');
+
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
+SELECT 'papel: RH';
+SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT cpf_proj='33333333333' AND salario_proj=3000 AND conta='3' FROM v_colaboradores_pii_projetada WHERE id='00000000-0000-4000-8000-0000000000c9'), 've CPF, salario e conta');
+SELECT pg_temp.espera((SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=1 FROM cargos) AND (SELECT count(*)=4 FROM storage.objects) AND (SELECT count(*)=1 FROM registros_ponto), 've atestado, cargo, arquivos e ponto');
+SELECT pg_temp.espera((SELECT count(*)=3 FROM rpc_colaboradores_rh('00000000-0000-4000-8000-0000000000a1')), 'funcao do RH');
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
+SELECT 'papel: administrador';
+SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=4 FROM storage.objects), 've tudo');
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated"}';
+SELECT 'papel: usuario comum';
+SELECT pg_temp.espera((SELECT count(*)=1 AND bool_and(salario_proj=2000) FROM v_colaboradores_pii_projetada) AND (SELECT count(*)=1 FROM colaboradores_publicos), 've so a si mesmo');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM registros_ponto) AND (SELECT count(*)=0 FROM ajustes_ponto) AND (SELECT count(*)=0 FROM faltas) AND (SELECT count(*)=0 FROM cargos), 'nao ve ponto, ajuste, atestado nem salario de cargo');
+SELECT pg_temp.espera((SELECT count(*)=2 FROM storage.objects) , 'abre so o proprio documento e o programa de SST');
+INSERT INTO storage.objects(bucket_id,name) VALUES ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c4/novo.pdf');
+DO $$ BEGIN INSERT INTO storage.objects(bucket_id,name) VALUES ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c9/novo.pdf'); RAISE EXCEPTION 'FALHOU: enviou na pasta de colega'; EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
+SELECT 'ok: envia o proprio documento e nao o de colega';
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000005","role":"authenticated"}';
+SELECT 'papel: RH de outra empresa';
+SELECT pg_temp.espera((SELECT count(*)=0 FROM colaboradores) AND (SELECT count(*)=0 FROM v_colaboradores_pii_projetada) AND (SELECT count(*)=0 FROM colaboradores_publicos) AND (SELECT count(*)=0 FROM cargos_publicos) AND (SELECT count(*)=0 FROM storage.objects), 'nao ve nada desta empresa');
+RESET ROLE; SET LOCAL request.jwt.claims='{"role":"service_role"}'; SET LOCAL ROLE service_role;
+SELECT 'papel: servico';
+SELECT pg_temp.espera((SELECT count(*)=3 AND bool_and(cpf_proj ~ '^[0-9]+$') FROM v_colaboradores_pii_projetada) AND (SELECT count(*)=3 FROM colaboradores_publicos), 'integracoes continuam lendo');
+RESET ROLE; SET LOCAL request.jwt.claims='{"role":"anon"}'; SET LOCAL ROLE anon;
+DO $$ BEGIN PERFORM * FROM public.colaboradores_publicos; RAISE EXCEPTION 'FALHOU: visitante leu'; EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
+DO $$ BEGIN PERFORM * FROM public.v_colaboradores_pii_projetada; RAISE EXCEPTION 'FALHOU: visitante leu'; EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
+SELECT 'ok: visitante sem sessao nao le';
+RESET ROLE;
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001","role":"service_role"}';
+GRANT SELECT ON public.colaboradores_publicos TO dp_mcp_role; GRANT USAGE ON SCHEMA public TO dp_mcp_role;
+SET LOCAL ROLE dp_mcp_role;
+SELECT pg_temp.espera((SELECT count(*)=0 FROM public.colaboradores_publicos), 'outro usuario do banco nao le o diretorio, nem fingindo a sessao');
+RESET ROLE;
