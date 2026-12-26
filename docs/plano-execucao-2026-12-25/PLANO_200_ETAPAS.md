@@ -1691,7 +1691,7 @@ Nos textos, um número entre parênteses, como (0846), é o final de um ID da li
 - **Objetivo de negócio:** Fecha os incidentes de credencial já registrados e devolve sentido ao alarme de segredos, que hoje vive vermelho.
 - **Tipo:** CI/infra · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim
 - **Decisão pendente:** D03
-- **Contexto mínimo:** O runbook infra/runbooks/ROTACAO_SEGREDOS.md mantém os itens 1 a 3 da §3 abertos, a §4 cita o workflow errado (o certo é gitleaks.yml) e o log da §5 não tem executor. O estado do incidente está em docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md. O gitleaks da main está vermelho por achados do histórico (QA-059), e vermelho permanente esconde vazamento novo. A troca só pode ser feita e vista nos painéis (Supabase, GitHub, Cloudflare). Detalhe técnico: ver os IDs.
+- **Contexto mínimo:** O runbook infra/runbooks/ROTACAO_SEGREDOS.md mantém os itens 1 a 3 da §3 abertos, a §4 cita o workflow errado (o certo é gitleaks.yml) e o log da §5 não tem executor. O estado do incidente está em docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md. O alarme de segredos precisa voltar ao verde (QA-059). A troca só pode ser feita e vista nos painéis (Supabase, GitHub, Cloudflare). Detalhe técnico: ver os IDs.
 - **Escopo, fazer:**
   1. Inventariar por nome (nunca por valor) as credenciais citadas nos IDs: chave de serviço, senha do banco, chave do banco externo, segredo de webhook, segredo dos crons, acesso do MCP e tokens de CI, com data da última troca e consumidores.
   2. Conforme a D03, pausar ou rotacionar o projeto legado; depois trocar chave de serviço, senha do banco e os segredos sem troca registrada, atualizando os consumidores na mesma janela.
@@ -1702,7 +1702,7 @@ Nos textos, um número entre parênteses, como (0846), é o final de um ID da li
   7. Preencher a §5 com data, executor (papel) e resultado, e corrigir a §4.
   8. Só depois da prova de recusa, pôr no .gitleaksignore as impressões digitais dos achados do histórico, cada uma com comentário e data da revogação (QA-059); se a PR #1989 já tiver feito, conferir e registrar.
 - **Escopo, NÃO fazer:** Não escrever valor, trecho, impressão digital ou referência de chave em PR, issue ou log. Não reescrever o histórico do Git. Não trocar a chave JWT sem janela combinada, porque derruba todas as sessões.
-- **Arquivos e objetos:** `infra/runbooks/ROTACAO_SEGREDOS.md`; `docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md`; `.gitleaks.toml`; painéis Supabase, GitHub e Cloudflare (⚠ confirmar estado); `.gitleaksignore`; `docs/qa/05-PROGRESSO.md`
+- **Arquivos e objetos:** `infra/runbooks/ROTACAO_SEGREDOS.md`; `docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md`; `.gitleaks.toml`; painéis Supabase, GitHub e Cloudflare (⚠ confirmar estado); `.gitleaksignore`; `docs/qa/05-PROGRESSO.md`
 - **Checklist de conclusão:**
   - [ ] Aprovação do dono registrada (quem/quando) antes de aplicar a rotação e a pausa do projeto legado
   - [ ] Configuração anterior registrada na PR antes de aplicar

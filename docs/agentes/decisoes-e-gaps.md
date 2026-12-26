@@ -1273,20 +1273,15 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 ## QA-059 — Chave vazada no relatório de auditoria e exceções que envelhecem
 
 **O que estava errado.** `SECURITY_AUDIT_REPORT.md:373` versionava a chave `anon` **real**
-(`eyJ…`, `ref` `hncgwjbzdajfdztqgefe`, `exp` 2036) como exemplo do fallback hardcoded que a
+como exemplo do fallback hardcoded que a
 P0-008 removeu. O segredo estava no próprio documento que denunciava o segredo.
 
-**Não é rotacionável daqui.** O `ref` do JWT é `hncgwjbzdajfdztqgefe` — projeto **de terceiros**,
-não o `frjbfeamybqsejlvmqbl`. A Management API responde
-`Invalid project ref: hncgwjbzdajfdtqgefe` com esse `ref` e, com o `ref` correto,
-`Your account does not have the necessary privileges to access this endpoint`. Não há chave
-de projeto de terceiro para rotacionar; a decisão é do dono do projeto de origem.
+**Não é tratável daqui.** O tratamento da credencial está no registro interno de segurança (fora deste repositório).
 
 **Risco atual = documental, não operacional.** O fallback saiu do código:
 `src/integrations/supabase/client.ts:12-13` lê só `import.meta.env.VITE_SUPABASE_URL` /
 `VITE_SUPABASE_PUBLISHABLE_KEY` e lança erro no `:20` se faltar. Nenhum arquivo do repo usa a
-chave vazada como credencial. Ainda assim ela é uma chave `anon` válida de 2036 sobre outro
-projeto — sai do arquivo por higiene, conforme o item (c) da etapa.
+chave como credencial; ela saiu do arquivo por higiene, conforme o item (c) da etapa.
 
 **`.gitignore` — glob, não literal.** Era `.env` + `.env.local`; `.env.production` e
 `.env.development` (que o Vite carrega e são versionáveis) ficavam de fora. Agora `.env.*` com
