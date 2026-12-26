@@ -145,7 +145,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
           </div>
         </div>
 
-        <DialogFooter className="gap-2 sm:gap-0">
+        <DialogFooter>
           <Button
             variant="ghost"
             className="rounded-xl font-body"
