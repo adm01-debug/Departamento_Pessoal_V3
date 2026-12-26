@@ -12,6 +12,7 @@ import { TelemetryTable } from '@/components/admin/telemetry/TelemetryTable';
 import { TelemetryFilters } from '@/components/admin/telemetry/TelemetryFilters';
 import { toast } from 'sonner';
 import { csvEscapeCell } from '@/utils/csv';
+import { PageLayout } from '@/components/layout';
 
 /**
  * A linha vem da RPC `dp_telemetria_listar`, nao de um SELECT na tabela:
@@ -232,8 +233,8 @@ export default function AdminTelemetriaPage() {
               Atualizar
             </Button>
           </div>
-        </div>
-
+        }
+      >
         <TelemetryStatsCards verySlow={verySlow} slow={slow} errors={errors} avgDuration={avgDuration} />
         <TelemetryTopOffenders offenders={topOffenders} />
         <TelemetryCharts rows={rows} timeFilter={timeFilter} />
@@ -249,7 +250,7 @@ export default function AdminTelemetriaPage() {
           rowCount={rows.length}
         />
         <TelemetryTable rows={rows} isLoading={isLoading} />
-      </div>
+      </PageLayout>
     </>
   );
 }

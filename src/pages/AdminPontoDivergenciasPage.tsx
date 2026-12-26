@@ -22,6 +22,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateTime } from '@/utils/format';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { PageLayout } from '@/components/layout';
 
 type TipoDiv = 'ok' | 'sem_colaborador' | 'sem_batida' | 'duplicado';
 
@@ -231,19 +232,16 @@ export default function AdminPontoDivergenciasPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Divergências AFDT</h1>
-          <p className="text-sm text-muted-foreground">
-            Conciliação entre arquivo legal de ponto e batidas registradas no sistema.
-          </p>
-        </div>
+    <PageLayout
+      title="Divergências AFDT"
+      description="Conciliação entre arquivo legal de ponto e batidas registradas no sistema."
+      backTo={false}
+      actions={
         <Button variant="outline" onClick={() => refetch()} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
-      </header>
-
+      }
+    >
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Total', value: stats.total, icon: AlertTriangle, color: 'text-muted-foreground' },
@@ -465,6 +463,6 @@ export default function AdminPontoDivergenciasPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </PageLayout>
   );
 }

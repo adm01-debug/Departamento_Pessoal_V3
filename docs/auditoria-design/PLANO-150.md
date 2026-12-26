@@ -867,7 +867,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '<h1 className' src/pages/Admin{SstDashboard,AsoWorkflow,Cat,Extintores,RegimentoInterno,PontoDivergencias,Security,Telemetria}Page.tsx src/pages/{ContratoTemplates,ContratosGerados,FeriasProgramacao}Page.tsx = 0 (hoje 12). rg -n '<div className="(container mx-auto[^"]*|p-6 space-y-6|space-y-4 p-6|space-y-6 p-6)">' src/pages = 0 (hoje 12; uma delas, AdminEpisFichas, sai na E057). Em 1366x768, nas 11 rotas: h1 com 24px e primeiro bloco em x=280, igual a /auditoria. Em 1920 o conteúdo usa a largura toda. Em 375 os botões descem de linha e nada sai da tela. Vitest de AdminExtintoresPage, AdminRegimentoInternoPage, AdminTelemetriaPage, estado-erro-telas-rh-2 e estado-erro-varredura passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E057
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
