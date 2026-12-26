@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -134,9 +135,9 @@ export function GerarPgrButton() {
                   <div>
                     <div className="font-medium">
                       Versão {p.versao}{' '}
-                      <Badge variant={p.status === 'ativo' ? 'default' : 'outline'} className="ml-2">
-                        {p.status}
-                      </Badge>
+                      <span className="ml-2 inline-flex">
+                        <StatusBadge status={p.status} size="sm" />
+                      </span>
                     </div>
                     <div className="text-xs text-muted-foreground">
                       Emitido: {new Date(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}

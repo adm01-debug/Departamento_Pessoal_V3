@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { medidasDisciplinaresService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -100,9 +101,11 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-medium">{cfg.label}</span>
                       {l.de_status && l.para_status && (
-                        <Badge variant="outline" className="text-[10px] h-5">
-                          {l.de_status} → {l.para_status}
-                        </Badge>
+                        <span className="inline-flex items-center gap-1">
+                          <StatusBadge status={l.de_status} size="sm" />
+                          <span aria-hidden>→</span>
+                          <StatusBadge status={l.para_status} size="sm" />
+                        </span>
                       )}
                     </div>
                     {l.observacao && (

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
@@ -56,12 +57,10 @@ export function LogsIntegracoesTab() {
                     <TableCell className="font-medium">{l.integracao_id || '-'}</TableCell>
                     <TableCell className="text-sm">{l.tipo || '-'}</TableCell>
                     <TableCell>
-                      <Badge
-                        variant={l.status === 'sucesso' || l.status === 'success' ? 'default' : 'destructive'}
-                        className="rounded-full"
-                      >
-                        {l.status || '-'}
-                      </Badge>
+                      <StatusBadge
+                        status={l.status || 'pendente'}
+                        tom={l.status === 'sucesso' || l.status === 'success' ? 'success' : undefined}
+                      />
                     </TableCell>
                     <TableCell className="text-sm">{l.mensagem || '-'}</TableCell>
                     <TableCell className="text-sm text-muted-foreground">

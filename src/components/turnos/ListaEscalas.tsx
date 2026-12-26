@@ -1,4 +1,5 @@
 /**
+import { StatusBadge } from '@/components/ui/status-badge';
  * ============================================================================
  * TURNOS & ESCALAS — VISUALIZAÇÃO EM LISTA.
  * ============================================================================
@@ -187,9 +188,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
                     </div>
                   </td>
                   <td className={CLASSE_CELULA}>
-                    <Badge variant={folga ? 'secondary' : 'outline'} className={cn('text-[10px] capitalize')}>
-                      {escala.status || 'agendado'}
-                    </Badge>
+                    <StatusBadge status={escala.status || 'agendado'} size="sm" />
                   </td>
                   <td className={cn(CLASSE_CELULA, 'text-right')}>
                     <Button
