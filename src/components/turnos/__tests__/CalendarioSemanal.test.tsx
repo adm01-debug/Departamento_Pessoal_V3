@@ -178,8 +178,8 @@ describe('CalendarioSemanal — grade compacta', () => {
     expect(nome?.className).toContain('min-w-0');
     expect(nome?.className).toContain('truncate');
     // Degrau de leitura pela largura da CÉLULA (container query), nunca por viewport.
-    expect(nome?.className).toContain('@min-[121px]:text-[10px]');
-    expect(horario?.className).toContain('@min-[121px]:text-[9px]');
+    expect(nome?.className).toContain('@min-[121px]:text-xs');
+    expect(horario?.className).toContain('@min-[121px]:text-xs');
     expect(card.className).not.toMatch(/min-\[(1024|1280|1440)px\]/);
   });
 
