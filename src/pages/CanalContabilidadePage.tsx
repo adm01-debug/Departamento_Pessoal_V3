@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageTitle } from '@/components/PageTitle';
@@ -50,12 +51,6 @@ const prioridadeLabels: Record<ThreadPrioridade, string> = {
   normal: 'Normal',
   alta: 'Alta',
   urgente: 'Urgente',
-};
-const statusColors: Record<ThreadStatus, 'secondary' | 'default' | 'outline'> = {
-  aberto: 'secondary',
-  respondido: 'default',
-  resolvido: 'outline',
-  arquivado: 'outline',
 };
 const statusLabels: Record<ThreadStatus, string> = {
   aberto: 'Aberto',
@@ -327,9 +322,7 @@ export default function CanalContabilidadePage() {
                       >
                         <div className="flex justify-between items-start gap-2">
                           <p className="font-medium text-sm truncate flex-1">{t.assunto}</p>
-                          <Badge variant={statusColors[t.status as ThreadStatus]} className="text-xs">
-                            {statusLabels[t.status as ThreadStatus]}
-                          </Badge>
+                          <StatusBadge status={t.status} label={statusLabels[t.status as ThreadStatus] || undefined} />
                         </div>
                         <div className="flex justify-between items-center mt-1 text-xs text-muted-foreground">
                           <span>

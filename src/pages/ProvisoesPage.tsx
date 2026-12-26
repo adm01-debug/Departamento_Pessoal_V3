@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { competenciaTexto } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
@@ -25,7 +26,6 @@ import {
   AlertCircle,
   X,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -449,25 +449,22 @@ export default function ProvisoesPage() {
                           </TableCell>
                           <TableCell>{competenciaTexto(log.competencia)}</TableCell>
                           <TableCell>
-                            <Badge
-                              variant={
-                                log.status === 'CONCLUIDO'
-                                  ? 'success'
-                                  : log.status === 'ERRO'
-                                    ? 'destructive'
-                                    : 'secondary'
-                              }
-                              className="text-badge px-1.5"
-                            >
+                            <span className="inline-flex items-center gap-1">
                               {log.status === 'CONCLUIDO' ? (
-                                <ShieldCheck className="h-3 w-3 mr-1" />
+                                <ShieldCheck className="h-3 w-3 text-success" />
                               ) : log.status === 'PROCESSANDO' ? (
-                                <Activity className="h-3 w-3 mr-1 animate-spin" />
+                                <Activity className="h-3 w-3 text-info animate-spin" />
                               ) : (
-                                <AlertCircle className="h-3 w-3 mr-1" />
+                                <AlertCircle className="h-3 w-3 text-destructive" />
                               )}
-                              {log.status}
-                            </Badge>
+                              <StatusBadge
+                                status={log.status}
+                                tom={
+                                  log.status === 'CONCLUIDO' ? 'success' : log.status === 'ERRO' ? 'error' : 'warning'
+                                }
+                                className="text-badge px-1.5"
+                              />
+                            </span>
                           </TableCell>
                           <TableCell className="text-muted-foreground">
                             {log.duracao_ms ? `${log.duracao_ms}ms` : '-'}
@@ -515,12 +512,10 @@ export default function ProvisoesPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-3 bg-muted/20 rounded-xl border border-border">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</p>
-                    <Badge
-                      variant={selectedLog.status === 'CONCLUIDO' ? 'success' : 'destructive'}
-                      className="text-caption"
-                    >
-                      {selectedLog.status}
-                    </Badge>
+                    <StatusBadge
+                      status={selectedLog.status}
+                      tom={selectedLog.status === 'CONCLUIDO' ? 'success' : 'error'}
+                    />
                   </div>
                   <div className="p-3 bg-muted/20 rounded-xl border border-border">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Duração</p>

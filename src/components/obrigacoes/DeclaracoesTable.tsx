@@ -1,18 +1,18 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Download } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { CheckCircle, Download } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
 
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  enviada: 'bg-success/15 text-success border-0',
-  processada: 'bg-success/15 text-success border-0',
+/** O status da DCTFWeb é singular/plural da declaração, não da guia. */
+const ROTULOS_DCTF: Record<string, string> = {
+  paga: 'Paga',
+  gerada: 'Gerada',
+  enviada: 'Enviada',
+  processada: 'Processada',
+  pendente: 'Pendente',
 };
 
 function formatCurrency(v: number) {
@@ -47,9 +47,7 @@ export function DctfTable({ data }: DctfTableProps) {
               <TableRow key={d.id} className="hover:bg-accent/30 transition-colors">
                 <TableCell className="font-body font-medium">{competenciaTexto(d.competencia)}</TableCell>
                 <TableCell>
-                  <Badge className={cn('font-body text-xs', statusColors[d.status ?? ''] || statusColors.pendente)}>
-                    {d.status}
-                  </Badge>
+                  <StatusBadge status={d.status ?? 'pendente'} label={ROTULOS_DCTF[d.status ?? '']} />
                 </TableCell>
                 <TableCell className="font-body text-sm">
                   {d.data_transmissao ? new Date(d.data_transmissao).toLocaleDateString('pt-BR') : '—'}
@@ -103,11 +101,18 @@ export function SefipTable({ data }: SefipTableProps) {
               <TableRow key={s.id} className="hover:bg-accent/30 transition-colors">
                 <TableCell className="font-body font-medium">{competenciaTexto(s.competencia)}</TableCell>
                 <TableCell>
-                  <Badge className={cn('font-body text-xs', statusColors[s.status ?? ''] || statusColors.pendente)}>
-                    {s.status}
-                  </Badge>
+                  <StatusBadge status={s.status ?? 'pendente'} />
                 </TableCell>
-                <TableCell className="font-body text-sm">{s.conteudo ? '✅ Disponível' : '—'}</TableCell>
+                <TableCell className="font-body text-sm">
+                  {s.conteudo ? (
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle className="h-4 w-4 text-success" aria-hidden />
+                      Disponível
+                    </span>
+                  ) : (
+                    '—'
+                  )}
+                </TableCell>
                 <TableCell>
                   {s.conteudo && (
                     <Button

@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -522,7 +523,7 @@ export default function AdminClinicasPartnersPage() {
                         {c.sla_medio_min ? `${c.sla_medio_min} min` : '—'}
                       </TableCell>
                       <TableCell className="py-2">
-                        <Badge variant={c.status === 'ativo' ? 'default' : 'secondary'}>{c.status}</Badge>
+                        <StatusBadge status={c.status} />
                       </TableCell>
                       <TableCell className="text-right py-2">
                         <div className="flex justify-end gap-1">

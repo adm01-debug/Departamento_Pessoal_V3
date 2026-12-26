@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { formatCurrency } from '@/utils/format';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
@@ -7,7 +8,6 @@ import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import {
   AlertDialog,
@@ -332,7 +332,7 @@ export default function ConveniosPage() {
                           <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
                           <TableCell>{r.limite_global ? fmt(Number(r.limite_global)) : '-'}</TableCell>
                           <TableCell>
-                            <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell>
                             {podeGerir && (
@@ -479,7 +479,7 @@ export default function ConveniosPage() {
                           <TableCell>{v.limite_individual ? fmt(v.limite_individual) : '-'}</TableCell>
                           <TableCell>{v.saldo_utilizado ? fmt(v.saldo_utilizado) : 'R$ 0,00'}</TableCell>
                           <TableCell>
-                            <Badge variant={v.ativo ? 'default' : 'secondary'}>{v.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={v.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell>
                             <ConfirmDialog

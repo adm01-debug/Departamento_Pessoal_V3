@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useEffect, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -582,9 +583,7 @@ export default function ComunicacaoInternaPage() {
                             </Badge>
                           </TableCell>
                           <TableCell>
-                            <Badge variant={statusEticaColors[d.status ?? ''] || 'default'} className="text-[10px]">
-                              {d.status}
-                            </Badge>
+                            <StatusBadge status={d.status ?? 'pendente'} />
                           </TableCell>
                           <TableCell className="text-xs">{d.prioridade}</TableCell>
                           <TableCell className="text-xs">

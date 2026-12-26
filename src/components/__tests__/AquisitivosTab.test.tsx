@@ -69,8 +69,8 @@ describe('AquisitivosTab', () => {
   it('renders status badges', () => {
     vi.mocked(usePeriodosAquisitivos).mockReturnValue({ data: MOCK_PERIODOS, isLoading: false } as never);
     render(<AquisitivosTab colaboradorId="col-1" />);
-    expect(screen.getByText('vigente')).toBeInTheDocument();
-    expect(screen.getByText('vencido')).toBeInTheDocument();
+    expect(screen.getByText('Vigente')).toBeInTheDocument();
+    expect(screen.getByText('Vencido')).toBeInTheDocument();
   });
 
   it('renders faltas_periodo', () => {

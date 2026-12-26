@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
@@ -119,18 +120,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Badge
-                    variant="secondary"
-                    className={cn(
-                      'text-overline px-1.5 py-0',
-                      doc.status === 'pendente' && 'bg-warning/15 text-warning',
-                      doc.status === 'enviado' && 'bg-info/15 text-info',
-                      doc.status === 'validado' && 'bg-success/15 text-success',
-                      doc.status === 'rejeitado' && 'bg-destructive/15 text-destructive'
-                    )}
-                  >
-                    {doc.status}
-                  </Badge>
+                  <StatusBadge status={doc.status ?? 'pendente'} />
 
                   {doc.observacao && (
                     <span className="text-caption text-muted-foreground flex items-center gap-1 italic">

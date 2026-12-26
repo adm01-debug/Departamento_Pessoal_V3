@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -11,7 +12,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -177,9 +177,7 @@ export default function CentrosCustoPage() {
                     <TableCell>{c.codigo || '—'}</TableCell>
                     <TableCell className="max-w-[200px] truncate">{c.descricao || '—'}</TableCell>
                     <TableCell>
-                      <Badge variant={c.ativo !== false ? 'default' : 'secondary'}>
-                        {c.ativo !== false ? 'Ativo' : 'Inativo'}
-                      </Badge>
+                      <StatusBadge status={c.ativo !== false ? 'ativo' : 'inativo'} />
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
