@@ -453,7 +453,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<TabsList className="flex-wrap">' src/pages/PlanoCargosSalariosPage.tsx` retorna 0 linhas (hoje 1). Em 375 as 5 abas ficam em uma linha, dentro da faixa cinza, nenhuma cruza o texto do conteúdo e 'Mercado' é alcançada deslizando a faixa. A página não rola na horizontal. Em 1366 as 5 abas aparecem inteiras, como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
@@ -625,7 +625,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg 'sm:space-x-2' src` sem resultado (hoje 4 linhas). `rg -c 'mt-2 sm:mt-0' src/components/ui/alert-dialog.tsx` sem resultado (hoje 1). `rg -c 'sm:gap-0' src/components/ferias/FeriasRelatorioDialog.tsx` sem resultado (hoje 1). Em /cargos, janela Novo Cargo: 8px entre Salvar e Cancelar em 375 e em 1366x768. Numa confirmação de exclusão e na janela do kit de onboarding, também 8px nas duas larguras. O teste KitOnboardingDialog passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 2 — Fundação
 
@@ -837,7 +837,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--space-(section|element|compact)' src/index.css = nenhuma (hoje 3). rg -c -- '--space-page: 1rem' src/index.css = 1 (hoje nenhuma). Em /colaboradores, o main computa padding lateral de 16px em 375 e de 24px em 768, 1366 e 1920. Em /avaliacao a 375 a página não ganha rolagem lateral. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 3 — Fontes e proporções globais
 
@@ -911,7 +911,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-\[13px\]' src/components/layout/AppSidebar.tsx = 0 (hoje 1). Em 1366x768, os itens do menu computam 14px, e a quantidade de nomes cortados (scrollWidth maior que clientWidth) não passa da de hoje; medir antes e depois com todos os grupos abertos. Em 375, a gaveta do menu mostra os mesmos itens sem rolagem lateral. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E063 — Padronizar eixos e legendas dos gráficos em 12 px com uma única constante
 
@@ -1941,7 +1941,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -l 'aria-invalid:border-destructive-vivid' src/components/ui | wc -l` = 4 (hoje 0). npm run typecheck, npm run verificar:layout e npm run verificar:tipografia passam. A 1366x768, em /recrutamento, abrir Nova Vaga e clicar em Continuar com tudo vazio: título, departamento, tipo de contratação e senioridade ficam com borda vermelha nos temas claro e escuro, e a borda some quando o erro do campo sai. A 375 o mesmo, sem mudar a altura do campo.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E121 — Criar TableEmpty e trocar os 37 textos "Nenhum…" soltos das tabelas de telas
 
@@ -2209,7 +2209,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c 'focus-visible:ring-(primary|destructive)-foreground' src/components/ui/button.tsx = 5 (hoje 0). npm run verificar:layout e npm run verificar:tipografia passam. O teste PontoAcoesCabecalho continua verde. Em 1366x768 e 375, nos dois temas, Tab até o botão primário de /colaboradores, /folha e de uma janela mostra um anel escuro de 2 px por dentro da borda, com contraste de pelo menos 3:1 e sem corte. O mesmo vale para o botão vermelho de uma confirmação de exclusão, com anel claro.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E051
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 9 — Responsivo, textos e formatos
 
