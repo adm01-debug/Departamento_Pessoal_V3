@@ -467,7 +467,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '<TabsTrigger value="[a-z-]+" className="gap-2">' src/pages/PontoPage.tsx` não retorna nada (hoje 8). Na aba Gestão da Equipe: em 1366, com o menu aberto, as 8 abas aparecem inteiras e a barra termina dentro da largura dos cards acima, sem rolagem. Em 375 a página não rola na horizontal e as 8 abas são alcançadas deslizando a barra. Em 1920 nada fica cortado.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E023 — Mostrar o domingo inteiro no calendário semanal de Turnos em 1366
 
