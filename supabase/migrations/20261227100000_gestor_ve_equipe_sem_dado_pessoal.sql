@@ -240,14 +240,6 @@ REVOKE ALL ON public.colaboradores_publicos FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.colaboradores_publicos TO authenticated, service_role;
 
 -- 3. PONTO DA EQUIPE -----------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.gestor_do_colaborador(_colaborador_id uuid)
-RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
-  SELECT EXISTS (SELECT 1 FROM public.colaboradores c
-                  WHERE c.id = _colaborador_id AND public.pode_gerir_pessoas(c.empresa_id));
-$fn$;
-REVOKE ALL ON FUNCTION public.gestor_do_colaborador(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.gestor_do_colaborador(uuid) TO authenticated, service_role;
-
 -- As visoes do ponto usam so nome, setor, foto, situacao e empresa: passam a ler o diretorio.
 DO $visoes$
 DECLARE
@@ -281,8 +273,8 @@ BEGIN
     -- audit-migration-style: allow-silent-drop policy criada por esta propria migration, para reaplicar
     EXECUTE format('DROP POLICY IF EXISTS equipe_do_gestor ON public.%I', v_tabela);
     EXECUTE format('CREATE POLICY equipe_do_gestor ON public.%I FOR ALL TO authenticated
-                      USING (public.gestor_do_colaborador(colaborador_id))
-                      WITH CHECK (public.gestor_do_colaborador(colaborador_id))', v_tabela);
+                      USING (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)))
+                      WITH CHECK (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)))', v_tabela);
   END LOOP;
 END
 $equipe$;
@@ -291,20 +283,20 @@ $equipe$;
 -- audit-migration-style: allow-silent-drop recriadas logo abaixo com a mesma regra
 DROP POLICY IF EXISTS ajustes_ponto_restrito_select ON public.ajustes_ponto;
 CREATE POLICY ajustes_ponto_restrito_select ON public.ajustes_ponto AS RESTRICTIVE FOR SELECT TO authenticated
-  USING (public.gestor_do_colaborador(colaborador_id) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id));
+  USING (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id));
 -- audit-migration-style: allow-silent-drop recriada logo abaixo com a mesma regra
 DROP POLICY IF EXISTS ajustes_ponto_restrito_insert ON public.ajustes_ponto;
 CREATE POLICY ajustes_ponto_restrito_insert ON public.ajustes_ponto AS RESTRICTIVE FOR INSERT TO authenticated
-  WITH CHECK (public.gestor_do_colaborador(colaborador_id) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id));
+  WITH CHECK (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public.is_admin(auth.uid()) OR public.sou_o_colaborador(colaborador_id));
 -- audit-migration-style: allow-silent-drop recriada logo abaixo com a mesma regra
 DROP POLICY IF EXISTS ajustes_ponto_restrito_update ON public.ajustes_ponto;
 CREATE POLICY ajustes_ponto_restrito_update ON public.ajustes_ponto AS RESTRICTIVE FOR UPDATE TO authenticated
-  USING (public.gestor_do_colaborador(colaborador_id) OR public.is_admin(auth.uid()))
-  WITH CHECK (public.gestor_do_colaborador(colaborador_id) OR public.is_admin(auth.uid()));
+  USING (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public.is_admin(auth.uid()))
+  WITH CHECK (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public.is_admin(auth.uid()));
 -- audit-migration-style: allow-silent-drop recriada logo abaixo com a mesma regra
 DROP POLICY IF EXISTS ajustes_ponto_restrito_delete ON public.ajustes_ponto;
 CREATE POLICY ajustes_ponto_restrito_delete ON public.ajustes_ponto AS RESTRICTIVE FOR DELETE TO authenticated
-  USING (public.gestor_do_colaborador(colaborador_id) OR public.is_admin(auth.uid()));
+  USING (colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public.is_admin(auth.uid()));
 
 -- A programacao de ferias consultava auth.users, que o usuario logado nao le: a leitura falhava.
 -- audit-migration-style: allow-silent-drop recriada logo abaixo com a mesma regra

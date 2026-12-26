@@ -67,7 +67,9 @@ export const turnoService = {
 
     let q = supabase
       .from('escalas_trabalho')
-      .select('*, colaborador:colaboradores_publicos(nome_completo), turno:turnos(nome, horario_inicio, horario_fim, cor)')
+      .select(
+        '*, colaborador:colaboradores_publicos(nome_completo), turno:turnos(nome, horario_inicio, horario_fim, cor)'
+      )
       .order('data');
     q = q.eq('empresa_id', empresaId);
     if (data) q = q.eq('data', data);
