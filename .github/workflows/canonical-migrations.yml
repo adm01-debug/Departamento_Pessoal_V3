@@ -696,7 +696,8 @@ jobs:
           20261220180000_fix_ferias_evento_sem_coluna_tipo.sql \
           20261221110000_secdef_rpc_prova_autorizacao.sql \
           20261222153000_rls_audit_delete_triggers_tenants.sql \
-          20261224200000_promo_eventos_kit_0201.sql
+          20261224200000_promo_eventos_kit_0201.sql \
+          20261226210000_pausa_rotinas_de_expurgo.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
