@@ -176,6 +176,8 @@ WITH niveis(tabela, leitura, inclusao, alteracao, exclusao) AS (
     ('ferias_reconciliacao_logs', 'rh', 'aberto', 'rh', 'rh'),
     ('pii_access_logs', 'rh', 'aberto', 'rh', 'rh'),
     ('pcs_pesquisa_salarial', 'rh', 'rh', 'rh', 'rh'),
+    ('cargo_faixas_salariais', 'rh', 'rh', 'rh', 'rh'),
+    ('medidas_disciplinares_anexos', 'rh', 'rh', 'rh', 'rh'),
     ('provisoes_competencia_tributaria', 'rh', 'rh', 'rh', 'rh'),
     ('recrutamento_anotacoes', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
     ('recrutamento_entrevistas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
