@@ -4,6 +4,7 @@ import { ptBR } from 'date-fns/locale';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client.base';
 import { PageTitle } from '@/components/PageTitle';
+import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -123,16 +124,12 @@ export default function AdminSecurityPage() {
   const criticalCount = alerts.filter((a) => !a.resolved && a.severity === 'critical').length;
 
   return (
-    <div className="container mx-auto space-y-6 p-6">
-      <PageTitle
-        title="Central de Segurança"
-        description="Alertas de anomalias detectadas automaticamente pelo sistema"
-      />
-      <div className="flex items-center gap-2">
-        <ShieldAlert className="h-6 w-6 text-primary" aria-hidden />
-        <h1 className="text-2xl font-bold">Central de Segurança</h1>
-      </div>
-
+    <PageLayout
+      title="Central de Segurança"
+      description="Alertas de anomalias detectadas automaticamente pelo sistema"
+      icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
+      backTo={false}
+    >
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
@@ -208,6 +205,6 @@ export default function AdminSecurityPage() {
           ))}
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 }
