@@ -97,7 +97,7 @@ export function FGTSDigitalDashboard({
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-success to-primary" />
-      <CardHeader className="flex flex-row items-center justify-between py-4 gap-3 flex-wrap">
+      <CardHeader className="flex flex-row items-center justify-between py-3 gap-3 flex-wrap">
         <CardTitle className="text-heading font-display flex items-center gap-2">
           <Landmark className="h-5 w-5 text-success" />
           FGTS Digital
@@ -127,7 +127,7 @@ export function FGTSDigitalDashboard({
           </Button>
         </div>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Status Guia GFD</p>
@@ -149,7 +149,7 @@ export function FGTSDigitalDashboard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="grid gap-3 md:grid-cols-2">
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/10 border border-border gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/10 text-primary">
