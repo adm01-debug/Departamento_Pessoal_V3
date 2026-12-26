@@ -30,6 +30,7 @@ SELECT CASE WHEN count(*) = 2 THEN 'ok' ELSE 'FALHOU: cargos ou anexos de contes
    AND policyname IN ('cargos_salario_so_rh', 'contestacao_anexos_rh_ou_autor');
 SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE 'FALHOU: programacao de ferias depende de auth.users' END
   FROM pg_policies WHERE schemaname = 'public' AND tablename = 'ferias_programacao' AND qual LIKE '%users%';
-SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE 'FALHOU: gestor com folha na matriz' END
+SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE 'FALHOU: gestor com folha, admissao ou desligamento na matriz' END
   FROM public.permissions WHERE role = 'gestor' AND allowed
-   AND (resource, action) IN (('folha', 'read'), ('colaboradores', 'update'));
+   AND (resource, action) IN (('folha', 'read'), ('colaboradores', 'update'), ('admissoes', 'read'),
+                              ('admissoes', 'update'), ('desligamentos', 'read'));

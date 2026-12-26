@@ -105,7 +105,7 @@ export const avaliacaoService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     let q = supabase
       .from('metas_okrs')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .order('created_at', { ascending: false });
     q = q.eq('empresa_id', empresaId);
     if (colaboradorId) q = q.eq('colaborador_id', colaboradorId);
@@ -129,7 +129,7 @@ export const avaliacaoService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     let q = supabase
       .from('pdi_plano_desenvolvimento')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .order('created_at', { ascending: false });
     q = q.eq('empresa_id', empresaId);
     if (colaboradorId) q = q.eq('colaborador_id', colaboradorId);

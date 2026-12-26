@@ -61,7 +61,7 @@ export const episEntregasService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     let q = supabase
       .from('epis_entregas')
-      .select('*, epi:epis(nome, ca, validade_ca), colaborador:colaboradores(nome_completo)')
+      .select('*, epi:epis(nome, ca, validade_ca), colaborador:colaboradores_publicos(nome_completo)')
       .order('data_entrega', { ascending: false });
     q = q.eq('empresa_id', empresaId);
     const { data, error } = await q;
@@ -73,7 +73,7 @@ export const episEntregasService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await supabase
       .from('epis_entregas')
-      .select('*, epi:epis(nome, ca, validade_ca), colaborador:colaboradores(nome_completo)')
+      .select('*, epi:epis(nome, ca, validade_ca), colaborador:colaboradores_publicos(nome_completo)')
       .eq('colaborador_id', colaboradorId)
       .eq('empresa_id', empresaId)
       .order('data_entrega', { ascending: false });

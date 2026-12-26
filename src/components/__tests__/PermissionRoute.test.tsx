@@ -28,15 +28,18 @@ vi.mock('@/hooks/usePermissions', () => ({ usePermissions: () => estadoPerm }));
 // aqui o foco e a decisao de PERMISSAO, entao o portao e substituido.
 vi.mock('@/components/MfaGate', async (original) => {
   const real = (await original()) as Record<string, unknown>;
-  return { ...real, MfaGate: ({ children }: { children: React.ReactNode }) => <>{children}</> };
+  return {
+    ...real,
+    MfaGate: ({ children }: { children: React.ReactNode }) => <div data-testid="portao-mfa">{children}</div>,
+  };
 });
 
 import { PermissionRoute } from '../PermissionRoute';
 
-function montar() {
+function montar(exigirMfa?: boolean) {
   return render(
     <MemoryRouter>
-      <PermissionRoute permission="auditoria.read">
+      <PermissionRoute permission="auditoria.read" exigirMfa={exigirMfa}>
         <div>conteudo protegido</div>
       </PermissionRoute>
     </MemoryRouter>
@@ -61,6 +64,25 @@ describe('PermissionRoute', () => {
     estadoPerm.pode = (r, a) => r === 'auditoria' && a === 'read';
     montar();
     expect(screen.getByText('conteudo protegido')).toBeInTheDocument();
+  });
+
+  it('por padrao passa pelo portao de MFA', () => {
+    estadoPerm.pode = () => true;
+    montar();
+    expect(screen.getByTestId('portao-mfa')).toBeInTheDocument();
+  });
+
+  it('exigirMfa={false} dispensa o portao, mas nao a permissao', () => {
+    estadoPerm.pode = () => true;
+    const { unmount } = montar(false);
+    expect(screen.getByText('conteudo protegido')).toBeInTheDocument();
+    expect(screen.queryByTestId('portao-mfa')).not.toBeInTheDocument();
+    unmount();
+
+    estadoPerm.pode = () => false;
+    montar(false);
+    expect(screen.getByText('Acesso Restrito')).toBeInTheDocument();
+    expect(screen.queryByText('conteudo protegido')).not.toBeInTheDocument();
   });
 
   it('admin entra mesmo sem linha na matriz', () => {

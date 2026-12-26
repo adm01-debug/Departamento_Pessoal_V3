@@ -179,6 +179,8 @@ export const RPC_ALLOWLIST = new Set<string>([
   // comissao_pode_ajustar() por dentro.
   "comissao_por_colaborador", "comissao_regras_listar",
   "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
+  // Conferencia de cadastro (20261227090000): so o RH da empresa, checado por dentro.
+  "colaborador_conferencia_resolver",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",

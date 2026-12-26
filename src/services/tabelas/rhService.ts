@@ -47,7 +47,7 @@ export const feriasSolicitacoesService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await supabase
       .from('ferias_solicitacoes')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .eq('empresa_id', empresaId)
       .order('created_at', { ascending: false });
     if (error) throw error;
@@ -162,7 +162,7 @@ export const onboardingService = {
   listarColaboradores: async (empresaId?: string): Promise<OnboardingColaboradorRow[]> => {
     let q = supabase
       .from('onboarding_colaborador')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .order('created_at', { ascending: false });
     if (empresaId) q = q.eq('empresa_id', empresaId);
     const { data, error } = await q;
@@ -223,7 +223,7 @@ export const treinamentoParticipantesService = {
   listar: async (treinamentoId?: string): Promise<TreinamentoParticipanteRow[]> => {
     let q = supabase
       .from('treinamento_participantes')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .order('created_at', { ascending: false });
     if (treinamentoId) q = q.eq('treinamento_id', treinamentoId);
     const { data, error } = await q;

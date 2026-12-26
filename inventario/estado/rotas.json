@@ -1459,8 +1459,7 @@
     {
       "grupo": "Documentos & Compliance",
       "rotulo": "Auditoria",
-      "caminho": "/auditoria",
-      "so_admin": true
+      "caminho": "/auditoria"
     },
     {
       "grupo": "Documentos & Compliance",
@@ -1684,7 +1683,7 @@
           "rotulo": "Agendamento de Exames"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1705,6 +1704,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -1760,6 +1763,7 @@
       "tabelas": [
         "empresas",
         "exames_agendamentos",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -1853,7 +1857,7 @@
           "rotulo": "Clínicas Parceiras"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1874,6 +1878,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -1930,6 +1938,7 @@
         "clinicas_partners_horarios",
         "clinicas_partners_servicos",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -1947,7 +1956,7 @@
           "rotulo": "Diagnóstico Migração"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1968,6 +1977,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -2026,6 +2039,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -2147,7 +2161,7 @@
           "rotulo": "Papéis de Acesso"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2180,6 +2194,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -2236,6 +2254,7 @@
         "dp_mcp_config_safe",
         "dp_user_roles",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -2253,7 +2272,7 @@
           "rotulo": "Manutenção e Observabilidade"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAcessoBancarioAuditoria",
@@ -2294,6 +2313,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -2353,6 +2376,7 @@
         "dp_security_advisors",
         "dp_slow_queries",
         "empresas",
+        "permissions",
         "v_audit_events_unified",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -2579,7 +2603,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 201,
+      "arquivos_lidos": 202,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2628,6 +2652,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -2849,6 +2877,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -2926,7 +2955,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useAfastamentos",
@@ -2963,6 +2992,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "useProrrogacoesAfastamento",
@@ -3028,6 +3061,7 @@
         "config_afastamentos",
         "documentos_afastamento",
         "empresas",
+        "permissions",
         "prorrogacoes_afastamento",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -3046,7 +3080,7 @@
           "rotulo": "Ambientes e DR"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3083,6 +3117,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -3141,6 +3179,7 @@
         "dp_backup_runbook",
         "dp_environments",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -3460,7 +3499,7 @@
           "rotulo": "Assistente IA"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3481,6 +3520,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -3534,6 +3577,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -3551,7 +3595,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3576,6 +3620,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -3639,6 +3687,7 @@
       "tabelas": [
         "empresas",
         "notificacoes",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -3673,7 +3722,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 239,
+      "arquivos_lidos": 240,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3706,6 +3755,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -3906,6 +3959,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -3963,7 +4017,7 @@
           "rotulo": "Backup e Exportação"
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3988,6 +4042,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -4042,6 +4100,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -4059,7 +4118,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 197,
+      "arquivos_lidos": 198,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4104,6 +4163,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -4304,6 +4367,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -4357,7 +4421,7 @@
         "/beneficios/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4386,6 +4450,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -4441,6 +4509,7 @@
       "tabelas": [
         "beneficios_colaborador",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -4458,7 +4527,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 114,
+      "arquivos_lidos": 115,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4479,6 +4548,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -4651,6 +4724,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -4715,7 +4789,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 41,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4740,6 +4814,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -4801,6 +4879,7 @@
         "empresas",
         "historico_rescisoes",
         "notificacoes",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -4818,7 +4897,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4847,6 +4926,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -5051,6 +5134,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -5108,7 +5192,7 @@
           "rotulo": "Canal Ética"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5137,6 +5221,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -5337,6 +5425,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -5439,7 +5528,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5468,6 +5557,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -5668,6 +5761,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -6402,7 +6496,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6447,6 +6541,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -6648,6 +6746,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -6705,7 +6804,7 @@
           "rotulo": "Comissões"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6730,6 +6829,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -6795,6 +6898,7 @@
         "comissao_percentual_historico",
         "empresas",
         "parametros_sistema",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -6812,7 +6916,7 @@
           "rotulo": "Comunicação"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6841,6 +6945,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -7041,6 +7149,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -7098,7 +7207,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 194,
+      "arquivos_lidos": 195,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7131,6 +7240,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -7361,6 +7474,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -7421,7 +7535,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 103,
+      "arquivos_lidos": 104,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7442,6 +7556,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -7592,6 +7710,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -7806,7 +7925,7 @@
           "rotulo": "Controle Acesso"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7835,6 +7954,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -8035,6 +8158,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -8092,7 +8216,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8125,6 +8249,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -8328,6 +8456,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -8385,7 +8514,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 75,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8442,6 +8571,10 @@
         {
           "nome": "usePendencias",
           "arquivo": "src/hooks/usePendencias.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePontoMelhorado",
@@ -8530,6 +8663,7 @@
         "notificacoes",
         "pendencias",
         "periodos_aquisitivos",
+        "permissions",
         "personnel_budget",
         "solicitacoes_ajuste_ponto",
         "times",
@@ -8791,7 +8925,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8824,6 +8958,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -9026,6 +9164,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -9098,7 +9237,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 65,
+      "arquivos_lidos": 66,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9135,6 +9274,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -9198,6 +9341,7 @@
         "empresas",
         "homologacoes_rescisao",
         "notificacoes",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "verbas_rescisorias",
         "versao_banco"
@@ -9216,7 +9360,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9245,6 +9389,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -9445,6 +9593,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -9502,7 +9651,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 106,
+      "arquivos_lidos": 107,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9523,6 +9672,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -9683,6 +9836,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -9722,7 +9876,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 116,
+      "arquivos_lidos": 117,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9751,6 +9905,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -9905,6 +10063,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -9987,7 +10146,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAtualizarEpi",
@@ -10020,6 +10179,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -10220,6 +10383,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -10277,7 +10441,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10306,6 +10470,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -10507,6 +10675,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -10564,7 +10733,7 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 49,
+      "arquivos_lidos": 50,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10593,6 +10762,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -10664,6 +10837,7 @@
         "esocial_eventos",
         "esocial_transmissao_logs",
         "folha_itens",
+        "permissions",
         "sst_incidentes",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -10682,7 +10856,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10715,6 +10889,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -10916,6 +11094,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -10973,7 +11152,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11002,6 +11181,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -11202,6 +11385,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -11259,7 +11443,7 @@
           "rotulo": "Feriados"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11284,6 +11468,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -11338,6 +11526,7 @@
       "tabelas": [
         "empresas",
         "feriados",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -11355,7 +11544,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 145,
+      "arquivos_lidos": 146,
       "hooks": [
         {
           "nome": "useAlertasCriticosFerias",
@@ -11436,6 +11625,10 @@
         {
           "nome": "usePeriodosAquisitivos",
           "arquivo": "src/hooks/usePeriodosAquisitivos.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -11606,6 +11799,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -11715,7 +11909,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 101,
+      "arquivos_lidos": 102,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11736,6 +11930,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -11886,6 +12084,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -11929,7 +12128,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11950,6 +12149,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -12008,6 +12211,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_folha_compliance"
@@ -12021,7 +12225,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 222,
+      "arquivos_lidos": 223,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12066,6 +12270,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -12286,6 +12494,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -12347,7 +12556,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 75,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12392,6 +12601,10 @@
         {
           "nome": "usePDFExport",
           "arquivo": "src/hooks/usePDFExport.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -12469,6 +12682,7 @@
         "holerites",
         "lancamentos_folha",
         "pensoes",
+        "permissions",
         "pix_itens",
         "pix_lotes",
         "registros_ponto",
@@ -12493,7 +12707,7 @@
           "rotulo": "Gerador Docs"
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12518,6 +12732,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -12576,6 +12794,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -12593,7 +12812,7 @@
           "rotulo": "Governança de Dados"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuditConfig",
@@ -12626,6 +12845,10 @@
         {
           "nome": "usePapeisGovernanca",
           "arquivo": "src/hooks/useDataCatalog.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -12682,6 +12905,7 @@
         "dp_data_catalog",
         "dp_user_roles",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -12699,7 +12923,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12728,6 +12952,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -12936,6 +13164,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -12993,7 +13222,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13030,6 +13259,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -13085,6 +13318,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "solicitacoes_hora_extra",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -13103,7 +13337,7 @@
           "rotulo": "Importação"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13132,6 +13366,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -13191,6 +13429,7 @@
       "tabelas": [
         "colaboradores",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -13208,7 +13447,7 @@
           "rotulo": "Indicadores de Pessoal"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13233,6 +13472,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -13287,6 +13530,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -13304,7 +13548,7 @@
           "rotulo": "Integrações"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13337,6 +13581,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -13405,6 +13653,7 @@
         "cnab_configuracoes",
         "cnab_remessas",
         "empresas",
+        "permissions",
         "ponto_rep_dispositivos",
         "ponto_rep_funcionarios",
         "ponto_rep_justificativas",
@@ -13431,7 +13680,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 46,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13460,6 +13709,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -13549,6 +13802,7 @@
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
         "periodos_ponto",
+        "permissions",
         "registros_ponto",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -13567,7 +13821,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13604,6 +13858,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -13808,6 +14066,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -13941,7 +14200,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13970,6 +14229,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -14171,6 +14434,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -14228,7 +14492,7 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14257,6 +14521,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -14313,6 +14581,7 @@
         "colaboradores_publicos",
         "empresas",
         "medidas_disciplinares",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -14330,7 +14599,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 190,
+      "arquivos_lidos": 191,
       "hooks": [
         {
           "nome": "useAtualizarMedidaDisciplinar",
@@ -14383,6 +14652,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -14585,6 +14858,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -14642,7 +14916,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14671,6 +14945,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -14873,6 +15151,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -14985,7 +15264,7 @@
         "/notificacoes"
       ],
       "menu": [],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15010,6 +15289,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -15067,6 +15350,7 @@
         "historico_alertas",
         "notificacoes",
         "periodos_aquisitivos",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -15084,7 +15368,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15113,6 +15397,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -15317,6 +15605,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -15376,7 +15665,7 @@
           "rotulo": "Onboarding"
         }
       ],
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 41,
       "hooks": [
         {
           "nome": "useAtualizarKit",
@@ -15425,6 +15714,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -15481,6 +15774,7 @@
         "colaboradores",
         "empresas",
         "onboarding_kits",
+        "permissions",
         "profiles",
         "tarefas_onboarding",
         "v_colaboradores_pii_projetada",
@@ -15500,7 +15794,7 @@
           "rotulo": "Organograma"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15525,6 +15819,10 @@
         {
           "nome": "useOrganograma",
           "arquivo": "src/hooks/useOrganograma.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -15579,6 +15877,7 @@
       "tabelas": [
         "departamentos",
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -15596,7 +15895,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15617,6 +15916,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -15674,6 +15977,7 @@
         "empresas",
         "ferias",
         "folhas_pagamento",
+        "permissions",
         "provisoes_mensais",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -15692,7 +15996,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15721,6 +16025,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -15926,6 +16234,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -15978,7 +16287,7 @@
         "/perfil"
       ],
       "menu": [],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15999,6 +16308,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -16059,6 +16372,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "profiles",
         "push_subscriptions",
         "v_colaboradores_pii_projetada",
@@ -16078,7 +16392,7 @@
           "rotulo": "Pesquisas Clima"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16111,6 +16425,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -16311,6 +16629,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -16368,7 +16687,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16413,6 +16732,10 @@
         {
           "nome": "usePcsPlanos",
           "arquivo": "src/hooks/usePcs.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -16476,6 +16799,7 @@
         "pcs_grades",
         "pcs_pesquisa_salarial",
         "pcs_planos",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -16493,7 +16817,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16522,6 +16846,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -16737,6 +17065,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -16861,7 +17190,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 243,
+      "arquivos_lidos": 244,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16910,6 +17239,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePodeGerirPonto",
@@ -17145,6 +17478,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -17206,7 +17540,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 114,
+      "arquivos_lidos": 115,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17231,6 +17565,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePreferenciasNotificacao",
@@ -17390,6 +17728,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -17437,7 +17776,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 205,
+      "arquivos_lidos": 206,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17474,6 +17813,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -17674,6 +18017,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -17736,7 +18080,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17769,6 +18113,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -17969,6 +18317,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -18027,7 +18376,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 103,
+      "arquivos_lidos": 104,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18048,6 +18397,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -18198,6 +18551,7 @@
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -18242,7 +18596,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 216,
+      "arquivos_lidos": 217,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18283,6 +18637,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -18489,6 +18847,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -18565,7 +18924,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18594,6 +18953,10 @@
         {
           "nome": "usePDFExport",
           "arquivo": "src/hooks/usePDFExport.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -18662,6 +19025,7 @@
         "folhas_pagamento",
         "log_envio_relatorios",
         "notificacoes",
+        "permissions",
         "relatorios_agendados",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -18680,7 +19044,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18709,6 +19073,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -18909,6 +19277,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -18962,7 +19331,7 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18987,6 +19356,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -19046,6 +19419,7 @@
         "empresas",
         "geo_blocked_attempts",
         "login_attempts",
+        "permissions",
         "rate_limit_logs",
         "security_alerts",
         "user_sessions",
@@ -19067,7 +19441,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19096,6 +19470,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePiiMask",
@@ -19311,6 +19689,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -19390,7 +19769,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19419,6 +19798,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -19619,6 +20002,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -19681,7 +20065,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19714,6 +20098,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -19787,6 +20175,7 @@
         "epis",
         "epis_entregas",
         "locais_trabalho",
+        "permissions",
         "sst_incidentes",
         "sst_ltcat_laudos",
         "sst_ordens_servico",
@@ -19809,7 +20198,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19838,6 +20227,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -20038,6 +20431,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -20095,7 +20489,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 231,
+      "arquivos_lidos": 232,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20128,6 +20522,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -20332,6 +20730,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -20698,7 +21097,7 @@
           "rotulo": "Usuários"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20723,6 +21122,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -20777,6 +21180,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -20794,7 +21198,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20823,6 +21227,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -21023,6 +21431,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -21118,7 +21527,7 @@
           "rotulo": "Vínculos Promo"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21139,6 +21548,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -21192,6 +21605,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "promo_brindes",
         "times",
         "times_brindes",
@@ -21212,7 +21626,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21245,6 +21659,10 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -21445,6 +21863,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -23174,8 +23593,92 @@
     "usePermissions": {
       "arquivo": "src/hooks/usePermissions.ts",
       "telas": [
+        "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminClinicasPartnersPage.tsx",
+        "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
+        "src/pages/AdmissoesPage.tsx",
+        "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
+        "src/pages/AssistenteIAPage.tsx",
+        "src/pages/AuditoriaPage.tsx",
+        "src/pages/AvaliacaoPage.tsx",
+        "src/pages/BackupPage.tsx",
+        "src/pages/BancoHorasPage.tsx",
+        "src/pages/BeneficioFormPage.tsx",
+        "src/pages/BeneficiosPage.tsx",
+        "src/pages/CalculadoraRescisaoPage.tsx",
+        "src/pages/CanalContabilidadePage.tsx",
+        "src/pages/CanalEticaPage.tsx",
+        "src/pages/CentrosCustoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
-        "src/pages/TurnosPage.tsx"
+        "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
+        "src/pages/ComunicacaoInternaPage.tsx",
+        "src/pages/ConfiguracoesPage.tsx",
+        "src/pages/ContabilidadePage.tsx",
+        "src/pages/ControleAcessoPage.tsx",
+        "src/pages/ConveniosPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DescontosPage.tsx",
+        "src/pages/DesligamentosPage.tsx",
+        "src/pages/DespesasPage.tsx",
+        "src/pages/DocumentosPage.tsx",
+        "src/pages/EPIsPage.tsx",
+        "src/pages/ESocialPage.tsx",
+        "src/pages/EmpresaFormPage.tsx",
+        "src/pages/EscalasPage.tsx",
+        "src/pages/ExamesPage.tsx",
+        "src/pages/FaltasPage.tsx",
+        "src/pages/FeriadosPage.tsx",
+        "src/pages/FeriasPage.tsx",
+        "src/pages/FinanceiroBancarioPage.tsx",
+        "src/pages/FolhaCompliancePage.tsx",
+        "src/pages/FolhaPagamentoPage.tsx",
+        "src/pages/FolhaPage.tsx",
+        "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
+        "src/pages/HoleritesPage.tsx",
+        "src/pages/HorasExtrasPage.tsx",
+        "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
+        "src/pages/IntegracoesPage.tsx",
+        "src/pages/JornadasPage.tsx",
+        "src/pages/LGPDPage.tsx",
+        "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
+        "src/pages/MedidasDisciplinaresPage.tsx",
+        "src/pages/MovimentacoesPage.tsx",
+        "src/pages/NotificacoesPage.tsx",
+        "src/pages/ObrigacoesFiscaisPage.tsx",
+        "src/pages/OnboardingPage.tsx",
+        "src/pages/OrganogramaPage.tsx",
+        "src/pages/PassivoTrabalhistaPage.tsx",
+        "src/pages/PensoesPage.tsx",
+        "src/pages/PerfilPage.tsx",
+        "src/pages/PesquisasClimaPage.tsx",
+        "src/pages/PlanoCargosSalariosPage.tsx",
+        "src/pages/PlanosSaudePage.tsx",
+        "src/pages/PontoPage.tsx",
+        "src/pages/PortalPage.tsx",
+        "src/pages/PremiacoesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx",
+        "src/pages/ProvisoesPage.tsx",
+        "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RelatoriosPage.tsx",
+        "src/pages/RubricasPage.tsx",
+        "src/pages/SSTPage.tsx",
+        "src/pages/SegurancaPage.tsx",
+        "src/pages/SegurosVidaPage.tsx",
+        "src/pages/SindicatosPage.tsx",
+        "src/pages/TimesPage.tsx",
+        "src/pages/TreinamentosPage.tsx",
+        "src/pages/TurnosPage.tsx",
+        "src/pages/UsuariosPage.tsx",
+        "src/pages/ValesPage.tsx",
+        "src/pages/VinculosPromoPage.tsx",
+        "src/pages/WorkflowsPage.tsx"
       ]
     },
     "usePiiMask": {

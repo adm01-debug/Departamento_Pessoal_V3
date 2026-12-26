@@ -8,7 +8,7 @@ export const ajustesPontoService = {
     const { data, error } = await (
       supabase
         .from('ajustes_ponto')
-        .select('*, colaborador:colaboradores!inner(nome_completo, empresa_id)') as unknown as QueryBuilderType
+        .select('*, colaborador:colaboradores_publicos!inner(nome_completo, empresa_id)') as unknown as QueryBuilderType
     )
       .eq('colaborador.empresa_id', empresaId)
       .order('created_at', { ascending: false });

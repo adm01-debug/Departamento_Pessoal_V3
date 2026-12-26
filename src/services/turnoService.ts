@@ -67,7 +67,9 @@ export const turnoService = {
 
     let q = supabase
       .from('escalas_trabalho')
-      .select('*, colaborador:colaboradores(nome_completo), turno:turnos(nome, horario_inicio, horario_fim, cor)')
+      .select(
+        '*, colaborador:colaboradores_publicos(nome_completo), turno:turnos(nome, horario_inicio, horario_fim, cor)'
+      )
       .order('data');
     q = q.eq('empresa_id', empresaId);
     if (data) q = q.eq('data', data);
@@ -143,7 +145,7 @@ export const turnoService = {
     const { data, error } = await supabase
       .from('escalas_trabalho')
       .select(
-        'id, data, status, colaborador_id, turno_id, colaborador:colaboradores(nome_completo, departamento), turno:turnos(nome, horario_inicio, horario_fim, cor)'
+        'id, data, status, colaborador_id, turno_id, colaborador:colaboradores_publicos(nome_completo, departamento), turno:turnos(nome, horario_inicio, horario_fim, cor)'
       )
       .eq('empresa_id', empresaId)
       .gte('data', inicio)

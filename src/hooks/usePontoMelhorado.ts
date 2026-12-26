@@ -43,7 +43,7 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
       if (!empresaId) return [];
       let query = supabase
         .from('solicitacoes_ajuste_ponto')
-        .select('*, colaborador:colaboradores(nome_completo)')
+        .select('*, colaborador:colaboradores_publicos(nome_completo)')
         .eq('empresa_id', empresaId!)
         .order('created_at', { ascending: false });
 

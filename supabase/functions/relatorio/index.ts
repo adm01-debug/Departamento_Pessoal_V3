@@ -2,7 +2,7 @@
 // - CSRF fail-closed + JWT via getUser()
 // - Zod strict com discriminated union por tipo de relatório (rejeita campos extras)
 // - Tenant scope obrigatório em toda ação: empresaId validado via
-//   user_belongs_to_empresa / is_admin
+//   requireRh (RH ou administrador)
 // - Filtros de data/paginação com caps rígidos (max 10.000 linhas, janela max 366 dias)
 // - Auditoria BLOQUEANTE não-repudiável: hash SHA-256 (empresaId + tipo + filtros
 //   canonicalizados + userId + timestamp) persistido antes do retorno.
@@ -20,6 +20,7 @@ import {
 } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { escapeCsvField } from '../_shared/escape.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -161,16 +162,9 @@ serve(async (req: Request): Promise<Response> => {
     if (errorResponse) return errorResponse;
     const filtros = body as ReqBody;
 
-    // 5) Tenant scope obrigatório
-    const { data: belongs } = await admin.rpc('user_belongs_to_empresa', {
-      _user_id: userId, _empresa_id: filtros.empresaId,
-    });
-    if (belongs !== true) {
-      const { data: isAdmin } = await admin.rpc('is_admin', { _user_id: userId });
-      if (isAdmin !== true) {
-        return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
-      }
-    }
+    // 5) Somente RH/admin da empresa.
+    const authz = await requireRh(admin as unknown as AdminClient, userId, filtros.empresaId, req);
+    if (authz.denied) return authz.denied;
 
     // 6) Validação de janela temporal (quando aplicável)
     if ('dataInicio' in filtros && 'dataFim' in filtros) {
