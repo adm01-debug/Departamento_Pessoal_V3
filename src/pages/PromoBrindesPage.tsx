@@ -129,7 +129,7 @@ export default function PromoBrindesPage() {
     <>
       <PageTitle title="Promo Brindes" description="Gestão de itens promocionais e brindes" />
       <PageLayout title="Promo Brindes" description="Gerencie o inventário de brindes e itens promocionais">
-        <div className="grid gap-6">
+        <div className="space-y-6">
           <div className="flex flex-col md:flex-row justify-between gap-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -241,7 +241,7 @@ export default function PromoBrindesPage() {
                     <TableRow key={item.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                          <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                             <Package className="h-5 w-5" />
                           </div>
                           <div>
