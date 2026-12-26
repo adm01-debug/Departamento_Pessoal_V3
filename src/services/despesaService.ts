@@ -29,7 +29,7 @@ export const despesaService = {
     const to = opts.to ?? 499;
     let q = supabase
       .from('despesas')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .eq('empresa_id', empresaId)
       .order('data_despesa', { ascending: false })
       .range(from, to);

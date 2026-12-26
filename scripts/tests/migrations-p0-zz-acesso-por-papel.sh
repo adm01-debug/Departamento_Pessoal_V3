@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Prova, em PostgreSQL descartavel, a trava por papel da migration
-# 20261225200000: antes dela um usuario comum lia, alterava e apagava dado de
-# colega bastando estar na empresa; depois, cada nivel (rh, pessoas, proprio,
-# proprio_pendente, aberto) libera so quem deve.
+# 20261225200000: cada nivel (rh, proprio_rh, pessoas, proprio, proprio_pendente,
+# aberto) libera so quem deve.
 #
 # A lista de tabelas sai da propria migration, com a mesma policy "basta ser da
 # empresa" que existe em producao, para o sidecar rodar sobre todas.
@@ -102,8 +101,8 @@ apagar() { como "$1" "WITH d AS (DELETE FROM public.$2 RETURNING 1) SELECT count
 alterar() { como "$1" "WITH d AS (UPDATE public.$2 SET status='aprovado' RETURNING 1) SELECT count(*) FROM d"; }
 incluir() { como "$1" "WITH d AS (INSERT INTO public.$2 (empresa_id, colaborador_id, status) VALUES ('$EMPRESA', $3, '$4') RETURNING 1) SELECT count(*) FROM d"; }
 
-confere 'bug: comum lia certificado digital' 2 "$(ler "$COMUM" certificados_digitais)"
-confere 'bug: comum apagava pensoes de todos' 2 "$(apagar "$COMUM" pensoes)"
+confere 'antes: a policy confere so a empresa (leitura)' 2 "$(ler "$COMUM" certificados_digitais)"
+confere 'antes: a policy confere so a empresa (exclusao)' 2 "$(apagar "$COMUM" pensoes)"
 
 docker cp "$BASE.sql" "$NAME":/tmp/m.sql
 docker cp "$BASE.verify.sql" "$NAME":/tmp/v.sql
@@ -117,11 +116,19 @@ confere 'rh: gestor nao le certificado' 0 "$(ler "$GESTOR" certificados_digitais
 confere 'rh: RH le certificado' 2 "$(ler "$RH" certificados_digitais)"
 confere 'rh: admin apaga CNAB' 2 "$(apagar "$ADMIN" cnab_configuracoes)"
 confere 'rh: RH de outra empresa continua sem ver' 0 "$(ler "$RH_OUTRA" certificados_digitais)"
-confere 'rescisao: gestor le' 2 "$(ler "$GESTOR" verbas_rescisorias)"
+confere 'rescisao: gestor nao le' 0 "$(ler "$GESTOR" verbas_rescisorias)"
 confere 'rescisao: gestor nao altera' 0 "$(alterar "$GESTOR" verbas_rescisorias)"
-confere 'pessoas: comum nao le candidatos' 0 "$(ler "$COMUM" candidatos)"
-confere 'pessoas: gestor altera candidatos' 2 "$(alterar "$GESTOR" candidatos)"
-confere 'proprio: comum le so a propria pensao' 1 "$(ler "$COMUM" pensoes)"
+confere 'rh: gestor nao le candidatos' 0 "$(ler "$GESTOR" candidatos)"
+confere 'pessoas: comum nao le vagas' 0 "$(ler "$COMUM" vagas)"
+confere 'pessoas: gestor altera vagas' 2 "$(alterar "$GESTOR" vagas)"
+confere 'proprio_rh: gestor nao le atestado nem ferias' '0 0' "$(ler "$GESTOR" faltas) $(ler "$GESTOR" ferias)"
+confere 'proprio_rh: gestor nao le historico de cargo e salario' 0 "$(ler "$GESTOR" historico_cargo)"
+confere 'proprio_rh: RH le' 2 "$(ler "$RH" faltas)"
+confere 'proprio_rh: comum le so o proprio' 1 "$(ler "$COMUM" faltas)"
+confere 'proprio_rh: comum envia o proprio documento' 1 "$(incluir "$COMUM" documentos "'$EU'" pendente)"
+confere 'proprio_rh: comum nao envia documento de colega' NEGADO "$(incluir "$COMUM" documentos "'$COLEGA'" pendente)"
+confere 'proprio_rh_ou_geral: beneficio sem pessoa e de todos' 1 "$(incluir "$RH" beneficios NULL ativo)"
+confere 'proprio_rh: comum le so a propria pensao' 1 "$(ler "$COMUM" pensoes)"
 confere 'proprio: comum nao altera nem a propria' 0 "$(alterar "$COMUM" pensoes)"
 confere 'proprio: comum nao apaga' 0 "$(apagar "$COMUM" pensoes)"
 confere 'proprio: comum nao inclui' NEGADO "$(incluir "$COMUM" pensoes "'$EU'" pendente)"

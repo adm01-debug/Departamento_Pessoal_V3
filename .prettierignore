@@ -18,3 +18,4 @@ package-lock.json
 
 # archives: snapshots historicos, nao reformatar
 docs/_archive/**
+scripts/automation.config.json

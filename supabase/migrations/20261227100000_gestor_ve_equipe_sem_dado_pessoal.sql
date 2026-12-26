@@ -381,4 +381,5 @@ GRANT SELECT ON public.cargos_publicos TO authenticated, service_role;
 UPDATE public.permissions
    SET allowed = false
  WHERE role = 'gestor' AND allowed
-   AND (resource, action) IN (('folha', 'read'), ('colaboradores', 'update'));
+   AND (resource, action) IN (('folha', 'read'), ('colaboradores', 'update'), ('admissoes', 'read'),
+                              ('admissoes', 'update'), ('desligamentos', 'read'));
