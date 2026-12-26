@@ -40,6 +40,9 @@
   "supabase/functions/_shared/clientIp.ts",
   "supabase/functions/_shared/contract.test.ts",
   "supabase/functions/_shared/contract.ts",
+  "supabase/functions/_shared/contratos/arnes.ts",
+  "supabase/functions/_shared/contratos/contratos.test.ts",
+  "supabase/functions/_shared/contratos/registro.ts",
   "supabase/functions/_shared/csrf.ts",
   "supabase/functions/_shared/db-write.test.ts",
   "supabase/functions/_shared/db-write.ts",
@@ -132,7 +135,7 @@
    "nome": "OCR",
    "entrada": "supabase/functions/OCR/index.ts",
    "arquivos": 2,
-   "linhas": 347,
+   "linhas": 345,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -288,7 +291,7 @@
    "nome": "admissao-publica",
    "entrada": "supabase/functions/admissao-publica/index.ts",
    "arquivos": 2,
-   "linhas": 303,
+   "linhas": 310,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -330,7 +333,7 @@
    "nome": "alertas-dp",
    "entrada": "supabase/functions/alertas-dp/index.ts",
    "arquivos": 2,
-   "linhas": 538,
+   "linhas": 531,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -360,6 +363,7 @@
    ],
    "usa_shared": [
     "authz.ts",
+    "common.ts",
     "contract.ts",
     "csrf.ts",
     "escape.ts",
@@ -381,7 +385,7 @@
    "nome": "alertas-preditivos",
    "entrada": "supabase/functions/alertas-preditivos/index.ts",
    "arquivos": 1,
-   "linhas": 435,
+   "linhas": 431,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -428,7 +432,7 @@
    "nome": "assinaturaDigital",
    "entrada": "supabase/functions/assinaturaDigital/index.ts",
    "arquivos": 1,
-   "linhas": 165,
+   "linhas": 163,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -468,7 +472,7 @@
    "nome": "assistente-ia",
    "entrada": "supabase/functions/assistente-ia/index.ts",
    "arquivos": 2,
-   "linhas": 196,
+   "linhas": 187,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -502,7 +506,7 @@
    "nome": "auditoria",
    "entrada": "supabase/functions/auditoria/index.ts",
    "arquivos": 1,
-   "linhas": 199,
+   "linhas": 197,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -542,7 +546,7 @@
    "nome": "auth-gov-br",
    "entrada": "supabase/functions/auth-gov-br/index.ts",
    "arquivos": 3,
-   "linhas": 573,
+   "linhas": 571,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -590,7 +594,7 @@
    "nome": "auth-login",
    "entrada": "supabase/functions/auth-login/index.ts",
    "arquivos": 2,
-   "linhas": 239,
+   "linhas": 237,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -733,7 +737,7 @@
    "nome": "calcular-13-salario",
    "entrada": "supabase/functions/calcular-13-salario/index.ts",
    "arquivos": 4,
-   "linhas": 395,
+   "linhas": 393,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -881,7 +885,7 @@
    "nome": "calcular-provisoes",
    "entrada": "supabase/functions/calcular-provisoes/index.ts",
    "arquivos": 2,
-   "linhas": 399,
+   "linhas": 397,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -924,7 +928,7 @@
    "nome": "calcular-rescisao",
    "entrada": "supabase/functions/calcular-rescisao/index.ts",
    "arquivos": 3,
-   "linhas": 531,
+   "linhas": 529,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1148,7 +1152,7 @@
    "nome": "criptografia",
    "entrada": "supabase/functions/criptografia/index.ts",
    "arquivos": 1,
-   "linhas": 188,
+   "linhas": 194,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1223,7 +1227,7 @@
    "nome": "disparo-webhooks",
    "entrada": "supabase/functions/disparo-webhooks/index.ts",
    "arquivos": 2,
-   "linhas": 274,
+   "linhas": 273,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1245,6 +1249,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "assinatura.ts",
+    "common.ts",
     "contract.ts",
     "outboundDelivery.ts",
     "safe-fetch.ts"
@@ -1386,7 +1391,7 @@
    "nome": "enviar-esocial",
    "entrada": "supabase/functions/enviar-esocial/index.ts",
    "arquivos": 6,
-   "linhas": 594,
+   "linhas": 595,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1431,7 +1436,7 @@
    "nome": "enviar-relatorio",
    "entrada": "supabase/functions/enviar-relatorio/index.ts",
    "arquivos": 6,
-   "linhas": 787,
+   "linhas": 783,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1588,7 +1593,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1729,
+   "linhas": 1725,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1715,7 +1720,7 @@
    "nome": "folha-metrics",
    "entrada": "supabase/functions/folha-metrics/index.ts",
    "arquivos": 2,
-   "linhas": 231,
+   "linhas": 234,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -1740,6 +1745,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "common.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -1755,7 +1761,7 @@
    "nome": "gerar-aej",
    "entrada": "supabase/functions/gerar-aej/index.ts",
    "arquivos": 1,
-   "linhas": 325,
+   "linhas": 315,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1799,7 +1805,7 @@
    "nome": "gerar-afd",
    "entrada": "supabase/functions/gerar-afd/index.ts",
    "arquivos": 1,
-   "linhas": 293,
+   "linhas": 283,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1885,7 +1891,7 @@
    "nome": "gerar-guias",
    "entrada": "supabase/functions/gerar-guias/index.ts",
    "arquivos": 5,
-   "linhas": 627,
+   "linhas": 625,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1971,7 +1977,7 @@
    "nome": "gerar-ltcat-os",
    "entrada": "supabase/functions/gerar-ltcat-os/index.ts",
    "arquivos": 1,
-   "linhas": 333,
+   "linhas": 331,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2010,7 +2016,7 @@
    "nome": "gerar-medida-disciplinar-pdf",
    "entrada": "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
    "arquivos": 1,
-   "linhas": 242,
+   "linhas": 240,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2050,7 +2056,7 @@
    "nome": "gerar-pgr",
    "entrada": "supabase/functions/gerar-pgr/index.ts",
    "arquivos": 1,
-   "linhas": 279,
+   "linhas": 286,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2073,6 +2079,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "common.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -2205,7 +2212,7 @@
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
    "arquivos": 3,
-   "linhas": 209,
+   "linhas": 207,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2332,7 +2339,7 @@
    "nome": "metabase-embed",
    "entrada": "supabase/functions/metabase-embed/index.ts",
    "arquivos": 3,
-   "linhas": 196,
+   "linhas": 193,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2356,6 +2363,7 @@
     "mb.exemplo.com"
    ],
    "usa_shared": [
+    "common.ts",
     "contract.ts",
     "rateLimit.ts"
    ],
@@ -2369,7 +2377,7 @@
    "nome": "metricas",
    "entrada": "supabase/functions/metricas/index.ts",
    "arquivos": 2,
-   "linhas": 380,
+   "linhas": 366,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2532,7 +2540,7 @@
    "nome": "parse-afdt",
    "entrada": "supabase/functions/parse-afdt/index.ts",
    "arquivos": 2,
-   "linhas": 253,
+   "linhas": 256,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2552,6 +2560,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "common.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts"
@@ -2611,7 +2620,7 @@
    "nome": "process-document-ocr",
    "entrada": "supabase/functions/process-document-ocr/index.ts",
    "arquivos": 1,
-   "linhas": 84,
+   "linhas": 82,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2698,7 +2707,7 @@
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
    "arquivos": 6,
-   "linhas": 1265,
+   "linhas": 1264,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2727,6 +2736,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "common.ts",
     "contract.ts",
     "csrf.ts",
     "db-write.ts",
@@ -2750,7 +2760,7 @@
    "nome": "processar-ponto-offline",
    "entrada": "supabase/functions/processar-ponto-offline/index.ts",
    "arquivos": 4,
-   "linhas": 630,
+   "linhas": 635,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2941,7 +2951,7 @@
    "nome": "tabelas-dominio",
    "entrada": "supabase/functions/tabelas-dominio/index.ts",
    "arquivos": 2,
-   "linhas": 256,
+   "linhas": 238,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3016,7 +3026,7 @@
    "nome": "training-image-generate",
    "entrada": "supabase/functions/training-image-generate/index.ts",
    "arquivos": 1,
-   "linhas": 292,
+   "linhas": 271,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3064,7 +3074,7 @@
    "nome": "upload-certificado",
    "entrada": "supabase/functions/upload-certificado/index.ts",
    "arquivos": 4,
-   "linhas": 327,
+   "linhas": 328,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3105,7 +3115,7 @@
    "nome": "validar-biometria",
    "entrada": "supabase/functions/validar-biometria/index.ts",
    "arquivos": 2,
-   "linhas": 217,
+   "linhas": 207,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3142,8 +3152,8 @@
   {
    "nome": "webhook",
    "entrada": "supabase/functions/webhook/index.ts",
-   "arquivos": 4,
-   "linhas": 573,
+   "arquivos": 5,
+   "linhas": 612,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3155,7 +3165,8 @@
    "rpcs": [],
    "env": [
     "WEBHOOK_REQUIRE_TIMESTAMP",
-    "WEBHOOK_SECRET"
+    "WEBHOOK_SECRET",
+    "WEBHOOK_V1_SUNSET"
    ],
    "buckets": [],
    "chama_edges": [],
@@ -3284,7 +3295,7 @@
    "nome": "zapp-sync-identidades",
    "entrada": "supabase/functions/zapp-sync-identidades/index.ts",
    "arquivos": 2,
-   "linhas": 345,
+   "linhas": 351,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3308,6 +3319,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "common.ts",
     "contract.ts",
     "safe-fetch.ts",
     "sanitize.ts"

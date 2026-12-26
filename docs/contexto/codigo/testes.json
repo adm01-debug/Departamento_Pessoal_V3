@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1215,
+ "total": 1220,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1165
+  "unit": 1170
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 987
+   "arquivos": 991
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 160
+   "arquivos": 161
   },
   {
    "padrao": "e2e/",
@@ -111,7 +111,7 @@
   {
    "arquivo": "e2e/authenticated/esocial.spec.ts",
    "tipo": "e2e",
-   "linhas": 102,
+   "linhas": 98,
    "testa": [],
    "casos": 8
   },
@@ -779,6 +779,19 @@
    "casos": 2
   },
   {
+   "arquivo": "src/calculators/__tests__/exercicio-2027.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/calculators/beneficios.ts",
+    "src/calculators/impostos.ts",
+    "src/calculators/tabelas.ts",
+    "src/schemas/colaborador.ts",
+    "src/utils/rescisaoCalc.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/calculators/__tests__/faixasDoBanco.test.ts",
    "tipo": "unit",
    "linhas": 89,
@@ -853,6 +866,15 @@
     "supabase/functions/_shared/irrf.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/calculators/__tests__/passivoTrabalhista.test.ts",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/calculators/passivoTrabalhista.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/calculators/__tests__/rescisao-paridade-117.test.ts",
@@ -2599,7 +2621,7 @@
   {
    "arquivo": "src/components/__tests__/FeriasInsights.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 60,
    "testa": [
     "src/components/ferias/FeriasInsights.tsx"
    ],
@@ -6135,12 +6157,13 @@
   {
    "arquivo": "src/contexts/__tests__/AuthContext.test.tsx",
    "tipo": "unit",
-   "linhas": 307,
+   "linhas": 330,
    "testa": [
     "src/contexts/AuthContext.tsx",
-    "src/lib/queryClient.ts"
+    "src/lib/queryClient.ts",
+    "src/services/pontoOfflineService.ts"
    ],
-   "casos": 17
+   "casos": 18
   },
   {
    "arquivo": "src/contexts/__tests__/EmpresaContext.test.tsx",
@@ -6353,7 +6376,7 @@
   {
    "arquivo": "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 82,
    "testa": [
     "src/hooks/useCalculoFeriasPreview.ts"
    ],
@@ -7123,11 +7146,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSecurityMonitor.test.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 137,
    "testa": [
     "src/hooks/useSecurityMonitor.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useServerValidation.test.ts",
@@ -7141,7 +7164,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSessionTimeout.test.ts",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 118,
    "testa": [
     "src/hooks/useSessionTimeout.ts"
    ],
@@ -7534,11 +7557,12 @@
   {
    "arquivo": "src/lib/__tests__/sessaoLocal.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 113,
    "testa": [
-    "src/lib/sessaoLocal.ts"
+    "src/lib/sessaoLocal.ts",
+    "src/services/pontoOfflineService.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/supabaseResult.test.ts",
@@ -7876,6 +7900,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/__tests__/ContabilidadePage.test.tsx",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/pages/ContabilidadePage.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/__tests__/ConveniosPage.test.tsx",
    "tipo": "unit",
    "linhas": 169,
@@ -8104,7 +8137,7 @@
   {
    "arquivo": "src/pages/__tests__/PassivoTrabalhistaComposicao.test.tsx",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 153,
    "testa": [
     "src/pages/PassivoTrabalhistaPage.tsx"
    ],
@@ -8365,7 +8398,7 @@
   {
    "arquivo": "src/schemas/__tests__/piso-idade-140.test.ts",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 103,
    "testa": [
     "src/calculators/tabelas.ts",
     "src/schemas/colaborador.ts"
@@ -8842,12 +8875,12 @@
   {
    "arquivo": "src/services/__tests__/desligamentoService.test.ts",
    "tipo": "unit",
-   "linhas": 163,
+   "linhas": 171,
    "testa": [
     "src/integrations/supabase/database.types.ts",
     "src/services/desligamentoService.ts"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "src/services/__tests__/despesaService.test.ts",
@@ -8862,7 +8895,7 @@
   {
    "arquivo": "src/services/__tests__/documentoService.test.ts",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 125,
    "testa": [
     "src/services/documentoService.ts"
    ],
@@ -9023,7 +9056,7 @@
   {
    "arquivo": "src/services/__tests__/folhaService.test.ts",
    "tipo": "unit",
-   "linhas": 135,
+   "linhas": 140,
    "testa": [
     "src/services/folhaService.ts"
    ],
@@ -9808,7 +9841,7 @@
   {
    "arquivo": "src/utils/__tests__/calculoFerias.test.ts",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 148,
    "testa": [
     "src/utils/calculoFerias.ts"
    ],
@@ -9857,6 +9890,20 @@
     "src/utils/cursorPagination.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/utils/__tests__/dataLocal.fuso.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/components/avaliacao/desempenhoComum.ts",
+    "src/components/obrigacoes/FgtsDigitalTable.tsx",
+    "src/components/obrigacoes/GuiasTable.tsx",
+    "src/lib/regrasTrabalhistas.ts",
+    "src/utils/avisoFeriasPDF.ts",
+    "src/utils/dateLocal.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/utils/__tests__/dateLocal.test.ts",
@@ -9935,7 +9982,7 @@
   {
    "arquivo": "src/utils/__tests__/folhaCalc.test.ts",
    "tipo": "unit",
-   "linhas": 302,
+   "linhas": 285,
    "testa": [
     "src/utils/folhaCalc.ts"
    ],
@@ -10044,7 +10091,7 @@
   {
    "arquivo": "src/utils/__tests__/rescisaoCalc.test.ts",
    "tipo": "unit",
-   "linhas": 934,
+   "linhas": 938,
    "testa": [
     "src/calculators/impostos.ts",
     "src/utils/rescisaoCalc.ts"
@@ -10136,7 +10183,7 @@
   {
    "arquivo": "src/utils/folha/__tests__/validadorFolha.test.ts",
    "tipo": "unit",
-   "linhas": 237,
+   "linhas": 238,
    "testa": [
     "src/utils/folha/validadorFolha.ts"
    ],
@@ -10288,6 +10335,17 @@
     "supabase/functions/_shared/contract.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos/contratos.test.ts",
+   "tipo": "unit",
+   "linhas": 242,
+   "testa": [
+    "supabase/functions/_shared/contratos/arnes.ts",
+    "supabase/functions/_shared/contratos/registro.ts",
+    "supabase/functions/webhook/versionamento.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/db-write.test.ts",
@@ -11320,12 +11378,13 @@
   "scripts/validate-canonical-db-url.mjs": 1,
   "src/calculators/adicionalNoturno.ts": 1,
   "src/calculators/auditHelper.ts": 1,
-  "src/calculators/beneficios.ts": 7,
+  "src/calculators/beneficios.ts": 8,
   "src/calculators/folhaCompleta.ts": 1,
-  "src/calculators/impostos.ts": 7,
+  "src/calculators/impostos.ts": 8,
   "src/calculators/index.ts": 1,
+  "src/calculators/passivoTrabalhista.ts": 1,
   "src/calculators/rescisao.ts": 3,
-  "src/calculators/tabelas.ts": 3,
+  "src/calculators/tabelas.ts": 4,
   "src/calculators/trabalhista-base.ts": 4,
   "src/calculators/trabalhistas.ts": 1,
   "src/components/AdminRoute.tsx": 1,
@@ -11404,6 +11463,7 @@
   "src/components/avaliacao/barraProgressoAnim.ts": 1,
   "src/components/avaliacao/chipFiltroComum.ts": 2,
   "src/components/avaliacao/criacaoFeedback.ts": 1,
+  "src/components/avaliacao/desempenhoComum.ts": 1,
   "src/components/avaliacao/desempenhoDemoStore.ts": 2,
   "src/components/avaliacao/edicaoFeedback.ts": 1,
   "src/components/avaliacao/escritaOperacional.ts": 3,
@@ -11655,9 +11715,9 @@
   "src/components/notifications/NotificationList.tsx": 2,
   "src/components/obrigacoes/DarfTab.tsx": 1,
   "src/components/obrigacoes/DeclaracoesTable.tsx": 1,
-  "src/components/obrigacoes/FgtsDigitalTable.tsx": 1,
+  "src/components/obrigacoes/FgtsDigitalTable.tsx": 2,
   "src/components/obrigacoes/GerarDctfWebDialog.tsx": 1,
-  "src/components/obrigacoes/GuiasTable.tsx": 2,
+  "src/components/obrigacoes/GuiasTable.tsx": 3,
   "src/components/obrigacoes/ObrigacoesKPIs.tsx": 1,
   "src/components/obrigacoes/simulacaoResumo.ts": 1,
   "src/components/onboarding/GuidedTour.tsx": 1,
@@ -12028,6 +12088,7 @@
   "src/lib/papeisDevOverride.ts": 1,
   "src/lib/queryClient.ts": 3,
   "src/lib/reciboAssinaturaPdf.ts": 1,
+  "src/lib/regrasTrabalhistas.ts": 1,
   "src/lib/retry.ts": 2,
   "src/lib/sessaoLocal.ts": 1,
   "src/lib/supabaseResult.ts": 1,
@@ -12061,6 +12122,7 @@
   "src/pages/ColaboradorFormPage.tsx": 1,
   "src/pages/ColaboradoresPage.tsx": 1,
   "src/pages/ComunicacaoInternaPage.tsx": 1,
+  "src/pages/ContabilidadePage.tsx": 1,
   "src/pages/ContratosGeradosPage.tsx": 1,
   "src/pages/ControleAcessoPage.tsx": 1,
   "src/pages/ConveniosPage.tsx": 1,
@@ -12106,7 +12168,7 @@
   "src/pages/verificarCiencia.ts": 1,
   "src/providers/QueryProvider.tsx": 2,
   "src/schemas/admissao.ts": 2,
-  "src/schemas/colaborador.ts": 2,
+  "src/schemas/colaborador.ts": 3,
   "src/schemas/colaboradorDetalhes.ts": 1,
   "src/schemas/common.ts": 2,
   "src/schemas/esocial/helpers.ts": 1,
@@ -12195,7 +12257,7 @@
   "src/services/pontoAbertoService.ts": 1,
   "src/services/pontoAuditService.ts": 1,
   "src/services/pontoMonitorService.ts": 1,
-  "src/services/pontoOfflineService.ts": 8,
+  "src/services/pontoOfflineService.ts": 10,
   "src/services/pontoService.ts": 1,
   "src/services/pontosService.ts": 1,
   "src/services/premiacoesService.ts": 5,
@@ -12235,13 +12297,13 @@
   "src/types/timelineEvent.ts": 1,
   "src/utils/afastamentoPDF.ts": 1,
   "src/utils/auditLogger.ts": 2,
-  "src/utils/avisoFeriasPDF.ts": 1,
+  "src/utils/avisoFeriasPDF.ts": 2,
   "src/utils/calculoFerias.ts": 2,
   "src/utils/cofreLocal.ts": 1,
   "src/utils/comunicadoFeriasColetivasPDF.ts": 1,
   "src/utils/csv.ts": 1,
   "src/utils/cursorPagination.ts": 1,
-  "src/utils/dateLocal.ts": 12,
+  "src/utils/dateLocal.ts": 13,
   "src/utils/desligamentoExcel.ts": 1,
   "src/utils/esocialEventosSST.ts": 3,
   "src/utils/esocialXmlGenerator.ts": 1,
@@ -12268,7 +12330,7 @@
   "src/utils/pontoGeofencing.ts": 3,
   "src/utils/postgrestSearch.ts": 1,
   "src/utils/regrasSolicitacaoFerias.ts": 1,
-  "src/utils/rescisaoCalc.ts": 4,
+  "src/utils/rescisaoCalc.ts": 5,
   "src/utils/rescisaoPDF.ts": 1,
   "src/utils/rescisaoVerbas.ts": 1,
   "src/utils/safeError.ts": 1,
@@ -12288,6 +12350,8 @@
   "supabase/functions/_shared/circuitBreaker.ts": 2,
   "supabase/functions/_shared/clientIp.ts": 1,
   "supabase/functions/_shared/contract.ts": 2,
+  "supabase/functions/_shared/contratos/arnes.ts": 1,
+  "supabase/functions/_shared/contratos/registro.ts": 1,
   "supabase/functions/_shared/csrf.ts": 1,
   "supabase/functions/_shared/db-write.ts": 3,
   "supabase/functions/_shared/documentos.ts": 1,
@@ -12393,6 +12457,7 @@
   "supabase/functions/upload-certificado/certRow.ts": 1,
   "supabase/functions/upload-certificado/duplicata.ts": 1,
   "supabase/functions/validar-biometria/decisaoBiometria.ts": 1,
+  "supabase/functions/webhook/versionamento.ts": 1,
   "supabase/functions/zapp-sync-identidades/payload.ts": 1
  },
  "sem_teste": {
@@ -12419,7 +12484,6 @@
    "src/pages/CentrosCustoPage.tsx",
    "src/pages/ColaboradorDetalhesPage.tsx",
    "src/pages/ConfiguracoesPage.tsx",
-   "src/pages/ContabilidadePage.tsx",
    "src/pages/ContratacaoPage.tsx",
    "src/pages/ContratoTemplatesPage.tsx",
    "src/pages/DescontosPage.tsx",

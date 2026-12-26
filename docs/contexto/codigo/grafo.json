@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1876,
- "arestas": 8491,
+ "nos": 1880,
+ "arestas": 8558,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -49,6 +49,10 @@
    "importado_por": 156
   },
   {
+   "arquivo": "src/utils/dateLocal.ts",
+   "importado_por": 148
+  },
+  {
    "arquivo": "src/components/ui/spinner.tsx",
    "importado_por": 146
   },
@@ -63,10 +67,6 @@
   {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 118
-  },
-  {
-   "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 99
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
@@ -250,7 +250,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 70,
+   "depende_de": 71,
    "importado_por": 1
   },
   {

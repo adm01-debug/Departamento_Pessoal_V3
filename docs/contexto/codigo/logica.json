@@ -1070,7 +1070,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 15,
    "usado_por_modulos": [
     "hooks",
     "pages",
@@ -1175,12 +1175,14 @@
     "idadeNaAdmissao"
    ],
    "export_default": null,
-   "linhas": 31,
+   "linhas": 34,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [],
+   "externos": [
+    "date-fns"
+   ],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
@@ -1189,7 +1191,7 @@
     "schemas",
     "schemas/esocial"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1224,11 +1226,14 @@
    "exports": [
     "IDLE_ACTIVITY_KEY",
     "SESSION_FP_KEY",
+    "comPrazo",
+    "enviarOuGuardarBatidas",
+    "limparArmazenamentoExcetoBatidas",
     "limparSessaoLocal",
     "limparSessaoLocalComSync"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 100,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1237,8 +1242,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
+    "contexts",
     "hooks",
     "integrations/supabase"
    ],
@@ -1586,7 +1592,7 @@
     "colaboradorSchema"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 104,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1602,7 +1608,7 @@
     "schemas",
     "services"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1660,7 +1666,7 @@
     "webhookSchema"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 116,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3373,7 +3379,7 @@
     "contratacaoService"
    ],
    "export_default": null,
-   "linhas": 338,
+   "linhas": 339,
    "tabelas": [
     "admissao_tokens",
     "admissoes",
@@ -3593,7 +3599,7 @@
     "documentoService"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 47,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3959,7 +3965,7 @@
     "validateExportData"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 259,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4247,7 +4253,7 @@
     "folhaService"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 51,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5032,7 +5038,7 @@
     "separarExpirados"
    ],
    "export_default": null,
-   "linhas": 613,
+   "linhas": 647,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -5053,7 +5059,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -6585,7 +6591,7 @@
     "gerarAvisoFeriasPDF"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 226,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6602,7 +6608,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6616,7 +6622,7 @@
     "toFeriasCalcView"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 74,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6670,7 +6676,7 @@
     "gerarComunicadoSindicato"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 252,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6747,6 +6753,7 @@
    "exports": [
     "addDaysLocal",
     "currentCompetenciaLocal",
+    "dataLocal",
     "datetimeLocalToISO",
     "formatCompetenciaLocal",
     "formatDateLocalISO",
@@ -6754,7 +6761,7 @@
     "todayLocalISO"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 104,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6763,10 +6770,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 87,
+   "usado_por": 135,
    "usado_por_modulos": [
+    "calculators",
     "components/admin",
     "components/admissoes",
+    "components/afastamentos",
+    "components/avaliacao",
     "components/banco-horas",
     "components/beneficios",
     "components/colaborador-detalhes",
@@ -6777,12 +6787,16 @@
     "components/desligamentos",
     "components/ferias",
     "components/folha",
+    "components/medidas-disciplinares",
+    "components/obrigacoes",
     "components/pcs",
+    "components/pesquisas",
     "components/ponto",
     "components/recrutamento",
     "components/sst",
     "components/ui",
     "hooks",
+    "lib",
     "mocks",
     "pages",
     "schemas",
@@ -6792,7 +6806,7 @@
     "utils",
     "utils/importacao"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 13,
    "orfao": false
   },
   {
@@ -6910,7 +6924,7 @@
     "gerarPDIPDF"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 79,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6939,7 +6953,7 @@
     "feriasPDF"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 222,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7041,7 +7055,7 @@
     "validadorFolha"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 174,
    "tabelas": [
     "folha_itens",
     "rubricas_folha"
@@ -7070,7 +7084,7 @@
     "folhaCalc"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 272,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7637,6 +7651,7 @@
     "RescisaoResult",
     "SeguroDesempregoInfo",
     "aliquotaEfetiva",
+    "calcularAvos",
     "calcularRescisao",
     "calcularRescisaoCore",
     "fmt",
@@ -7652,7 +7667,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "calculators",
     "components/calculadoraRescisao",
@@ -7661,7 +7676,7 @@
     "services",
     "utils"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -7676,7 +7691,7 @@
     "mapearResultadoDeDesligamento"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 289,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

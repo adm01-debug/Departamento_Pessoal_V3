@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `890bda7f32` · branch `main` · 2026-12-26 00:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a159baca1b` · branch `main` · 2026-12-26 01:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1452,6 +1452,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `bar` | compara, escreve | `src/components/metabase/MetabaseEmbed.tsx` |
 | `type` | `cardinal` | escreve | `src/hooks/useTranslation.ts` |
 | `type` | `cargo` | escreve | `src/hooks/useHistoricoColaborador.ts` |
+| `type` | `cbo` | escreve | `supabase/functions/_shared/contratos/registro.ts` |
 | `type` | `chore` | escreve | `release.config.js` |
 | `type` | `ci` | escreve | `release.config.js` |
 | `type` | `contrato` | escreve | `src/hooks/useHistoricoColaborador.ts`<br>`src/mocks/colaboradoresMock.ts` |
@@ -1478,6 +1479,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `hour` | compara | `supabase/functions/parse-afdt/offsetHorario.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/OCR/index.ts`<br>`supabase/functions/_shared/ocr.ts` |
 | `type` | `info` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/esocial/ESocialPendenciasCard.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
+| `type` | `inss` | escreve | `supabase/functions/_shared/contratos/registro.ts` |
 | `type` | `json_object` | escreve | `supabase/functions/_shared/ocr.ts` |
 | `type` | `line` | compara, escreve | `src/components/metabase/MetabaseEmbed.tsx` |
 | `type` | `literal` | compara | `supabase/functions/processar-agendamentos/scheduleContract.ts` |
@@ -1500,7 +1502,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `server` | escreve | `src/hooks/useServerValidation.ts` |
 | `type` | `spring` | escreve | `src/components/animate-ui/primitives/animate/tabs.tsx`<br>`src/components/animate-ui/primitives/effects/highlight.tsx`<br>`src/components/colaboradores/ColaboradorViewSwitcher.tsx`<br>`src/components/dashboard/WorkforceHealthScore.tsx`<br>`src/components/desligamentos/DesligamentoKPIs.tsx`<br>… +9 |
 | `type` | `start` | compara, escreve | `src/components/workflows/WorkflowDesigner.tsx`<br>`src/components/workflows/ordenarEtapas.ts`<br>`src/pages/WorkflowsPage.tsx` |
-| `type` | `string` | compara | `supabase/functions/tabelas-dominio/index.ts` |
 | `type` | `style` | escreve | `release.config.js` |
 | `type` | `success` | compara, escreve | `src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
 | `type` | `test` | escreve | `release.config.js` |
@@ -1521,12 +1522,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `4x2` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `5x2` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `6x1` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `AFDT` | escreve | `supabase/functions/_shared/contratos/registro.ts` |
 | `tipo` | `Admissional` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `Admissão` | escreve | `src/mocks/colaboradoresMock.ts`<br>`src/services/vinculoService.ts` |
 | `tipo` | `Auditiva` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `Contrato` | compara | `src/components/portal/PortalDocumentosTab.tsx` |
 | `tipo` | `Documento` | escreve | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | `tipo` | `Física` | escreve | `src/mocks/colaboradoresMock.ts` |
+| `tipo` | `GPS` | escreve | `supabase/functions/_shared/contratos/registro.ts` |
 | `tipo` | `LTCAT` | compara | `src/components/sst/SSTProgramasTab.tsx` |
 | `tipo` | `Manual` | escreve | `src/services/backupService.ts` |
 | `tipo` | `Motivo` | escreve | `src/components/desligamentos/trilhaDerivacoes.ts` |
@@ -1545,6 +1548,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `S-2299` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
 | `tipo` | `TODAS` | compara | `supabase/functions/gerar-guias/index.ts` |
 | `tipo` | `VA` | escreve | `src/pages/ValesPage.tsx` |
+| `tipo` | `XYZ` | escreve | `supabase/functions/_shared/contratos/registro.ts` |
 | `tipo` | `aberta` | compara, escreve | `src/components/recrutamento/vagasComum.ts` |
 | `tipo` | `absenteismo` | escreve | `supabase/functions/alertas-preditivos/index.ts` |
 | `tipo` | `acesso` | escreve | `src/pages/LGPDPage.tsx` |
@@ -1622,7 +1626,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `email` | compara, escreve | `supabase/functions/enviar-email-admissao/index.ts`<br>`supabase/functions/notificacao/fila_098_test.ts`<br>`supabase/functions/notificacao/index.ts`<br>`supabase/functions/pix-lote/index.ts`<br>`supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
 | `tipo` | `empresa` | compara, escreve | `src/mocks/desempenhoMock.ts`<br>`src/mocks/layoutMock/dados.ts`<br>`src/services/rescisaoService.ts` |
 | `tipo` | `enps` | compara, escreve | `src/components/pesquisas/pesquisasComum.ts`<br>`src/mocks/pesquisasClimaMock.ts` |
-| `tipo` | `entrada` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/hooks/usePonto.ts`<br>`src/hooks/usePontoOffline.ts`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>… +9 |
+| `tipo` | `entrada` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/hooks/usePonto.ts`<br>`src/hooks/usePontoOffline.ts`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>… +10 |
 | `tipo` | `entrevista` | compara | `src/components/recrutamento/RegistrarEventoHistorico.tsx` |
 | `tipo` | `equipe` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `esocial` | escreve | `src/mocks/gestaoMock/dados.ts` |
@@ -1631,6 +1635,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `exame` | escreve | `src/components/dashboard/useMorningBriefing.ts` |
 | `tipo` | `excessive_overtime` | escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
 | `tipo` | `experiencia` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts`<br>`src/mocks/desempenhoMock.ts` |
+| `tipo` | `externo` | escreve | `supabase/functions/_shared/contratos/registro.ts` |
 | `tipo` | `falecimento` | compara | `src/pages/CalculadoraRescisaoPage.tsx` |
 | `tipo` | `falta` | escreve | `src/components/ponto/PontoOcorrenciasCard.tsx` |
 | `tipo` | `falta_informacao` | escreve | `src/utils/folha/validadorFolha.ts` |
@@ -1648,7 +1653,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `fgts_digital` | escreve | `src/components/folha/FGTSDigitalDashboard.tsx` |
 | `tipo` | `fim_contrato` | compara | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
 | `tipo` | `fixo` | escreve | `src/components/workflows/WorkflowDesigner.tsx` |
-| `tipo` | `folha` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/relatorio/index.ts` |
+| `tipo` | `folha` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/_shared/contratos/registro.ts`<br>`supabase/functions/relatorio/index.ts` |
 | `tipo` | `folha_resumo` | compara | `supabase/functions/enviar-relatorio/index.ts` |
 | `tipo` | `fora_da_janela` | compara, escreve | `supabase/functions/_shared/janelaPontoOffline.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `forgotten_out` | compara, escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
@@ -1683,7 +1688,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `ltcat` | compara, escreve | `src/components/sst/GerarLtcatOsButton.tsx` |
 | `tipo` | `mandato_sindical` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `media` | compara | `src/components/dashboard/analytics/widgets.tsx` |
-| `tipo` | `mensal` | compara, escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +5 |
+| `tipo` | `mensal` | compara, escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +6 |
 | `tipo` | `mensalista` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `meta` | compara, escreve | `src/pages/AvaliacaoPage.tsx` |
 | `tipo` | `moeda` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
@@ -1693,7 +1698,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `ok` | escreve | `supabase/functions/_shared/janelaPontoOffline.ts` |
 | `tipo` | `onboarding` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts` |
 | `tipo` | `oportunidade` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
-| `tipo` | `os` | compara, escreve | `src/components/sst/GerarLtcatOsButton.tsx`<br>`supabase/functions/gerar-ltcat-os/index.ts` |
+| `tipo` | `os` | compara, escreve | `src/components/sst/GerarLtcatOsButton.tsx`<br>`supabase/functions/_shared/contratos/registro.ts`<br>`supabase/functions/gerar-ltcat-os/index.ts` |
 | `tipo` | `outros` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `padrao` | escreve | `src/pages/JornadasPage.tsx` |
 | `tipo` | `par` | escreve | `src/mocks/desempenhoMock.ts` |
@@ -1725,16 +1730,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `remoto` | compara | `src/components/recrutamento/CandidatoTimeline.tsx` |
 | `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/_shared/contratos/registro.ts` |
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
-| `tipo` | `saida_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/utils/pontoEquipe.ts` |
-| `tipo` | `satisfacao` | escreve | `src/mocks/pesquisasClimaMock.ts` |
-| `tipo` | `saude` | escreve | `src/mocks/colaboradoresMock.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/PlanosSaudePage.tsx` |
-| `tipo` | `seguro` | escreve | `src/mocks/colaboradoresMock.ts` |
-| `tipo` | `seguro_vida` | escreve, filtra | `src/mocks/gestaoMock/dados.ts`<br>`src/services/calculoBeneficiosService.ts` |
-| … +314 linhas — lista completa em `context.json` | | | |
+| … +322 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2040,7 +2040,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DocFileKind | pdf \| image \| word \| excel \| archive \| unknown | `src/utils/documentFileType.ts` |
 | SignedFileType | application/pdf \| image/jpeg \| image/png \| image/webp \| image/heic \| application/x-pkcs12 | `src/utils/fileSignature.ts` |
 | PeriodoGeo | hoje \| 7d \| 30d \| personalizado | `src/utils/pontoGeofencing.ts` |
-| … +35 linhas — lista completa em `context.json` | | |
+| … +36 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2147,10 +2147,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { empresaId: uuidPg('ID da empresa deve ser um UUID válido'), }
   ```
-- **webhookSchema** (`src/schemas/common.ts`, z.object):
+- **webhookSchema** (`src/schemas/common.ts`, z.object, encadeia refine):
   ```ts
-  { event_id: z.string().min(1, 'event_id é obrigatório para idempotência').max(128), event: z.string().min(1, 'Evento é obrigatório').max(128), data: z.record(z.string(), z.unknown()), timestamp: z.string().datetime().optional(), version: z.string().optional().default('v1'), }
+  { event_id: z.string().min(1, 'event_id é obrigatório para idempotência').max(128), event: z.string().min(1, 'Evento é obrigatório').max(128), data: z.record(z.string(), z.unknown()), timestamp: z.string().datetime().optional(), version: z.enum(['v1', 'v2']).optional().default('v1'), }
   ```
+  - Regras cruzadas (refine): “timestamp é obrigatório na v2”
 - **healthcheckSchema** (`src/schemas/common.ts`, z.object):
   ```ts
   {}
@@ -2361,10 +2362,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { empresaId: uuidPg('ID da empresa deve ser um UUID válido'), }
   ```
-- **webhookSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object):
+- **webhookSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object, encadeia refine):
   ```ts
-  { event_id: z.string().min(1, 'event_id é obrigatório para idempotência').max(128), event: z.string().min(1, 'Evento é obrigatório').max(128), data: z.record(z.any()), timestamp: z.string().datetime().optional(), version: z.string().optional().default('v1'), }
+  { event_id: z.string().min(1, 'event_id é obrigatório para idempotência').max(128), event: z.string().min(1, 'Evento é obrigatório').max(128), data: z.record(z.any()), timestamp: z.string().datetime().optional(), version: z.enum(['v1', 'v2']).optional().default('v1'), }
   ```
+  - Regras cruzadas (refine): “timestamp é obrigatório na v2”
 - **healthcheckSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object):
   ```ts
   {}
@@ -2406,6 +2408,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **CorpoSchema** (`supabase/functions/admin-usuarios/index.ts`, z.discriminatedUnion):
   ```ts
   'acao', [ z .object({ acao: z.literal('convidar'), email: z.string().email(), empresa_id: z.string().uuid(), role: z.enum(['admin', 'gestor', 'rh', 'supervisor', 'coordenador']).default('gestor'), }) .strict(), z .object({ acao: z.literal('desativar'), user_id: z.string().uuid(), }) .strict(), z.object({ acao: z.literal('listar_bloqueios') }).strict(), z .object({ acao: z.literal('desbloquear'), identifier: z.string().trim().min(3).max(320), identifier_type: z.enum(IDENTIFICADOR_TIPOS).default('email'), }) .strict(), ]
+  ```
+- **FormSchema** (`supabase/functions/admissao-publica/index.ts`, z.object, encadeia refine):
+  ```ts
+  { tipo: z.string().regex(ALLOWED_TIPO, 'Tipo de documento inválido'), file: z .instanceof(File, { message: 'Arquivo ausente' }) .refine((f) => f.size > 0, 'Arquivo ausente') .refine((f) => ALLOWED_EXT.has(extensao(f)), 'Extensão não permitida (pdf, jpg, png, webp)'), ocr: z.string().optional(), doc_type: z.string().optional(), }
+  ```
+  - Regras cruzadas (refine): “Arquivo ausente” · “Extensão não permitida (pdf, jpg, png, webp)” · “Tipo de documento inválido para OCR”
+- **BodySchema** (`supabase/functions/alertas-dp/index.ts`, z.object):
+  ```ts
+  { empresaId: uuidPg("empresaId deve ser um UUID") }
   ```
 - **BodySchema** (`supabase/functions/alertas-preditivos/index.ts`, z.object):
   ```ts
@@ -2510,6 +2521,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { empresa_id: z.string().uuid(), competencia: z.string().regex(/^\d{4}-\d{2}$/, 'Competência AAAA-MM'), total_remuneracao_centavos: z.number().int().nonnegative().max(1_000_000_000_000), total_fgts_centavos: z.number().int().nonnegative().max(1_000_000_000_000), debitos: z.array(debitoSchema).min(1).max(500), }
   ```
+- **BodySchema** (`supabase/functions/disparo-webhooks/index.ts`, z.object):
+  ```ts
+  { empresa_id: uuidPg('empresa_id inválido'), evento: z.string().trim().min(1, 'evento obrigatório'), payload: z.unknown(), event_id: uuidPg('event_id deve ser um UUID').nullish(), }
+  ```
 - **DistribuirBody** (`supabase/functions/distribuir-holerites/index.ts`, z.object):
   ```ts
   { folha_id: z.string().uuid('folha_id deve ser um UUID'), canais: z.array(z.string()).optional(), }
@@ -2554,6 +2569,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { empresa_id: z.string().uuid(), competencia: z.string().regex(/^\d{4}-\d{2}$/), tipo: z.enum(['mensal', 'rescisorio', 'complementar']), valor_total_centavos: z.number().int().positive().max(100_000_000_000), vencimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), }
   ```
+- **QuerySchema** (`supabase/functions/folha-metrics/index.ts`, z.object):
+  ```ts
+  { empresa_id: z.string().trim().pipe(uuidPg('empresa_id inválido')) }
+  ```
 - **BodySchema** (`supabase/functions/gerar-contrato-pdf/index.ts`, z.object):
   ```ts
   { admissao_id: z.string().uuid(), template_id: z.string().uuid().optional(), }
@@ -2577,6 +2596,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **BodySchema** (`supabase/functions/gerar-medida-disciplinar-pdf/index.ts`, z.object):
   ```ts
   { medida_id: z.string().uuid(), }
+  ```
+- **BodySchema** (`supabase/functions/gerar-pgr/index.ts`, z.object):
+  ```ts
+  { empresa_id: uuidPg('empresa_id deve ser um UUID'), responsavel_tecnico: z.string().nullish(), registro_profissional: z.string().nullish(), }
   ```
 - **BodySchema** (`supabase/functions/importacao/index.ts`, z.object):
   ```ts
@@ -2630,9 +2653,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   'acao', [ z.object({ acao: z.literal('estado') }).strict(), z.object({ acao: z.literal('acesso_bancario'), limite: z.number().int().min(1).max(LIMITE_LINHAS).optional() }).strict(), z.object({ acao: z.literal('ninebox_homologacao') }).strict(), z.object({ acao: z.literal('executar_rotina'), rotina: z.enum(ROTINAS) }).strict(), ]
   ```
+- **BodySchema** (`supabase/functions/metabase-embed/index.ts`, z.object):
+  ```ts
+  { empresaId: uuidPg('empresaId deve ser um UUID'), dashboardId: z.coerce.number().int().positive().max(ID_MAXIMO), }
+  ```
 - **BodySchema** (`supabase/functions/pagar-desligamento/index.ts`, z.object):
   ```ts
   { empresaId: z.string().uuid(), desligamentoId: z.string().uuid(), comprovanteUrl: z.string().url().max(2048).nullish(), // O schema é `.strict()`: sem declarar os dois nomes, a chave enviada no // corpo seria recusada com 400 antes de chegar ao helper. O front manda // no corpo quando o preflight não aceita header custom (ver // _shared/idempotency.ts: extractIdempotencyKey). idempotency_key: z.string().optional(), idempotencyKey: z.string().optional(), }
+  ```
+- **BodySchema** (`supabase/functions/parse-afdt/index.ts`, z.object):
+  ```ts
+  { conteudo: z.string().min(1, 'conteudo obrigatório'), nome_arquivo: z.string().nullish(), tipo: z.enum(['AFDT', 'ACJEF', 'AEJ']).nullish(), empresa_id: uuidPg('empresa_id deve ser um UUID'), }
   ```
 - **itemSchema** (`supabase/functions/pix-lote/index.ts`, z.object, encadeia refine):
   ```ts
@@ -2648,11 +2679,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { fileUrl: z.string().url().max(2048).refine(isAllowedFileUrl, { message: 'URL de arquivo não permitida' }), docType: z.enum(OCR_DOC_TYPES).optional().default('generic'), }
   ```
   - Regras cruzadas (refine): “URL de arquivo não permitida”
+- **dataOpcional** (`supabase/functions/processar-ponto/index.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “deve estar no formato AAAA-MM-DD”
+- **BodySchema** (`supabase/functions/processar-ponto/index.ts`, z.object, encadeia refine):
+  ```ts
+  { empresaId: uuidPg('empresaId inválido'), colaboradorId: uuidPg('colaboradorId inválido').nullish(), data: dataOpcional, dataInicio: dataOpcional, dataFim: dataOpcional, cursor: uuidPg('cursor inválido').nullish(), dataRef: dataOpcional, }
+  ```
+  - Regras cruzadas (refine): “Informe colaboradorId (um dia) ou dataInicio e dataFim (lote)”
 - **schemaBatidaOffline** (`supabase/functions/processar-ponto-offline/schemaBatida.ts`, z.object):
   ```ts
   { id: z.string().min(1), empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), timestamp: z.string().min(1).refine((v) => !separarTimestampDataHora(v).erro, { message: 'timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM', }), tipo: z.enum(TIPOS_BATIDA), dispositivoId: z.string().min(1), hash: z.string().optional(), latitude: z.number().finite().optional(), longitude: z.number().finite().optional(), precisao: z.number().finite().optional(), foto_base64: z.string().nullable().optional(), has_photo_in_idb: z.boolean().optional(), criado_em: z.string().optional(), tentativas: z.number().int().nonnegative().optional(), }
   ```
   - Regras cruzadas (refine): “timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM”
+- **schemaLoteOffline** (`supabase/functions/processar-ponto-offline/schemaBatida.ts`, z.object):
+  ```ts
+  { // deno-lint-ignore no-explicit-any registros: z.array(z.any()).min(1, 'Nenhum registro fornecido'), }
+  ```
 - **BodySchema** (`supabase/functions/rateLimit/index.ts`, z.object):
   ```ts
   { key: z.string().min(1).max(128).regex(/^[a-zA-Z0-9:_.-]+$/, 'chave inválida'), // Depreciados: aceitos para não quebrar chamadores antigos, ignorados abaixo. limit: z.number().int().min(1).max(1_000_000).optional(), window_seconds: z.number().int().min(1).max(86_400).optional(), }
@@ -2673,6 +2718,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   'tipo', [ z.object({ tipo: z.literal('folha'), ...CommonFilter, competencia: Competencia, }).strict(), z.object({ tipo: z.literal('ponto'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, colaboradorId: z.string().uuid().optional(), }).strict(), z.object({ tipo: z.literal('ferias'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, }).strict(), z.object({ tipo: z.literal('colaboradores'), ...CommonFilter, status: z.enum(['ativo', 'inativo', 'ferias', 'afastado', 'todos']).default('ativo'), }).strict(), z.object({ tipo: z.literal('auditoria'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, entidade: z.string().regex(/^[a-z_][a-z0-9_]{1,60}$/i).optional(), }).strict(), ]
   ```
+- **ParamsSchema** (`supabase/functions/tabelas-dominio/index.ts`, z.object):
+  ```ts
+  { type: z.string().toLowerCase().pipe(z.enum(SUPPORTED_TYPES)), ano: z.coerce.number().int().min(2000).max(2100).nullish(), }
+  ```
+- **BodySchema** (`supabase/functions/training-image-generate/index.ts`, z.object):
+  ```ts
+  { empresa_id: z.string().trim().refine(isUuid, 'empresa_id deve ser um UUID'), content_type: z.enum(TIPOS_COM_GERACAO), content_id: z.string().trim().refine(isUuid, 'content_id deve ser um UUID'), }
+  ```
+  - Regras cruzadas (refine): “empresa_id deve ser um UUID” · “content_id deve ser um UUID”
 - **BodySchema** (`supabase/functions/upload-certificado/index.ts`, z.object):
   ```ts
   { empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().max(200).optional(), validFrom: z.string().optional(), validTo: z.string().optional(), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }
@@ -2690,6 +2744,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { empresa_id: uuidPg(), telefone: z.string().min(8).max(20).optional(), time_id: uuidPg().optional(), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }
   ```
   - Regras cruzadas (refine): “mensagem ou template_id obrigatório” · “telefone ou time_id obrigatório” · “informe telefone ou time_id, não os dois”
+- **BodySchema** (`supabase/functions/zapp-sync-identidades/index.ts`, z.object):
+  ```ts
+  { empresa_id: uuidPg('empresa_id deve ser um UUID').nullish() }
+  ```
 
 ### F.2 react-hook-form (register/rules)
 
@@ -2988,7 +3046,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   bruto: number; inss: number; irrf: number; fgts: number; liquido: number; mensagem?: string;
   ```
-- **calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false)** — `src/calculators/beneficios.ts`
+- **calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false, ano: number)** — `src/calculators/beneficios.ts`
   ```
   const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const dobraFerias = emDobra ? valorFerias : 0; const dobraTerco = emDobra ? tercoConstitucional : 0; const bruto = somaCents([valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono]); // Férias têm tributação separada …
   ```
@@ -3012,9 +3070,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return Math.round(salarioBase * 0.3 * 100) / 100;
   ```
-- **calcularInsalubridade(grau: GrauInsalubridade, ano = 2026)** — `src/calculators/beneficios.ts`
+- **calcularInsalubridade(grau: GrauInsalubridade, ano: number)** — `src/calculators/beneficios.ts`
   ```
-  const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 }; const minimo = SALARIO_MINIMO_POR_ANO[String(ano)]; if (!minimo) { // Fail-closed como o motor da rescisão: exercício sem mínimo homologado é // erro explícito, nunca o valor do ano errado. throw new Error(`Salário mínimo não homologado para o exercício ${ano}`); } return Math.round(minimo * percentuais[grau] * 100) / 100;
+  const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 }; return Math.round(salarioMinimo(ano) * percentuais[grau] * 100) / 100;
   ```
 - **calcularValeAlimentacao(valorMensal: number, salarioBase: number, usaPAT = true)** — `src/calculators/beneficios.ts`
   ```
@@ -3074,19 +3132,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **calcularFolhaCompleta(params: ParamsFolhaCompleta)** — `src/calculators/folhaCompleta.ts`
   ```
-  const { salarioBase, horasExtras50 = 0, horasExtras100 = 0, horasNoturnas = 0, adicionalNoturnoPerc = 20, insalubridade = null, periculosidade = false, dependentes = 0, valeTransporte = 0, pensaoPercentual = 0, outrosDescontos = 0, outrosProventos = 0, diasUteis = 26, domingosEFeriados = 4, } = params; const he = calcularHorasExtrasComDsr(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados); const adNoturno = horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, hor …
+  const { salarioBase, horasExtras50 = 0, horasExtras100 = 0, horasNoturnas = 0, adicionalNoturnoPerc = 20, insalubridade = null, periculosidade = false, dependentes = 0, valeTransporte = 0, pensaoPercentual = 0, outrosDescontos = 0, outrosProventos = 0, diasUteis = 26, domingosEFeriados = 4, ano, } = params; const he = calcularHorasExtrasComDsr(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados); const adNoturno = horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase …
   ```
-- **calcularSalarioLiquido(params: { salarioBruto: number; dependentes?: number; outrasDeducoes?: number; valeTransporte?: number; })** — `src/calculators/folhaCompleta.ts`
+- **calcularSalarioLiquido(params: { salarioBruto: number; dependentes?: number; outrasDeducoes?: number; valeTransporte?: number; ano: number; })** — `src/calculators/folhaCompleta.ts`
   ```
-  const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0 } = params; const inss = calcularINSS(salarioBruto); const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes); const fgts = calcularFGTS(salarioBruto); const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBruto, valeTransporte) : 0; const totalDescontos = inss + irrf + descontoVT; const liquido = Math.trunc((salarioBruto - totalDescontos) * 100) / 100; return { salarioBruto, inss, irrf, fgts, d …
+  const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0, ano } = params; const inss = calcularINSS(salarioBruto, ano); const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes, false, ano); const fgts = calcularFGTS(salarioBruto); const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBruto, valeTransporte) : 0; const totalDescontos = inss + irrf + descontoVT; const liquido = Math.trunc((salarioBruto - totalDescontos) * 100) / 100; return { salarioBrut …
   ```
-- **calcularINSS(salarioBruto: number, ano = 2026)** — `src/calculators/impostos.ts`
+- **calcularINSS(salarioBruto: number, ano: number)** — `src/calculators/impostos.ts`
   ```
-  if (!(salarioBruto > 0)) return 0; // captura também NaN/negativos const { faixas, teto } = tabelaPorAno(INSS_POR_ANO, ano, 'INSS'); const baseCents = BigInt(Math.round(salarioBruto * 100)); const tetoCents = BigInt(Math.round(teto * 100)); const b = baseCents < tetoCents ? baseCents : tetoCents; let inssMilesimos = 0n; let anterior = 0n; for (const faixa of faixas) { if (b <= anterior) break; const limite = BigInt(Math.round(faixa.limite * 100)); const aliquota = BigInt(Math.round(faixa.aliquot …
+  if (!(salarioBruto > 0)) return 0; // captura também NaN/negativos const { faixas, teto } = tabelaINSS(ano); const baseCents = BigInt(Math.round(salarioBruto * 100)); const tetoCents = BigInt(Math.round(teto * 100)); const b = baseCents < tetoCents ? baseCents : tetoCents; let inssMilesimos = 0n; let anterior = 0n; for (const faixa of faixas) { if (b <= anterior) break; const limite = BigInt(Math.round(faixa.limite * 100)); const aliquota = BigInt(Math.round(faixa.aliquota * 1000)); const faixaC …
   ```
 - **calcularFGTS(salarioBruto: number)** — `src/calculators/impostos.ts`
   ```
   if (!(salarioBruto > 0)) return 0; // captura também NaN/negativos // IN RFB 2110/2022: truncar (não arredondar) na 2ª casa decimal return Math.trunc(salarioBruto * ALIQUOTA_FGTS * 100) / 100;
+  ```
+- **calcularPassivoColaborador(params: { salario: number; dataAdmissao: string | null | undefined; ferias: FeriasDoColaborador[]; hoje: Date; })** — `src/calculators/passivoTrabalhista.ts`
+  ```
+  const { salario, ferias: listaFerias, hoje } = params; const admissao = parseDateLocalISO(params.dataAdmissao); if (!(salario > 0) || !admissao || admissao > hoje) return null; const fim = fimUltimasFerias(listaFerias, hoje); const inicioPeriodo = fim ? addDays(fim, 1) : admissao; const vencimento = addMonths(inicioPeriodo, 12); // 12 avos = 30 dias: cada período completo vale 30 dias e o período em curso, // 2,5 dias por mês trabalhado. const diasDevidos = calcularAvos(inicioPeriodo, hoje) * DI …
   ```
 - **calcularRescisao(params: { salarioBase: number; dataAdmissao: string; dataDesligamento: string; tipoRescisao: TipoRescisao; saldoFGTS?: n)** — `src/calculators/rescisao.ts`
   ```
@@ -3096,9 +3158,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (!ultimosSalarios.length) return { valorParcela: SALARIO_MINIMO_2026, parcelas: 3 }; const media = ultimosSalarios.reduce((a, b) => a + b, 0) / ultimosSalarios.length; const sd = FAIXAS_SEGURO_DESEMPREGO_2026; let valorParcela: number; if (media <= sd.faixa1Limite) valorParcela = media * sd.faixa1Mult; else if (media <= sd.faixa2Limite) valorParcela = sd.faixa2Base + (media - sd.faixa1Limite) * sd.faixa2Mult; else valorParcela = sd.teto; valorParcela = Math.max(SALARIO_MINIMO_2026, round2(val …
   ```
-- **calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058)** — `src/calculators/rescisao.ts`
+- **calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058, ano: number)** — `src/calculators/rescisao.ts`
   ```
-  const inssEmpregado = calcularINSS(salarioBase); const irrfEmpregado = calcularIRRF(salarioBase); const fgts = calcularFGTS(salarioBase); const inssPatronal = Math.trunc(salarioBase * 0.2 * 100) / 100; const rat = Math.trunc(salarioBase * percentualRAT * 100) / 100; const terceiros = Math.trunc(salarioBase * percentualTerceiros * 100) / 100; const totalEncargosPatronais = Math.trunc((inssPatronal + rat + terceiros + fgts) * 100) / 100; const custoMensalTotal = Math.trunc((salarioBase + totalEnca …
+  const inssEmpregado = calcularINSS(salarioBase, ano); const irrfEmpregado = calcularIRRF(salarioBase, 0, 0, false, ano); const fgts = calcularFGTS(salarioBase); const inssPatronal = Math.trunc(salarioBase * 0.2 * 100) / 100; const rat = Math.trunc(salarioBase * percentualRAT * 100) / 100; const terceiros = Math.trunc(salarioBase * percentualTerceiros * 100) / 100; const totalEncargosPatronais = Math.trunc((inssPatronal + rat + terceiros + fgts) * 100) / 100; const custoMensalTotal = Math.trunc(( …
   ```
 - **calcularProRata(salarioBase: number, diasTrabalhados: number)** — `src/calculators/rescisao.ts`
   ```
@@ -3126,7 +3188,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **dataValida(valor?: string | null)** — `src/components/admissoes/AdmissoesDashboard.tsx`
   ```
-  if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;
+  if (!valor) return null; const data = dataLocal(valor); return Number.isNaN(data.getTime()) ? null : data;
   ```
 - **kpisBas(e)** — `src/components/admissoes/AdmissoesDashboard.tsx`
   ```
@@ -3142,7 +3204,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **dataValida(valor?: string | null)** — `src/components/admissoes/admissoesDerivacoes.ts`
   ```
-  if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;
+  if (!valor) return null; const data = dataLocal(valor); return Number.isNaN(data.getTime()) ? null : data;
   ```
 - **progressoValor(a: AdmissaoLike)** — `src/components/admissoes/admissoesDerivacoes.ts`
   ```
@@ -3446,7 +3508,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **calcularSeveridadePagamento(s: Ferias)** — `src/components/ferias/FeriasTable.tsx`
   ```
-  if (s?.cancelado || s?.pagamento_confirmado_em) return null; const inicio = s?.data_inicio ? new Date(s.data_inicio) : null; if (!inicio || Number.isNaN(inicio.getTime())) return null; const dias = differenceInCalendarDays(inicio, new Date()); if (dias < 0) return null; if (dias <= 2) return { label: `Pgto D-${dias} (crítico)`, className: 'bg-destructive text-destructive-foreground border-destructive', }; if (dias <= 5) return { label: `Pgto D-${dias}`, className: 'bg-orange-500/15 text-orange-6 …
+  if (s?.cancelado || s?.pagamento_confirmado_em) return null; const inicio = s?.data_inicio ? dataLocal(s.data_inicio) : null; if (!inicio || Number.isNaN(inicio.getTime())) return null; const dias = differenceInCalendarDays(inicio, new Date()); if (dias < 0) return null; if (dias <= 2) return { label: `Pgto D-${dias} (crítico)`, className: 'bg-destructive text-destructive-foreground border-destructive', }; if (dias <= 5) return { label: `Pgto D-${dias}`, className: 'bg-orange-500/15 text-orange- …
   ```
 - **temValor(v: unknown)** — `src/components/filtros/SavedFiltersDropdown.tsx`
   ```
@@ -3670,7 +3732,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **dataValida(valor: string | null | undefined)** — `src/components/recrutamento/analyticsComum.ts`
   ```
-  if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;
+  if (!valor) return null; const data = dataLocal(valor); return Number.isNaN(data.getTime()) ? null : data;
   ```
 - **arredondar(valor: number, casas = 1)** — `src/components/recrutamento/analyticsComum.ts`
   ```
@@ -3870,7 +3932,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **computeSessionFingerprint()** — `src/hooks/useSecurityMonitor.ts`
   ```
-  const components = [ navigator.userAgent, navigator.language, `${screen.width}x${screen.height}x${screen.colorDepth}`, Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.hardwareConcurrency?.toString() || '', ]; let hash = 0; const str = components.join('|'); for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0; } return hash.toString(36);
+  const components = [navigator.userAgent, navigator.language, navigator.hardwareConcurrency?.toString() || '']; let hash = 0; const str = components.join('|'); for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0; } return FP_VERSAO + hash.toString(36);
   ```
 - **invalidarCapasDeTreinamento(queryClient: QueryClient, empresaId?: string | null)** — `src/hooks/useTrainingImages.ts`
   ```
@@ -4055,14 +4117,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **totalDoChip(valor: ChipAtivo | ChipConcluido)** — `src/pages/OnboardingPage.tsx`
   ```
   baseFiltrada.filter((l) => combinaChip(l, valor)).length;
-  ```
-- **calcFerias(salario: number, admissao: string, ultimaFim: string | null, hoje: Date)** — `src/pages/PassivoTrabalhistaPage.tsx`
-  ```
-  const admiss = new Date(admissao); const ultFim = ultimaFim ? new Date(ultimaFim) : null; const periodoInicio = ultFim ? new Date(ultFim.getTime() + 86400000) : admiss; const vencimento = addMonths(periodoInicio, 12); const diasDecorridos = differenceInDays(vencimento, hoje); const vencidas = Math.max(0, -diasDecorridos); const direito = Math.min(vencidas, 30); const vf = (salario / 30) * direito; const tc = vf * TERCO; return { dias: vencidas, vf, tc, vencimento };
-  ```
-- **calc13(salario: number, admissao: string, hoje: Date)** — `src/pages/PassivoTrabalhistaPage.tsx`
-  ```
-  const iniAno = new Date(hoje.getFullYear(), 0, 1); const ini = new Date(admissao) > iniAno ? new Date(admissao) : iniAno; const meses = Math.min(12, Math.max(1, differenceInMonths(hoje, ini) + 1)); return salario * (meses / 12);
   ```
 - **formatCurrency(v: number)** — `src/pages/PassivoTrabalhistaPage.tsx`
   ```
@@ -4568,9 +4622,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (fim < inicio) return 0; let meses = (fim.getFullYear() - inicio.getFullYear()) * 12; meses += fim.getMonth() - inicio.getMonth(); const diaInicio = inicio.getDate(); const diaFim = fim.getDate(); if (diaFim < diaInicio - 1) { meses--; } const anoRef = inicio.getFullYear(); const mesRef = inicio.getMonth() + meses; // Clamp diaInicio to the last valid day of mesRef (avoids Jan 31 + 1 month = Mar 3 overflow). const ultimoDiaMesRef = new Date(anoRef, mesRef + 1, 0).getDate(); const dataReferenc …
   ```
-- **estimarParcelaSeguro(salarioMedio: number)** — `src/utils/rescisaoCalc.ts`
+- **estimarParcelaSeguro(salarioMedio: number, ano: number)** — `src/utils/rescisaoCalc.ts`
   ```
-  const sd = FAIXAS_SEGURO_DESEMPREGO_2026; let valor: number; if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult; else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult; else valor = sd.teto; return Math.max(SALARIO_MINIMO_2026, round2(valor));
+  const sd = FAIXAS_SEGURO_DESEMPREGO_2026; let valor: number; if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult; else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult; else valor = sd.teto; return Math.max(salarioMinimo(ano), round2(valor));
   ```
 - **calcularRescisaoCore(params: RescisaoParams)** — `src/utils/rescisaoCalc.ts`
   ```
@@ -4624,9 +4678,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return typeof valor === 'string' && (CANAIS as readonly string[]).includes(valor) ? (valor as CanalMensagem) : 'auto';
   ```
-- **createValidationErrorResponse(zodError: z.ZodError, req?: Request)** — `supabase/functions/_shared/contract.ts`
+- **createValidationErrorResponse(zodError: { issues: z.ZodIssue[] }, req?: Request,)** — `supabase/functions/_shared/contract.ts`
   ```
-  const fields = zodError.errors.map((err) => ({ field: err.path.join('.'), message: err.message, })); return createErrorResponse( 'Erro de validação nos dados fornecidos', 422, 'VALIDATION_ERROR', fields, req, );
+  const fields = zodError.issues.flatMap((issue) => { const base = issue.path.join('.'); if (issue.code === 'unrecognized_keys') { return issue.keys.map((chave) => ({ field: base ? `${base}.${chave}` : chave, message: 'Campo não reconhecido', })); } return [{ field: base || 'body', message: issue.message }]; }); return createErrorResponse( 'Erro de validação nos dados fornecidos', 422, 'VALIDATION_ERROR', fields.slice(0, MAX_CAMPOS_DE_ERRO), req, );
   ```
 - **hasValidServiceSecret(received: string, expected: string)** — `supabase/functions/_shared/csrf.ts`
   ```
@@ -5165,6 +5219,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `HORA_NOTURNA_INICIO_MIN` | `22` | `src/calculators/adicionalNoturno.ts` |
 | `HORA_NOTURNA_FIM_MIN` | `5` | `src/calculators/adicionalNoturno.ts` |
 | `FATOR_HORA_REDUZIDA` | `60` | `src/calculators/adicionalNoturno.ts` |
+| `DIAS_FERIAS_POR_AVO` | `2.5` | `src/calculators/passivoTrabalhista.ts` |
+| `TERCO` | `1` | `src/calculators/passivoTrabalhista.ts` |
+| `ALIQ_FGTS` | `0.08` | `src/calculators/passivoTrabalhista.ts` |
+| `MULTA_FGTS` | `0.4` | `src/calculators/passivoTrabalhista.ts` |
+| `ALIQ_INSS` | `0.2` | `src/calculators/passivoTrabalhista.ts` |
 | `SALARIO_MINIMO_2026` | `1621.0` | `src/calculators/tabelas.ts` |
 | `TETO_INSS_2026` | `8475.55` | `src/calculators/tabelas.ts` |
 | `TETO_INSS_2025` | `8157.41` | `src/calculators/tabelas.ts` |
@@ -5456,12 +5515,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ENTRADA_SIMULADOR_PASSO` | `0.06` | `src/components/premiacoes/simuladorEntrada.ts` |
 | `VAGAS_VISIVEIS` | `4` | `src/components/recrutamento/AnalyticsVagas.tsx` |
 | `BLOCOS_CASCATA` | `5` | `src/components/recrutamento/CandidatoDetalhesDialog.tsx` |
-| `BLOCOS_CASCATA` | `5` | `src/components/recrutamento/DesempenhoVagasDialog.tsx` |
-| `CELULA_NUMERO` | `'px-2 py-2.5 text-right align-middle text-[12px] tabular-nums'` | `src/components/recrutamento/DesempenhoVagasDialog.tsx` |
-| `BLOCOS_CASCATA` | `4` | `src/components/recrutamento/NovaVagaDialog.tsx` |
-| `DEPARTAMENTO_OUTRO` | `'__outro__'` | `src/components/recrutamento/NovaVagaDialog.tsx` |
-| `JANELA_COMPARACAO_DIAS` | `45` | `src/components/recrutamento/analyticsComum.ts` |
-| … +485 linhas — lista completa em `context.json` | | |
+| … +493 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5470,6 +5524,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `expect: { timeout: 8_000 },` | `playwright.config.ts` |
 | `timeout: 120_000,` | `playwright.config.ts` |
 | `timeout: 45_000,` | `playwright.config.ts` |
+| `const inicioPeriodo = fim ? addDays(fim, 1) : admissao;` | `src/calculators/passivoTrabalhista.ts` |
+| `const vencimento = addMonths(inicioPeriodo, 12);` | `src/calculators/passivoTrabalhista.ts` |
 | `: 6 * 60 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `? 30 * 60 * 1000` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `? 5 * 60 * 1000` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
@@ -5554,16 +5610,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const RASCUNHO_VALIDADE_MS = 60 * 60 * 1000;` | `src/integrations/supabase/client.ts` |
 | `const TIMEOUT = 2000;` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `window.setTimeout(() => verificar(true), 5000);` | `src/lib/detectorReactDuplicado.ts` |
-| `const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));` | `src/pages/DashboardPage.tsx` |
 | `const em30Dias = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/DashboardPage.tsx` |
 | `gcTime: 15 * 60 * 1000,` | `src/pages/DashboardPage.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/DashboardPage.tsx` |
 | `return isBefore(venc, addMonths(now, 1)) && !isBefore(venc, now);` | `src/pages/EPIsPage.tsx` |
 | `staleTime: 2 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
-| `(new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;` | `src/pages/LGPDPage.tsx` |
-| `? `${format(addMonths(new Date(ultFim), 1), 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`` | `src/pages/PassivoTrabalhistaPage.tsx` |
-| `const vencimento = addMonths(periodoInicio, 12);` | `src/pages/PassivoTrabalhistaPage.tsx` |
+| `(dataLocal(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;` | `src/pages/LGPDPage.tsx` |
 | `setTimeout(() => { setStep('pin'); setPin(''); setPinSeguranca(''); setSelectedColab(null); }, 3000);` | `src/pages/PontoKioskPage.tsx` |
 | `{ enableHighAccuracy: true, timeout: 8000 }` | `src/pages/PontoKioskPage.tsx` |
 | `setTimeout(() => setGeoStatus('idle'), 3000);` | `src/pages/PontoPage.tsx` |
@@ -5584,7 +5637,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const hoursRemaining = (deadlineMs - nowMs) / (60 * 60 * 1000);` | `src/services/workflowService.ts` |
 | `export const TRAINING_IMAGES_GC_MS = 30 * 60 * 1000;` | `src/services/trainingImages/config.ts` |
 | `export const TRAINING_IMAGES_STALE_MS = 15 * 60 * 1000;` | `src/services/trainingImages/config.ts` |
-| `const dataLimite = subDays(new Date(coletiva.data_inicio), 15);` | `src/utils/comunicadoFeriasColetivasPDF.ts` |
+| `const dataLimite = subDays(dataLocal(coletiva.data_inicio), 15);` | `src/utils/comunicadoFeriasColetivasPDF.ts` |
 | `const DIA_MS = 1000 * 60 * 60 * 24;` | `src/utils/rescisaoCalc.ts` |
 | `SET idle_in_transaction_session_timeout = 0;` | `supabase/baseline/20260831_canonical/canonical_auth_schema.sql` |
 | `SET lock_timeout = 0;` | `supabase/baseline/20260831_canonical/canonical_auth_schema.sql` |
@@ -5764,12 +5817,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 200 | `src/hooks/useContratoTokenTimeline.ts` |
 | 200 | `src/hooks/useContratosAssinaturaKPI.ts` |
 | 500 | `src/hooks/useContratosVencendo.ts` |
-| 500 | `src/hooks/useDocumentos.ts` |
 | 1 | `src/hooks/useEnvironments.ts` |
 | 1 | `src/hooks/useExecutiveDashboard.ts` |
 | 50 | `src/hooks/useNotificacoes.ts` |
-| 1000 | `src/hooks/usePontoDashboard.ts` |
-| 5000 | `src/hooks/usePontoDashboard.ts` |
 | 1 | `src/hooks/useSystemHealth.ts` |
 | 1 | `src/hooks/useSystemHealthHistory.ts` |
 | 500 | `src/hooks/ferias/useAlertasCriticosFerias.ts` |
@@ -5811,10 +5861,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 200 | `src/services/canalContabilidadeService.ts` |
 | 1 | `src/services/cnabService.ts` |
 | 200 | `src/services/contratoTemplateService.ts` |
-| 500 | `src/services/desligamentoService.ts` |
-| 200 | `src/services/documentoService.ts` |
 | 50 | `src/services/esocialService.ts` |
-| 500 | `src/services/folhaService.ts` |
 | 1 | `src/services/integracaoService.ts` |
 | 50 | `src/services/integracaoService.ts` |
 | 1 | `src/services/onboardingJornadaService.ts` |
@@ -6001,8 +6048,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | );   banner.style.cssText =      | `src/main.tsx` |
 | [BOOT] Variáveis Supabase ausentes — inicialização abortada. | `src/main.tsx` |
 | Horário inválido: ${hora} | `src/calculators/adicionalNoturno.ts` |
-| Salário mínimo não homologado para o exercício ${ano} | `src/calculators/beneficios.ts` |
 | Tabela ${imposto} não homologada para ${ano} | `src/calculators/impostos.ts` |
+| Salário mínimo não homologado para o exercício ${ano} | `src/calculators/tabelas.ts` |
 | Bridge instável | `src/components/admin/HealthTrendCard.tsx` |
 |  className= | `src/components/admin/UnifiedAuditSection.tsx` |
 | Período inválido. | `src/components/admin/UnifiedAuditSection.tsx` |
@@ -6110,6 +6157,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Selecione uma empresa antes de disparar alertas. | `src/components/dashboard/SystemStatusCard.tsx` |
 | Selecione uma empresa para carregar o briefing. | `src/components/dashboard/useMorningBriefing.ts` |
 | ; import { Skeleton } from  | `src/components/dashboard/analytics/AlertasPreditivosWidget.tsx` |
+| Não foi possível gerar o CSV. Tente de novo. | `src/components/dashboard/analytics/PendenciasDetailDialog.tsx` |
+| Não foi possível gerar o PDF. Tente de novo. | `src/components/dashboard/analytics/PendenciasDetailDialog.tsx` |
 | Informe o nome do departamento | `src/components/departamentos/NovoDepartamentoDialog.tsx` |
 | Não é possível inativar  | `src/components/departamentos/NovoDepartamentoDialog.tsx` |
 | A assinatura não foi registrada pelo servidor. | `src/components/desligamentos/AssinaturaRescisao.tsx` |
@@ -6163,9 +6212,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | >             {erro}             <Button size= | `src/components/ponto/EspelhosPapelPanel.tsx` |
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
-| Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
-| Selecione uma empresa | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +935 linhas — lista completa em `context.json` | |
+| … +938 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6253,7 +6300,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13224 testes em 1165 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13260 testes em 1170 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6391,6 +6438,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/OrganogramaPage.test.tsx` | 21 | OrganogramaPage · shows a loading spinner while data is loading · shows the sync error state and allows retry · shows the empty state when there is no structure … |
 | `src/schemas/esocial/__tests__/crossFieldValidators.test.ts` | 21 | cronologia de datas · S-2200 rejeita admissão anterior ao nascimento · S-2230 rejeita término de afastamento anterior ao início · S-2299 rejeita desligamento anterior à admissão … |
 | `src/services/__tests__/contratacaoService.test.ts` | 21 | contratacaoService.validarDocumento · updates admissao document status and logs audit · sets document flag false when status is rejeitado · preserva as chaves existentes do metadata ao gravar observacao … |
+| `src/services/__tests__/desligamentoService.test.ts` | 21 | desligamentoService · listar · should call select with colaborador join · should order and read by page … |
 | `src/services/__tests__/notificacoesService.test.ts` | 21 | criarNotificacao · calls supabase.auth.getUser to get current user · inserts notification with provided fields · uses current user id when payload.user_id is not provided … |
 | `src/services/__tests__/onboardingJornadaService.test.ts` | 21 | listarKits · filtra por empresa_id e por ativo quando não inclui inativos · mantém o recorte de empresa e dispensa o filtro de ativo no modo gerenciador · normaliza  … |
 | `scripts/tests/inventario-banco.test.mjs` | 20 | banco.sql tem as secoes esperadas e cada uma devolve a coluna j · banco.sql so le: nenhum comando de escrita e nada do command do cron · banco.sql: nome de tabela entra escapado na regex de citada_no_banco · banco.sql: count(*) exato so sem RLS no caminho (tabela sem RLS ou papel que ignora RLS) … |
@@ -6406,7 +6454,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/recrutamento/__tests__/candidatosComum.test.ts` | 20 | candidatosComum — situações e contagens · classifica status finais e em processo sem confundir etapa com situação · conta todas as situações sobre o escopo recebido (não só a página) · badge de etapa usa o status final quando existir e a etapa real nos demais … |
 | `src/hooks/__tests__/useGenericCrud.test.tsx` | 20 | useGenericCrud · initial state has correct defaults · respects custom initialPageSize · loads items from service after query resolves … |
 | `src/integrations/supabase/__tests__/clientBridge.test.ts` | 20 | client.ts — callBridge via query builder · select serializa action/table/filters/order/limit no body do bridge · filtro com valor  · filtro  … |
-| `src/services/__tests__/desligamentoService.test.ts` | 20 | desligamentoService · listar · should call select with colaborador join · should apply limit of 500 … |
 | `src/services/__tests__/jornadaHorariosService.test.ts` | 20 | jornadaHorariosService.listar · returns horarios for jornada · returns empty array when data is null · filters by jornada_id … |
 | `src/services/trainingImages/__tests__/guardrails.test.ts` | 20 | nenhuma conexão com a OpenAI nesta fase · não há endpoint, SDK ou chave da OpenAI no código do frontend · não há chamada de rede no módulo de provedor nem no serviço de solicitação · .env.example expõe apenas a flag de LEITURA, nunca uma chave de cliente … |
 | `src/services/trainingImages/__tests__/openaiProvider.test.ts` | 20 | configuração e chave · sem chave não se declara configurado e não chama fetch · recusa parâmetros fora do contrato antes de qualquer chamada · requisição e resposta … |
@@ -6417,6 +6464,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/horas-extras/__tests__/HistoricoSolicitacoes.test.tsx` | 19 | AprovacoesPendentes · mostra quem pediu, o que pediu e o selo de status · conta as solicitações no cabeçalho da fila · mostra o PERÍODO no cabeçalho da seção e devolve a escolha à página … |
 | `src/components/recrutamento/__tests__/analyticsComum.test.ts` | 19 | analyticsComum · usa a movimentação mais recente da base como referência · monta o funil com volume e retenção sobre a entrada · calcula a conversão entre etapas consecutivas … |
 | `src/components/treinamentos/__tests__/TrainingCover.test.tsx` | 19 | TrainingCover — imagem real · exibe a URL válida com enquadramento cover e overlays de CSS · URL indisponível cai no fallback e não deixa a capa vazia · não usa URL externa quando não recebe imagem … |
+| `src/contexts/__tests__/AuthContext.test.tsx` | 19 | useAuth · throws when used outside AuthProvider · provides initial user=null · loading is false after initialization completes … |
 | `src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx` | 19 | AdminManutencaoObservabilidadePage — observabilidade · mostra advisor com severidade e o que fazer · o gatilho rls_auto_enable é apresentado pelo efeito, não como botão · mostra as consultas lentas com média e cache … |
 | `src/services/__tests__/contabilidadeService.test.ts` | 19 | contabilidadeService.listLancamentos · returns lancamentos ordered by data_lancamento desc · returns empty array when data is null · throws on DB error … |
 | `src/services/__tests__/exportService.test.ts` | 19 | validateExportData · returns true for valid data with required fields · throws when data is empty array · throws when data is null/undefined … |
@@ -6431,7 +6479,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/certificadosDerivacoes.test.ts` | 18 | classificação de validade · preserva a regra atual: data nula = vitalício · não presume vitalício para data inválida · usa a janela de 30 dias já adotada pelo sistema … |
 | `src/components/turnos/__tests__/turnosCalendario.test.ts` | 18 | turnosCalendario · período · monta a semana de segunda a domingo a partir de qualquer dia dela · monta o mês inteiro (28 a 31 dias) · desloca a âncora por semana ou por mês … |
 | `src/constants/__tests__/regimes.test.ts` | 18 | REGIMES_TRIBUTARIOS · defines all 4 regime types · each regime has required fields · simples_nacional does NOT collect INSS patronal … |
-| `src/contexts/__tests__/AuthContext.test.tsx` | 18 | useAuth · throws when used outside AuthProvider · provides initial user=null · loading is false after initialization completes … |
 | `src/hooks/__tests__/useActionStateHelper.test.ts` | 18 | useFormActionState · inicializa com o estado fornecido · transiciona para pending durante execução · captura erros lançados pela action … |
 | `src/hooks/__tests__/useNotificacoes.test.ts` | 18 | useNotificacoes · returns empty notificacoes initially · naoLidas count is 0 when all notificacoes are read · naoLidas counts unread notificacoes … |
 | `src/hooks/ferias/__tests__/useProgramacaoFerias.test.ts` | 18 | useProgramacaoFerias · uses ferias-programacao queryKey with ano and filters · is enabled when empresaId is present · returns data from query … |
@@ -6557,7 +6604,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
 | `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
 | `src/utils/__tests__/feriasPDF.test.ts` | 13 | feriasPDF.gerarRecibo · creates a jsPDF document · saves the PDF file · includes colaborador name in text calls … |
-| … +865 linhas — lista completa em `context.json` | | |
+| … +870 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6575,7 +6622,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `supabase/functions/integracao/index.ts` |
 | `status` | `supabase/functions/integracao/sync_093_test.ts` |
 | `criar` | `supabase/functions/pix-lote/index.ts` |
-| `string` | `supabase/functions/tabelas-dominio/index.ts` |
 | `status` | `supabase/functions/whatsapp-config/index.ts` |
 
 ## M. Efeitos colaterais (e-mail, SMS, cobrança, fila — não são idempotentes por padrão)
@@ -6657,15 +6703,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Antes a regra vivia só dentro de `utils/folhaCalc.ts` e da edge | `src/calculators/adicionalNoturno.ts` |
 | * Regra (CLT art. 73): | `src/calculators/adicionalNoturno.ts` |
 | // QA 186: saíram daqui as cópias de regra sem consumidor. Onde cada uma roda: | `src/calculators/beneficios.ts` |
-| * Salário mínimo por exercício — base do adicional de insalubridade (CLT art. | `src/calculators/beneficios.ts` |
-| 192). Sem tabela por ano o cálculo aplicaria o mínimo de 2026 a qualquer | `src/calculators/beneficios.ts` |
-| Fail-closed como o motor da rescisão: exercício sem mínimo homologado é | `src/calculators/beneficios.ts` |
+| * CLT art. 192: incide sobre o salário mínimo do exercício, não sobre o contratual. */ | `src/calculators/beneficios.ts` |
 | Item beneficios-0156: sem limite, um percentual digitado errado (1100 ou | `src/calculators/beneficios.ts` |
+| * Exercício da competência — seleciona salário mínimo e tabelas de INSS/IRRF. */ | `src/calculators/folhaCompleta.ts` |
 | Faixa sem `limite` é ignorada — o INSS tem teto e todas têm limite. | `src/calculators/impostos.ts` |
 | * Traduz `faixas_irrf` para o formato do cálculo. `limite` nulo significa | `src/calculators/impostos.ts` |
 | Opção 2: Desconto Simplificado | `src/calculators/impostos.ts` |
 | // QA 185: as cópias de regra de rescisão saíram daqui — quem roda de verdade: | `src/calculators/rescisao.ts` |
 | multa FGTS 40%/20%, aviso indenizado e multa do art. 477 -> `calcularRescisao` | `src/calculators/rescisao.ts` |
+| * Salário mínimo nacional por exercício. 2027: Decreto nº 13.219, de 23/12/2026. */ | `src/calculators/tabelas.ts` |
+| * Fail-closed: exercício sem mínimo homologado é erro explícito, nunca o valor do ano errado. */ | `src/calculators/tabelas.ts` |
 | apenas o FGTS. Exceção do Anexo IV (art. 18, §5º-C): CPP e RAT/FAP são | `src/calculators/tabelas.ts` |
 | (edge não pode importar de src/). | `src/calculators/tabelas.ts` |
 | 'pending-challenge' = enrolled but aal1 session — must complete TOTP before access | `src/components/MfaGate.tsx` |
@@ -6932,5 +6979,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| * CANCELADO É SOMENTE LEITURA. A edição demonstrativa não pode “reabrir por | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1544 linhas — lista completa em `context.json` | |
+| … +1545 linhas — lista completa em `context.json` | |

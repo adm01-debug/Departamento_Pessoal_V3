@@ -6,7 +6,7 @@
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "lazy": 114
+  "lazy": 115
  },
  "urls": [
   {
@@ -12334,10 +12334,12 @@
   },
   {
    "protegida": true,
-   "wrappers": [],
+   "wrappers": [
+    "LazyPage"
+   ],
    "pai": "/",
    "indice": false,
-   "lazy": false,
+   "lazy": true,
    "tipo": "tela",
    "caminho": "/dashboard",
    "componente": "DashboardPage",
@@ -12519,7 +12521,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 132
   },
   {
    "protegida": true,
@@ -13675,7 +13677,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -25072,7 +25074,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -37180,6 +37182,7 @@
   "ControleAcessoPage": "src/pages/ControleAcessoPage.tsx",
   "ConveniosPage": "src/pages/ConveniosPage.tsx",
   "DashboardExecutivoPage": "src/pages/DashboardExecutivoPage.tsx",
+  "DashboardPage": "src/pages/DashboardPage.tsx",
   "DepartamentosPage": "src/pages/DepartamentosPage.tsx",
   "DescontosPage": "src/pages/DescontosPage.tsx",
   "DesignSystemPage": "src/pages/DesignSystemPage.tsx",

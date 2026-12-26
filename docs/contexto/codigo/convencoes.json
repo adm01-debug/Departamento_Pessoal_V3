@@ -22,8 +22,8 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (987)",
-   "co-localizado (*.test) (160)",
+   "co-localizado (__tests__) (991)",
+   "co-localizado (*.test) (161)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)",
    "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)",
    "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)",
    "fix(banco): cron de ASO e de backup parado volta a rodar (#1892)",
-   "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)",
-   "chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)"
+   "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

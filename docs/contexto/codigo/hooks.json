@@ -283,7 +283,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 481,
+   "linhas": 486,
    "dominio": "contexts",
    "tabelas": [
     "empresas",
@@ -1341,7 +1341,7 @@
    "hooks_exportados": [
     "useCalculoFeriasPreview"
    ],
-   "linhas": 38,
+   "linhas": 39,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1361,7 +1361,7 @@
    "hooks_exportados": [
     "useCalculoFolha"
    ],
-   "linhas": 169,
+   "linhas": 170,
    "dominio": "hooks",
    "tabelas": [
     "folha_auditoria",
@@ -3338,7 +3338,7 @@
     "useRegistrosPontoEmpresa",
     "useSolicitacoesAjustePontoPendentes"
    ],
-   "linhas": 174,
+   "linhas": 182,
    "dominio": "hooks",
    "tabelas": [
     "registros_ponto",
@@ -3648,7 +3648,7 @@
    "hooks_exportados": [
     "useSecurityMonitor"
    ],
-   "linhas": 69,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3688,7 +3688,7 @@
    "hooks_exportados": [
     "useSessionTimeout"
    ],
-   "linhas": 107,
+   "linhas": 103,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4026,7 +4026,7 @@
    "hooks_exportados": [
     "useTranslation"
    ],
-   "linhas": 221,
+   "linhas": 222,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
