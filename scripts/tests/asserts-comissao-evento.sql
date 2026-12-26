@@ -43,4 +43,33 @@ SELECT pg_temp.espera((SELECT count(*) FROM outbox WHERE tipo='comissao.percentu
 SELECT pg_temp.espera((SELECT count(*)=count(DISTINCT chave_unica) AND count(DISTINCT chave_unica)=count(DISTINCT dados->>'definido_em') FROM outbox WHERE tipo='comissao.percentual.definido'), 'chave e definido_em sem repeticao');
 SELECT pg_temp.espera((SELECT bool_and(ids ? 'dp_colaborador_id' AND dados ?& ARRAY['percentual','vigencia_inicio','origem','definido_em'] AND jsonb_typeof(dados->'percentual')='number'
   AND (SELECT count(*) FROM jsonb_object_keys(dados))=4 AND dados->>'origem' IN ('pessoa','cargo','padrao_empresa','padrao_sistema')) FROM outbox WHERE tipo='comissao.percentual.definido'), 'formato do contrato v1');
+-- casos da segunda leitura: passado, pendente, admissao, cargo renomeado, script
+CREATE FUNCTION pg_temp.bate_desde(_c uuid, _d date) RETURNS boolean LANGUAGE sql AS $$
+  SELECT bool_and(pg_temp.champions(_c, d::date) IS NOT DISTINCT FROM (SELECT percentual FROM comissao_resolver('00000000-0000-4000-8000-0000000000a1', _c, d::date)))
+    FROM generate_series(_d, current_date + 60, interval '1 day') d $$;
+SAVEPOINT p1;
+SET LOCAL session_replication_role=replica; DELETE FROM comissao_percentual_historico; SET LOCAL session_replication_role=origin;
+INSERT INTO comissao_percentual_historico(empresa_id,papel,percentual_anterior,percentual_novo,alterado_em)
+ VALUES (:e,'padrao',NULL,3,now()-interval '10 days'),(:e,'padrao',3,2,now()-interval '3 days'); SELECT pg_temp.fecha();
+SELECT salvar_comissao_regra(:e,'colaborador',:c,6,current_date+70,'depois'); SELECT pg_temp.fecha();
+SELECT comissao_publicar_percentual(:c, current_date-40); SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.bate_desde(:c,current_date-40) AND pg_temp.champions(:c,current_date-20)=4 AND pg_temp.champions(:c,current_date-5)=3 AND pg_temp.champions(:c,current_date)=2, 'data passada leva as mudancas do padrao, e antes da primeira vale 4');
+ROLLBACK TO p1;
+UPDATE colaboradores SET status='pendente' WHERE id=:c; SELECT pg_temp.fecha();
+SELECT salvar_comissao_regra(:e,'colaborador',:c,8,current_date+35,'x'); SELECT pg_temp.fecha();
+UPDATE colaboradores SET status='ativo' WHERE id=:c; SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.bate(:c) AND pg_temp.champions(:c,current_date+40)=8, 'pendente completo que volta a ativo recebe o aviso');
+INSERT INTO colaboradores(id,empresa_id,nome_completo,cpf,nome_mae,data_admissao,cargo,departamento,salario_base,tipo_contrato)
+ VALUES ('00000000-0000-4000-8000-0000000000d7',:e,'Admitido Antes','52998224725','M',current_date-25,'Outro','X',1,'clt'),
+        ('00000000-0000-4000-8000-0000000000d8',:e,'Admitido Depois','11144477735','M',current_date+40,'Outro','X',1,'clt'); SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.bate_desde('00000000-0000-4000-8000-0000000000d7',current_date-25), 'cadastro feito depois da admissao cobre desde a admissao');
+SELECT pg_temp.espera(pg_temp.champions('00000000-0000-4000-8000-0000000000d8',current_date+39) IS NULL AND pg_temp.champions('00000000-0000-4000-8000-0000000000d8',current_date+40) IS NOT NULL, 'admissao futura comeca no dia certo');
+UPDATE colaboradores SET data_admissao=current_date-5 WHERE id='00000000-0000-4000-8000-0000000000d8'; SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.bate_desde('00000000-0000-4000-8000-0000000000d8',current_date-5), 'admissao antecipada, mesmo para o passado');
+UPDATE colaboradores SET cargo='Vendedor', cargo_id=NULL WHERE id=:o; SELECT pg_temp.fecha();
+UPDATE cargos SET nome='Vendedor Externo' WHERE id='00000000-0000-4000-8000-0000000000ca'; SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.bate(:o), 'cargo renomeado');
+SELECT comissao_publicar_todos(:e,current_date);
+SELECT salvar_comissao_regra(:e,'colaborador',:o,7.5,current_date,'mesma transacao'); SET CONSTRAINTS ALL IMMEDIATE; SET CONSTRAINTS ALL DEFERRED;
+SELECT pg_temp.espera(pg_temp.bate(:o) AND pg_temp.champions(:o,current_date)=7.5, 'publicar todos e mudar na mesma transacao');
 RESET ROLE;

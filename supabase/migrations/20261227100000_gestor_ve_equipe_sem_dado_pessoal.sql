@@ -460,6 +460,10 @@ DROP POLICY IF EXISTS pcs_grades_so_quem_gere ON public.pcs_grades;
 CREATE POLICY pcs_grades_so_quem_gere ON public.pcs_grades AS RESTRICTIVE FOR SELECT TO authenticated
   USING (public.pcs_pode_gerir_plano(plano_id));
 
+-- Desligar pelo cadastro falhava para o RH: o gatilho grava numa fila que so a integracao escreve.
+ALTER FUNCTION public.agendar_limpeza_pos_desligamento() SECURITY DEFINER;
+REVOKE ALL ON FUNCTION public.agendar_limpeza_pos_desligamento() FROM PUBLIC, anon, authenticated;
+
 -- Troca so a condicao de acesso de cada funcao; o resto do corpo fica igual ao que esta no banco.
 -- Em get_indicadores_pessoal, tambem a situacao e o tipo de afastamento viram texto: sem isso a funcao falhava para todos.
 DO $funcoes$

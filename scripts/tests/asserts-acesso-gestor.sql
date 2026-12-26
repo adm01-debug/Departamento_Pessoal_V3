@@ -32,6 +32,8 @@ SELECT pg_temp.semeia('dependentes','{"id":"00000000-0000-4000-8000-0000000000b6
 INSERT INTO registros_ponto(empresa_id,colaborador_id,data,entrada_1) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c4','2026-12-03','09:00');
 SELECT pg_temp.semeia('medidas_disciplinares','{"id":"00000000-0000-4000-8000-0000000000b8","empresa_id":"00000000-0000-4000-8000-0000000000a1","colaborador_id":"00000000-0000-4000-8000-0000000000c4","tipo":"advertencia_verbal","gravidade":"leve","motivo":"x","descricao":"x","status_workflow":"aplicada","data_ocorrencia":"2026-12-01","data_aplicacao":"2026-12-01","data_fato":"2026-12-01"}');
 INSERT INTO storage.objects(bucket_id,name) VALUES ('comprovantes-despesas','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000b5/nota.pdf');
+SELECT pg_temp.semeia('parametros_sistema','{"empresa_id":"00000000-0000-4000-8000-0000000000a1","nome":"comissao.percentual_padrao","valor":"4"}');
+SELECT pg_temp.semeia('parametros_sistema','{"empresa_id":"00000000-0000-4000-8000-0000000000a1","nome":"outro","valor":"x"}');
 CREATE FUNCTION pg_temp.recusa(cmd text, msg text) RETURNS text LANGUAGE plpgsql AS
   $$ BEGIN EXECUTE cmd; RAISE EXCEPTION 'nao recusou'; EXCEPTION WHEN OTHERS THEN
        IF SQLERRM = 'nao recusou' THEN RAISE EXCEPTION 'FALHOU: %', msg; END IF; RETURN 'ok: ' || msg; END $$;
@@ -67,6 +69,9 @@ SELECT pg_temp.espera((SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=1 FRO
 SELECT pg_temp.espera((SELECT count(*)=3 FROM rpc_colaboradores_rh('00000000-0000-4000-8000-0000000000a1')), 'funcao do RH');
 SELECT pg_temp.espera(medida_arquivar('00000000-0000-4000-8000-0000000000b8','x') @> '{"ok":true}' AND (aprovar_despesa('00000000-0000-4000-8000-0000000000b5')).status='aprovado', 'arquiva medida e aprova despesa');
 SELECT pg_temp.espera(pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0) IS NOT NULL AND (SELECT count(*)=1 FROM notificacoes), 'simula o plano de cargos e le os proprios avisos');
+SAVEPOINT d; UPDATE colaboradores SET status='desligado', data_desligamento=current_date WHERE id='00000000-0000-4000-8000-0000000000c9';
+SELECT pg_temp.espera((SELECT status='desligado' FROM colaboradores WHERE id='00000000-0000-4000-8000-0000000000c9'), 'desliga pelo cadastro'); ROLLBACK TO d;
+SELECT pg_temp.espera((SELECT count(*)=1 FROM comissao_percentual_vigente('00000000-0000-4000-8000-0000000000a1','padrao')), 'le o padrao de comissao');
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 SELECT 'papel: administrador';
 SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=5 FROM storage.objects), 've tudo');
@@ -77,6 +82,8 @@ SELECT pg_temp.espera((SELECT count(*)=1 AND bool_and(sou_o_colaborador(colabora
 SELECT pg_temp.espera((SELECT count(*)=1 FROM dependentes) AND (SELECT count(*)=0 FROM notificacoes), 've os proprios dependentes e nao le aviso de outra pessoa');
 SELECT pg_temp.recusa($$SELECT aprovar_despesa('00000000-0000-4000-8000-0000000000b4')$$, 'nao aprova a propria despesa');
 SELECT pg_temp.recusa($$SELECT get_indicadores_pessoal('00000000-0000-4000-8000-0000000000a1')$$, 'nao ve indicadores de todos');
+SELECT pg_temp.recusa($$SELECT * FROM comissao_percentual_vigente('00000000-0000-4000-8000-0000000000a1','padrao')$$, 'nao le o padrao de comissao pela funcao');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM parametros_sistema WHERE nome LIKE 'comissao.%') AND (SELECT count(*)=1 FROM parametros_sistema), 'nem pela tabela; os outros parametros continuam');
 SELECT pg_temp.recusa($$SELECT pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0)$$, 'nao simula a folha');
 SAVEPOINT u; WITH d AS (UPDATE registros_ponto SET entrada_1='08:00' RETURNING 1) SELECT pg_temp.espera((SELECT count(*)=0 FROM d), 'nao altera o proprio resumo do dia'); ROLLBACK TO u;
 WITH d AS (UPDATE despesas SET comprovante_url='x' RETURNING 1) SELECT pg_temp.espera((SELECT count(*)=1 FROM d), 'anexa comprovante na propria despesa pendente');
