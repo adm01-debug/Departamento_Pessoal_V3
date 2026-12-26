@@ -1,8 +1,6 @@
-import { Briefcase, CalendarRange, Download } from 'lucide-react';
+import { Briefcase, CalendarRange } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { FlowHoverButton } from '@/components/ui/flow-hover-button';
-import { cn } from '@/lib/utils';
-import { BOTAO_ACAO, BOTAO_ACAO_SELECT, FLOW_BOTAO_ACAO } from './analyticsVisual';
+import { BOTAO_ACAO_SELECT } from './analyticsVisual';
 import {
   PERIODOS_ANALYTICS,
   VAGA_TODAS,

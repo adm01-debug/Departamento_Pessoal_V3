@@ -1,7 +1,6 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { toast } from 'sonner';
 import { BarChart3, Briefcase, Loader2, TriangleAlert, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { CardContent } from '@/components/ui/card';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
@@ -18,7 +17,6 @@ import {
   type FiltrosAnalytics,
   type PeriodoAnalytics,
 } from './analyticsFiltros';
-import { baixarRelatorioCsv } from './analyticsRelatorio';
 import { AnalyticsBarraFiltros } from './AnalyticsBarraFiltros';
 import { AnalyticsFunil } from './AnalyticsFunil';
 import { AnalyticsEvolucao } from './AnalyticsEvolucao';
@@ -196,13 +194,6 @@ export function AnalyticsRecrutamento({
   // relógio do navegador, e o selo afirmaria uma base que não foi lida.
   const temBase = candidaturas.length + vagas.length + candidatos.length > 0;
 
-  const exportar = useCallback(() => {
-    try {
-      toast.success(`Relatório exportado: ${baixarRelatorioCsv(analytics)}`);
-    } catch {
-      toast.error('Não foi possível exportar o relatório.');
-    }
-  }, [analytics]);
 
   return (
     <div data-analytics-recrutamento className="space-y-3.5 sm:space-y-4">

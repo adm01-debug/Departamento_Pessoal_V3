@@ -1,11 +1,7 @@
 import { useState, useMemo } from 'react';
-import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
+import type { TipoAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { gerarAfastamentosPDF } from '@/utils/afastamentoPDF';
-import { afastamentoService } from '@/services/afastamentoService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { toast } from 'sonner';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -16,7 +12,6 @@ import {
   Plus,
   Search,
   Filter,
-  Download,
   Calendar as CalendarIcon,
   Clock,
   AlertCircle,
@@ -53,7 +48,7 @@ import { dataLocal } from '@/utils/dateLocal';
 
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
-  const { empresaAtual } = useEmpresas();
+  useEmpresas();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
   const [activeTab, setActiveTab] = useState('afastamentos');

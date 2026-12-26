@@ -30,9 +30,6 @@ import {
   ChevronRight,
   Clock,
   DollarSign,
-  Download,
-  FileText,
-  Filter,
   Layers,
   Plus,
   Search,
@@ -79,9 +76,7 @@ import {
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/utils/format';
 import { todayLocalISO } from '@/utils/dateLocal';
-import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
 import { safeErrorMessage } from '@/utils/safeError';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { toast } from 'sonner';
 
 /* ─── Parâmetros da tela ───────────────────────────────────────────────────── */
@@ -129,7 +124,7 @@ export default function PremiacoesPage() {
   const [rascunhoExcluir, setRascunhoExcluir] = React.useState<{ id: string; nome: string } | null>(null);
   const [activeTab, setActiveTab] = React.useState('campanhas');
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
-  const [periodoFiltro, setPeriodoFiltro] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
+  const [] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
 
   // Estado da aba Campanhas: filtros (busca/status/período/ordenação), página
   // local e a campanha aberta no diálogo de detalhes.
@@ -228,12 +223,6 @@ export default function PremiacoesPage() {
   // A escolha pertence à empresa em que foi feita: trocar de empresa zera o
   // filtro mesmo quando a nova tem o mesmo mês, e a opção precisa existir nos
   // dados atuais. Estado derivado em vez de effect.
-  const periodoEfetivo =
-    periodoFiltro !== null &&
-    periodoFiltro.empresaId === empresaAtual?.id &&
-    periodosDisponiveis.some(([ym]) => ym === periodoFiltro.ym)
-      ? periodoFiltro.ym
-      : '';
 
   const lancarRascunho = useMutation({
     mutationFn: (id: string) => premiacoesService.lancarRascunhoCampanha(id, empresaAtual!.id),
@@ -297,54 +286,6 @@ export default function PremiacoesPage() {
     () => [...new Set(pagamentos.map((p) => p.status).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [pagamentos]
   );
-  /** `periodoExplicito` vem do Painel Gerencial (aba Auditoria): o mesmo
-   *  export, recortado pelo filtro que a pessoa está vendo na tela. */
-  const handleExport = async (format: 'csv' | 'pdf', periodoExplicito?: string) => {
-    const periodoExport = periodoExplicito || periodoEfetivo;
-    toast.promise(
-      (async () => {
-        const pagamentos = (await premiacoesService.exportarRelatorio({
-          empresaId: empresaAtual?.id,
-          periodo: periodoExport || undefined,
-        })) as {
-          valor_aprovado?: number | null;
-          valor_folha_real?: number | null;
-          status_conciliacao?: string | null;
-          created_at?: string | null;
-          colaborador?: { nome_completo?: string | null } | null;
-          campanha?: { nome?: string | null } | null;
-        }[];
-        const linhas = pagamentos.map((p) => ({
-          colaborador: p.colaborador?.nome_completo ?? null,
-          campanha: p.campanha?.nome ?? null,
-          valor_aprovado: p.valor_aprovado ?? null,
-          valor_folha: p.valor_folha_real ?? null,
-          status_conciliacao: p.status_conciliacao ?? null,
-          created_at: p.created_at ?? null,
-        }));
-        if (linhas.length === 0) throw new Error('Nenhum pagamento para exportar.');
-        // Trilha LGPD (art. 37) — export carrega nomes e valores por colaborador.
-        void registrarAcessoPII('premiacoes_pagamentos', 'export', {
-          empresaId: empresaAtual?.id,
-          registroCount: linhas.length,
-        });
-        if (format === 'csv') {
-          exportPontoCSV(linhas, `premiacoes-${todayLocalISO()}.csv`);
-        } else {
-          exportPontoPDF(linhas, 'Relatório de Premiações', Object.keys(linhas[0]), {
-            seloSistema: 'DEPARTAMENTO PESSOAL v2.0',
-            statusGeral: 'EXPORTADO',
-            notaRodape: 'Documento gerado automaticamente — consulte o status de conciliação por pagamento',
-          });
-        }
-      })(),
-      {
-        loading: `Gerando relatório ${format.toUpperCase()}${periodoExport ? ' do período selecionado' : ''}...`,
-        success: 'Relatório gerado e baixado com sucesso!',
-        error: 'Erro ao gerar relatório.',
-      }
-    );
-  };
 
   if (loadCampanhas)
     return (

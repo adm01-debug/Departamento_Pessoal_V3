@@ -42,7 +42,6 @@ import {
   Eye,
   Clock,
   ShieldAlert,
-  Download,
   Fingerprint,
 } from 'lucide-react';
 
@@ -116,7 +115,7 @@ const PAGE_SIZE = 25;
 export default function LGPDPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
-  const { exportando, exportar: exportarDados } = useExportacaoDados();
+  useExportacaoDados();
   const now = useNow();
   const qc = useQueryClient();
   const [openSol, setOpenSol] = useState(false);

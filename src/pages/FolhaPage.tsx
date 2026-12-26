@@ -16,8 +16,6 @@ import {
   TrendingUp,
   TrendingDown,
   Banknote,
-  Download,
-  FileSpreadsheet,
   ClipboardList,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -30,12 +28,6 @@ import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { useExcelExport } from '@/hooks/useExcelExport';
 import { usePDFExport } from '@/hooks/usePDFExport';
 import { useFolha } from '@/hooks/useFolha';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 
 function formatCurrency(value: number): string {
@@ -45,8 +37,8 @@ function formatCurrency(value: number): string {
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
-  const { exportarExcel } = useExcelExport();
-  const { exportarPDF } = usePDFExport();
+  useExcelExport();
+  usePDFExport();
   const { folhas, isLoading } = useFolha(competencia || undefined);
 
   // Summary KPIs from loaded data
@@ -59,22 +51,7 @@ export default function FolhaPage() {
     }),
     { proventos: 0, descontos: 0, liquido: 0, count: 0 }
   );
-  const handleExportExcel = () => {
-    if (!folhas?.length) return;
-    exportarExcel('Histórico de Folhas', folhas, [
-      'competencia',
-      'tipo',
-      'total_proventos',
-      'total_descontos',
-      'total_liquido',
-      'status',
-    ]);
-  };
 
-  const handleExportPDF = () => {
-    if (!folhas?.length) return;
-    exportarPDF('Histórico de Folhas', folhas, ['competencia', 'tipo', 'total_liquido', 'status']);
-  };
   return (
     <>
       <PageTitle title="Folha de Pagamento" description="Gestão de folha de pagamento" />

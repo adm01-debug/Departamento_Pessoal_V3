@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Download, RefreshCw, ShieldOff } from 'lucide-react';
-import { toast } from 'sonner';
+import { RefreshCw, ShieldOff } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,10 +9,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import {
   chaveRegressao,
-  gerarCsvRegressoes,
   listarRegressoesRls,
   montarPanorama,
-  type RegressaoRls,
 } from '@/services/seguranca/regressoesRlsService';
 import { formatDateTime } from '@/utils/format';
 
@@ -26,20 +23,6 @@ function rotuloMotivo(motivo: string): string {
   return ROTULO_MOTIVO[motivo] ?? motivo;
 }
 
-function baixarCsv(achados: RegressaoRls[]) {
-  if (!achados.length) {
-    toast.info('Nada a exportar.');
-    return;
-  }
-  const blob = new Blob([gerarCsvRegressoes(achados)], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'regressoes-rls.csv';
-  link.click();
-  URL.revokeObjectURL(url);
-  toast.success('CSV exportado.');
-}
 
 export function RegressoesRlsPanel() {
   const [filtro, setFiltro] = useState('');

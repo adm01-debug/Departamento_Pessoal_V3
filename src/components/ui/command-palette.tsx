@@ -36,7 +36,6 @@ import {
   Shield,
   UserCog,
   Plug,
-  Database,
   CalendarDays,
   UserMinus,
   Scale,

@@ -5,8 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ArrowRight, BookOpen, Calendar, FileDown, MoreHorizontal, Target, Trash2 } from 'lucide-react';
-import { gerarPDIPDF } from '@/utils/evaluationPDF';
+import { ArrowRight, BookOpen, Calendar, MoreHorizontal, Target, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { iniciais } from './desempenhoComum';
 import { BarraProgresso } from './barraProgresso';

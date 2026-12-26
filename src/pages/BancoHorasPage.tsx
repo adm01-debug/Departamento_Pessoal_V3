@@ -84,7 +84,6 @@ import {
   type PeriodoExtrato,
   type RegistroBancoHoras,
 } from '@/components/banco-horas/bancoHorasComum';
-import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
 import { useBancoHorasConfig, useEmpresas } from '@/hooks';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useBancoHoras } from '@/hooks/useBancoHoras';

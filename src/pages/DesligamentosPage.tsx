@@ -1,8 +1,8 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo } from 'react';
 import { useDesligamentos } from '@/hooks/useDesligamentos';
 import { PageLayout } from '@/components/layout';
-import { UserMinus, Plus, Calculator, FileSpreadsheet, History, List } from 'lucide-react';
+import { UserMinus, Plus, Calculator, History, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -11,8 +11,6 @@ import { desligamentoService, type DesligamentoComColaborador } from '@/services
 import { useQueryClient } from '@tanstack/react-query';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { exportarDesligamentosExcel } from '@/utils/desligamentoExcel';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loggerService } from '@/services/loggerService';
 import { resumoAtencao } from '@/components/desligamentos/desligamentosDerivacoes';

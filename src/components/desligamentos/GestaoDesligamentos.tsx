@@ -13,11 +13,10 @@
  * + do prazo legal (ver `desligamentosDerivacoes`).
  * ============================================================================
  */
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { EmptyList, EmptySearch } from '@/components/ui/empty-state';
 import { Table, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -35,7 +34,6 @@ import {
   Calculator,
   Clock,
   Eye,
-  FileSpreadsheet,
   LayoutGrid,
   List,
   MoreHorizontal,
@@ -313,8 +311,6 @@ function TabelaDesligamentos({
   hojeMs: number;
   chaveCascata: string;
 } & AcoesLinha) {
-  const idsPagina = itens.map((d) => String(d.id));
-  const todosMarcados = idsPagina.length > 0 && idsPagina.every((id) => selecionados.has(id));
 
   return (
     <div className="overflow-x-auto">
@@ -519,7 +515,7 @@ export function GestaoDesligamentos({
   const [ordenacao, setOrdenacao] = useState('recentes');
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState(5);
-  const [ setSelecionados] = useState<Set<string>>(new Set());
+  const [] = useState<Set<string>>(new Set());
   const [, startTransition] = useTransition();
 
   const opcoesDepartamento = useMemo(
@@ -598,26 +594,7 @@ export function GestaoDesligamentos({
    */
   const chaveCascata = `${paginaAtual}|${ordenacao}|${etapa}|${status}|${tipo}|${departamento}|${periodo}`;
 
-  const toggleLinha = (id: string) => {
-    setSelecionados((prev) => {
-      const proximo = new Set(prev);
-      if (proximo.has(id)) proximo.delete(id);
-      else proximo.add(id);
-      return proximo;
-    });
-  };
 
-  const toggleTodos = (marcar: boolean) => {
-    setSelecionados((prev) => {
-      const proximo = new Set(prev);
-      visiveis.forEach((d) => {
-        const id = String(d.id);
-        if (marcar) proximo.add(id);
-        else proximo.delete(id);
-      });
-      return proximo;
-    });
-  };
 
   const limparFiltros = () => {
     setBusca('');

@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils';
 import { formatDate } from '@/utils/format';
 import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
-import { AlertTriangle, Ban, FileDown, Gavel, RefreshCw, Repeat, ShieldAlert, Users } from 'lucide-react';
+import { AlertTriangle, Ban, Gavel, RefreshCw, Repeat, ShieldAlert, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
@@ -34,17 +34,6 @@ const TOOLTIP_STYLE = {
   borderRadius: '12px',
 };
 
-const COLUNAS_EXPORT = [
-  'Bloco',
-  'Item',
-  'Medidas aplicadas',
-  'Colaboradores',
-  'Reincidentes',
-  'Suspensões',
-  'Justas causas',
-  'Última medida',
-  'Caso de atenção',
-];
 
 /** Rótulo do tipo de medida — mesmo vocabulário do módulo de medidas. */
 function rotuloTipo(tipo: string): string {
@@ -60,7 +49,7 @@ function rotuloMes(mes: string): string {
 export default function MedidasAnalyticsPage() {
   const { empresaAtual, empresaAtualId, todasEmpresas } = useEmpresas();
   const { hasRole } = useAuth();
-  const { exportarExcel } = useExcelExport();
+  useExcelExport();
 
   /**
    * Nome de colaborador é PII: só RH, gestor e admin veem o ranking nominal —
@@ -168,70 +157,6 @@ export default function MedidasAnalyticsPage() {
     },
   ];
 
-  /** Exportação do que está na tela: um registro por linha visível, por bloco. */
-  const dadosExport = useMemo<Record<string, unknown>[]>(() => {
-    const linhas: Record<string, unknown>[] = [];
-    const resumo = aplicado?.resumo;
-    const casosAtencao = aplicado?.casosAtencao ?? 0;
-    if (resumo) {
-      linhas.push({
-        Bloco: 'Resumo',
-        Item: `Período ${formatDate(inicio)} a ${formatDate(fim)}`,
-        'Medidas aplicadas': resumo.total_medidas,
-        Colaboradores: resumo.colaboradores_envolvidos,
-        Reincidentes: resumo.colaboradores_reincidentes,
-        Suspensões: resumo.total_suspensoes,
-        'Justas causas': resumo.total_justas_causas,
-        'Caso de atenção': casosAtencao,
-      });
-    }
-    // Sem permissão de ver nome, o export sai sem o bloco nominal — igual à tela.
-    if (verNomes) {
-      for (const c of aplicado?.porColaborador ?? []) {
-        linhas.push({
-          Bloco: 'Colaborador',
-          Item: c.nome_completo ?? c.colaborador_id,
-          'Medidas aplicadas': c.total,
-          Colaboradores: 1,
-          Reincidentes: c.reincidente ? 1 : 0,
-          Suspensões: c.suspensao,
-          'Justas causas': c.justa_causa,
-          'Última medida': c.ultima_ocorrencia ? formatDate(c.ultima_ocorrencia) : '',
-          'Caso de atenção': c.total >= CASO_ATENCAO_MIN_MEDIDAS ? 'Sim' : 'Não',
-        });
-      }
-    }
-    for (const s of aplicado?.porSetor ?? []) {
-      linhas.push({
-        Bloco: 'Setor',
-        Item: s.setor,
-        'Medidas aplicadas': s.total,
-        Colaboradores: s.colaboradores_envolvidos,
-        Reincidentes: s.reincidentes,
-        Suspensões: s.suspensoes,
-        'Justas causas': s.justas_causas,
-      });
-    }
-    for (const g of aplicado?.porGestor ?? []) {
-      linhas.push({
-        Bloco: 'Gestor',
-        Item: g.gestor_nome,
-        'Medidas aplicadas': g.total,
-        Colaboradores: g.colaboradores_envolvidos,
-        Reincidentes: g.reincidentes,
-        Suspensões: g.suspensoes,
-        'Justas causas': g.justas_causas,
-      });
-    }
-    for (const c of aplicado?.heatmap ?? []) {
-      linhas.push({
-        Bloco: 'Heatmap',
-        Item: `${rotuloMes(c.mes)} · ${rotuloTipo(c.tipo)}`,
-        'Medidas aplicadas': c.total,
-      });
-    }
-    return linhas;
-  }, [aplicado, verNomes, inicio, fim]);
 
   const semDados = !isLoading && !isError && !periodoInvalido && (resumo?.total_medidas ?? 0) === 0;
 

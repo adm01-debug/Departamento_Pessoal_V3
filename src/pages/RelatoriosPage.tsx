@@ -1,21 +1,13 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId } from 'react';
+import { useState } from 'react';
 import { PageLayout } from '@/components/layout';
-import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText, Loader2, Mail, Send } from 'lucide-react';
+import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-import { useExcelExport } from '@/hooks/useExcelExport';
-import { usePDFExport } from '@/hooks/usePDFExport';
 import { RelatoriosAnalyticsTab } from '@/components/relatorios/RelatoriosAnalyticsTab';
 import { RelatoriosListaTab, type ReportDef } from '@/components/relatorios/RelatoriosListaTab';
 import { usePiiMask } from '@/hooks/usePiiMask';
@@ -23,8 +15,6 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatorioNaTelaDialog, type RelatorioAberto } from '@/components/relatorios/RelatorioNaTelaDialog';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
-import { auditoriaService } from '@/services/auditoriaService';
-import { toCsv } from '@/utils/csv';
 
 const relatorios: ReportDef[] = [
   {
@@ -351,7 +341,6 @@ async function fetchReportData(id: string, empresaId?: string) {
 }
 
 export default function RelatoriosPage() {
-  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
   const pii = usePiiMask();

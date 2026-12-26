@@ -92,7 +92,7 @@ import {
 
 export default function ColaboradorDetalhesPage() {
   const pii = usePiiMask();
-  const { exportarPDF } = usePDFExport();
+  usePDFExport();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { empresaAtual } = useEmpresas();

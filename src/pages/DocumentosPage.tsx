@@ -24,17 +24,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { documentoService, colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import {
   FileText,
   Upload,
-  Download,
   Eye,
   Trash2,
   Loader2,
   File,
   Sparkles,
-  Copy,
   CheckCircle2,
   Search,
   Filter,
@@ -197,32 +194,6 @@ export default function DocumentosPage() {
     }
   };
 
-  const handleDownload = async (doc: DocumentoListItem) => {
-    try {
-      const path = doc.storage_path || doc.url?.split(`${BUCKET}/`).pop();
-      if (!path) {
-        toast.error('Arquivo não encontrado');
-        return;
-      }
-
-      const { data, error } = await supabase.storage.from(BUCKET).download(path);
-      if (error) throw error;
-
-      const url = URL.createObjectURL(data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = doc.nome_arquivo || doc.nome || 'documento';
-      a.click();
-      URL.revokeObjectURL(url);
-      // Trilha LGPD — documentos de colaborador carregam PII (RG/CPF/CTPS...).
-      void registrarAcessoPII('documentos', 'download', {
-        empresaId,
-        registroId: doc.id,
-      });
-    } catch (e: unknown) {
-      toast.error(safeErrorMessage(e, 'Erro ao processar documento.'));
-    }
-  };
 
   const handleView = async (doc: DocumentoListItem) => {
     setSelectedDocForPreview(doc);

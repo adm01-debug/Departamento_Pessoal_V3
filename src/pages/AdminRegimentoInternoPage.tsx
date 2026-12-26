@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { todayLocalISO } from '@/utils/dateLocal';
-import { csvEscapeCell } from '@/utils/csv';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
@@ -24,7 +22,6 @@ import {
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import {
   Loader2,
   FileText,
@@ -35,7 +32,6 @@ import {
   Send,
   Bell,
   UserX,
-  Download,
   Pencil,
   Archive,
 } from 'lucide-react';

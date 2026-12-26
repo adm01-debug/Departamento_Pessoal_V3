@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { AlertTriangle, Download, Eye, FileDown, Fingerprint, RefreshCw } from 'lucide-react';
-import { toast } from 'sonner';
+import { AlertTriangle, Download, Eye, Fingerprint, RefreshCw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,14 +11,12 @@ import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { safeErrorMessage } from '@/utils/safeError';
 import {
   acaoEhSaidaDeDados,
   listarAcessosPii,
   listarAlertasPii,
   listarOperadores,
   listarSuspeitosPii,
-  trilhaParaCsv,
   DIAS_ALERTAS_PII,
   LIMITE_TRILHA,
   ROTULO_ACAO,
@@ -42,17 +39,6 @@ function diaIso(dias: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function baixarCsv(conteudo: string, nome: string) {
-  const blob = new Blob(['\ufeff', conteudo], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = nome;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
 
 /**
  * TRILHA DE ACESSO A PII (LGPD art. 37).
@@ -124,21 +110,6 @@ export function TrilhaAcessoPiiTab() {
     return <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>;
   }
 
-  const exportar = () => {
-    const linhas = eventos.data ?? [];
-    if (linhas.length === 0) {
-      toast.error('Nada para exportar neste filtro.');
-      return;
-    }
-    try {
-      baixarCsv(
-        trilhaParaCsv(linhas, nomePorUsuario),
-        `trilha-acesso-pii-${filtro.de ?? 'inicio'}-a-${filtro.ate ?? 'hoje'}.csv`
-      );
-    } catch (e) {
-      toast.error(safeErrorMessage(e, 'Não foi possível gerar o CSV.'));
-    }
-  };
 
   return (
     <div className="space-y-4">

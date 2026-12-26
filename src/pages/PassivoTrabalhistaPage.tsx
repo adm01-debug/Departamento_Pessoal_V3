@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   TrendingUp,
   Info,
-  Download,
   RefreshCw,
   DollarSign,
   PieChart,
@@ -39,10 +38,7 @@ import {
 } from 'recharts';
 import { format, addMonths, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { toast } from 'sonner';
 import { ChartSkeleton, KPICardSkeleton } from '@/components/ui/module-skeleton';
-import { exportPontoPDF } from '@/services/exportService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';

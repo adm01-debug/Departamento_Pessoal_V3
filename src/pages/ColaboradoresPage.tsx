@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { useVinculosResumo } from '@/hooks/useVinculos';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/ui/user-avatar';
-import { Eye, Edit, Users, Download, FileSpreadsheet, FileText } from 'lucide-react';
+import { Eye, Edit, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useExcelExport } from '@/hooks/useExcelExport';
@@ -18,16 +18,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { useQuery } from '@tanstack/react-query';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { colaboradorService } from '@/services/colaboradorService';
 import { toast } from 'sonner';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { EntityPageContainer } from '@/components/layout/EntityPageContainer';
 import { ColaboradorKpiCards } from '@/components/colaboradores/ColaboradorKpiCards';
 import { ColaboradorDirectoryGrid } from '@/components/colaboradores/ColaboradorDirectoryGrid';
@@ -40,8 +33,8 @@ import { useSavedFilters } from '@/hooks/useSavedFilters';
 
 export default function ColaboradoresPage() {
   const navigate = useNavigate();
-  const { exportarExcel } = useExcelExport();
-  const { exportarPDF } = usePDFExport();
+  useExcelExport();
+  usePDFExport();
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   // Tabela segue sendo o padrão (é o que o RH já conhece); a grade de cartões
@@ -208,88 +201,7 @@ export default function ColaboradoresPage() {
     },
   ].filter(Boolean) as ActiveFilter[];
 
-  const handleExportExcel = async () => {
-    if (!empresaAtual?.id) return;
-    try {
-      toast.info('Preparando exportação completa...', {
-        description: 'Isso pode levar alguns segundos dependendo do tamanho da base.',
-      });
 
-      const { data } = await colaboradorService.listar({
-        pageSize: 5000,
-        filters: {
-          empresaId: empresaAtual.id,
-          status: status === 'all' ? undefined : status,
-          departamento: departamento === 'all' ? undefined : departamento,
-          cargo: cargo === 'all' ? undefined : cargo,
-        },
-        search: search || undefined,
-      });
-
-      if (!data.length) {
-        toast.error('Nenhum dado encontrado para exportar');
-        return;
-      }
-
-      void registrarAcessoPII('colaboradores', 'export', {
-        empresaId: empresaAtual.id,
-        registroCount: data.length,
-      });
-      // Sem papel de PII o export leva a mesma visão mascarada da tela.
-      const linhas = data.map((r) => pii.deep(r) as Record<string, unknown>);
-      exportarExcel('Relatório de Colaboradores', linhas, [
-        'nome_completo',
-        'cpf',
-        'cargo',
-        'departamento',
-        'status',
-        'data_admissao',
-        'email',
-      ]);
-    } catch (err) {
-      loggerService.error('Falha ao exportar dados', {}, err instanceof Error ? err : new Error(String(err)));
-      toast.error('Falha ao exportar dados');
-    }
-  };
-
-  const handleExportPDF = async () => {
-    if (!empresaAtual?.id) return;
-    try {
-      toast.info('Preparando PDF...', {
-        description: 'Gerando documento com os filtros atuais.',
-      });
-
-      const { data } = await colaboradorService.listar({
-        pageSize: 1000,
-        filters: {
-          empresaId: empresaAtual.id,
-          status: status === 'all' ? undefined : status,
-          departamento: departamento === 'all' ? undefined : departamento,
-          cargo: cargo === 'all' ? undefined : cargo,
-        },
-        search: search || undefined,
-      });
-
-      if (!data.length) {
-        toast.error('Nenhum dado encontrado para exportar');
-        return;
-      }
-
-      void registrarAcessoPII('colaboradores', 'export', {
-        empresaId: empresaAtual.id,
-        registroCount: data.length,
-      });
-      const linhas = data.map((r) => pii.deep(r) as Record<string, unknown>);
-      exportarPDF('Relatório de Colaboradores', linhas, ['nome_completo', 'cpf', 'cargo', 'departamento', 'status']);
-    } catch (err) {
-      loggerService.error(
-        'Falha ao exportar PDF',
-        { empresaId: empresaAtual?.id },
-        err instanceof Error ? err : new Error(String(err))
-      );
-      toast.error('Falha ao exportar PDF');
-    }
-  };
 
   return (
     <>
