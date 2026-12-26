@@ -1,7 +1,6 @@
 import { StatusBadge } from '@/components/ui/status-badge';
 import { useState, useCallback } from 'react';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Building2, GitBranch, ArrowRight, Wallet } from 'lucide-react';

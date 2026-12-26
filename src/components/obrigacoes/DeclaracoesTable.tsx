@@ -4,7 +4,6 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { CheckCircle, Download } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import type { Tables } from '@/integrations/supabase/types';
 
 /** O status da DCTFWeb é singular/plural da declaração, não da guia. */

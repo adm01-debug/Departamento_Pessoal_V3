@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Plus, Trash2, MapPin, Pencil } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';

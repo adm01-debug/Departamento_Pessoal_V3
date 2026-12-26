@@ -36,6 +36,7 @@ import { toast } from 'sonner';
 import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+import { StatusBadge } from '@/components/ui/status-badge';
 
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
@@ -860,17 +861,7 @@ export default function SegurosVidaPage() {
                           {s.data_sinistro ? new Date(s.data_sinistro).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>
-                          <Badge
-                            variant={
-                              s.status === 'aberto'
-                                ? 'destructive'
-                                : s.status === 'em_analise'
-                                  ? 'secondary'
-                                  : 'default'
-                            }
-                          >
-                            {s.status || 'aberto'}
-                          </Badge>
+                          <StatusBadge status={s.status || 'aberto'} />
                         </TableCell>
                       </TableRow>
                     ))}

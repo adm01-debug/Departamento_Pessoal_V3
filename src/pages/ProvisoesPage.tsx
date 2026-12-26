@@ -26,7 +26,6 @@ import {
   AlertCircle,
   X,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';

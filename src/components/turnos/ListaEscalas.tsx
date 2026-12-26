@@ -42,7 +42,6 @@
 import { StatusBadge } from '@/components/ui/status-badge';
 import { useMemo } from 'react';
 import { ChevronRight, ListX } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/ui/user-avatar';
 import { cn } from '@/lib/utils';

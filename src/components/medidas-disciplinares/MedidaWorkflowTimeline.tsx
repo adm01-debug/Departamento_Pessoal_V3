@@ -2,7 +2,6 @@ import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery } from '@tanstack/react-query';
 import { medidasDisciplinaresService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -102,9 +101,9 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
                       <span className="text-sm font-medium">{cfg.label}</span>
                       {l.de_status && l.para_status && (
                         <span className="inline-flex items-center gap-1">
-                          <StatusBadge status={l.de_status} size="sm" />
+                          <StatusBadge status={l.de_status} size="sm" label={l.de_status} />
                           <span aria-hidden>→</span>
-                          <StatusBadge status={l.para_status} size="sm" />
+                          <StatusBadge status={l.para_status} size="sm" label={l.para_status} />
                         </span>
                       )}
                     </div>

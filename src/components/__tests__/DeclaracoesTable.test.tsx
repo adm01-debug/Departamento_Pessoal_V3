@@ -64,7 +64,7 @@ describe('SefipTable', () => {
 
   it('shows disponível icon for records with arquivo_url', () => {
     render(<SefipTable data={SEFIP_DATA} />);
-    expect(screen.getByText('✅ Disponível')).toBeInTheDocument();
+    expect(screen.getByText('Disponível')).toBeInTheDocument();
   });
 
   it('shows Baixar button when arquivo_url present', () => {
