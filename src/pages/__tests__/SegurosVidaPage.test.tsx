@@ -9,6 +9,7 @@ type Call = { table: string; op: string; args: unknown[] };
 const calls: Call[] = [];
 let updateRows: Array<{ id: string }> = [{ id: 'seg-1' }];
 let roles: string[] = ['rh'];
+let vinculos: Array<{ id: string; seguro_vida_id: string | null; colaborador: { nome_completo: string } }> = [];
 
 const seguro = {
   id: 'seg-1',
@@ -35,6 +36,7 @@ function builder(table: string) {
   b.then = (resolve: (v: unknown) => void) => {
     if (op === 'update') return resolve({ data: updateRows, error: null });
     if (table === 'seguros_vida' && op === 'select') return resolve({ data: [seguro], error: null });
+    if (table === 'seguros_colaboradores' && op === 'select') return resolve({ data: vinculos, error: null });
     return resolve({ data: [], error: null });
   };
   return b;
@@ -70,6 +72,7 @@ describe('SegurosVidaPage — editar apólice', () => {
     calls.length = 0;
     updateRows = [{ id: 'seg-1' }];
     roles = ['rh'];
+    vinculos = [];
     vi.mocked(toast.success).mockClear();
     vi.mocked(toast.error).mockClear();
   });
@@ -178,5 +181,17 @@ describe('SegurosVidaPage — excluir e permissões', () => {
     expect(screen.queryByRole('button', { name: 'Editar seguro' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Excluir seguro' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Novo Seguro/ })).not.toBeInTheDocument();
+  });
+
+  it('aba Colaboradores mostra seguradora e apólice no lugar do id interno', async () => {
+    vinculos = [{ id: 'sc-1', seguro_vida_id: 'seg-1', colaborador: { nome_completo: 'Ana Souza' } }];
+    renderPage();
+    await screen.findByText('Seguradora A');
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Colaboradores' }));
+
+    expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
+    const celula = screen.getByTitle('Seguradora A · nº AP-1');
+    expect(celula).toHaveTextContent('Seguradora A · nº AP-1');
+    expect(screen.queryByText('seg-1')).not.toBeInTheDocument();
   });
 });
