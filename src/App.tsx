@@ -51,6 +51,7 @@ const UsuariosPage = lazy(() => import('@/pages/UsuariosPage'));
 const PerfilPage = lazy(() => import('@/pages/PerfilPage'));
 const NotificacoesPage = lazy(() => import('@/pages/NotificacoesPage'));
 const IntegracoesPage = lazy(() => import('@/pages/IntegracoesPage'));
+const RegistrosExcluidosPage = lazy(() => import('@/pages/RegistrosExcluidosPage'));
 const BackupPage = lazy(() => import('@/pages/BackupPage'));
 const OrganogramaPage = lazy(() => import('@/pages/OrganogramaPage'));
 const PortalPage = lazy(() => import('@/pages/PortalPage'));
@@ -471,6 +472,15 @@ export default function App() {
           element={
             <PermissionRoute permission="auditoria.read">
               <LazyPage Component={AuditoriaPage} />
+            </PermissionRoute>
+          }
+        />
+        {/* A RPC decide no banco: só RH/administrador da empresa lê e restaura. */}
+        <Route
+          path="registros-excluidos"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={RegistrosExcluidosPage} />
             </PermissionRoute>
           }
         />
