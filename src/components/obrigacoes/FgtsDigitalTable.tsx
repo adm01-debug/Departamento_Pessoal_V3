@@ -131,10 +131,11 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                           size="sm"
                           variant="outline"
                           className="rounded-lg text-xs "
+                          aria-label={`Marcar a guia de ${competenciaTexto(g.competencia)} como paga`}
                           onClick={() => onMarcarPaga(g.id)}
                         >
                           <CheckCircle className="h-3 w-3 mr-1" />
-                          Paga
+                          Marcar como paga
                         </Button>
                       )}
                     </div>

@@ -15,6 +15,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { competenciaTexto, formatDate } from '@/utils/format';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Receipt, DollarSign, Building2, Plus, FileText, Shield, Loader2, Zap, Calculator, Key } from 'lucide-react';
 import { ObrigacoesKPIs } from '@/components/obrigacoes/ObrigacoesKPIs';
@@ -210,6 +212,34 @@ export default function ObrigacoesFiscaisPage() {
     onError: () => toast.error('Erro ao gerar guia'),
   });
 
+  /**
+   * Guia escolhida para baixa (E118) — guarda a ORIGEM, o id e o que o resumo
+   * do diálogo mostra. A baixa só é gravada depois da confirmação.
+   */
+  const [baixaAlvo, setBaixaAlvo] = useState<BaixaAlvo | null>(null);
+
+  const escolherBaixaFgtsOuInss = (id: string, tabela: GuiaTabela) => {
+    const guia = (tabela === 'guias_fgts' ? guiasFgts : guiasInss).find((g) => g.id === id);
+    setBaixaAlvo({
+      origem: tabela,
+      id,
+      competencia: guia?.competencia ?? null,
+      valor: guia?.valor_total ?? null,
+      vencimento: guia?.data_vencimento ?? null,
+    });
+  };
+
+  const escolherBaixaFgtsDigital = (id: string) => {
+    const guia = guiasFgtsDigital.find((g) => g.id === id);
+    setBaixaAlvo({
+      origem: 'guias_fgts_digital',
+      id,
+      competencia: guia?.competencia ?? null,
+      valor: guia?.valor_total ?? null,
+      vencimento: guia?.vencimento ?? null,
+    });
+  };
+
   const marcarPaga = useMutation({
     mutationFn: async ({ id, tabela }: { id: string; tabela: GuiaTabela }) => {
       // `.select('id')` devolve as linhas efetivamente alteradas: sem isso a
@@ -240,6 +270,8 @@ export default function ObrigacoesFiscaisPage() {
       qc.invalidateQueries({ queryKey: ['guias-inss'] });
       toast.success('Guia marcada como paga!');
     },
+    // Mesmo aviso de `marcarPagaFgtsDigital`: sem ele a falha de baixa era muda.
+    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao marcar guia como paga.')),
   });
 
   const marcarPagaFgtsDigital = useMutation({
@@ -526,7 +558,7 @@ export default function ObrigacoesFiscaisPage() {
                 guias={guiasFgts}
                 tabela="guias_fgts"
                 emptyMessage="Nenhuma guia FGTS gerada"
-                onMarcarPaga={(id, t) => marcarPaga.mutate({ id, tabela: t })}
+                onMarcarPaga={escolherBaixaFgtsOuInss}
               />
             </TabsContent>
             <TabsContent value="fgts_digital">
@@ -623,7 +655,7 @@ export default function ObrigacoesFiscaisPage() {
                     <FgtsDigitalTable
                       guias={guiasFgtsDigital}
                       emptyMessage="Nenhuma guia FGTS Digital emitida nesta empresa"
-                      onMarcarPaga={(id) => marcarPagaFgtsDigital.mutate(id)}
+                      onMarcarPaga={escolherBaixaFgtsDigital}
                     />
                   </>
                 )}
@@ -634,7 +666,7 @@ export default function ObrigacoesFiscaisPage() {
                 guias={guiasInss}
                 tabela="guias_inss"
                 emptyMessage="Nenhuma guia INSS gerada"
-                onMarcarPaga={(id, t) => marcarPaga.mutate({ id, tabela: t })}
+                onMarcarPaga={escolherBaixaFgtsOuInss}
               />
             </TabsContent>
             <TabsContent value="dctf">
@@ -752,7 +784,51 @@ export default function ObrigacoesFiscaisPage() {
           totalFgtsCompetencia={totalFgtsCompetencia}
           onGerada={() => qc.invalidateQueries({ queryKey: ['dctfweb'] })}
         />
+
+        <ConfirmDialog
+          trigger={<span className="hidden" aria-hidden="true" />}
+          titulo={
+            baixaAlvo
+              ? `Marcar a guia de ${competenciaTexto(baixaAlvo.competencia)} como paga?`
+              : 'Marcar a guia como paga?'
+          }
+          descricao={
+            baixaAlvo
+              ? `Valor ${baixaAlvo.valor === null || baixaAlvo.valor === undefined ? '—' : formatCurrency(Number(baixaAlvo.valor))} · vencimento ${
+                  baixaAlvo.vencimento ? formatDate(baixaAlvo.vencimento) : '—'
+                }. A baixa não pode ser desfeita por esta tela.${
+                  baixaAlvo.origem === 'guias_fgts_digital' ? '' : ' O pagamento fica com a data de hoje.'
+                }`
+              : ''
+          }
+          textoConfirmar="Marcar como paga"
+          textoCancelar="Voltar"
+          reversivel
+          pendente={!!baixaAlvo && (marcarPaga.isPending || marcarPagaFgtsDigital.isPending)}
+          abertoExterno={!!baixaAlvo}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setBaixaAlvo(null);
+          }}
+          onConfirm={async () => {
+            if (!baixaAlvo) return;
+            if (baixaAlvo.origem === 'guias_fgts_digital') {
+              await marcarPagaFgtsDigital.mutateAsync(baixaAlvo.id);
+            } else {
+              await marcarPaga.mutateAsync({ id: baixaAlvo.id, tabela: baixaAlvo.origem });
+            }
+            setBaixaAlvo(null);
+          }}
+        />
       </PageLayout>
     </>
   );
 }
+
+/** Guia escolhida para baixa: origem (tabela), id e o resumo lido do diálogo. */
+type BaixaAlvo = {
+  origem: GuiaTabela | 'guias_fgts_digital';
+  id: string;
+  competencia: string | null;
+  valor: number | string | null;
+  vencimento: string | null;
+};
