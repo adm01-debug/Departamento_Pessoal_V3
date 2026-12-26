@@ -64,6 +64,8 @@ export function useHorasExtras() {
     aprovar: aprovarMutation.mutateAsync,
     rejeitar: rejeitarMutation.mutateAsync,
     excluir: excluirMutation.mutateAsync,
+    /** A rejeição em andamento, separada da leitura (E117). */
+    rejeitando: rejeitarMutation.isPending,
     refetch: query.refetch,
   };
 }

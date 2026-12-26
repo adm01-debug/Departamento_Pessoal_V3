@@ -18,6 +18,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { faltasService } from '@/services';
 import { formatDate } from '@/utils/format';
 import type { Insertable } from '@/integrations/supabase/database.types';
+import type { FaltaComColaborador } from '@/services/faltasService';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -98,8 +99,9 @@ export default function FaltasPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [statusFilter, setStatusFilter] = useState('todos');
-
-  const { data: faltas = [], isLoading } = useQuery({
+  /** Falta escolhida para rejeitar: o diálogo só abre com clique explícito. */
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<FaltaComColaborador | null>(null);
+  const { data: faltas = [], isLoading } = useQuery<FaltaComColaborador[]>({
     queryKey: ['faltas', empresaAtual?.id],
     queryFn: () => faltasService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -476,7 +478,7 @@ export default function FaltasPage() {
                               variant="ghost"
                               aria-label="Rejeitar"
                               className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-                              onClick={() => rejeitar.mutate(f.id)}
+                              onClick={() => setRejeitarAlvo(f)}
                               disabled={rejeitar.isPending && rejeitar.variables === f.id}
                               title="Rejeitar"
                             >
@@ -524,6 +526,31 @@ export default function FaltasPage() {
           </CardContent>
         </Card>
       </PageLayout>
+
+      <ConfirmDialog
+        trigger={<span className="hidden" aria-hidden="true" />}
+        titulo={
+          rejeitarAlvo
+            ? `Rejeitar a falta de ${rejeitarAlvo.colaborador?.nome_completo?.trim() || 'colaborador sem nome'} em ${formatDate(rejeitarAlvo.data)}?`
+            : 'Rejeitar esta falta?'
+        }
+        descricao="A falta muda de situação e deixa de entrar no desconto assim que você confirmar."
+        textoConfirmar="Rejeitar falta"
+        textoCancelar="Voltar"
+        pendente={!!rejeitarAlvo && rejeitar.isPending}
+        abertoExterno={!!rejeitarAlvo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setRejeitarAlvo(null);
+        }}
+        onConfirm={async () => {
+          if (!rejeitarAlvo) return;
+          try {
+            await rejeitar.mutateAsync(rejeitarAlvo.id);
+          } finally {
+            setRejeitarAlvo(null);
+          }
+        }}
+      />
     </>
   );
 }
