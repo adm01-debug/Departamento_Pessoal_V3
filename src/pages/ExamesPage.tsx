@@ -214,9 +214,9 @@ export default function ExamesPage() {
       >
         <ExameKPIs data={agregados} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-          <div className="lg:col-span-3 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="space-y-4">
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-3">
               <DataTableToolbar
                 search={search}
                 onSearchChange={(v) => {
@@ -224,6 +224,7 @@ export default function ExamesPage() {
                   setPage(1);
                 }}
                 searchPlaceholder="Buscar por colaborador ou médico..."
+                className="mb-0 w-full sm:flex-1"
                 filters={[
                   {
                     key: 'tipo',
