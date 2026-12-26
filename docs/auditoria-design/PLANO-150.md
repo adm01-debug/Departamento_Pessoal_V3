@@ -1915,7 +1915,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -UP --multiline-dotall -n '<Button\b(?=(?:(?!</Button>).)*?\.mutate\()(?!(?:(?!</Button>).)*?(?:isPending|[pP]endente|podeIncluir|podeEnviar|isEncerrando))' src -g '*.tsx' -g '!**/__tests__/**' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' | rg -c '<Button'` sem resultado (hoje 30). `rg -UP --multiline-dotall -n '<Switch\b(?=(?:(?!/>).)*?\.mutate\()(?!(?:(?!/>).)*?isPending)' src -g '*.tsx' -g '!**/__tests__/**' | rg -c '<Switch'` sem resultado (hoje 2). `rg -n -A3 'type="submit"' src/components/colaborador-detalhes/BeneficiosTab.tsx src/pages/FinanceiroBancarioPage.tsx | rg -c 'isSubmitting|salvando'` = 2 ou mais (hoje sem resultado). Com rede lenta emulada a 1366x768, dois cliques em Salvar em /faltas, /planos-saude e /canal-etica geram 1 requisição de gravação. Em /seguros-vida, clicar na ação de uma linha não trava as outras.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E116, E117
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E120 — Fazer os 4 campos base mostrarem o erro com borda vermelha pelo aria-invalid
 

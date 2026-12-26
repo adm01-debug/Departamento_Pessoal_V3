@@ -39,6 +39,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
     },
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [removendo, setRemovendo] = useState<string | null>(null);
 
   const { register, handleSubmit, reset, watch, control, formState } = useForm<VinculoForm>({
     defaultValues: {
@@ -203,7 +204,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                         size="icon"
                         aria-label="Excluir"
                         className="rounded-xl text-destructive hover:bg-destructive/10 h-8 w-8"
-                        onClick={() => desvincularBeneficio(b.id)}
+                        onClick={() => setRemovendo(b.id)}
                         title="Remover Benefício"
                       >
                         <Trash2 className="h-4 w-4" />
