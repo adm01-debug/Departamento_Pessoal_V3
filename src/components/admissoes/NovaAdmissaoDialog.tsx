@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
@@ -300,14 +301,13 @@ export function NovaAdmissaoDialog({
                         </div>
                         <div>
                           <Label htmlFor="cpf">CPF</Label>
-                          <Input
+                          <CPFInput
                             id="cpf"
                             value={form.cpf}
-                            onChange={(e) => {
-                              handleChange('cpf', e.target.value);
+                            onChange={(v) => {
+                              handleChange('cpf', v);
                               if (erroCpf) setErroCpf(null);
                             }}
-                            placeholder="000.000.000-00"
                             aria-invalid={!!erroCpf}
                             aria-describedby={erroCpf ? 'cpf-erro' : undefined}
                             className={erroCpf ? 'border-destructive' : undefined}
