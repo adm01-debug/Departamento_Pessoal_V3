@@ -27,7 +27,7 @@ export interface BackupManifest {
   backup_id: string;
   generated_at: string;
   generated_by: string | null;
-  destino: 'storage' | 'inline';
+  destino: 'storage';
   concluido: boolean;
   proxima_tabela: string | null;
   tables: string[];

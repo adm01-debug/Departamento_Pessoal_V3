@@ -199,13 +199,7 @@ export const CONTRATOS: Record<string, Contrato> = {
     ['empresa_id', 'admissao_id', 'token_id'],
   ),
   'enviar-esocial': schema({ empresaId: E, eventoId: ID }, ['empresaId', 'eventoId']),
-  'enviar-relatorio': schema(
-    {
-      tipoRelatorio: 'folha_resumo', formato: 'csv', emailDestinatario: 'pessoa@exemplo.com',
-      parametros: { empresaId: E },
-    },
-    ['tipoRelatorio', 'formato', 'emailDestinatario', 'parametros', 'parametros.empresaId'],
-  ),
+  'enviar-relatorio': semEntrada,
   'eventos-despachante': {
     tipo: 'externo',
     motivo: 'kit promo-tarefas (vendorizado, travado por hash)',
@@ -216,7 +210,7 @@ export const CONTRATOS: Record<string, Contrato> = {
     motivo: 'kit promo-tarefas (vendorizado, travado por hash), com versão própria de contrato por evento',
     testes: '_shared/eventosInbox.contrato.test.ts',
   },
-  exportacao: schema({ action: 'colaboradores', empresaId: E }, ['action']),
+  exportacao: semEntrada,
   'external-db-bridge': schema({ action: 'select', table: 'colaboradores', columns: 'id', limit: 1 }, ['action'], {
     invalidos: [['campo desconhecido', { action: 'select', table: 'colaboradores', sql: 'x' }, 'sql']],
   }),
@@ -310,7 +304,7 @@ export const CONTRATOS: Record<string, Contrato> = {
     { empresaId: E, folhaId: ID, version: 1, motivo: 'Correção de lançamento' },
     ['empresaId', 'folhaId', 'version', 'motivo'],
   ),
-  relatorio: schema({ tipo: 'folha', empresaId: E, competencia: COMP }, ['tipo', 'empresaId', 'competencia']),
+  relatorio: semEntrada,
   // Desligada (410): só confere se o corpo é JSON e ignora o conteúdo.
   'sincronizar-bitrix': semEntrada,
   'tabelas-dominio': schema({ type: 'cbo' }, ['type'], {

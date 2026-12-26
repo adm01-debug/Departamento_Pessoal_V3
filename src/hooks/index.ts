@@ -32,8 +32,6 @@ export { useContratos } from './useContratos';
 export { useDesligamentos } from './useDesligamentos';
 export { usePonto } from './usePonto';
 export { useDocumentos } from './useDocumentos';
-export { usePDFExport } from './usePDFExport';
-export { useExcelExport } from './useExcelExport';
 export { useESocial } from './useESocial';
 export { useLocaisTrabalho } from './useLocaisTrabalho';
 export { useHistoricoContratos } from './useHistoricoContratos';

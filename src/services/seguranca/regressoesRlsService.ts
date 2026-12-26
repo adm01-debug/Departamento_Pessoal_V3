@@ -1,6 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
-import { toCsv } from '@/utils/csv';
 
 /**
  * REGRESSÕES DE RLS — leitura da varredura diária de políticas.
@@ -73,20 +72,4 @@ export function montarPanorama(linhas: RegressaoRls[], limite = LIMITE_REGRESSOE
     historico,
     janelaCompleta: linhas.length < limite,
   };
-}
-
-const COLUNAS_CSV = ['scan_at', 'tabela', 'policy_name', 'cmd', 'motivo'];
-
-export function gerarCsvRegressoes(achados: RegressaoRls[]): string {
-  return toCsv(
-    achados.map((l) => ({
-      scan_at: l.scan_at,
-      tabela: l.tabela,
-      policy_name: l.policy_name,
-      cmd: l.cmd ?? '',
-      motivo: l.motivo,
-    })),
-    COLUNAS_CSV,
-    { delimiter: ';' }
-  );
 }

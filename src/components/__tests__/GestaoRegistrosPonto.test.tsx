@@ -71,11 +71,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-vi.mock('@/services/exportService', () => ({
-  exportPontoCSV: vi.fn(),
-  exportPontoPDF: vi.fn(),
-}));
-
 vi.mock('@/services/batidasPontoService', () => ({
   batidasPontoService: { list: vi.fn() },
 }));
@@ -156,13 +151,6 @@ describe('GestaoRegistrosPonto', () => {
     vi.mocked(useQuery).mockReturnValue({ data: [], isLoading: false } as never);
     render(<GestaoRegistrosPonto />);
     expect(screen.getByPlaceholderText(/Buscar/i)).toBeInTheDocument();
-  });
-
-  it('renders export buttons', () => {
-    vi.mocked(useQuery).mockReturnValue({ data: [], isLoading: false } as never);
-    render(<GestaoRegistrosPonto />);
-    expect(screen.getByText('CSV')).toBeInTheDocument();
-    expect(screen.getByText('PDF')).toBeInTheDocument();
   });
 
   it('renders colaborador name in table when data loaded', () => {

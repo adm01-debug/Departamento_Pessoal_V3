@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronDown, History } from 'lucide-react';
-import { toast } from 'sonner';
 import { motion, type Variants } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 // FONTE ÚNICA do modo de movimento do app (ver `src/lib/motionMode.ts`): NUNCA
 // ler `useReducedMotion()` do Framer direto aqui — ver o bloco "CASCATA
 // SEQUENCIAL" mais abaixo.
 import { useMovimentoReduzido } from '@/lib/motionMode';
-import { exportPontoCSV } from '@/services/exportService';
 import { AuditoriaChips } from './AuditoriaChips';
 import { AuditoriaDetalheDialog } from './AuditoriaDetalheDialog';
 import { AuditoriaEvento, type ResponsavelResolvido } from './AuditoriaEvento';
@@ -19,7 +17,6 @@ import {
   aplicarFiltros,
   contarPorModulo,
   filtrosAtivos,
-  linhasParaExport,
   normalizarEvento,
   opcoesDeAcao,
   opcoesDeResponsavel,
@@ -410,7 +407,7 @@ export function PerformanceAuditTimeline({ colaboradores = [], empresaId }: Perf
     setDetalhe(evento);
     setDetalheAberto(true);
   };
-  const [exportando, setExportando] = useState(false);
+  const [exportando] = useState(false);
 
   const eventos = useMemo(() => (logs as unknown[]).map(normalizarEvento), [logs]);
   const filtrados = useMemo(() => aplicarFiltros(eventos, filtros), [eventos, filtros]);
@@ -564,22 +561,6 @@ export function PerformanceAuditTimeline({ colaboradores = [], empresaId }: Perf
 
   const alterarFiltros = (parcial: Partial<FiltrosAuditoria>) => setFiltros((f) => ({ ...f, ...parcial }));
 
-  const exportar = () => {
-    if (filtrados.length === 0) {
-      toast.info('Nenhum evento para exportar com os filtros atuais.');
-      return;
-    }
-    setExportando(true);
-    try {
-      exportPontoCSV(linhasParaExport(filtrados), 'auditoria-desempenho.csv');
-      toast.success(`Trilha exportada (${filtrados.length} ${filtrados.length === 1 ? 'evento' : 'eventos'}).`);
-    } catch {
-      toast.error('Não foi possível exportar a trilha agora.');
-    } finally {
-      setExportando(false);
-    }
-  };
-
   /**
    * Alterna o dia. Três caminhos, todos explícitos:
    *   • `aberto`     → começa o RECOLHIMENTO: o conteúdo permanece montado
@@ -626,7 +607,6 @@ export function PerformanceAuditTimeline({ colaboradores = [], empresaId }: Perf
         responsaveis={responsaveis}
         ativos={filtrosAtivos(filtros)}
         onLimpar={() => setFiltros(FILTROS_VAZIOS)}
-        onExportar={exportar}
         exportando={exportando}
       />
 

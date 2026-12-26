@@ -6,17 +6,15 @@ import { HelmetProvider } from 'react-helmet-async';
 import { makeChain, type Chain } from '@/test/chain';
 import MedidasAnalyticsPage from '@/pages/MedidasAnalyticsPage';
 
-const { rpcMock, fromMock, hasRoleMock, exportarExcelMock } = vi.hoisted(() => ({
+const { rpcMock, fromMock, hasRoleMock } = vi.hoisted(() => ({
   rpcMock: vi.fn(),
   fromMock: vi.fn(),
   hasRoleMock: vi.fn(),
-  exportarExcelMock: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: rpcMock, from: fromMock } }));
 vi.mock('@/hooks/useEmpresas', async () => (await import('@/test/empresaMock')).useEmpresasMockModule());
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ hasRole: hasRoleMock }) }));
-vi.mock('@/hooks/useExcelExport', () => ({ useExcelExport: () => ({ exportarExcel: exportarExcelMock }) }));
 
 /** Três medidas aplicadas da Ana (caso de atenção), uma do Bruno e um rascunho ignorado. */
 const MEDIDAS = [
@@ -169,38 +167,6 @@ describe('MedidasAnalyticsPage', () => {
     // O nome nem é pedido ao banco.
     await waitFor(() => expect(chainMedidas.select).toHaveBeenCalled());
     expect(chainMedidas.select.mock.calls[0][0] as string).not.toContain('nome_completo');
-  });
-
-  it('exporta o que está na tela', async () => {
-    renderPage();
-    await screen.findByText('Ana Souza');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Exportar análise' }));
-
-    expect(exportarExcelMock).toHaveBeenCalledTimes(1);
-    const [titulo, dados] = exportarExcelMock.mock.calls[0] as [string, Record<string, unknown>[], string[]];
-    expect(titulo).toContain('Reincidencia');
-    const blocos = dados.map((linha) => linha.Bloco);
-    expect(blocos).toContain('Resumo');
-    expect(blocos).toContain('Colaborador');
-    expect(blocos).toContain('Setor');
-    expect(blocos).toContain('Gestor');
-    expect(blocos).toContain('Heatmap');
-    const ana = dados.find((linha) => linha.Item === 'Ana Souza');
-    expect(ana).toMatchObject({ 'Medidas aplicadas': 3, 'Caso de atenção': 'Sim' });
-  });
-
-  it('não exporta nome de colaborador sem permissão de papel', async () => {
-    hasRoleMock.mockReturnValue(false);
-    renderPage();
-    await screen.findByTestId('sem-permissao-nomes');
-    // Espera a apuração chegar: antes dela não há nada na tela para exportar.
-    await waitFor(() => expect(screen.getByTestId('ranking-setores')).toBeInTheDocument());
-
-    fireEvent.click(screen.getByRole('button', { name: 'Exportar análise' }));
-
-    const [, dados] = exportarExcelMock.mock.calls[0] as [string, Record<string, unknown>[], string[]];
-    expect(dados.map((linha) => linha.Bloco)).not.toContain('Colaborador');
   });
 
   it('avisa quando a função do banco recusa o papel, mantendo a apuração das aplicadas', async () => {
