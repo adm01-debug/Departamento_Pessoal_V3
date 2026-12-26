@@ -312,8 +312,8 @@ export default function AdminAsoWorkflowPage() {
                   <Label className="text-muted-foreground" htmlFor={`resultado-label-${uid}`}>
                     Resultado
                   </Label>
-                  <div className="capitalize font-medium" id={`resultado-label-${uid}`}>
-                    {selected.resultado ?? '—'}
+                  <div className="font-medium" id={`resultado-label-${uid}`}>
+                    {rotulo(selected.resultado)}
                   </div>
                 </div>
                 <div>
