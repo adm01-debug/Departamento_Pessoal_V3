@@ -8,6 +8,8 @@ import { PageLayout } from '@/components/layout';
 import { FormField, FormSelect } from '@/components/forms';
 import { FormSection, FormActions } from '@/components/forms/FormSection';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { useBeneficios } from '@/hooks/useBeneficios';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -112,7 +114,7 @@ export default function BeneficioFormPage() {
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-4xl mx-auto">
             <FormSection title="Definição do Plano" description="Informações básicas do benefício para a empresa">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                 <FormField
                   label="Nome do Plano"
                   placeholder="Ex: Vale Refeição Flex"
@@ -143,27 +145,22 @@ export default function BeneficioFormPage() {
                   error={errors.valor?.message}
                 />
 
-                <div className="flex flex-col gap-2 pt-8">
-                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="space-y-2">
+                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Elegibilidade
-                  </label>
+                  </Label>
                   <div className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      {...register('obrigatorio_por_lei')}
-                      id="obrigatorio_por_lei"
-                      className="rounded border-border"
-                    />
-                    <label htmlFor="obrigatorio_por_lei" className="text-sm">
+                    <Checkbox id="obrigatorio_por_lei" {...register('obrigatorio_por_lei')} />
+                    <Label htmlFor="obrigatorio_por_lei" className="text-sm font-normal">
                       Benefício Obrigatório (Convenção Coletiva)
-                    </label>
+                    </Label>
                   </div>
                   {isEdit && (
                     <div className="flex items-center gap-2">
-                      <input type="checkbox" {...register('ativo')} id="ativo" className="rounded border-border" />
-                      <label htmlFor="ativo" className="text-sm">
+                      <Checkbox id="ativo" {...register('ativo')} />
+                      <Label htmlFor="ativo" className="text-sm font-normal">
                         Benefício ativo
-                      </label>
+                      </Label>
                     </div>
                   )}
                 </div>

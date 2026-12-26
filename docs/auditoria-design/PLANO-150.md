@@ -1691,7 +1691,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'grid grid-cols-1 md:grid-cols-2 gap-6|type="checkbox"|pt-8' src/pages/BeneficioFormPage.tsx` = 0 (hoje 4). Em 1366x768: 2 campos por linha ocupam os 896px do formulário e os rótulos de Valor e Elegibilidade ficam no mesmo topo (até 1px de diferença). Em 375: 1 campo por linha, sem rolagem lateral. Ao editar, marcar Benefício Obrigatório, salvar e reabrir, a marcação continua.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E104 — Ajustar proporção e densidade de /turnos
 
@@ -1705,7 +1705,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-\[(8|9|10|11|13)px\]' src/components/turnos/CalendarioSemanal.tsx src/components/turnos/ColunaLateralTurnos.tsx src/components/turnos/BarraFiltrosEscalas.tsx = 0 (hoje 36) e rg -n 'LARGURA_MAX_GRADE' src/components/turnos = 0 (hoje 2). Os testes de src/components/turnos passam. npm run verificar:layout e npm run verificar:tipografia passam. Em 1366x768 o domingo aparece inteiro, todas as células têm a mesma altura, 'Turnos cadastrados' aparece sem corte e os 4 controles da barra têm a mesma altura. Em 1920 a grade ocupa a largura do card. Em 375 a grade rola só dentro do card. Nenhum alvo de clique tem menos de 24px.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E023, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E105 — Ajustar proporção e densidade de /cargos
 
@@ -1719,7 +1719,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'Lvl|Outras ações específicas|md:grid-cols-4' src/pages/CargosPage.tsx = 0 (hoje 3) e rg -n 'text-\[1[01]px\]' src/pages/CargosPage.tsx = 0 (hoje 7). Em 1366x768 a tabela começa acima de y=290 e mostra pelo menos 8 cargos. Em 1920 a descrição usa até 420px. Em 375 a página não rola para o lado.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E042, E044, E081, E082
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E106 — Ajustar proporção e densidade de /sst
 

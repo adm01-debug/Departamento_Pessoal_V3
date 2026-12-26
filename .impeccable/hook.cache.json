@@ -205,6 +205,11 @@
             "border-accent-on-rounded:742",
             "border-accent-on-rounded:748"
           ]
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\BeneficioFormPage.tsx": {
+          "editCount": 3,
+          "findings": [],
+          "cleanAcked": true
         }
       }
     }
