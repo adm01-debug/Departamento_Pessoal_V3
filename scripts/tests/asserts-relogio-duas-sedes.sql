@@ -104,6 +104,16 @@ UPDATE ponto_rep_funcionarios SET colaborador_id=NULL, vinculo_metodo=NULL WHERE
 SELECT pg_temp.grava(1,5,'2026-12-11',pg_temp.marca('E1=14:00','S1=18:05'));
 SELECT pg_temp.processa();
 SELECT pg_temp.espera(pg_temp.dia(:c,'2026-12-11')='1e07:00 2s11:00 3e14:00 4s18:05' AND (SELECT erro_processamento LIKE '%batida sem marcacao%' FROM ponto_rep_dias WHERE data='2026-12-11' AND funcionario_codigo=5), 'vinculo trocado: corrige e avisa o RH');
+UPDATE ponto_rep_funcionarios SET colaborador_id='00000000-0000-4000-8000-0000000000c4', vinculo_metodo='cpf' WHERE codigo=9;
+-- o RH passa o codigo de SP para outra pessoa: quem perdeu o codigo e revisto e avisado sem reenvio
+SELECT pg_temp.grava(1,5,'2026-12-14',pg_temp.marca('E1=14:00','S1=18:00'));
+SELECT pg_temp.grava(2,9,'2026-12-14',pg_temp.marca('E1=07:00','S1=11:00'));
+SELECT pg_temp.processa();
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
+SELECT vincular_funcionario_relogio((SELECT id FROM ponto_rep_funcionarios WHERE codigo=9), '00000000-0000-4000-8000-0000000000c3');
+SET LOCAL request.jwt.claims='{"role":"service_role"}';
+SELECT pg_temp.processa();
+SELECT pg_temp.espera((SELECT erro_processamento LIKE '%batida sem marcacao no relogio em 2026-12-14%' FROM ponto_rep_dias WHERE data='2026-12-14' AND funcionario_codigo=5) AND pg_temp.dia('00000000-0000-4000-8000-0000000000c3','2026-12-14')='1e07:00 2s11:00', 'trocar o vinculo avisa o RH na hora');
 -- um dia que o banco recusa nao desfaz os outros
 SELECT pg_temp.grava(1,5,'2026-12-12',pg_temp.marca('E1=08:00','S1=12:00','E2=13:00','S2=17:00'));
 SELECT pg_temp.processa();

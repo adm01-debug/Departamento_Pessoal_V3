@@ -40,9 +40,12 @@ SELECT CASE WHEN count(*) = 6 THEN 'ok' ELSE 'FALHOU: avisos, resumo do ponto ou
   FROM pg_policies WHERE schemaname = 'public' AND permissive = 'RESTRICTIVE' AND policyname IN (
     'notificacoes_do_destinatario_select', 'notificacoes_do_destinatario_update', 'notificacoes_do_destinatario_delete',
     'registros_ponto_restrito_update', 'registros_ponto_restrito_delete', 'pcs_grades_so_quem_gere');
-SELECT CASE WHEN count(*) = 7 THEN 'ok' ELSE 'FALHOU: funcoes sem papel: ' || count(*) END
+SELECT CASE WHEN count(*) = 10 THEN 'ok' ELSE 'FALHOU: funcoes sem papel: ' || count(*) END
   FROM pg_proc WHERE pronamespace = 'public'::regnamespace AND prosecdef
    AND proname IN ('pcs_simular_impacto', 'pcs_grades_mercado', 'contrato_montar_variaveis', 'get_indicadores_pessoal',
-                   'aprovar_despesa', 'rejeitar_despesa', 'medida_aprovar')
+                   'aprovar_despesa', 'rejeitar_despesa', 'medida_aprovar', 'medida_rejeitar', 'medida_arquivar',
+                   'medida_enviar_aprovacao')
    AND prosrc ~ '(pcs_pode_gerir_plano|pode_gerir_rh|pode_gerir_pessoas)'
    AND prosrc !~ '(pcs_pode_ver_plano|user_belongs_to_empresa|get_user_empresas)';
+SELECT CASE WHEN count(*) = 1 THEN 'ok' ELSE 'FALHOU: trava da propria despesa' END
+  FROM pg_trigger WHERE tgrelid = 'public.despesas'::regclass AND tgname = 'trg_despesa_propria_so_comprovante' AND tgenabled = 'O';
