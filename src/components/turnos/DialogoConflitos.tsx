@@ -103,18 +103,44 @@ export function DialogoConflitos({
                       <span className="min-w-0 flex-1 truncate text-[10px]">
                         {turno?.nome ?? escala.turno?.nome ?? 'Turno'} · {faixaHoraria(turno ?? escala.turno ?? null)}
                       </span>
-                      {podeGerenciar && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
-                          onClick={() => onExcluir(escala.id)}
-                          disabled={excluindo}
-                        >
-                          <Trash2 className="h-3 w-3" aria-hidden />
-                          Excluir
-                        </Button>
-                      )}
+                      {podeGerenciar &&
+                        (confirmandoId === escala.id ? (
+                          <span className="flex shrink-0 items-center gap-1">
+                            <span className="text-[10px] text-muted-foreground">Excluir esta escala?</span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-6 px-1.5 text-[10px]"
+                              onClick={() => setConfirmandoId(null)}
+                              disabled={excluindo}
+                            >
+                              Cancelar
+                            </Button>
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              className="h-6 px-1.5 text-[10px]"
+                              onClick={() => {
+                                setConfirmandoId(null);
+                                onExcluir(escala.id);
+                              }}
+                              disabled={excluindo}
+                            >
+                              Excluir
+                            </Button>
+                          </span>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
+                            onClick={() => setConfirmandoId(escala.id)}
+                            disabled={excluindo}
+                          >
+                            <Trash2 className="h-3 w-3" aria-hidden />
+                            Excluir
+                          </Button>
+                        ))}
                     </li>
                   );
                 })}
