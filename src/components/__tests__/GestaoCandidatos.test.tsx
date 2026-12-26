@@ -525,17 +525,18 @@ describe('GestaoCandidatos', () => {
         atuais saem da medição do maior valor (94px + padding 24px + chevron
         14px + folga) — nenhum rótulo/valor corta. */
 
-  it('mantém busca, filtros e ações numa ÚNICA linha — sem "Limpar filtros" órfão', () => {
+  it('mantém busca, filtros e ações numa ÚNICA linha a partir de 1280px — sem "Limpar filtros" órfão', () => {
     montar();
     const busca = screen.getByLabelText('Buscar candidatos');
     const faixa = busca.parentElement!.parentElement!;
 
-    // `flex-nowrap` SEM prefixo: a linha NÃO quebra em viewport nenhum. Quem
-    // absorve a sobra é só a busca (`flex-1`); se o espaço faltar, o
-    // `overflow-auto` do `<main>` rola na horizontal — encolher/rolar, nunca
-    // empilhar.
-    expect(faixa).toHaveClass('flex', 'flex-nowrap', 'items-center', 'gap-2');
-    expect(faixa).not.toHaveClass('flex-wrap');
+    // `flex-wrap` por padrão e `xl:flex-nowrap`: abaixo de 1280px a faixa
+    // QUEBRA (a linha única estourava a tela em 1366/1280/375 e escondia
+    // "Limpar filtros"); de 1280px em diante continua uma linha só. Quem
+    // absorve a sobra é só a busca (`flex-1`).
+    expect(faixa).toHaveClass('flex', 'flex-wrap', 'items-center', 'gap-2');
+    expect(faixa).toHaveClass('xl:flex-nowrap', 'xl:gap-1', '2xl:gap-2');
+    expect(busca.parentElement).toHaveClass('flex-1', 'basis-full', 'md:basis-0');
 
     // Linha 1 da referência = busca + os 5 filtros + o bloco de ações, todos
     // irmãos DENTRO da mesma faixa (5 comboboxes = Departamento..Período).
