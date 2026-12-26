@@ -1,4 +1,5 @@
 import { formatCurrency } from '@/utils/format';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -408,7 +409,7 @@ export default function ValesPage() {
                           <TableCell>{fmt(r.valor_mensal)}</TableCell>
                           <TableCell>{r.dias_uteis ?? '-'}</TableCell>
                           <TableCell>
-                            <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell className="text-right">
                             <Button

@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -177,9 +178,7 @@ export default function CentrosCustoPage() {
                     <TableCell>{c.codigo || '—'}</TableCell>
                     <TableCell className="max-w-[200px] truncate">{c.descricao || '—'}</TableCell>
                     <TableCell>
-                      <Badge variant={c.ativo !== false ? 'default' : 'secondary'}>
-                        {c.ativo !== false ? 'Ativo' : 'Inativo'}
-                      </Badge>
+                      <StatusBadge status={c.ativo !== false ? 'ativo' : 'inativo'} />
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">

@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -129,15 +130,7 @@ export default function DepartamentosPage() {
               )}
             </TableCell>
             <TableCell>
-              <Badge
-                className={
-                  dept.ativo !== false
-                    ? 'bg-success/10 text-success border-0 text-[10px]'
-                    : 'bg-muted text-muted-foreground border-0 text-[10px]'
-                }
-              >
-                {dept.ativo !== false ? 'Ativo' : 'Inativo'}
-              </Badge>
+              <StatusBadge status={dept.ativo !== false ? 'ativo' : 'inativo'} />
             </TableCell>
             <TableCell className="text-right">
               {podeGerir && (

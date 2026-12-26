@@ -1,4 +1,5 @@
 import { formatCurrency } from '@/utils/format';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -332,7 +333,7 @@ export default function ConveniosPage() {
                           <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
                           <TableCell>{r.limite_global ? fmt(Number(r.limite_global)) : '-'}</TableCell>
                           <TableCell>
-                            <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell>
                             {podeGerir && (
@@ -479,7 +480,7 @@ export default function ConveniosPage() {
                           <TableCell>{v.limite_individual ? fmt(v.limite_individual) : '-'}</TableCell>
                           <TableCell>{v.saldo_utilizado ? fmt(v.saldo_utilizado) : 'R$ 0,00'}</TableCell>
                           <TableCell>
-                            <Badge variant={v.ativo ? 'default' : 'secondary'}>{v.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={v.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell>
                             <ConfirmDialog

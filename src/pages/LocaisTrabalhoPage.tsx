@@ -1,4 +1,5 @@
 import { useState, useCallback, useId } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useLocaisTrabalho } from '@/hooks/useLocaisTrabalho';
 import type { Tables } from '@/integrations/supabase/types';
 import { Card, CardContent } from '@/components/ui/card';
@@ -208,15 +209,7 @@ export default function LocaisTrabalhoPage() {
           <TableCell className="text-sm font-body">{[l.cidade, l.uf].filter(Boolean).join('/') || '—'}</TableCell>
           <TableCell className="text-sm font-mono">{l.cep || '—'}</TableCell>
           <TableCell>
-            <Badge
-              className={
-                l.ativo !== false
-                  ? 'bg-success/10 text-success border-0 text-[10px]'
-                  : 'bg-muted text-muted-foreground border-0 text-[10px]'
-              }
-            >
-              {l.ativo !== false ? 'Ativo' : 'Inativo'}
-            </Badge>
+            <StatusBadge status={l.ativo !== false ? 'ativo' : 'inativo'} />
           </TableCell>
           <TableCell className="text-right pr-6">
             <Button

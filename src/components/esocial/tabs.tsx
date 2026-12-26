@@ -100,7 +100,7 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                         {eventos.find((e) => e.id === log.evento_id)?.tipo_evento || 'S-XXXX'}
                       </td>
                       <td className="px-4 py-3">
-                        <StatusBadge status={log.status} tom={statusVariant(log.status)} />
+                        <StatusBadge status={log.status ?? 'pendente'} />
                       </td>
                       <td className="px-4 py-3 text-muted-foreground">{log.duracao_ms}ms</td>
                       <td className="px-4 py-3 text-right">

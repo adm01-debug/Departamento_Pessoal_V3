@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useCargos } from '@/hooks/useCargos';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -216,15 +217,7 @@ export default function CargosPage() {
               {cargo.salario_base ? formatCurrency(cargo.salario_base) : '-'}
             </TableCell>
             <TableCell>
-              <Badge
-                className={
-                  cargo.ativo !== false
-                    ? 'bg-success/10 text-success border-0 text-[10px]'
-                    : 'bg-muted text-muted-foreground border-0 text-[10px]'
-                }
-              >
-                {cargo.ativo !== false ? 'Ativo' : 'Inativo'}
-              </Badge>
+              <StatusBadge status={cargo.ativo !== false ? 'ativo' : 'inativo'} />
             </TableCell>
             <TableCell className="text-right pr-6">
               <div className="flex justify-end gap-1">
