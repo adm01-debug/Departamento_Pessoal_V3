@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -59,6 +60,7 @@ function formatarDataHora(valor?: string | null) {
 }
 
 export default function IndicadoresPessoalPage() {
+  const navigate = useNavigate();
   const { empresaAtualId } = useEmpresas();
   const [janela, setJanela] = useState<Janela>('90');
   const { data, isLoading, isFetching, isError, error, refetch } = useIndicadoresPessoal(
