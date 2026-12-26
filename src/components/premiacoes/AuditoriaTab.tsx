@@ -9,7 +9,6 @@ import {
   ChevronLeft,
   ChevronRight,
   DollarSign,
-  Download,
   FileSearch,
   FileText,
   Plug,
@@ -81,7 +80,6 @@ interface AuditoriaTabProps {
   carregando?: boolean;
   erro?: boolean;
   onTentarNovamente?: () => void;
-  onExportar: (formato: 'csv' | 'pdf') => void;
 }
 
 const ICONE_CATEGORIA: Record<CategoriaAuditoriaId, LucideIcon> = {
@@ -497,7 +495,6 @@ export function AuditoriaTab({
   carregando = false,
   erro = false,
   onTentarNovamente,
-  onExportar,
 }: AuditoriaTabProps) {
   const { user } = useAuth();
   const [filtros, setFiltros] = useState<FiltrosAuditoria>(FILTROS_AUDITORIA_INICIAIS);
@@ -817,28 +814,6 @@ export function AuditoriaTab({
                   <span className="max-[1439px]:hidden">Limpar filtros</span>
                   <span className="max-[1439px]:inline min-[1440px]:hidden">Limpar</span>
                 </MotionButton>
-                <div className="ml-0 flex shrink-0 items-center gap-3 min-[1600px]:ml-2">
-                  <MotionButton
-                    {...entradaControle(8)}
-                    type="button"
-                    variant="outline"
-                    className="h-10 shrink-0 gap-1.5 rounded-[10px] border-success/45 bg-success/12 px-4 text-[13px] font-semibold text-success transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-success/65 hover:bg-success/20 hover:shadow-[0_0_12px_hsl(var(--success)/0.14)]"
-                    onClick={() => onExportar('csv')}
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Pagamentos CSV
-                  </MotionButton>
-                  <MotionButton
-                    {...entradaControle(9)}
-                    type="button"
-                    variant="outline"
-                    className="h-10 shrink-0 gap-1.5 rounded-[10px] border-destructive/45 bg-destructive/12 px-4 text-[13px] font-semibold text-destructive transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-destructive/65 hover:bg-destructive/20 hover:shadow-[0_0_12px_hsl(var(--destructive)/0.14)]"
-                    onClick={() => onExportar('pdf')}
-                  >
-                    <FileText className="h-4 w-4" aria-hidden="true" />
-                    Pagamentos PDF
-                  </MotionButton>
-                </div>
               </div>
             </div>
           </section>

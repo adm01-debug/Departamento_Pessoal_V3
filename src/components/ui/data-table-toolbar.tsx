@@ -3,7 +3,7 @@ import { Input } from './input';
 import { Button } from './button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from './sheet';
-import { Search, X, Download, Plus, Filter, SlidersHorizontal, RefreshCw } from 'lucide-react';
+import { Search, X, Plus, Filter, SlidersHorizontal, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -13,7 +13,6 @@ interface DataTableToolbarProps {
   searchPlaceholder?: string;
   onAdd?: () => void;
   addLabel?: string;
-  onExport?: () => void;
   filters?: Array<{
     key: string;
     label: string;
@@ -33,7 +32,6 @@ export function DataTableToolbar({
   searchPlaceholder = 'Buscar...',
   onAdd,
   addLabel = 'Novo',
-  onExport,
   filters,
   onClearFilters,
   onRefresh,
@@ -161,18 +159,7 @@ export function DataTableToolbar({
               </Button>
             )}
 
-            {onExport && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onExport}
                 className="h-11 h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
-              >
-                <Download className="h-4 w-4" />
-                <span className="hidden lg:inline">Exportar</span>
-              </Button>
-            )}
-
             {onAdd && (
               <Button
                 size="sm"

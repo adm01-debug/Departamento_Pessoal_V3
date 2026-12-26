@@ -2,13 +2,13 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 126,
-    "telas": 119,
-    "itens_de_menu": 99,
-    "urls_admin": 25,
+    "urls": 123,
+    "telas": 116,
+    "itens_de_menu": 98,
+    "urls_admin": 24,
     "urls_publicas": 10,
-    "hooks_distintos": 214,
-    "problemas": 0
+    "hooks_distintos": 210,
+    "problemas": 2
   },
   "urls": [
     {
@@ -273,15 +273,6 @@
       "redireciona": null
     },
     {
-      "caminho": "/backup",
-      "componente": "BackupPage",
-      "arquivo": "src/pages/BackupPage.tsx",
-      "layout": false,
-      "protegida": true,
-      "admin": true,
-      "redireciona": null
-    },
-    {
       "caminho": "/banco-horas",
       "componente": "BancoHorasPage",
       "arquivo": "src/pages/BancoHorasPage.tsx",
@@ -312,15 +303,6 @@
       "caminho": "/beneficios/novo",
       "componente": "BeneficioFormPage",
       "arquivo": "src/pages/BeneficioFormPage.tsx",
-      "layout": false,
-      "protegida": true,
-      "admin": false,
-      "redireciona": null
-    },
-    {
-      "caminho": "/calculadora-rescisao",
-      "componente": "CalculadoraRescisaoPage",
-      "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -735,15 +717,6 @@
       "caminho": "/horas-extras",
       "componente": "HorasExtrasPage",
       "arquivo": "src/pages/HorasExtrasPage.tsx",
-      "layout": false,
-      "protegida": true,
-      "admin": false,
-      "redireciona": null
-    },
-    {
-      "caminho": "/importacao",
-      "componente": "ImportacaoPage",
-      "arquivo": "src/pages/ImportacaoPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -1659,12 +1632,6 @@
       "so_admin": true
     },
     {
-      "grupo": "Administração",
-      "rotulo": "Backup e Exportação",
-      "caminho": "/backup",
-      "so_admin": true
-    },
-    {
       "grupo": null,
       "rotulo": "Meu Portal",
       "caminho": "/portal"
@@ -1740,8 +1707,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -1843,8 +1808,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -1945,8 +1908,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2048,8 +2009,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2156,8 +2115,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2301,8 +2258,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2405,8 +2360,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2523,8 +2476,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2651,8 +2602,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2755,8 +2704,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2869,8 +2816,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2917,7 +2862,7 @@
           "rotulo": "Regimento Interno"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2978,8 +2923,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3000,7 +2943,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa",
         "sst_regimento_dashboard",
         "sst_regimento_notificar_pendentes",
@@ -3028,7 +2970,7 @@
           "rotulo": "Segurança (Alertas)"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3085,8 +3027,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3189,8 +3129,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3234,7 +3172,7 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3291,8 +3229,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3336,7 +3272,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 204,
+      "arquivos_lidos": 200,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3439,8 +3375,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-contrato-pdf",
@@ -3700,7 +3634,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3783,8 +3717,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3907,8 +3839,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3981,7 +3911,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 122,
+      "arquivos_lidos": 121,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -4036,8 +3966,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-contrato-pdf",
@@ -4318,8 +4246,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -4362,7 +4288,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4377,10 +4303,6 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
-        },
-        {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
         },
@@ -4391,10 +4313,6 @@
         {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
         },
         {
           "nome": "usePWA",
@@ -4427,8 +4345,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -4452,7 +4368,6 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -4494,7 +4409,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 241,
+      "arquivos_lidos": 234,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4575,8 +4490,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -4786,112 +4699,6 @@
       "imports_quebrados": []
     },
     {
-      "arquivo": "src/pages/BackupPage.tsx",
-      "componente": "BackupPage",
-      "urls": [
-        "/backup"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Backup e Exportação"
-        }
-      ],
-      "arquivos_lidos": 31,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "record_pii_access",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
       "arquivo": "src/pages/BancoHorasPage.tsx",
       "componente": "BancoHorasPage",
       "urls": [
@@ -4903,7 +4710,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 199,
+      "arquivos_lidos": 192,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4996,8 +4803,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -5279,8 +5084,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -5325,7 +5128,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 117,
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -5392,8 +5195,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -5588,119 +5389,6 @@
       "imports_quebrados": []
     },
     {
-      "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-      "componente": "CalculadoraRescisaoPage",
-      "urls": [
-        "/calculadora-rescisao"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Rescisão"
-        }
-      ],
-      "arquivos_lidos": 43,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useDataAccessLog",
-          "arquivo": "src/hooks/useDataAccessLog.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_audit_trail",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "listar_auditoria",
-        "log_frontend_error",
-        "record_pii_access",
-        "registrar_auditoria",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "colaboradores",
-        "desligamentos",
-        "empresas",
-        "historico_rescisoes",
-        "notificacoes",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
       "arquivo": "src/pages/CanalContabilidadePage.tsx",
       "componente": "CanalContabilidadePage",
       "urls": [
@@ -5712,7 +5400,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -5794,8 +5482,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -6019,7 +5705,7 @@
           "rotulo": "Canal de Ética"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6096,8 +5782,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -6363,7 +6047,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6440,8 +6124,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -6680,7 +6362,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 232,
+      "arquivos_lidos": 228,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -6919,10 +6601,6 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
-        },
-        {
           "nome": "usePendenciasColaborador",
           "arquivo": "src/hooks/usePendenciasColaborador.ts"
         },
@@ -7053,8 +6731,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -7281,7 +6957,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7296,20 +6972,12 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
-        },
-        {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useMovimentoReduzido",
           "arquivo": "src/lib/motionMode.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePiiMask",
@@ -7351,7 +7019,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 185,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7448,8 +7116,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -7732,8 +7398,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -7788,7 +7452,7 @@
           "rotulo": "Comunicação Interna"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7869,8 +7533,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -8091,7 +7753,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 197,
+      "arquivos_lidos": 191,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8192,8 +7854,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -8431,7 +8091,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 106,
+      "arquivos_lidos": 105,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8498,8 +8158,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -8715,7 +8373,7 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8778,8 +8436,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-contrato-pdf",
@@ -8804,7 +8460,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -8905,8 +8560,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-contrato-pdf",
@@ -8960,7 +8613,7 @@
           "rotulo": "Controle de Acesso"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9037,8 +8690,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -9259,7 +8910,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9344,8 +8995,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -9686,8 +9335,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -9749,7 +9396,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 77,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -9835,8 +9482,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -9989,7 +9634,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 185,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10074,8 +9719,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -10313,7 +9956,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 69,
+      "arquivos_lidos": 64,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10390,8 +10033,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -10416,7 +10057,6 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -10445,7 +10085,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 173,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10522,8 +10162,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -10744,7 +10382,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 108,
+      "arquivos_lidos": 107,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10816,8 +10454,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -10977,7 +10613,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 119,
+      "arquivos_lidos": 118,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11056,8 +10692,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -11258,7 +10892,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11343,8 +10977,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -11565,7 +11197,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11642,8 +11274,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -11939,8 +11569,6 @@
         "dctfweb",
         "emprestimo-consignado",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -11997,7 +11625,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12078,8 +11706,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -12301,7 +11927,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12382,8 +12008,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -12665,8 +12289,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -12710,7 +12332,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 148,
+      "arquivos_lidos": 146,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12851,8 +12473,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -13098,8 +12718,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -13151,7 +12769,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 103,
+      "arquivos_lidos": 102,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13214,8 +12832,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -13378,7 +12994,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13439,8 +13055,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -13461,7 +13075,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -13480,7 +13093,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 224,
+      "arquivos_lidos": 217,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13531,10 +13144,6 @@
           "arquivo": "src/hooks/usePermissions.ts"
         },
         {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
@@ -13582,8 +13191,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fechar-folha",
         "fgts-digital",
@@ -13819,7 +13426,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 78,
+      "arquivos_lidos": 75,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13836,10 +13443,6 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
         },
         {
           "nome": "useFolha",
@@ -13860,10 +13463,6 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePermissions",
@@ -13900,8 +13499,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fechar-folha",
         "fgts-digital",
@@ -14040,8 +13637,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -14158,8 +13753,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -14205,7 +13798,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14287,8 +13880,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -14585,8 +14176,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -14615,121 +14204,6 @@
         "empresas",
         "permissions",
         "solicitacoes_hora_extra",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "arquivo": "src/pages/ImportacaoPage.tsx",
-      "componente": "ImportacaoPage",
-      "urls": [
-        "/importacao"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Importação"
-        }
-      ],
-      "arquivos_lidos": 39,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/index.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useImportacaoColaboradores",
-          "arquivo": "src/hooks/useImportacaoColaboradores.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "rpc_colaboradores_rh",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "colaboradores",
-        "empresas",
-        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -14808,8 +14282,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -14926,8 +14398,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -15062,8 +14532,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -15138,7 +14606,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -15159,10 +14627,6 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/index.ts"
-        },
-        {
-          "nome": "useExportacaoDados",
-          "arquivo": "src/hooks/useExportacaoDados.ts"
         },
         {
           "nome": "useGenericCrud",
@@ -15227,8 +14691,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -15529,7 +14991,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15606,8 +15068,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -15829,7 +15289,7 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15842,10 +15302,6 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
         },
         {
           "nome": "useGrupo",
@@ -15894,8 +15350,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -15941,7 +15395,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 194,
+      "arquivos_lidos": 190,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16046,8 +15500,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -16270,7 +15722,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16351,8 +15803,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -16695,8 +16145,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -16743,7 +16191,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16824,8 +16272,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -17141,8 +16587,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -17251,8 +16695,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -17296,7 +16738,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17353,8 +16795,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -17375,7 +16815,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -17401,7 +16840,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17482,8 +16921,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -17763,8 +17200,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -17810,7 +17245,7 @@
           "rotulo": "Pesquisas de Clima"
         }
       ],
-      "arquivos_lidos": 185,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17891,8 +17326,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -18113,7 +17546,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18198,8 +17631,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -18252,7 +17683,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18337,8 +17768,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -18638,7 +18067,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 247,
+      "arquivos_lidos": 242,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18760,8 +18189,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-aej",
@@ -19000,7 +18427,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 117,
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19076,8 +18503,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -19248,7 +18673,7 @@
           "rotulo": "Premiações"
         }
       ],
-      "arquivos_lidos": 208,
+      "arquivos_lidos": 202,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19337,8 +18762,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -19564,7 +18987,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19645,8 +19068,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -19868,7 +19289,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 106,
+      "arquivos_lidos": 103,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19931,8 +19352,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -20096,7 +19515,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 219,
+      "arquivos_lidos": 214,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20193,8 +19612,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -20436,7 +19853,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20455,20 +19872,12 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
-        },
-        {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
         },
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePermissions",
@@ -20509,8 +19918,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -20528,13 +19935,10 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "comissao_pode_ver",
-        "get_audit_trail",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "listar_auditoria",
         "log_frontend_error",
         "record_pii_access",
-        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -20544,10 +19948,7 @@
         "ferias",
         "folha_itens",
         "folhas_pagamento",
-        "log_envio_relatorios",
-        "notificacoes",
         "permissions",
-        "relatorios_agendados",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -20565,7 +19966,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20642,8 +20043,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -20925,8 +20324,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -20979,7 +20376,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21064,8 +20461,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -21319,7 +20714,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21396,8 +20791,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -21623,7 +21016,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21706,8 +21099,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -21730,7 +21121,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -21765,7 +21155,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21842,8 +21232,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -22064,7 +21452,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 235,
+      "arquivos_lidos": 231,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22153,8 +21541,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -22377,7 +21763,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 194,
+      "arquivos_lidos": 190,
       "hooks": [
         {
           "nome": "useAuth",
@@ -22470,8 +21856,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -22753,8 +22137,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -22798,7 +22180,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22879,8 +22261,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -23196,8 +22576,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -23243,7 +22621,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -23328,8 +22706,6 @@
         "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -23726,11 +23102,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CargosPage.tsx",
@@ -23771,7 +23145,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -23839,11 +23212,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -23879,7 +23250,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -24179,7 +23549,6 @@
     "useDataAccessLog": {
       "arquivo": "src/hooks/useDataAccessLog.ts",
       "telas": [
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/DesligamentosPage.tsx",
         "src/pages/FeriasPage.tsx",
@@ -24291,7 +23660,6 @@
       "telas": [
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
@@ -24312,7 +23680,6 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/HoleritesPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
@@ -24371,11 +23738,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CargosPage.tsx",
@@ -24415,7 +23780,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -24498,16 +23862,6 @@
         "src/pages/AmbientesDrPage.tsx"
       ]
     },
-    "useExcelExport": {
-      "arquivo": "src/hooks/useExcelExport.ts",
-      "telas": [
-        "src/pages/AuditoriaPage.tsx",
-        "src/pages/ColaboradoresPage.tsx",
-        "src/pages/FolhaPage.tsx",
-        "src/pages/MedidasAnalyticsPage.tsx",
-        "src/pages/RelatoriosPage.tsx"
-      ]
-    },
     "useExcluirAnotacao": {
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
@@ -24555,12 +23909,6 @@
       "telas": [
         "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DashboardPage.tsx"
-      ]
-    },
-    "useExportacaoDados": {
-      "arquivo": "src/hooks/useExportacaoDados.ts",
-      "telas": [
-        "src/pages/LGPDPage.tsx"
       ]
     },
     "useFaltasColaborador": {
@@ -24719,11 +24067,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -24759,7 +24105,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -24834,12 +24179,6 @@
       "telas": [
         "src/pages/ConveniosPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx"
-      ]
-    },
-    "useImportacaoColaboradores": {
-      "arquivo": "src/hooks/useImportacaoColaboradores.ts",
-      "telas": [
-        "src/pages/ImportacaoPage.tsx"
       ]
     },
     "useIncidentesColaborador": {
@@ -25048,11 +24387,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25088,7 +24425,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25141,15 +24477,6 @@
         "src/pages/OrganogramaPage.tsx"
       ]
     },
-    "usePDFExport": {
-      "arquivo": "src/hooks/usePDFExport.ts",
-      "telas": [
-        "src/pages/ColaboradorDetalhesPage.tsx",
-        "src/pages/ColaboradoresPage.tsx",
-        "src/pages/FolhaPage.tsx",
-        "src/pages/RelatoriosPage.tsx"
-      ]
-    },
     "usePWA": {
       "arquivo": "src/hooks/usePWA.ts",
       "telas": [
@@ -25174,11 +24501,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25214,7 +24539,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25347,11 +24671,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25387,7 +24709,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25432,16 +24753,13 @@
       "telas": [
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AuditoriaPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/DocumentosPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
-        "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/HoleritesPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/PensoesPage.tsx",
         "src/pages/PlanosSaudePage.tsx",
         "src/pages/RecrutamentoPage.tsx",
@@ -25739,11 +25057,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25780,7 +25096,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25906,11 +25221,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25946,7 +25259,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -26016,5 +25328,16 @@
       "/seguranca"
     ]
   },
-  "problemas": []
+  "problemas": [
+    {
+      "tipo": "menu_sem_rota",
+      "id": "/calculadora-rescisao",
+      "detalhe": "item \"Rescisão\" (Administração) nao casa com nenhuma <Route>: cai no NotFound"
+    },
+    {
+      "tipo": "menu_sem_rota",
+      "id": "/importacao",
+      "detalhe": "item \"Importação\" (Administração) nao casa com nenhuma <Route>: cai no NotFound"
+    }
+  ]
 }

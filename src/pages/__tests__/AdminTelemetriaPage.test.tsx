@@ -70,12 +70,11 @@ describe('AdminTelemetriaPage', () => {
     expect(listarMock).toHaveBeenCalledWith(expect.objectContaining({ severidade: null, limite: 500 }));
   });
 
-  it('sem linhas, a tabela recebe a lista vazia e o CSV avisa que não há dado', async () => {
+  it('sem linhas, a tabela recebe a lista vazia e não há exportação', async () => {
     listarMock.mockResolvedValue([]);
     renderPagina();
     await waitFor(() => expect(screen.getByText('tabela:0')).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: /csv/i }));
-    expect(toastError).toHaveBeenCalledWith('Nenhum dado para exportar');
+    expect(screen.queryByRole('button', { name: /csv|pdf/i })).not.toBeInTheDocument();
   });
 
   it('não oferece apagar telemetria', async () => {
