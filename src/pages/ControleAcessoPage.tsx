@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -237,7 +238,7 @@ export default function ControleAcessoPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{r.metodo}</Badge>
+                        <Badge variant="outline">{rotulo(r.metodo)}</Badge>
                       </TableCell>
                       <TableCell>{r.local || '—'}</TableCell>
                       <TableCell>{r.area || '—'}</TableCell>

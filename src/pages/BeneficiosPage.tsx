@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -162,9 +163,7 @@ export default function BeneficiosPage() {
                       return (
                         <TableRow key={b.id} className="hover:bg-accent/30 transition-colors group">
                           <TableCell className="font-body font-medium">{b.nome}</TableCell>
-                          <TableCell className="font-body capitalize text-xs text-muted-foreground">
-                            {b.tipo || '-'}
-                          </TableCell>
+                          <TableCell className="font-body text-xs text-muted-foreground">{rotulo(b.tipo)}</TableCell>
                           <TableCell className="font-body text-right text-xs">{formatCurrency(b.valor)}</TableCell>
                           <TableCell className="font-body text-center">
                             <Badge

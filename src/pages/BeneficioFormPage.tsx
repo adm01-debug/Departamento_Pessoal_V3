@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
@@ -126,7 +127,7 @@ export default function BeneficioFormPage() {
                   render={({ field }) => (
                     <FormSelect
                       label="Tipo de Benefício"
-                      options={tiposBeneficio.map((t) => ({ value: t, label: t.charAt(0).toUpperCase() + t.slice(1) }))}
+                      options={tiposBeneficio.map((t) => ({ value: t, label: rotulo(t) }))}
                       value={field.value}
                       onChange={field.onChange}
                     />

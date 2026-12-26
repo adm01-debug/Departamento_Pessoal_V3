@@ -41,7 +41,12 @@ const severidadeMeta: Record<
   violacao_grave: { label: 'Violação Grave', variant: 'destructive', Icon: ShieldAlert },
 };
 
-export function FeriasAlertasPagamentoCard() {
+export interface FeriasAlertasPagamentoCardProps {
+  /** id do colaborador → nome completo, para não expor o identificador interno. */
+  nomesColaboradores?: Record<string, string>;
+}
+
+export function FeriasAlertasPagamentoCard({ nomesColaboradores }: FeriasAlertasPagamentoCardProps = {}) {
   const { data, isLoading } = useAlertasPagamentoD2();
   const [alvo, setAlvo] = useState<AlertaPagamentoD2 | null>(null);
   const [valor, setValor] = useState<string>('');
@@ -91,7 +96,9 @@ export function FeriasAlertasPagamentoCard() {
                         Início {dataLocal(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground truncate mt-1">Colaborador: {row.colaborador_id}</p>
+                    <p className="text-xs text-muted-foreground truncate mt-1">
+                      {nomesColaboradores?.[row.colaborador_id] ?? 'Colaborador não encontrado'}
+                    </p>
                   </div>
                   <Button size="sm" variant="secondary" className="shrink-0" onClick={() => setAlvo(row)}>
                     Confirmar pagamento
@@ -108,8 +115,8 @@ export function FeriasAlertasPagamentoCard() {
           <DialogHeader>
             <DialogTitle>Confirmar pagamento de férias</DialogTitle>
             <DialogDescription>
-              Registra o pagamento com trilha probatória (usuário, timestamp, antecedência). Após confirmado, a férias
-              pode entrar em gozo.
+              Registra o pagamento com trilha probatória (usuário, data e hora, antecedência). Após confirmado, as
+              férias podem entrar em gozo.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -122,7 +129,7 @@ export function FeriasAlertasPagamentoCard() {
                 min="0.01"
                 value={valor}
                 onChange={(e) => setValor(e.target.value)}
-                placeholder="Ex.: 3540.50"
+                placeholder="Ex.: 3540,50"
               />
             </div>
             <div>
@@ -132,7 +139,7 @@ export function FeriasAlertasPagamentoCard() {
                 type="text"
                 value={comprovante}
                 onChange={(e) => setComprovante(e.target.value)}
-                placeholder="storage://ferias-avisos/..."
+                placeholder="Cole o endereço do comprovante"
               />
             </div>
           </div>

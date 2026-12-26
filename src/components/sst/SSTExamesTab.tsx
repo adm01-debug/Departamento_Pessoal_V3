@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { rotulo } from '@/constants/rotulos';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
@@ -122,7 +123,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                       <TableCell className="font-body font-medium">{aso.colaborador?.nome_completo || '—'}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className="font-body text-xs">
-                          {aso.tipo}
+                          {rotulo(aso.tipo)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm font-body">

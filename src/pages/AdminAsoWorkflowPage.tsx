@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { rotulo } from '@/constants/rotulos';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -259,8 +260,10 @@ export default function AdminAsoWorkflowPage() {
                   return (
                     <TableRow key={aso.id}>
                       <TableCell className="font-medium">{aso.colaboradores?.nome_completo ?? '—'}</TableCell>
+
                       <TableCell className="capitalize">{aso.tipo}</TableCell>
                       <TableCell>{dataLocal(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
+
                       <TableCell>
                         {aso.data_validade ? dataLocal(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
                       </TableCell>
@@ -304,16 +307,16 @@ export default function AdminAsoWorkflowPage() {
                   <Label className="text-muted-foreground" htmlFor={`tipo-label-${uid}`}>
                     Tipo
                   </Label>
-                  <div className="capitalize font-medium" id={`tipo-label-${uid}`}>
-                    {selected.tipo}
+                  <div className="font-medium" id={`tipo-label-${uid}`}>
+                    {rotulo(selected.tipo)}
                   </div>
                 </div>
                 <div>
                   <Label className="text-muted-foreground" htmlFor={`resultado-label-${uid}`}>
                     Resultado
                   </Label>
-                  <div className="capitalize font-medium" id={`resultado-label-${uid}`}>
-                    {selected.resultado ?? '—'}
+                  <div className="font-medium" id={`resultado-label-${uid}`}>
+                    {rotulo(selected.resultado)}
                   </div>
                 </div>
                 <div>

@@ -2,6 +2,7 @@
 // `feriadoService` (a folha usa a mesma), não mais no SQL desta tela.
 // Não recrie `useFeriados`: existiu sem consumidor e foi removido na QA 182.
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -198,7 +199,7 @@ export default function FeriadosPage() {
                     <TableCell className="font-body font-medium">{f.descricao}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className={tipoColor[f.tipo ?? ''] || ''}>
-                        {f.tipo}
+                        {rotulo(f.tipo)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">

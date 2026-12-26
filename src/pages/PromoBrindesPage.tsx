@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -252,7 +253,7 @@ export default function PromoBrindesPage() {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>{item.categoria || 'Geral'}</TableCell>
+                      <TableCell>{rotulo(item.categoria, 'Geral')}</TableCell>
                       <TableCell className="text-right font-mono">
                         {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.preco || 0)}
                       </TableCell>

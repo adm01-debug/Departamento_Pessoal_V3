@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { rotulo } from '@/constants/rotulos';
 import { useQuery } from '@tanstack/react-query';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -458,7 +459,7 @@ export default function AdminCatPage() {
                         <td>{c.colaborador_id ? (nomeColab.get(c.colaborador_id) ?? '—') : '—'}</td>
                         <td>{new Date(c.data_acidente).toLocaleString('pt-BR')}</td>
                         <td>
-                          <Badge variant="outline">{c.tipo_acidente}</Badge>
+                          <Badge variant="outline">{rotulo(c.tipo_acidente)}</Badge>
                         </td>
                         <td className="font-mono text-xs">{c.cid_principal ?? '—'}</td>
                         <td className={atrasada ? 'text-destructive font-medium' : ''}>
