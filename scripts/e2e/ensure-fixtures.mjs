@@ -118,6 +118,32 @@ async function main() {
     if (insErr) throw insErr;
   }
 
+  // Sem vínculo a aba "Trabalho & Hierarquia" mostra só o estado vazio e a
+  // linha do tempo nunca é testada. Some junto com o colaborador (ON DELETE CASCADE).
+  const { data: seeds, error: seedsErr } = await client
+    .from('colaboradores')
+    .select('id, data_admissao')
+    .eq('empresa_id', empresaId)
+    .in('cpf', SEED_COLABORADORES.map((c) => c.cpf));
+  if (seedsErr) throw seedsErr;
+  for (const seed of seeds) {
+    const { data: vinculos, error: vincSelErr } = await client
+      .from('vinculos')
+      .select('id')
+      .eq('colaborador_id', seed.id)
+      .limit(1);
+    if (vincSelErr) throw vincSelErr;
+    if (vinculos.length > 0) continue;
+    const { error: vincInsErr } = await client.from('vinculos').insert({
+      colaborador_id: seed.id,
+      tipo: 'Admissão',
+      data_inicio: seed.data_admissao,
+      data_fim: null,
+      status: 'ativo',
+    });
+    if (vincInsErr) throw vincInsErr;
+  }
+
   const competencia = new Date().toISOString().slice(0, 7);
   const { data: folha, error: folhaSelErr } = await client
     .from('folhas_pagamento')
