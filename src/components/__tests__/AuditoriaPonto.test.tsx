@@ -347,7 +347,6 @@ describe('AuditoriaPonto — filtros', () => {
   });
 });
 
-
 describe('AuditoriaPonto — diagramação em duas colunas', () => {
   /**
    * Colunas do grid da Central, a partir do card da timeline:

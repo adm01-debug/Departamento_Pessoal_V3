@@ -48,7 +48,6 @@ import { dataLocal } from '@/utils/dateLocal';
 
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
-  useEmpresas();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
   const [activeTab, setActiveTab] = useState('afastamentos');

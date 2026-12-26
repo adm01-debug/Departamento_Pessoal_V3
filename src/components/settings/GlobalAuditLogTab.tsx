@@ -63,7 +63,6 @@ export function GlobalAuditLogTab() {
                 Trilha completa de alterações e execuções em todo o sistema
               </CardDescription>
             </div>
-            <div className="flex items-center gap-2"></div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

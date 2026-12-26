@@ -8,7 +8,7 @@
     "urls_admin": 24,
     "urls_publicas": 10,
     "hooks_distintos": 208,
-    "problemas": 16
+    "problemas": 0
   },
   "urls": [
     {
@@ -2408,7 +2408,7 @@
           "rotulo": "Regimento Interno"
         }
       ],
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2429,7 +2429,6 @@
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa",
         "sst_regimento_dashboard",
         "sst_regimento_notificar_pendentes",
@@ -2516,7 +2515,7 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 8,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -2988,9 +2987,7 @@
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
-      "imports_quebrados": [
-        "src/pages/AfastamentosPage.tsx -> @/utils/afastamentoPDF"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/AmbientesDrPage.tsx",
@@ -3503,7 +3500,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3524,10 +3521,6 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
         },
         {
           "nome": "usePWA",
@@ -3578,7 +3571,6 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -3588,9 +3580,7 @@
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
-      "imports_quebrados": [
-        "src/pages/AuditoriaPage.tsx -> @/hooks/useExcelExport"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/AuthCallbackPage.tsx",
@@ -3621,7 +3611,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 234,
+      "arquivos_lidos": 232,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3895,9 +3885,7 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
-      "imports_quebrados": [
-        "src/components/avaliacao/PdiCard.tsx -> @/utils/evaluationPDF"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/BancoHorasPage.tsx",
@@ -4197,9 +4185,7 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
-      "imports_quebrados": [
-        "src/pages/BancoHorasPage.tsx -> @/components/banco-horas/exportarBancoHoras"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/BeneficioFormPage.tsx",
@@ -6152,9 +6138,7 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
-      "imports_quebrados": [
-        "src/pages/ColaboradorDetalhesPage.tsx -> @/hooks/usePDFExport"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/ColaboradoresPage.tsx",
@@ -6220,10 +6204,7 @@
         "saved_filters",
         "v_colaboradores_pii_projetada"
       ],
-      "imports_quebrados": [
-        "src/pages/ColaboradoresPage.tsx -> @/hooks/useExcelExport",
-        "src/pages/ColaboradoresPage.tsx -> @/hooks/usePDFExport"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/ColaboradorFormPage.tsx",
@@ -6818,7 +6799,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 190,
+      "arquivos_lidos": 188,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7404,7 +7385,7 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7432,7 +7413,6 @@
         "contrato_revogar_token",
         "get_my_user_empresas",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -8261,7 +8241,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 76,
+      "arquivos_lidos": 75,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -8804,7 +8784,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 63,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8892,7 +8872,6 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -8906,9 +8885,7 @@
         "verbas_rescisorias",
         "versao_banco"
       ],
-      "imports_quebrados": [
-        "src/pages/DesligamentosPage.tsx -> @/utils/desligamentoExcel"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/DespesasPage.tsx",
@@ -11326,9 +11303,7 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
-      "imports_quebrados": [
-        "src/pages/FeriasPage.tsx -> @/components/ferias/FeriasRelatorioDialog"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/FeriasProgramacaoPage.tsx",
@@ -11615,7 +11590,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11687,7 +11662,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -12147,10 +12121,7 @@
         "vales_transporte",
         "versao_banco"
       ],
-      "imports_quebrados": [
-        "src/pages/FolhaPage.tsx -> @/hooks/useExcelExport",
-        "src/pages/FolhaPage.tsx -> @/hooks/usePDFExport"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/GeradorDocumentosPage.tsx",
@@ -13501,9 +13472,7 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
-      "imports_quebrados": [
-        "src/pages/LGPDPage.tsx -> @/hooks/useExportacaoDados"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/LocaisTrabalhoPage.tsx",
@@ -13959,9 +13928,7 @@
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
-      "imports_quebrados": [
-        "src/pages/MedidasAnalyticsPage.tsx -> @/hooks/useExcelExport"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/MedidasDisciplinaresPage.tsx",
@@ -15229,7 +15196,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15297,7 +15264,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -15993,7 +15959,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16482,7 +16448,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 239,
+      "arquivos_lidos": 238,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17054,7 +17020,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 201,
+      "arquivos_lidos": 199,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17640,7 +17606,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 102,
+      "arquivos_lidos": 100,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18145,9 +18111,7 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
-      "imports_quebrados": [
-        "src/components/recrutamento/AnalyticsRecrutamento.tsx -> ./analyticsRelatorio"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/RedefinirSenhaPage.tsx",
@@ -18176,7 +18140,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18245,13 +18209,10 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "get_audit_trail",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "listar_auditoria",
         "log_frontend_error",
         "record_pii_access",
-        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -18261,14 +18222,10 @@
         "ferias",
         "folha_itens",
         "folhas_pagamento",
-        "notificacoes",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
-      "imports_quebrados": [
-        "src/pages/RelatoriosPage.tsx -> @/hooks/useExcelExport",
-        "src/pages/RelatoriosPage.tsx -> @/hooks/usePDFExport"
-      ]
+      "imports_quebrados": []
     },
     {
       "arquivo": "src/pages/RubricasPage.tsx",
@@ -19275,7 +19232,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 48,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19367,7 +19324,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -22717,7 +22673,6 @@
       "telas": [
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AuditoriaPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
@@ -23181,86 +23136,5 @@
       "/seguranca"
     ]
   },
-  "problemas": [
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/AfastamentosPage.tsx",
-      "detalhe": "src/pages/AfastamentosPage.tsx -> @/utils/afastamentoPDF"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/AuditoriaPage.tsx",
-      "detalhe": "src/pages/AuditoriaPage.tsx -> @/hooks/useExcelExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/AvaliacaoPage.tsx",
-      "detalhe": "src/components/avaliacao/PdiCard.tsx -> @/utils/evaluationPDF"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/BancoHorasPage.tsx",
-      "detalhe": "src/pages/BancoHorasPage.tsx -> @/components/banco-horas/exportarBancoHoras"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/ColaboradorDetalhesPage.tsx",
-      "detalhe": "src/pages/ColaboradorDetalhesPage.tsx -> @/hooks/usePDFExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/ColaboradoresPage.tsx",
-      "detalhe": "src/pages/ColaboradoresPage.tsx -> @/hooks/useExcelExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/ColaboradoresPage.tsx",
-      "detalhe": "src/pages/ColaboradoresPage.tsx -> @/hooks/usePDFExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/DesligamentosPage.tsx",
-      "detalhe": "src/pages/DesligamentosPage.tsx -> @/utils/desligamentoExcel"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/FeriasPage.tsx",
-      "detalhe": "src/pages/FeriasPage.tsx -> @/components/ferias/FeriasRelatorioDialog"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/FolhaPage.tsx",
-      "detalhe": "src/pages/FolhaPage.tsx -> @/hooks/useExcelExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/FolhaPage.tsx",
-      "detalhe": "src/pages/FolhaPage.tsx -> @/hooks/usePDFExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/LGPDPage.tsx",
-      "detalhe": "src/pages/LGPDPage.tsx -> @/hooks/useExportacaoDados"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/MedidasAnalyticsPage.tsx",
-      "detalhe": "src/pages/MedidasAnalyticsPage.tsx -> @/hooks/useExcelExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/RecrutamentoPage.tsx",
-      "detalhe": "src/components/recrutamento/AnalyticsRecrutamento.tsx -> ./analyticsRelatorio"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/RelatoriosPage.tsx",
-      "detalhe": "src/pages/RelatoriosPage.tsx -> @/hooks/useExcelExport"
-    },
-    {
-      "tipo": "import_quebrado",
-      "id": "src/pages/RelatoriosPage.tsx",
-      "detalhe": "src/pages/RelatoriosPage.tsx -> @/hooks/usePDFExport"
-    }
-  ]
+  "problemas": []
 }
