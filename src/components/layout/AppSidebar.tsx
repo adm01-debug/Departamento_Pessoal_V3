@@ -1,5 +1,6 @@
-import type { ArchiveRestore, LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import {
+  ArchiveRestore,
   Database,
   Repeat,
   ServerCog,
