@@ -530,12 +530,10 @@ describe('GestaoCandidatos', () => {
     const busca = screen.getByLabelText('Buscar candidatos');
     const faixa = busca.parentElement!.parentElement!;
 
-    // `flex-nowrap` SEM prefixo: a linha NÃO quebra em viewport nenhum. Quem
-    // absorve a sobra é só a busca (`flex-1`); se o espaço faltar, o
-    // `overflow-auto` do `<main>` rola na horizontal — encolher/rolar, nunca
-    // empilhar.
-    expect(faixa).toHaveClass('flex', 'flex-nowrap', 'items-center', 'gap-2');
-    expect(faixa).not.toHaveClass('flex-wrap');
+    // Abaixo de xl a linha QUEBRA (em 1280 o soma já não cabia e o "Limpar
+    // filtros" saía da tela); de 1280 px em diante continua uma linha só —
+    // `xl:flex-nowrap` com vão de 4 px. Quem absorve a sobra é a busca.
+    expect(faixa).toHaveClass('flex', 'flex-wrap', 'items-center', 'gap-2', 'xl:flex-nowrap');
 
     // Linha 1 da referência = busca + os 5 filtros + o bloco de ações, todos
     // irmãos DENTRO da mesma faixa (5 comboboxes = Departamento..Período).
@@ -561,7 +559,8 @@ describe('GestaoCandidatos', () => {
 
     // Busca: ÚNICO item elástico da linha (`flex-1` = basis 0 + grow 1) e com
     // piso de `min-w-[180px]` — é sempre o maior elemento da faixa.
-    expect(moldura).toHaveClass('relative', 'min-w-[180px]', 'flex-1');
+    // `basis-full` abaixo de md: no celular a busca ocupa a própria linha.
+    expect(moldura).toHaveClass('relative', 'min-w-[180px]', 'flex-1', 'basis-full', 'md:basis-0');
     // Mesma altura dos filtros (`h-10`) e padding que livra o ícone de busca.
     expect(busca).toHaveClass('h-10', 'pl-9');
 
@@ -570,7 +569,7 @@ describe('GestaoCandidatos', () => {
     // coluna aperta (aí sim o valor corta com "…", nunca quebra em 2 linhas).
     const filtros = within(faixa).getAllByRole('combobox');
     filtros.forEach((filtro) => {
-      expect(filtro).toHaveClass('h-10', 'w-[136px]', 'min-w-[100px]');
+      expect(filtro).toHaveClass('h-10', 'w-[136px]', 'min-w-[100px]', 'max-w-full');
     });
 
     // O valor é o ÚLTIMO span do wrapper (o 1º é o rótulo) e o Radix descarta
