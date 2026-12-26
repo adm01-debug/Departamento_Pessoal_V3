@@ -1901,7 +1901,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'onMarcarPaga=\{\(id(, t)?\) => marcarPaga' src/pages/ObrigacoesFiscaisPage.tsx = 0 (hoje 3). Os testes GuiasTable e ObrigacoesFiscaisPage passam. Em 1366x768 e 375, nas 3 tabelas, o clique abre a confirmação com competência, valor e vencimento. Cancelar não grava nada. Se a gravação falhar, aparece o aviso de erro e o diálogo continua aberto. A coluna Ações não corta o botão em 1366.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E075, E100
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E119 — Travar os 32 botões e 2 chaves que aceitam clique duplo durante o envio
 
