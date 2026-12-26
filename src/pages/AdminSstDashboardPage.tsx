@@ -4,6 +4,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Progress } from '@/components/ui/progress';
+import { PageLayout } from '@/components/layout';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -46,14 +47,17 @@ export default function AdminSstDashboardPage() {
 
   if (isLoading || !data) {
     return (
-      <div className="container mx-auto p-6 space-y-6">
-        <h1 className="text-data">Dashboard SST</h1>
+      <PageLayout
+        title="Dashboard SST"
+        description="SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6"
+        backTo={false}
+      >
         <div className="grid gap-4 md:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-32" />
           ))}
         </div>
-      </div>
+      </PageLayout>
     );
   }
 
@@ -61,6 +65,7 @@ export default function AdminSstDashboardPage() {
     data.asos.total > 0 ? Math.round(((data.asos.total - data.asos.vencidos) / data.asos.total) * 100) : 100;
 
   return (
+
     <div className="container mx-auto p-6 space-y-6">
       <header>
 
@@ -76,6 +81,7 @@ export default function AdminSstDashboardPage() {
           SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6
         </p>
       </header>
+
 
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader className="pb-3">
@@ -160,7 +166,7 @@ export default function AdminSstDashboardPage() {
           />
         </div>
       </section>
-    </div>
+    </PageLayout>
   );
 }
 

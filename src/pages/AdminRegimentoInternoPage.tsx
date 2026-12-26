@@ -42,6 +42,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateTablePayload } from '@/schemas/validate';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { PageLayout } from '@/components/layout';
 
 type Documento = {
   id: string;
@@ -303,16 +304,12 @@ const AdminRegimentoInternoPage = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-start justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-primary" /> Regimento Interno de SST
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256.
-          </p>
-        </div>
+    <PageLayout
+      title="Regimento Interno de SST"
+      description="Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256."
+      icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
+      backTo={false}
+      actions={
         <Dialog open={showNew} onOpenChange={setShowNew}>
           <DialogTrigger asChild>
             <Button className="gap-2">
@@ -344,8 +341,8 @@ const AdminRegimentoInternoPage = () => {
             </div>
           </DialogContent>
         </Dialog>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
@@ -592,7 +589,7 @@ const AdminRegimentoInternoPage = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </PageLayout>
   );
 };
 
