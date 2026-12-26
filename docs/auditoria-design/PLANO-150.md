@@ -1887,7 +1887,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'onRejeitar=\{\(id\) => rejeitar\(id\)\}|onCancelar=\{\(id\) => cancelar\(id\)\}|onClick=\{\(\) => rejeitar\.mutate\(f\.id\)\}|rejeitar\.mutate\(e\.id\)|onClick=\{\(\) => onRejeitar\(registro\)\}' src/pages/FeriasPage.tsx src/pages/FaltasPage.tsx src/pages/WorkflowsPage.tsx src/components/horas-extras/SolicitacaoDetalhesDialog.tsx = 0 (hoje 5) e rg -c 'onRejeitar=\{rejeitarSolicitacao\}' src/pages/HorasExtrasPage.tsx = 1 (hoje 2). Os testes de src/components/horas-extras e useFeriasAprovacao passam. Em 1366x768 e 375, nas 4 telas, clicar em 'Rejeitar' ou em 'Cancelar' (férias) abre a confirmação e nada é gravado antes de confirmar. Em Horas Extras vale na lista e na janela de detalhes, e rejeitar pela janela não abre o diálogo da lista.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E118 — Pedir confirmação antes de marcar uma guia como paga
 

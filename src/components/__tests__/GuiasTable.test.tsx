@@ -51,11 +51,11 @@ describe('GuiasTable', () => {
     expect(screen.getByText('Nenhuma guia FGTS encontrada')).toBeInTheDocument();
   });
 
-  it('calls onMarcarPaga when Paga button clicked', async () => {
+  it('calls onMarcarPaga when "Marcar como paga" is clicked', async () => {
     const user = userEvent.setup();
     const onMarcarPaga = vi.fn();
     render(<GuiasTable guias={GUIAS} tabela="guias_fgts" emptyMessage="" onMarcarPaga={onMarcarPaga} />);
-    const pagaButtons = screen.getAllByText('Paga');
+    const pagaButtons = screen.getAllByText('Marcar como paga');
     await user.click(pagaButtons[0].closest('button')!);
     expect(onMarcarPaga).toHaveBeenCalledWith('g1', 'guias_fgts');
   });
