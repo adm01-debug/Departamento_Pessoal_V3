@@ -170,7 +170,7 @@
        aprovadas, agora com nome. `control` = altura ótima dos controles
        (Button/Input/Select); `body-sm` = texto secundário; `label` = rótulo de
        campo; `badge` = selo compacto. Nenhuma delas inventa tamanho novo. */
-    --text-control: 0.8125rem;
+    --text-control: 0.875rem;
     --text-body-sm: 0.8125rem;
     --text-label: 0.75rem;
     --text-badge: 0.625rem;
