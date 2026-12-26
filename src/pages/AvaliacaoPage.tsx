@@ -1339,8 +1339,8 @@ export default function AvaliacaoPage() {
                       </>
                     ) : (
                       <>
-                        <strong>{registroParaExcluir?.nome}</strong> será excluído permanentemente do banco. Esta ação
-                        não pode ser desfeita.
+                        <strong>{registroParaExcluir?.nome}</strong> será excluído do banco. O RH pode restaurar em
+                        Registros excluídos.
                       </>
                     )}
                   </AlertDialogDescription>

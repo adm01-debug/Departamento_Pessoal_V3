@@ -143,8 +143,8 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir trilha?</AlertDialogTitle>
             <AlertDialogDescription>
-              A trilha “{nome}” será removida permanentemente, junto com os vínculos de cursos. Esta ação não pode ser
-              desfeita.
+              A trilha “{nome}” será removida, junto com os vínculos de cursos. O RH pode restaurar em Registros
+              excluídos.
             </AlertDialogDescription>
           </AlertDialogHeader>
         </TreinamentosCascadeItem>
