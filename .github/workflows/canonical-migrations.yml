@@ -680,6 +680,7 @@ jobs:
                       20261217074000_dashboard_refresh_status_join.sql \
                       20261217081000_ponto_rep_grant_select_authenticated.sql \
                       20261217100000_cron_aso_e_backup_stale.sql \
+                      20261223190000_cron_aso_backup_logs_sistema_colunas.sql \
                       20261217180000_comissao_vigente_authz.sql \
                       20261218080000_logs_sistema_fecha_escape_empresa_null.sql \
                       20261218090000_admissao_tokens_policy_digest_schema.sql \
