@@ -2289,7 +2289,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nF '<TableCell>{v.seguro_vida_id}</TableCell>' src/pages/SegurosVidaPage.tsx` = 0 (hoje 1). No modo demonstração, em /seguros-vida, aba Colaboradores, a primeira linha mostra 'Porto Seguro Vida · AP-2026-0001' e nenhuma mostra 'seguro-vida-'. O teste da página passa, com o caso novo.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E145 — Aplicar a máscara de CPF nos 9 campos sem formatação
 

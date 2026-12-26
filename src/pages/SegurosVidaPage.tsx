@@ -429,6 +429,14 @@ export default function SegurosVidaPage() {
 
   const fmt = (v: number | null) => (v ? formatCurrency(v) : '-');
 
+  /** Seguradora e apólice no lugar do id interno do registro. */
+  const nomeDoSeguro = (id: string | null): string => {
+    if (!id) return '—';
+    const s = data?.find((d) => d.id === id);
+    if (!s) return '—';
+    return `${s.seguradora} · ${s.numero_apolice ? `nº ${s.numero_apolice}` : 'sem número'}`;
+  };
+
   return (
     <PageLayout
       title="Seguros de Vida"
@@ -709,7 +717,11 @@ export default function SegurosVidaPage() {
                     {vinculados.map((v) => (
                       <TableRow key={v.id}>
                         <TableCell className="font-medium">{v.colaborador?.nome_completo || '-'}</TableCell>
-                        <TableCell>{v.seguro_vida_id}</TableCell>
+                        <TableCell>
+                          <span className="block max-w-xs truncate" title={nomeDoSeguro(v.seguro_vida_id)}>
+                            {nomeDoSeguro(v.seguro_vida_id)}
+                          </span>
+                        </TableCell>
                         <TableCell>
                           <Button
                             variant="ghost"
