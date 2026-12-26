@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/database.types';

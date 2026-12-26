@@ -77,7 +77,7 @@ export function EmprestimosTable({
                 </div>
               </TableCell>
               <TableCell>
-                <StatusBadge status={e.status} />
+                <StatusBadge status={e.status ?? '—'} />
               </TableCell>
               {onUpdate && (
                 <TableCell className="text-right">

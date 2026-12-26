@@ -485,7 +485,7 @@ export default function AdminExtintoresPage() {
                     <TableCell>{new Date(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>{new Date(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
-                      <StatusBadge status={e.status} tom={statusVariant(e.status) as TOM_BADGE} />
+                      <StatusBadge status={e.status} tom={statusVariant(e.status)} />
                     </TableCell>
                     <TableCell>
                       <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">

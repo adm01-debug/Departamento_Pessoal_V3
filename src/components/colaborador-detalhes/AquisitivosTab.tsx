@@ -41,7 +41,7 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
                   </TableCell>
                   <TableCell>{p.faltas_periodo}</TableCell>
                   <TableCell>
-                    <StatusBadge status={p.status} />
+                    <StatusBadge status={p.status ?? '—'} />
                   </TableCell>
                 </TableRow>
               ))}
