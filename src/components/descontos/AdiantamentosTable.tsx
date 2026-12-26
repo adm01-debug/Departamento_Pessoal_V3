@@ -37,7 +37,7 @@ export function AdiantamentosTable({
             <TableCell>{fmt(a.valor_solicitado)}</TableCell>
             <TableCell>{a.competencia_desconto}</TableCell>
             <TableCell>
-              <StatusBadge status={a.status} />
+              <StatusBadge status={a.status ?? 'pendente'} />
             </TableCell>
             <TableCell className="text-right">
               {a.status === 'pendente' && (
