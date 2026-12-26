@@ -75,7 +75,13 @@ test.describe('Colaborador — aba Trabalho & Hierarquia', () => {
     // Espera a cascata terminar antes do print.
     await bloco.scrollIntoViewIfNeeded();
     await page.waitForTimeout(3_000);
-    await testInfo.attach('linha-do-tempo', { body: await page.screenshot(), contentType: 'image/png' });
+    // Print só do bloco: a página inteira mostraria o e-mail da conta no cabeçalho.
+    const cartao = page
+      .locator('div')
+      .filter({ has: bloco })
+      .filter({ has: page.getByText(MARCOS[3]) })
+      .last();
+    await testInfo.attach('linha-do-tempo', { body: await cartao.screenshot(), contentType: 'image/png' });
 
     expect(erros.filter((e) => !RUIDO_CONHECIDO.test(e))).toEqual([]);
   });

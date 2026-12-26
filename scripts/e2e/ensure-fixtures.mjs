@@ -144,6 +144,33 @@ async function main() {
     if (vincInsErr) throw vincInsErr;
   }
 
+  // O saldo de férias só é provado com um período aquisitivo no primeiro colaborador sintético.
+  const { data: primeiro, error: primErr } = await client
+    .from('colaboradores')
+    .select('id')
+    .eq('empresa_id', empresaId)
+    .eq('cpf', SEED_COLABORADORES[0].cpf)
+    .single();
+  if (primErr) throw primErr;
+  const { data: periodos, error: perSelErr } = await client
+    .from('periodos_aquisitivos')
+    .select('id')
+    .eq('colaborador_id', primeiro.id)
+    .limit(1);
+  if (perSelErr) throw perSelErr;
+  if (periodos.length === 0) {
+    const { error: perInsErr } = await client.from('periodos_aquisitivos').insert({
+      empresa_id: empresaId,
+      colaborador_id: primeiro.id,
+      numero_periodo: 1,
+      data_inicio: '2025-01-01',
+      data_fim: '2025-12-31',
+      dias_direito: 30,
+      status: 'adquirido',
+    });
+    if (perInsErr) throw perInsErr;
+  }
+
   const competencia = new Date().toISOString().slice(0, 7);
   const { data: folha, error: folhaSelErr } = await client
     .from('folhas_pagamento')
