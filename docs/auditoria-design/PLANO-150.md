@@ -256,7 +256,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'ChevronRight|grid-cols-2' src/components/dashboard/WorkforceHealthScore.tsx` = 0 (hoje 3). Em /dashboard, a 375, 1280, 1366 e 1920 px, Turnover, Absenteísmo, Passivo e Férias aparecem inteiros, sem reticências (`scrollWidth <= clientWidth` em cada rótulo). Em 1366x768 o cartão fica no máximo 32 px mais alto do que hoje (de 317 para 349 px na simulação). O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E011 — Empilhar cada etapa do processamento da folha para acabar com a sobreposição
 
