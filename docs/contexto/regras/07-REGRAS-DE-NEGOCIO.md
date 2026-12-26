@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ef18eff9c` · branch `main` · 2026-12-25 21:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `890bda7f32` · branch `main` · 2026-12-26 00:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2166,9 +2166,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   - Regras cruzadas (refine): “CNPJ inválido (dígito verificador não confere)”
 - **holeriteSchema** (`src/schemas/common.ts`, z.object):
   ```ts
-  { colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }
+  { colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') // O schema valida a FORMA da competência, não a homologação da tabela. // Antes era `startsWith('2025-') || startsWith('2026-')`: a virada do // exercício derrubava a geração de holerite com 400 antes de qualquer // cálculo, e publicar as faixas do novo ano em `faixas_inss`/`faixas_irrf` // não resolvia. Quem recusa exercício sem tabela homologada é o motor // (_shared/inss.ts e _shared/irrf.ts), com mensagem que diz qual tabela falta. .refine((value) => Number(value.slice(0, 4)) >= 2025, { message: 'Competência anterior a 2025 não é suportada', }), }
   ```
-  - Regras cruzadas (refine): “Tabela INSS homologada somente para competências de 2025 e 2026”
+  - Regras cruzadas (refine): “Competência anterior a 2025 não é suportada”
 - **calcularFolhaSchema** (`src/schemas/common.ts`, z.object):
   ```ts
   { empresa_id: uuidPg('ID da empresa inválido'), competencia: z.string().regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Formato de competência inválido (AAAA-MM)'), }
@@ -2380,9 +2380,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   - Regras cruzadas (refine): “CNPJ inválido (dígito verificador não confere)”
 - **holeriteSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object):
   ```ts
-  { colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }
+  { colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') // Espelha src/schemas/common.ts: o schema valida a FORMA, a homologação da // tabela é decidida pelo motor (_shared/inss.ts, _shared/irrf.ts). .refine((value) => Number(value.slice(0, 4)) >= 2025, { message: 'Competência anterior a 2025 não é suportada', }), }
   ```
-  - Regras cruzadas (refine): “Tabela INSS homologada somente para competências de 2025 e 2026”
+  - Regras cruzadas (refine): “Competência anterior a 2025 não é suportada”
 - **calcularFolhaSchema** (`supabase/functions/_shared/schemas/common.ts`, z.object):
   ```ts
   { empresa_id: uuidPg('ID da empresa inválido'), competencia: z.string().regex(/^\d{4}-\d{2}$/, 'Formato de competência inválido (AAAA-MM)'), }
@@ -4650,7 +4650,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **calcIRRF(bruto: number, dependentes = 0, competencia: string, outrasDeducoes = 0)** — `supabase/functions/_shared/irrf.ts`
   ```
-  if (!Number.isFinite(bruto) || bruto <= 0) return 0; const ano = anoCompetencia(competencia); const { faixas, simplificado } = IRRF_POR_ANO[Math.max(2025, Math.min(ano, 2026))]; const inss = calcularINSS(bruto, competencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes; const baseSimplificada = bruto - simplificado; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; const baseCents = BigInt(Math.round(base * 100)); …
+  if (!Number.isFinite(bruto) || bruto <= 0) return 0; const ano = anoCompetencia(competencia); const { faixas, simplificado } = tabelaIRRFDe(ano, competencia); const inss = calcularINSS(bruto, competencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes; const baseSimplificada = bruto - simplificado; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; const baseCents = BigInt(Math.round(base * 100)); let impostoMilesim …
   ```
 - **arredondarAtrasoHoras(atrasoHoras: number)** — `supabase/functions/_shared/janelaPontoOffline.ts`
   ```
@@ -6165,7 +6165,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
 | Selecione uma empresa | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +934 linhas — lista completa em `context.json` | |
+| … +935 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6253,7 +6253,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13218 testes em 1164 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13224 testes em 1165 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6557,7 +6557,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
 | `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
 | `src/utils/__tests__/feriasPDF.test.ts` | 13 | feriasPDF.gerarRecibo · creates a jsPDF document · saves the PDF file · includes colaborador name in text calls … |
-| … +864 linhas — lista completa em `context.json` | | |
+| … +865 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1660,7 +1660,7 @@
     "webhookSchema"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 112,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1676,7 +1676,7 @@
     "schemas",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

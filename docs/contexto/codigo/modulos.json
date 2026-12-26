@@ -11919,7 +11919,7 @@
    "modulo": "schemas",
    "arquivos": 24,
    "testes": 0,
-   "linhas": 6548,
+   "linhas": 6554,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11987,7 +11987,7 @@
   {
    "modulo": "schemas/__tests__",
    "arquivos": 0,
-   "testes": 6,
+   "testes": 7,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

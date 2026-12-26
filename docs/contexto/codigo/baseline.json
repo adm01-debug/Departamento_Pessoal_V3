@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ef18eff9cf18138c76b132cef7e1c0d5229f638",
+  "commit": "890bda7f3266fc1cc2b71e0cfa7d18adfea864d0",
   "branch": "main",
-  "data_commit": "2026-12-25T20:44:16Z",
+  "data_commit": "2026-12-25T23:57:34Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "890bda7",
+    "data": "2026-12-25",
+    "assunto": "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)"
+   },
    {
     "sha": "4ef18ef",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "75df8bd",
     "data": "2026-12-23",
     "assunto": "chore: reúne a auditoria de design completa em um só documento (#1867)"
-   },
-   {
-    "sha": "493c050",
-    "data": "2026-12-23",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1862)"
    }
   ],
-  "arquivos_mudados_7d": 819,
+  "arquivos_mudados_7d": 822,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 126
+    "mudancas": 129
    },
    {
     "pasta": "src/components/recrutamento",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5529,
-  "arquivos_codigo": 3088,
-  "linhas_codigo": 593923,
+  "arquivos_total": 5530,
+  "arquivos_codigo": 3089,
+  "linhas_codigo": 593993,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 456,
   "migrations": 1630,
   "cron_jobs": 45,
-  "testes": 1214,
+  "testes": 1215,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1371,8 +1371,8 @@
    "linhas": 181
   },
   "src/schemas": {
-   "arquivos": 43,
-   "linhas": 10636
+   "arquivos": 44,
+   "linhas": 10677
   },
   "src/services": {
    "arquivos": 250,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 359,
-   "linhas": 47098
+   "linhas": 47127
   },
   "supabase/tests": {
    "arquivos": 3,

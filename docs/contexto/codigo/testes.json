@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1214,
+ "total": 1215,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1164
+  "unit": 1165
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 986
+   "arquivos": 987
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8326,6 +8326,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/schemas/__tests__/competencia-exercicio.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/schemas/common.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/schemas/__tests__/documentos-139.test.ts",
    "tipo": "unit",
    "linhas": 88,
@@ -10347,11 +10356,11 @@
   {
    "arquivo": "supabase/functions/_shared/irrf.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 75,
    "testa": [
     "supabase/functions/_shared/irrf.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/janelaPontoOffline.test.ts",
@@ -12099,7 +12108,7 @@
   "src/schemas/admissao.ts": 2,
   "src/schemas/colaborador.ts": 2,
   "src/schemas/colaboradorDetalhes.ts": 1,
-  "src/schemas/common.ts": 1,
+  "src/schemas/common.ts": 2,
   "src/schemas/esocial/helpers.ts": 1,
   "src/schemas/esocial/naoPeriodicosValidators.ts": 2,
   "src/schemas/esocial/periodicosValidators.ts": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4ef18eff9cf18138c76b132cef7e1c0d5229f638",
+  "sha": "890bda7f3266fc1cc2b71e0cfa7d18adfea864d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 21:15 UTC",
-  "files_total": 5547,
-  "code_files": 4800,
-  "code_lines": 709759
+  "generated_at": "2026-12-26 00:06 UTC",
+  "files_total": 5548,
+  "code_files": 4801,
+  "code_lines": 709829
  },
  "version": "1.3.2",
- "facts_hash": "1fc4ab7fd9532709",
+ "facts_hash": "26c9bf3927bb0f05",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1714,
-   ".ts": 1433,
+   ".ts": 1434,
    ".tsx": 1331,
    ".mjs": 289,
    ".js": 15,
@@ -120535,8 +120535,8 @@
   },
   {
    "module": "src/schemas",
-   "files": 43,
-   "lines": 10636,
+   "files": 44,
+   "lines": 10677,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -120573,9 +120573,9 @@
     "common.ts: @fileoverview Schemas canônicos para Edge Functions e bridge. Canonico: src/schemas/common.ts Re-exportado por: - supabase/functions/_shared/schemas/common.ts (via copy)",
     "governancaDados.ts: GOVERNANÇA DE DADOS PESSOAIS — regras de negócio do catálogo LGPD (`public.dp_data_catalog`) e da política de auditoria (`public.dp_audit_config`). As duas tabelas existem no canônico com dado real desde o replay das órfãs (`supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql`) e …",
     "tableColumns.ts: GERADO por scripts/gen-table-columns.mjs — não editar à mão. Rodar `npm run gen:table-columns` após regenerar types.ts.",
+    "competencia-exercicio.test.ts: A competência do holerite deixou de ser travada por lista de anos (`startsWith('2025-') || startsWith('2026-')`). Aquele refine derrubava a geração de holerite com 400 na virada do exercício, ANTES de qualquer cálculo: publicar as faixas do ano novo em `faixas_inss`/`faixas_irrf` não destravava nada …",
     "helpers.ts: Helpers de validação eSocial",
-    "index.ts: Barrel re-export — validadores eSocial",
-    "naoPeriodicosValidators.ts: Validadores eSocial — eventos não periódicos Regras cross-field adicionadas conforme Manual do eSocial v2.5.01 / layout S-1.3. Princípio de projeto: os campos historicamente obrigatórios permanecem como `required` (erro), enquanto campos novos são validados de forma CONDICIONAL — só geram erro quand …"
+    "index.ts: Barrel re-export — validadores eSocial"
    ],
    "deps": [
     "vitest",
@@ -120616,6 +120616,7 @@
     "src/schemas/validate.ts",
     "src/schemas/workflowsPremiacoesCnab.ts",
     "src/schemas/__tests__/admissao-cpf.test.ts",
+    "src/schemas/__tests__/competencia-exercicio.test.ts",
     "src/schemas/__tests__/documentos-139.test.ts",
     "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
     "src/schemas/__tests__/periodoExperiencia.test.ts",
@@ -121353,7 +121354,7 @@
   {
    "module": "supabase/functions",
    "files": 359,
-   "lines": 47098,
+   "lines": 47127,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -130661,9 +130662,9 @@
     "file": "src/schemas/common.ts",
     "name": "holeriteSchema",
     "kind": "object",
-    "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }",
+    "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') // O schema valida a FORMA da competência, não a homologação da tabela. // Antes era `startsWith('2025-') || startsWith('2026-')`: a virada do // exercício derrubava a geração de holerite com 400 antes de qualquer // cálculo, e publicar as faixas do novo ano em `faixas_inss`/`faixas_irrf` // não resolvia. Quem recusa exercício sem tabela homologada é o motor // (_shared/inss.ts e _shared/irrf.ts), com mensagem que diz qual tabela falta. .refine((value) => Number(value.slice(0, 4)) >= 2025, { message: 'Competência anterior a 2025 não é suportada', }), }",
     "refines": [
-     "Tabela INSS homologada somente para competências de 2025 e 2026"
+     "Competência anterior a 2025 não é suportada"
     ],
     "chain": []
    },
@@ -131104,9 +131105,9 @@
     "file": "supabase/functions/_shared/schemas/common.ts",
     "name": "holeriteSchema",
     "kind": "object",
-    "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }",
+    "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') // Espelha src/schemas/common.ts: o schema valida a FORMA, a homologação da // tabela é decidida pelo motor (_shared/inss.ts, _shared/irrf.ts). .refine((value) => Number(value.slice(0, 4)) >= 2025, { message: 'Competência anterior a 2025 não é suportada', }), }",
     "refines": [
-     "Tabela INSS homologada somente para competências de 2025 e 2026"
+     "Competência anterior a 2025 não é suportada"
     ],
     "chain": []
    },
@@ -138258,6 +138259,10 @@
    {
     "file": "supabase/functions/_shared/inss.ts",
     "msg": "Tabela INSS não homologada para a referência ${referencia}"
+   },
+   {
+    "file": "supabase/functions/_shared/irrf.ts",
+    "msg": "Tabela IRRF não homologada para a referência ${competencia}"
    },
    {
     "file": "supabase/functions/_shared/paginar.ts",
@@ -194213,7 +194218,7 @@
     "file": "supabase/functions/_shared/irrf.ts",
     "name": "calcIRRF",
     "params": "bruto: number, dependentes = 0, competencia: string, outrasDeducoes = 0",
-    "body": "if (!Number.isFinite(bruto) || bruto <= 0) return 0; const ano = anoCompetencia(competencia); const { faixas, simplificado } = IRRF_POR_ANO[Math.max(2025, Math.min(ano, 2026))]; const inss = calcularINSS(bruto, competencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes; const baseSimplificada = bruto - simplificado; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; const baseCents = BigInt(Math.round(base * 100)); …"
+    "body": "if (!Number.isFinite(bruto) || bruto <= 0) return 0; const ano = anoCompetencia(competencia); const { faixas, simplificado } = tabelaIRRFDe(ano, competencia); const inss = calcularINSS(bruto, competencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes; const baseSimplificada = bruto - simplificado; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; const baseCents = BigInt(Math.round(base * 100)); let impostoMilesim …"
    },
    {
     "file": "supabase/functions/_shared/janelaPontoOffline.ts",
@@ -232448,6 +232453,26 @@
     "name": "aceita CPF ausente (campo opcional)"
    },
    {
+    "file": "src/schemas/__tests__/competencia-exercicio.test.ts",
+    "name": "holeriteSchema — competência por exercício"
+   },
+   {
+    "file": "src/schemas/__tests__/competencia-exercicio.test.ts",
+    "name": "aceita a virada do exercício (2027-01) em vez de recusar com 400"
+   },
+   {
+    "file": "src/schemas/__tests__/competencia-exercicio.test.ts",
+    "name": "aceita %s"
+   },
+   {
+    "file": "src/schemas/__tests__/competencia-exercicio.test.ts",
+    "name": "recusa exercício anterior a 2025"
+   },
+   {
+    "file": "src/schemas/__tests__/competencia-exercicio.test.ts",
+    "name": "continua recusando competência malformada"
+   },
+   {
     "file": "src/schemas/__tests__/documentos-139.test.ts",
     "name": "schemas recusam documento inválido (Etapa 139)"
    },
@@ -247714,6 +247739,10 @@
    {
     "file": "supabase/functions/_shared/irrf.test.ts",
     "name": "calcIRRF nos casos de férias e 13º de 2026"
+   },
+   {
+    "file": "supabase/functions/_shared/irrf.test.ts",
+    "name": "calcIRRF recusa exercício sem tabela homologada"
    },
    {
     "file": "supabase/functions/_shared/janelaPontoOffline.test.ts",
@@ -379544,7 +379573,7 @@
   },
   "src/schemas/common.ts": {
    "path": "src/schemas/common.ts",
-   "lines": 106,
+   "lines": 112,
    "exports": [
     "const uuidPg",
     "const metricasSchema",
@@ -379598,9 +379627,9 @@
     {
      "name": "holeriteSchema",
      "kind": "object",
-     "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }",
+     "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z .string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') // O schema valida a FORMA da competência, não a homologação da tabela. // Antes era `startsWith('2025-') || startsWith('2026-')`: a virada do // exercício derrubava a geração de holerite com 400 antes de qualquer // cálculo, e publicar as faixas do novo ano em `faixas_inss`/`faixas_irrf` // não resolvia. Quem recusa exercício sem tabela homologada é o motor // (_shared/inss.ts e _shared/irrf.ts), com mensagem que diz qual tabela falta. .refine((value) => Number(value.slice(0, 4)) >= 2025, { message: 'Competência anterior a 2025 não é suportada', }), }",
      "refines": [
-      "Tabela INSS homologada somente para competências de 2025 e 2026"
+      "Competência anterior a 2025 não é suportada"
      ],
      "chain": []
     },
@@ -380432,6 +380461,25 @@
     "rejeita CPF com dígito verificador inválido",
     "aceita CPF válido com máscara",
     "aceita CPF ausente (campo opcional)"
+   ]
+  },
+  "src/schemas/__tests__/competencia-exercicio.test.ts": {
+   "path": "src/schemas/__tests__/competencia-exercicio.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "params": [
+    {
+     "name": "COLABORADOR",
+     "value": "'3f1d0c6e-6c2b-4a5f-9f1e-2b7d8c9a0e11'"
+    }
+   ],
+   "doc": "A competência do holerite deixou de ser travada por lista de anos (`startsWith('2025-') || startsWith('2026-')`). Aquele refine derrubava a geração de holerite com 400 na virada do exercício, ANTES de qualquer cálculo: publicar as faixas do ano novo em `faixas_inss`/`faixas_irrf` não destravava nada …",
+   "tests": [
+    "holeriteSchema — competência por exercício",
+    "aceita a virada do exercício (2027-01) em vez de recusar com 400",
+    "aceita %s",
+    "recusa exercício anterior a 2025",
+    "continua recusando competência malformada"
    ]
   },
   "src/schemas/__tests__/documentos-139.test.ts": {
@@ -397497,7 +397545,7 @@
   },
   "supabase/functions/_shared/irrf.test.ts": {
    "path": "supabase/functions/_shared/irrf.test.ts",
-   "lines": 62,
+   "lines": 75,
    "is_test": true,
    "rule_comments": [
     "13º de R$ 10.000: desconto simplificado substitui o INSS, não soma com ele"
@@ -397506,14 +397554,18 @@
     "calcIRRF casa com o front nas fronteiras das faixas (dep=0)",
     "calcIRRF casa com o front com dependentes (dep=2)",
     "calcIRRF devolve 0 para entradas inválidas",
-    "calcIRRF nos casos de férias e 13º de 2026"
+    "calcIRRF nos casos de férias e 13º de 2026",
+    "calcIRRF recusa exercício sem tabela homologada"
    ]
   },
   "supabase/functions/_shared/irrf.ts": {
    "path": "supabase/functions/_shared/irrf.ts",
-   "lines": 84,
+   "lines": 98,
    "exports": [
     "function calcIRRF"
+   ],
+   "errors": [
+    "Tabela IRRF não homologada para a referência ${competencia}"
    ],
    "params": [
     {
@@ -397546,7 +397598,7 @@
     {
      "name": "calcIRRF",
      "params": "bruto: number, dependentes = 0, competencia: string, outrasDeducoes = 0",
-     "body": "if (!Number.isFinite(bruto) || bruto <= 0) return 0; const ano = anoCompetencia(competencia); const { faixas, simplificado } = IRRF_POR_ANO[Math.max(2025, Math.min(ano, 2026))]; const inss = calcularINSS(bruto, competencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes; const baseSimplificada = bruto - simplificado; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; const baseCents = BigInt(Math.round(base * 100)); …"
+     "body": "if (!Number.isFinite(bruto) || bruto <= 0) return 0; const ano = anoCompetencia(competencia); const { faixas, simplificado } = tabelaIRRFDe(ano, competencia); const inss = calcularINSS(bruto, competencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes; const baseSimplificada = bruto - simplificado; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; const baseCents = BigInt(Math.round(base * 100)); let impostoMilesim …"
     }
    ]
   },
@@ -399101,7 +399153,7 @@
   },
   "supabase/functions/_shared/schemas/common.ts": {
    "path": "supabase/functions/_shared/schemas/common.ts",
-   "lines": 100,
+   "lines": 102,
    "exports": [
     "const uuidPg",
     "const metricasSchema",
@@ -399155,9 +399207,9 @@
     {
      "name": "holeriteSchema",
      "kind": "object",
-     "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), { message: 'Tabela INSS homologada somente para competências de 2025 e 2026', }), }",
+     "body": "{ colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'), competencia: z.string() .regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM') // Espelha src/schemas/common.ts: o schema valida a FORMA, a homologação da // tabela é decidida pelo motor (_shared/inss.ts, _shared/irrf.ts). .refine((value) => Number(value.slice(0, 4)) >= 2025, { message: 'Competência anterior a 2025 não é suportada', }), }",
      "refines": [
-      "Tabela INSS homologada somente para competências de 2025 e 2026"
+      "Competência anterior a 2025 não é suportada"
      ],
      "chain": []
     },
@@ -417797,10 +417849,23 @@
   }
  },
  "git": {
-  "sha": "4ef18eff9cf18138c76b132cef7e1c0d5229f638",
+  "sha": "890bda7f3266fc1cc2b71e0cfa7d18adfea864d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "890bda7",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)",
+    "files": [
+     "src/schemas/__tests__/competencia-exercicio.test.ts",
+     "src/schemas/common.ts",
+     "supabase/functions/_shared/irrf.test.ts",
+     "supabase/functions/_shared/irrf.ts",
+     "supabase/functions/_shared/schemas/common.ts"
+    ]
+   },
    {
     "sha": "4ef18ef",
     "date": "2026-12-25",
@@ -419034,20 +419099,6 @@
     "subject": "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)",
     "files": [
      "package-lock.json"
-    ]
-   },
-   {
-    "sha": "05fcde7",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/resgate-bd-docker/README.md",
-     "scripts/automation.config.json",
-     "scripts/tests/migrations-resgate-audit-triggers.sh",
-     "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.sql",
-     "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.verify.sql"
     ]
    }
   ],
