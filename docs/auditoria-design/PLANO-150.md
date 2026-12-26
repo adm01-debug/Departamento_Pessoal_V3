@@ -989,7 +989,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** grep -L 'PageLayout' src/pages/AdminIdempotenciaPage.tsx src/pages/AdminOperacaoPage.tsx não lista nada (hoje lista 2). rg -n -e '-mt-4' src/pages/FolhaCompliancePage.tsx = 0 (hoje 1). Nas 3 rotas, document.querySelectorAll('main h1').length === 1 (hoje 0), com 24px em 1366x768 e em 375, e Atualizar à direita em 1366 nas duas de /admin. Vitest de adminOperacao-dlq-096 passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E057
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E060 — Reduzir para 24 px os números de 30 e 48 px dos indicadores
 
