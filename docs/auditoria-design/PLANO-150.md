@@ -677,7 +677,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'md:col-span-2 flex flex-wrap gap-2' src/pages/AdminAgendamentoExamesPage.tsx` = 1 (hoje sem resultado). `rg -c 'grid grid-cols-1 gap-4 md:grid-cols-2' src/pages/AdminAgendamentoExamesPage.tsx` = 1 (hoje sem resultado). Em /admin/sst/agendamentos, 375, com o diálogo aberto: todos os campos e botões inteiros, título sem encostar no X e diálogo com scrollWidth igual a clientWidth. Em 1366x768 os campos seguem em 2 colunas.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E038 — Empilhar os botões do rodapé do cadastro de empresa no celular
 
