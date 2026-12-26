@@ -1765,7 +1765,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg --files-without-match EstadoErroConsulta src/pages/ColaboradorFormPage.tsx src/pages/EmpresaFormPage.tsx src/pages/ColaboradorDetalhesPage.tsx src/pages/BeneficioFormPage.tsx | wc -l = 0 (hoje 4). Em 1366x768 e 375, /colaboradores/editar/00000000-0000-4000-8000-000000000000 mostra 'Colaborador não encontrado' e o botão de voltar, sem 'Salvar Alterações'. Com a consulta bloqueada, as 4 telas mostram 'Tentar novamente'. /colaboradores/novo abre o formulário normal.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E110 — Encerrar o esqueleto infinito do Dashboard SST
 
@@ -1779,7 +1779,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'isLoading \|\| !data' src/pages/AdminSstDashboardPage.tsx = 0 (hoje 1). Com a consulta bloqueada, em 1366x768 e 375 o esqueleto some e aparece 'Tentar novamente'. Sem empresa aparece 'Selecione uma empresa'. Com dados, o painel abre como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E058
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E111 — Parar de exibir '100% Adequado' e 'Estável' sem nenhum ASO
 
@@ -1793,7 +1793,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n ': 100;' src/components/sst/SSTKPIs.tsx src/pages/AdminSstDashboardPage.tsx = 0 (hoje 2) e rg -n 'ESTÁVEL|% Adequado' src/components/sst/SSTKPIs.tsx = 0 (hoje 2). O teste SSTKPIs passa. Em 1366x768 e 375: empresa sem ASO mostra '—' e 'Sem ASO cadastrado', sem verde no índice, em /sst e /admin/sst/dashboard. Com 9 válidos de 10 o selo é 'Abaixo da meta'.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E043, E106, E110
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E112 — Não mostrar R$ 0,00 quando os holerites falham ao carregar
 
