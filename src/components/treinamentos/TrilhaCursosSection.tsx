@@ -187,6 +187,28 @@ export function TrilhaCursosSection({
           Use o ícone de lixeira na etapa para desvincular o curso.
         </motion.p>
       )}
+
+      <ConfirmDialog
+        abertoExterno={!!vinculoParaRemover}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setVinculoParaRemover(null);
+        }}
+        titulo={`Tirar ${nomeDoVinculo(vinculoParaRemover)} da trilha?`}
+        descricao="O curso continua cadastrado e pode ser vinculado de novo."
+        textoConfirmar="Desvincular"
+        reversivel
+        pendente={!!vinculoParaRemover && desvincular.isPending}
+        onConfirm={async () => {
+          if (!vinculoParaRemover) return;
+          try {
+            await desvincular.mutateAsync(vinculoParaRemover);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setVinculoParaRemover(null);
+          }
+        }}
+      />
     </div>
   );
 }

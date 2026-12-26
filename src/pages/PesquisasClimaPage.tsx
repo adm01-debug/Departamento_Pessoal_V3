@@ -978,6 +978,27 @@ export default function PesquisasClimaPage() {
             </DialogFooter>
           </motion.div>
         </CascadeDialogFrame>
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaEncerrar}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaEncerrar(null);
+          }}
+          titulo={`Encerrar a pesquisa ${pesquisaParaEncerrar?.titulo ?? ''}?`}
+          descricao="Ela deixa de receber respostas e não pode ser reaberta por esta tela."
+          textoConfirmar="Encerrar"
+          pendente={!!pesquisaParaEncerrar && alterarStatus.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaEncerrar) return;
+            try {
+              await alterarStatus.mutateAsync({ id: pesquisaParaEncerrar.id, status: 'encerrada' });
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaEncerrar(null);
+            }
+          }}
+        />
       </>
     </MotionConfig>
   );

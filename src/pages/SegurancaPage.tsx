@@ -612,6 +612,28 @@ export default function SegurancaPage() {
             <SelosIntegridadePanel />
           </TabsContent>
         </Tabs>
+
+        <ConfirmDialog
+          abertoExterno={!!ipParaDesbloquear}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setIpParaDesbloquear(null);
+          }}
+          titulo={`Desbloquear o IP ${ipParaDesbloquear?.ip_address ?? ''}?`}
+          descricao="O endereço volta a poder acessar o sistema."
+          textoConfirmar="Desbloquear"
+          reversivel
+          pendente={!!ipParaDesbloquear && unblockMutation.isPending}
+          onConfirm={async () => {
+            if (!ipParaDesbloquear) return;
+            try {
+              await unblockMutation.mutateAsync(ipParaDesbloquear.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setIpParaDesbloquear(null);
+            }
+          }}
+        />
       </PageLayout>
     </>
   );
