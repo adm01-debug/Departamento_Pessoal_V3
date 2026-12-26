@@ -3,7 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
+import { formatarCpfDigitacao } from '@/lib/masks';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -109,12 +111,7 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
               </div>
               <div>
                 <Label htmlFor={idCampo3}>CPF</Label>
-                <Input
-                  value={form.cpf}
-                  onChange={(e) => setForm((f) => ({ ...f, cpf: e.target.value }))}
-                  placeholder="000.000.000-00"
-                  id={idCampo3}
-                />
+                <CPFInput value={form.cpf} onChange={(v) => setForm((f) => ({ ...f, cpf: v }))} id={idCampo3} />
               </div>
               <div>
                 <Label htmlFor={idCampo4}>Data Nascimento</Label>
@@ -181,7 +178,7 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                 <TableRow key={d.id}>
                   <TableCell>{d.nome}</TableCell>
                   <TableCell>{d.parentesco}</TableCell>
-                  <TableCell>{d.cpf ? pii.cpf(d.cpf) : '-'}</TableCell>
+                  <TableCell>{d.cpf ? (pii.canViewPii ? formatarCpfDigitacao(d.cpf) : pii.cpf(d.cpf)) : '-'}</TableCell>
                   <TableCell>{d.ir ? <Badge>Sim</Badge> : 'Não'}</TableCell>
                   <TableCell>{d.salario_familia ? <Badge>Sim</Badge> : 'Não'}</TableCell>
                   <TableCell>

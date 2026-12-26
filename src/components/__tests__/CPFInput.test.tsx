@@ -59,6 +59,23 @@ describe('CPFInput', () => {
     expect(input.value).toMatch(/111/);
   });
 
+  it('corta em 11 digitos quando o valor colado passa do tamanho', () => {
+    const onChange = vi.fn();
+    render(<CPFInput onChange={onChange} />);
+    const input = screen.getByTestId('cpf-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '123456789019999' } });
+    expect(onChange).toHaveBeenLastCalledWith('12345678901');
+    expect(input.value).toBe('123.456.789-01');
+  });
+
+  it('repassa aria-invalid e aria-describedby ao input', () => {
+    render(<CPFInput aria-invalid aria-describedby="cpf-erro" />);
+    const input = screen.getByTestId('cpf-input') as HTMLInputElement;
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.getAttribute('aria-describedby')).toBe('cpf-erro');
+    expect(input.getAttribute('inputmode')).toBe('numeric');
+  });
+
   it('is disabled when disabled prop is true', () => {
     render(<CPFInput disabled />);
     const input = screen.getByTestId('cpf-input') as HTMLInputElement;

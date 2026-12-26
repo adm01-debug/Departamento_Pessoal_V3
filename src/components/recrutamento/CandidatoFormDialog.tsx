@@ -9,10 +9,11 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import type { CandidatoRow } from '@/types/recrutamento';
-import { soDigitos, validarCandidato, type CandidatoFormValores } from '@/components/recrutamento/candidatoForm';
+import { validarCandidato, type CandidatoFormValores } from '@/components/recrutamento/candidatoForm';
 
 /**
  * DIÁLOGO DE CADASTRO E EDIÇÃO DE CANDIDATO.
@@ -146,15 +147,10 @@ export function CandidatoFormDialog({
 
           <div className="space-y-2">
             <Label htmlFor="candidato-cpf">CPF</Label>
-            <Input
+            <CPFInput
               id="candidato-cpf"
               value={valores.cpf ?? ''}
-              onChange={(e) => {
-                const digitos = soDigitos(e.target.value).slice(0, 11);
-                trocar('cpf', digitos === '' ? null : digitos);
-              }}
-              inputMode="numeric"
-              placeholder="apenas números"
+              onChange={(v) => trocar('cpf', v === '' ? null : v)}
             />
           </div>
 
