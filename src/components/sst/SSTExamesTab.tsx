@@ -43,52 +43,6 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <Card className="rounded-2xl">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-heading font-display">ASOs por Tipo</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={200}>
-              <PieChart>
-                <Pie
-                  data={porTipo}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={70}
-                  label={(p: { name?: string; percent?: number }) =>
-                    `${p.name ?? ''} ${((p.percent ?? 0) * 100).toFixed(0)}%`
-                  }
-                >
-                  {porTipo.map((entry, i) => (
-                    <Cell key={entry.name} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                  ))}
-                </Pie>
-                <TooltipGrafico />
-              </PieChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-        <Card className="rounded-2xl">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-heading font-display">ASOs por Departamento</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={200}>
-              <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={EIXO_GRAFICO} />
-                <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
-                <TooltipGrafico />
-                <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-      </div>
-
       {isLoading ? (
         <div className="flex justify-center p-8">
           <Spinner size="lg" />
@@ -161,6 +115,51 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
           </Table>
         </Card>
       )}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <Card className="rounded-2xl">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-heading font-display">ASOs por Tipo</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <PieChart>
+                <Pie
+                  data={porTipo}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={70}
+                  label={(p: { name?: string; percent?: number }) =>
+                    `${p.name ?? ''} ${((p.percent ?? 0) * 100).toFixed(0)}%`
+                  }
+                >
+                  {porTipo.map((entry, i) => (
+                    <Cell key={entry.name} fill={CHART_COLORS[i % CHART_COLORS.length]} />
+                  ))}
+                </Pie>
+                <TooltipGrafico />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+        <Card className="rounded-2xl">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-heading font-display">ASOs por Departamento</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
+                <XAxis type="number" allowDecimals={false} tick={EIXO_GRAFICO} />
+                <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
+                <TooltipGrafico />
+                <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
     </>
   );
 }
