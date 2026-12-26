@@ -10,7 +10,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireDonoDoColaboradorOuRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { decidirBiometria } from './decisaoBiometria.ts';
 
@@ -68,17 +68,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
     const _parsed = BiometriaBody.safeParse(_pb);
-    if (!_parsed.success) {
-      // Preserva o 400 histórico (o cliente trata 400 como recusa definitiva).
-      return new Response(
-        JSON.stringify({
-          error: 'Parametros batidaId, fotoBase64 e colaboradorId sao obrigatorios',
-          code: 'VALIDATION_ERROR',
-          fields: Object.keys(_parsed.error.flatten().fieldErrors),
-        }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
+    if (!_parsed.success) return createValidationErrorResponse(_parsed.error, req);
     const { batidaId, fotoBase64, colaboradorId } = _parsed.data;
 
     // Cap base64 payload at 2MB

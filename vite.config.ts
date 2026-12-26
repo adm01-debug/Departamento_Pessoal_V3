@@ -137,35 +137,45 @@ export default defineConfig(({ mode }) => {
           manualPureFunctions: ['console.log', 'console.debug', 'console.info', 'console.trace'],
         },
         output: {
-          // Forma de função exigida pelo Vite 8 (rolldown). A forma de objeto
-          // dispara "manualChunks is not a function" durante o build.
-          manualChunks(id: string) {
-            if (!id.includes('node_modules')) return undefined;
-            if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/.test(id))
-              return 'vendor-react';
-            if (/[\\/]node_modules[\\/]@radix-ui[\\/]/.test(id)) return 'vendor-ui';
-            if (/[\\/]node_modules[\\/]@tanstack[\\/]/.test(id)) return 'vendor-query';
-            if (/[\\/]node_modules[\\/]recharts[\\/]/.test(id)) return 'vendor-charts';
-            if (/[\\/]node_modules[\\/]@supabase[\\/]/.test(id)) return 'vendor-supabase';
-            if (/[\\/]node_modules[\\/]framer-motion[\\/]/.test(id)) return 'vendor-motion';
-            // Sentry (core + browser + replay + feedback + conventions) é ~1,7 MB
-            // de fonte e cai inteiro no chunk de entrada quando fica no default.
-            // Ele não precisa estar no caminho crítico do primeiro paint: entra
-            // em chunk próprio, carregado por `import()` em `main.tsx`.
-            if (/[\\/]node_modules[\\/]@sentry[\\/]/.test(id)) return 'vendor-sentry';
-            if (/[\\/]node_modules[\\/](react-hook-form|@hookform[\\/]resolvers|zod)[\\/]/.test(id))
-              return 'vendor-forms';
-            // exceljs fica em chunk PRÓPRIO (só carrega no export/template). Deixá-lo
-            // no default o cola no chunk `index` (entry) e o Vite ainda duplica um
-            // chunk `excelDownload` para quebrar o ciclo index ↔ exceljs (medido
-            // 04/12: index 986 KB + excelDownload 929 KB).
-            // O chunk manual precisa ter o MESMO nome do chunk que o import()
-            // dinâmico já gera (`excelDownload`): com nomes diferentes o
-            // rolldown emite os dois (905 KB + 908 KB, medido 05/12) e o
-            // exceljs inteiro pesa duas vezes no total do bundle.
-            if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) return 'excelDownload';
-            // jspdf, jspdf-autotable, xlsx são carregados sob demanda via import dinâmico
-            return undefined;
+          // O React fica num grupo de prioridade maior: cada grupo puxa junto as
+          // dependências dos seus módulos, e o `recharts` levava o React para o
+          // `vendor-charts`, obrigando o login a baixar os gráficos.
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
+                priority: 1,
+              },
+              {
+                name(id: string) {
+                  if (!id.includes('node_modules')) return undefined;
+                  if (/[\\/]node_modules[\\/]@radix-ui[\\/]/.test(id)) return 'vendor-ui';
+                  if (/[\\/]node_modules[\\/]@tanstack[\\/]/.test(id)) return 'vendor-query';
+                  if (/[\\/]node_modules[\\/]recharts[\\/]/.test(id)) return 'vendor-charts';
+                  if (/[\\/]node_modules[\\/]@supabase[\\/]/.test(id)) return 'vendor-supabase';
+                  if (/[\\/]node_modules[\\/]framer-motion[\\/]/.test(id)) return 'vendor-motion';
+                  // Sentry (core + browser + replay + feedback + conventions) é ~1,7 MB
+                  // de fonte e cai inteiro no chunk de entrada quando fica no default.
+                  // Ele não precisa estar no caminho crítico do primeiro paint: entra
+                  // em chunk próprio, carregado por `import()` em `main.tsx`.
+                  if (/[\\/]node_modules[\\/]@sentry[\\/]/.test(id)) return 'vendor-sentry';
+                  if (/[\\/]node_modules[\\/](react-hook-form|@hookform[\\/]resolvers|zod)[\\/]/.test(id))
+                    return 'vendor-forms';
+                  // exceljs fica em chunk PRÓPRIO (só carrega no export/template). Deixá-lo
+                  // no default o cola no chunk `index` (entry) e o Vite ainda duplica um
+                  // chunk `excelDownload` para quebrar o ciclo index ↔ exceljs (medido
+                  // 04/12: index 986 KB + excelDownload 929 KB).
+                  // O chunk manual precisa ter o MESMO nome do chunk que o import()
+                  // dinâmico já gera (`excelDownload`): com nomes diferentes o
+                  // rolldown emite os dois (905 KB + 908 KB, medido 05/12) e o
+                  // exceljs inteiro pesa duas vezes no total do bundle.
+                  if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) return 'excelDownload';
+                  // jspdf, jspdf-autotable, xlsx são carregados sob demanda via import dinâmico
+                  return undefined;
+                },
+              },
+            ],
           },
         },
       },

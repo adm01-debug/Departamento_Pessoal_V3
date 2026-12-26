@@ -19,16 +19,44 @@ interface InvokeOptions {
   method?: string;
 }
 
+/** Item de `error.fields[]` do contrato 422 (_shared/contract.ts). */
+export interface EdgeFunctionErrorField {
+  field: string;
+  message: string;
+}
+
 export class EdgeFunctionInvokeError extends Error {
   readonly status?: number;
   readonly code?: string;
+  /**
+   * Lista de campos do 422 `VALIDATION_ERROR`. Sem ela o formulário recebia só
+   * a mensagem genérica e não tinha como destacar o campo que o servidor
+   * recusou (`useServerValidation` nunca entrava no ramo de validação).
+   */
+  readonly fields?: EdgeFunctionErrorField[];
 
-  constructor(message: string, options: { status?: number; code?: string; cause?: unknown } = {}) {
+  constructor(
+    message: string,
+    options: { status?: number; code?: string; cause?: unknown; fields?: EdgeFunctionErrorField[] } = {}
+  ) {
     super(message, { cause: options.cause });
     this.name = 'EdgeFunctionInvokeError';
     this.status = options.status;
     this.code = options.code;
+    this.fields = options.fields;
   }
+}
+
+/** Só aceita o formato do contrato: array de `{ field, message }` não vazios. */
+export function lerCamposDoErro(valor: unknown): EdgeFunctionErrorField[] | undefined {
+  if (!Array.isArray(valor)) return undefined;
+  const campos = valor.flatMap((item) => {
+    if (typeof item !== 'object' || item === null) return [];
+    const { field, message } = item as Record<string, unknown>;
+    if (typeof field !== 'string' || !field || typeof message !== 'string' || !message) return [];
+    return [{ field, message }];
+  });
+  return campos.length > 0 ? campos : undefined;
 }
 
 export function isDefinitiveIdempotencyFailure(error: unknown): boolean {
@@ -71,7 +99,7 @@ const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = g
           }
         }
         const record = typeof payload === 'object' && payload !== null ? (payload as Record<string, unknown>) : null;
-        // createErrorResponse (_shared/contract.ts) responde `{ error: { code, message } }`.
+        // createErrorResponse (_shared/contract.ts) responde `{ error: { code, message, fields? } }`.
         const nested =
           record && typeof record.error === 'object' && record.error !== null
             ? (record.error as Record<string, unknown>)
@@ -90,6 +118,7 @@ const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = g
                   ? nested.code
                   : undefined,
             cause: error,
+            fields: nested ? lerCamposDoErro(nested.fields) : undefined,
           }
         );
         if (isClientRejection(invokeError.status)) {

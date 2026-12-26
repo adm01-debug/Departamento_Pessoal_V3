@@ -14,11 +14,12 @@ import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading
 import LoginPage from '@/pages/LoginPage';
-import DashboardPage from '@/pages/DashboardPage';
 import AuthCallbackPage from '@/pages/AuthCallbackPage';
 import RedefinirSenhaPage from '@/pages/RedefinirSenhaPage';
 
 // Lazy-loaded pages
+// O dashboard puxa gráficos (recharts): fora da entrada, o login não baixa isso.
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
 const ColaboradoresPage = lazy(() => import('@/pages/ColaboradoresPage'));
 const ColaboradorFormPage = lazy(() => import('@/pages/ColaboradorFormPage'));
 const ColaboradorDetalhesPage = lazy(() => import('@/pages/ColaboradorDetalhesPage'));
@@ -231,7 +232,7 @@ export default function App() {
         }
       >
         <Route index element={<Navigate to="dashboard" replace />} />
-        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="dashboard" element={<LazyPage Component={DashboardPage} />} />
         <Route path="dashboard-executivo" element={<LazyPage Component={DashboardExecutivoPage} />} />
         <Route path="indicadores-pessoal" element={<LazyPage Component={IndicadoresPessoalPage} />} />
 

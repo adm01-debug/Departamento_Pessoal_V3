@@ -51,3 +51,51 @@ describe('money — espelho da edge é idêntico', () => {
     for (const c of [0, 1, 99, 100, 2675, -2675]) expect(edge.reais(c)).toBe(reais(c));
   });
 });
+
+describe('money — truncCents não derruba centavo por erro de binário', () => {
+  // Regressão: `Math.trunc(v * 100)` caía abaixo do inteiro em valores exatos
+  // (2.01 * 100 = 200.99999999999997) e tirava um centavo que a IN RFB 2110 não
+  // manda truncar. Pegava inclusive soma pura de valores exatos, como o
+  // `trunc2(saldoSalario + avisoIndenizado + decimoTerceiro)` de rescisaoCalc.
+  it('valor já exato em centavos atravessa intacto (200 mil valores)', () => {
+    let perdidos = 0;
+    for (let c = 1; c <= 200_000; c++) {
+      if (Math.round(truncCents(c / 100) * 100) !== c) perdidos++;
+    }
+    expect(perdidos).toBe(0);
+  });
+
+  it('os casos que perdiam um centavo', () => {
+    expect(truncCents(0.29)).toBe(0.29);
+    expect(truncCents(0.57)).toBe(0.57);
+    expect(truncCents(1.13)).toBe(1.13);
+    expect(truncCents(2.01)).toBe(2.01);
+    expect(truncCents(16.06)).toBe(16.06);
+  });
+
+  it('FGTS de 8% bate com a conta feita em centavos inteiros (2 milhões de bases)', () => {
+    let divergentes = 0;
+    for (let c = 1; c <= 2_000_000; c++) {
+      const base = c / 100;
+      const emCentavosInteiros = Math.trunc((centavos(base) * 8) / 100);
+      if (Math.round(truncCents(base * 0.08) * 100) !== emCentavosInteiros) divergentes++;
+    }
+    expect(divergentes).toBe(0);
+  });
+
+  it('continua TRUNCANDO, nunca arredondando', () => {
+    expect(truncCents(1.999)).toBe(1.99);
+    expect(truncCents(0.999)).toBe(0.99);
+    expect(truncCents(2.675)).toBe(2.67);
+    expect(truncCents(10.005)).toBe(10);
+    expect(truncCents(-1.999)).toBe(-1.99);
+  });
+
+  it('espelho da edge devolve o mesmo em 50 mil valores, inclusive negativos', () => {
+    let divergentes = 0;
+    for (let c = -25_000; c <= 25_000; c++) {
+      if (edge.truncCents(c / 100) !== truncCents(c / 100)) divergentes++;
+    }
+    expect(divergentes).toBe(0);
+  });
+});

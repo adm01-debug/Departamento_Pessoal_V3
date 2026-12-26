@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Ferias } from '@/types/entities';
 import type { FeriasKpiStats, FeriasRelatorioFilters } from '@/utils/feriasPDF';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 interface FeriasRelatorioDialogProps {
   stats: FeriasKpiStats;
@@ -29,14 +30,14 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
 
     if (periodo === '6_meses') {
       const sixMonthsAgo = subMonths(now, 6);
-      filtered = data.filter((f) => isAfter(new Date(f.data_inicio), sixMonthsAgo));
+      filtered = data.filter((f) => isAfter(dataLocal(f.data_inicio), sixMonthsAgo));
     } else if (periodo === 'vencidos') {
       filtered = data.filter(
-        (f) => f.status === 'vencida' || (new Date(f.data_fim) < now && f.status === 'solicitada')
+        (f) => f.status === 'vencida' || (f.data_fim < todayLocalISO() && f.status === 'solicitada')
       );
     } else if (periodo === 'ano_atual') {
       const startOfYear = new Date(now.getFullYear(), 0, 1);
-      filtered = data.filter((f) => isAfter(new Date(f.data_inicio), startOfYear));
+      filtered = data.filter((f) => isAfter(dataLocal(f.data_inicio), startOfYear));
     }
 
     return filtered;
@@ -119,7 +120,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
                   <div className="flex flex-col">
                     <span className="font-bold">{item.colaborador?.nome_completo || 'Colaborador'}</span>
                     <span className="text-[10px] text-muted-foreground">
-                      {format(new Date(item.data_inicio), 'dd/MM/yy')} - {format(new Date(item.data_fim), 'dd/MM/yy')}
+                      {format(dataLocal(item.data_inicio), 'dd/MM/yy')} - {format(dataLocal(item.data_fim), 'dd/MM/yy')}
                     </span>
                   </div>
                   <Badge

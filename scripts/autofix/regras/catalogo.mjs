@@ -32,7 +32,7 @@ export const regras = [
       const falhas = [];
       const grid = [800, 1621, 1621.01, 2000, 2902.84, 3500, 4354.27, 5000, 8475.55, 12000];
       for (const b of grid) {
-        const got = eng.impostos.calcularINSS(b);
+        const got = eng.impostos.calcularINSS(b, 2026);
         const exp = refINSS(b);
         if (diff(got, exp)) falhas.push(`bruto ${brl(b)}: sistema ${brl(got)} x norma ${brl(exp)}`);
       }
@@ -77,7 +77,7 @@ export const regras = [
       const falhas = [];
       let maxDelta = 0;
       for (const b of grid) {
-        const got = eng.impostos.calcularIRRF(b, 0, 0);
+        const got = eng.impostos.calcularIRRF(b, 0, 0, false, 2026);
         const exp = refIRRF({ bruto: b, inss: refINSS(b) });
         if (diff(got, exp)) {
           falhas.push(`bruto ${brl(b)}: sistema retém ${brl(got)} x devido ${brl(exp)} (${got > exp ? 'RETENÇÃO A MAIOR' : 'retenção a menor'} de ${brl(Math.abs(got - exp))})`);
@@ -90,11 +90,11 @@ export const regras = [
       let maxDeltaExtras = 0;
       const falhasExtras = [];
       for (const [b, dep, outras] of extras) {
-        const got = eng.impostos.calcularIRRF(b, dep, outras); const exp = refIRRF({ bruto: b, inss: refINSS(b), dependentes: dep, outras });
+        const got = eng.impostos.calcularIRRF(b, dep, outras, false, 2026); const exp = refIRRF({ bruto: b, inss: refINSS(b), dependentes: dep, outras });
         if (diff(got, exp)) { falhasExtras.push(`bruto ${brl(b)} dep=${dep} outras=${outras}: sistema ${brl(got)} x devido ${brl(exp)}`); maxDeltaExtras = Math.max(maxDeltaExtras, Math.abs(got - exp)); }
       }
-      const retemNaIsencao = grid.some((b) => b <= TABELAS.irrf2026.redutor.isencaoAte && eng.impostos.calcularIRRF(b, 0, 0) > 0.0001)
-        || extras.some(([b, dep, o]) => b <= TABELAS.irrf2026.redutor.isencaoAte && refIRRF({ bruto: b, inss: refINSS(b), dependentes: dep, outras: o }) === 0 && eng.impostos.calcularIRRF(b, dep, o) > 0.0001);
+      const retemNaIsencao = grid.some((b) => b <= TABELAS.irrf2026.redutor.isencaoAte && eng.impostos.calcularIRRF(b, 0, 0, false, 2026) > 0.0001)
+        || extras.some(([b, dep, o]) => b <= TABELAS.irrf2026.redutor.isencaoAte && refIRRF({ bruto: b, inss: refINSS(b), dependentes: dep, outras: o }) === 0 && eng.impostos.calcularIRRF(b, dep, o, false, 2026) > 0.0001);
       maxDelta = Math.max(maxDelta, maxDeltaExtras);
       falhas.push(...falhasExtras);
       if (falhas.length && maxDelta <= 0.03 && !retemNaIsencao) {
@@ -232,10 +232,10 @@ export const regras = [
     fonte: 'CF art. 7º XVII; CLT arts. 143 e 130', confianca: 'alta', severidade: 'alta',
     run({ eng }) {
       const falhas = [];
-      const f = eng.beneficios.calcularFerias(3000, 20, 10, 0);
+      const f = eng.beneficios.calcularFerias(3000, 20, 10, 0, false, 2026);
       const exp = { valorFerias: 2000, tercoConstitucional: 666.66, valorAbono: 1000, tercoAbono: 333.33 };
       for (const [k, v] of Object.entries(exp)) if (diff(f[k], v)) falhas.push(`${k}: sistema ${brl(f[k])} x ${brl(v)}`);
-      const w = eng.calculoFerias.calcular({ salarioBase: 3000, diasFerias: 20, diasAbono: 15 });
+      const w = eng.calculoFerias.calcular({ ano: 2026,  salarioBase: 3000, diasFerias: 20, diasAbono: 15 });
       if (diff(w.valorAbono, 1000)) falhas.push(`abono limitado a 10 dias: sistema ${brl(w.valorAbono)} x 1000.00`);
       return resultado(falhas, 5);
     },

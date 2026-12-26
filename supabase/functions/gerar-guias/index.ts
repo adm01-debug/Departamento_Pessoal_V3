@@ -14,7 +14,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, createValidationErrorResponse, createFieldErrorResponse } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { baseDaDarf, competenciaTemFolha } from './baseDarf.ts';
@@ -105,16 +105,14 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json({ success: false, error: 'Payload inválido', code: 'VALIDATION_ERROR', details: parsed.error.flatten() }, 422);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { empresa_id, competencia, tipo, codigo_receita } = parsed.data;
 
     // Validação de código de receita (se informado)
     if (codigo_receita && tipo !== 'TODAS') {
       const permitidos = CODIGOS_RECEITA[tipo] as readonly string[];
       if (!permitidos.includes(codigo_receita)) {
-        return json({ success: false, error: 'Código de receita inválido para o tipo', code: 'INVALID_RECEITA' }, 422);
+        return createFieldErrorResponse('codigo_receita', 'Código de receita inválido para o tipo', req);
       }
     }
 

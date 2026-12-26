@@ -10,9 +10,11 @@
 // `empresa_id` no corpo; sem ele, sincroniza as empresas do usuario.
 // Segredo do canal: `ZAPP_MENSAGENS_URL` e `ZAPP_MENSAGENS_SECRET` (env).
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createFieldErrorResponse, handlePreflight, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { safePost } from '../_shared/safe-fetch.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { sanitizarErro } from '../_shared/sanitize.ts';
@@ -26,6 +28,9 @@ import {
   type ColaboradorOrigem,
   type GrupoOrigem,
 } from './payload.ts';
+
+/** Sem `empresa_id`, sincroniza todas as empresas do usuário. */
+const BodySchema = z.object({ empresa_id: uuidPg('empresa_id deve ser um UUID').nullish() });
 
 const COLUNAS_COLABORADOR =
   'id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone, status, data_desligamento';
@@ -149,8 +154,9 @@ serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const corpo = await req.json().catch(() => ({})) as { empresa_id?: unknown };
-  const empresaPedida = typeof corpo.empresa_id === 'string' ? corpo.empresa_id : null;
+  const { data: entrada, errorResponse } = await validateRequest(req, BodySchema);
+  if (errorResponse) return errorResponse;
+  const empresaPedida = entrada!.empresa_id ?? null;
 
   let empresas: string[];
   if (empresaPedida) {
@@ -164,7 +170,7 @@ serve(async (req) => {
       .map((r) => (typeof r === 'string' ? r : r.empresa_id ?? ''))
       .filter((id) => id.length > 0);
     if (empresas.length === 0) {
-      return createErrorResponse('Informe a empresa: usuario sem empresa vinculada', 400, 'EMPRESA_OBRIGATORIA', undefined, req);
+      return createFieldErrorResponse('empresa_id', 'Informe a empresa: usuario sem empresa vinculada', req);
     }
   }
 

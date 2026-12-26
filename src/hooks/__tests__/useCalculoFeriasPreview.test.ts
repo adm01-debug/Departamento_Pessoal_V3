@@ -55,6 +55,7 @@ describe('useCalculoFeriasPreview', () => {
       diasAbono: 10,
       dependentesIrrf: 2,
       emDobra: false,
+      ano: new Date().getFullYear(),
     });
   });
 

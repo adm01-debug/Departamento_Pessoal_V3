@@ -3,6 +3,7 @@ import { BarChart3 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { dataLocalDoEvento } from './eventDate';
+import { dataLocal } from '@/utils/dateLocal';
 
 const TIPO_CONTRATO_LABEL: Record<string, string> = {
   clt: 'CLT',
@@ -17,7 +18,7 @@ const TIPO_CONTRATO_LABEL: Record<string, string> = {
 // (ColaboradorDetalhesPage.tsx) — derivado da data de admissão real.
 function formatTempoCasa(dataAdmissao?: string | null): string | null {
   if (!dataAdmissao) return null;
-  const inicio = new Date(dataAdmissao);
+  const inicio = dataLocal(dataAdmissao);
   if (Number.isNaN(inicio.getTime())) return null;
   const hoje = new Date();
   let anos = hoje.getFullYear() - inicio.getFullYear();

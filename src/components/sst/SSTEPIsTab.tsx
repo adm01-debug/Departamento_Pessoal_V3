@@ -7,6 +7,7 @@ import { HardHat } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format, parseISO } from 'date-fns';
 import type { Tables } from '@/integrations/supabase/types';
+import { dataLocal } from '@/utils/dateLocal';
 
 export type EpiResumo = Pick<Tables<'epis'>, 'id' | 'nome' | 'ca' | 'categoria' | 'ca_validade'> &
   Partial<Pick<Tables<'epis'>, 'validade_ca'>>;
@@ -26,7 +27,7 @@ interface SSTEPIsTabProps {
 // render em `agoraMs` e passado adiante.
 function mesesRestantes(dataIso: string | null, agoraMs: number): number | null {
   if (!dataIso) return null;
-  const ms = new Date(dataIso).getTime() - agoraMs;
+  const ms = dataLocal(dataIso).getTime() - agoraMs;
   return Math.max(0, ms / (1000 * 60 * 60 * 24 * 30.4));
 }
 
@@ -110,7 +111,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
                   <TableCell className="font-body text-sm">{e.epi?.nome || '—'}</TableCell>
                   <TableCell className="font-body text-xs text-muted-foreground">{e.epi?.ca || '—'}</TableCell>
                   <TableCell className="font-body text-sm">
-                    {e.data_entrega ? new Date(e.data_entrega).toLocaleDateString('pt-BR') : '—'}
+                    {e.data_entrega ? dataLocal(e.data_entrega).toLocaleDateString('pt-BR') : '—'}
                   </TableCell>
                   <TableCell className="font-body text-sm">{e.quantidade || 1}</TableCell>
                 </TableRow>

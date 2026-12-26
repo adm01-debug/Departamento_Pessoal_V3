@@ -3,62 +3,62 @@ import { calcularINSS, calcularIRRF, calcularFGTS } from '../impostos';
 
 describe('calcularINSS', () => {
   it('returns 0 for salary of 0', () => {
-    expect(calcularINSS(0)).toBe(0);
+    expect(calcularINSS(0, 2026)).toBe(0);
   });
 
   it('returns 0 for negative salary', () => {
-    expect(calcularINSS(-1000)).toBe(0);
+    expect(calcularINSS(-1000, 2026)).toBe(0);
   });
 
   it('returns 0 for NaN', () => {
-    expect(calcularINSS(NaN)).toBe(0);
+    expect(calcularINSS(NaN, 2026)).toBe(0);
   });
 
   it('returns a positive number for valid salary', () => {
-    expect(calcularINSS(3000)).toBeGreaterThan(0);
+    expect(calcularINSS(3000, 2026)).toBeGreaterThan(0);
   });
 
   it('is progressive: higher salary pays more INSS', () => {
-    expect(calcularINSS(5000)).toBeGreaterThan(calcularINSS(3000));
+    expect(calcularINSS(5000, 2026)).toBeGreaterThan(calcularINSS(3000, 2026));
   });
 
   it('INSS is capped (ceiling applies)', () => {
-    const high = calcularINSS(50000);
-    const veryHigh = calcularINSS(100000);
+    const high = calcularINSS(50000, 2026);
+    const veryHigh = calcularINSS(100000, 2026);
     expect(high).toBe(veryHigh);
   });
 
   it('is less than 15% of salary (progressive rates)', () => {
-    const inss = calcularINSS(3000);
+    const inss = calcularINSS(3000, 2026);
     expect(inss).toBeLessThan(3000 * 0.15);
   });
 });
 
 describe('calcularIRRF', () => {
   it('returns 0 for salary of 0', () => {
-    expect(calcularIRRF(0)).toBe(0);
+    expect(calcularIRRF(0, 0, 0, false, 2026)).toBe(0);
   });
 
   it('returns 0 for NaN', () => {
-    expect(calcularIRRF(NaN)).toBe(0);
+    expect(calcularIRRF(NaN, 0, 0, false, 2026)).toBe(0);
   });
 
   it('returns 0 for low salary (exempt threshold)', () => {
-    expect(calcularIRRF(2000)).toBe(0);
+    expect(calcularIRRF(2000, 0, 0, false, 2026)).toBe(0);
   });
 
   it('returns positive for high salary', () => {
-    expect(calcularIRRF(10000)).toBeGreaterThan(0);
+    expect(calcularIRRF(10000, 0, 0, false, 2026)).toBeGreaterThan(0);
   });
 
   it('more dependentes = less IRRF', () => {
-    const irrf0 = calcularIRRF(6000, 0);
-    const irrf2 = calcularIRRF(6000, 2);
+    const irrf0 = calcularIRRF(6000, 0, 0, false, 2026);
+    const irrf2 = calcularIRRF(6000, 2, 0, false, 2026);
     expect(irrf2).toBeLessThanOrEqual(irrf0);
   });
 
   it('is non-negative', () => {
-    expect(calcularIRRF(5000, 5)).toBeGreaterThanOrEqual(0);
+    expect(calcularIRRF(5000, 5, 0, false, 2026)).toBeGreaterThanOrEqual(0);
   });
 });
 

@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { aliquotaEfetiva, calcularRescisao, fmt } from '../rescisaoCalc';
-import { calcularINSS as calcINSS, calcularIRRF as calcIRRF } from '@/calculators/impostos';
+import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
+
+const calcINSS = (valor: number) => calcularINSS(valor, 2026);
+const calcIRRF = (valor: number, dependentes = 0, deducoes = 0) =>
+  calcularIRRF(valor, dependentes, deducoes, false, 2026);
 
 // ═══════════════════════════════════════════════════════
 // INSS 2026 — Progressive Bracket Tests (50+ cases)
