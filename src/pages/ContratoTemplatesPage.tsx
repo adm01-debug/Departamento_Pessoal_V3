@@ -15,6 +15,7 @@ import { TIPO_CONTRATO_LABELS, type ContratoTemplate, type TipoContrato } from '
 import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
 import { ContratosVencendoPanel } from '@/components/contratos/ContratosVencendoPanel';
 import { ContratosAssinaturaKPICard } from '@/components/contratos/ContratosAssinaturaKPICard';
+import { PageLayout } from '@/components/layout';
 
 const PLACEHOLDERS = [
   { key: 'empresa.razao_social', label: 'Razão social' },
@@ -67,22 +68,16 @@ export default function ContratoTemplatesPage() {
   };
 
   return (
-    <div className="container mx-auto py-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FileText className="h-6 w-6 text-primary" />
-            Modelos de Contrato
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Templates parametrizáveis por tipo de contrato e cargo. Usados na geração automática no fluxo de admissão.
-          </p>
-        </div>
+    <PageLayout
+      title="Modelos de Contrato"
+      description="Templates parametrizáveis por tipo de contrato e cargo. Usados na geração automática no fluxo de admissão."
+      icon={<FileText className="h-5 w-5 text-primary-foreground" />}
+      actions={
         <Button onClick={onNew}>
           <Plus className="h-4 w-4 mr-2" /> Novo modelo
         </Button>
-      </div>
-
+      }
+    >
       <ContratosVencendoPanel />
       <ContratosAssinaturaKPICard />
 
@@ -239,6 +234,6 @@ export default function ContratoTemplatesPage() {
           />
         </DialogContent>
       </Dialog>
-    </div>
+    </PageLayout>
   );
 }

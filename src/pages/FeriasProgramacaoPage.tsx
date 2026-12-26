@@ -15,6 +15,7 @@ import {
 import { KanbanMes } from '@/components/ferias/programacao/KanbanMes';
 import { NovaProgramacaoDialog } from '@/components/ferias/programacao/NovaProgramacaoDialog';
 import { RejeitarDialog } from '@/components/ferias/programacao/RejeitarDialog';
+import { PageLayout } from '@/components/layout';
 
 const ANOS = [new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1];
 const STATUS_OPTIONS: Array<{ value: ProgramacaoStatus | 'all'; label: string }> = [
@@ -51,22 +52,17 @@ export default function FeriasProgramacaoPage() {
   }, [data]);
 
   return (
-    <div className="space-y-4 p-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Programação Anual de Férias</h1>
-          <p className="text-sm text-muted-foreground">
-            Planeje as férias do time por mês. Fluxo: gestor sugere → gestor aprova → RH aprova → converte em
-            solicitação.
-          </p>
-        </div>
-        {canManage && (
+    <PageLayout
+      title="Programação Anual de Férias"
+      description="Planeje as férias do time por mês. Fluxo: gestor sugere → gestor aprova → RH aprova → converte em solicitação."
+      actions={
+        canManage && (
           <Button onClick={() => setNovoOpen(true)}>
             <Plus className="mr-2 h-4 w-4" /> Nova programação
           </Button>
-        )}
-      </header>
-
+        )
+      }
+    >
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <KpiCard icon={<Calendar className="h-4 w-4" />} label="Planejadas" value={kpis.total} />
         <KpiCard icon={<UserCheck className="h-4 w-4" />} label="Aprov. Gestor" value={kpis.gestor} />
@@ -134,7 +130,7 @@ export default function FeriasProgramacaoPage() {
           if (rejeitarAlvo) await rejeitar.mutateAsync({ id: rejeitarAlvo.id, motivo });
         }}
       />
-    </div>
+    </PageLayout>
   );
 }
 
