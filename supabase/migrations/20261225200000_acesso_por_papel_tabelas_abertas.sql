@@ -1,20 +1,21 @@
--- Trava por papel nas tabelas em que bastava pertencer a empresa.
+-- Acesso por papel nas tabelas que conferiam so a empresa.
 --
--- Estado medido em producao (25/12/2026): as policies destas tabelas conferem a
--- empresa, mas nao o papel. Um usuario comum le certificado digital, CNAB,
--- pensao e contrato de todos, e tambem altera e apaga.
---
--- As policies existentes ficam como estao. Entram policies RESTRICTIVE, que o
+-- As policies existentes conferem a empresa e ficam como estao. Entram policies RESTRICTIVE, que o
 -- Postgres soma com AND: a empresa continua sendo conferida pela policy antiga
 -- e o papel passa a ser conferido por estas. Valem para `authenticated`; as
 -- Edge Functions (service_role) nao passam por RLS.
 --
--- Niveis: rh = admin ou rh; pessoas = rh ou gestor; proprio = pessoas ou o dono
--- da linha; proprio_pendente = pessoas, ou o dono com status 'pendente';
+-- Regra de acesso (26/12): o gestor ve nome, cargo, setor e ponto da equipe, e nada
+-- de CPF, salario, conta, documento ou atestado. Tabela com esses dados fica em rh
+-- ou proprio_rh.
+--
+-- Niveis: rh = admin ou rh; proprio_rh = rh ou o dono da linha;
+-- proprio_rh_ou_geral = proprio_rh ou linha sem colaborador; pessoas = rh ou
+-- gestor; proprio = pessoas ou o dono da linha; proprio_pendente = pessoas, ou o
+-- dono com status 'pendente';
 -- proprio_ou_anonimo = proprio ou linha sem colaborador; aberto = sem policy.
 --
--- Fora daqui, por ja estarem em 20261225120000_folha_ponto_restritos_rh (outra
--- PR): folhas_pagamento, itens_folha, holerite_distribuicoes,
+-- Fora daqui, por ja estarem em 20261225120000_folha_ponto_restritos_rh: folhas_pagamento, itens_folha, holerite_distribuicoes,
 -- historico_calculos_folha, provisoes_mensais, registros_ponto, batidas_ponto,
 -- ajustes_ponto e banco_horas.
 
@@ -69,68 +70,68 @@ BEGIN
       ('whatsapp_mensagens_logs', 'rh', 'rh', 'rh', 'rh'),
       ('auditoria_contratual', 'rh', 'rh', 'rh', 'rh'),
       ('ia_provisoes_alertas', 'rh', 'rh', 'rh', 'rh'),
-      -- Rescisao: gestor consulta, so rh altera.
-      ('verbas_rescisorias', 'pessoas', 'rh', 'rh', 'rh'),
-      ('homologacoes_rescisao', 'pessoas', 'rh', 'rh', 'rh'),
+      -- Rescisao: so admin e rh.
+      ('verbas_rescisorias', 'rh', 'rh', 'rh', 'rh'),
+      ('homologacoes_rescisao', 'rh', 'rh', 'rh', 'rh'),
       -- Processos de RH sem dono individual: admin, rh e gestor.
-      ('admissoes', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('documentos_admissao', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('notificacoes_admissao', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('admissoes', 'rh', 'rh', 'rh', 'rh'),
+      ('documentos_admissao', 'rh', 'rh', 'rh', 'rh'),
+      ('notificacoes_admissao', 'rh', 'rh', 'rh', 'rh'),
       ('tarefas_onboarding', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('candidatos', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('candidatos', 'rh', 'rh', 'rh', 'rh'),
       ('candidaturas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('curriculos_arquivos', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('curriculos_arquivos', 'rh', 'rh', 'rh', 'rh'),
       ('triagem_notas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
       ('vagas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
       ('vaga_entrevistas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
       ('vaga_etapas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
       ('recrutamento_agendamentos', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('medidas_disciplinares_workflow_log', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('medidas_disciplinares_workflow_log', 'rh', 'rh', 'rh', 'rh'),
       ('onboarding_tarefas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('sst_cat_anexos', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('sst_cat_testemunhas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('documentos_afastamento', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('prorrogacoes_afastamento', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('sst_cat_anexos', 'rh', 'rh', 'rh', 'rh'),
+      ('sst_cat_testemunhas', 'rh', 'rh', 'rh', 'rh'),
+      ('documentos_afastamento', 'rh', 'rh', 'rh', 'rh'),
+      ('prorrogacoes_afastamento', 'rh', 'rh', 'rh', 'rh'),
       ('ferias_aprovacoes', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
-      ('ferias_arquivos', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('ferias_arquivos', 'rh', 'rh', 'rh', 'rh'),
       ('historico_ferias', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
       -- Registro de uma pessoa: ela le o proprio; quem gere pessoas le tudo e altera.
-      ('beneficiarios_seguro', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('beneficio_movimentacoes', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('beneficios_colaborador', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('beneficios_colaboradores', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('colaborador_beneficios', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('convenios_colaboradores', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('dados_estagiario', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('dados_estrangeiro', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('deficiencias', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('eventos_variaveis', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('historico_cargo', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('contratos', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('contratos_gerados', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
+      ('beneficiarios_seguro', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('beneficio_movimentacoes', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('beneficios_colaborador', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('beneficios_colaboradores', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('colaborador_beneficios', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('convenios_colaboradores', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('dados_estagiario', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('dados_estrangeiro', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('deficiencias', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('eventos_variaveis', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('historico_cargo', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('contratos', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('contratos_gerados', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('periodos_experiencia', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('promocoes', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
+      ('promocoes', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('transferencias', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('vinculos', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('valores_campos_customizados', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('recargas_vale', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('seguros_colaboradores', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('sinistros_seguro', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('seguros_vida', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('vales_alimentacao', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('vales_transporte', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('planos_saude', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('pensoes', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
+      ('vinculos', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('valores_campos_customizados', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('recargas_vale', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('seguros_colaboradores', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('sinistros_seguro', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('seguros_vida', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('vales_alimentacao', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('vales_transporte', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('planos_saude', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('pensoes', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('controle_acesso', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('medidas_disciplinares_integracao', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
+      ('medidas_disciplinares_integracao', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('onboarding_colaborador', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       ('colaborador_lotacoes', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       ('lotacoes', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('premiacoes_pagamentos', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
+      ('premiacoes_pagamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('sst_exposicao_riscos', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       ('sst_incidentes', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('sst_cat', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
-      ('documentos', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
+      ('sst_cat', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('documentos', 'proprio_rh', 'proprio_rh', 'rh', 'proprio_rh'),
       ('ferias_programacao', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       ('escalas_trabalho', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
       ('epis_entregas', 'proprio', 'pessoas', 'pessoas', 'pessoas'),
@@ -160,7 +161,7 @@ BEGIN
       ('workflows_definicoes', 'aberto', 'rh', 'rh', 'rh'),
       ('workflows_etapas', 'aberto', 'rh', 'rh', 'rh'),
       -- Cadastros de gestao: todos leem, quem gere pessoas altera.
-      ('beneficios', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
+      ('beneficios', 'proprio_rh_ou_geral', 'rh', 'rh', 'rh'),
       ('jornadas', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('jornadas_horarios', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('feriados', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
@@ -175,7 +176,7 @@ BEGIN
       ('onboarding_kits', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('catalogo_infracoes', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('epis', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
-      ('dependentes_beneficios', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
+      ('dependentes_beneficios', 'rh', 'rh', 'rh', 'rh'),
       ('linhas_transporte', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('times', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('treinamentos', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
@@ -189,7 +190,37 @@ BEGIN
       ('pesquisas_perguntas', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('pendencias', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
       ('workflows_execucoes', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
-      ('workflows_historico', 'aberto', 'pessoas', 'pessoas', 'pessoas')
+      ('workflows_historico', 'aberto', 'pessoas', 'pessoas', 'pessoas'),
+      -- Dado pessoal, de saude ou de valor.
+      ('aej_geracoes', 'rh', 'rh', 'rh', 'rh'),
+      ('afd_geracoes', 'rh', 'rh', 'rh', 'rh'),
+      ('backup_logs', 'rh', 'rh', 'rh', 'rh'),
+      ('beneficio_arquivos', 'rh', 'rh', 'rh', 'rh'),
+      ('personnel_budget', 'rh', 'rh', 'rh', 'rh'),
+      ('provisao_auditoria', 'rh', 'rh', 'rh', 'rh'),
+      ('afastamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('dependentes', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('exames_agendamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('faltas', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('ferias', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('medidas_disciplinares', 'proprio_rh', 'rh', 'rh', 'rh'),
+      ('contatos_emergencia', 'proprio_rh', 'proprio_rh', 'proprio_rh', 'proprio_rh'),
+      -- Trilhas, pesquisa salarial e recrutamento.
+      ('audit_logs', 'rh', 'aberto', 'rh', 'rh'),
+      ('auditoria', 'rh', 'aberto', 'rh', 'rh'),
+      ('ferias_audit_log', 'rh', 'aberto', 'rh', 'rh'),
+      ('ferias_reconciliacao_logs', 'rh', 'aberto', 'rh', 'rh'),
+      ('pii_access_logs', 'rh', 'aberto', 'rh', 'rh'),
+      ('pcs_pesquisa_salarial', 'rh', 'rh', 'rh', 'rh'),
+      ('provisoes_competencia_tributaria', 'rh', 'rh', 'rh', 'rh'),
+      ('recrutamento_anotacoes', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('recrutamento_entrevistas', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('recrutamento_testes', 'pessoas', 'pessoas', 'pessoas', 'pessoas'),
+      ('despesas_aprovacoes_log', 'pessoas', 'aberto', 'pessoas', 'pessoas'),
+      ('conformidade_ponto_logs', 'pessoas', 'aberto', 'pessoas', 'pessoas'),
+      ('solicitacoes_ajuste_ponto', 'proprio', 'aberto', 'aberto', 'aberto'),
+      ('pdi_plano_desenvolvimento', 'proprio', 'pessoas', 'proprio', 'pessoas'),
+      ('treinamento_certificados', 'proprio', 'rh', 'rh', 'rh')
     ) AS t(tabela, leitura, inclusao, alteracao, exclusao)
   LOOP
     IF NOT EXISTS (
@@ -216,6 +247,9 @@ BEGIN
         WHEN 'rh' THEN c_rh
         WHEN 'pessoas' THEN c_pessoas
         WHEN 'proprio' THEN c_pessoas || ' OR public.sou_o_colaborador(colaborador_id)'
+        WHEN 'proprio_rh' THEN c_rh || ' OR public.sou_o_colaborador(colaborador_id)'
+        WHEN 'proprio_rh_ou_geral' THEN
+          c_rh || ' OR colaborador_id IS NULL OR public.sou_o_colaborador(colaborador_id)'
         WHEN 'proprio_pendente' THEN
           c_pessoas || ' OR (public.sou_o_colaborador(colaborador_id) AND status = ''pendente'')'
         WHEN 'proprio_ou_anonimo' THEN
