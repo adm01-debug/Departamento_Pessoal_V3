@@ -61,9 +61,7 @@ export function ESocialComplianceScore({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span
-                className={`text-3xl font-display font-bold ${hasScore ? getScoreColor(score) : 'text-muted-foreground'}`}
-              >
+              <span className={`text-data ${hasScore ? getScoreColor(score) : 'text-muted-foreground'}`}>
                 {hasScore ? `${score}%` : '—'}
               </span>
               <span className="text-[9px] text-muted-foreground font-bold uppercase">Integridade</span>

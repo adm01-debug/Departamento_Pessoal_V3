@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 
 /**
  * Integrações externas — Edge Function endurecida.
@@ -77,9 +77,7 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json({ success: false, error: 'Payload inválido', details: parsed.error.flatten() }, 400);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const body = parsed.data;
 
     // 4. Tenant scope — service key para RPCs de autorização

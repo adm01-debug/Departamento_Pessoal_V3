@@ -18,6 +18,7 @@ import {
   listarOrdensServico,
   urlDocumentoSst,
 } from '@/services/sst/documentosTecnicosService';
+import { dataLocal } from '@/utils/dateLocal';
 
 const VARIANTE_STATUS: Record<string, 'success' | 'secondary' | 'outline'> = {
   ativa: 'success',
@@ -30,7 +31,7 @@ const VARIANTE_STATUS: Record<string, 'success' | 'secondary' | 'outline'> = {
 
 function dataBr(iso: string | null): string {
   if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('pt-BR');
+  return dataLocal(iso).toLocaleDateString('pt-BR');
 }
 
 function Hash({ valor }: { valor: string | null }) {

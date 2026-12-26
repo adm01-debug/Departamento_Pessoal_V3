@@ -26,6 +26,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Ban, FileDown, Gavel, RefreshCw, Repeat, ShieldAlert, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 const TOOLTIP_STYLE = {
   backgroundColor: 'hsl(var(--card))',
@@ -506,8 +507,8 @@ export default function MedidasAnalyticsPage() {
                   <ResponsiveContainer width="100%" height={260}>
                     <BarChart data={porSetor.slice(0, 10)} layout="vertical">
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-                      <YAxis type="category" dataKey="setor" width={120} tick={{ fontSize: 11 }} />
+                      <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
+                      <YAxis type="category" dataKey="setor" width={120} tick={EIXO_GRAFICO} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
                       <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} />
                       <Bar
@@ -537,8 +538,8 @@ export default function MedidasAnalyticsPage() {
                   <ResponsiveContainer width="100%" height={260}>
                     <BarChart data={porGestor.slice(0, 10)} layout="vertical">
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-                      <YAxis type="category" dataKey="gestor_nome" width={120} tick={{ fontSize: 11 }} />
+                      <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
+                      <YAxis type="category" dataKey="gestor_nome" width={120} tick={EIXO_GRAFICO} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
                       <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                       <Bar

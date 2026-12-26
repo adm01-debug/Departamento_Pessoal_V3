@@ -208,7 +208,7 @@ export default function AdminClinicasPartnersPage() {
               <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold">{kpis.total}</p>
+              <p className="text-data">{kpis.total}</p>
             </CardContent>
           </Card>
           <Card>
@@ -216,7 +216,7 @@ export default function AdminClinicasPartnersPage() {
               <CardTitle className="text-sm text-muted-foreground">Ativas</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-success">{kpis.ativas}</p>
+              <p className="text-data text-success">{kpis.ativas}</p>
             </CardContent>
           </Card>
           <Card>
@@ -224,7 +224,7 @@ export default function AdminClinicasPartnersPage() {
               <CardTitle className="text-sm text-muted-foreground">Cidades cobertas</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold">{kpis.cidades}</p>
+              <p className="text-data">{kpis.cidades}</p>
             </CardContent>
           </Card>
           <Card>
@@ -232,7 +232,7 @@ export default function AdminClinicasPartnersPage() {
               <CardTitle className="text-sm text-muted-foreground">Com geolocalização</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold">{kpis.comGeo}</p>
+              <p className="text-data">{kpis.comGeo}</p>
             </CardContent>
           </Card>
         </div>

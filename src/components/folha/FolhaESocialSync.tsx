@@ -174,8 +174,8 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
             Painel Geral
           </Button>
           <Button
-            variant="default"
-            className="flex-1 rounded-xl gap-2 font-body text-xs bg-info hover:bg-info/90"
+            variant="outline"
+            className="flex-1 rounded-xl gap-2 font-body text-xs h-9"
             onClick={() => setShowConciliation(!showConciliation)}
           >
             <Calculator className="h-3.5 w-3.5" />

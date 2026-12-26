@@ -178,7 +178,7 @@ describe('conteúdo de rosca compartilhado (Composição do Passivo + Distribui�
     expect(caixa).toHaveClass('rounded-lg', 'border', 'border-border', 'bg-card', 'px-2.5', 'py-1.5', 'shadow-md');
     // Entrada da régua (só opacidade) e tipografia da referência.
     expect(caixa).toHaveClass(CLASSE_ENTRADA_TOOLTIP);
-    expect(linha).toHaveClass('text-[11px]');
+    expect(linha).toHaveClass('text-caption');
     expect(linha).toHaveClass('font-bold');
     expect(linha.style.color).toBe('rgb(16, 185, 129)');
   });

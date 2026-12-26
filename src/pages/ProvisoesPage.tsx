@@ -40,6 +40,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
@@ -210,7 +211,7 @@ export default function ProvisoesPage() {
                       <AlertCircle className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-warning-foreground">Inconsistências Detectadas</p>
+                      <p className="text-sm font-bold text-foreground">Inconsistências Detectadas</p>
                       <p className="text-xs text-muted-foreground">
                         {inconsistencias.length} colaboradores ativos estão sem salário base definido. As provisões para
                         estes colaboradores serão zero.
@@ -220,7 +221,7 @@ export default function ProvisoesPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-warning-foreground"
+                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-foreground"
                     onClick={() => (window.location.href = '/colaboradores')}
                   >
                     Corrigir
@@ -266,7 +267,7 @@ export default function ProvisoesPage() {
                             <kpi.icon className="h-3 w-3 text-primary-foreground" />
                           </div>
                         </div>
-                        <p className="text-xl font-display font-bold">
+                        <p className="text-data">
                           <AnimatedNumber value={kpi.value} format={formatCurrency} />
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
@@ -324,12 +325,8 @@ export default function ProvisoesPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                        <XAxis dataKey="competencia" fontSize={10} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
-                        <YAxis
-                          fontSize={10}
-                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                          tickFormatter={(v) => `R$${v / 1000}k`}
-                        />
+                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
+                        <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
                         <TooltipGrafico
                           formatter={(v) => formatCurrency(Number(v))}
                           contentStyle={{

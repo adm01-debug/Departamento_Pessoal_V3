@@ -41,7 +41,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         type: 'warning',
         title: 'Gargalo no Workflow',
         description: `Volume alto de solicitações pendentes (${stats.pendentes}). Verifique se há atrasos nas aprovações dos gestores.`,
-        justification: `Média de aprovação acima do SLA esperado (48h). Volume atual (${stats.pendentes}) representa 40% do total de solicitações ativas.`,
+        justification: `${stats.pendentes} solicitações aguardam aprovação${stats.total > 0 ? `, ${((stats.pendentes / stats.total) * 100).toFixed(0)}% do total` : ''}.`,
         action: 'Ver Solicitações',
         link: 'solicitacoes',
         icon: TrendingDown,
@@ -71,8 +71,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         type: 'success',
         title: 'Excelência Operacional',
         description: 'Parabéns! Sua gestão de férias está em dia.',
-        justification:
-          'Todos os indicadores estão dentro da zona verde. Sem passivos trabalhistas detectados no momento.',
+        justification: `Nenhum período aquisitivo vencido e ${stats.pendentes} solicitação(ões) pendente(s). O passivo trabalhista não é consultado aqui.`,
         action: 'Ver Histórico',
         link: 'solicitacoes',
         icon: CheckCircle2,
@@ -97,7 +96,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
         <CardTitle className="text-xs font-display font-bold flex items-center justify-between text-primary uppercase tracking-widest">
           <div className="flex items-center gap-2">
-            <BrainCircuit className="h-4 w-4" /> Insights IA & Analytics
+            <BrainCircuit className="h-4 w-4" /> Resumo automático
           </div>
           <Badge variant="outline" className="text-[9px] bg-background/50 border-primary/20 text-primary">
             Beta
@@ -108,7 +107,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         {insights.length === 0 ? (
           <div className="text-center py-10 space-y-2">
             <Info className="h-8 w-8 text-muted-foreground mx-auto opacity-20" />
-            <p className="text-xs text-muted-foreground font-body">Inicie a gestão para gerar novos insights.</p>
+            <p className="text-xs text-muted-foreground font-body">Inicie a gestão para gerar o resumo.</p>
           </div>
         ) : (
           insights.map((insight, i) => (
@@ -133,7 +132,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <div className="flex items-center gap-1.5">
                   <Info className="h-3 w-3 text-muted-foreground" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Evidências e Justificativa IA
+                    Como chegamos aqui
                   </span>
                 </div>
                 <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
@@ -148,20 +147,10 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     {insight.type === 'critical'
                       ? 'Taxa de Vencimento'
                       : insight.type === 'warning'
-                        ? 'SLA de Aprovação'
-                        : 'Adesão ao Abono'}
-                  </Badge>
-                  <Badge
-                    variant="outline"
-                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
-                  >
-                    Fonte: Sincronização Hub
-                  </Badge>
-                  <Badge
-                    variant="outline"
-                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
-                  >
-                    Status: Validado
+                        ? 'Solicitações Pendentes'
+                        : insight.type === 'success'
+                          ? 'Vencimentos e Pendências'
+                          : 'Adesão ao Abono'}
                   </Badge>
                 </div>
               </div>

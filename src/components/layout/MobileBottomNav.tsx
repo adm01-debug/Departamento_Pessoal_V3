@@ -10,7 +10,7 @@ const mobileItems = [
   { path: '/dashboard', label: 'Home', icon: Home, color: 'from-primary to-primary-glow' },
   { path: '/colaboradores', label: 'Equipe', icon: Users, color: 'from-primary to-primary-glow' },
   { path: '/quick-actions', label: 'Ações', icon: LayoutGrid, color: 'from-primary to-primary-glow', isSpecial: true },
-  { path: '/passivo-trabalhista', label: 'Riscos', icon: Scale, color: 'from-destructive to-destructive-glow' },
+  { path: '/passivo-trabalhista', label: 'Riscos', icon: Scale, color: 'from-destructive to-destructive/70' },
   { path: '/folha', label: 'Folha', icon: FileText, color: 'from-primary-glow to-primary' },
   { path: '/configuracoes', label: 'Mais', icon: MoreHorizontal, color: 'from-muted-foreground to-foreground' },
 ];

@@ -15,7 +15,7 @@ import { dividirHalfUp } from '../_shared/bigint-arredondamento.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
+import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { fecharLogComErro } from './fecharLog.ts';
 
@@ -133,9 +133,7 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json(req, { success: false, error: 'Payload inválido', code: 'VALIDATION_ERROR', details: parsed.error.flatten() }, 422);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { empresa_id, competencia } = parsed.data;
 
     // Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)

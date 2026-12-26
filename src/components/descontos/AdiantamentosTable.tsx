@@ -5,6 +5,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CheckCircle2, XCircle, Ban } from 'lucide-react';
 import type { AdiantamentoItem, AdiantamentoStatus } from '@/types/descontos';
 import { podeCancelarAdiantamento } from './adiantamentoEdicao';
+import { dataLocal } from '@/utils/dateLocal';
 
 export function AdiantamentosTable({
   adiantamentos,
@@ -33,7 +34,7 @@ export function AdiantamentosTable({
         {adiantamentos.map((a) => (
           <TableRow key={a.id}>
             <TableCell className="font-medium">{a.colaborador?.nome_completo}</TableCell>
-            <TableCell>{new Date(a.data_solicitacao ?? '').toLocaleDateString('pt-BR')}</TableCell>
+            <TableCell>{dataLocal(a.data_solicitacao ?? '').toLocaleDateString('pt-BR')}</TableCell>
             <TableCell>{fmt(a.valor_solicitado)}</TableCell>
             <TableCell>{a.competencia_desconto}</TableCell>
             <TableCell>

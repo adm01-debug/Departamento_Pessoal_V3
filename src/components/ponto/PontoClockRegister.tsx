@@ -55,7 +55,12 @@ const buttons = [
   { tipo: 'entrada' as const, label: 'Entrada', icon: LogIn, gradient: 'from-primary to-primary-glow' },
   { tipo: 'saida_almoco' as const, label: 'Saída Almoço', icon: Coffee, gradient: 'from-primary-glow to-primary' },
   { tipo: 'retorno_almoco' as const, label: 'Retorno Almoço', icon: Coffee, gradient: 'from-primary to-primary-glow' },
-  { tipo: 'saida' as const, label: 'Saída', icon: LogOut, gradient: 'from-destructive to-destructive/70/70' },
+  {
+    tipo: 'saida' as const,
+    label: 'Saída',
+    icon: LogOut,
+    gradient: 'from-destructive to-destructive text-destructive-foreground',
+  },
 ];
 
 export function PontoClockRegister({

@@ -7,7 +7,7 @@ import { format, differenceInCalendarDays } from 'date-fns';
 type SeveridadePgto = { label: string; className: string } | null;
 function calcularSeveridadePagamento(s: Ferias): SeveridadePgto {
   if (s?.cancelado || s?.pagamento_confirmado_em) return null;
-  const inicio = s?.data_inicio ? new Date(s.data_inicio) : null;
+  const inicio = s?.data_inicio ? dataLocal(s.data_inicio) : null;
   if (!inicio || Number.isNaN(inicio.getTime())) return null;
   const dias = differenceInCalendarDays(inicio, new Date());
   if (dias < 0) return null;
@@ -37,6 +37,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useAuth } from '@/contexts';
 import type { Ferias } from '@/types/entities';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface FeriasTableProps {
   data: Ferias[];
@@ -100,8 +101,8 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               </TableCell>
               <TableCell className="font-body text-sm text-muted-foreground">
                 <div className="flex flex-col">
-                  <span>{format(new Date(s.data_inicio), 'dd/MM/yyyy')}</span>
-                  <span className="text-[10px] opacity-70">até {format(new Date(s.data_fim), 'dd/MM/yyyy')}</span>
+                  <span>{format(dataLocal(s.data_inicio), 'dd/MM/yyyy')}</span>
+                  <span className="text-[10px] opacity-70">até {format(dataLocal(s.data_fim), 'dd/MM/yyyy')}</span>
                 </div>
               </TableCell>
               <TableCell className="text-center">

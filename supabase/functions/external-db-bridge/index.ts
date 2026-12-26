@@ -8,7 +8,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.1";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { logRpcError } from "../_shared/rpc-error-logging.ts";
-import { corsHeaders, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createValidationErrorResponse, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import {
   isSafeTableName, isSafeColumnsExpr, isSafeOrderColumn, isSafeOrExpression, isSafeFilterColumn,
@@ -387,11 +387,7 @@ Deno.serve(async (req) => {
   }
 
   const parsed = BodySchema.safeParse(rawBody);
-  if (!parsed.success) {
-    return jsonError(400, "SCHEMA_VALIDATION", "Invalid request shape", {
-      issues: parsed.error.issues.slice(0, 5),
-    });
-  }
+  if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
   const body = parsed.data;
   const { action, table, columns, limit, offset, countMode } = body;
   // P3-064: extrai trace_id do body (trafega no body, não em header — CORS limitado).

@@ -244,7 +244,7 @@ export default function AdminCatPage() {
         <Icon className={`h-4 w-4 ${tone}`} />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{String(value ?? 0)}</div>
+        <div className="text-data">{String(value ?? 0)}</div>
       </CardContent>
     </Card>
   );

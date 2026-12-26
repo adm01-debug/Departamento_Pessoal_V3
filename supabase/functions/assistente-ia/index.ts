@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
 import { BodySchema, MAX_HISTORY } from './schema.ts';
@@ -84,16 +84,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
     const parsed = BodySchema.safeParse(_pb);
-    if (!parsed.success) {
-      return new Response(
-        JSON.stringify({
-          error: 'Payload inválido',
-          code: 'INVALID_PAYLOAD',
-          detalhes: parsed.error.issues.map((i) => ({ campo: i.path.join('.'), motivo: i.message })),
-        }),
-        { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { message, history } = parsed.data;
 
     const AI_API_KEY = aiApiKey();

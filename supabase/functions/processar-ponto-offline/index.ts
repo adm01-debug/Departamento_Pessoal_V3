@@ -3,10 +3,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.1';
 import { integrityHash, sha256Hex } from '../_shared/integrityHash.ts';
 import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
 import { classificarConflitoInsert } from './conflitoBatida.ts';
-import { schemaBatidaOffline } from './schemaBatida.ts';
+import { schemaBatidaOffline, schemaLoteOffline } from './schemaBatida.ts';
 import {
   classificarTimestampOffline,
   arredondarAtrasoHoras,
@@ -90,14 +90,9 @@ serve(async (req: Request): Promise<Response> => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
+    const { data: entrada, errorResponse: _pe } = await validateRequest(req, schemaLoteOffline);
     if (_pe) return _pe;
-    const rawBody = _pb as any;
-
-    const { registros } = rawBody ?? {};
-    if (!registros || !Array.isArray(registros) || registros.length === 0) {
-      return createErrorResponse('Nenhum registro fornecido', 422, 'VALIDATION_ERROR', undefined, req);
-    }
+    const registros = entrada!.registros;
 
     // Cap batch size to prevent abuse
     if (registros.length > 100) {

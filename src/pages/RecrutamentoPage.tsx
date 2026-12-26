@@ -813,7 +813,7 @@ export default function RecrutamentoPage() {
                                   </div>
                                 </td>
                                 <td className="px-6 py-4">
-                                  <Badge variant="secondary" className="rounded-lg bg-slate-100 font-medium">
+                                  <Badge variant="secondary" className="rounded-lg font-medium">
                                     {cand.experiencia_anos} anos
                                   </Badge>
                                 </td>

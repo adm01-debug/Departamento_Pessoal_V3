@@ -33,6 +33,7 @@ import { toast } from 'sonner';
 import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+import { dataLocal } from '@/utils/dateLocal';
 
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
@@ -544,7 +545,7 @@ export default function SegurosVidaPage() {
                           <TableCell>{fmt(r.premio_mensal)}</TableCell>
                           <TableCell>
                             {r.data_inicio && r.data_fim
-                              ? `${new Date(r.data_inicio).toLocaleDateString('pt-BR')} - ${new Date(r.data_fim).toLocaleDateString('pt-BR')}`
+                              ? `${dataLocal(r.data_inicio).toLocaleDateString('pt-BR')} - ${dataLocal(r.data_fim).toLocaleDateString('pt-BR')}`
                               : '-'}
                           </TableCell>
                           <TableCell>
@@ -842,7 +843,7 @@ export default function SegurosVidaPage() {
                         <TableCell className="font-medium">{s.colaborador?.nome_completo || '-'}</TableCell>
                         <TableCell className="capitalize">{s.tipo || '-'}</TableCell>
                         <TableCell>
-                          {s.data_sinistro ? new Date(s.data_sinistro).toLocaleDateString('pt-BR') : '-'}
+                          {s.data_sinistro ? dataLocal(s.data_sinistro.slice(0, 10)).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>
                           <Badge

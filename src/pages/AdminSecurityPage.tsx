@@ -138,19 +138,19 @@ export default function AdminSecurityPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm">Alertas abertos</CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-bold">{openCount}</CardContent>
+          <CardContent className="text-data">{openCount}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm">Críticos</CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-bold text-destructive">{criticalCount}</CardContent>
+          <CardContent className="text-data text-destructive">{criticalCount}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm">Total (últimos 200)</CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-bold">{alerts.length}</CardContent>
+          <CardContent className="text-data">{alerts.length}</CardContent>
         </Card>
       </div>
 

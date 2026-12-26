@@ -2,15 +2,13 @@
  * Limpeza de sessão do navegador.
  *
  * Remove o que pertence à AUTENTICAÇÃO (token/verifier do Supabase e o
- * fingerprint de sessão) e os dados pessoais que sobraram no aparelho:
- * a fila offline do ponto (com GPS, colaborador e foto de rosto) e o banco
- * de fotos `ponto-offline-db`. Sem isso, em tablet de quiosque a sessão
- * expirava sozinha e os dados do funcionário anterior ficavam lá (QA-054/FA-06).
+ * fingerprint de sessão) e os dados pessoais que sobraram no aparelho: a foto
+ * de rosto e o GPS da fila offline do ponto (QA-054/FA-06).
  *
- * Antes de apagar, a fila é sincronizada (com prazo) quando há rede: só o que
- * for comprovadamente recusado ou que não pôde ser enviado dentro do prazo é
- * descartado — e o descarte é registrado. Rascunhos, registros demonstrativos,
- * tema e idioma continuam preservados.
+ * A batida em si nunca é apagada aqui: é registro de jornada. O que não puder
+ * ser enviado na saída fica na fila só com colaborador, tipo e horário, sob a
+ * validade máxima da própria fila. Rascunhos, registros demonstrativos, tema e
+ * idioma continuam preservados.
  */
 export const IDLE_ACTIVITY_KEY = 'dp_last_activity_at';
 export const SESSION_FP_KEY = 'dp_session_fp';
@@ -23,49 +21,60 @@ const AUTH_STORAGE_KEY = /^sb-.+-auth-token(?:-user|-code-verifier)?$/;
 // usuário do mesmo navegador lê o que o anterior pesquisou.
 const SEARCH_HISTORY_KEY = 'cmd-recent';
 
-// Mesmas chaves de `src/services/pontoOfflineService.ts`. Declaradas aqui (e
-// não importadas) para que a limpeza de sessão não carregue CryptoJS/idb no
-// caminho do logout.
-const PONTO_OFFLINE_QUEUE_KEY = 'ponto_offline_queue';
+// Mesmo prefixo/banco de `src/services/pontoOfflineService.ts`. Declarados aqui (e
+// não importados) para que a limpeza de sessão não carregue a cifra/idb no bundle
+// inicial. O prefixo cobre a fila e a quarentena de fila ilegível.
+const PONTO_OFFLINE_PREFIXO = 'ponto_offline_queue';
 const PONTO_OFFLINE_DB = 'ponto-offline-db';
 
-/** Apaga a fila local do ponto e o banco de fotos. Nunca lança. */
-function limparFilaOfflineDoPonto(): void {
+const PRAZO_SAIDA_MS = 3_000;
+
+/** Espera a promessa por no máximo 3 s; prazo vencido ou erro devolvem undefined. */
+export async function comPrazo<T>(promessa: Promise<T>): Promise<T | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    localStorage.removeItem(PONTO_OFFLINE_QUEUE_KEY);
-  } catch {
-    /* storage indisponível */
-  }
-  try {
-    indexedDB.deleteDatabase(PONTO_OFFLINE_DB);
-  } catch {
-    /* IndexedDB indisponível */
+    return await Promise.race([
+      promessa.catch(() => undefined),
+      new Promise<undefined>((resolve) => {
+        timer = setTimeout(() => resolve(undefined), PRAZO_SAIDA_MS);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-const SYNC_ANTES_DE_LIMPAR_MS = 3_000;
-
 /**
- * Sincroniza a fila do ponto antes de apagá-la, com prazo curto: o logout não
- * pode travar esperando rede. Erro de rede ou de sync não impede a limpeza —
- * o objetivo é não deixar PII de um funcionário no aparelho do próximo.
+ * Chamar ANTES de `signOut`, enquanto o token ainda vale: tenta enviar a fila do
+ * ponto e guarda, sem foto e sem GPS, o que não foi. Devolve quantas batidas
+ * ficaram no aparelho. Nunca lança e nunca trava a saída.
  */
-export async function limparSessaoLocalComSync(): Promise<void> {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    limparSessaoLocal();
-    return;
-  }
+export async function enviarOuGuardarBatidas(): Promise<number> {
   try {
     const { pontoOfflineService } = await import('@/services/pontoOfflineService');
-    await Promise.race([
-      pontoOfflineService.syncOfflineQueue().catch(() => undefined),
-      new Promise<void>((resolve) => {
-        setTimeout(resolve, SYNC_ANTES_DE_LIMPAR_MS);
-      }),
-    ]);
+    if (navigator.onLine !== false) await comPrazo(pontoOfflineService.syncOfflineQueue());
+    return (await comPrazo(pontoOfflineService.reterSomenteBatidas())) ?? 0;
   } catch {
-    /* módulo indisponível: segue para a limpeza */
+    // Módulo indisponível (aparelho sem rede e sem cache): a fila fica como está;
+    // a foto sai direto pelo banco, que ninguém abriu nesta página.
+    try {
+      indexedDB.deleteDatabase(PONTO_OFFLINE_DB);
+    } catch {
+      /* IndexedDB indisponível */
+    }
+    return 0;
   }
+}
+
+/** `localStorage.clear()` que poupa as batidas de ponto ainda não enviadas. */
+export function limparArmazenamentoExcetoBatidas(): void {
+  for (const chave of Object.keys(localStorage)) {
+    if (!chave.startsWith(PONTO_OFFLINE_PREFIXO)) localStorage.removeItem(chave);
+  }
+}
+
+export async function limparSessaoLocalComSync(): Promise<void> {
+  await enviarOuGuardarBatidas();
   limparSessaoLocal();
 }
 
@@ -87,6 +96,4 @@ export function limparSessaoLocal(): void {
   } catch {
     /* private browsing / storage indisponível */
   }
-
-  limparFilaOfflineDoPonto();
 }

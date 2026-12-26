@@ -13,7 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth, useEmpresa } from '@/contexts';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { formatDateLocalISO } from '@/utils/dateLocal';
+import { formatDateLocalISO, dataLocal } from '@/utils/dateLocal';
 import { validateTablePayload } from '@/schemas/validate';
 import { Shield, Plus } from 'lucide-react';
 import {
@@ -131,13 +131,13 @@ export default function SSTPage() {
   const stats = useMemo(() => {
     const hoje = new Date(`${diaDeHoje}T00:00:00`);
     const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
-    const vencidos = asos.filter((a) => a.data_validade && new Date(a.data_validade) < hoje).length;
+    const vencidos = asos.filter((a) => a.data_validade && dataLocal(a.data_validade) < hoje).length;
     const vencendo = asos.filter((a) => {
       if (!a.data_validade) return false;
-      const dv = new Date(a.data_validade);
+      const dv = dataLocal(a.data_validade);
       return dv >= hoje && dv <= em30dias;
     }).length;
-    const validos = asos.filter((a) => a.data_validade && new Date(a.data_validade) > em30dias).length;
+    const validos = asos.filter((a) => a.data_validade && dataLocal(a.data_validade) > em30dias).length;
     const tipoMap = new Map<string, number>();
     asos.forEach((a) => tipoMap.set(a.tipo, (tipoMap.get(a.tipo) || 0) + 1));
     const porTipo = Array.from(tipoMap.entries()).map(([name, value]) => ({ name, value }));

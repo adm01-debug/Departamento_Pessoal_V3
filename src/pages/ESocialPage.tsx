@@ -301,7 +301,9 @@ export default function ESocialPage() {
                       {isLoading ? (
                         <Skeleton className="h-8 w-16" />
                       ) : (
-                        <div className="text-3xl font-display font-bold">{value}</div>
+                        <div className="text-data" data-testid={`esocial-${label.toLowerCase().replace(/ /g, '-')}`}>
+                          {value}
+                        </div>
                       )}
                       <p className="text-xs text-muted-foreground font-body mt-1">{label}</p>
                     </CardContent>
@@ -723,7 +725,7 @@ export default function ESocialPage() {
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
-                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70/70 hover:opacity-90 text-primary-foreground font-body h-8"
+                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive hover:opacity-90 text-destructive-foreground font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />

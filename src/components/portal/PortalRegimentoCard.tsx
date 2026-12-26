@@ -204,7 +204,7 @@ export function PortalRegimentoCard() {
 
         {assinado ? (
           <div className="rounded-md border border-success/40 bg-success/10 p-3 text-sm">
-            <p className="font-medium text-success-foreground">
+            <p className="font-medium text-foreground">
               Assinado em {new Date(assinatura!.assinado_em).toLocaleString('pt-BR')}
             </p>
             {assinatura?.hash_documento && (

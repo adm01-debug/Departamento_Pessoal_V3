@@ -121,7 +121,7 @@ function KpiTopo({ icone, valor, tom }: { icone: React.ReactNode; valor: string 
       <span className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-full', tom)} aria-hidden>
         {icone}
       </span>
-      <p className="text-xl font-display font-semibold leading-none tabular-nums">{valor}</p>
+      <p className="text-data">{valor}</p>
     </div>
   );
 }

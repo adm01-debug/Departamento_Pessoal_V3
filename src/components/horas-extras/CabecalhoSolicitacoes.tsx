@@ -54,8 +54,8 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
       >
         <div className="flex min-w-0 items-start gap-[12px] sm:items-center">
           {/* Ícone do módulo — o mesmo `Timer` que a navegação lateral usa para
-              "Horas Extras", no bloco de 34 px (42,5 px renderizados). */}
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
+              "Horas Extras", no bloco de 40 px dos cabeçalhos de módulo. */}
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow-sm">
             <Timer className="h-[18px] w-[18px]" aria-hidden />
           </span>
           <div className="min-w-0">
@@ -65,14 +65,14 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
             <h1 className="text-2xl font-display font-medium tracking-tight">Solicitações de Hora Extra</h1>
-            <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-[2px] text-body leading-snug text-muted-foreground">
               Gerencie as solicitações de horas extras, aprove ou rejeite e acompanhe o histórico.
             </p>
           </div>
         </div>
 
-        <Button onClick={onNova} className="shrink-0 gap-[7px] rounded-[10px] px-[14px] text-[11px] font-semibold">
-          <Plus className="h-[14px] w-[14px]" aria-hidden />
+        <Button onClick={onNova} className="h-9 shrink-0 gap-2 rounded-lg px-4 text-control">
+          <Plus className="h-4 w-4" aria-hidden />
           Nova Solicitação
         </Button>
       </motion.header>
