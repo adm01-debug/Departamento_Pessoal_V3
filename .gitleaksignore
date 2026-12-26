@@ -182,3 +182,11 @@ fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/migrations/20261014160000_onda
 
 # tmp-roteiro-demo/estado-demo.json
 380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-roteiro-demo/estado-demo.json:jwt:25
+
+# 7. Retrato gerado na branch `contexto` (22/12/2026): nome de objeto do banco e
+#    opção de cifra do pgp_sym_encrypt (categorias 2 e 3). Nenhum é credencial.
+931a3cbfddf0005a72738c18896214a3e56daae7:docs/contexto/supabase/functions/public/encrypt_dados_bancarios__fd4f656189f814cf.sql:generic-api-key:28
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/codigo/grafo-graphify.json:generic-api-key:6809
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/codigo/banco.json:generic-api-key:207
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/regras/context.json:generic-api-key:67025
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/regras/context.json:generic-api-key:267923
