@@ -23,6 +23,7 @@ import { loggerService } from '@/services/loggerService';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { formatDate } from '@/utils/format';
 
 const BUCKET = 'documentos-colaboradores';
 
@@ -287,8 +288,8 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
                       : '-'}
                   </TableCell>
                   <TableCell>{d.orgao_emissor || '-'}</TableCell>
-                  <TableCell>{d.data_emissao || '-'}</TableCell>
-                  <TableCell>{d.data_validade || '-'}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">{formatDate(d.data_emissao)}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">{formatDate(d.data_validade)}</TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-0.5">
                       {(d.storage_path || d.arquivo_url) && (

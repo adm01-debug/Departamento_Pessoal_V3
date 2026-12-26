@@ -11,6 +11,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { useASOs, useCriarASO } from '@/hooks/useColaboradorDetalhes';
+import { formatDate } from '@/utils/format';
 
 const TIPOS = ['Admissional', 'Periódico', 'Retorno ao trabalho', 'Mudança de risco', 'Demissional'];
 
@@ -181,8 +182,8 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
                   <TableCell>
                     <Badge variant="outline">{a.tipo}</Badge>
                   </TableCell>
-                  <TableCell>{a.data_exame}</TableCell>
-                  <TableCell>{a.data_validade || '-'}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">{formatDate(a.data_exame)}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">{formatDate(a.data_validade)}</TableCell>
                   <TableCell>
                     <Badge variant={a.resultado === 'apto' ? 'default' : 'destructive'}>{a.resultado}</Badge>
                   </TableCell>

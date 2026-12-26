@@ -13,6 +13,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { criarNotificacao } from '@/services/notificacoesService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { useAuth } from '@/contexts';
+import { formatDate } from '@/utils/format';
 
 interface Inconsistency {
   id: string;
@@ -190,7 +191,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         throw new Error(`${inc.colaborador} não tem login vinculado; não é possível enviar a cobrança.`);
       await criarNotificacao({
         titulo: 'Justificativa de ponto pendente',
-        mensagem: `Há uma saída não registrada no seu ponto de ${inc.data}. Envie a justificativa ou solicite o ajuste.`,
+        mensagem: `Há uma saída não registrada no seu ponto de ${formatDate(inc.data)}. Envie a justificativa ou solicite o ajuste.`,
         tipo: 'alerta',
         user_id: colab.user_id,
         empresa_id: inc.empresa_id,
