@@ -7,14 +7,6 @@ import { Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Tables } from '@/integrations/supabase/types';
 
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  enviada: 'bg-success/15 text-success border-0',
-  processada: 'bg-success/15 text-success border-0',
-};
-
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
@@ -47,9 +39,7 @@ export function DctfTable({ data }: DctfTableProps) {
               <TableRow key={d.id} className="hover:bg-accent/30 transition-colors">
                 <TableCell className="font-body font-medium">{competenciaTexto(d.competencia)}</TableCell>
                 <TableCell>
-                  <Badge className={cn('font-body text-xs', statusColors[d.status ?? ''] || statusColors.pendente)}>
-                    {d.status}
-                  </Badge>
+                  <StatusBadge status={d.status ?? 'pendente'} />
                 </TableCell>
                 <TableCell className="font-body text-sm">
                   {d.data_transmissao ? new Date(d.data_transmissao).toLocaleDateString('pt-BR') : '—'}
@@ -103,9 +93,7 @@ export function SefipTable({ data }: SefipTableProps) {
               <TableRow key={s.id} className="hover:bg-accent/30 transition-colors">
                 <TableCell className="font-body font-medium">{competenciaTexto(s.competencia)}</TableCell>
                 <TableCell>
-                  <Badge className={cn('font-body text-xs', statusColors[s.status ?? ''] || statusColors.pendente)}>
-                    {s.status}
-                  </Badge>
+                  <StatusBadge status={s.status ?? 'pendente'} />
                 </TableCell>
                 <TableCell className="font-body text-sm">{s.conteudo ? '✅ Disponível' : '—'}</TableCell>
                 <TableCell>

@@ -18,13 +18,6 @@ export type GuiaLinha = {
   codigo_barras?: string | null;
 };
 
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  vencida: 'bg-destructive/15 text-destructive border-0',
-};
-
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
@@ -78,14 +71,11 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                     )}
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      className={cn(
-                        'font-body text-xs',
-                        (vencida ? statusColors.vencida : g.status && statusColors[g.status]) || statusColors.pendente
-                      )}
-                    >
-                      {vencida ? 'Vencida' : g.status ? g.status.charAt(0).toUpperCase() + g.status.slice(1) : '—'}
-                    </Badge>
+                    {vencida || g.status ? (
+                      <StatusBadge status={vencida ? 'vencida' : (g.status as string)} />
+                    ) : (
+                      '—'
+                    )}
                   </TableCell>
                   <TableCell className="text-xs font-body" data-testid={`guia-pagamento-${g.id}`}>
                     {g.codigo_barras ? (

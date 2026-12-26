@@ -21,19 +21,7 @@ export type FgtsDigitalLinha = {
 // `transmitida` saiu: nenhum código grava esse status (não há transmissão ao
 // FGTS Digital). `gerada` é o vocabulário antigo e continua sendo lido para não
 // sumir com guia já existente; novas guias nascem `calculada`.
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  calculada: 'bg-info/15 text-info border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  vencida: 'bg-destructive/15 text-destructive border-0',
-  cancelada: 'bg-muted text-muted-foreground border-0',
-};
-
-const statusLabels: Record<string, string> = {
-  calculada: 'Calculada (não transmitida)',
-  gerada: 'Calculada (não transmitida)',
-};
+const ROTULO_NAO_TRANSMITIDA = 'Calculada (não transmitida)';
 
 /** Iniciais/bitmap de PIX: só as 8 primeiras para não estourar a célula. */
 function resumoProtocolo(protocolo: string | null): string {
@@ -111,18 +99,18 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                     </button>
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      className={cn(
-                        'font-body text-xs',
-                        (vencida ? statusColors.vencida : g.status && statusColors[g.status]) || statusColors.pendente
-                      )}
-                    >
-                      {vencida
-                        ? 'Vencida'
-                        : g.status
-                          ? (statusLabels[g.status] ?? g.status.charAt(0).toUpperCase() + g.status.slice(1))
-                          : '—'}
-                    </Badge>
+                    {vencida || g.status ? (
+                      <StatusBadge
+                        status={vencida ? 'vencida' : (g.status as string)}
+                        label={
+                          !vencida && (g.status === 'calculada' || g.status === 'gerada')
+                            ? ROTULO_NAO_TRANSMITIDA
+                            : undefined
+                        }
+                      />
+                    ) : (
+                      '—'
+                    )}
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-1">
