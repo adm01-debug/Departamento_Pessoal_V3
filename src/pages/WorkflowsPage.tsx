@@ -77,6 +77,8 @@ export default function WorkflowsPage() {
   const [open, setOpen] = useState(false);
   const [selectedExec, setSelectedExec] = useState<LooseRow<'workflows_execucoes'> | null>(null);
   const [showLog, setShowLog] = useState(false);
+  /** Execução escolhida para rejeitar: o diálogo só abre com clique explícito. */
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<LooseRow<'workflows_execucoes'> | null>(null);
   const logEventos = lerLogExecucao(selectedExec?.log_execucao);
   const [form, setForm] = useState({ nome: '', descricao: '', tipo: 'ferias', etapas: ETAPAS_PADRAO.slice(0, 2) });
   const [numEtapas, setNumEtapas] = useState(2);
@@ -529,7 +531,7 @@ export default function WorkflowsPage() {
                                     className="text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
                                     onClick={(e_ev) => {
                                       e_ev.stopPropagation();
-                                      rejeitar.mutate(e.id);
+                                      setRejeitarAlvo(e as LooseRow<'workflows_execucoes'>);
                                     }}
                                     disabled={rejeitar.isPending && rejeitar.variables === e.id}
                                   >
@@ -730,6 +732,27 @@ export default function WorkflowsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+          trigger={<span className="hidden" aria-hidden="true" />}
+          titulo={rejeitarAlvo ? `Rejeitar ${rejeitarAlvo.workflow?.nome || 'este processo'}?` : 'Rejeitar este processo?'}
+          descricao="A execução muda de situação assim que você confirmar."
+          textoConfirmar="Rejeitar processo"
+          textoCancelar="Voltar"
+          pendente={!!rejeitarAlvo && rejeitar.isPending}
+          abertoExterno={!!rejeitarAlvo}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setRejeitarAlvo(null);
+          }}
+          onConfirm={async () => {
+            if (!rejeitarAlvo?.id) return;
+            try {
+              await rejeitar.mutateAsync(rejeitarAlvo.id);
+            } finally {
+              setRejeitarAlvo(null);
+            }
+          }}
+        />
       </PageLayout>
     </>
   );
