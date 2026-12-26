@@ -20,7 +20,7 @@ SELECT CASE WHEN count(*) = 11 THEN 'ok' ELSE 'FALHOU: visoes do ponto no direto
      'vw_folha_ponto_mensal', 'vw_kpi_ponto_resumo', 'vw_saldo_compensacao_mensal', 'vw_alertas_compensacao',
      'vw_banco_horas_saldo', 'vw_dashboard_time')
    AND 'security_invoker=true' = ANY (reloptions) AND pg_get_viewdef(oid) LIKE '%colaboradores_publicos%';
-SELECT CASE WHEN count(*) = 8 THEN 'ok' ELSE 'FALHOU: tabelas de trabalho do gestor: ' || count(*) END
+SELECT CASE WHEN count(*) = 10 THEN 'ok' ELSE 'FALHOU: tabelas de trabalho do gestor: ' || count(*) END
   FROM pg_policies WHERE schemaname = 'public' AND policyname = 'equipe_do_gestor';
 SELECT CASE WHEN count(*) = 1 THEN 'ok' ELSE 'FALHOU: arquivos de pessoa sem trava' END
   FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects'
@@ -34,3 +34,15 @@ SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE 'FALHOU: gestor com folha, admissao
   FROM public.permissions WHERE role = 'gestor' AND allowed
    AND (resource, action) IN (('folha', 'read'), ('colaboradores', 'update'), ('admissoes', 'read'),
                               ('admissoes', 'update'), ('desligamentos', 'read'));
+SELECT CASE WHEN count(*) = 3 THEN 'ok' ELSE 'FALHOU: leitura da propria pessoa: ' || count(*) END
+  FROM pg_policies WHERE schemaname = 'public' AND policyname = 'leitura_da_propria_pessoa' AND cmd = 'SELECT';
+SELECT CASE WHEN count(*) = 6 THEN 'ok' ELSE 'FALHOU: avisos, resumo do ponto ou faixas: ' || count(*) END
+  FROM pg_policies WHERE schemaname = 'public' AND permissive = 'RESTRICTIVE' AND policyname IN (
+    'notificacoes_do_destinatario_select', 'notificacoes_do_destinatario_update', 'notificacoes_do_destinatario_delete',
+    'registros_ponto_restrito_update', 'registros_ponto_restrito_delete', 'pcs_grades_so_quem_gere');
+SELECT CASE WHEN count(*) = 7 THEN 'ok' ELSE 'FALHOU: funcoes sem papel: ' || count(*) END
+  FROM pg_proc WHERE pronamespace = 'public'::regnamespace AND prosecdef
+   AND proname IN ('pcs_simular_impacto', 'pcs_grades_mercado', 'contrato_montar_variaveis', 'get_indicadores_pessoal',
+                   'aprovar_despesa', 'rejeitar_despesa', 'medida_aprovar')
+   AND prosrc ~ '(pcs_pode_gerir_plano|pode_gerir_rh|pode_gerir_pessoas)'
+   AND prosrc !~ '(pcs_pode_ver_plano|user_belongs_to_empresa|get_user_empresas)';

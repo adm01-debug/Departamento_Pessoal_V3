@@ -84,4 +84,31 @@ SELECT pg_temp.grava(2,9,'2026-12-08','[{"pos":"E1","hora":"22:00:00","data":nul
 SELECT pg_temp.grava(1,5,'2026-12-09',pg_temp.marca('E1=14:00','S1=18:00'));
 SELECT pg_temp.processa();
 SELECT pg_temp.espera(pg_temp.dia(:c,'2026-12-08')='1e22:00' AND pg_temp.dia(:c,'2026-12-09')='2s05:00 3e14:00 4s18:00', 'turno que vira a noite junta na data certa');
+-- a outra sede apaga as marcacoes e depois RV e corrigido: nada se perde, nada se duplica, a fila anda
+SELECT pg_temp.grava(1,5,'2026-12-10',pg_temp.marca('E1=14:00','S1=18:00'));
+SELECT pg_temp.grava(2,9,'2026-12-10',pg_temp.marca('E1=07:00','S1=11:00'));
+SELECT pg_temp.processa();
+SELECT pg_temp.grava(2,9,'2026-12-10','[]');
+SELECT pg_temp.processa();
+SELECT pg_temp.espera((SELECT erro_processamento LIKE '%batida sem marcacao no relogio em 2026-12-10%' FROM ponto_rep_dias WHERE data='2026-12-10' AND funcionario_codigo=9), 'marcacao apagada no relogio vira aviso, a batida fica');
+SELECT pg_temp.grava(1,5,'2026-12-10',pg_temp.marca('E1=14:10','S1=18:10'));
+SELECT pg_temp.grava(2,5,'2026-12-10',pg_temp.marca('E1=09:00','S1=10:00'));
+SELECT pg_temp.processa();
+SELECT pg_temp.espera(pg_temp.dia(:c,'2026-12-10')='1e07:00 2s11:00 3e14:10 4s18:10', 'corrigir RV depois disso nao escreve sobre a batida de SP');
+SELECT pg_temp.espera(pg_temp.dia('00000000-0000-4000-8000-0000000000c9','2026-12-10')='1e09:00 2s10:00', 'o dia das outras pessoas segue');
+-- troca de vinculo em SP e correcao em RV
+SELECT pg_temp.grava(1,5,'2026-12-11',pg_temp.marca('E1=14:00','S1=18:00'));
+SELECT pg_temp.grava(2,9,'2026-12-11',pg_temp.marca('E1=07:00','S1=11:00'));
+SELECT pg_temp.processa();
+UPDATE ponto_rep_funcionarios SET colaborador_id=NULL, vinculo_metodo=NULL WHERE codigo=9;
+SELECT pg_temp.grava(1,5,'2026-12-11',pg_temp.marca('E1=14:00','S1=18:05'));
+SELECT pg_temp.processa();
+SELECT pg_temp.espera(pg_temp.dia(:c,'2026-12-11')='1e07:00 2s11:00 3e14:00 4s18:05' AND (SELECT erro_processamento LIKE '%batida sem marcacao%' FROM ponto_rep_dias WHERE data='2026-12-11' AND funcionario_codigo=5), 'vinculo trocado: corrige e avisa o RH');
+-- um dia que o banco recusa nao desfaz os outros
+SELECT pg_temp.grava(1,5,'2026-12-12',pg_temp.marca('E1=08:00','S1=12:00','E2=13:00','S2=17:00'));
+SELECT pg_temp.processa();
+SELECT pg_temp.grava(1,5,'2026-12-12',pg_temp.marca('E1=13:00','S1=17:00'));
+SELECT pg_temp.grava(2,5,'2026-12-13',pg_temp.marca('E1=09:00','S1=10:00'));
+SELECT pg_temp.processa();
+SELECT pg_temp.espera((SELECT processado_em IS NULL AND erro_processamento LIKE 'nao convertido%' FROM ponto_rep_dias WHERE data='2026-12-12') AND pg_temp.dia('00000000-0000-4000-8000-0000000000c9','2026-12-13')='1e09:00 2s10:00', 'dia recusado fica pendente com motivo e os outros entram');
 SELECT pg_temp.espera((SELECT count(*)=0 FROM logs_sistema WHERE mensagem LIKE 'Falha ao consolidar%'), 'nenhuma falha ao resumir o dia');

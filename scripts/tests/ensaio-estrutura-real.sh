@@ -2,13 +2,15 @@
 # Ensaia um lote de migrations sobre a ESTRUTURA real (sem dados) num banco descartavel, com os
 # sidecars e as provas por papel, tudo com pessoas ficticias. Nao toca producao.
 #
-# Uso: ensaio-estrutura-real.sh <estrutura.sql> <preparo.sql> <semente.sql> <migration.sql>...
-#   estrutura.sql: pg_dump --schema-only de public (leitura, sessao read-only);
-#   preparo.sql:   papeis, auth, storage e extensoes que o Supabase cria por fora;
-#   semente.sql:   empresas, usuarios e colaboradores ficticios.
+# Uso: ensaio-estrutura-real.sh <estrutura.sql> <migration.sql>...
+#   estrutura.sql: pg_dump --schema-only de public (leitura, sessao read-only), mais as policies de
+#   storage.objects e as linhas de cron.job. Nao vai para o repositorio.
+# ensaio-preparo.sql: papeis, auth, storage e extensoes que o Supabase cria por fora.
+# ensaio-semente.sql: empresas, usuarios e colaboradores ficticios.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-ESTRUTURA="$1" PREPARO="$2" SEMENTE="$3"; shift 3
+ESTRUTURA="$1"; shift
+PREPARO=scripts/tests/ensaio-preparo.sql SEMENTE=scripts/tests/ensaio-semente.sql
 NOME="dp-ensaio-$$"
 pg-descartavel subir --imagem "${IMAGEM:-supabase/postgres:17.6.1.171}" --nome "$NOME" --horas 1 --tamanho 3g >/dev/null
 trap 'pg-descartavel apagar "$NOME" >/dev/null 2>&1 || true' EXIT

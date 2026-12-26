@@ -69,6 +69,49 @@ RESET ROLE;
 SELECT pg_temp.espera((SELECT cargo='Gerente' AND rg='99' FROM colaboradores WHERE bitrix_id='1'), 'o que estava preenchido nao foi trocado');
 SELECT 'situacao: ' || nome_completo || ' falta ' || falta_para_ativar::text || ' completar ' || falta_completar::text FROM vw_colaboradores_situacao_cadastro WHERE empresa_id='00000000-0000-4000-8000-0000000000a1' AND cadastro_incompleto;
 
+-- casos que a revisao levantou
+CREATE FUNCTION pg_temp.carga(_j text, _arq uuid[] DEFAULT '{}') RETURNS jsonb LANGUAGE sql AS
+  $$ SELECT fn_importar_pessoas_carga_unica('00000000-0000-4000-8000-0000000000a1', _j::jsonb, _arq, true) $$;
+CREATE FUNCTION pg_temp.tem(_r jsonb, _ref text, _tipo text) RETURNS boolean LANGUAGE sql AS
+  $$ SELECT EXISTS (SELECT 1 FROM jsonb_array_elements(_r -> 'problemas') p WHERE p ->> 'ref' = _ref AND p ->> 'tipo' = _tipo) $$;
+SAVEPOINT casos;
+SET LOCAL ROLE service_role;
+CREATE TEMP TABLE c1 AS SELECT pg_temp.carga('[
+ {"ref":"sem chave","situacao":"ativo","dados":{"nome_completo":"Sem Chave Teste","matricula":"77"}},
+ {"ref":"data br","situacao":"ativo","dados":{"bitrix_id":"21","nome_completo":"Data Brasileira","data_nascimento":"05/03/1990"}},
+ {"ref":"contradiz","situacao":"ativo","dados":{"bitrix_id":"22","nome_completo":"Ativo Com Saida","data_desligamento":"2023-01-01"}},
+ {"ref":"uf ruim","situacao":"ativo","dados":{"bitrix_id":"23","nome_completo":"Uf Por Extenso","uf":"Goias"}},
+ {"ref":"boa","situacao":"ferias","gestor_ref":"00000000-0000-4000-8000-0000000000d1","dados":{"bitrix_id":"24","nome_completo":"Pessoa Boa"}}]') r;
+SELECT pg_temp.espera((SELECT pg_temp.tem(r,'sem chave','sem_identificador') AND pg_temp.tem(r,'data br','valor_invalido') AND pg_temp.tem(r,'contradiz','situacao_contradiz_desligamento') AND pg_temp.tem(r,'uf ruim','recusada_pelo_banco') FROM c1), 'sem identificador, data brasileira, situacao contraditoria e recusa do banco ficam fora, com o motivo');
+SELECT pg_temp.espera((SELECT r @> '{"novas":1,"bloqueadas":4}' FROM c1), 'uma linha ruim nao derruba as boas');
+SELECT pg_temp.espera((SELECT supervisor_id='00000000-0000-4000-8000-0000000000d1' AND status='pendente' FROM colaboradores WHERE bitrix_id='24'), 'gestor pode vir pelo id');
+-- completar numa segunda carga: assume a situacao e continua ativo para os outros sistemas
+SELECT pg_temp.espera(pg_temp.carga('[{"ref":"boa","situacao":"ferias","dados":{"bitrix_id":"24","cpf":"11144477735","nome_completo":"Pessoa Boa","nome_mae":"M","data_admissao":"2024-01-01","salario_base":"1000","tipo_contrato":"clt"}}]') @> '{"atualizadas":1}', 'segunda carga completa o cadastro');
+SELECT pg_temp.espera((SELECT status='ferias' AND NOT cadastro_incompleto AND (colaborador_contrato(c)->>'ativo')::boolean FROM colaboradores c WHERE bitrix_id='24'), 'completo assume a situacao da carga e nao sai inativo');
+RESET ROLE;
+UPDATE colaboradores SET cpf='39053344705', nome_mae='M', data_admissao='2024-01-01', salario_base=1, tipo_contrato='pj' WHERE bitrix_id='2';
+SELECT pg_temp.espera((SELECT status='ativo' AND NOT cadastro_incompleto FROM colaboradores WHERE bitrix_id='2'), 'RH completa na tela: tambem assume a situacao da carga');
+-- readmitido nao volta a desligado; diferenca vai para conferencia
+UPDATE colaboradores SET cpf='86288366757', nome_mae='M', data_admissao='2024-01-01', salario_base=1, tipo_contrato='clt', status='ativo', data_desligamento=NULL WHERE bitrix_id='3';
+SET LOCAL ROLE service_role;
+CREATE TEMP TABLE c2 AS SELECT pg_temp.carga('[{"ref":"b3","situacao":"desligado","gestor_ref":"b1x","dados":{"bitrix_id":"3","nome_completo":"Saiu Teste","data_desligamento":"2024-05-01"}}]') r;
+RESET ROLE;
+SELECT pg_temp.espera((SELECT status='ativo' FROM colaboradores WHERE bitrix_id='3') AND (SELECT count(*)=1 FROM colaboradores_conferencia f JOIN colaboradores c ON c.id=f.colaborador_id WHERE c.bitrix_id='3' AND f.campo='status' AND f.situacao='pendente'), 'repetir nao desliga quem foi readmitido: vai para conferencia');
+-- conferencia: dp nao regride, origem vazia nao apaga, valor invalido nao entra
+INSERT INTO colaboradores_conferencia(id,empresa_id,colaborador_id,campo,valores) SELECT x.i,'00000000-0000-4000-8000-0000000000a1',c.id,x.f,x.v FROM colaboradores c, (VALUES
+  ('00000000-0000-4000-8000-00000000cf01'::uuid,'rg','{"dp":"antigo","bitrix":null,"people_hub":"123"}'::jsonb),
+  ('00000000-0000-4000-8000-00000000cf02','cpf','{"dp":"x","carga":"y"}'),
+  ('00000000-0000-4000-8000-00000000cf03','data_nascimento','{"bitrix":"1990-03-05"}')) x(i,f,v) WHERE c.bitrix_id='1';
+UPDATE colaboradores SET rg='777' WHERE bitrix_id='1';
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}'; SET LOCAL ROLE authenticated;
+SELECT pg_temp.recusa($$SELECT colaborador_conferencia_resolver('00000000-0000-4000-8000-00000000cf01','bitrix')$$, 'origem sem valor nao apaga o cadastro');
+SELECT pg_temp.recusa($$SELECT colaborador_conferencia_resolver('00000000-0000-4000-8000-00000000cf02','outro','123.456.789-00')$$, 'CPF com digito errado nao entra pela conferencia');
+SELECT pg_temp.recusa($$SELECT colaborador_conferencia_resolver('00000000-0000-4000-8000-00000000cf03','outro','05/03/1990')$$, 'data brasileira nao entra pela conferencia');
+SELECT pg_temp.espera(colaborador_conferencia_resolver('00000000-0000-4000-8000-00000000cf01','dp') @> '{"aplicado_no_cadastro":false}', 'escolher dp so registra');
+SELECT pg_temp.espera(colaborador_conferencia_resolver('00000000-0000-4000-8000-00000000cf03','bitrix') @> '{"aplicado_no_cadastro":true}', 'escolher a origem aplica');
+SELECT pg_temp.espera((SELECT rg='777' AND data_nascimento='1990-03-05' FROM colaboradores WHERE bitrix_id='1'), 'o cadastro ficou com o RG atual e a data escolhida');
+ROLLBACK TO SAVEPOINT casos;
+
 -- conferencia: so RH, com quem e quando
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
 SET LOCAL ROLE authenticated;

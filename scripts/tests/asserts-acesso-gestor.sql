@@ -2,10 +2,17 @@
 \set ON_ERROR_STOP 1
 CREATE FUNCTION pg_temp.espera(ok boolean, msg text) RETURNS text LANGUAGE plpgsql AS
   $$ BEGIN IF ok IS NOT TRUE THEN RAISE EXCEPTION 'FALHOU: %', msg; END IF; RETURN 'ok: ' || msg; END $$;
+-- so as colunas dadas e que existem; o resto fica com o valor padrao
+CREATE FUNCTION pg_temp.semeia(_t text, _j jsonb) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE c text; BEGIN
+  SELECT string_agg(quote_ident(k), ',') INTO c FROM jsonb_object_keys(_j) k
+   WHERE EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = ('public.' || _t)::regclass AND a.attname = k AND NOT a.attisdropped);
+  EXECUTE format('INSERT INTO public.%1$I (%2$s) SELECT %2$s FROM jsonb_populate_record(NULL::public.%1$I, $1)', _t, c) USING _j;
+END $$;
 SET LOCAL session_replication_role=replica;
 INSERT INTO registros_ponto(empresa_id,colaborador_id,data,entrada_1) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','2026-12-01','08:00');
 INSERT INTO batidas_ponto(empresa_id,colaborador_id,data,hora,ordem,tipo) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','2026-12-01','08:00',1,'entrada');
-INSERT INTO ajustes_ponto SELECT * FROM jsonb_populate_record(NULL::ajustes_ponto,'{"id":"00000000-0000-4000-8000-0000000000e1","colaborador_id":"00000000-0000-4000-8000-0000000000c9","registro_ponto_id":"00000000-0000-4000-8000-0000000000e2","status":"pendente","tipo":"x","motivo":"x","campo":"x","campo_alterado":"x","valor_novo":"x","created_at":"2026-12-01","updated_at":"2026-12-01"}');
+SELECT pg_temp.semeia('ajustes_ponto','{"id":"00000000-0000-4000-8000-0000000000e1","colaborador_id":"00000000-0000-4000-8000-0000000000c9","registro_ponto_id":"00000000-0000-4000-8000-0000000000e2","status":"pendente","tipo":"x","motivo":"x","campo":"x","campo_alterado":"x","valor_novo":"x","created_at":"2026-12-01","updated_at":"2026-12-01"}');
 INSERT INTO faltas(empresa_id,colaborador_id,data,tipo,cid) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','2026-12-02','atestado_medico','Z00');
 INSERT INTO cargos(id,empresa_id,nome,salario_base) VALUES ('00000000-0000-4000-8000-0000000000ca','00000000-0000-4000-8000-0000000000a1','Gerente',9000);
 UPDATE colaboradores SET cargo_id='00000000-0000-4000-8000-0000000000ca' WHERE id='00000000-0000-4000-8000-0000000000c9';
@@ -15,6 +22,18 @@ INSERT INTO storage.objects(bucket_id,name) VALUES
  ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c4/rg.pdf'),
  ('afastamentos','00000000-0000-4000-8000-0000000000a1/x/atestado.pdf'),
  ('sst-programas','00000000-0000-4000-8000-0000000000a1/pgr.pdf');
+INSERT INTO onboarding_colaborador(id,colaborador_id) VALUES ('00000000-0000-4000-8000-0000000000b0','00000000-0000-4000-8000-0000000000c9');
+SELECT pg_temp.semeia('onboarding_tarefas','{"id":"00000000-0000-4000-8000-0000000000b2","onboarding_id":"00000000-0000-4000-8000-0000000000b0","titulo":"x","status":"pendente","created_at":"2026-12-01","updated_at":"2026-12-01","ordem":1,"obrigatoria":false,"concluida":false,"responsavel_tipo":"rh","categoria":"x"}');
+SELECT pg_temp.semeia('pcs_planos','{"id":"00000000-0000-4000-8000-0000000000b3","empresa_id":"00000000-0000-4000-8000-0000000000a1","nome":"P","created_by":"00000000-0000-4000-8000-000000000002","created_at":"2026-12-01","updated_at":"2026-12-01"}');
+INSERT INTO notificacoes(user_id,empresa_id,tipo,titulo,mensagem) VALUES ('00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-0000000000a1','info','aviso do RH','x');
+SELECT pg_temp.semeia('despesas','{"id":"00000000-0000-4000-8000-0000000000b4","empresa_id":"00000000-0000-4000-8000-0000000000a1","colaborador_id":"00000000-0000-4000-8000-0000000000c4","descricao":"x","categoria":"x","valor":10,"data":"2026-12-01","data_despesa":"2026-12-01","tipo":"outro","status":"pendente","created_at":"2026-12-01","updated_at":"2026-12-01"}');
+SELECT pg_temp.semeia('despesas','{"id":"00000000-0000-4000-8000-0000000000b5","empresa_id":"00000000-0000-4000-8000-0000000000a1","colaborador_id":"00000000-0000-4000-8000-0000000000c9","descricao":"x","categoria":"x","valor":10,"data":"2026-12-01","data_despesa":"2026-12-01","tipo":"outro","status":"pendente","created_at":"2026-12-01","updated_at":"2026-12-01"}');
+SELECT pg_temp.semeia('dependentes','{"id":"00000000-0000-4000-8000-0000000000b6","colaborador_id":"00000000-0000-4000-8000-0000000000c4","nome":"Filho","parentesco":"filho","created_at":"2026-12-01"}');
+INSERT INTO registros_ponto(empresa_id,colaborador_id,data,entrada_1) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c4','2026-12-03','09:00');
+INSERT INTO storage.objects(bucket_id,name) VALUES ('comprovantes-despesas','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000b5/nota.pdf');
+CREATE FUNCTION pg_temp.recusa(cmd text, msg text) RETURNS text LANGUAGE plpgsql AS
+  $$ BEGIN EXECUTE cmd; RAISE EXCEPTION 'nao recusou'; EXCEPTION WHEN OTHERS THEN
+       IF SQLERRM = 'nao recusou' THEN RAISE EXCEPTION 'FALHOU: %', msg; END IF; RETURN 'ok: ' || msg; END $$;
 SET LOCAL session_replication_role=origin;
 
 SET LOCAL ROLE authenticated;
@@ -27,25 +46,38 @@ SELECT pg_temp.espera((SELECT cpf_proj='***.***.**-****' AND pis_proj='*********
 SELECT pg_temp.espera((SELECT array_agg(k ORDER BY k) <@ ARRAY['id','empresa_id','user_id','nome_completo','nome_social','foto_url','matricula','email_corporativo','status','cargo','cargo_id','departamento','supervisor_id','gestor_ferias_id','time_id','unidade','local_trabalho','local_trabalho_id','data_admissao','data_desligamento','jornada_id','jornada_semanal','jornada_horas_mensais','horario_entrada','horario_saida','intervalo_minutos','created_at','updated_at','version']
    FROM colaboradores_visiveis() c, jsonb_each(to_jsonb(c)) e(k,v) WHERE c.id='00000000-0000-4000-8000-0000000000c9' AND v<>'null'), 'nenhuma outra coluna sai preenchida');
 SELECT pg_temp.espera((SELECT cpf_proj='11111111111' FROM v_colaboradores_pii_projetada WHERE user_id=auth.uid()), 've o proprio cadastro inteiro');
-SELECT pg_temp.espera((SELECT count(*)=1 FROM registros_ponto) AND (SELECT count(*)=1 FROM batidas_ponto) AND (SELECT count(*)=1 FROM ajustes_ponto), 've o ponto e os ajustes da equipe');
-SELECT pg_temp.espera((SELECT nome_completo='Outro Ficticio' FROM vw_batidas_dia) AND (SELECT count(*)=1 FROM vw_folha_ponto_mensal) AND (SELECT total_colaboradores=3 FROM vw_dashboard_time), 'visoes do ponto com o nome da equipe');
+SELECT pg_temp.espera((SELECT count(*)=2 FROM registros_ponto) AND (SELECT count(*)=1 FROM batidas_ponto) AND (SELECT count(*)=1 FROM ajustes_ponto), 've o ponto e os ajustes da equipe');
+SELECT pg_temp.espera((SELECT nome_completo='Outro Ficticio' FROM vw_batidas_dia) AND (SELECT count(*)=2 FROM vw_folha_ponto_mensal) AND (SELECT total_colaboradores=3 FROM vw_dashboard_time), 'visoes do ponto com o nome da equipe');
 SELECT pg_temp.espera((SELECT count(*)=0 FROM faltas), 'nao ve atestado');
 SELECT pg_temp.espera((SELECT count(*)=0 FROM cargos) AND (SELECT count(*)=1 FROM cargos_publicos), 'nome do cargo sim, salario de referencia nao');
-SELECT pg_temp.espera((SELECT array_agg(bucket_id ORDER BY bucket_id)=ARRAY['sst-programas'] FROM storage.objects), 'nao abre arquivo de pessoa');
+SELECT pg_temp.espera((SELECT array_agg(bucket_id ORDER BY bucket_id)=ARRAY['comprovantes-despesas','sst-programas'] FROM storage.objects), 'nao abre arquivo de pessoa; abre comprovante que aprova');
+SELECT pg_temp.espera((SELECT count(*)=1 FROM onboarding_tarefas), 've as tarefas de integracao da equipe');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM notificacoes), 'nao le aviso de outra pessoa');
+SELECT pg_temp.recusa($$SELECT pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0)$$, 'nao simula a folha');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM pcs_grades_mercado('00000000-0000-4000-8000-0000000000b3')), 'nao ve faixa salarial');
+SELECT pg_temp.espera(get_indicadores_pessoal('00000000-0000-4000-8000-0000000000a1') IS NOT NULL, 've indicadores da equipe');
+SAVEPOINT g; WITH d AS (DELETE FROM registros_ponto RETURNING 1) SELECT pg_temp.espera((SELECT count(*)=0 FROM d), 'nao apaga registro de ponto'); ROLLBACK TO g;
 SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores_publicos), 'diretorio');
 
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 SELECT 'papel: RH';
 SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT cpf_proj='33333333333' AND salario_proj=3000 AND conta='3' FROM v_colaboradores_pii_projetada WHERE id='00000000-0000-4000-8000-0000000000c9'), 've CPF, salario e conta');
-SELECT pg_temp.espera((SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=1 FROM cargos) AND (SELECT count(*)=4 FROM storage.objects) AND (SELECT count(*)=1 FROM registros_ponto), 've atestado, cargo, arquivos e ponto');
+SELECT pg_temp.espera((SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=1 FROM cargos) AND (SELECT count(*)=5 FROM storage.objects) AND (SELECT count(*)=2 FROM registros_ponto), 've atestado, cargo, arquivos e ponto');
 SELECT pg_temp.espera((SELECT count(*)=3 FROM rpc_colaboradores_rh('00000000-0000-4000-8000-0000000000a1')), 'funcao do RH');
+SELECT pg_temp.espera(pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0) IS NOT NULL AND (SELECT count(*)=1 FROM notificacoes), 'simula o plano de cargos e le os proprios avisos');
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 SELECT 'papel: administrador';
-SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=4 FROM storage.objects), 've tudo');
+SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=5 FROM storage.objects), 've tudo');
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated"}';
 SELECT 'papel: usuario comum';
 SELECT pg_temp.espera((SELECT count(*)=1 AND bool_and(salario_proj=2000) FROM v_colaboradores_pii_projetada) AND (SELECT count(*)=1 FROM colaboradores_publicos), 've so a si mesmo');
-SELECT pg_temp.espera((SELECT count(*)=0 FROM registros_ponto) AND (SELECT count(*)=0 FROM ajustes_ponto) AND (SELECT count(*)=0 FROM faltas) AND (SELECT count(*)=0 FROM cargos), 'nao ve ponto, ajuste, atestado nem salario de cargo');
+SELECT pg_temp.espera((SELECT count(*)=1 AND bool_and(sou_o_colaborador(colaborador_id)) FROM registros_ponto) AND (SELECT count(*)=0 FROM ajustes_ponto) AND (SELECT count(*)=0 FROM faltas) AND (SELECT count(*)=0 FROM cargos), 'ponto so o proprio; ajuste, atestado e salario de cargo de outros, nao');
+SELECT pg_temp.espera((SELECT count(*)=1 FROM dependentes) AND (SELECT count(*)=0 FROM notificacoes), 've os proprios dependentes e nao le aviso de outra pessoa');
+SELECT pg_temp.recusa($$SELECT aprovar_despesa('00000000-0000-4000-8000-0000000000b4')$$, 'nao aprova a propria despesa');
+SELECT pg_temp.recusa($$SELECT get_indicadores_pessoal('00000000-0000-4000-8000-0000000000a1')$$, 'nao ve indicadores de todos');
+SELECT pg_temp.recusa($$SELECT pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0)$$, 'nao simula a folha');
+SAVEPOINT u; WITH d AS (UPDATE registros_ponto SET entrada_1='08:00' RETURNING 1) SELECT pg_temp.espera((SELECT count(*)=0 FROM d), 'nao altera o proprio resumo do dia'); ROLLBACK TO u;
+WITH d AS (UPDATE despesas SET comprovante_url='x' RETURNING 1) SELECT pg_temp.espera((SELECT count(*)=1 FROM d), 'anexa comprovante na propria despesa pendente');
 SELECT pg_temp.espera((SELECT count(*)=2 FROM storage.objects) , 'abre so o proprio documento e o programa de SST');
 INSERT INTO storage.objects(bucket_id,name) VALUES ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c4/novo.pdf');
 DO $$ BEGIN INSERT INTO storage.objects(bucket_id,name) VALUES ('documentos','00000000-0000-4000-8000-0000000000a1/00000000-0000-4000-8000-0000000000c9/novo.pdf'); RAISE EXCEPTION 'FALHOU: enviou na pasta de colega'; EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;

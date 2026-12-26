@@ -142,6 +142,7 @@ DECLARE
   v_hash_integ   text;
   v_varias_sedes boolean;
   v_datas_juntar date[] := ARRAY[]::date[];
+  v_avisos       text[] := ARRAY[]::text[];
 BEGIN
   SELECT * INTO v_dia FROM public.ponto_rep_dias WHERE id = _dia_id;
   IF NOT FOUND THEN
@@ -160,8 +161,8 @@ BEGIN
     RETURN 0;
   END IF;
 
-  -- Dois relogios nao convertem a mesma pessoa ao mesmo tempo.
-  PERFORM pg_advisory_xact_lock(hashtextextended('ponto_rep_pessoa:' || v_colaborador::text, 0));
+  -- Uma conversao por vez na empresa: dois relogios nao se cruzam na mesma pessoa.
+  PERFORM pg_advisory_xact_lock(hashtextextended('ponto_rep_empresa:' || v_dia.empresa_id::text, 0));
   v_varias_sedes := EXISTS (
     SELECT 1 FROM public.ponto_rep_funcionarios f
      WHERE f.colaborador_id = v_colaborador AND f.dispositivo_id <> v_dia.dispositivo_id);
@@ -200,10 +201,16 @@ BEGIN
     -- do cartão ponto.
     v_data := COALESCE(NULLIF(v_marcacao ->> 'data', '')::date, v_dia.data);
 
-    -- Outra sede tem marcacao desta pessoa na mesma data: o dia e juntado no fim, por horario.
-    IF v_varias_sedes AND EXISTS (
-         SELECT 1 FROM public.ponto_rep_marcacoes_do_dia(v_colaborador, v_data) m
-          WHERE m.dispositivo_id <> v_dia.dispositivo_id) THEN
+    -- Outra sede tem marcacao ou batida desta pessoa na mesma data: o dia e juntado no fim, por
+    -- horario. Vale tambem depois de a outra sede apagar a marcacao ou perder o vinculo: o dia ja
+    -- foi renumerado, e gravar por posicao trocaria a batida de uma sede pela da outra.
+    IF (v_varias_sedes AND EXISTS (
+          SELECT 1 FROM public.ponto_rep_marcacoes_do_dia(v_colaborador, v_data) m
+           WHERE m.dispositivo_id <> v_dia.dispositivo_id))
+       OR EXISTS (
+          SELECT 1 FROM public.batidas_ponto b
+           WHERE b.colaborador_id = v_colaborador AND b.data = v_data AND b.origem = 'relogio'
+             AND b.dispositivo_id <> v_dia.dispositivo_id::text) THEN
       IF v_data <> ALL (v_datas_juntar) THEN
         v_datas_juntar := v_datas_juntar || v_data;
       END IF;
@@ -281,19 +288,30 @@ BEGIN
   FOREACH v_data IN ARRAY v_datas_juntar LOOP
     v_ordem := public.ponto_rep_juntar_sedes(v_colaborador, v_dia.empresa_id, v_data);
     IF v_ordem IS NULL THEN
-      v_conflitos := v_conflitos || ('duas sedes em ' || v_data::text);
+      v_avisos := v_avisos || ('duas sedes com batida de outra origem em ' || v_data::text);
     ELSE
       v_afetadas := v_afetadas + v_ordem;
     END IF;
   END LOOP;
 
+  -- Batida nunca se apaga. A que perdeu a marcacao num dia de mais de uma sede fica, com aviso ao RH.
+  FOR v_data IN
+    SELECT DISTINCT b.data FROM public.batidas_ponto b
+     WHERE b.colaborador_id = v_colaborador AND b.origem = 'relogio'
+       AND (b.data = ANY (v_datas_juntar)
+            OR (v_varias_sedes AND b.data = v_dia.data AND b.dispositivo_id = v_dia.dispositivo_id::text))
+       AND NOT EXISTS (SELECT 1 FROM public.ponto_rep_marcacoes_do_dia(v_colaborador, b.data) m
+                        WHERE m.hora = b.hora AND m.tipo = b.tipo)
+  LOOP
+    v_avisos := v_avisos || ('batida sem marcacao no relogio em ' || v_data::text);
+  END LOOP;
+
   UPDATE public.ponto_rep_dias
      SET processado_em = now(),
-         erro_processamento = CASE
-           WHEN coalesce(array_length(v_conflitos, 1), 0) > 0
-             THEN 'conflito com batida de outra origem nas posicoes: ' || array_to_string(v_conflitos, ',')
-           ELSE NULL
-         END,
+         erro_processamento = NULLIF(concat_ws('; ',
+           CASE WHEN coalesce(array_length(v_conflitos, 1), 0) > 0
+             THEN 'conflito com batida de outra origem nas posicoes: ' || array_to_string(v_conflitos, ',') END,
+           NULLIF(array_to_string(v_avisos, '; '), '')), ''),
          updated_at = now()
    WHERE id = _dia_id;
 
@@ -302,3 +320,49 @@ END;
 $function$;
 REVOKE ALL ON FUNCTION public.ponto_rep_converter_dia(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.ponto_rep_converter_dia(uuid) TO service_role;
+
+-- 4. Fila: uma empresa por vez, e um dia com problema nao desfaz os outros.
+CREATE OR REPLACE FUNCTION public.ponto_rep_processar_dias(_empresa_id uuid, _limite integer DEFAULT 200)
+RETURNS TABLE(processados integer, batidas integer, com_erro integer)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $function$
+DECLARE
+  v_id          uuid;
+  v_batidas     integer;
+  v_processados integer := 0;
+  v_total       integer := 0;
+  v_erros       integer := 0;
+BEGIN
+  IF _empresa_id IS NULL THEN
+    RAISE EXCEPTION 'empresa obrigatoria' USING ERRCODE = '22023';
+  END IF;
+  PERFORM pg_advisory_xact_lock(hashtextextended('ponto_rep_empresa:' || _empresa_id::text, 0));
+
+  FOR v_id IN
+    SELECT d.id FROM public.ponto_rep_dias d
+    WHERE d.empresa_id = _empresa_id
+      AND d.processado_em IS NULL
+    ORDER BY d.data, d.id
+    LIMIT GREATEST(COALESCE(_limite, 200), 1)
+  LOOP
+    BEGIN
+      v_batidas := public.ponto_rep_converter_dia(v_id);
+    EXCEPTION WHEN OTHERS THEN
+      -- O dia continua pendente, com o motivo, e os demais seguem.
+      v_batidas := 0;
+      UPDATE public.ponto_rep_dias
+         SET erro_processamento = 'nao convertido: ' || SQLSTATE, updated_at = now()
+       WHERE id = v_id;
+    END;
+    v_processados := v_processados + 1;
+    v_total := v_total + COALESCE(v_batidas, 0);
+    IF v_batidas = 0 AND EXISTS (
+      SELECT 1 FROM public.ponto_rep_dias d
+      WHERE d.id = v_id AND d.empresa_id = _empresa_id AND d.processado_em IS NULL
+    ) THEN
+      v_erros := v_erros + 1;
+    END IF;
+  END LOOP;
+
+  RETURN QUERY SELECT v_processados, v_total, v_erros;
+END;
+$function$;
