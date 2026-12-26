@@ -613,7 +613,7 @@ export default function RecrutamentoPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+          <div className="flex flex-col 2xl:flex-row justify-between items-start 2xl:items-center mb-6 gap-4">
             {/* Tablist PADRONIZADA com a de Admissões — é o mesmo par de
                 componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
                 de container (`bg-muted/50 rounded-xl p-1 border border-border`),
@@ -649,8 +649,8 @@ export default function RecrutamentoPage() {
             </div>
 
             {activeTab === 'pipeline' && (
-              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
-                <div className="relative min-w-0 md:w-80">
+              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 2xl:w-auto md:flex-row md:items-center">
+                <div className="relative min-w-0 md:flex-1 2xl:w-80 2xl:flex-none">
                   <Search
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                     aria-hidden
@@ -661,7 +661,7 @@ export default function RecrutamentoPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar candidatos por nome, vaga, habilidade..."
                     aria-label="Buscar candidatos"
-                    className="h-10 rounded-xl pl-9 pr-20 text-xs"
+                    className="h-9 rounded-xl pl-9 pr-20 text-xs"
                   />
                   {busca ? (
                     <button
