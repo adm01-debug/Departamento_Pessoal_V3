@@ -96,7 +96,28 @@ UPDATE colaboradores SET cpf='86288366757', nome_mae='M', data_admissao='2024-01
 SET LOCAL ROLE service_role;
 CREATE TEMP TABLE c2 AS SELECT pg_temp.carga('[{"ref":"b3","situacao":"desligado","gestor_ref":"b1x","dados":{"bitrix_id":"3","nome_completo":"Saiu Teste","data_desligamento":"2024-05-01"}}]') r;
 RESET ROLE;
-SELECT pg_temp.espera((SELECT status='ativo' FROM colaboradores WHERE bitrix_id='3') AND (SELECT count(*)=1 FROM colaboradores_conferencia f JOIN colaboradores c ON c.id=f.colaborador_id WHERE c.bitrix_id='3' AND f.campo='status' AND f.situacao='pendente'), 'repetir nao desliga quem foi readmitido: vai para conferencia');
+SELECT pg_temp.espera((SELECT status='ativo' AND data_desligamento IS NULL FROM colaboradores WHERE bitrix_id='3') AND (SELECT count(*)=1 FROM colaboradores_conferencia f JOIN colaboradores c ON c.id=f.colaborador_id WHERE c.bitrix_id='3' AND f.campo='status' AND f.situacao='pendente'), 'repetir nao desliga quem foi readmitido: vai para conferencia');
+-- RH resolve a situacao: data sozinha nao; situacao leva a data junto
+CREATE TEMP TABLE c3 AS SELECT f.id, f.campo FROM colaboradores_conferencia f JOIN colaboradores c ON c.id=f.colaborador_id WHERE c.bitrix_id='3'; GRANT SELECT ON c3 TO authenticated;
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}'; SET LOCAL ROLE authenticated;
+SELECT pg_temp.recusa($$SELECT colaborador_conferencia_resolver((SELECT id FROM c3 WHERE campo='data_desligamento'),'carga')$$, 'data de saida nao entra em quem segue ativo');
+SELECT pg_temp.espera(colaborador_conferencia_resolver((SELECT id FROM c3 WHERE campo='status'),'carga') @> '{"aplicado_no_cadastro":true}', 'RH confirma o desligamento');
+SELECT pg_temp.espera((SELECT status='desligado' AND data_desligamento='2024-05-01' FROM colaboradores WHERE bitrix_id='3') AND (SELECT count(*)=0 FROM colaboradores_conferencia WHERE id IN (SELECT id FROM c3) AND situacao='pendente'), 'desligado com a data, e as duas conferencias fechadas');
+RESET ROLE; SET LOCAL request.jwt.claims='';
+-- linha ligada ruim: a pessoa entra, a linha fica de fora com aviso
+SET LOCAL ROLE service_role;
+CREATE TEMP TABLE c4 AS SELECT pg_temp.carga('[
+ {"ref":"l1","situacao":"ativo","dados":{"bitrix_id":"31","nome_completo":"Ligada Data"},"experiencia":{"data_inicio":"05/03/2026"},"conferencia":[{"campo":"rg","valores":{}}]},
+ {"ref":"l2","situacao":"ativo","dados":{"bitrix_id":"32","nome_completo":"Ligada Sem Campo"},"contato_emergencia":{"telefone":"1"},"conta":{"inventada":"1"}}]') r;
+RESET ROLE;
+SELECT pg_temp.espera((SELECT r @> '{"novas":2,"bloqueadas":0}' AND pg_temp.tem(r,'l1','linha_ligada_invalida') AND pg_temp.tem(r,'l1','conferencia_sem_campo_ou_valores') AND pg_temp.tem(r,'l2','linha_ligada_recusada_pelo_banco') AND pg_temp.tem(r,'l2','linha_ligada_invalida') FROM c4) AND (SELECT count(*)=0 FROM periodos_experiencia), 'linha ligada ruim nao derruba a carga nem entra invertida');
+-- gestor diferente: conferencia aplica
+SET LOCAL ROLE service_role; SELECT pg_temp.espera(pg_temp.carga('[{"ref":"b2","situacao":"ativo","gestor_ref":"00000000-0000-4000-8000-0000000000c4","dados":{"bitrix_id":"2","nome_completo":"So do Bitrix"}}]') @> '{"iguais":1}', 'gestor diferente nao troca sozinho'); RESET ROLE;
+CREATE TEMP TABLE c5 AS SELECT id FROM colaboradores_conferencia WHERE campo='supervisor_id' AND situacao='pendente'; GRANT SELECT ON c5 TO authenticated;
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}'; SET LOCAL ROLE authenticated;
+SELECT pg_temp.espera(colaborador_conferencia_resolver((SELECT id FROM c5),'carga') @> '{"aplicado_no_cadastro":true}', 'RH confirma o gestor');
+SELECT pg_temp.espera((SELECT supervisor_id='00000000-0000-4000-8000-0000000000c4' FROM colaboradores WHERE bitrix_id='2'), 'gestor trocado pela conferencia');
+RESET ROLE; SET LOCAL request.jwt.claims='';
 -- conferencia: dp nao regride, origem vazia nao apaga, valor invalido nao entra
 INSERT INTO colaboradores_conferencia(id,empresa_id,colaborador_id,campo,valores) SELECT x.i,'00000000-0000-4000-8000-0000000000a1',c.id,x.f,x.v FROM colaboradores c, (VALUES
   ('00000000-0000-4000-8000-00000000cf01'::uuid,'rg','{"dp":"antigo","bitrix":null,"people_hub":"123"}'::jsonb),

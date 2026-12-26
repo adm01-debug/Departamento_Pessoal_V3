@@ -437,11 +437,32 @@ DROP POLICY IF EXISTS registros_ponto_restrito_delete ON public.registros_ponto;
 CREATE POLICY registros_ponto_restrito_delete ON public.registros_ponto AS RESTRICTIVE FOR DELETE TO authenticated
   USING (public.pode_gerir_rh(empresa_id));
 
+-- Na propria despesa pendente a pessoa so anexa o comprovante; valor e aprovacao sao de quem gere.
+CREATE OR REPLACE FUNCTION public.fn_despesa_propria_so_comprovante()
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false)
+     AND to_jsonb(NEW) - ARRAY['comprovante_url', 'updated_at'] IS DISTINCT FROM to_jsonb(OLD) - ARRAY['comprovante_url', 'updated_at'] THEN
+    RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_despesa_propria_so_comprovante() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_despesa_propria_so_comprovante ON public.despesas;
+CREATE TRIGGER trg_despesa_propria_so_comprovante BEFORE UPDATE ON public.despesas
+  FOR EACH ROW EXECUTE FUNCTION public.fn_despesa_propria_so_comprovante();
+
 -- Faixas salariais do plano de cargos: so quem gere o plano.
 -- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
 DROP POLICY IF EXISTS pcs_grades_so_quem_gere ON public.pcs_grades;
 CREATE POLICY pcs_grades_so_quem_gere ON public.pcs_grades AS RESTRICTIVE FOR SELECT TO authenticated
   USING (public.pcs_pode_gerir_plano(plano_id));
+
+-- Desligar pelo cadastro falhava para o RH: o gatilho grava numa fila que so a integracao escreve.
+ALTER FUNCTION public.agendar_limpeza_pos_desligamento() SECURITY DEFINER;
+REVOKE ALL ON FUNCTION public.agendar_limpeza_pos_desligamento() FROM PUBLIC, anon, authenticated;
 
 -- Troca so a condicao de acesso de cada funcao; o resto do corpo fica igual ao que esta no banco.
 -- Em get_indicadores_pessoal, tambem a situacao e o tipo de afastamento viram texto: sem isso a funcao falhava para todos.
@@ -471,7 +492,15 @@ BEGIN
       ('public.medida_aprovar(uuid,text)',
        'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)',
        '(COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = ''aguardando_gestor'''
-       || ' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))')
+       || ' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))'),
+      ('public.medida_rejeitar(uuid,text)',
+       'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)',
+       '(COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = ''aguardando_gestor'''
+       || ' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))'),
+      ('public.medida_arquivar(uuid,text)',
+       'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)', 'COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false)'),
+      ('public.medida_enviar_aprovacao(uuid)',
+       'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)', 'COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false)')
     ) t(funcao, de, para)
   LOOP
     v_def := pg_get_functiondef(f.funcao::regprocedure);
