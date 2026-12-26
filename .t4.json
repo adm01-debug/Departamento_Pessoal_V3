@@ -1,1 +1,0 @@
-{"extends":"./tsconfig.json","compilerOptions":{"noEmit":true},"files":["src/pages/AdminCatPage.tsx"]}
