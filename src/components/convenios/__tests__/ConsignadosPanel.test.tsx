@@ -149,7 +149,10 @@ describe('ConsignadosPanel', () => {
     renderPanel();
     await user.click(await screen.findByTestId('suspender-emp-1'));
     await waitFor(() => expect(alterarStatusConsignado).toHaveBeenCalledWith('emp-1', 'suspenso'));
+    // E116: cancelar pede confirmação antes de gravar.
     await user.click(screen.getByTestId('cancelar-emp-1'));
+    expect(alterarStatusConsignado).not.toHaveBeenCalledWith('emp-1', 'cancelado');
+    await user.click(await screen.findByRole('button', { name: /cancelar consignado/i }));
     await waitFor(() => expect(alterarStatusConsignado).toHaveBeenCalledWith('emp-1', 'cancelado'));
   });
 
