@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 23:28 UTC
+
+- **functions** alterado (1): `public.comissao_pode_ajustar(_empresa_id uuid)`
+
 ## 2026-12-26 14:19 UTC
 
 - **functions** alterado (7): `public.colaborador_contrato(c colaboradores)`, `public.comissao_pode_ajustar(_empresa_id uuid)`, `public.folha_do_colaborador(_folha_id uuid)`, `public.is_admin(_user_id uuid)`, `public.pode_gerir_pessoas(_empresa_id uuid)`, `public.pode_gerir_rh(_empresa_id uuid)`, `public.sou_o_colaborador(_colaborador_id uuid)`

@@ -101890,6 +101890,10 @@
               "hits": 1
             },
             {
+              "file": "src/pages/ComissoesPage.tsx",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
               "hits": 3
             },
@@ -101898,7 +101902,7 @@
               "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.salvar_comissao_percentual"
