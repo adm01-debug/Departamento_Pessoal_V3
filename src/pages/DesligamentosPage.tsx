@@ -44,45 +44,6 @@ export default function DesligamentosPage() {
   const [hojeMs] = useState(() => Date.now());
   const atencao = useMemo(() => resumoAtencao(desligamentos || [], hojeMs), [desligamentos, hojeMs]);
 
-  /**
-   * IDs do recorte que `GestaoDesligamentos` está mostrando (busca, etapa, status,
-   * tipo, departamento, período e a faixa de atenção). O filtro passou a morar
-   * dentro do componente junto da paginação/ordenação; o cabeçalho continua
-   * exportando SÓ o que está na tela, como antes.
-   */
-  const [idsFiltrados, setIdsFiltrados] = useState<string[] | null>(null);
-  // Identidade estável (`useCallback` sem dependências) e troca só quando os IDs
-  // mudam de verdade: o componente emite num `useEffect`, então guardar um array
-  // novo a cada chamada criaria laço render → efeito → render.
-  const aoFiltrar = useCallback((ids: string[]) => {
-    setIdsFiltrados((anterior) =>
-      anterior && anterior.length === ids.length && anterior.every((v, i) => v === ids[i]) ? anterior : ids
-    );
-  }, []);
-
-  /** O que o botão "Exportar Excel" do cabeçalho leva: o recorte da tela. */
-  const filtered = useMemo(() => {
-    const base = desligamentos || [];
-    if (!idsFiltrados) return base;
-    const marcados = new Set(idsFiltrados);
-    return base.filter((d) => marcados.has(String(d.id)));
-  }, [desligamentos, idsFiltrados]);
-
-  /** Exportação das linhas marcadas no checkbox da tabela. */
-  const exportarSelecionados = useCallback(
-    (ids: string[]) => {
-      const marcados = new Set(ids);
-      const lista = (desligamentos || []).filter((d) => marcados.has(String(d.id)));
-      if (lista.length === 0) return;
-      void registrarAcessoPII('desligamentos', 'export', {
-        empresaId: empresaAtual?.id,
-        registroCount: lista.length,
-      });
-      exportarDesligamentosExcel(lista);
-    },
-    [desligamentos, empresaAtual?.id]
-  );
-
   const openDetail = (d: DesligamentoComColaborador) => {
     setSelectedDesligamento(d);
     setShowDetail(true);

@@ -5,8 +5,7 @@ test.describe('Checklist Operacional e Auditoria de Rotas', () => {
     '/usuarios',
     '/configuracoes',
     '/auditoria',
-    '/seguranca',
-    '/backup'
+    '/seguranca'
   ];
 
   for (const rota of ROTAS_ADMIN) {

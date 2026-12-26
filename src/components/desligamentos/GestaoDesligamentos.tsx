@@ -513,16 +513,7 @@ interface GestaoDesligamentosProps {
   /** Vem da faixa de atenção: filtra só os processos que precisam de att. */
   atencaoAtiva?: boolean;
   onLimparAtencao?: () => void;
-  /**
-   * IDs da lista como ela está na tela (todos os filtros aplicados, antes da
-   * paginação). O botão "Exportar Excel" do cabeçalho da página exporta o que
-   * o RH está vendo — não a base inteira —, e o filtro agora vive aqui dentro,
-   * então o pai precisa receber o recorte de volta. Só IDs: o pai já tem a
-   * lista tipada e refiltra por eles, sem cast nem tipo genérico.
-   */
   onFiltradosChange?: (ids: string[]) => void;
-  /** Ação das linhas marcadas no checkbox (obrigatória: caixa sem ação é
-   * controle morto). Recebe os IDs selecionados. */
 }
 
 export function GestaoDesligamentos({
@@ -618,13 +609,6 @@ export function GestaoDesligamentos({
   const inicioIdx = (paginaAtual - 1) * porPagina;
   const visiveis = useMemo(() => ordenados.slice(inicioIdx, inicioIdx + porPagina), [ordenados, inicioIdx, porPagina]);
 
-  // Identidade de `idsFiltrados` só muda quando `ordenados` muda, então o efeito
-  // não dispara a cada render (o pai guarda o valor em estado).
-  const idsFiltrados = useMemo(() => ordenados.map((d) => String(d.id)), [ordenados]);
-  useEffect(() => {
-    onFiltradosChange?.(idsFiltrados);
-  }, [idsFiltrados, onFiltradosChange]);
-
   /**
    * Chave da CASCATA de entrada da tabela: muda quando a LISTA muda de
    * identidade — página, ordenação e filtros. É o `key` do `<tbody>` (via
@@ -683,9 +667,6 @@ export function GestaoDesligamentos({
       setVisualizacao(v);
       setPorPagina(v === 'tabela' ? 5 : 6);
       setPagina(1);
-      // A grade de cards não tem checkbox: manter marcação invisível deixaria a
-      // barra de ação falando de linhas que ninguém vê.
-      setSelecionados(new Set());
     });
   };
 
@@ -786,27 +767,6 @@ export function GestaoDesligamentos({
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-
-          {/* Barra das linhas marcadas: a coluna de checkbox veio da reconstrução
-            original sem nenhuma ação ligada a ela. A ação aqui é a exportação
-            que a página já oferece — aplicada só ao recorte marcado. */}
-          {selecionados.size > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-primary/5 px-4 py-2">
-              <span className="text-xs font-body text-muted-foreground">
-                <span className="font-semibold text-foreground">{selecionados.size}</span>{' '}
-                {selecionados.size === 1 ? 'processo selecionado' : 'processos selecionados'}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelecionados(new Set())}
-                  className="text-xs text-muted-foreground underline-offset-2 hover:underline"
-                >
-                  limpar seleção
-                </button>
-              </div>
-            </div>
-          )}
 
           {isLoading ? (
             <div className="flex justify-center py-16">

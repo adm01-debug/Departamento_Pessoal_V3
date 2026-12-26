@@ -26,28 +26,3 @@ export async function downloadWorkbook(wb: ExcelJS.Workbook, filename: string): 
   a.click();
   URL.revokeObjectURL(url);
 }
-
-/**
- * Build a simple workbook from tabular data (headers + rows). Column widths auto-fit
- * to the widest cell content. Matches the layout of the import template so exports
- * and templates stay visually consistent. Async because ExcelJS is loaded on demand.
- */
-export async function buildTabularWorkbook(
-  sheetName: string,
-  headers: string[],
-  rows: unknown[][]
-): Promise<ExcelJS.Workbook> {
-  const ExcelJS = await loadExcelJS();
-  const wb = new ExcelJS.Workbook();
-  const ws = wb.addWorksheet((sheetName || 'Sheet1').substring(0, 31));
-  // Item outros-0431: o `headers.indexOf(h)` rodava por linha por coluna
-  // (O(n*m*h)). O indice da coluna e o proprio indice do map.
-  ws.columns = headers.map((h, coluna) => ({
-    header: h,
-    key: h,
-    width: Math.max(h.length, ...rows.map((r) => String(r[coluna] ?? '').length)) + 2,
-  }));
-  // ws.columns already added the header row
-  for (const r of rows) ws.addRow(r);
-  return wb;
-}
