@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -76,7 +77,7 @@ export function EmprestimosTable({
                 </div>
               </TableCell>
               <TableCell>
-                <Badge variant={e.status === 'ativo' ? 'default' : 'secondary'}>{e.status}</Badge>
+                <StatusBadge status={e.status} />
               </TableCell>
               {onUpdate && (
                 <TableCell className="text-right">

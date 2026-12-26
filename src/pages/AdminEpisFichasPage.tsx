@@ -1,4 +1,5 @@
 import { useState, useId } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -404,13 +405,10 @@ export default function AdminEpisFichasPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge
-                      variant={
-                        f.status === 'assinada' ? 'default' : f.status === 'pendente' ? 'secondary' : 'destructive'
-                      }
-                    >
-                      {f.status}
-                    </Badge>
+                    <StatusBadge
+                      status={f.status}
+                      tom={f.status === 'pendente' ? 'warning' : undefined}
+                    />
                     {f.status === 'pendente' && (
                       <Dialog open={signOpen === f.id} onOpenChange={(o) => setSignOpen(o ? f.id : null)}>
                         <DialogTrigger asChild>

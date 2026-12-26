@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
@@ -40,7 +41,7 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
                   </TableCell>
                   <TableCell>{p.faltas_periodo}</TableCell>
                   <TableCell>
-                    <Badge variant={p.status === 'vencido' ? 'destructive' : 'default'}>{p.status}</Badge>
+                    <StatusBadge status={p.status} />
                   </TableCell>
                 </TableRow>
               ))}

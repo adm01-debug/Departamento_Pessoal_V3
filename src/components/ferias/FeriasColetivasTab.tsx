@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -149,7 +150,7 @@ export function FeriasColetivasTab() {
                       {c.departamentos?.length ? c.departamentos.join(', ') : 'Todos'}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{c.status ?? 'planejada'}</Badge>
+                      <StatusBadge status={c.status ?? 'planejada'} />
                     </TableCell>
                     <TableCell>
                       {emitido ? (

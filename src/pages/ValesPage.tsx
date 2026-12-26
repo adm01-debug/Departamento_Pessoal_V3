@@ -720,9 +720,7 @@ export default function ValesPage() {
                             {r.data_recarga ? new Date(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
                           </TableCell>
                           <TableCell>
-                            <Badge variant={r.status === 'processado' ? 'default' : 'secondary'}>
-                              {r.status || 'pendente'}
-                            </Badge>
+                            <StatusBadge status={r.status || 'pendente'} />
                           </TableCell>
                         </TableRow>
                       ))}

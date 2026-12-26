@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -484,7 +485,7 @@ export default function AdminExtintoresPage() {
                     <TableCell>{new Date(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>{new Date(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
-                      <Badge variant={statusVariant(e.status)}>{e.status}</Badge>
+                      <StatusBadge status={e.status} tom={statusVariant(e.status) as TOM_BADGE} />
                     </TableCell>
                     <TableCell>
                       <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">

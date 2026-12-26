@@ -1,4 +1,5 @@
 import { format } from 'date-fns';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
@@ -78,7 +79,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
               <p>Início: {dataBR(atual.data_inicio)}</p>
               <p>Previsão de retorno: {atual.data_fim_prevista ? dataBR(atual.data_fim_prevista) : 'não informada'}</p>
               <p className="flex items-center gap-2">
-                Status: <Badge>{atual.status ?? 'não informado'}</Badge>
+                Status: <StatusBadge status={atual.status ?? 'não informado'} />
               </p>
             </div>
           ) : (
