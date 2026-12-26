@@ -17,7 +17,6 @@ const cenario = vi.hoisted(() => ({
   linhas: [] as Record<string, unknown>[],
   carregando: false,
   erro: null as string | null,
-  exportar: vi.fn(),
 }));
 
 vi.mock('sonner', () => ({
@@ -28,9 +27,6 @@ vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'emp-001' } }),
 }));
 
-vi.mock('@/services/exportService', () => ({
-  exportPontoCSV: (...args: unknown[]) => cenario.exportar(...args),
-}));
 
 /** O mock de demonstração é usado como FONTE das linhas do cenário. */
 vi.mock('@/mocks/pontoAuditoriaMock', () => ({
@@ -156,17 +152,16 @@ beforeEach(async () => {
   cenario.linhas = (await cenarioPadrao()) as unknown as Record<string, unknown>[];
   cenario.carregando = false;
   cenario.erro = null;
-  cenario.exportar.mockClear();
 });
 
 describe('AuditoriaPonto — cabeçalho e KPIs', () => {
-  it('mostra o título, o subtítulo e as duas ações do cabeçalho', async () => {
+  it('mostra o título, o subtítulo e o período, sem exportação', async () => {
     render(<AuditoriaPonto />);
     expect(await screen.findByText('Central de Auditoria')).toBeInTheDocument();
     expect(
       screen.getByText(/Histórico de operações, rastreabilidade e integridade dos registros\./i)
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Exportar Trilha/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Exportar/i })).not.toBeInTheDocument();
     expect(screen.getByLabelText('Período da trilha de auditoria')).toBeInTheDocument();
   });
 
@@ -354,20 +349,6 @@ describe('AuditoriaPonto — filtros', () => {
 });
 
 describe('AuditoriaPonto — exportação', () => {
-  it('exporta a trilha FILTRADA em CSV', async () => {
-    render(<AuditoriaPonto />);
-    fireEvent.click(screen.getByRole('button', { name: /Exportar Trilha/i }));
-    await waitFor(() => expect(cenario.exportar).toHaveBeenCalledTimes(1));
-    const [linhas, arquivo] = cenario.exportar.mock.calls[0];
-    expect(arquivo).toBe('trilha-auditoria-ponto.csv');
-    expect(linhas).toHaveLength(7);
-    expect(linhas[0]).toMatchObject({
-      responsavel: 'mariana.oliveira@empresa.com.br',
-      operacao: 'INSERT',
-      entidade: 'batidas_ponto',
-      integridade: 'Verificada',
-    });
-  });
 });
 
 describe('AuditoriaPonto — diagramação em duas colunas', () => {

@@ -25,9 +25,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-vi.mock('@/services/exportService', () => ({
-  exportPontoCSV: vi.fn(),
-}));
 
 vi.mock('@/components/ui/spinner', () => ({
   Spinner: ({ size }: { size?: string }) => <div data-testid="spinner" data-size={size} />,
@@ -70,11 +67,6 @@ describe('GlobalAuditLogTab', () => {
     expect(screen.getByText(/Central de Auditoria/)).toBeInTheDocument();
   });
 
-  it('renders Exportar CSV button', () => {
-    vi.mocked(useQuery).mockReturnValue({ data: [], isLoading: false } as never);
-    render(<GlobalAuditLogTab />);
-    expect(screen.getByText('Exportar CSV')).toBeInTheDocument();
-  });
 
   it('renders search input', () => {
     vi.mocked(useQuery).mockReturnValue({ data: [], isLoading: false } as never);

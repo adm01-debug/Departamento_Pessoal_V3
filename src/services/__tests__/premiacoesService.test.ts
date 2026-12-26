@@ -514,7 +514,7 @@ describe('premiacoesService.enviarNotificacaoCritica', () => {
   });
 });
 
-// ─── exportarRelatorio — filtro de período e paginação ───────────────────────
+// ─── buscarPagamentosTodos — paginação ───────────────────────
 
 /** Builder mínimo com `range` que resolve uma página diferente por chamada. */
 function makePagedBuilder(pages: { data: unknown[] }[]) {
@@ -548,7 +548,7 @@ describe('premiacoesService.buscarPagamentosTodos — paginação', () => {
     const { proxy, range } = makePagedBuilder([{ data: pagina1 }, { data: pagina2 }]);
     mockFrom.mockReturnValue(proxy);
 
-    const result = await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID });
+    const result = await premiacoesService.buscarPagamentosTodos(undefined, EMPRESA_ID);
     expect(result).toHaveLength(1001);
     expect(range).toHaveBeenCalledTimes(2);
     expect(range).toHaveBeenNthCalledWith(1, 0, 999);
@@ -560,7 +560,7 @@ describe('premiacoesService.buscarPagamentosTodos — paginação', () => {
     const { proxy, range } = makePagedBuilder([{ data: pagina1 }]);
     mockFrom.mockReturnValue(proxy);
 
-    const result = await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID });
+    const result = await premiacoesService.buscarPagamentosTodos(undefined, EMPRESA_ID);
     expect(result).toHaveLength(2);
     expect(range).toHaveBeenCalledTimes(1);
   });

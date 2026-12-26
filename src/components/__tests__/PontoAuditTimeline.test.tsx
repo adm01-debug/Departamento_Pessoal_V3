@@ -59,9 +59,6 @@ vi.mock('@/integrations/supabase/client.base', () => ({
   },
 }));
 
-vi.mock('@/services/exportService', () => ({
-  exportPontoCSV: vi.fn(),
-}));
 
 import { PontoAuditTimeline } from '../ponto/PontoAuditTimeline';
 
@@ -104,10 +101,6 @@ describe('PontoAuditTimeline', () => {
     expect(screen.queryByText(/Nenhum registro de auditoria encontrado/i)).not.toBeInTheDocument();
   });
 
-  it('renders Exportar CSV button', () => {
-    render(<PontoAuditTimeline />);
-    expect(screen.getByRole('button', { name: /Exportar Trilha/i })).toBeInTheDocument();
-  });
 
   it('renders log acao badge when logs provided', async () => {
     const { useQuery } = await import('@tanstack/react-query');

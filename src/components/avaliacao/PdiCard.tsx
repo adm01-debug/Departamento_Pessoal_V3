@@ -271,40 +271,42 @@ export function PdiCard({
               </Button>
             )}
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Mais ações do PDI"
-                  className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground group-hover:text-foreground"
-                >
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                {/* Exportação em PDF que existia no botão da página antiga
-                        (`gerarPDIPDF`) — mesmos campos, mesma função. */}
-                {onFiltrarColaborador && item.colaboradorId && (
-                  <DropdownMenuItem className="text-xs" onClick={() => onFiltrarColaborador(item)}>
-                    Filtrar por este colaborador
-                  </DropdownMenuItem>
-                )}
-                {onFiltrarCompetencia && item.competencia && (
-                  <DropdownMenuItem className="text-xs" onClick={() => onFiltrarCompetencia(item)}>
-                    Filtrar por esta competência
-                  </DropdownMenuItem>
-                )}
-                {podeExcluir && (
-                  <DropdownMenuItem
-                    className="text-xs text-destructive focus:text-destructive"
-                    onClick={() => onExcluir?.(item)}
+            {((onFiltrarColaborador && item.colaboradorId) ||
+              (onFiltrarCompetencia && item.competencia) ||
+              podeExcluir) && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Mais ações do PDI"
+                    className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground group-hover:text-foreground"
                   >
-                    <Trash2 className="mr-2 h-3.5 w-3.5" /> Excluir PDI
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  {onFiltrarColaborador && item.colaboradorId && (
+                    <DropdownMenuItem className="text-xs" onClick={() => onFiltrarColaborador(item)}>
+                      Filtrar por este colaborador
+                    </DropdownMenuItem>
+                  )}
+                  {onFiltrarCompetencia && item.competencia && (
+                    <DropdownMenuItem className="text-xs" onClick={() => onFiltrarCompetencia(item)}>
+                      Filtrar por esta competência
+                    </DropdownMenuItem>
+                  )}
+                  {podeExcluir && (
+                    <DropdownMenuItem
+                      className="text-xs text-destructive focus:text-destructive"
+                      onClick={() => onExcluir?.(item)}
+                    >
+                      <Trash2 className="mr-2 h-3.5 w-3.5" /> Excluir PDI
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         </div>
       </div>

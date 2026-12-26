@@ -228,26 +228,26 @@ export default function ColaboradorDetalhesPage() {
             >
               <Edit className="h-4 w-4 mr-1.5" /> Editar Perfil
             </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  aria-label="Mais ações do colaborador"
-                  title="Mais ações do colaborador"
-                  className="rounded-xl"
-                >
-                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl">
-                {colaborador.status === 'desligado' && (
+            {colaborador.status === 'desligado' && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-label="Mais ações do colaborador"
+                    title="Mais ações do colaborador"
+                    className="rounded-xl"
+                  >
+                    <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="rounded-xl">
                   <DropdownMenuItem className="gap-2 cursor-pointer" onSelect={() => setRecontratarAberto(true)}>
                     <UserPlus className="h-4 w-4" /> Recontratar Colaborador
                   </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         }
       >

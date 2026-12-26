@@ -146,7 +146,6 @@ function renderTab(over: Partial<ComponentProps<typeof AuditoriaTab>> = {}) {
       auditoria={AUDITORIA}
       pagamentos={[PAGAMENTO]}
       campanhas={[CAMPANHA]}
-      onExportar={vi.fn()}
       {...over}
     />
   );
@@ -171,8 +170,6 @@ describe('Auditoria — entrada padrão do sistema', () => {
       entradaDe(screen.getByRole('button', { name: /Todas\s*\d+/ })),
       entradaDe(screen.getByLabelText('Ordenar por')),
       screen.getByRole('button', { name: /Limpar filtros/ }),
-      screen.getByRole('button', { name: 'Pagamentos CSV' }),
-      screen.getByRole('button', { name: 'Pagamentos PDF' }),
     ].map((el) => el as HTMLElement);
 
     unidades.forEach((el, i) => {

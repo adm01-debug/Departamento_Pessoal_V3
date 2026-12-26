@@ -75,7 +75,6 @@ vi.mock('@/services/auditoriaService', () => ({
   auditoriaService: { listarTrilha: vi.fn(async () => MOCK_LOGS) },
 }));
 
-vi.mock('@/services/exportService', () => ({ exportPontoCSV: vi.fn() }));
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 

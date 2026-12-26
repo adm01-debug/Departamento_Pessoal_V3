@@ -53,7 +53,6 @@ function renderTab(over: Partial<ComponentProps<typeof AuditoriaTab>> = {}) {
       auditoria={AUDITORIA}
       pagamentos={[PAGAMENTO]}
       campanhas={[CAMPANHA]}
-      onExportar={vi.fn()}
       {...over}
     />
   );
@@ -94,10 +93,9 @@ describe('AuditoriaTab — timeline funcional', () => {
     expect(screen.getByText('Ajuste os filtros ou selecione outro período.')).toBeInTheDocument();
   });
 
-  it('filtra pela categoria e exporta pelos botões existentes', async () => {
+  it('filtra pela categoria e não oferece exportação', async () => {
     const usuario = userEvent.setup();
-    const onExportar = vi.fn();
-    renderTab({ onExportar });
+    renderTab();
     const campanhas = screen.getByRole('button', { name: /Campanhas\s*1/ });
     expect(campanhas).toHaveAttribute('aria-pressed', 'false');
     expect(campanhas).toHaveAttribute('data-active', 'false');
@@ -108,17 +106,7 @@ describe('AuditoriaTab — timeline funcional', () => {
     expect(screen.getAllByText('Campanha criada').length).toBeGreaterThan(0);
     expect(screen.queryByText('Divergência identificada na conciliação')).toBeNull();
 
-    const csv = screen.getByRole('button', { name: 'Pagamentos CSV' });
-    const pdf = screen.getByRole('button', { name: 'Pagamentos PDF' });
-    expect(csv).toHaveClass('text-success', 'h-10', 'px-4', 'text-[13px]', 'font-semibold');
-    expect(pdf).toHaveClass('text-destructive', 'h-10', 'px-4', 'text-[13px]', 'font-semibold');
-    expect(csv.parentElement).toHaveClass('gap-3');
-    expect(pdf.parentElement).toBe(csv.parentElement);
-
-    await usuario.click(csv);
-    expect(onExportar).toHaveBeenCalledWith('csv');
-    await usuario.click(pdf);
-    expect(onExportar).toHaveBeenCalledWith('pdf');
+    expect(screen.queryByRole('button', { name: /Pagamentos (CSV|PDF)/ })).toBeNull();
   });
 
   it('aplica o ponto semântico e o contador de cada categoria suportada', () => {
@@ -160,7 +148,6 @@ describe('AuditoriaTab — timeline funcional', () => {
         auditoria={eventosCategorias}
         pagamentos={[PAGAMENTO, pagamentoOk]}
         campanhas={[CAMPANHA]}
-        onExportar={vi.fn()}
       />
     );
     const categorias = [
@@ -229,7 +216,6 @@ describe('AuditoriaTab — timeline funcional', () => {
         campanhas={[]}
         erro
         onTentarNovamente={onTentarNovamente}
-        onExportar={vi.fn()}
       />
     );
     expect(screen.getByText('Não foi possível carregar a trilha de auditoria')).toBeInTheDocument();
