@@ -4,20 +4,6 @@ import { motion } from 'framer-motion';
 
 type StatusVariant = 'success' | 'warning' | 'error' | 'info' | 'default';
 
-type StatusType =
-  | 'ativo'
-  | 'inativo'
-  | 'ferias'
-  | 'afastado'
-  | 'desligado'
-  | 'demitido'
-  | 'pendente'
-  | 'aprovado'
-  | 'rejeitado'
-  | 'processando';
-
-type TomStatus = { label?: string; dot: string; bg: string; text: string };
-
 const TONS: Record<StatusVariant, { dot: string; bg: string; text: string }> = {
   success: { dot: 'bg-success', bg: 'bg-success/10', text: 'text-success' },
   info: { dot: 'bg-info', bg: 'bg-info/10', text: 'text-info' },
@@ -26,142 +12,118 @@ const TONS: Record<StatusVariant, { dot: string; bg: string; text: string }> = {
   default: { dot: 'bg-muted-foreground', bg: 'bg-muted/50', text: 'text-muted-foreground' },
 };
 
-/** Situação → cor e rótulo em português. O mapa é UMA fonte para as telas (E142). */
-const SITUACOES: Record<string, StatusVariant> = {};
+/** Situação → tom e rótulo em português. O mapa é UMA fonte para as telas (E142). */
+const SITUACOES: Record<string, StatusVariant> = {
+  // verde
+  ativo: 'success',
+  ativa: 'success',
+  aprovado: 'success',
+  aprovada: 'success',
+  vigente: 'success',
+  concluido: 'success',
+  concluida: 'success',
+  pago: 'success',
+  paga: 'success',
+  quitado: 'success',
+  reembolsada: 'success',
+  resolvido: 'success',
+  realizado: 'success',
+  efetivado: 'success',
+  assinado: 'success',
+  assinada: 'success',
+  publicado: 'success',
+  conciliado: 'success',
+  contabilizado: 'success',
+  transmitido: 'success',
+  transmitida: 'success',
+  entregue: 'success',
+  sucesso: 'success',
+  processado: 'success',
+  processada: 'success',
+  processado_com_sucesso: 'success',
+  confirmada: 'success',
+  validado: 'success',
+  validada: 'success',
+  gozado: 'success',
+  fechada: 'success',
+  // azul
+  enviado: 'info',
+  enviada: 'info',
+  gerado: 'info',
+  gerada: 'info',
+  calculado: 'info',
+  calculada: 'info',
+  planejado: 'info',
+  planejada: 'info',
+  em_andamento: 'info',
+  em_curso: 'info',
+  em_aquisicao: 'info',
+  em_processamento: 'info',
+  revisando: 'info',
+  agendado: 'info',
+  confirmado: 'info',
+  respondido: 'info',
+  programada: 'info',
+  em_gozo: 'info',
+  aprovado_gestor: 'info',
+  aprovado_rh: 'info',
+  aprovado_financeiro: 'info',
+  integrado_folha: 'info',
+  simulado: 'info',
+  processando: 'info',
+  ferias: 'info',
+  // amarelo
+  em_analise: 'warning',
+  aberto: 'warning',
+  solicitada: 'warning',
+  suspenso: 'warning',
+  manutencao: 'warning',
+  vencendo: 'warning',
+  aguardando_inicio: 'warning',
+  pendente: 'warning',
+  afastado: 'warning',
+  conferida: 'warning',
+  rascunho: 'warning',
+  // vermelho
+  rejeitada: 'error',
+  rejeitado: 'error',
+  recusado: 'error',
+  recusada: 'error',
+  erro: 'error',
+  falhou: 'error',
+  vencido: 'error',
+  vencida: 'error',
+  estornado: 'error',
+  faltou: 'error',
+  desligado: 'error',
+  demitido: 'error',
+  // neutro
+  cancelado: 'default',
+  cancelada: 'default',
+  arquivado: 'default',
+  encerrado: 'default',
+  encerrada: 'default',
+  finalizado: 'default',
+  utilizado: 'default',
+  pausado: 'default',
+  inativo: 'default',
+  inativa: 'default',
+  desativado: 'default',
+  expirado: 'default',
+};
 
-function registrar(tom: StatusVariant, chaves: string[], rotulos: Record<string, string> = {}) {
-  for (const chave of chaves) {
-    SITUACOES[chave] = tom;
-    if (rotulos[chave]) ROTULOS_CURTOS[chave] = rotulos[chave];
-  }
-}
-
-const ROTULOS_CURTOS: Record<string, string> = {};
-
-registrar(
-  'success',
-  [
-    'ativa',
-    'aprovada',
-    'vigente',
-    'concluido',
-    'concluida',
-    'pago',
-    'quitado',
-    'reembolsada',
-    'resolvido',
-    'realizado',
-    'efetivado',
-    'assinado',
-    'assinada',
-    'publicado',
-    'conciliado',
-    'contabilizado',
-    'transmitido',
-    'transmitida',
-    'entregue',
-    'sucesso',
-    'processado',
-    'processada',
-    'processado_com_sucesso',
-    'confirmada',
-    'validado',
-    'validada',
-    'gozado',
-    'ativo',
-    'aprovado',
-    'fechada',
-    'paga',
-  ],
-  { processado_com_sucesso: 'Processado' }
-);
-
-registrar(
-  'info',
-  [
-    'enviado',
-    'enviada',
-    'gerado',
-    'gerada',
-    'calculado',
-    'planejado',
-    'planejada',
-    'em_andamento',
-    'em_curso',
-    'em_aquisicao',
-    'em_processamento',
-    'revisando',
-    'agendado',
-    'confirmado',
-    'respondido',
-    'programada',
-    'em_gozo',
-    'aprovado_gestor',
-    'aprovado_rh',
-    'aprovado_financeiro',
-    'integrado_folha',
-    'simulado',
-    'processando',
-    'calculada',
-    'ferias',
-  ],
-  {
-    em_aquisicao: 'Em aquisição',
-    aprovado_gestor: 'Aprovado pelo gestor',
-    aprovado_rh: 'Aprovado pelo RH',
-    aprovado_financeiro: 'Aprovado pelo financeiro',
-    integrado_folha: 'Na folha',
-    simulado: 'Simulado (teste)',
-  }
-);
-
-registrar(
-  'warning',
-  [
-    'em_analise',
-    'aberto',
-    'solicitada',
-    'suspenso',
-    'manutencao',
-    'vencendo',
-    'aguardando_inicio',
-    'pendente',
-    'afastado',
-    'conferida',
-    'rascunho',
-  ],
-  { em_analise: 'Em análise', aguardando_inicio: 'Aguardando início' }
-);
-
-registrar('error', [
-  'rejeitada',
-  'recusado',
-  'recusada',
-  'erro',
-  'falhou',
-  'vencido',
-  'vencida',
-  'estornado',
-  'faltou',
-  'rejeitado',
-  'desligado',
-  'demitido',
-]);
-
-registrar('default', [
-  'cancelado',
-  'cancelada',
-  'arquivado',
-  'encerrado',
-  'encerrada',
-  'finalizado',
-  'utilizado',
-  'pausado',
-  'inativa',
-  'desativado',
-  'expirado',
-  'inativo',
-]);
+const ROTULOS_CURTOS: Record<string, string> = {
+  ferias: 'Férias',
+  em_aquisicao: 'Em aquisição',
+  em_analise: 'Em análise',
+  aguardando_inicio: 'Aguardando início',
+  processado_com_sucesso: 'Processado',
+  aprovado_gestor: 'Aprovado pelo gestor',
+  aprovado_rh: 'Aprovado pelo RH',
+  aprovado_financeiro: 'Aprovado pelo financeiro',
+  integrado_folha: 'Na folha',
+  simulado: 'Simulado (teste)',
+};
 
 /** Situação fora do mapa: sem underline e com a inicial maiúscula. */
 function rotuloDesconhecido(status: string) {
@@ -169,7 +131,7 @@ function rotuloDesconhecido(status: string) {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
-export interface StatusBadgeProps {
+interface StatusBadgeProps {
   status: string;
   /** Cor forçada pela tela quando a situação não tem tom próprio (E142). */
   variant?: StatusVariant;
