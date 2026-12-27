@@ -4,10 +4,10 @@ import { empresaService } from '../empresaService';
 
 // ─── shared mock setup ────────────────────────────────────────────────────────
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRpc } = vi.hoisted(() => ({ mockFrom: vi.fn(), mockRpc: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)) },
+  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)), rpc: mockRpc },
 }));
 
 // Helper: build select → or → order → range chain for listar
@@ -108,5 +108,21 @@ describe('empresaService.list', () => {
     const result = await empresaService.list();
     expect(result.data).toEqual(records);
     expect(result.total).toBe(1);
+  });
+});
+
+describe('empresaService.reativar', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('reativa pelo banco, que devolve os acessos arquivados; nunca muda a tabela direto', async () => {
+    mockRpc.mockResolvedValue({ data: { ok: true, vinculos_devolvidos: 3 }, error: null });
+    await expect(empresaService.reativar('e1')).resolves.toEqual({ ok: true, vinculos_devolvidos: 3 });
+    expect(mockRpc).toHaveBeenCalledWith('qa154_reativar_empresa', { p_empresa_id: 'e1' });
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
+
+  it('repassa a recusa do banco', async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'apenas administradores podem reativar empresas' } });
+    await expect(empresaService.reativar('e1')).rejects.toMatchObject({ message: /administradores/ });
   });
 });

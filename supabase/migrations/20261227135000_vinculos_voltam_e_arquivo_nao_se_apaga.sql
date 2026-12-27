@@ -1,0 +1,118 @@
+-- Completa a 20261227130000 (aplicar as duas juntas):
+--   1. o arquivo de vinculos nao se altera nem se apaga, nem pela chave de servico;
+--   2. reativar a empresa devolve os vinculos que o encerramento arquivou;
+--   3. responsavel, gestor e departamento pai sao sempre da mesma empresa do departamento.
+-- Nenhuma linha e apagada. Pode rodar mais de uma vez.
+
+-- 1. ARQUIVO -------------------------------------------------------------------
+ALTER TABLE public.user_empresas_arquivo
+  ADD COLUMN IF NOT EXISTS devolvido_em timestamptz,
+  ADD COLUMN IF NOT EXISTS devolvido_por uuid;
+REVOKE ALL ON TABLE public.user_empresas_arquivo FROM service_role;
+GRANT SELECT, INSERT ON TABLE public.user_empresas_arquivo TO service_role;
+
+CREATE OR REPLACE FUNCTION public.fn_user_empresas_arquivo_protege()
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  -- So a marca de devolucao pode ser preenchida, uma vez.
+  IF TG_OP <> 'UPDATE'
+     OR OLD.devolvido_em IS NOT NULL OR NEW.devolvido_em IS NULL
+     OR to_jsonb(NEW) - '{devolvido_em,devolvido_por}'::text[]
+        IS DISTINCT FROM to_jsonb(OLD) - '{devolvido_em,devolvido_por}'::text[] THEN
+    RAISE EXCEPTION 'o arquivo de vinculos nao se altera nem se apaga' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_user_empresas_arquivo_protege() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilhos criados nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_user_empresas_arquivo_protege ON public.user_empresas_arquivo;
+CREATE TRIGGER trg_user_empresas_arquivo_protege
+  BEFORE UPDATE OR DELETE ON public.user_empresas_arquivo
+  FOR EACH ROW EXECUTE FUNCTION public.fn_user_empresas_arquivo_protege();
+-- audit-migration-style: allow-silent-drop recriado logo abaixo nesta migration
+DROP TRIGGER IF EXISTS trg_user_empresas_arquivo_protege_truncate ON public.user_empresas_arquivo;
+CREATE TRIGGER trg_user_empresas_arquivo_protege_truncate
+  BEFORE TRUNCATE ON public.user_empresas_arquivo
+  FOR EACH STATEMENT EXECUTE FUNCTION public.fn_user_empresas_arquivo_protege();
+
+-- 2. REATIVAR ------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.qa154_reativar_empresa(p_empresa_id uuid)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_encerrada timestamptz;
+  v_devolvidos integer;
+BEGIN
+  IF NOT coalesce(public.is_admin(v_uid), false) THEN
+    RAISE EXCEPTION 'QA-154: apenas administradores podem reativar empresas' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT encerrada_em INTO v_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002';
+  END IF;
+  IF v_encerrada IS NULL THEN
+    RAISE EXCEPTION 'QA-154: empresa % nao esta encerrada', p_empresa_id USING ERRCODE = 'P0001';
+  END IF;
+
+  UPDATE public.empresas
+     SET ativa = true, encerrada_em = NULL, encerrada_motivo = NULL, encerrada_por = NULL, updated_at = now()
+   WHERE id = p_empresa_id;
+
+  -- Volta o vinculo com o mesmo id e a mesma data, so de conta que ainda existe. A empresa so volta a
+  -- ser a principal de quem ficou sem nenhuma: cada pessoa tem no maximo uma.
+  WITH pendentes AS (
+    SELECT a.* FROM public.user_empresas_arquivo a
+      JOIN auth.users u ON u.id = a.user_id
+     WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = v_encerrada AND a.devolvido_em IS NULL
+  ), voltaram AS (
+    INSERT INTO public.user_empresas (id, user_id, empresa_id, is_default, created_at)
+    SELECT p.vinculo_id, p.user_id, p.empresa_id,
+           coalesce(p.is_default, false) AND NOT EXISTS (
+             SELECT 1 FROM public.user_empresas e WHERE e.user_id = p.user_id AND e.is_default),
+           p.vinculo_criado_em
+      FROM pendentes p
+    ON CONFLICT DO NOTHING
+    RETURNING id
+  )
+  UPDATE public.user_empresas_arquivo a
+     SET devolvido_em = now(), devolvido_por = v_uid
+    FROM voltaram v
+   WHERE a.vinculo_id = v.id AND a.empresa_id = p_empresa_id AND a.arquivado_em = v_encerrada;
+  GET DIAGNOSTICS v_devolvidos = ROW_COUNT;
+
+  INSERT INTO public.audit_log (tabela, registro_id, acao, user_id, empresa_id, dados_novos)
+  VALUES ('empresas', p_empresa_id, 'STATUS_CHANGE', v_uid, p_empresa_id, jsonb_build_object(
+    'evento', 'EMPRESA_REATIVADA', 'encerrada_em', v_encerrada, 'vinculos_devolvidos', v_devolvidos));
+
+  RETURN jsonb_build_object('ok', true, 'vinculos_devolvidos', v_devolvidos);
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.qa154_reativar_empresa(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.qa154_reativar_empresa(uuid) TO authenticated;
+COMMENT ON FUNCTION public.qa154_reativar_empresa(uuid) IS
+  'Desfaz o encerramento da empresa e devolve os vinculos de acesso que ele arquivou. So administrador.';
+
+-- 3. DEPARTAMENTO DA MESMA EMPRESA ---------------------------------------------
+CREATE OR REPLACE FUNCTION public.fn_departamento_mesma_empresa()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  IF EXISTS (SELECT 1 FROM unnest(ARRAY[NEW.responsavel_id, NEW.gestor_id]) AS x(id)
+              WHERE x.id IS NOT NULL AND NOT EXISTS (
+                SELECT 1 FROM public.colaboradores c WHERE c.id = x.id AND c.empresa_id = NEW.empresa_id)) THEN
+    RAISE EXCEPTION 'responsavel ou gestor nao e desta empresa' USING ERRCODE = '23514';
+  END IF;
+  IF NEW.departamento_pai_id IS NOT NULL AND NOT EXISTS (
+       SELECT 1 FROM public.departamentos d WHERE d.id = NEW.departamento_pai_id AND d.empresa_id = NEW.empresa_id) THEN
+    RAISE EXCEPTION 'departamento pai nao e desta empresa' USING ERRCODE = '23514';
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_departamento_mesma_empresa() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_departamento_mesma_empresa ON public.departamentos;
+CREATE TRIGGER trg_departamento_mesma_empresa
+  BEFORE INSERT OR UPDATE OF responsavel_id, gestor_id, departamento_pai_id, empresa_id ON public.departamentos
+  FOR EACH ROW EXECUTE FUNCTION public.fn_departamento_mesma_empresa();
