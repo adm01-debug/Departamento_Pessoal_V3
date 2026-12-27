@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 import { cn } from '@/lib/utils';
+import { useDevolverFoco } from '@/hooks/useDevolverFoco';
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
