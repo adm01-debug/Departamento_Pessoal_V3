@@ -270,9 +270,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (code === 'ACCOUNT_LOCKED' || res.status === 429) {
           const msg = message ?? 'Conta temporariamente bloqueada por excesso de tentativas.';
           loggerService.warn('Login blocked - account locked or rate limited', { code });
-          throw new Error(msg);
+          throw Object.assign(new Error(msg), { code });
         }
-        throw new Error(message ?? 'Credenciais inválidas.');
+        throw Object.assign(new Error(message ?? 'Credenciais inválidas.'), { code });
       }
 
       // Hydrate the Supabase client session from the token returned by the edge function.
