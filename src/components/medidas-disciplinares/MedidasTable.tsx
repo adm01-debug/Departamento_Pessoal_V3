@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { motion } from 'framer-motion';
 import {
@@ -72,6 +72,8 @@ interface MedidasTableProps {
   onEditar?: (m: MedidaDisciplinarComColaborador) => void;
   /** Abre o bloco de integrações (folha/ponto e eSocial) da medida. */
   onAbrirIntegracoes?: (m: MedidaDisciplinarComColaborador) => void;
+  /** Abre a janela de registro quando a lista está vazia (E121). */
+  onCriar?: () => void;
   gerandoPDFId?: string | null;
 }
 
@@ -85,6 +87,7 @@ export function MedidasTable({
   onGerarLinkCiencia,
   onEditar,
   onAbrirIntegracoes,
+  onCriar,
   gerandoPDFId,
 }: MedidasTableProps) {
   const formatDate = (d: string) => {
@@ -377,15 +380,16 @@ export function MedidasTable({
                   </motion.tr>
                 ))}
                 {data.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={9} className="text-center py-12">
-                      <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                        <AlertTriangle className="h-8 w-8 opacity-30" />
-                        <p className="font-body text-sm">Nenhuma medida disciplinar encontrada</p>
-                        <p className="text-xs">Utilize os filtros ou registre uma nova medida</p>
-                      </div>
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty
+                    colSpan={9}
+                    titulo="Nenhuma medida disciplinar encontrada"
+                    descricao={
+                      onCriar
+                        ? 'Utilize os filtros ou registre uma nova medida'
+                        : 'As medidas disciplinares registradas aparecem aqui.'
+                    }
+                    acao={onCriar ? { label: 'Nova medida', onClick: onCriar, icon: null } : undefined}
+                  />
                 )}
               </TableBody>
             </Table>

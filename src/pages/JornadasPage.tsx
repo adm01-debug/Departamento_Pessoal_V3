@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useJornadas } from '@/hooks/useJornadas';
 import { useJornadaHorarios, useSalvarGradeHorarios } from '@/hooks/useNovasTabelas';
 import type { TablesInsert } from '@/integrations/supabase/types';
@@ -334,13 +334,7 @@ export default function JornadasPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {jornadas.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground">
-                      Nenhuma jornada cadastrada
-                    </TableCell>
-                  </TableRow>
-                )}
+                {jornadas.length === 0 && <TableEmpty colSpan={6} titulo="Nenhuma jornada cadastrada" />}
               </TableBody>
             </Table>
           </CardContent>

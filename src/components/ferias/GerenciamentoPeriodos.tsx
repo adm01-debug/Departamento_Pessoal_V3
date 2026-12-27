@@ -2,8 +2,19 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { feriasService, colaboradorService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Calendar, AlertTriangle, CheckCircle2, Clock, Plus, Trash2, Edit2, Loader2, Search } from 'lucide-react';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Calendar,
+  CalendarOff,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Plus,
+  Trash2,
+  Edit2,
+  Loader2,
+  Search,
+} from 'lucide-react';
 import { format, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
@@ -241,11 +252,12 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                   </TableCell>
                 </TableRow>
               ) : !periodos?.length ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground font-body">
-                    Nenhum período aquisitivo encontrado.
-                  </TableCell>
-                </TableRow>
+                <TableEmpty
+                  colSpan={6}
+                  icon={CalendarOff}
+                  titulo="Nenhum período aquisitivo encontrado"
+                  descricao="Os períodos aparecem aqui assim que o colaborador é admitido."
+                />
               ) : (
                 periodos.map((p) => (
                   <TableRow key={p.id} className="hover:bg-muted/20 border-border transition-colors group">

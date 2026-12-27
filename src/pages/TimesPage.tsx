@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -241,13 +241,7 @@ export default function TimesPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {times.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground">
-                      Nenhum time cadastrado
-                    </TableCell>
-                  </TableRow>
-                )}
+                {times.length === 0 && <TableEmpty colSpan={4} titulo="Nenhum time cadastrado" />}
               </TableBody>
             </Table>
           </CardContent>

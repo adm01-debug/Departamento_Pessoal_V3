@@ -15,7 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { workflowService } from '@/services/workflowService';
@@ -457,11 +457,11 @@ export default function WorkflowsPage() {
                   </TableHeader>
                   <TableBody>
                     {execucoes.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
-                          Nenhuma execução registrada
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty
+                        colSpan={6}
+                        titulo="Nenhuma execução registrada"
+                        descricao="As execuções aparecem aqui quando um workflow rodar."
+                      />
                     ) : (
                       execucoes.map((e) => {
                         const config = statusConfig[e.status] || statusConfig.pendente;

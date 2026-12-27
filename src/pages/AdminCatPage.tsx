@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -16,7 +17,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { AlertTriangle, FileText, Plus, Send, ShieldAlert, Clock, Skull, Pencil } from 'lucide-react';
+import { AlertTriangle, Clock, FileText, FileWarning, Pencil, Plus, Send, ShieldAlert, Skull } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { validateTablePayload } from '@/schemas/validate';
 import { catParaForm, opcaoValida, podeEditarCat, prazoLimiteCat, vazioParaNull } from './adminCatEdicao';
 import { PageLayout } from '@/components/layout';
@@ -424,7 +426,11 @@ export default function AdminCatPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-muted-foreground">Carregando…</p>
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
           ) : catsQuery.isError ? (
             <EstadoErroConsulta
               variante="compacto"
@@ -432,7 +438,7 @@ export default function AdminCatPage() {
               onTentarNovamente={() => void catsQuery.refetch()}
             />
           ) : cats.length === 0 ? (
-            <p className="text-muted-foreground text-sm">Nenhuma CAT registrada.</p>
+            <EmptyState className="py-12" icon={FileWarning} title="Nenhuma CAT registrada" />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth, useEmpresas } from '@/hooks';
@@ -255,13 +255,7 @@ export default function CanalEticaPage() {
                       )}
                     </TableRow>
                   ))}
-                  {!data?.length && (
-                    <TableRow>
-                      <TableCell colSpan={podeTratar ? 7 : 6} className="text-center text-muted-foreground py-8">
-                        Nenhuma denúncia registrada
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {!data?.length && <TableEmpty colSpan={podeTratar ? 7 : 6} titulo="Nenhuma denúncia registrada" />}
                 </TableBody>
               </Table>
             )}

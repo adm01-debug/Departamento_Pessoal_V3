@@ -38,11 +38,16 @@ export function NewLoanDialog({
   colaboradores,
   emprestimos = [],
   onSave,
+  abertoExterno,
+  onAbrirExternoConsumido,
 }: {
   colaboradores: ColaboradorResumoBasico[];
   /** Empréstimos já carregados da empresa: as parcelas ativas consomem a mesma margem. */
   emprestimos?: Array<Omit<ParcelaAtivaEmprestimo, 'id'> & { id?: string }>;
   onSave: (v: NovoEmprestimoInput) => void;
+  /** Abertura pedida por fora (E121: botão do estado vazio da tabela). */
+  abertoExterno?: boolean;
+  onAbrirExternoConsumido?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
@@ -73,7 +78,13 @@ export function NewLoanDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open || Boolean(abertoExterno)}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (!o) onAbrirExternoConsumido?.();
+      }}
+    >
       <DialogTrigger asChild>
         <Button className="gap-2 rounded-xl">
           <Plus className="h-4 w-4" /> Novo Empréstimo
