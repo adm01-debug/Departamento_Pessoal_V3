@@ -8,7 +8,8 @@
 // em `NewLoanDialog.tsx` + trigger `trg_consignado_valida_margem`.
 // `calcularPLR` FICA: não há par vivo (nenhuma tela, folha ou edge calcula PLR).
 import { parcelaSeguroDesemprego } from '../../supabase/functions/_shared/seguroDesemprego';
-import { salarioMinimo, tabelaPlr, type Referencia } from './tabelas';
+import { impostoPlr } from '../../supabase/functions/_shared/irrf';
+import { salarioMinimo, type Referencia } from './tabelas';
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
 import { calcularRescisaoCore } from '@/utils/rescisaoCalc';
 import { roundCents, truncCents } from '@/lib/money';
@@ -127,12 +128,6 @@ export function calcularProRata(salarioBase: number, diasTrabalhados: number): n
 
 /** `competencia` = mês do pagamento; `valor` = tudo que a pessoa recebeu de PLR no ano. */
 export function calcularPLR(valor: number, competencia: Referencia) {
-  let irrf = 0;
-  for (const faixa of tabelaPlr(competencia)) {
-    if (valor <= faixa.limite) {
-      irrf = Math.max(0, Math.trunc((valor * faixa.aliquota - faixa.deducao) * 100) / 100);
-      break;
-    }
-  }
+  const irrf = impostoPlr(valor, competencia);
   return { bruto: round2(valor), irrf, liquido: round2(valor - irrf) };
 }

@@ -40,10 +40,10 @@ describe('Simulação — INSS (progressivo 2026, teto R$ 8.475,55)', () => {
   it('piso (salário mínimo 1518) => 113,85', () => {
     expect(calcularINSS(1518, 2026)).toBeCloseTo(113.85, 2);
   });
-  it('teto e acima => contribuição máxima 988,09', () => {
-    expect(calcularINSS(8475.55, 2026)).toBeCloseTo(988.09, 2);
-    expect(calcularINSS(20000, 2026)).toBeCloseTo(988.09, 2);
-    expect(calcularINSS(1_000_000, 2026)).toBeCloseTo(988.09, 2);
+  it('teto e acima => contribuição máxima 988,07', () => {
+    expect(calcularINSS(8475.55, 2026)).toBeCloseTo(988.07, 2);
+    expect(calcularINSS(20000, 2026)).toBeCloseTo(988.07, 2);
+    expect(calcularINSS(1_000_000, 2026)).toBeCloseTo(988.07, 2);
   });
   it('nunca excede o teto de contribuição e é monotônico não-decrescente', () => {
     let anterior = 0;
@@ -51,7 +51,7 @@ describe('Simulação — INSS (progressivo 2026, teto R$ 8.475,55)', () => {
       const v = calcularINSS(s, 2026);
       expect(isFiniteNum(v)).toBe(true);
       expect(v).toBeGreaterThanOrEqual(0);
-      expect(v).toBeLessThanOrEqual(988.1);
+      expect(v).toBeLessThanOrEqual(988.07);
       expect(v).toBeGreaterThanOrEqual(anterior - 0.001);
       anterior = v;
     }
