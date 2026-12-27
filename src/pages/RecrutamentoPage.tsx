@@ -24,6 +24,7 @@ import {
   LayoutGrid,
   ListChecks,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import {
   AnimatedDossieTabsList as AnimatedTabsList,
   AnimatedDossieTabsTrigger as AnimatedTabsTrigger,
@@ -876,6 +877,13 @@ export default function RecrutamentoPage() {
                                 </td>
                               </tr>
                             ))}
+                            {candidatos.length === 0 && (
+                              <tr>
+                                <td colSpan={5} className="p-0">
+                                  <EmptyState className="py-12" titulo="Nenhum candidato neste processo" />
+                                </td>
+                              </tr>
+                            )}
                           </tbody>
                         </table>
                       </div>

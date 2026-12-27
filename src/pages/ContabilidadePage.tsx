@@ -353,6 +353,13 @@ export default function ContabilidadePage() {
                           <TableCell className="font-body text-xs">{rotulo(p.natureza)}</TableCell>
                         </TableRow>
                       ))}
+                      {planoContas.length === 0 && (
+                        <TableEmpty
+                          colSpan={4}
+                          titulo="Nenhuma conta cadastrada"
+                          descricao="Peça o plano de contas à contabilidade."
+                        />
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>
