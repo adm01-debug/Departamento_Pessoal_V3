@@ -417,6 +417,7 @@ export default function DespesasPage() {
                               size="icon"
                               variant="ghost"
                               className="h-8 w-8"
+                              title="Ver comprovante"
                               onClick={() => d.comprovante_url && abrirComprovante(d.comprovante_url)}
                             >
                               <Eye className="h-4 w-4" />

@@ -411,7 +411,7 @@ function TabelaDesligamentos({
                   className="hidden max-w-[200px] truncate py-2.5 text-xs text-muted-foreground 2xl:table-cell"
                   title={d.motivo || undefined}
                 >
-                  {d.motivo || '?'}
+                  {d.motivo || '—'}
                 </TableCell>
                 <TableCell className="py-2.5 text-right" onClick={(e) => e.stopPropagation()}>
                   <AcoesDropdown d={d} {...acoes} />
