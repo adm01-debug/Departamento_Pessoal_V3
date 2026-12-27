@@ -1,5 +1,5 @@
 -- =============================================================================
--- Sidecar de verificacao da 20261227170000_funcoes_que_falhavam_ao_ler.sql
+-- Sidecar de verificacao da 20261228120000_funcoes_que_falhavam_ao_ler.sql
 -- Contrato do pipeline: toda linha nao-vazia e 'ok' ou 'FALHOU: <motivo>'.
 -- =============================================================================
 SELECT CASE WHEN count(*) = 2 THEN 'ok' ELSE 'FALHOU: regimento sem conferir o papel na empresa' END

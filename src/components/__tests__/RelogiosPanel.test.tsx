@@ -16,6 +16,7 @@ const { mockUseAuth, svc } = vi.hoisted(() => ({
     listarLotes: vi.fn(),
     gerarToken: vi.fn(),
     revogar: vi.fn(),
+    definirNumero: vi.fn(),
   },
 }));
 
@@ -37,6 +38,8 @@ const coletor = (over: Record<string, unknown> = {}) => ({
   ultimo_contato_em: new Date().toISOString(),
   ultima_marcacao_em: null,
   versao_coletor: '1.0.0',
+  numero_rep: null,
+  tipo_rep: 1,
   created_at: '2026-11-21T00:00:00Z',
   updated_at: '2026-11-21T00:00:00Z',
   ...over,
@@ -176,5 +179,20 @@ describe('RelogiosPanel', () => {
     await screen.findByText('Matriz');
     await userEvent.click(screen.getByRole('tab', { name: 'Envios' }));
     expect(await screen.findByTestId('relogio-envios-vazio')).toBeInTheDocument();
+  });
+});
+
+describe('número de fabricação do relógio', () => {
+  it('pede os 17 dígitos e salva sem pontuação', async () => {
+    svc.definirNumero.mockResolvedValue(undefined);
+    renderPainel();
+    await userEvent.click(await screen.findByRole('button', { name: 'Informar' }));
+    const campo = screen.getByLabelText('Número');
+    await userEvent.type(campo, '0001234567890123');
+    expect(screen.getByRole('button', { name: 'Salvar' })).toBeDisabled();
+    await userEvent.clear(campo);
+    await userEvent.type(campo, '00012.34567.890123-4');
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(svc.definirNumero).toHaveBeenCalledWith('d1', '00012345678901234'));
   });
 });

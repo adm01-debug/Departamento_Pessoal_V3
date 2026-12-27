@@ -358,8 +358,13 @@ Deno.test("listas: sanidade e disjunção", () => {
   // por dentro). Chamada so pela tela /empresas. Subir este numero exige
   // justificar a RPC nova. 143 -> 148: comissao por cargo e pessoa
   // (20261225110000: listar por colaborador e regras, salvar, encerrar e
-  // arquivar; todas checam comissao_pode_ajustar() por dentro).
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 149, "rpc allowlist com tamanho esperado");
+  // arquivar; todas checam comissao_pode_ajustar() por dentro). 148 -> 149: reativar empresa
+  // (20261227135000), so administrador. 149 -> 151: colaborador_conferencia_resolver (20261227090000), so RH,
+  // e comissao_pode_ver (20261227140000), que so responde sim ou nao. 151 -> 152:
+  // corrigir_batida_ponto (20261227160000), RH e gestor, sempre com motivo. As quatro conferem por dentro. 152 -> 154:
+  // definir_substitutos_do_cargo (20261228100000), RH e administrador, com as politicas da tabela, e
+  // definir_numero_relogio (20261228110000), RH e administrador, que confere por dentro.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 154, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

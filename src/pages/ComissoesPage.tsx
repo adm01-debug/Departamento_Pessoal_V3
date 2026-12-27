@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Percent } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAuth } from '@/contexts';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Spinner } from '@/components/ui/spinner';
@@ -10,18 +11,24 @@ import { SyncErrorState } from '@/components/ui/sync-error-state';
 import { AcessoRestrito, MfaGate } from '@/components/MfaGate';
 import { ComissaoConfigTab } from '@/components/settings/ComissaoConfigTab';
 import { ComissaoRegrasCard } from '@/components/comissoes/ComissaoRegrasCard';
+import { ComissaoDestinosCard } from '@/components/comissoes/ComissaoDestinosCard';
 import { ComissaoPorColaboradorCard } from '@/components/comissoes/ComissaoPorColaboradorCard';
 
 function ComissoesConteudo() {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
-  // Quem decide é o banco (admin, RH da empresa ou autorizado). Mesma chave do ComissaoConfigTab.
+  const { isAdmin, hasRole } = useAuth();
+  // Quem decide é o banco: admin, autorizado e RH veem; o RH não ajusta.
   const acesso = useQuery({
-    queryKey: ['comissao-pode-ajustar', empresaId],
+    queryKey: ['comissao-pode-ver', empresaId],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! });
-      if (error) throw error;
-      return data === true;
+      const [ver, ajustar] = await Promise.all([
+        supabase.rpc('comissao_pode_ver', { _empresa_id: empresaId! }),
+        supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! }),
+      ]);
+      if (ver.error) throw ver.error;
+      if (ajustar.error) throw ajustar.error;
+      return { ver: ver.data === true, ajustar: ajustar.data === true };
     },
     enabled: !!empresaId,
   });
@@ -31,12 +38,13 @@ function ComissoesConteudo() {
   if (acesso.isError)
     return <SyncErrorState error={acesso.error} onRetry={() => void acesso.refetch()} entityName="a permissão" />;
   if (acesso.data === undefined) return <Spinner />;
-  if (!acesso.data) return <AcessoRestrito />;
+  if (!acesso.data.ver) return <AcessoRestrito />;
 
   return (
     <div className="space-y-6">
       <ComissaoConfigTab />
-      <ComissaoRegrasCard key={empresaId} empresaId={empresaId} />
+      <ComissaoRegrasCard key={empresaId} empresaId={empresaId} podeAjustar={acesso.data.ajustar} />
+      {(isAdmin || hasRole('rh')) && <ComissaoDestinosCard key={`destinos-${empresaId}`} empresaId={empresaId} />}
       <ComissaoPorColaboradorCard empresaId={empresaId} />
     </div>
   );
