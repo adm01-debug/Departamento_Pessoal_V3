@@ -64,6 +64,7 @@ import { SlidingIndicator } from '@/components/ui/sliding-indicator';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 // DOMÍNIO CANÔNICO: a página não fala mais com o Supabase direto — ver
 // `src/services/onboardingJornadaService.ts` e `src/hooks/useJornadaOnboarding.ts`.
 import {
@@ -304,7 +305,8 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
 }
 
 export default function OnboardingPage() {
-  const [activeTab, setActiveTab] = useState('ativos');
+  const [abaNaUrl, setAba] = useAbaNaUrl('ativos', ['ativos', 'concluidos']);
+  const activeTab = abaNaUrl;
   const { empresaAtual } = useEmpresas();
   // Deep link `/onboarding?colaborador=<id>` — o atalho contextual de Admissões
   // chega aqui já focado no colaborador certo.
@@ -546,7 +548,7 @@ export default function OnboardingPage() {
 
   /** Trocar de aba reinicia o chip: cada aba tem o SEU conjunto de chips. */
   const trocarAba = (aba: string) => {
-    setActiveTab(aba);
+    setAba(aba);
     setChip('todos');
     setPagina(1);
   };

@@ -8,6 +8,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { recrutamentoService } from '@/services/recrutamentoService';
 import { useEmpresas } from '@/hooks';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import {
   UserSearch,
   Plus,
@@ -114,7 +115,13 @@ export default function RecrutamentoPage() {
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   const qc = useQueryClient();
-  const [activeTab, setActiveTab] = useState('pipeline');
+  const [activeTab, setActiveTab] = useAbaNaUrl('pipeline', [
+    'pipeline',
+    'vagas',
+    'candidatos',
+    'processos',
+    'analytics',
+  ]);
   const [selectedVagaId, setSelectedVagaId] = useState<string>('all');
   const [busca, setBusca] = useState('');
   const buscaRef = useRef<HTMLInputElement>(null);

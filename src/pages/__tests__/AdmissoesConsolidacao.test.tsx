@@ -9,6 +9,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { ComponentProps, ElementType, ReactNode } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 const { navigateSpy } = vi.hoisted(() => ({ navigateSpy: vi.fn() }));
 
@@ -153,7 +154,9 @@ function renderPagina() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <AdmissoesPage />
+      <MemoryRouter>
+        <AdmissoesPage />
+      </MemoryRouter>
     </QueryClientProvider>
   );
 }

@@ -31,6 +31,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useESocial } from '@/hooks/useESocial';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { getEventoDescricao, validarAnteDeEnviar } from '@/services/esocialService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -111,7 +112,7 @@ export default function ESocialPage() {
   const [selectedCompetencia, setSelectedCompetencia] = useState(currentCompetenciaLocal());
   const [isValidating, setIsValidating] = useState<string | null>(null);
   const [auditOpen, setAuditOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('eventos');
+  const [activeTab, setActiveTab] = useAbaNaUrl('eventos', ['eventos']);
   const [agora] = useState(() => Date.now());
 
   const certificadoAtivo = certificados.find((c) => c.ativo);

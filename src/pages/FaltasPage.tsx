@@ -99,7 +99,7 @@ export default function FaltasPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
-  const [statusFilter, setStatusFilter] = useState('todos');
+  const [statusFilter, setStatusFilter] = useAbaNaUrl('todos', ['todos', 'justificada', 'injustificada']);
   /** Falta escolhida para rejeitar: o diálogo só abre com clique explícito. */
   const [rejeitarAlvo, setRejeitarAlvo] = useState<FaltaComColaborador | null>(null);
   const {

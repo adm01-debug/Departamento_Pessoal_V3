@@ -39,6 +39,7 @@ import { dataLocal } from '@/utils/dateLocal';
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
 
 export default function MedidasDisciplinaresPage() {
+  const [aba, setAba] = useAbaNaUrl('lista', ['lista', 'kanban']);
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -272,7 +273,7 @@ export default function MedidasDisciplinaresPage() {
           </Dialog>
         </div>
 
-        <Tabs defaultValue="lista" className="mt-4">
+        <Tabs value={aba} onValueChange={setAba} className="mt-4">
           <TabsList>
             <TabsTrigger value="lista">Lista</TabsTrigger>
             <TabsTrigger value="kanban">Workflow (Kanban)</TabsTrigger>

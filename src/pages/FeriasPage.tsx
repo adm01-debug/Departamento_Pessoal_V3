@@ -19,6 +19,7 @@ import {
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
 import { useFerias } from '@/hooks/useFerias';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery } from '@tanstack/react-query';
 import { colaboradorService } from '@/services';
 import { useFeriasAprovacao } from '@/hooks/useFeriasAprovacao';
@@ -70,6 +71,7 @@ const statusOptions = [
 ];
 
 export default function FeriasPage() {
+  const [aba, setAba] = useAbaNaUrl('dashboard', ['dashboard', 'solicitacoes', 'calendario', 'periodos', 'coletivas']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
@@ -352,7 +354,7 @@ export default function FeriasPage() {
       >
         <FeriasKPIs stats={stats} />
 
-        <Tabs defaultValue="dashboard" className="space-y-6">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
           <TabsList className="p-1">
             <TabsTrigger value="dashboard" className="gap-2 font-display">
               <LayoutDashboard className="h-4 w-4" /> Dashboard

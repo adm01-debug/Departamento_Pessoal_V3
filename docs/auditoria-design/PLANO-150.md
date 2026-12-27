@@ -2108,7 +2108,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -l 'useAbaNaUrl' src/pages -g '!**/__tests__/**' -g '!AvaliacaoPage.tsx' | wc -l` = 41 (hoje 0). npx vitest run src/hooks/**tests**/useAbaNaUrl.test.tsx src/pages/**tests** src/components/**tests**/BeneficiosPageAcoes.test.tsx passa. A 1366x768, em /ferias, /esocial, /ponto e /beneficios: clicar na segunda aba muda a URL para ?tab=..., recarregar mantém a aba e o Voltar do navegador sai da tela em vez de percorrer abas. /configuracoes?tab= com aba de administrador, em perfil comum, abre a aba padrão. A tela não pisca ao trocar de aba.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E125
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E131 — Aplicar a preferência de movimento reduzido no app inteiro
 

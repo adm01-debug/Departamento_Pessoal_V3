@@ -33,6 +33,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { ClipboardList, Lock, Pencil, Plus, Search, ShieldCheck, Trash2 } from 'lucide-react';
 import { useDataCatalog, type EntradaCatalogoComEstado } from '@/hooks/useDataCatalog';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useAuditConfig, type ConfigAuditoria } from '@/hooks/useAuditConfig';
 import { TABLE_COLUMNS } from '@/schemas/tableColumns';
 import {
@@ -148,6 +149,7 @@ const CONFIG_VAZIA = {
 };
 
 export default function GovernancaDadosPage() {
+  const [aba, setAba] = useAbaNaUrl('catalogo', ['catalogo', 'auditoria']);
   const idTabela = useId();
   const idColuna = useId();
   const idSensibilidade = useId();
@@ -376,7 +378,7 @@ export default function GovernancaDadosPage() {
         </Card>
       )}
 
-      <Tabs defaultValue="catalogo" className="space-y-4">
+      <Tabs value={aba} onValueChange={setAba} className="space-y-4">
         <TabsList className="p-1">
           <TabsTrigger value="catalogo">Catálogo de dados pessoais</TabsTrigger>
           <TabsTrigger value="auditoria">Política de auditoria</TabsTrigger>

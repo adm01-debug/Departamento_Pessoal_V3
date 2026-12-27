@@ -1,6 +1,7 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useMemo, useCallback } from 'react';
 import { useDesligamentos } from '@/hooks/useDesligamentos';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { PageLayout } from '@/components/layout';
 import { UserMinus, Plus, Calculator, FileSpreadsheet, History, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ import {
   TrilhaAuditoriaDesligamentos,
 } from '@/components/desligamentos';
 export default function DesligamentosPage() {
+  const [aba, setAba] = useAbaNaUrl('lista', ['lista', 'auditoria']);
   const { desligamentos, isLoading } = useDesligamentos();
   const { empresaAtual } = useEmpresas();
   const navigate = useNavigate();
@@ -150,7 +152,7 @@ export default function DesligamentosPage() {
           </div>
         }
       >
-        <Tabs defaultValue="lista" className="space-y-6">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
           <TabsList className="p-1">
             <TabsTrigger value="lista" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Desligamentos

@@ -34,6 +34,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 type TransferenciaComJoins = Tables<'transferencias'> & {
   colaborador: { nome_completo: string; empresa_id: string | null } | null;
@@ -65,6 +66,7 @@ const initialFormPromo = {
 };
 
 export default function MovimentacoesPage() {
+  const [aba, setAba] = useAbaNaUrl('transferencias', ['transferencias', 'promocoes']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -489,7 +491,7 @@ export default function MovimentacoesPage() {
     <>
       <PageTitle title="Movimentações" description="Histórico de movimentações" />
       <PageLayout title="Movimentações de Pessoal" description="Transferências, promoções e lotações">
-        <Tabs defaultValue="transferencias">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList>
             <TabsTrigger value="transferencias">
               <ArrowRightLeft className="h-4 w-4 mr-1" />

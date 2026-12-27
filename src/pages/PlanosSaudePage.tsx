@@ -23,6 +23,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { beneficiariosPlanoService } from '@/services/tabelasComplementaresService';
 import { useEmpresas } from '@/hooks';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Heart, Shield, Trash2, Users, Pencil } from 'lucide-react';
@@ -174,6 +175,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
 }
 
 export default function PlanosSaudePage() {
+  const [aba, setAba] = useAbaNaUrl('planos', ['planos', 'seguros']);
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
@@ -393,7 +395,7 @@ export default function PlanosSaudePage() {
 
   return (
     <PageLayout title="Planos de Saúde e Seguros" description="Gerencie planos de saúde e seguros de vida">
-      <Tabs defaultValue="planos">
+      <Tabs value={aba} onValueChange={setAba}>
         <TabsList>
           <TabsTrigger value="planos">
             <Heart className="h-4 w-4 mr-1" />

@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { beneficioService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Power, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -27,6 +28,7 @@ import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/benef
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function BeneficiosPage() {
+  const [aba, setAba] = useAbaNaUrl('dashboard', ['dashboard', 'gestao', 'auditoria']);
   const [search, setSearch] = useState('');
   const [adesoesDe, setAdesoesDe] = useState<BeneficioResumo | null>(null);
   const { empresaAtual } = useEmpresas();
@@ -107,7 +109,7 @@ export default function BeneficiosPage() {
           </div>
         }
       >
-        <Tabs defaultValue="dashboard" className="space-y-6">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
           <TabsList className="p-1">
             <TabsTrigger value="dashboard" className="gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
