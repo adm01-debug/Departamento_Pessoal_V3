@@ -235,6 +235,19 @@ ALTER TABLE public.departamentos
   ADD COLUMN IF NOT EXISTS cidade text,
   DROP CONSTRAINT IF EXISTS departamentos_uf_chk,
   ADD CONSTRAINT departamentos_uf_chk CHECK (uf ~ '^[A-Z]{2}$');
+-- Horario do departamento. Tudo preenchido = vale para o ponto; faltando algo = a confirmar, sem hora extra nem falta.
+ALTER TABLE public.departamentos
+  ADD COLUMN IF NOT EXISTS expediente_dias smallint[],
+  ADD COLUMN IF NOT EXISTS expediente_entrada time,
+  ADD COLUMN IF NOT EXISTS expediente_saida time,
+  ADD COLUMN IF NOT EXISTS expediente_intervalo_minutos smallint,
+  DROP CONSTRAINT IF EXISTS departamentos_expediente_chk,
+  ADD CONSTRAINT departamentos_expediente_chk CHECK (
+    (expediente_dias IS NULL OR (cardinality(expediente_dias) BETWEEN 1 AND 7 AND expediente_dias <@ ARRAY[0, 1, 2, 3, 4, 5, 6]::smallint[]))
+    AND (expediente_intervalo_minutos IS NULL OR expediente_intervalo_minutos BETWEEN 0 AND 240)
+    AND (expediente_entrada IS NULL OR expediente_saida IS NULL OR expediente_entrada <> expediente_saida));
+COMMENT ON COLUMN public.departamentos.expediente_dias IS 'Dias trabalhados: 0 domingo a 6 sabado.';
+COMMENT ON COLUMN public.departamentos.expediente_intervalo_minutos IS 'Almoco em minutos. Vazio = a confirmar: o ponto do departamento nao gera hora extra nem falta.';
 COMMENT ON COLUMN public.departamentos.cargo_chefe_id IS 'Cargo que chefia. Com uma pessoa nele, responsavel_id e ela; sem ninguem ou com duas, fica vazio.';
 COMMENT ON COLUMN public.departamentos.cidade IS 'Mesma grafia de feriados.cidade: e por ela que o feriado municipal e reconhecido.';
 CREATE INDEX IF NOT EXISTS idx_departamentos_cargo_chefe_id ON public.departamentos (cargo_chefe_id) WHERE cargo_chefe_id IS NOT NULL;
@@ -318,7 +331,10 @@ SELECT c.id AS colaborador_id,
          CASE WHEN c.cargo = 'A definir' OR c.cargo_id IS NULL THEN 'cargo' END,
          CASE WHEN c.departamento = 'A definir' THEN 'departamento' END,
          CASE WHEN c.unidade IS NULL THEN 'unidade' END,
-         CASE WHEN c.jornada_id IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'jornada_id' END,
+         -- horario proprio, jornada ligada ou o do departamento inteiro: sem nenhum, o ponto fica a confirmar
+         CASE WHEN c.jornada_id IS NULL AND (c.horario_entrada IS NULL OR c.horario_saida IS NULL) AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante')
+                   AND NOT EXISTS (SELECT 1 FROM public.departamentos d WHERE d.empresa_id = c.empresa_id AND lower(btrim(d.nome)) = lower(btrim(c.departamento)) AND d.ativo IS NOT FALSE
+                                      AND num_nulls(d.expediente_dias, d.expediente_entrada, d.expediente_saida, d.expediente_intervalo_minutos) = 0) THEN 'jornada_id' END,
          CASE WHEN c.pis_pasep IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'pis_pasep' END,
          CASE WHEN c.data_nascimento IS NULL THEN 'data_nascimento' END,
          CASE WHEN c.status = 'desligado' AND c.data_desligamento IS NULL THEN 'data_desligamento' END,
@@ -342,16 +358,18 @@ DECLARE
 BEGIN
   FOR r IN
     SELECT v.empresa_id, count(*) FILTER (WHERE 'empregador_id' = ANY (v.falta_completar)) AS sem_cnpj,
-           count(*) FILTER (WHERE 'tipo_contrato_do_cargo' = ANY (v.falta_completar)) AS vinculo
+           count(*) FILTER (WHERE 'tipo_contrato_do_cargo' = ANY (v.falta_completar)) AS vinculo,
+           count(*) FILTER (WHERE 'jornada_id' = ANY (v.falta_completar)) AS sem_jornada
       FROM public.vw_colaboradores_situacao_cadastro v JOIN public.colaboradores c ON c.id = v.colaborador_id
      WHERE public.colaborador_trabalha(c.status, c.metadata)
      GROUP BY v.empresa_id
-    HAVING count(*) FILTER (WHERE v.falta_completar && ARRAY['empregador_id', 'tipo_contrato_do_cargo']) > 0
+    HAVING count(*) FILTER (WHERE v.falta_completar && ARRAY['empregador_id', 'tipo_contrato_do_cargo', 'jornada_id']) > 0
   LOOP
     INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
     SELECT DISTINCT ur.user_id, r.empresa_id, 'aviso', 'Cadastros para completar',
            concat_ws(' ', CASE WHEN r.sem_cnpj > 0 THEN r.sem_cnpj || ' pessoa(s) sem o CNPJ de registro definido.' END,
-                          CASE WHEN r.vinculo > 0 THEN r.vinculo || ' pessoa(s) com vínculo diferente do previsto para o cargo.' END),
+                          CASE WHEN r.vinculo > 0 THEN r.vinculo || ' pessoa(s) com vínculo diferente do previsto para o cargo.' END,
+                          CASE WHEN r.sem_jornada > 0 THEN r.sem_jornada || ' pessoa(s) com horário a confirmar: o ponto não gera hora extra nem falta.' END),
            'cadastro_pendente', r.empresa_id
       FROM public.user_roles ur
       JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = r.empresa_id
@@ -378,7 +396,8 @@ END $agenda$;
 
 -- 7. CARGA DA ESTRUTURA OFICIAL ----------------------------------------------------
 -- p_dados: { "cargos": [{"nome", "vinculo", "substituicao": "um|juntos", "substitutos": ["nome do cargo", ...]}],
---            "departamentos": [{"nome", "pai", "uf", "cidade", "chefe": "nome do cargo"}],
+--            "departamentos": [{"nome", "pai", "uf", "cidade", "chefe": "nome do cargo",
+--                              "expediente": {"dias": [1,2,3,4,5], "entrada": "08:00", "saida": "18:00", "intervalo": 60}}],
 --            "de_para": [{"origem", "nome", "departamento"}],
 --            "comissao_destinos": {"vinculo": "folha|conta_a_pagar"} }
 -- p_gravar = false (padrao): faz tudo, conta e desfaz. O que nao esta na lista e nao tem ninguem fica inativo; nada se apaga.
@@ -421,6 +440,9 @@ BEGIN
     UNION ALL SELECT 'destino_desconhecido', x.key FROM jsonb_each_text(v_destinos) x WHERE x.value NOT IN ('folha', 'conta_a_pagar')
         OR x.key NOT IN ('clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz', 'representante')
     UNION ALL SELECT 'uf_invalida', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'uf' !~ '^[A-Z]{2}$'
+    UNION ALL SELECT 'expediente_invalido', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ? 'expediente' AND NOT (
+        COALESCE(x #>> '{expediente,entrada}', '00:00') ~ '^([01]\d|2[0-3]):[0-5]\d$' AND COALESCE(x #>> '{expediente,saida}', '00:00') ~ '^([01]\d|2[0-3]):[0-5]\d$'
+        AND COALESCE(x #>> '{expediente,intervalo}', '0') ~ '^\d{1,3}$' AND COALESCE(x #>> '{expediente,dias}', '[1]') ~ '^\[[0-6](, [0-6])*\]$')
     UNION ALL SELECT 'pai_fora_da_lista', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'pai' IS NOT NULL
         AND (lower(btrim(x ->> 'pai')) = lower(btrim(x ->> 'nome')) OR lower(btrim(x ->> 'pai')) <> ALL (v_nomes_depto))
     UNION ALL SELECT 'chefe_fora_da_lista', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'chefe' IS NOT NULL
@@ -469,6 +491,13 @@ BEGIN
            cargo_chefe_id = (SELECT k.id FROM public.cargos k WHERE k.empresa_id = p_empresa AND k.ativo AND lower(btrim(k.nome)) = lower(btrim(x ->> 'chefe')) LIMIT 1)
       FROM jsonb_array_elements(v_deptos) x
      WHERE d.empresa_id = p_empresa AND d.ativo AND lower(btrim(d.nome)) = lower(btrim(x ->> 'nome'));
+    -- horario: so mexe em quem a lista traz
+    UPDATE public.departamentos d SET
+           expediente_dias = (SELECT array_agg(y::smallint ORDER BY y::smallint) FROM jsonb_array_elements_text(x #> '{expediente,dias}') y),
+           expediente_entrada = (x #>> '{expediente,entrada}')::time, expediente_saida = (x #>> '{expediente,saida}')::time,
+           expediente_intervalo_minutos = (x #>> '{expediente,intervalo}')::smallint
+      FROM jsonb_array_elements(v_deptos) x
+     WHERE x ? 'expediente' AND d.empresa_id = p_empresa AND d.ativo AND lower(btrim(d.nome)) = lower(btrim(x ->> 'nome'));
     v_res := v_res || jsonb_build_object('departamentos_na_lista', jsonb_array_length(v_deptos), 'departamentos_novos', v_n,
       'sem_chefe', (SELECT COALESCE(jsonb_agg(d.nome ORDER BY d.nome), '[]'::jsonb) FROM public.departamentos d
                      WHERE d.empresa_id = p_empresa AND d.ativo AND d.cargo_chefe_id IS NULL AND lower(btrim(d.nome)) = ANY (v_nomes_depto)));

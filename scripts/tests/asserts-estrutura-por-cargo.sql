@@ -112,3 +112,21 @@ SELECT pg_temp.confere('substitutos: dois juntos', pg_temp.troca('2', ARRAY[a, t
 SELECT pg_temp.confere('substitutos: valem so juntos', pg_temp.lista_de() = 'juntos Analista Teste>Tecnologia Teste', pg_temp.lista_de());
 SELECT pg_temp.confere('substitutos: lista vazia tira todos', pg_temp.troca('2', '{}', false) !~ 'erro');
 SELECT pg_temp.confere('substitutos: ninguem', pg_temp.lista_de() = 'um', pg_temp.lista_de());
+
+-- horario do departamento: a lista grava, o que falta fica a confirmar, e a pessoa aparece para o RH
+CREATE TEMP TABLE hora AS SELECT jsonb_set(jsonb_set(j, '{departamentos,1,expediente}', '{"dias": [1, 2, 3, 4, 5], "entrada": "08:00", "saida": "18:00"}'), '{departamentos,2,expediente}', '{"dias": [5, 1], "entrada": "08:00", "saida": "18:00", "intervalo": 72}') j FROM lista;
+SELECT pg_temp.confere('horario invalido nao grava nada', r -> 'problemas' @> '[{"tipo": "expediente_invalido"}]' AND r ->> 'gravado' = 'false', r::text) FROM (SELECT public.estrutura_carregar('00000000-0000-4000-8000-0000000000a1', jsonb_set(j, '{departamentos,1,expediente,entrada}', '"8h"'), true) r FROM hora) x;
+SELECT pg_temp.confere('horario entra pela lista', r ->> 'gravado' = 'true', r::text) FROM (SELECT public.estrutura_carregar('00000000-0000-4000-8000-0000000000a1', j, true) r FROM hora) x;
+CREATE FUNCTION pg_temp.expediente(n text) RETURNS text LANGUAGE sql AS $$ SELECT concat_ws(' ', expediente_dias::text, to_char(expediente_entrada, 'HH24:MI'), to_char(expediente_saida, 'HH24:MI'), coalesce(expediente_intervalo_minutos::text, 'a confirmar')) FROM public.departamentos WHERE nome ILIKE n AND ativo AND empresa_id = '00000000-0000-4000-8000-0000000000a1' $$;
+SELECT pg_temp.confere('sem almoco fica a confirmar', pg_temp.expediente('vendas') = '{1,2,3,4,5} 08:00 18:00 a confirmar', pg_temp.expediente('vendas'));
+SELECT pg_temp.confere('completo', pg_temp.expediente('Sistemas Teste') = '{1,5} 08:00 18:00 72', pg_temp.expediente('Sistemas Teste'));
+SELECT pg_temp.confere('carregar de novo sem horario nao apaga o que esta', (SELECT public.estrutura_carregar('00000000-0000-4000-8000-0000000000a1', j, true) ->> 'gravado' FROM lista) = 'true');
+SELECT pg_temp.confere('continua la', pg_temp.expediente('Sistemas Teste') = '{1,5} 08:00 18:00 72', pg_temp.expediente('Sistemas Teste'));
+UPDATE public.colaboradores SET departamento = 'Vendas', tipo_contrato = 'clt', jornada_id = NULL, horario_entrada = NULL, horario_saida = NULL WHERE id = '00000000-0000-4000-8000-0000000000c9';
+SELECT pg_temp.confere('horario a confirmar aparece para o RH', 'jornada_id' = ANY (falta_completar)) FROM public.vw_colaboradores_situacao_cadastro WHERE colaborador_id = '00000000-0000-4000-8000-0000000000c9';
+DELETE FROM public.notificacoes WHERE entidade_tipo = 'cadastro_pendente';
+SELECT pg_temp.confere('e no aviso da semana', public.avisar_rh_cadastro_pendente() >= 1);
+SELECT pg_temp.confere('com o efeito no ponto escrito', bool_or(mensagem ~ 'horário a confirmar: o ponto não gera hora extra nem falta'), string_agg(mensagem, ' | ')) FROM public.notificacoes WHERE entidade_tipo = 'cadastro_pendente';
+UPDATE public.departamentos SET expediente_intervalo_minutos = 72 WHERE nome ILIKE 'vendas' AND ativo;
+SELECT pg_temp.confere('almoco preenchido: sai da lista', NOT 'jornada_id' = ANY (falta_completar)) FROM public.vw_colaboradores_situacao_cadastro WHERE colaborador_id = '00000000-0000-4000-8000-0000000000c9';
+SELECT pg_temp.confere('dia que nao existe e recusado', pg_temp.tenta('2', 'UPDATE public.departamentos SET expediente_dias = ''{1,8}'' WHERE nome ILIKE ''vendas'' RETURNING 1') ~ 'departamentos_expediente_chk');

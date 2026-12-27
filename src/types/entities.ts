@@ -24,6 +24,11 @@ export interface Departamento {
   responsavel_id?: string | null;
   uf?: string | null;
   cidade?: string | null;
+  /** 0 domingo a 6 sábado. Faltando algo do horário, o ponto fica a confirmar. */
+  expediente_dias?: number[] | null;
+  expediente_entrada?: string | null;
+  expediente_saida?: string | null;
+  expediente_intervalo_minutos?: number | null;
   ativo?: boolean;
   empresa_id?: string;
   created_at?: string;
