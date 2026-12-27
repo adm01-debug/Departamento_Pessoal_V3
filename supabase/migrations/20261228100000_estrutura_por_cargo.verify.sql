@@ -5,7 +5,7 @@
 SELECT CASE WHEN count(*) = 1 THEN 'ok' ELSE 'FALHOU: vinculo representante ausente' END
   FROM pg_enum WHERE enumtypid = 'public.tipo_contrato'::regtype AND enumlabel = 'representante';
 
-SELECT CASE WHEN count(*) = 6 THEN 'ok' ELSE 'FALHOU: representante ainda entra no ponto, nas ferias ou na folha' END
+SELECT CASE WHEN count(*) = 7 THEN 'ok' ELSE 'FALHOU: representante ainda entra no ponto, no banco de horas, nas ferias ou na folha' END
   FROM pg_trigger WHERE tgname = 'trg_representante_fora_da_clt' AND tgenabled = 'O';
 
 SELECT CASE WHEN count(*) = 3 AND bool_and(relrowsecurity AND relforcerowsecurity) THEN 'ok' ELSE 'FALHOU: tabela da estrutura sem RLS' END
