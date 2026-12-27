@@ -329,6 +329,7 @@ export const CONTRATOS: Record<string, Contrato> = {
     { batidaId: ID, colaboradorId: ID, fotoBase64: 'AAAA' },
     ['batidaId', 'colaboradorId', 'fotoBase64'],
   ),
+  warmup: semEntrada,
   webhook: schema({ event_id: 'evt-1', event: 'user.created', data: { id: '1' } }, ['event_id', 'event', 'data'], {
     cabecalhos: assinarWebhook,
     invalidos: [

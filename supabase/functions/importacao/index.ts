@@ -24,6 +24,9 @@ const ALLOWED_TABLES = [
 
 // Ligadas à empresa só pela pessoa: não têm a coluna empresa_id.
 const TABELAS_POR_PESSOA = new Set<string>(['dependentes', 'contatos_emergencia']);
+// Colunas que apontam para uma pessoa: vazias saem da linha; preenchidas têm de ser da empresa.
+const COLUNAS_DE_PESSOA = ['colaborador_id', 'responsavel_id', 'gestor_id', 'supervisor_id', 'gestor_ferias_id'];
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const BodySchema = z.object({
   action: z.enum(['validar', 'importar', 'template']),
@@ -239,7 +242,23 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     // Toda pessoa citada na planilha tem de ser da empresa conferida acima.
-    const citadas = [...new Set(rows.map((r) => r.colaborador_id).filter((v) => v !== undefined && v !== ''))];
+    const pessoas = new Set<string>();
+    rows = rows.map((r) => {
+      const linha = { ...r };
+      for (const coluna of COLUNAS_DE_PESSOA) {
+        const id = String(linha[coluna] ?? '').trim();
+        if (id === '') delete linha[coluna];
+        else {
+          linha[coluna] = id;
+          pessoas.add(id.toLowerCase());
+        }
+      }
+      return linha;
+    });
+    const citadas = [...pessoas];
+    if (citadas.some((id) => !UUID.test(id))) {
+      return createFieldErrorResponse('dados', 'A planilha tem identificador de pessoa inválido', req);
+    }
     if (TABELAS_POR_PESSOA.has(tabela) && rows.some((r) => !r.colaborador_id)) {
       return createFieldErrorResponse('dados', 'colaborador_id é obrigatório em cada linha desta tabela', req);
     }

@@ -4257,6 +4257,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
   user_empresas_arquivo: [
     'arquivado_em',
     'arquivado_por',
+    'devolvido_em',
+    'devolvido_por',
     'empresa_id',
     'id',
     'is_default',
