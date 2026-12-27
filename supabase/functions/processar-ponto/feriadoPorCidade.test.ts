@@ -29,7 +29,7 @@ async function apurar(departamento: string, data: string, troca: (a: Acesso) => 
 }
 
 Deno.test('ponto: feriado paga 100% só na cidade dele, nas cinco datas', async () => {
-  const cheio = '08:00:00', nada = '00:00:00';
+  const cheio = '08:00', nada = '00:00';
   for (
     const [data, rv, sp] of [
       ['2027-01-20', cheio, nada], ['2027-01-25', nada, cheio], ['2027-05-27', nada, cheio],
@@ -42,8 +42,8 @@ Deno.test('ponto: feriado paga 100% só na cidade dele, nas cinco datas', async 
 });
 
 Deno.test('ponto: departamento sem cidade usa a da empresa', async () => {
-  assertEquals((await apurar('Departamento novo', '2027-08-05')).he100, '08:00:00');
-  assertEquals((await apurar('Departamento novo', '2027-07-09')).he100, '00:00:00');
+  assertEquals((await apurar('Departamento novo', '2027-08-05')).he100, '08:00');
+  assertEquals((await apurar('Departamento novo', '2027-07-09')).he100, '00:00');
 });
 
 Deno.test('ponto: sem conseguir ler os feriados, não apura', async () => {

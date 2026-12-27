@@ -235,7 +235,7 @@ const resolverJornada = async (
 };
 
 
-serve(async (req) => {
+export const handler = async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
@@ -723,4 +723,6 @@ serve(async (req) => {
     }
     return createErrorResponse('Erro interno no processamento de ponto', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
-});
+};
+
+if (import.meta.main) serve(handler);
