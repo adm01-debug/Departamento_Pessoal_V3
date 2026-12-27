@@ -311,7 +311,7 @@ const AdminRegimentoInternoPage = () => {
       title="Regimento Interno de SST"
       description="Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256."
       icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
-      backTo={false}
+      backTo="/sst"
       actions={
         <Dialog open={showNew} onOpenChange={setShowNew}>
           <DialogTrigger asChild>

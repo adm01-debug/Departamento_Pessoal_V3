@@ -50,7 +50,7 @@ export default function AdminSstDashboardPage() {
   const pageProps = {
     title: 'Dashboard SST',
     description: 'SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6',
-    backTo: false as const,
+    backTo: '/sst' as const,
   };
 
   if (loadingEmpresas || isLoading) {
@@ -102,7 +102,7 @@ export default function AdminSstDashboardPage() {
     <PageLayout
       title="Dashboard SST"
       description="SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6"
-      backTo={false}
+      backTo="/sst"
     >
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader className="pb-3">

@@ -353,6 +353,7 @@ export default function AmbientesDrPage() {
     <>
       <PageTitle title="Ambientes e DR" description="Ambientes, RTO/RPO e runbook de backup e recuperação" />
       <PageLayout
+        backTo="/configuracoes"
         title="Ambientes e DR"
         description="RTO/RPO por ambiente e o runbook de backup e recuperação, em ordem de execução"
         icon={<ServerCog className="h-5 w-5 text-primary-foreground" />}

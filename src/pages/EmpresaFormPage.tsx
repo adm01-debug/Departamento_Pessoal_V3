@@ -137,6 +137,7 @@ export default function EmpresaFormPage() {
     <>
       <PageTitle title={isEditing ? 'Editar Empresa' : 'Nova Empresa'} />
       <PageLayout
+        backTo="/empresas"
         title={isEditing ? empresa?.razao_social : 'Nova Empresa'}
         description={isEditing ? `CNPJ: ${empresa?.cnpj}` : 'Cadastre uma nova filial ou empresa parceira'}
         icon={<Building2 className="h-5 w-5 text-primary-foreground" />}

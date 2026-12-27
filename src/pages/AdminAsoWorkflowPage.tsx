@@ -170,7 +170,7 @@ export default function AdminAsoWorkflowPage() {
     <PageLayout
       title="ASO Digital"
       description="Workflow entre clínica parceira e RH — recebimento, validação e arquivamento"
-      backTo={false}
+      backTo="/sst"
     >
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
