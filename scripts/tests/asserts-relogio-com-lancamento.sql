@@ -90,3 +90,27 @@ SELECT pg_temp.espera((SELECT ordem=13 FROM batidas_ponto WHERE data='2026-12-09
 SELECT pg_temp.espera(pg_temp.rh('SELECT public.criar_batida_da_divergencia_afdt(''00000000-0000-4000-8000-000000000072'',''saida'')') ~ 'Já existe batida', 'conferencia nao repete horario');
 SELECT pg_temp.grava(1,5,'2026-12-09',pg_temp.marca('E1=08:00','S1=12:00')); SELECT pg_temp.processa();
 SELECT pg_temp.espera(pg_temp.vale('2026-12-09')='e08:00r s12:00r', 'e o relogio que chega depois entra inteiro: '||pg_temp.vale('2026-12-09'));
+
+-- numero de fabricacao e codigo de acesso
+CREATE FUNCTION pg_temp.como(n text, cmd text) RETURNS text LANGUAGE plpgsql AS $$ DECLARE r text; BEGIN
+  PERFORM set_config('request.jwt.claims',json_build_object('sub','00000000-0000-4000-8000-00000000000'||n,'role','authenticated')::text,true); SET LOCAL ROLE authenticated;
+  EXECUTE cmd INTO r; RESET ROLE; RETURN coalesce(r,'feito'); EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN 'erro: '||SQLERRM; END $$;
+SELECT pg_temp.espera(pg_temp.como(n,'SELECT public.definir_numero_relogio(''00000000-0000-4000-8000-0000000000f1'',''00012.34567-8901234 5'')::text') ~ e, 'numero do relogio: usuario '||n) FROM (VALUES ('4','Só o RH'),('3','Só o RH'),('5','Só o RH'),('2','17 dígitos')) x(n,e);
+SELECT pg_temp.espera(pg_temp.como('2','SELECT public.definir_numero_relogio(''00000000-0000-4000-8000-0000000000f1'',''00012.34567.890123-4'')::text') !~ 'erro', 'numero do relogio: RH informa');
+SELECT pg_temp.espera((SELECT numero_rep='00012345678901234' FROM ponto_rep_dispositivos WHERE id='00000000-0000-4000-8000-0000000000f1') AND (SELECT count(*)=1 FROM audit_log WHERE tabela='ponto_rep_dispositivos' AND dados_novos ? 'numero_rep'), 'numero do relogio: gravado e na trilha');
+SELECT pg_temp.espera(pg_temp.como('2','SELECT token_hash FROM public.ponto_rep_dispositivos LIMIT 1') ~ 'permission denied', 'codigo de acesso nao sai para o navegador');
+SELECT pg_temp.espera(pg_temp.como('2','SELECT count(numero_rep) FROM public.ponto_rep_dispositivos')='1', 'o RH le o numero');
+
+-- conferencia do AFD: por CPF, na hora de Brasilia, sem mexer no que ja foi resolvido
+SET LOCAL session_replication_role=replica;
+UPDATE colaboradores SET cpf='111.222.333-44', pis_pasep='123.45678.90-1', data_admissao='2020-01-01' WHERE id='00000000-0000-4000-8000-0000000000c4';
+INSERT INTO afdt_importacoes(id, empresa_id, tipo, nome_arquivo) VALUES ('00000000-0000-4000-8000-00000000af10','00000000-0000-4000-8000-0000000000a1','AFD','relogio.txt');
+INSERT INTO afdt_registros_raw(importacao_id,empresa_id,nsr,tipo_registro,data_hora_marcacao,cpf,pis) SELECT '00000000-0000-4000-8000-00000000af10','00000000-0000-4000-8000-0000000000a1',n,t,h::timestamptz,c,p FROM (VALUES
+  (1,'3','2026-12-09T08:00:00-0300','11122233344',NULL),(2,'3','2026-12-09T12:00:00-0300',NULL,'12345678901'),(3,'7','2026-12-09T15:00:00-0300','11122233344',NULL),(4,'3','2026-12-09T08:00:00-0300','99999999999',NULL),(5,'5','2026-12-09T08:00:00-0300','11122233344',NULL)) x(n,t,h,c,p);
+SET LOCAL session_replication_role=origin;
+SELECT pg_temp.espera(pg_temp.como(n,'SELECT public.reconciliar_afdt(''00000000-0000-4000-8000-00000000af10'')::text') ~ 'Sem permissão', 'conferir o AFD: usuario '||n||' nao confere') FROM unnest(ARRAY['3','4','5']) n;
+SELECT pg_temp.espera(r='(4,2,1,1)', 'AFD conferido por CPF e por PIS, na hora certa: '||r) FROM (SELECT pg_temp.como('2','SELECT public.reconciliar_afdt(''00000000-0000-4000-8000-00000000af10'')::text') r) t;
+SELECT pg_temp.espera((SELECT count(*)=2 FROM afdt_divergencias WHERE importacao_id='00000000-0000-4000-8000-00000000af10' AND tipo='ok' AND delta_segundos=0), 'sem diferenca de fuso');
+SELECT pg_temp.como('2','SELECT public.resolver_divergencia_afdt(id,''crachá de teste'')::text FROM public.afdt_divergencias WHERE cpf=''99999999999''') !~ 'erro';
+SELECT pg_temp.espera(r='(4,3,0,1)', 'conferir de novo mantem o que o RH resolveu: '||r) FROM (SELECT pg_temp.como('2','SELECT public.reconciliar_afdt(''00000000-0000-4000-8000-00000000af10'')::text') r) t;
+SELECT pg_temp.espera((SELECT count(*)=1 FROM afdt_divergencias WHERE cpf='99999999999' AND resolvido AND observacao ~ 'crachá'), 'com a observacao dele');

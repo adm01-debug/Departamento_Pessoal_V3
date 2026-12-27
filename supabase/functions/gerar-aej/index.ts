@@ -1,5 +1,5 @@
-// Gera AEJ (Arquivo Eletrônico de Jornada) conforme Portaria MTP 671/2021 - Anexo I.
-// Layout MVP: Registro 1 (cabeçalho), 5 (colaboradores/vínculos), 3 (marcações), 9 (trailer).
+// Gera o AEJ (Arquivo Eletrônico de Jornada, Portaria MTP 671/2021) no leiaute 002: ver ./leiaute.ts.
+// Documento fiscal não sai pela metade: faltando CPF, jornada ou o número do relógio, devolve o que falta.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { ArquivoBody, DIAS_MAXIMOS_ARQUIVO, diasDoPeriodo } from '../_shared/arquivoPeriodo.ts';
@@ -8,52 +8,19 @@ import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
-import { contamNoDia } from '../_shared/batidaQueConta.ts';
+import { type Ausencia, type Batida, type Horario, marcacoesDoDia, montarAej } from "./leiaute.ts";
 
-const TZ = "America/Sao_Paulo";
-const CRLF = "\r\n";
-// Paginação defensiva: 1000 ≤ max-rows padrão do PostgREST. Um lote maior que
-// o limite da instância retornaria página curta e o loop `length < LOTE`
-// terminaria cedo, omitindo marcações do AEJ.
-const LOTE_BATIDAS = 1000;
+const LOTE = 1000;
 
-function pad(v: string | number, len: number, char = "0", left = true): string {
-  const s = String(v ?? "");
-  if (s.length >= len) return s.slice(0, len);
-  return left ? s.padStart(len, char) : s.padEnd(len, char);
-}
-
-function onlyDigits(s: string | null | undefined): string {
-  return (s ?? "").replace(/\D+/g, "");
-}
-
-function fmtDate(iso: string): string {
-  // dd/MM/yyyy em America/Sao_Paulo
-  const d = new Date(iso);
-  const parts = new Intl.DateTimeFormat("pt-BR", {
-    timeZone: TZ, day: "2-digit", month: "2-digit", year: "numeric",
-  }).formatToParts(d);
-  const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
-  return `${m.day}${m.month}${m.year}`;
-}
-
-function fmtTime(iso: string): string {
-  // HHmm em America/Sao_Paulo
-  const d = new Date(iso);
-  const parts = new Intl.DateTimeFormat("pt-BR", {
-    timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false,
-  }).formatToParts(d);
-  const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
-  return `${m.hour}${m.minute}`;
-}
-
-async function sha256Hex(text: string): Promise<string> {
-  const buf = new TextEncoder().encode(text);
+/** Quem é empregado: representante e PJ não têm jornada controlada aqui. */
+const FORA = new Set(["pj", "representante"]);
+type Linha = Record<string, any>;
+async function sha256Hex(buf: Uint8Array<ArrayBuffer>): Promise<string> {
   const hash = await crypto.subtle.digest("SHA-256", buf);
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
@@ -136,158 +103,135 @@ Deno.serve(async (req) => {
     });
     if (piiLogErr) console.warn("[gerar-aej] pii_access_logs insert falhou:", piiLogErr.message);
 
-    // Empresa
     const { data: empresa, error: eEmp } = await admin
-      .from("empresas").select("id,cnpj,razao_social").eq("id", empresa_id).maybeSingle();
+      .from("empresas").select("id,cnpj,razao_social,email").eq("id", empresa_id).maybeSingle();
     if (eEmp || !empresa) throw new Error("Empresa não encontrada");
-    const cnpj = onlyDigits((empresa as any).cnpj);
-    if (cnpj.length !== 14) throw new Error("CNPJ da empresa inválido");
+    const emp = empresa as Linha;
+    if (String(emp.cnpj ?? "").replace(/\D/g, "").length !== 14) throw new Error("CNPJ da empresa inválido");
 
-    // Colaboradores ativos com PIS — paginado: o PostgREST corta em 1000 linhas
-    // sem erro e o arquivo legal sairia incompleto em silêncio (etapa 238).
-    const colabs = await paginar(
-      (inicio, fim) =>
-        admin
-          .from("colaboradores")
-          .select("id,nome_completo,pis_pasep,cpf,data_admissao,matricula")
-          .eq("empresa_id", empresa_id)
-          .in("status", ["ativo", "afastado"])
-          .order("id")
-          .range(inicio, fim),
-      "colaboradores do arquivo",
+    // Paginado: o PostgREST corta em 1000 linhas sem erro e o arquivo sairia incompleto em silêncio.
+    const ler = (tabela: string, colunas: string, filtro: (q: any) => any): Promise<Linha[]> =>
+      paginar((ini, fim) => filtro(admin.from(tabela).select(colunas)).order("id").range(ini, fim), tabela) as Promise<Linha[]>;
+    const noPeriodo = (q: any) => q.eq("empresa_id", empresa_id).gte("data", periodo_inicio).lte("data", periodo_fim);
+
+    const [pessoas, batidas, reps, jornadas, grades, faltas, banco] = await Promise.all([
+      ler("colaboradores", "id,empresa_id,empregador_id,nome_completo,cpf,matricula,tipo_contrato,jornada_id,data_admissao,data_desligamento",
+        (q) => q.or(`empregador_id.eq.${empresa_id},and(empregador_id.is.null,empresa_id.eq.${empresa_id})`)),
+      ler("batidas_ponto", "*", noPeriodo),
+      ler("ponto_rep_dispositivos", "id,nome,unidade,numero_rep,tipo_rep", (q) => q.eq("empresa_id", empresa_id)),
+      ler("jornadas", "id,nome,horario_entrada,horario_saida,intervalo_minutos", (q) => q.or(`empresa_id.eq.${empresa_id},empresa_id.is.null`)),
+      ler("jornadas_horarios", "id,jornada_id,dia_semana,entrada,saida,intervalo_inicio,intervalo_fim,dia_util", (q) => q),
+      ler("faltas", "id,colaborador_id,data,tipo,status", (q) => noPeriodo(q).eq("tipo", "falta_injustificada")),
+      ler("banco_horas", "id,colaborador_id,data,tipo,horas", noPeriodo),
+    ]);
+
+    // Todo empregado com vínculo no período, inclusive quem já saiu ou está de férias.
+    const vinculos = pessoas.filter((p) =>
+      !FORA.has(p.tipo_contrato ?? "") && p.data_admissao && p.data_admissao <= periodo_fim &&
+      (!p.data_desligamento || p.data_desligamento >= periodo_inicio)
     );
+    const porId = new Map(vinculos.map((p) => [p.id, p]));
+    const doArquivo = batidas.filter((b) => porId.has(b.colaborador_id));
 
-    const colabList = (colabs ?? []) as Array<{
-      id: string; nome_completo: string; pis_pasep: string | null;
-      cpf: string | null; data_admissao: string | null; matricula: string | null;
-    }>;
-    const colabById = new Map(colabList.map(c => [c.id, c]));
-    const semPis = colabList.filter(c => onlyDigits(c.pis_pasep).length !== 11).length;
-    const colabValidos = colabList.filter(c => onlyDigits(c.pis_pasep).length === 11);
-
-    // Cabeçalho (Registro 1)
-    const geracaoAgora = new Date().toISOString();
-    const lines: string[] = [];
-    let nsr = 1;
-
-    // Reg 1: NSR(9) + tipo(1=1) + cnpj(14) + cei(12) + razao(150) + data_ini(8) + data_fim(8) + data_ger(8) + hora_ger(4) + tipo_id(1=1 CNPJ)
-    lines.push(
-      pad(nsr++, 9) + "1" + pad(cnpj, 14) + pad(onlyDigits((empresa as any).cei ?? ""), 12) +
-      pad((empresa as any).razao_social ?? "", 150, " ", false) +
-      pad(periodo_inicio.replaceAll("-", "").slice(6, 8) + periodo_inicio.replaceAll("-", "").slice(4, 6) + periodo_inicio.replaceAll("-", "").slice(0, 4), 8) +
-      pad(periodo_fim.replaceAll("-", "").slice(6, 8) + periodo_fim.replaceAll("-", "").slice(4, 6) + periodo_fim.replaceAll("-", "").slice(0, 4), 8) +
-      fmtDate(geracaoAgora) + fmtTime(geracaoAgora) + "1"
-    );
-
-    // Reg 5: Vínculo do colaborador. NSR(9) + tipo(5) + data_evento(8) + pis(12) + cpf(12) + nome(52) + data_adm(8) + matricula(30)
-    for (const c of colabValidos) {
-      const admDate = c.data_admissao ?? periodo_inicio;
-      lines.push(
-        pad(nsr++, 9) + "5" +
-        pad(admDate.replaceAll("-", "").slice(6, 8) + admDate.replaceAll("-", "").slice(4, 6) + admDate.replaceAll("-", "").slice(0, 4), 8) +
-        pad(onlyDigits(c.pis_pasep), 12) +
-        pad(onlyDigits(c.cpf), 12) +
-        pad((c.nome_completo ?? "").toUpperCase(), 52, " ", false) +
-        pad(admDate.replaceAll("-", "").slice(6, 8) + admDate.replaceAll("-", "").slice(4, 6) + admDate.replaceAll("-", "").slice(0, 4), 8) +
-        pad(c.matricula ?? c.id.slice(0, 8), 30, " ", false)
-      );
+    // O motivo de a batida ter deixado de contar está na trilha.
+    const corrigidas = doArquivo.filter((b) => b.desconsiderada_em).map((b) => b.id);
+    const motivos = new Map<string, string>();
+    for (let i = 0; i < corrigidas.length; i += LOTE / 10) {
+      const { data, error } = await admin.from("ponto_auditoria").select("registro_id,justificativa,created_at,dados_novos")
+        .eq("tabela_nome", "batidas_ponto").in("registro_id", corrigidas.slice(i, i + LOTE / 10)).order("created_at");
+      if (error) throw error;
+      for (const t of (data ?? []) as Linha[]) if (t.dados_novos?.vale === false && t.justificativa) motivos.set(t.registro_id, t.justificativa);
     }
 
-    // Reg 3: Marcações. NSR(9) + tipo(3) + data(8) + hora(4) + pis(12)
-    let totalMarcacoes = 0;
-    if (colabValidos.length > 0) {
-      const colabIds = colabValidos.map(c => c.id);
-
-      // batidas_ponto usa colunas data+hora (não existe data_hora).
-      const diasComBatida = new Set<string>(); // 'colab|data'
-      let offset = 0;
-      while (true) {
-        const { data: batch, error } = await admin
-          .from("batidas_ponto")
-          .select("*")
-          .eq("empresa_id", empresa_id)
-          .in("colaborador_id", colabIds)
-          .gte("data", periodo_inicio)
-          .lte("data", periodo_fim)
-          // Paginação por OFFSET exige ORDER BY total — sem o desempate por
-          // id, empates em (data,hora) na fronteira de página podiam omitir
-          // ou duplicar marcações no AEJ.
-          .order("data", { ascending: true })
-          .order("hora", { ascending: true })
-          .order("id", { ascending: true })
-          .range(offset, offset + LOTE_BATIDAS - 1);
-        if (error) throw error;
-        if (!batch || batch.length === 0) break;
-
-        for (const b of contamNoDia(batch)) {
-          const c = colabById.get((b as any).colaborador_id);
-          if (!c) continue;
-          diasComBatida.add(`${(b as any).colaborador_id}|${(b as any).data}`);
-          const iso = `${(b as any).data}T${String((b as any).hora).slice(0, 5)}:00-03:00`;
-          lines.push(
-            pad(nsr++, 9) + "3" + fmtDate(iso) + fmtTime(iso) + pad(onlyDigits(c.pis_pasep), 12)
-          );
-          totalMarcacoes++;
-        }
-        if (batch.length < LOTE_BATIDAS) break;
-        offset += LOTE_BATIDAS;
-      }
-
-      // Ponte G-049 por DIA: um colaborador pode ter batidas num dia e só o
-      // timesheet (registros_ponto) noutro — exclui-se por (colab, data), não
-      // por colaborador inteiro. Paginado como as batidas.
-      let offReg = 0;
-      while (true) {
-        const { data: regs, error: rErr } = await admin
-          .from("registros_ponto")
-          .select("colaborador_id,data,entrada_1,saida_1,entrada_2,saida_2,entrada_3,saida_3")
-          .eq("empresa_id", empresa_id)
-          .in("colaborador_id", colabIds)
-          .gte("data", periodo_inicio)
-          .lte("data", periodo_fim)
-          .order("data", { ascending: true })
-          .order("id", { ascending: true }) // desempate p/ OFFSET determinístico
-          .range(offReg, offReg + LOTE_BATIDAS - 1);
-        if (rErr) throw rErr;
-        if (!regs || regs.length === 0) break;
-        for (const reg of regs) {
-          const key = `${(reg as any).colaborador_id}|${(reg as any).data}`;
-          if (diasComBatida.has(key)) continue; // dia já coberto por batidas reais
-          const c = colabById.get((reg as any).colaborador_id);
-          if (!c) continue;
-          for (const k of ["entrada_1", "saida_1", "entrada_2", "saida_2", "entrada_3", "saida_3"] as const) {
-            const hora = (reg as any)[k];
-            if (!hora) continue;
-            const iso = `${(reg as any).data}T${String(hora).slice(0, 5)}:00-03:00`;
-            lines.push(
-              pad(nsr++, 9) + "3" + fmtDate(iso) + fmtTime(iso) + pad(onlyDigits(c.pis_pasep), 12)
-            );
-            totalMarcacoes++;
-          }
-        }
-        if (regs.length < LOTE_BATIDAS) break;
-        offReg += LOTE_BATIDAS;
+    // Um horário contratual por jornada e dia da semana; dias iguais dividem o mesmo código.
+    const horarios: Horario[] = [];
+    const codigoDe = new Map<string, string>();
+    for (const j of jornadas) {
+      for (let dia = 0; dia < 7; dia++) {
+        const g = grades.find((x) => x.jornada_id === j.id && x.dia_semana % 7 === dia);
+        if (g?.dia_util === false) continue;
+        const entrada = g?.entrada ?? j.horario_entrada, saida = g?.saida ?? j.horario_saida;
+        if (!entrada || !saida) continue;
+        const comHora = g?.intervalo_inicio && g?.intervalo_fim;
+        const pares: Horario["pares"] = comHora ? [[entrada, g!.intervalo_inicio], [g!.intervalo_fim, saida]] : [[entrada, saida]];
+        const intervalo = comHora ? 0 : Number(j.intervalo_minutos ?? 0);
+        const igual = horarios.find((h) => h.intervalo === intervalo && JSON.stringify(h.pares) === JSON.stringify(pares));
+        const codigo = igual?.codigo ?? `H${horarios.length + 1}`;
+        if (!igual) horarios.push({ codigo, pares, intervalo });
+        codigoDe.set(`${j.id}|${dia}`, codigo);
       }
     }
+    const diaDaSemana = (data: string) => new Date(`${data}T12:00:00Z`).getUTCDay();
+    const horarioDe = (pessoa: string, data: string): string | null => {
+      const jornada = porId.get(pessoa)?.jornada_id;
+      if (!jornada) return null;
+      // Trabalho em dia de folga: vale o horário de outro dia da mesma jornada.
+      return codigoDe.get(`${jornada}|${diaDaSemana(data)}`) ?? [1, 2, 3, 4, 5, 6, 0].map((d) => codigoDe.get(`${jornada}|${d}`)).find(Boolean) ?? null;
+    };
 
-    // Reg 9: Trailer. NSR(9) + tipo(9) + qtd_tipo2(9) + qtd_tipo3(9) + qtd_tipo4(9) + qtd_tipo5(9) + qtd_tipo6(9) + qtd_tipo7(9)
-    lines.push(
-      pad(nsr++, 9) + "9" + pad(0, 9) + pad(totalMarcacoes, 9) + pad(0, 9) +
-      pad(colabValidos.length, 9) + pad(0, 9) + pad(0, 9)
-    );
+    const dias = new Map<string, Batida[]>();
+    for (const b of doArquivo) {
+      const chave = `${b.colaborador_id}|${b.data}`;
+      if (!dias.has(chave)) dias.set(chave, []);
+      dias.get(chave)!.push({ ...(b as Batida), motivo_desconsiderada: motivos.get(b.id) });
+    }
+    const marcacoes = [...dias.keys()].sort().flatMap((k) => marcacoesDoDia(dias.get(k)!));
 
-    const conteudo = lines.join(CRLF) + CRLF;
-    const hash = await sha256Hex(conteudo);
-    const bytes = new TextEncoder().encode(conteudo).length;
+    const usados = new Set(marcacoes.map((m) => m.relogio).filter(Boolean));
+    const relogios = reps.filter((r) => usados.has(r.id));
+    const semCpf = vinculos.filter((p) => String(p.cpf ?? "").replace(/\D/g, "").length !== 11);
+    const comMarcacao = new Set(marcacoes.map((m) => m.colaborador));
+    const semJornada = vinculos.filter((p) => comMarcacao.has(p.id) && !horarioDe(p.id, periodo_inicio));
+    const nomes = (l: Linha[], campo: string) => l.slice(0, 10).map((x) => x[campo]).join(", ") + (l.length > 10 ? ` e mais ${l.length - 10}` : "");
+    const pendencias = [
+      vinculos.length === 0 && "nenhum empregado com vínculo neste período",
+      semCpf.length > 0 && `sem CPF: ${nomes(semCpf, "nome_completo")}`,
+      semJornada.length > 0 && `sem jornada: ${nomes(semJornada, "nome_completo")}`,
+      relogios.some((r) => !r.numero_rep) && `relógio sem número de fabricação: ${nomes(relogios.filter((r) => !r.numero_rep), "unidade")}`,
+    ].filter(Boolean);
+    if (pendencias.length) {
+      return new Response(JSON.stringify({ ok: false, error: `Falta completar antes de gerar: ${pendencias.join("; ")}.`, pendencias }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const emMinutos = (h: string) => {
+      const [hh = "0", mm = "0"] = String(h).replace("-", "").split(":");
+      return Number(hh) * 60 + Number(mm);
+    };
+    const ausencias: Ausencia[] = [
+      ...faltas.filter((f) => porId.has(f.colaborador_id) && !["justificada", "abonada", "rejeitada"].includes(f.status ?? ""))
+        .map((f) => ({ colaborador: f.colaborador_id, tipo: 2 as const, data: f.data })),
+      ...banco.filter((b) => porId.has(b.colaborador_id))
+        .map((b) => ({ colaborador: b.colaborador_id, tipo: 3 as const, data: b.data, minutos: emMinutos(b.horas), movimento: b.tipo === "credito" ? (1 as const) : (2 as const) })),
+    ].sort((a, b) => a.data.localeCompare(b.data));
+
+    const { bytes: arquivo } = montarAej({
+      empregador: { cnpj: emp.cnpj, razao: emp.razao_social ?? "" },
+      inicio: periodo_inicio,
+      fim: periodo_fim,
+      geradoEm: new Date(),
+      reps: relogios.map((r) => ({ id: r.id, tipo: r.tipo_rep ?? 1, numero: r.numero_rep })),
+      vinculos: vinculos.map((p) => ({ id: p.id, cpf: p.cpf, nome: p.nome_completo, matricula: p.matricula })),
+      horarios,
+      horarioDe,
+      marcacoes,
+      ausencias,
+      // O programa é da própria empresa.
+      programa: { nome: "Departamento Pessoal", versao: "3", cnpj: emp.cnpj, razao: emp.razao_social ?? "", email: emp.email ?? "" },
+    });
+    const hash = await sha256Hex(arquivo);
+    const bytes = arquivo.length;
+    const totalMarcacoes = marcacoes.length;
 
     // Persistir metadata (idempotência garantida por unique index)
     const { data: geracao, error: gerErr } = await admin
       .from("aej_geracoes")
       .upsert({
         empresa_id, periodo_inicio, periodo_fim,
-        total_colaboradores: colabValidos.length,
+        total_colaboradores: vinculos.length,
         total_marcacoes: totalMarcacoes,
-        colaboradores_sem_pis: semPis,
+        colaboradores_sem_pis: 0, // o leiaute 002 identifica por CPF
         tamanho_bytes: bytes,
         hash_sha256: hash,
         status: "gerado",
@@ -302,9 +246,9 @@ Deno.serve(async (req) => {
       hash_sha256: hash,
       tamanho_bytes: bytes,
       total_marcacoes: totalMarcacoes,
-      total_colaboradores: colabValidos.length,
-      colaboradores_sem_pis: semPis,
-      conteudo, // TXT completo (base64 opcional em versões futuras)
+      total_colaboradores: vinculos.length,
+      // ISO 8859-1: em base64 para os acentos chegarem ao arquivo como o leiaute pede.
+      conteudo_base64: btoa(Array.from(arquivo, (c) => String.fromCharCode(c)).join("")),
     }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (e) {
     captureException(e, { fn: 'gerar-aej' });
@@ -312,4 +256,6 @@ Deno.serve(async (req) => {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);

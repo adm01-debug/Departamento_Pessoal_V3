@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import {
   useColetoresPonto,
+  useDefinirNumeroRelogio,
   useGerarTokenColetor,
   useLotesColetores,
   useRevogarColetor,
@@ -211,6 +212,71 @@ function NovoColetorDialog({
   );
 }
 
+/** O arquivo fiscal de jornada (Portaria 671) identifica o relógio por este número. */
+function NumeroRelogioDialog({
+  coletor,
+  empresaId,
+  onClose,
+}: {
+  coletor: ColetorPonto;
+  empresaId: string;
+  onClose: () => void;
+}) {
+  const [numero, setNumero] = useState(coletor.numero_rep ?? '');
+  const definir = useDefinirNumeroRelogio(empresaId);
+  const digitos = numero.replace(/\D/g, '');
+
+  const enviar = (e: FormEvent) => {
+    e.preventDefault();
+    if (digitos.length !== 17) return;
+    definir.mutate(
+      { id: coletor.id, numero: digitos },
+      {
+        onSuccess: () => {
+          toast.success('Número do relógio salvo');
+          onClose();
+        },
+        onError: (err) => toast.error(`Não foi possível salvar: ${mensagemErro(err)}`),
+      }
+    );
+  };
+
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>
+        <form onSubmit={enviar} className="space-y-4">
+          <DialogHeader>
+            <DialogTitle>Número de fabricação — {coletor.unidade}</DialogTitle>
+            <DialogDescription>
+              Está na etiqueta do relógio e no comprovante de ponto. São 17 dígitos, e o arquivo fiscal de jornada
+              precisa dele.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="relogio-numero">Número</Label>
+            <Input
+              id="relogio-numero"
+              inputMode="numeric"
+              value={numero}
+              maxLength={25}
+              onChange={(e) => setNumero(e.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">{digitos.length} de 17 dígitos</p>
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancelar
+            </Button>
+            <Button type="submit" disabled={digitos.length !== 17 || definir.isPending}>
+              {definir.isPending ? 'Salvando…' : 'Salvar'}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 type Confirmacao = { tipo: 'rotacionar' | 'revogar'; coletor: ColetorPonto } | null;
 
 function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
@@ -220,6 +286,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
   const [novoAberto, setNovoAberto] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [confirmacao, setConfirmacao] = useState<Confirmacao>(null);
+  const [numeroDe, setNumeroDe] = useState<ColetorPonto | null>(null);
 
   const confirmar = () => {
     if (!confirmacao) return;
@@ -260,6 +327,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
             <TableHead>Status</TableHead>
             <TableHead>Último contato</TableHead>
             <TableHead>Versão</TableHead>
+            <TableHead>Nº de fabricação</TableHead>
             <TableHead>Token</TableHead>
             {isAdmin && <TableHead className="text-right">Ações</TableHead>}
           </TableRow>
@@ -279,6 +347,16 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
                 </TableCell>
                 <TableCell>{dataHora(c.ultimo_contato_em)}</TableCell>
                 <TableCell>{c.versao_coletor || '—'}</TableCell>
+                <TableCell>
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className={cn('h-auto p-0 font-mono text-xs', !c.numero_rep && 'text-destructive')}
+                    onClick={() => setNumeroDe(c)}
+                  >
+                    {c.numero_rep || 'Informar'}
+                  </Button>
+                </TableCell>
                 <TableCell className="font-mono text-xs">{c.token_prefixo}…</TableCell>
                 {isAdmin && (
                   <TableCell className="text-right whitespace-nowrap">
@@ -325,6 +403,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
         <NovoColetorDialog open={novoAberto} onOpenChange={setNovoAberto} empresaId={empresaId} onToken={setToken} />
       )}
       <TokenGeradoDialog token={token} onClose={() => setToken(null)} />
+      {numeroDe && <NumeroRelogioDialog coletor={numeroDe} empresaId={empresaId} onClose={() => setNumeroDe(null)} />}
       <AlertDialog open={!!confirmacao} onOpenChange={(o) => !o && setConfirmacao(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

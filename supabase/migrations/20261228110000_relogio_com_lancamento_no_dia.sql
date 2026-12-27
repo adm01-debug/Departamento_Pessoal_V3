@@ -3,8 +3,10 @@
 --      continua guardado, sem contar. Vale tambem quando o relogio corrige a hora para uma ja lancada;
 --   2. pessoa em duas sedes, com lancamento no dia: as batidas das duas entram;
 --   3. batida criada pela conferencia do arquivo do relogio nao ocupa posicao do relogio;
---   4. horario repetido avisa em portugues, e a correcao traz de volta uma batida so.
--- So CREATE OR REPLACE e um gatilho. Nenhum dado existente muda. Pode rodar mais de uma vez.
+--   4. horario repetido avisa em portugues, e a correcao traz de volta uma batida so;
+--   5. numero de fabricacao do relogio, que o arquivo fiscal (AEJ) exige, e o codigo de acesso so para o servidor;
+--   6. conferencia do AFD que o relogio emite: por CPF (formato atual) ou PIS (antigo), na hora de Brasilia.
+-- Nenhum dado existente muda. Pode rodar mais de uma vez.
 
 -- 1. A DO RELOGIO E A ORIGINAL ---------------------------------------------------
 CREATE OR REPLACE FUNCTION public.fn_relogio_confirma_lancamento()
@@ -348,3 +350,101 @@ BEGIN
   RETURN NULL;
 END
 $fn$;
+
+-- 5. NUMERO DE FABRICACAO DO RELOGIO ---------------------------------------------
+ALTER TABLE public.ponto_rep_dispositivos
+  ADD COLUMN IF NOT EXISTS numero_rep text,
+  ADD COLUMN IF NOT EXISTS tipo_rep smallint NOT NULL DEFAULT 1,
+  DROP CONSTRAINT IF EXISTS ponto_rep_dispositivos_numero_rep_chk,
+  ADD CONSTRAINT ponto_rep_dispositivos_numero_rep_chk CHECK (numero_rep ~ '^[0-9]{17}$'),
+  DROP CONSTRAINT IF EXISTS ponto_rep_dispositivos_tipo_rep_chk,
+  ADD CONSTRAINT ponto_rep_dispositivos_tipo_rep_chk CHECK (tipo_rep IN (1, 2, 3));
+COMMENT ON COLUMN public.ponto_rep_dispositivos.numero_rep IS 'Numero de fabricacao, 17 digitos. O AEJ da Portaria 671 exige quando ha marcacao original do relogio.';
+COMMENT ON COLUMN public.ponto_rep_dispositivos.tipo_rep IS '1 REP-C (relogio de parede), 2 REP-A, 3 REP-P.';
+
+-- O navegador le o relogio, menos o codigo de acesso.
+REVOKE SELECT ON public.ponto_rep_dispositivos FROM authenticated;
+GRANT SELECT (id, empresa_id, nome, unidade, token_prefixo, ativo, revogado_em, ultimo_contato_em, ultima_marcacao_em, versao_coletor,
+  created_at, updated_at, numero_rep, tipo_rep) ON public.ponto_rep_dispositivos TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.definir_numero_relogio(_dispositivo_id uuid, _numero text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v public.ponto_rep_dispositivos;
+  v_numero text := regexp_replace(COALESCE(_numero, ''), '\D', '', 'g');
+BEGIN
+  SELECT * INTO v FROM public.ponto_rep_dispositivos d WHERE d.id = _dispositivo_id FOR UPDATE;
+  IF NOT FOUND OR NOT COALESCE(public.pode_gerir_rh(v.empresa_id), false) THEN
+    RAISE EXCEPTION 'Só o RH ou o administrador da empresa informa o número do relógio.' USING ERRCODE = '42501';
+  END IF;
+  IF v_numero !~ '^[0-9]{17}$' THEN
+    RAISE EXCEPTION 'O número de fabricação tem 17 dígitos.' USING ERRCODE = '22023';
+  END IF;
+  UPDATE public.ponto_rep_dispositivos SET numero_rep = v_numero, updated_at = now() WHERE id = v.id;
+  INSERT INTO public.audit_log (tabela, registro_id, acao, user_id, empresa_id, dados_anteriores, dados_novos)
+  VALUES ('ponto_rep_dispositivos', v.id, 'UPDATE', auth.uid(), v.empresa_id, jsonb_build_object('numero_rep', v.numero_rep), jsonb_build_object('numero_rep', v_numero));
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.definir_numero_relogio(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.definir_numero_relogio(uuid, text) TO authenticated, service_role;
+
+-- 6. CONFERENCIA DO ARQUIVO DO RELOGIO (AFD) ----------------------------------------
+ALTER TABLE public.afdt_importacoes
+  DROP CONSTRAINT IF EXISTS afdt_importacoes_tipo_check,
+  ADD CONSTRAINT afdt_importacoes_tipo_check CHECK (tipo IN ('AFD', 'AFDT', 'ACJEF', 'AEJ'));
+ALTER TABLE public.afdt_divergencias ADD COLUMN IF NOT EXISTS cpf text;
+COMMENT ON COLUMN public.afdt_divergencias.cpf IS 'CPF lido no arquivo: e o que o AFD da Portaria 671 traz. O antigo trazia PIS.';
+
+CREATE OR REPLACE FUNCTION public.reconciliar_afdt(_importacao_id uuid, _janela_seg integer DEFAULT 300)
+RETURNS TABLE(total integer, ok integer, sem_colaborador integer, sem_batida integer)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_empresa uuid;
+BEGIN
+  SELECT i.empresa_id INTO v_empresa FROM public.afdt_importacoes i WHERE i.id = _importacao_id FOR UPDATE;
+  IF v_empresa IS NULL THEN RAISE EXCEPTION 'Importação não encontrada'; END IF;
+  IF NOT COALESCE(public.pode_gerir_rh(v_empresa), false) THEN
+    RAISE EXCEPTION 'Sem permissão nesta empresa' USING ERRCODE = '42501';
+  END IF;
+
+  -- Refaz so o que esta em aberto: o que o RH ja resolveu fica como esta.
+  DELETE FROM public.afdt_divergencias d WHERE d.importacao_id = _importacao_id AND NOT d.resolvido;
+
+  INSERT INTO public.afdt_divergencias
+    (importacao_id, empresa_id, registro_raw_id, colaborador_id, batida_id, cpf, pis, data_hora_afdt, tipo, delta_segundos)
+  SELECT _importacao_id, v_empresa, r.id, c.id, b.id, r.cpf, r.pis, r.data_hora_marcacao,
+         CASE WHEN c.id IS NULL THEN 'sem_colaborador' WHEN b.id IS NULL THEN 'sem_batida' ELSE 'ok' END,
+         extract(epoch FROM l.local - b.quando)::int
+    FROM public.afdt_registros_raw r
+   -- batidas_ponto guarda a hora de parede; o arquivo traz o instante.
+   CROSS JOIN LATERAL (SELECT r.data_hora_marcacao AT TIME ZONE 'America/Sao_Paulo' AS local) l
+    LEFT JOIN LATERAL (
+      SELECT p.id FROM public.colaboradores p
+       WHERE p.empresa_id = v_empresa
+         AND (regexp_replace(p.cpf, '\D', '', 'g') = r.cpf OR regexp_replace(p.pis_pasep, '\D', '', 'g') = r.pis)
+       -- recontratado tem dois cadastros: vale o que estava em vigor no dia
+       ORDER BY (p.data_admissao <= l.local::date AND COALESCE(p.data_desligamento, l.local::date) >= l.local::date) DESC NULLS LAST,
+                p.data_admissao DESC NULLS LAST
+       LIMIT 1) c ON true
+    LEFT JOIN LATERAL (
+      SELECT x.id, x.data + x.hora AS quando FROM public.batidas_ponto x
+       WHERE x.colaborador_id = c.id AND x.desconsiderada_em IS NULL
+         AND x.data BETWEEN l.local::date - 1 AND l.local::date + 1
+         AND x.data + x.hora BETWEEN l.local - make_interval(secs => _janela_seg) AND l.local + make_interval(secs => _janela_seg)
+       ORDER BY abs(extract(epoch FROM x.data + x.hora - l.local))
+       LIMIT 1) b ON true
+   WHERE r.importacao_id = _importacao_id
+     AND r.tipo_registro IN ('3', '7')
+     AND r.data_hora_marcacao IS NOT NULL
+     AND COALESCE(r.cpf, r.pis) IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM public.afdt_divergencias d WHERE d.registro_raw_id = r.id);
+
+  RETURN QUERY
+  SELECT count(*)::int, count(*) FILTER (WHERE d.tipo = 'ok' OR d.resolvido)::int,
+         count(*) FILTER (WHERE d.tipo = 'sem_colaborador' AND NOT d.resolvido)::int,
+         count(*) FILTER (WHERE d.tipo = 'sem_batida' AND NOT d.resolvido)::int
+    FROM public.afdt_divergencias d WHERE d.importacao_id = _importacao_id;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.reconciliar_afdt(uuid, integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.reconciliar_afdt(uuid, integer) TO authenticated, service_role;

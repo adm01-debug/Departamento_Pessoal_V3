@@ -16975,7 +16975,9 @@ export type Database = {
           empresa_id: string
           id: string
           nome: string
+          numero_rep: string | null
           revogado_em: string | null
+          tipo_rep: number
           token_hash: string
           token_prefixo: string
           ultima_marcacao_em: string | null
@@ -16991,6 +16993,7 @@ export type Database = {
           empresa_id: string
           id?: string
           nome: string
+          numero_rep?: string | null
           revogado_em?: string | null
           token_hash: string
           token_prefixo: string
@@ -17007,7 +17010,10 @@ export type Database = {
           empresa_id?: string
           id?: string
           nome?: string
+          numero_rep?: string | null
           revogado_em?: string | null
+          tipo_rep?: number
+          tipo_rep?: number
           token_hash?: string
           token_prefixo?: string
           ultima_marcacao_em?: string | null
@@ -25570,6 +25576,10 @@ export type Database = {
         }
       }
       cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      definir_numero_relogio: {
+        Args: { _dispositivo_id: string; _numero: string }
+        Returns: undefined
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
