@@ -158,6 +158,9 @@ export default function GovernancaDadosPage() {
   const idTitular = useId();
   const idRetencao = useId();
   const idMascara = useId();
+  const idFiltroSensibilidade = useId();
+  const idFiltroTabela = useId();
+  const idFiltroBaseLegal = useId();
   const idObservacao = useId();
   const idJustificativa = useId();
   const idBusca = useId();
@@ -402,9 +405,11 @@ export default function GovernancaDadosPage() {
               </div>
 
               <div className="min-w-[170px]">
-                <Label className="text-xs text-muted-foreground">Sensibilidade</Label>
+                <Label htmlFor={idFiltroSensibilidade} className="text-xs text-muted-foreground">
+                  Sensibilidade
+                </Label>
                 <Select value={filtroSensibilidade} onValueChange={setFiltroSensibilidade}>
-                  <SelectTrigger aria-label="Filtrar por sensibilidade">
+                  <SelectTrigger id={idFiltroSensibilidade} aria-label="Filtrar por sensibilidade">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -419,9 +424,11 @@ export default function GovernancaDadosPage() {
               </div>
 
               <div className="min-w-[180px]">
-                <Label className="text-xs text-muted-foreground">Tabela</Label>
+                <Label htmlFor={idFiltroTabela} className="text-xs text-muted-foreground">
+                  Tabela
+                </Label>
                 <Select value={filtroTabela} onValueChange={setFiltroTabela}>
-                  <SelectTrigger aria-label="Filtrar por tabela">
+                  <SelectTrigger id={idFiltroTabela} aria-label="Filtrar por tabela">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -436,9 +443,11 @@ export default function GovernancaDadosPage() {
               </div>
 
               <div className="min-w-[190px]">
-                <Label className="text-xs text-muted-foreground">Base legal</Label>
+                <Label htmlFor={idFiltroBaseLegal} className="text-xs text-muted-foreground">
+                  Base legal
+                </Label>
                 <Select value={filtroBaseLegal} onValueChange={setFiltroBaseLegal}>
-                  <SelectTrigger aria-label="Filtrar por base legal">
+                  <SelectTrigger id={idFiltroBaseLegal} aria-label="Filtrar por base legal">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

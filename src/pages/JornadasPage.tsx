@@ -85,6 +85,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
                 </Label>
                 <Input
                   type="time"
+                  aria-label={`Entrada de ${label}`}
                   value={l.entrada}
                   disabled={!l.dia_util}
                   onChange={(e) => setDraft((d) => ({ ...d, [value]: { ...linha(value), entrada: e.target.value } }))}
@@ -92,6 +93,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
                 />
                 <Input
                   type="time"
+                  aria-label={`Saída de ${label}`}
                   value={l.saida}
                   disabled={!l.dia_util}
                   onChange={(e) => setDraft((d) => ({ ...d, [value]: { ...linha(value), saida: e.target.value } }))}
