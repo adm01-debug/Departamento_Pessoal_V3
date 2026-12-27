@@ -33,7 +33,7 @@ describe('ForaDaFolhaAviso', () => {
 
   it('não aparece quando ninguém ficou de fora', async () => {
     const { container } = abrir(ok(), ok());
-    await waitFor(() => expect(from).toHaveBeenCalled());
+    await waitFor(() => expect(from).toHaveBeenCalledWith('colaboradores'));
     expect(container).toBeEmptyDOMElement();
   });
 
