@@ -36,6 +36,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
+import { DivisorHoraCard } from '@/components/settings/DivisorHoraCard';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   FolhaKPIs,
@@ -372,6 +373,7 @@ export default function FolhaPagamentoPage() {
           </div>
 
           <div className="space-y-6">
+            {!isLoading && <DivisorHoraCard competencia={competenciaDB} usados={resumo?.divisorHora} />}
             <FolhaESocialSync competencia={competencia} />
             <FolhaAuditTimeline competencia={competencia} empresaId={empresaAtual?.id} />
             <Card className="border rounded-2xl bg-primary/5">

@@ -34,9 +34,9 @@ export const parametrosFolhaService = {
   },
 
   /**
-   * Divisor da hora por data (`parametros_fiscais`). Diferente do percentual
-   * acima, falha de leitura para o cálculo: usar 220 calado pagaria hora extra a
-   * menos se o divisor já tiver mudado.
+   * Divisor da hora por data (`parametros_fiscais`; sem linha, a tabela legal).
+   * Diferente do percentual acima, falha de leitura para o cálculo: divisor
+   * errado calado pagaria a hora a menos.
    */
   async divisores(): Promise<DivisorPorData[]> {
     const { data, error } = await supabase
@@ -46,5 +46,15 @@ export const parametrosFolhaService = {
       .eq('ativo', true);
     if (error) throw error;
     return lerDivisores(data);
+  },
+
+  /** O banco confere quem pede (administrador ou RH de todas as empresas), exige o motivo e registra. */
+  async definirDivisor(aPartirDe: string, horas: number, motivo: string): Promise<void> {
+    const { error } = await supabase.rpc('definir_divisor_hora', {
+      p_a_partir_de: aPartirDe,
+      p_horas: horas,
+      p_motivo: motivo,
+    });
+    if (error) throw error;
   },
 };

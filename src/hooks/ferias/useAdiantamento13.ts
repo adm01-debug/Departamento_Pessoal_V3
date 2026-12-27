@@ -16,7 +16,8 @@ export interface SolicitarAdiant13Input {
 export interface SolicitarAdiant13Result {
   ok: boolean;
   ano: number;
-  valor: number;
+  /** Só vem para a própria pessoa. */
+  valor: number | null;
   meses_avos: number;
 }
 
@@ -32,7 +33,9 @@ export function useSolicitarAdiantamento13() {
     },
     onSuccess: (res) => {
       toast.success(
-        `Adiantamento do 13º aprovado — R$ ${res.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (${res.meses_avos} avos/${res.ano}).`
+        res.valor === null
+          ? `Adiantamento do 13º de ${res.ano} registrado.`
+          : `Adiantamento do 13º de ${res.ano} registrado: R$ ${res.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}.`
       );
       qc.invalidateQueries({ queryKey: ['ferias'] });
     },

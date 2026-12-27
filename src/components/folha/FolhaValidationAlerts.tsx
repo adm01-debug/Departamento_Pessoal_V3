@@ -17,6 +17,8 @@ interface FolhaResumo {
   /** Alerta gravado pelo banco em folhas_pagamento.alerta_calculo. */
   alertaCalculo?: AlertaCalculoFolha | null;
   tabelasProvisorias?: string[];
+  feriasSemAprovacao?: number;
+  feriasSemPagamento?: number;
 }
 
 export function FolhaValidationAlerts({
@@ -44,6 +46,23 @@ export function FolhaValidationAlerts({
   if (resumo.tabelasProvisorias?.length) {
     alerts.push({ type: 'critical', msg: avisoProvisorio(resumo.tabelasProvisorias), icon: AlertCircle });
     score -= 40;
+  }
+
+  if (resumo.feriasSemAprovacao) {
+    alerts.push({
+      type: 'warning',
+      msg: `Férias pedidas neste mês e ainda não aprovadas: ${resumo.feriasSemAprovacao}. O salário saiu cheio. Aprove ou recuse e recalcule.`,
+      icon: AlertCircle,
+    });
+    score -= 20;
+  }
+  if (resumo.feriasSemPagamento) {
+    alerts.push({
+      type: 'warning',
+      msg: `Recibos de férias sem pagamento registrado: ${resumo.feriasSemPagamento}. A folha desconta esse valor como já pago. Confirme o pagamento em Férias.`,
+      icon: AlertCircle,
+    });
+    score -= 20;
   }
 
   if (resumo.colaboradores === 0) {
