@@ -54,7 +54,6 @@ import {
   FolhaESocialSync,
   RecalculoProvisorioCard,
 } from '@/components/folha';
-import { divisorDaHora } from '@/calculators/tabelas';
 import {
   buildFolhaResumo,
   podeEncerrarFolha,
@@ -292,7 +291,7 @@ export default function FolhaPagamentoPage() {
           </Button>
           <RubricasDialog />
           <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-          <Simulador13Dialog />
+          <Simulador13Dialog empresaId={empresaAtual?.id} />
           <SimuladorWhatIf />
           <AlertDialog>
             <AlertDialogTrigger asChild>
@@ -356,7 +355,6 @@ export default function FolhaPagamentoPage() {
                 totalDescontos={resumo.totalDescontos}
                 faixaInss="Progressiva"
                 faixaIrrf="Progressiva"
-                divisor={divisorDaHora(competenciaDB)}
               />
             )}
           </div>

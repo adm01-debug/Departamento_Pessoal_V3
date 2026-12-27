@@ -15,7 +15,8 @@ import {
  */
 export function parcelaSeguroDesemprego(salarioMedio: number, data: Referencia): number | null {
   try {
-    const t = consultar(SEGURO_DESEMPREGO, 'seguro-desemprego', data).valor;
+    const { valor: t, provisoria } = consultar(SEGURO_DESEMPREGO, 'seguro-desemprego', data);
+    if (provisoria) return null;
     // Contas em milésimos de centavo: em float, 2.166,655 virava 2.166,65.
     const cents = (v: number) => Math.round(v * 100);
     const media = cents(salarioMedio);

@@ -18,11 +18,10 @@ interface FolhaComposicaoProps {
   horasExtras?: number;
   dsr?: number;
   decimoTerceiro?: number;
-  horasFalta?: number;
+  /** Valor descontado de faltas, como a folha calculou (evento 5005). */
+  valorFaltas?: number;
   faixaInss: string;
   faixaIrrf: string;
-  /** Horas do mês usadas no valor da hora (`divisorDaHora` da competência). */
-  divisor: number;
 }
 
 export function FolhaComposicao({
@@ -34,13 +33,10 @@ export function FolhaComposicao({
   horasExtras = 0,
   dsr = 0,
   decimoTerceiro = 0,
-  horasFalta = 0,
+  valorFaltas = 0,
   faixaInss,
   faixaIrrf,
-  divisor,
 }: FolhaComposicaoProps) {
-  const valorFaltas = (totalProventos / divisor) * (horasFalta || 0);
-
   const items = [
     {
       label: 'Salário Base + Adicionais',

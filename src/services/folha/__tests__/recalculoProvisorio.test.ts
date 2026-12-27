@@ -48,7 +48,10 @@ const linhas = {
 
 // Simula a chegada da portaria: valores fictícios, só para provar o caminho.
 const vaga = INSS.find((v) => v.de === '2027-01-01')!;
-beforeEach(() => responder(linhas));
+beforeEach(() => {
+  responder(linhas);
+  definirPoliticaParaTeste('recusar');
+});
 afterEach(() => {
   vaga.valor = null;
   definirPoliticaParaTeste();
