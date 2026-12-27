@@ -499,6 +499,8 @@ BEGIN
        || ' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))'),
       ('public.medida_arquivar(uuid,text)',
        'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)', 'COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false)'),
+      ('public.aplicar_medida_folha_ponto(uuid)',
+       'v_medida.empresa_id = ANY (SELECT get_user_empresas(auth.uid()))', 'COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false)'),
       ('public.medida_enviar_aprovacao(uuid)',
        'public.user_belongs_to_empresa(v_uid, v_medida.empresa_id)', 'COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false)')
     ) t(funcao, de, para)
