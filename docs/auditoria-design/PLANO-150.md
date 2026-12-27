@@ -733,7 +733,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg 'sm:space-x-2' src` sem resultado (hoje 4 linhas). `rg -c 'mt-2 sm:mt-0' src/components/ui/alert-dialog.tsx` sem resultado (hoje 1). `rg -c 'sm:gap-0' src/components/ferias/FeriasRelatorioDialog.tsx` sem resultado (hoje 1). Em /cargos, janela Novo Cargo: 8px entre Salvar e Cancelar em 375 e em 1366x768. Numa confirmação de exclusão e na janela do kit de onboarding, também 8px nas duas larguras. O teste KitOnboardingDialog passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 2 — Fundação
 
