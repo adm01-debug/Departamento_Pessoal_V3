@@ -1,16 +1,24 @@
 -- Gravacoes que falhavam em toda chamada, por usar coluna que nao existe ou deixar de preencher uma obrigatoria:
---   1. ponto: registrar_batida_ponto (bater ponto pela tela);
+--   1. ponto: registrar_batida_ponto (bater ponto pela tela). Fora do RH, vale a hora do servidor;
 --   2. ferias: programacao (mover, aprovar, rejeitar, converter), comunicado de ferias coletivas e a trilha do
 --      pagamento. Mover passa a conferir o papel, como aprovar e rejeitar. Converter cria as ferias com os
 --      valores obrigatorios e diz o que falta quando nao da;
 --   3. promo_colaboradores_publicos: a ponte do Promo Gifts chama e a funcao nao existia.
 --   4. medida disciplinar: contestar, responder a contestacao e dar ciencia pelo link;
---   5. ajuste de ponto aprovado, que tambem conferia uma situacao que a tabela nao aceita;
+--   5. pedido de ajuste de ponto: a regra de acesso so aceitava situacoes que a tabela recusa, entao ninguem
+--      criava nem aprovava. Aprovar passa a criar a batida na mesma transacao;
 --   6. avisos agendados de contrato (vencimento e assinatura);
 --   7. alertas de tarefa que estourou o tempo e de login com erro.
 -- Nenhum dado existente e alterado. Assinaturas e permissoes de execucao nao mudam. Pode rodar mais de uma vez.
 
 -- 1. PONTO ---------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.ponto_periodo_fechado(_data date)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+  SELECT EXISTS (SELECT 1 FROM public.periodos_ponto pp
+                  WHERE pp.status IN ('fechado', 'fechada', 'closed', 'homologado') AND _data BETWEEN pp.data_inicio AND pp.data_fim);
+$fn$;
+REVOKE ALL ON FUNCTION public.ponto_periodo_fechado(date) FROM PUBLIC, anon, authenticated;
+
 CREATE OR REPLACE FUNCTION public.registrar_batida_ponto(p_colaborador_id uuid, p_empresa_id uuid, p_data date, p_hora time without time zone, p_tipo text, p_origem text DEFAULT 'web'::text, p_latitude numeric DEFAULT NULL::numeric, p_longitude numeric DEFAULT NULL::numeric, p_precisao_metros integer DEFAULT NULL::integer, p_dispositivo_id text DEFAULT 'web-browser'::text, p_dentro_raio boolean DEFAULT true, p_timezone text DEFAULT 'America/Sao_Paulo'::text, p_hash_integridade text DEFAULT NULL::text, p_foto_biometria_url text DEFAULT NULL::text, p_metadata jsonb DEFAULT NULL::jsonb) RETURNS public.batidas_ponto
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'public'
@@ -24,6 +32,8 @@ DECLARE
   v_local_id uuid;
   v_dentro boolean := true;
   v_distancia numeric;
+  v_data date := p_data;
+  v_hora time := p_hora;
 BEGIN
   SELECT empresa_id, local_trabalho_id INTO v_real_empresa_id, v_local_id
     FROM public.colaboradores WHERE id = p_colaborador_id;
@@ -35,6 +45,16 @@ BEGIN
           OR public.pode_gerir_rh(p_empresa_id)
           OR public.pode_gerir_pessoas(p_empresa_id)) THEN
     RAISE EXCEPTION 'Sem permissao para registrar ponto deste colaborador';
+  END IF;
+
+  -- Só o RH informa data e hora (lançamento atrasado). Para os demais vale o relógio do servidor, como em
+  -- p_dentro_raio: o que o navegador manda não decide. Horário diferente é pedido de ajuste.
+  IF NOT COALESCE(public.pode_gerir_rh(p_empresa_id), false) THEN
+    v_data := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+    v_hora := date_trunc('minute', now() AT TIME ZONE 'America/Sao_Paulo')::time;
+  END IF;
+  IF public.ponto_periodo_fechado(v_data) THEN
+    RAISE EXCEPTION 'Período de ponto fechado: a batida não pode ser incluída.' USING ERRCODE = 'check_violation';
   END IF;
 
   -- Geofence conferido aqui, nunca confiando em p_dentro_raio.
@@ -60,14 +80,14 @@ BEGIN
   END IF;
 
   PERFORM pg_advisory_xact_lock(
-    hashtext(p_colaborador_id::text || p_data::text)
+    hashtext(p_colaborador_id::text || v_data::text)
   );
 
   SELECT COALESCE(MAX(ordem), 0) + 1
     INTO v_ordem
     FROM public.batidas_ponto
    WHERE colaborador_id = p_colaborador_id
-     AND data = p_data;
+     AND data = v_data;
 
   INSERT INTO public.batidas_ponto (
     colaborador_id, empresa_id, data, hora, ordem, tipo, origem,
@@ -75,7 +95,7 @@ BEGIN
     dentro_raio, timezone, foto_biometria_url, device_metadata
     -- hash_integridade fica de fora de proposito: trg_enforce_batida_ponto_hash sela o que foi gravado.
   ) VALUES (
-    p_colaborador_id, p_empresa_id, p_data, p_hora, v_ordem, p_tipo, p_origem,
+    p_colaborador_id, p_empresa_id, v_data, v_hora, v_ordem, p_tipo, p_origem,
     p_latitude, p_longitude, p_precisao_metros, p_dispositivo_id,
     v_dentro, p_timezone, p_foto_biometria_url,
     COALESCE(p_metadata, '{}'::jsonb) || jsonb_strip_nulls(jsonb_build_object('device_hash', p_hash_integridade))
@@ -611,7 +631,51 @@ BEGIN
 END;
 $function$;
 
--- 5. AJUSTE DE PONTO APROVADO -------------------------------------------------
+-- 5. PEDIDO DE AJUSTE DE PONTO --------------------------------------------------
+-- Quem decide: RH e administrador; o gestor, menos o proprio pedido.
+CREATE OR REPLACE FUNCTION public.pode_decidir_ajuste_ponto(_empresa_id uuid, _colaborador_id uuid)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+  SELECT COALESCE(public.pode_gerir_rh(_empresa_id), false)
+      OR (COALESCE(public.pode_gerir_pessoas(_empresa_id), false)
+          AND NOT COALESCE(public.sou_o_colaborador(_colaborador_id), false)
+          -- cadastro ainda nao ligado ao login: reconhece pelo e-mail
+          AND NOT EXISTS (SELECT 1 FROM public.colaboradores c JOIN auth.users u ON u.id = auth.uid()
+                           WHERE c.id = _colaborador_id AND lower(btrim(u.email)) IN (lower(btrim(c.email)), lower(btrim(c.email_corporativo)))));
+$fn$;
+REVOKE ALL ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) TO authenticated, service_role;
+
+-- audit-migration-style: allow-silent-drop recriada logo abaixo com as situacoes que a tabela aceita
+DROP POLICY IF EXISTS "Colaboradores criam rascunho ou enviada" ON public.solicitacoes_ajuste_ponto;
+-- audit-migration-style: allow-silent-drop criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS ajuste_ponto_pessoa_cria ON public.solicitacoes_ajuste_ponto;
+CREATE POLICY ajuste_ponto_pessoa_cria ON public.solicitacoes_ajuste_ponto FOR INSERT TO authenticated
+  WITH CHECK (public.sou_o_colaborador(colaborador_id) AND status = 'pendente' AND public.pertence_a_empresa(empresa_id)
+              AND aprovado_por IS NULL AND analisado_por IS NULL AND data_analise IS NULL);
+
+-- audit-migration-style: allow-silent-drop recriada logo abaixo com as situacoes que a tabela aceita
+DROP POLICY IF EXISTS "Colaboradores editam seus rascunhos" ON public.solicitacoes_ajuste_ponto;
+-- audit-migration-style: allow-silent-drop criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS ajuste_ponto_pessoa_edita_pendente ON public.solicitacoes_ajuste_ponto;
+CREATE POLICY ajuste_ponto_pessoa_edita_pendente ON public.solicitacoes_ajuste_ponto FOR UPDATE TO authenticated
+  USING (public.sou_o_colaborador(colaborador_id) AND status = 'pendente')
+  WITH CHECK (public.sou_o_colaborador(colaborador_id) AND status IN ('pendente', 'cancelada') AND public.pertence_a_empresa(empresa_id));
+
+-- audit-migration-style: allow-silent-drop recriada logo abaixo com as situacoes que a tabela aceita
+DROP POLICY IF EXISTS "Colaboradores deletam seus rascunhos" ON public.solicitacoes_ajuste_ponto;
+-- audit-migration-style: allow-silent-drop criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS ajuste_ponto_pessoa_apaga_rascunho ON public.solicitacoes_ajuste_ponto;
+CREATE POLICY ajuste_ponto_pessoa_apaga_rascunho ON public.solicitacoes_ajuste_ponto FOR DELETE TO authenticated
+  USING (public.sou_o_colaborador(colaborador_id) AND status = 'pendente' AND rascunho IS TRUE);
+
+-- audit-migration-style: allow-silent-drop recriada logo abaixo com as situacoes que a tabela aceita
+DROP POLICY IF EXISTS "Gestores e RH aprovam solicitações" ON public.solicitacoes_ajuste_ponto;
+-- audit-migration-style: allow-silent-drop criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS ajuste_ponto_decisao ON public.solicitacoes_ajuste_ponto;
+CREATE POLICY ajuste_ponto_decisao ON public.solicitacoes_ajuste_ponto FOR UPDATE TO authenticated
+  USING (public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id))
+  WITH CHECK (public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id));
+
 CREATE OR REPLACE FUNCTION public.processar_ajuste_aprovado(p_solicitacao_id uuid)
  RETURNS void
  LANGUAGE plpgsql
@@ -628,7 +692,7 @@ BEGIN
         RAISE EXCEPTION 'Solicitação não encontrada';
     END IF;
 
-    IF NOT public.pode_gerir_rh(v_solicitacao.empresa_id) THEN
+    IF NOT public.pode_decidir_ajuste_ponto(v_solicitacao.empresa_id, v_solicitacao.colaborador_id) THEN
         RAISE EXCEPTION 'Sem permissão para processar este ajuste';
     END IF;
 
@@ -637,8 +701,18 @@ BEGIN
         RAISE EXCEPTION 'Apenas solicitações aprovadas podem ser processadas';
     END IF;
 
+    IF public.ponto_periodo_fechado(v_solicitacao.data_ponto) THEN
+        RAISE EXCEPTION 'Período de ponto fechado: o ajuste não pode mais virar batida.' USING ERRCODE = 'check_violation';
+    END IF;
+
     -- mesma trava e mesma conta de registrar_batida_ponto
     PERFORM pg_advisory_xact_lock(hashtext(v_solicitacao.colaborador_id::text || v_solicitacao.data_ponto::text));
+    -- a aprovacao ja criou a batida: quem chamar de novo nao duplica
+    IF EXISTS (SELECT 1 FROM public.batidas_ponto b
+                WHERE b.colaborador_id = v_solicitacao.colaborador_id AND b.data = v_solicitacao.data_ponto
+                  AND b.device_metadata ->> 'solicitacao_ajuste_id' = v_solicitacao.id::text) THEN
+        RETURN;
+    END IF;
     SELECT COALESCE(MAX(ordem), 0) + 1 INTO v_ordem FROM public.batidas_ponto
      WHERE colaborador_id = v_solicitacao.colaborador_id AND data = v_solicitacao.data_ponto;
 
@@ -666,10 +740,64 @@ BEGIN
         true,
         auth.uid()::text,
         v_solicitacao.motivo,
-        jsonb_build_object('solicitacao_ajuste_id', v_solicitacao.id)
+        -- o dia como estava antes do ajuste fica guardado na propria batida
+        jsonb_build_object('solicitacao_ajuste_id', v_solicitacao.id, 'hora_original', v_solicitacao.hora_original,
+          'batidas_antes', (SELECT COALESCE(jsonb_agg(to_char(b.hora, 'HH24:MI') || ' ' || b.tipo ORDER BY b.ordem), '[]'::jsonb)
+                              FROM public.batidas_ponto b
+                             WHERE b.colaborador_id = v_solicitacao.colaborador_id AND b.data = v_solicitacao.data_ponto))
     );
 END;
 $function$;
+
+-- Quem decidiu e quando saem do banco, nao da tela; e quem decide nao muda o que foi pedido.
+CREATE OR REPLACE FUNCTION public.fn_ajuste_ponto_decisao()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RETURN NEW;  -- chave de servico
+  END IF;
+  IF (NEW.colaborador_id, NEW.empresa_id) IS DISTINCT FROM (OLD.colaborador_id, OLD.empresa_id) THEN
+    RAISE EXCEPTION 'O pedido de ajuste nao muda de pessoa nem de empresa' USING ERRCODE = '42501';
+  END IF;
+  IF (NEW.data_ponto, NEW.hora_original, NEW.hora_sugerida, NEW.tipo_ponto, NEW.motivo)
+       IS DISTINCT FROM (OLD.data_ponto, OLD.hora_original, OLD.hora_sugerida, OLD.tipo_ponto, OLD.motivo)
+     AND NOT (OLD.status = 'pendente' AND NEW.status = 'pendente' AND public.sou_o_colaborador(OLD.colaborador_id)) THEN
+    RAISE EXCEPTION 'So a pessoa muda o proprio pedido, e enquanto ele esta pendente' USING ERRCODE = '42501';
+  END IF;
+  IF NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('em_analise', 'aprovada', 'rejeitada', 'estornada') THEN
+    NEW.analisado_por := auth.uid();
+    NEW.data_analise := now();
+    NEW.aprovado_por := CASE WHEN NEW.status = 'aprovada' THEN auth.uid() ELSE OLD.aprovado_por END;
+  ELSE
+    NEW.analisado_por := OLD.analisado_por;
+    NEW.data_analise := OLD.data_analise;
+    NEW.aprovado_por := OLD.aprovado_por;
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_ajuste_ponto_decisao() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_ajuste_ponto_decisao ON public.solicitacoes_ajuste_ponto;
+CREATE TRIGGER trg_ajuste_ponto_decisao
+  BEFORE UPDATE ON public.solicitacoes_ajuste_ponto
+  FOR EACH ROW EXECUTE FUNCTION public.fn_ajuste_ponto_decisao();
+
+-- Aprovar cria a batida na mesma transacao: ou as duas coisas acontecem, ou nenhuma.
+CREATE OR REPLACE FUNCTION public.fn_ajuste_aprovado_vira_batida()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  PERFORM public.processar_ajuste_aprovado(NEW.id);
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_ajuste_aprovado_vira_batida() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_ajuste_aprovado_vira_batida ON public.solicitacoes_ajuste_ponto;
+CREATE TRIGGER trg_ajuste_aprovado_vira_batida
+  AFTER UPDATE OF status ON public.solicitacoes_ajuste_ponto
+  FOR EACH ROW WHEN (NEW.status = 'aprovada' AND OLD.status IS DISTINCT FROM 'aprovada')
+  EXECUTE FUNCTION public.fn_ajuste_aprovado_vira_batida();
 
 -- 6. AVISOS DE CONTRATO -------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.contratos_alertar_vencimentos()
@@ -795,11 +923,7 @@ BEGIN
     v_proc := v_proc + 1;
     v_dias_restantes := GREATEST(0, EXTRACT(DAY FROM r.expira_em - now())::int);
 
-    INSERT INTO public.contrato_token_eventos (empresa_id, token_id, contrato_id, evento, detalhes)
-    VALUES (r.empresa_id, r.id, r.contrato_id, 'lembrete_enviado',
-            jsonb_build_object('dias_restantes', v_dias_restantes,
-                               'destinatario', r.email_destinatario,
-                               'tentativa', COALESCE(r.reminders_enviados, 0) + 1));
+    -- a trilha do lembrete e do gatilho trg_contrato_token_auditar, quando o contador sobe la embaixo
 
     SELECT ur.user_id INTO v_gestor
     FROM public.user_empresas ue

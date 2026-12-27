@@ -18,6 +18,17 @@ SELECT CASE WHEN bool_or(has_function_privilege('anon', oid, 'EXECUTE')) THEN 'F
 SELECT CASE WHEN prosrc ~ 'audit_sha256|audit_conformidade|, metadata' THEN 'FALHOU: bater ponto grava em coluna que nao existe' ELSE 'ok' END
   FROM pg_proc WHERE proname = 'registrar_batida_ponto' AND pronamespace = 'public'::regnamespace;
 
+SELECT CASE WHEN count(*) = 2 THEN 'ok' ELSE 'FALHOU: gatilho da decisao do ajuste ausente' END
+  FROM pg_trigger WHERE tgenabled = 'O' AND tgname IN ('trg_ajuste_ponto_decisao', 'trg_ajuste_aprovado_vira_batida');
+
+SELECT CASE WHEN count(*) = 4 THEN 'ok' ELSE 'FALHOU: regra de acesso do pedido de ajuste ausente' END
+  FROM pg_policies WHERE schemaname = 'public' AND tablename = 'solicitacoes_ajuste_ponto'
+   AND policyname IN ('ajuste_ponto_pessoa_cria', 'ajuste_ponto_pessoa_edita_pendente', 'ajuste_ponto_pessoa_apaga_rascunho', 'ajuste_ponto_decisao');
+
+SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE 'FALHOU: regra do pedido de ajuste com situacao que a tabela nao aceita' END
+  FROM pg_policies WHERE schemaname = 'public' AND tablename = 'solicitacoes_ajuste_ponto'
+   AND (coalesce(qual, '') || coalesce(with_check, '')) ~ '''(enviado|aprovado|recusado|rascunho)''';
+
 SELECT CASE WHEN has_function_privilege('anon', 'public.promo_colaboradores_publicos()', 'EXECUTE')
               OR has_function_privilege('authenticated', 'public.promo_colaboradores_publicos()', 'EXECUTE')
               OR NOT has_function_privilege('service_role', 'public.promo_colaboradores_publicos()', 'EXECUTE')
