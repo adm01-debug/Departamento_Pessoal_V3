@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (992)",
-   "co-localizado (*.test) (164)",
+   "co-localizado (*.test) (165)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(scripts): teste pós-publicação confere o usuário comum (#2079)",
    "fix(relatorio): relatório confere o papel de quem pede (#2077)",
    "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)",
    "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)",
-   "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)",
-   "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)"
+   "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75d9db03fa59538317b5f0605e04865917637386",
+  "commit": "22b0645fe9852396db8dee4178c7b0aa94e8f761",
   "branch": "main",
-  "data_commit": "2026-12-27T04:06:35Z",
+  "data_commit": "2026-12-27T04:34:12Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "22b0645",
+    "data": "2026-12-27",
+    "assunto": "feat(scripts): teste pós-publicação confere o usuário comum (#2079)"
+   },
    {
     "sha": "75d9db0",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "9b2a547",
     "data": "2026-12-25",
     "assunto": "chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)"
-   },
-   {
-    "sha": "0cd75b7",
-    "data": "2026-12-24",
-    "assunto": "fix(zapp-sync): le status e data_desligamento do colaborador (#1991)"
    }
   ],
-  "arquivos_mudados_7d": 986,
+  "arquivos_mudados_7d": 994,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 140
+    "mudancas": 138
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/ferias",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
@@ -234,7 +234,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 8
    },
    {
@@ -242,11 +242,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/FolhaPagamentoPage.tsx",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/ContabilidadePage.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/FaltasPage.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5562,
-  "arquivos_codigo": 3109,
-  "linhas_codigo": 597016,
+  "arquivos_total": 5563,
+  "arquivos_codigo": 3110,
+  "linhas_codigo": 597095,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 457,
   "migrations": 1638,
   "cron_jobs": 45,
-  "testes": 1224,
+  "testes": 1225,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1279,8 +1279,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 28,
-   "linhas": 3286
+   "arquivos": 29,
+   "linhas": 3365
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,

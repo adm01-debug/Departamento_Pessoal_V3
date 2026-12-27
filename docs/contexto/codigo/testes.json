@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1224,
+ "total": 1225,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1174
+  "unit": 1175
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 164
+   "arquivos": 165
   },
   {
    "padrao": "e2e/",
@@ -634,6 +634,13 @@
    "linhas": 59,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "scripts/tests/healthcheck-papel.test.mjs",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",

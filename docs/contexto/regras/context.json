@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "75d9db03fa59538317b5f0605e04865917637386",
+  "sha": "22b0645fe9852396db8dee4178c7b0aa94e8f761",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 04:07 UTC",
-  "files_total": 5580,
-  "code_files": 4831,
-  "code_lines": 713754
+  "generated_at": "2026-12-27 04:37 UTC",
+  "files_total": 5581,
+  "code_files": 4832,
+  "code_lines": 713833
  },
  "version": "1.3.2",
- "facts_hash": "06eb6547afc306ca",
+ "facts_hash": "275547e992ae159a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,7 +415,7 @@
    ".sql": 1724,
    ".ts": 1448,
    ".tsx": 1337,
-   ".mjs": 289,
+   ".mjs": 290,
    ".js": 15,
    ".cjs": 12,
    ".py": 9
@@ -120004,8 +120004,8 @@
   },
   {
    "module": "scripts",
-   "files": 337,
-   "lines": 58968,
+   "files": 338,
+   "lines": 59047,
    "tables": [
     "a",
     "anexos",
@@ -128934,6 +128934,7 @@
     "scripts/tests/audit-schema-drift-warn-only.test.mjs",
     "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
     "scripts/tests/contexto-publicacao.test.mjs",
+    "scripts/tests/healthcheck-papel.test.mjs",
     "scripts/tests/run-sql-diag-guard.test.mjs"
    ],
    "PERIMETER_SNAPSHOT_PATH": [
@@ -200062,6 +200063,22 @@
    {
     "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
     "name": "origem declarada recebendo 403 é falha; origem não declarada é só aviso"
+   },
+   {
+    "file": "scripts/tests/healthcheck-papel.test.mjs",
+    "name": "usuário comum recusado pelo relatório e limpeza desligada: aprova"
+   },
+   {
+    "file": "scripts/tests/healthcheck-papel.test.mjs",
+    "name": "função que atende o usuário comum reprova, sem mostrar resposta nem token"
+   },
+   {
+    "file": "scripts/tests/healthcheck-papel.test.mjs",
+    "name": "sem empresa para conferir, não se declara aprovado"
+   },
+   {
+    "file": "scripts/tests/healthcheck-papel.test.mjs",
+    "name": "login recusado é a única falha: o papel nem é conferido"
    },
    {
     "file": "scripts/tests/inventario-banco.test.mjs",
@@ -328305,6 +328322,26 @@
     "origem declarada recebendo 403 é falha; origem não declarada é só aviso"
    ]
   },
+  "scripts/tests/healthcheck-papel.test.mjs": {
+   "path": "scripts/tests/healthcheck-papel.test.mjs",
+   "lines": 79,
+   "is_test": true,
+   "env": [
+    "PATH"
+   ],
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    }
+   ],
+   "tests": [
+    "usuário comum recusado pelo relatório e limpeza desligada: aprova",
+    "função que atende o usuário comum reprova, sem mostrar resposta nem token",
+    "sem empresa para conferir, não se declara aprovado",
+    "login recusado é a única falha: o papel nem é conferido"
+   ]
+  },
   "scripts/tests/inventario-banco.test.mjs": {
    "path": "scripts/tests/inventario-banco.test.mjs",
    "lines": 394,
@@ -421300,10 +421337,31 @@
   }
  },
  "git": {
-  "sha": "75d9db03fa59538317b5f0605e04865917637386",
+  "sha": "22b0645fe9852396db8dee4178c7b0aa94e8f761",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "22b0645",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(scripts): teste pós-publicação confere o usuário comum (#2079)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".gitleaks.toml",
+     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/02-esocial-fiscal-guias.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/05-banco-migrations-rls.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+     "docs/auditoria/anexos-tecnica-2026-12-25/B-autenticacao-autorizacao-seguranca.md",
+     "docs/auditoria/anexos-tecnica-2026-12-25/README.md",
+     "docs/auditoria/estado/08-edge-functions.md",
+     "docs/qa/01-INVENTARIO.md",
+     "scripts/automation.config.json",
+     "scripts/healthcheck.sh",
+     "scripts/tests/healthcheck-papel.test.mjs"
+    ]
+   },
    {
     "sha": "75d9db0",
     "date": "2026-12-27",
@@ -422757,22 +422815,12 @@
      "supabase/functions/assinaturaDigital/index.ts",
      "supabase/functions/external-db-bridge/index.ts"
     ]
-   },
-   {
-    "sha": "308941b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/AssinaturasPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    7
+    6
    ],
    [
     "src/components/admissoes/AdmissoesDashboard.tsx",

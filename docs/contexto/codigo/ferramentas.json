@@ -6,7 +6,7 @@
    "TypeScript (2785)",
    "SQL (1724)",
    "Markdown (470)",
-   "JavaScript (316)",
+   "JavaScript (317)",
    "Shell (73)",
    "JSON (64)",
    "YAML (58)",
@@ -2081,7 +2081,7 @@
   "hosts_externos": [
    {
     "host": "departamento-pessoal-v3.vercel.app",
-    "arquivos": 13
+    "arquivos": 14
    },
    {
     "host": "example.test",
