@@ -270,7 +270,7 @@ function LinhaCampanha({
   const situacao = situacaoTexto(linha);
   const secundario = indicadorSecundario(linha);
   const acao = acaoPrincipal(campanha.status);
-  // Ações de rascunho: só RH/admin as vê. "Excluir rascunho" exige campanha SEM
+  // Ações de rascunho: só RH/admin as vê. "Arquivar rascunho" exige campanha SEM
   // pagamento — `participantes.total` é 0 só quando não há nenhum pagamento
   // (`colaborador_id` é NOT NULL na tabela) — e os pagamentos já carregados.
   const acoesRascunho = podeGerir && campanha.status === 'rascunho';
@@ -458,7 +458,7 @@ function LinhaCampanha({
                   onClick={() => onExcluirRascunho(campanha.id, campanha.nome)}
                   className="whitespace-nowrap rounded-xl border-destructive/40 px-2 text-[10px] font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
                 >
-                  Excluir rascunho
+                  Arquivar rascunho
                 </Button>
               )}
               <Button

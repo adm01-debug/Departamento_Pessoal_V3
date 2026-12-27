@@ -24,6 +24,9 @@ const { mockFrom } = vi.hoisted<{ mockFrom: Mock }>(() => ({
   >(),
 }));
 
+const arquivar = vi.hoisted(() => vi.fn());
+vi.mock('../registrosExcluidosService', () => ({ registrosExcluidosService: { arquivar } }));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: (...a: unknown[]) => deepChain(mockFrom(a[0] as string)) },
 }));
@@ -185,7 +188,7 @@ describe('premiacoesService.criarCampanha', () => {
 
 // ─── rascunhos de campanha ────────────────────────────────────────────────────
 
-describe('premiacoesService.lancarRascunhoCampanha / excluirRascunhoCampanha', () => {
+describe('premiacoesService.lancarRascunhoCampanha', () => {
   beforeEach(() => {
     vi.resetAllMocks();
   });
@@ -203,28 +206,20 @@ describe('premiacoesService.lancarRascunhoCampanha / excluirRascunhoCampanha', (
     setupChain([]);
     await expect(premiacoesService.lancarRascunhoCampanha('c1', EMPRESA_ID)).rejects.toThrow(/Rascunho não encontrado/);
   });
+});
 
-  it('excluir só apaga rascunho da empresa', async () => {
-    const { chain, eqFn } = setupChain([{ id: 'c1' }]);
-    mockFrom.mockReturnValueOnce(makeChain({ data: [], error: null }));
-    await premiacoesService.excluirRascunhoCampanha('c1', EMPRESA_ID);
-    expect(chain.delete).toHaveBeenCalled();
-    expect(eqFn).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
-    expect(eqFn).toHaveBeenCalledWith('status', 'rascunho');
+describe('premiacoesService.arquivarRascunhoCampanha', () => {
+  beforeEach(() => arquivar.mockReset());
+
+  it('arquiva pelo caminho com motivo', async () => {
+    arquivar.mockResolvedValue(undefined);
+    await premiacoesService.arquivarRascunhoCampanha('c1', 'cadastro repetido');
+    expect(arquivar).toHaveBeenCalledWith('premiacoes_campanhas', 'c1', 'cadastro repetido');
   });
 
-  it('excluir recusa rascunho com pagamentos (cascade) sem chamar delete', async () => {
-    const { chain } = setupChain([{ id: 'p1' }]);
-    await expect(premiacoesService.excluirRascunhoCampanha('c1', EMPRESA_ID)).rejects.toThrow(/pagamentos vinculados/);
-    expect(mockFrom).toHaveBeenCalledWith('premiacoes_pagamentos');
-    expect(chain.delete).not.toHaveBeenCalled();
-  });
-
-  it('excluir com 0 linhas afetadas lança erro', async () => {
-    setupChain([]);
-    await expect(premiacoesService.excluirRascunhoCampanha('c1', EMPRESA_ID)).rejects.toThrow(
-      /Rascunho não encontrado/
-    );
+  it('recusa do banco chega a quem chamou', async () => {
+    arquivar.mockRejectedValue(new Error('Registro não encontrado ou sem permissão para arquivar'));
+    await expect(premiacoesService.arquivarRascunhoCampanha('c1', 'cadastro repetido')).rejects.toThrow(/sem permissão/);
   });
 });
 

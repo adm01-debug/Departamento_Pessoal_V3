@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 // demonstração em TODA escrita operacional — a flag da matriz não basta.
 import { exigirEscritaOperacional } from '@/components/avaliacao/escritaOperacional';
 import { validateTablePayload } from '@/schemas/validate';
+import { registrosExcluidosService } from './registrosExcluidosService';
 import type { Insertable } from '@/integrations/supabase/database.types';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
@@ -684,18 +685,10 @@ export const avaliacaoService = {
     if (!data) throw new Error('O banco não confirmou a criação da competência.');
     return data;
   },
-  async excluirCompetencia(id: string, empresaId: string) {
+  async arquivarCompetencia(id: string, empresaId: string, motivo: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    exigirEscritaOperacional('Excluir competência', { id, empresaId });
-    // `.select('id')` prova a exclusão: sem ele, uma linha barrada pela policy
-    // devolveria sucesso e a tela diria "excluída" com o registro no lugar.
-    const { data, error } = await supabase
-      .from('competencias_config')
-      .delete()
-      .eq('id', id)
-      .eq('empresa_id', empresaId)
-      .select('id');
-    if (error) throw error;
-    if (!data?.length) throw new Error('Nada foi apagado: sem permissão de escrita nesta competência.');
+    exigirEscritaOperacional('Arquivar competência', { id, empresaId });
+    // O banco recusa quando nenhuma linha sai: a tela nunca diz "arquivada" com o registro no lugar.
+    await registrosExcluidosService.arquivar('competencias_config', id, motivo);
   },
 };

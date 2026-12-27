@@ -14,6 +14,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+import { registrosExcluidosService } from '@/services/registrosExcluidosService';
 
 export interface ClinicaResumo {
   id: string;
@@ -155,19 +156,14 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar serviço.')),
   });
 
-  const excluirServico = useMutation({
-    mutationFn: async (id: string) => {
-      const { data, error } = await supabase.from('clinicas_partners_servicos').delete().eq('id', id).select('id');
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error('Nada foi removido: sem permissão de escrita nos serviços desta clínica.');
-      }
-    },
+  const arquivarServico = useMutation({
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) =>
+      registrosExcluidosService.arquivar('clinicas_partners_servicos', id, motivo),
     onSuccess: () => {
       invalidarServicos();
-      toast.success('Serviço removido');
+      toast.success('Serviço arquivado');
     },
-    onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao remover serviço.')),
+    onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao arquivar serviço.')),
   });
 
   const criarHorario = useMutation({
@@ -222,19 +218,14 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar horário.')),
   });
 
-  const excluirHorario = useMutation({
-    mutationFn: async (id: string) => {
-      const { data, error } = await supabase.from('clinicas_partners_horarios').delete().eq('id', id).select('id');
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error('Nada foi removido: sem permissão de escrita nos horários desta clínica.');
-      }
-    },
+  const arquivarHorario = useMutation({
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) =>
+      registrosExcluidosService.arquivar('clinicas_partners_horarios', id, motivo),
     onSuccess: () => {
       invalidarHorarios();
-      toast.success('Horário removido');
+      toast.success('Horário arquivado');
     },
-    onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao remover horário.')),
+    onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao arquivar horário.')),
   });
 
   const servicoValido = novoServico.tipo_exame.trim().length > 0;
@@ -337,15 +328,16 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button size="icon" variant="ghost" aria-label={`Remover serviço ${s.tipo_exame}`}>
+                            <Button size="icon" variant="ghost" aria-label={`Arquivar serviço ${s.tipo_exame}`}>
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           }
-                          titulo={`Remover ${s.tipo_exame}?`}
-                          descricao="O exame sai da lista desta clínica. Não há como desfazer."
-                          textoConfirmar="Remover"
-                          onConfirm={() => excluirServico.mutate(s.id)}
-                          pendente={excluirServico.isPending}
+                          titulo={`Arquivar ${s.tipo_exame}?`}
+                          descricao="O exame sai da lista desta clínica. O RH pode restaurar em Registros excluídos."
+                          textoConfirmar="Arquivar"
+                          pedirMotivo
+                          onConfirm={(motivo) => arquivarServico.mutateAsync({ id: s.id, motivo })}
+                          pendente={arquivarServico.isPending}
                         />
                       </TableCell>
                     </TableRow>
@@ -466,16 +458,17 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                             <Button
                               size="icon"
                               variant="ghost"
-                              aria-label={`Remover horário de ${DIAS[h.dia_semana] ?? h.dia_semana}`}
+                              aria-label={`Arquivar horário de ${DIAS[h.dia_semana] ?? h.dia_semana}`}
                             >
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           }
-                          titulo={`Remover o horário de ${DIAS[h.dia_semana] ?? h.dia_semana}?`}
-                          descricao="A faixa sai da agenda desta clínica. Não há como desfazer."
-                          textoConfirmar="Remover"
-                          onConfirm={() => excluirHorario.mutate(h.id)}
-                          pendente={excluirHorario.isPending}
+                          titulo={`Arquivar o horário de ${DIAS[h.dia_semana] ?? h.dia_semana}?`}
+                          descricao="A faixa sai da agenda desta clínica. O RH pode restaurar em Registros excluídos."
+                          textoConfirmar="Arquivar"
+                          pedirMotivo
+                          onConfirm={(motivo) => arquivarHorario.mutateAsync({ id: h.id, motivo })}
+                          pendente={arquivarHorario.isPending}
                         />
                       </TableCell>
                     </TableRow>

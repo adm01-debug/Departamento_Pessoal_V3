@@ -19,6 +19,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { dataLocal } from '@/utils/dateLocal';
+import { safeErrorMessage } from '@/utils/safeError';
 interface GerenciamentoPeriodosProps {
   colaboradorId?: string;
 }
@@ -72,12 +73,13 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
     },
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => feriasService.excluirPeriodoAquisitivo(id, empresaAtual!.id),
+  const arquivarPeriodo = useMutation({
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) => feriasService.arquivarPeriodoAquisitivo(id, motivo),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['periodos-aquisitivos', selectedColabId] });
-      toast.success('Período aquisitivo excluído');
+      toast.success('Período aquisitivo arquivado');
     },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao arquivar o período.')),
   });
 
   const handleSave = () => {
@@ -292,16 +294,18 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                aria-label="Excluir"
+                                aria-label="Arquivar"
                                 className="h-8 w-8 text-destructive"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </Button>
                             }
-                            titulo="Excluir este período?"
-                            descricao="Apagar o período derruba o saldo de férias dele. Sem volta."
-                            onConfirm={() => deleteMutation.mutateAsync(p.id)}
-                            pendente={deleteMutation.isPending}
+                            titulo="Arquivar este período?"
+                            descricao="O saldo de férias deixa de contar este período. O RH pode restaurar em Registros excluídos."
+                            textoConfirmar="Arquivar"
+                            pedirMotivo
+                            onConfirm={(motivo) => arquivarPeriodo.mutateAsync({ id: p.id, motivo })}
+                            pendente={arquivarPeriodo.isPending}
                           />
                         </div>
                       )}

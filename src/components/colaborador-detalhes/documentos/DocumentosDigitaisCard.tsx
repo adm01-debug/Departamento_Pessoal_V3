@@ -58,7 +58,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
   const idCampo5 = useId();
   const idCampo4 = useId();
 
-  const { documentos, isLoading, criarDocumento, excluirDocumento } = useDocumentos(colaboradorId);
+  const { documentos, isLoading, criarDocumento, arquivarDocumento } = useDocumentos(colaboradorId);
   const { empresaAtualId } = useEmpresas();
   // Meia-noite local: comparar com `new Date()` (agora) marcava como vencido
   // o documento que vence hoje a partir do primeiro minuto do dia.
@@ -142,12 +142,12 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
     }
   };
 
-  const handleExcluir = async (doc: { id: string }) => {
+  const handleArquivar = async (id: string, motivo: string) => {
     try {
-      // Exclusão lógica: o arquivo permanece no cofre e volta com a restauração.
-      await excluirDocumento.mutateAsync(doc.id);
+      // O arquivo permanece no cofre e volta com a restauração.
+      await arquivarDocumento.mutateAsync({ id, motivo });
     } catch (e) {
-      toast.error(safeErrorMessage(e, 'Erro ao excluir documento.'));
+      toast.error(safeErrorMessage(e, 'Erro ao arquivar documento.'));
     }
   };
 
@@ -313,14 +313,16 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                         )}
                         <ConfirmDialog
                           trigger={
-                            <Button variant="ghost" size="icon" className="w-6" aria-label="Excluir">
+                            <Button variant="ghost" size="icon" className="w-6" aria-label="Arquivar">
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
                           }
-                          titulo="Excluir este documento?"
-                          descricao="O arquivo é apagado do armazenamento e deixa de aparecer na lista. Não há como desfazer."
-                          onConfirm={() => handleExcluir(doc)}
-                          pendente={excluirDocumento.isPending}
+                          titulo="Arquivar este documento?"
+                          descricao="Sai da lista de documentos. O arquivo fica guardado e o RH pode restaurar em Registros excluídos."
+                          textoConfirmar="Arquivar"
+                          pedirMotivo
+                          onConfirm={(motivo) => handleArquivar(doc.id, motivo)}
+                          pendente={arquivarDocumento.isPending}
                         />
                       </div>
                     </TableCell>

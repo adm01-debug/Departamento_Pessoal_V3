@@ -18,6 +18,9 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+const arquivar = vi.hoisted(() => vi.fn());
+vi.mock('../registrosExcluidosService', () => ({ registrosExcluidosService: { arquivar } }));
+
 // Helper: build select → eq/ilike → order → range chain for listSolicitacoes
 function setupListChain(data: unknown, count: number, error: { message: string; code?: string } | null = null) {
   const rangeFn = vi.fn().mockResolvedValue({ data, count, error });
@@ -475,36 +478,20 @@ describe('feriasService.atualizarPeriodoAquisitivo', () => {
   });
 });
 
-// ─── excluirPeriodoAquisitivo ─────────────────────────────────────────────────
+// ─── arquivarPeriodoAquisitivo ────────────────────────────────────────────────
 
-describe('feriasService.excluirPeriodoAquisitivo', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+describe('feriasService.arquivarPeriodoAquisitivo', () => {
+  beforeEach(() => arquivar.mockReset());
+
+  it('arquiva pelo caminho com motivo', async () => {
+    arquivar.mockResolvedValue(undefined);
+    await feriasService.arquivarPeriodoAquisitivo('pa-2', 'cadastro repetido');
+    expect(arquivar).toHaveBeenCalledWith('periodos_aquisitivos', 'pa-2', 'cadastro repetido');
   });
 
-  it('calls delete with the given id', async () => {
-    const eqFn = vi.fn();
-    const delChain = { eq: eqFn, then: (r: (v?: unknown) => unknown) => Promise.resolve({ error: null }).then(r) };
-    eqFn.mockReturnValue(delChain);
-    const deleteFn = vi.fn().mockReturnValue(delChain);
-    mockFrom.mockReturnValue({ delete: deleteFn });
-
-    await feriasService.excluirPeriodoAquisitivo('pa-2', EMPRESA_ID);
-    expect(deleteFn).toHaveBeenCalled();
-    expect(eqFn).toHaveBeenCalledWith('id', 'pa-2');
-  });
-
-  it('throws on DB error', async () => {
-    const eqFn = vi.fn();
-    const delChain = {
-      eq: eqFn,
-      then: (r: (v?: unknown) => unknown) => Promise.resolve({ error: { message: 'fail' } }).then(r),
-    };
-    eqFn.mockReturnValue(delChain);
-    const deleteFn = vi.fn().mockReturnValue(delChain);
-    mockFrom.mockReturnValue({ delete: deleteFn });
-
-    await expect(feriasService.excluirPeriodoAquisitivo('pa-2', EMPRESA_ID)).rejects.toBeDefined();
+  it('recusa do banco chega a quem chamou', async () => {
+    arquivar.mockRejectedValue(new Error('Registro não encontrado ou sem permissão para arquivar'));
+    await expect(feriasService.arquivarPeriodoAquisitivo('pa-2', 'cadastro repetido')).rejects.toThrow(/sem permissão/);
   });
 });
 

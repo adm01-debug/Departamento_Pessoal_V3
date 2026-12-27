@@ -25,7 +25,7 @@ vi.mock('@/services/premiacoesService', () => ({
     listarPagamentos: vi.fn(),
     listarAuditoria: vi.fn(),
     lancarRascunhoCampanha: vi.fn(),
-    excluirRascunhoCampanha: vi.fn(),
+    arquivarRascunhoCampanha: vi.fn(),
   },
 }));
 
@@ -102,7 +102,7 @@ describe('PremiacoesPage — rascunhos', () => {
     vi.mocked(premiacoesService.lancarRascunhoCampanha)
       .mockReset()
       .mockResolvedValue({ id: 'camp-r' } as never);
-    vi.mocked(premiacoesService.excluirRascunhoCampanha)
+    vi.mocked(premiacoesService.arquivarRascunhoCampanha)
       .mockReset()
       .mockResolvedValue(undefined as never);
   });
@@ -113,12 +113,13 @@ describe('PremiacoesPage — rascunhos', () => {
     await waitFor(() => expect(premiacoesService.lancarRascunhoCampanha).toHaveBeenCalledWith('camp-r', 'emp-1'));
   });
 
-  it('Excluir rascunho só apaga depois de confirmar', async () => {
+  it('Arquivar rascunho pede o motivo', async () => {
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: 'Excluir rascunho' }));
-    expect(premiacoesService.excluirRascunhoCampanha).not.toHaveBeenCalled();
-    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
-    await waitFor(() => expect(premiacoesService.excluirRascunhoCampanha).toHaveBeenCalledWith('camp-r', 'emp-1'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Arquivar rascunho' }));
+    expect(premiacoesService.arquivarRascunhoCampanha).not.toHaveBeenCalled();
+    fireEvent.change(await screen.findByLabelText('Motivo'), { target: { value: 'campanha duplicada' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Arquivar' }));
+    await waitFor(() => expect(premiacoesService.arquivarRascunhoCampanha).toHaveBeenCalledWith('camp-r', 'campanha duplicada'));
   });
 
   it('sem papel RH/admin não mostra as ações do rascunho', async () => {
@@ -126,6 +127,6 @@ describe('PremiacoesPage — rascunhos', () => {
     renderPage();
     expect(await screen.findByText('Campanha Rascunho')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Lançar' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Excluir rascunho' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Arquivar rascunho' })).not.toBeInTheDocument();
   });
 });

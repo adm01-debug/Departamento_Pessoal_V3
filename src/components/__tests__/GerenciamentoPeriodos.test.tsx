@@ -26,7 +26,7 @@ vi.mock('@/services', () => ({
     listPeriodosAquisitivos: vi.fn(),
     criarPeriodoAquisitivo: vi.fn(),
     atualizarPeriodoAquisitivo: vi.fn(),
-    excluirPeriodoAquisitivo: vi.fn(),
+    arquivarPeriodoAquisitivo: vi.fn(),
   },
   colaboradorService: { list: vi.fn() },
 }));
@@ -108,7 +108,7 @@ describe('GerenciamentoPeriodos', () => {
     ['rh', 2],
     ['admin', 2],
     ['gestor', 0],
-  ])('%s: botões de incluir, editar e excluir', (quem, linhas) => {
+  ])('%s: botões de incluir, editar e arquivar', (quem, linhas) => {
     papel.atual = quem;
     vi.mocked(useQuery)
       .mockReturnValueOnce({ data: MOCK_COLABORADORES, isLoading: false } as never)
@@ -117,7 +117,7 @@ describe('GerenciamentoPeriodos', () => {
     expect(screen.getByText('#1')).toBeInTheDocument();
     expect(screen.queryAllByText('Novo Período')).toHaveLength(linhas ? 1 : 0);
     expect(screen.queryAllByLabelText('Editar')).toHaveLength(linhas);
-    expect(screen.queryAllByLabelText('Excluir')).toHaveLength(linhas);
+    expect(screen.queryAllByLabelText('Arquivar')).toHaveLength(linhas);
     papel.atual = 'rh';
   });
 

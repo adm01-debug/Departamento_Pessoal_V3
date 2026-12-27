@@ -18799,6 +18799,7 @@ export type Database = {
           excluido_por: string | null
           id: number
           lote: number
+          motivo: string | null
           origem: Json
           registro_id: string | null
           restaurado_em: string | null
@@ -18813,6 +18814,7 @@ export type Database = {
           excluido_por?: string | null
           id?: never
           lote: number
+          motivo?: string | null
           origem?: Json
           registro_id?: string | null
           restaurado_em?: string | null
@@ -18827,6 +18829,7 @@ export type Database = {
           excluido_por?: string | null
           id?: never
           lote?: number
+          motivo?: string | null
           origem?: Json
           registro_id?: string | null
           restaurado_em?: string | null
@@ -25376,6 +25379,10 @@ export type Database = {
         Args: { _regra_id: string }
         Returns: undefined
       }
+      arquivar_registro: {
+        Args: { p_id: string; p_motivo: string; p_tabela: string }
+        Returns: undefined
+      }
       colaborador_conferencia_resolver: {
         Args: {
           _conferencia_id: string
@@ -26486,6 +26493,7 @@ export type Database = {
           excluido_em: string
           excluido_por_nome: string
           id: number
+          motivo: string
           registro_id: string
           restaurado_em: string
           restauravel: boolean

@@ -11,16 +11,7 @@ import { ColoredFilterChip } from '@/components/avaliacao/ColoredFilterChip';
 import { PALETAS_CHIP, TEMA_TODOS } from '@/components/avaliacao/chipFiltroComum';
 import { EntradaPresenca, entradaCard } from '@/components/premiacoes/premiacoesEntrada';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   AlertTriangle,
   ArrowDownRight,
@@ -244,14 +235,15 @@ export default function PremiacoesPage() {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao lançar campanha.')),
   });
 
-  const excluirRascunho = useMutation({
-    mutationFn: (id: string) => premiacoesService.excluirRascunhoCampanha(id, empresaAtual!.id),
+  const arquivarRascunho = useMutation({
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) =>
+      premiacoesService.arquivarRascunhoCampanha(id, motivo),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['premiacoes_campanhas'] });
-      toast.success('Rascunho excluído.');
+      toast.success('Rascunho arquivado.');
       setRascunhoExcluir(null);
     },
-    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir rascunho.')),
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao arquivar rascunho.')),
   });
 
   // Filtros do Painel Gerencial de Auditoria & ROI, aba Auditoria. Vivem na
@@ -773,7 +765,7 @@ export default function PremiacoesPage() {
                   podeGerir={podeGerirCampanhas}
                   onLancarRascunho={(id) => lancarRascunho.mutate(id)}
                   onExcluirRascunho={(id, nome) => setRascunhoExcluir({ id, nome })}
-                  rascunhoOcupado={lancarRascunho.isPending || excluirRascunho.isPending}
+                  rascunhoOcupado={lancarRascunho.isPending || arquivarRascunho.isPending}
                   pagamentosCarregando={loadPagamentos}
                   erro={erroCampanhas}
                   onTentarNovamente={() => void recarregarCampanhas()}
@@ -864,29 +856,18 @@ export default function PremiacoesPage() {
           onVerPagamentos={() => irParaAba('pagamentos')}
         />
 
-        <AlertDialog open={rascunhoExcluir !== null} onOpenChange={(o) => !o && setRascunhoExcluir(null)}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Excluir rascunho?</AlertDialogTitle>
-              <AlertDialogDescription>
-                O rascunho "{rascunhoExcluir?.nome}" e as regras dele serão excluídos. O RH pode restaurar em Registros
-                excluídos.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={excluirRascunho.isPending}>Cancelar</AlertDialogCancel>
-              <AlertDialogAction
-                disabled={excluirRascunho.isPending}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (rascunhoExcluir) excluirRascunho.mutate(rascunhoExcluir.id);
-                }}
-              >
-                {excluirRascunho.isPending ? 'Excluindo...' : 'Excluir'}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <ConfirmDialog
+          abertoExterno={rascunhoExcluir !== null}
+          onAbertoExternoChange={(aberto) => !aberto && setRascunhoExcluir(null)}
+          titulo="Arquivar rascunho?"
+          descricao={`O rascunho "${rascunhoExcluir?.nome ?? ''}" e as regras dele saem da lista. O RH pode restaurar em Registros excluídos.`}
+          textoConfirmar="Arquivar"
+          pedirMotivo
+          onConfirm={(motivo) => {
+            if (rascunhoExcluir) return arquivarRascunho.mutateAsync({ id: rascunhoExcluir.id, motivo });
+          }}
+          pendente={arquivarRascunho.isPending}
+        />
       </PageLayout>
     </MotionConfig>
   );

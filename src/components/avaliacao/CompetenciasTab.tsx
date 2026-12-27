@@ -69,7 +69,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
   const [categoria, setCategoria] = useState('');
   const [descricao, setDescricao] = useState('');
   const [nivel, setNivel] = useState('3');
-  const [excluindo, setExcluindo] = useState<CompetenciaLinha | null>(null);
+  const [arquivando, setArquivando] = useState<CompetenciaLinha | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['competencias', empresaId],
@@ -107,14 +107,15 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível cadastrar a competência.')),
   });
 
-  const excluir = useMutation({
-    mutationFn: (competencia: CompetenciaLinha) => avaliacaoService.excluirCompetencia(competencia.id, empresaId!),
+  const arquivar = useMutation({
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) =>
+      avaliacaoService.arquivarCompetencia(id, empresaId!, motivo),
     onSuccess: () => {
       invalidar();
-      toast.success('Competência excluída');
-      setExcluindo(null);
+      toast.success('Competência arquivada');
+      setArquivando(null);
     },
-    onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível excluir a competência.')),
+    onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível arquivar a competência.')),
   });
 
   return (
@@ -190,9 +191,9 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 rounded-xl text-destructive hover:bg-destructive/5"
-                        aria-label={`Excluir ${competencia.nome}`}
-                        disabled={excluir.isPending}
-                        onClick={() => setExcluindo(competencia)}
+                        aria-label={`Arquivar ${competencia.nome}`}
+                        disabled={arquivar.isPending}
+                        onClick={() => setArquivando(competencia)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -273,21 +274,22 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
         </Dialog>
 
         <ConfirmDialog
-          abertoExterno={!!excluindo}
+          abertoExterno={!!arquivando}
           onAbertoExternoChange={(aberto) => {
-            if (!aberto) setExcluindo(null);
+            if (!aberto) setArquivando(null);
           }}
-          titulo="Excluir competência?"
+          titulo="Arquivar competência?"
           descricao={
-            excluindo
-              ? `"${excluindo.nome}" sai do catálogo da empresa e deixa de aparecer nas próximas avaliações. As avaliações já feitas não mudam.`
+            arquivando
+              ? `"${arquivando.nome}" sai do catálogo da empresa e deixa de aparecer nas próximas avaliações. As avaliações já feitas não mudam, e o RH pode restaurar em Registros excluídos.`
               : ''
           }
-          textoConfirmar="Excluir"
-          onConfirm={() => {
-            if (excluindo) excluir.mutate(excluindo);
+          textoConfirmar="Arquivar"
+          pedirMotivo
+          onConfirm={(motivo) => {
+            if (arquivando) return arquivar.mutateAsync({ id: arquivando.id, motivo });
           }}
-          pendente={excluir.isPending}
+          pendente={arquivar.isPending}
         />
       </CardContent>
     </Card>

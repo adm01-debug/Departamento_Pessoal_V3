@@ -32,6 +32,19 @@ describe('ConfirmDialog', () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
+  it('com motivo, só confirma depois de escrito e entrega o texto', () => {
+    const onConfirm = vi.fn();
+    renderDialog(onConfirm, { pedirMotivo: true, textoConfirmar: 'Arquivar' });
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    const confirmar = screen.getByRole('button', { name: 'Arquivar' });
+    expect(confirmar).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Motivo'), { target: { value: '  abc ' } });
+    expect(confirmar).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Motivo'), { target: { value: ' cadastro repetido ' } });
+    fireEvent.click(confirmar);
+    expect(onConfirm).toHaveBeenCalledWith('cadastro repetido');
+  });
+
   it('chama onConfirm uma única vez ao confirmar', () => {
     const onConfirm = vi.fn();
     renderDialog(onConfirm);

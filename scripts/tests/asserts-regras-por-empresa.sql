@@ -66,6 +66,8 @@ SELECT count(pg_temp.semeia(t, jsonb_build_object('id', pg_temp.u(i), 'empresa_i
   ('registros_ponto', 'fa', '{"colaborador_id":"00000000-0000-4000-8000-0000000000c4","data":"2026-12-04"}')
 ) s(t, i, j);
 SET LOCAL session_replication_role = origin;
+-- as exclusoes abaixo provam o papel; o motivo (20261229110000) tem prova propria
+SET LOCAL app.arquivar_motivo = 'prova de papel';
 SET LOCAL ROLE authenticated;
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000005","role":"authenticated"}';
@@ -133,7 +135,8 @@ SELECT pg_temp.espera((SELECT count(*) FROM epis_fichas) = 2 AND (SELECT count(*
 SELECT pg_temp.espera(pg_temp.linhas(format('UPDATE %I SET %I = %s', t, c, v)) = 1, 'altera ' || t)
   FROM (VALUES ('medidas_disciplinares_anexos', 'nome_arquivo', '''y'''), ('documentos_admissao', 'nome_arquivo', '''y'''), ('premiacoes_pagamentos', 'valor_aprovado', '999'), ('premiacoes_regras', 'titulo', '''y'''),
                ('clinicas_partners_servicos', 'tipo_exame', '''y'''), ('clinicas_partners_horarios', 'ativo', 'false'), ('competencias_config', 'nome', '''y'''), ('beneficio_regras_elegibilidade', 'tempo_casa_minimo', '3')) x(t, c, v);
-SELECT pg_temp.espera(pg_temp.linhas('DELETE FROM ' || t) >= 1, 'a tela que ja excluia continua: ' || t) FROM unnest(ARRAY['clinicas_partners_servicos', 'clinicas_partners_horarios', 'competencias_config', 'documentos']) t;
+SELECT pg_temp.espera(pg_temp.linhas(format('DELETE FROM %I WHERE id = %L', t, pg_temp.u(i))) = 1, 'a tela que ja excluia continua: ' || t)
+  FROM (VALUES ('clinicas_partners_servicos', 'dc'), ('clinicas_partners_horarios', 'dd'), ('competencias_config', 'f5'), ('documentos', 'f1')) x(t, i);
 UPDATE periodos_aquisitivos SET dias_direito = 24 WHERE id = pg_temp.u('d5');
 SELECT pg_temp.espera((SELECT dias_direito = 24 FROM periodos_aquisitivos), 'altera o periodo de ferias');
 SELECT pg_temp.espera((sst_regimento_publicar(pg_temp.u('e7')) ->> 'ok')::boolean AND next_cnab_sequencial(pg_temp.u('a1'), '001') = 1 AND sst_cat_dashboard(pg_temp.u('a1')) IS NOT NULL

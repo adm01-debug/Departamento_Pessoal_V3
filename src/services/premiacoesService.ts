@@ -8,6 +8,7 @@ import {
   getMockPagamentos,
 } from '@/mocks/premiacoesMock';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
+import { registrosExcluidosService } from './registrosExcluidosService';
 import {
   premiacaoRegraSchema,
   cenarioRoiInputSchema,
@@ -192,26 +193,9 @@ export const premiacoesService = {
   },
 
   /** Exclui um rascunho (as regras caem por ON DELETE CASCADE). Só apaga se ainda for rascunho e sem pagamentos. */
-  async excluirRascunhoCampanha(id: string, empresaId: string) {
-    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    // premiacoes_pagamentos.campanha_id também é ON DELETE CASCADE: confere no banco
-    // (não na lista da tela, que pode estar carregando/falha) para não apagar pagamentos.
-    const { data: pags, error: errPags } = await supabase
-      .from('premiacoes_pagamentos')
-      .select('id')
-      .eq('campanha_id', id)
-      .limit(1);
-    if (errPags) throw errPags;
-    if (pags && pags.length > 0) throw new Error('Rascunho já tem pagamentos vinculados e não pode ser excluído.');
-    const { data, error } = await supabase
-      .from('premiacoes_campanhas')
-      .delete()
-      .eq('id', id)
-      .eq('empresa_id', empresaId)
-      .eq('status', 'rascunho')
-      .select('id');
-    if (error) throw error;
-    if (!data || data.length === 0) throw new Error('Rascunho não encontrado ou sem permissão para excluir.');
+  async arquivarRascunhoCampanha(id: string, motivo: string) {
+    // O banco só aceita campanha em rascunho e sem pagamento vinculado.
+    await registrosExcluidosService.arquivar('premiacoes_campanhas', id, motivo);
   },
 
   async criarRegra(d: TablesInsert<'premiacoes_regras'>) {

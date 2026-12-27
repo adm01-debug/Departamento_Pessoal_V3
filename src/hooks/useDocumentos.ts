@@ -7,6 +7,7 @@ import type { Insertable, Updatable } from '@/integrations/supabase/database.typ
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { documentoSchema } from '@/schemas/documento';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
+import { registrosExcluidosService } from '@/services/registrosExcluidosService';
 
 export function useDocumentos(colaboradorId?: string) {
   const queryClient = useQueryClient();
@@ -47,14 +48,12 @@ export function useDocumentos(colaboradorId?: string) {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar documento.')),
   });
 
-  const excluirDocumento = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('documentos').delete().eq('id', id).eq('empresa_id', empresaAtualId!);
-      if (error) throw error;
-    },
+  const arquivarDocumento = useMutation({
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) =>
+      registrosExcluidosService.arquivar('documentos', id, motivo),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['documentos'] });
-      toast.success('Documento excluído');
+      toast.success('Documento arquivado');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar documento.')),
   });
@@ -78,5 +77,5 @@ export function useDocumentos(colaboradorId?: string) {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar documento.')),
   });
 
-  return { documentos, isLoading, isError, criarDocumento, excluirDocumento, atualizarDocumento };
+  return { documentos, isLoading, isError, criarDocumento, arquivarDocumento, atualizarDocumento };
 }

@@ -97,6 +97,7 @@ export default function RegistrosExcluidosPage() {
                       <TableHead>Registro</TableHead>
                       <TableHead>Excluído em</TableHead>
                       <TableHead>Por</TableHead>
+                      <TableHead>Motivo</TableHead>
                       <TableHead className="text-right">Ação</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -114,6 +115,7 @@ export default function RegistrosExcluidosPage() {
                         <TableCell>{r.rotulo || r.registro_id || '—'}</TableCell>
                         <TableCell>{new Date(r.excluido_em).toLocaleString('pt-BR')}</TableCell>
                         <TableCell>{r.excluido_por_nome}</TableCell>
+                        <TableCell className="max-w-xs whitespace-normal break-words">{r.motivo || '—'}</TableCell>
                         <TableCell className="text-right">
                           {r.restaurado_em ? (
                             <Badge variant="secondary">Restaurado</Badge>

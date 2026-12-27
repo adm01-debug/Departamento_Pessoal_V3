@@ -7,7 +7,7 @@ import { CompetenciasTab } from '@/components/avaliacao/CompetenciasTab';
 const mocks = vi.hoisted(() => ({
   listar: vi.fn(),
   criar: vi.fn(),
-  excluir: vi.fn(),
+  arquivar: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
   papel: 'gestor',
@@ -21,7 +21,7 @@ vi.mock('@/services/avaliacaoService', () => ({
   avaliacaoService: {
     listarCompetencias: mocks.listar,
     criarCompetencia: mocks.criar,
-    excluirCompetencia: mocks.excluir,
+    arquivarCompetencia: mocks.arquivar,
   },
 }));
 
@@ -55,15 +55,15 @@ describe('CompetenciasTab', () => {
     mocks.papel = 'gestor';
     mocks.listar.mockResolvedValue([COMUNICACAO]);
     mocks.criar.mockResolvedValue({ id: 'c2' });
-    mocks.excluir.mockResolvedValue(undefined);
+    mocks.arquivar.mockResolvedValue(undefined);
   });
 
-  it('quem não gere pessoas consulta, sem cadastrar nem excluir', async () => {
+  it('quem não gere pessoas consulta, sem cadastrar nem arquivar', async () => {
     mocks.papel = 'user';
     renderTab(EMPRESA);
     expect(await screen.findByText('Comunicação com o cliente')).toBeInTheDocument();
     expect(screen.queryByTestId('competencia-nova')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Excluir/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Arquivar/ })).not.toBeInTheDocument();
   });
 
   it('lista as competências da empresa com nível e categoria', async () => {
@@ -104,28 +104,32 @@ describe('CompetenciasTab', () => {
     expect(screen.getByRole('button', { name: 'Cadastrar' })).toBeDisabled();
   });
 
-  it('exclui depois da confirmação', async () => {
+  it('arquiva depois de escrever o motivo', async () => {
     const user = userEvent.setup();
     renderTab(EMPRESA);
-    await user.click(await screen.findByRole('button', { name: 'Excluir Comunicação com o cliente' }));
-    await user.click(await screen.findByRole('button', { name: 'Excluir' }));
-    await waitFor(() => expect(mocks.excluir).toHaveBeenCalledWith('c1', EMPRESA));
+    await user.click(await screen.findByRole('button', { name: 'Arquivar Comunicação com o cliente' }));
+    expect(screen.getByRole('button', { name: 'Arquivar' })).toBeDisabled();
+    await user.type(screen.getByLabelText('Motivo'), 'repetida no catálogo');
+    await user.click(screen.getByRole('button', { name: 'Arquivar' }));
+    await waitFor(() => expect(mocks.arquivar).toHaveBeenCalledWith('c1', EMPRESA, 'repetida no catálogo'));
   });
 
-  it('não exclui se a confirmação for cancelada', async () => {
+  it('não arquiva se a confirmação for cancelada', async () => {
     const user = userEvent.setup();
     renderTab(EMPRESA);
-    await user.click(await screen.findByRole('button', { name: 'Excluir Comunicação com o cliente' }));
+    await user.click(await screen.findByRole('button', { name: 'Arquivar Comunicação com o cliente' }));
     await user.click(await screen.findByRole('button', { name: 'Cancelar' }));
-    expect(mocks.excluir).not.toHaveBeenCalled();
+    expect(mocks.arquivar).not.toHaveBeenCalled();
   });
 
-  it('avisa por toast quando o banco recusa a exclusão', async () => {
-    mocks.excluir.mockRejectedValue(new Error('Nada foi apagado: sem permissão de escrita nesta competência.'));
+  it('avisa por toast quando o banco recusa', async () => {
+    mocks.arquivar.mockRejectedValue(new Error('Registro não encontrado ou sem permissão para arquivar'));
     const user = userEvent.setup();
     renderTab(EMPRESA);
-    await user.click(await screen.findByRole('button', { name: 'Excluir Comunicação com o cliente' }));
-    await user.click(await screen.findByRole('button', { name: 'Excluir' }));
+    await user.click(await screen.findByRole('button', { name: 'Arquivar Comunicação com o cliente' }));
+    expect(screen.getByRole('button', { name: 'Arquivar' })).toBeDisabled();
+    await user.type(screen.getByLabelText('Motivo'), 'repetida no catálogo');
+    await user.click(screen.getByRole('button', { name: 'Arquivar' }));
     await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
     expect(mocks.toastSuccess).not.toHaveBeenCalled();
   });

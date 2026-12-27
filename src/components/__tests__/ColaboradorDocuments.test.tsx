@@ -13,7 +13,7 @@ vi.mock('@/hooks/useDocumentos', () => ({
     documentos: [],
     isLoading: false,
     criarDocumento: { mutateAsync: vi.fn(), isPending: false },
-    excluirDocumento: { mutate: vi.fn() },
+    arquivarDocumento: { mutate: vi.fn() },
   })),
 }));
 
@@ -120,7 +120,7 @@ describe('ColaboradorDocuments', () => {
       documentos: [],
       isLoading: true,
       criarDocumento: { mutateAsync: vi.fn(), isPending: false },
-      excluirDocumento: { mutate: vi.fn() },
+      arquivarDocumento: { mutate: vi.fn() },
     } as never);
     render(<ColaboradorDocuments colaboradorId="col-001" />);
     expect(screen.getByTestId('spinner')).toBeInTheDocument();

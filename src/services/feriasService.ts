@@ -7,6 +7,7 @@ import { encodeCursor, parseCursor } from '@/lib/cursor';
 import { feriasSchema } from '@/schemas/ferias';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { loggerService } from './loggerService';
+import { registrosExcluidosService } from './registrosExcluidosService';
 import { workflowService } from './workflowService';
 
 type PeriodoAquisitivo = Tables<'periodos_aquisitivos'>;
@@ -209,13 +210,8 @@ class FeriasService extends BaseService<Ferias> {
     return data as PeriodoAquisitivo | null;
   }
 
-  async excluirPeriodoAquisitivo(id: string, empresaId: string): Promise<void> {
-    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { error } = await (supabase.from('periodos_aquisitivos') as unknown as QueryBuilderType)
-      .delete()
-      .eq('id', id)
-      .eq('empresa_id', empresaId);
-    if (error) throw error;
+  async arquivarPeriodoAquisitivo(id: string, motivo: string): Promise<void> {
+    await registrosExcluidosService.arquivar('periodos_aquisitivos', id, motivo);
   }
 
   async enviarContabilidade(id: string, empresaId: string, userId?: string): Promise<void> {

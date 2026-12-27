@@ -26,6 +26,7 @@ const linha = {
   em_cascata: false,
   restauravel: true,
   restaurado_em: null,
+  motivo: 'ficha repetida',
 };
 
 function abrir() {
@@ -48,6 +49,7 @@ describe('RegistrosExcluidosPage', () => {
     abrir();
     expect(await screen.findByText('Ficha da Ana')).toBeInTheDocument();
     expect(screen.getByText('Bia')).toBeInTheDocument();
+    expect(screen.getByText('ficha repetida')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Restaurar' }));
     expect(servico.restaurar).not.toHaveBeenCalled();
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);

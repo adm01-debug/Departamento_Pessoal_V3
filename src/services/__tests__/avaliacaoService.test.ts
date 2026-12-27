@@ -13,6 +13,9 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+const arquivar = vi.hoisted(() => vi.fn());
+vi.mock('../registrosExcluidosService', () => ({ registrosExcluidosService: { arquivar } }));
+
 type PostgrestErrorLike = { message?: string } | null;
 
 function setupListChain<T = unknown>(data: T[] | null, error: PostgrestErrorLike = null) {
@@ -432,31 +435,17 @@ describe('avaliacaoService.criarCompetencia', () => {
   });
 });
 
-describe('avaliacaoService.excluirCompetencia', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+describe('avaliacaoService.arquivarCompetencia', () => {
+  beforeEach(() => arquivar.mockReset());
+
+  it('arquiva pelo caminho com motivo', async () => {
+    arquivar.mockResolvedValue(undefined);
+    await avaliacaoService.arquivarCompetencia('co1', EMPRESA_ID, 'cadastro repetido');
+    expect(arquivar).toHaveBeenCalledWith('competencias_config', 'co1', 'cadastro repetido');
   });
 
-  // `excluirCompetencia` termina em `.select('id')` (sem `maybeSingle`) para
-  // conseguir distinguir "apagou" de "RLS recusou": o chain devolve as linhas.
-  function setupDeleteCompetenciaChain(data: { id: string }[] | null) {
-    const selectFn = vi.fn().mockResolvedValue({ data, error: null });
-    const chain: Record<string, unknown> = { select: selectFn };
-    const eqFn = vi.fn().mockReturnValue(chain);
-    chain.eq = eqFn;
-    mockFrom.mockReturnValue({ delete: vi.fn().mockReturnValue(chain) });
-    return { eqFn, selectFn };
-  }
-
-  it('deletes competencia by id', async () => {
-    const { eqFn } = setupDeleteCompetenciaChain([{ id: 'co1' }]);
-    await avaliacaoService.excluirCompetencia('co1', EMPRESA_ID);
-    expect(eqFn).toHaveBeenCalledWith('id', 'co1');
-    expect(eqFn).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
-  });
-
-  it('avisa quando nada foi apagado (RLS recusou)', async () => {
-    setupDeleteCompetenciaChain([]);
-    await expect(avaliacaoService.excluirCompetencia('co1', EMPRESA_ID)).rejects.toThrow(/Nada foi apagado/);
+  it('recusa do banco chega a quem chamou', async () => {
+    arquivar.mockRejectedValue(new Error('Registro não encontrado ou sem permissão para arquivar'));
+    await expect(avaliacaoService.arquivarCompetencia('co1', EMPRESA_ID, 'cadastro repetido')).rejects.toThrow(/sem permissão/);
   });
 });

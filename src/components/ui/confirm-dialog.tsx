@@ -11,6 +11,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './alert-dialog';
+import { Label } from './label';
+import { Textarea } from './textarea';
+
+/** O banco recusa motivo menor que isto (`arquivar_registro`). */
+export const MOTIVO_MINIMO = 5;
 
 export interface ConfirmDialogProps {
   /** Elemento que abre o diálogo (normalmente o botão de excluir). Recebe `asChild`. */
@@ -23,7 +28,10 @@ export interface ConfirmDialogProps {
   textoConfirmar?: string;
   /** Rótulo do botão que cancela. Padrão: "Cancelar". */
   textoCancelar?: string;
-  onConfirm: () => void | Promise<void>;
+  /** Recebe o motivo digitado; vazio quando `pedirMotivo` não está ligado. */
+  onConfirm: (motivo: string) => void | Promise<void>;
+  /** Pede por que o registro sai. O botão só libera com o motivo escrito. */
+  pedirMotivo?: boolean;
   /** Trava os botões enquanto a mutation está em andamento. */
   pendente?: boolean;
   /** `true` quando a ação é reversível (inativação, revogação): o botão não fica vermelho. */
@@ -44,12 +52,15 @@ export function ConfirmDialog({
   textoConfirmar = 'Excluir',
   textoCancelar = 'Cancelar',
   onConfirm,
+  pedirMotivo = false,
   pendente = false,
   reversivel = false,
   abertoExterno,
   onAbertoExternoChange,
 }: ConfirmDialogProps) {
   const [abertoInterno, setAbertoInterno] = React.useState(false);
+  const [motivo, setMotivo] = React.useState('');
+  const campoMotivo = React.useId();
   // Com `onAbertoExternoChange` o estado é do chamador; sem ele, local.
   const controlado = onAbertoExternoChange !== undefined;
   const aberto = controlado ? !!abertoExterno : abertoInterno;
@@ -57,6 +68,7 @@ export function ConfirmDialog({
   // o carregamento e o erro.
   const visivel = aberto || pendente;
   const definirAberto = (valor: boolean) => {
+    if (!valor) setMotivo('');
     if (controlado) onAbertoExternoChange?.(valor);
     else setAbertoInterno(valor);
   };
@@ -75,17 +87,30 @@ export function ConfirmDialog({
           <AlertDialogTitle>{titulo}</AlertDialogTitle>
           <AlertDialogDescription>{descricao}</AlertDialogDescription>
         </AlertDialogHeader>
+        {pedirMotivo ? (
+          <div className="space-y-2">
+            <Label htmlFor={campoMotivo}>Motivo</Label>
+            <Textarea
+              id={campoMotivo}
+              value={motivo}
+              onChange={(e) => setMotivo(e.target.value)}
+              maxLength={500}
+              disabled={pendente}
+              placeholder="Por que este registro sai?"
+            />
+          </div>
+        ) : null}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pendente}>{textoCancelar}</AlertDialogCancel>
           <AlertDialogAction
-            disabled={pendente}
+            disabled={pendente || (pedirMotivo && motivo.trim().length < MOTIVO_MINIMO)}
             data-confirmacao-destrutiva=""
             className={reversivel ? undefined : 'bg-destructive text-destructive-foreground hover:bg-destructive/90'}
             onClick={(event) => {
               // Sem isso o Radix fecha o diálogo antes de a mutation terminar,
               // escondendo o estado de carregamento e o erro.
               event.preventDefault();
-              void Promise.resolve(onConfirm()).then(
+              void Promise.resolve(onConfirm(motivo.trim())).then(
                 () => definirAberto(false),
                 /* erro já exibido por quem chama: mantém aberto para tentar de novo */
                 () => undefined

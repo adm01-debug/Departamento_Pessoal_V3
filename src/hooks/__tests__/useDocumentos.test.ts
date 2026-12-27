@@ -12,6 +12,9 @@ const { mockFrom, mockToastSuccess, mockToastError } = vi.hoisted(() => ({
 
 // `from()` é envolvido pelo `deepChain` para tolerar níveis extras de
 // encadeamento (ex.: `.eq('empresa_id', ...)`) sem reescrever cada mock.
+const arquivar = vi.hoisted(() => vi.fn());
+vi.mock('@/services/registrosExcluidosService', () => ({ registrosExcluidosService: { arquivar } }));
+
 vi.mock('@/integrations/supabase/client', async () => {
   const { deepChain } = await import('@/test/deepChain');
   return {
@@ -145,37 +148,16 @@ describe('useDocumentos', () => {
     await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Documento criado!'));
   });
 
-  it('excluirDocumento deletes from documentos by id', async () => {
+  it('arquivarDocumento guarda o motivo', async () => {
     buildListChain([]);
-    const eqFn = vi.fn().mockResolvedValue({ error: null });
-    const deleteFn = vi.fn().mockReturnValue({ eq: eqFn });
-    mockFrom.mockImplementation((table: string) => {
-      if (table === 'documentos')
-        return {
-          select: vi.fn().mockReturnValue({
-            order: vi.fn().mockReturnValue({
-              limit: vi.fn().mockReturnValue({
-                eq: vi.fn().mockReturnValue({
-                  then: (fn: (v?: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(fn),
-                  catch: (fn: (v?: unknown) => unknown) => Promise.resolve({ data: [], error: null }).catch(fn),
-                  finally: (fn: (v?: unknown) => unknown) => Promise.resolve({ data: [], error: null }).finally(fn),
-                }),
-              }),
-            }),
-          }),
-          delete: deleteFn,
-        };
-      return {};
-    });
-
+    arquivar.mockResolvedValue(undefined);
     const { result } = renderHook(() => useDocumentos(), { wrapper });
 
     await act(async () => {
-      await result.current.excluirDocumento.mutateAsync('d1');
+      await result.current.arquivarDocumento.mutateAsync({ id: 'd1', motivo: 'arquivo trocado' });
     });
 
-    expect(deleteFn).toHaveBeenCalled();
-    expect(eqFn).toHaveBeenCalledWith('id', 'd1');
-    await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Documento excluído'));
+    expect(arquivar).toHaveBeenCalledWith('documentos', 'd1', 'arquivo trocado');
+    await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Documento arquivado'));
   });
 });

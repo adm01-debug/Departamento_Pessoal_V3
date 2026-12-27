@@ -29,6 +29,9 @@ const respostas = {
   mutateRows: [{ id: 'x' }] as unknown[] | null,
 };
 
+const arquivar = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+vi.mock('@/services/registrosExcluidosService', () => ({ registrosExcluidosService: { arquivar } }));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (tabela: string) => {
@@ -43,12 +46,6 @@ vi.mock('@/integrations/supabase/client', () => ({
       };
       chain.update = (payload: unknown) => {
         chamadas.push({ tabela, op: 'update', payload });
-        return {
-          eq: () => ({ select: () => Promise.resolve({ data: respostas.mutateRows, error: null }) }),
-        };
-      };
-      chain.delete = () => {
-        chamadas.push({ tabela, op: 'delete' });
         return {
           eq: () => ({ select: () => Promise.resolve({ data: respostas.mutateRows, error: null }) }),
         };
@@ -176,15 +173,16 @@ describe('ClinicaServicosHorariosDialog', () => {
     );
   });
 
-  it('remove o horário depois da confirmação', async () => {
+  it('arquiva o horário depois de escrever o motivo', async () => {
     const user = userEvent.setup();
     montar();
     await user.click(await screen.findByRole('tab', { name: 'Horários' }));
-    await user.click(await screen.findByRole('button', { name: 'Remover horário de Segunda' }));
-    await user.click(await screen.findByRole('button', { name: 'Remover' }));
+    await user.click(await screen.findByRole('button', { name: 'Arquivar horário de Segunda' }));
+    await user.type(await screen.findByLabelText('Motivo'), 'clínica mudou a agenda');
+    await user.click(screen.getByRole('button', { name: 'Arquivar' }));
     await waitFor(() =>
-      expect(chamadas.some((c) => c.tabela === 'clinicas_partners_horarios' && c.op === 'delete')).toBe(true)
+      expect(arquivar).toHaveBeenCalledWith('clinicas_partners_horarios', expect.any(String), 'clínica mudou a agenda')
     );
-    expect(toast.success).toHaveBeenCalledWith('Horário removido');
+    expect(toast.success).toHaveBeenCalledWith('Horário arquivado');
   });
 });

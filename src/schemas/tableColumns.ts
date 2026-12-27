@@ -3719,6 +3719,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'excluido_por',
     'id',
     'lote',
+    'motivo',
     'origem',
     'registro_id',
     'restaurado_em',

@@ -716,7 +716,8 @@ jobs:
           20261229100000_regra_da_empresa_pelo_registro_pai.sql \
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
-          20261229103000_paineis_e_funcoes_por_papel.sql
+          20261229103000_paineis_e_funcoes_por_papel.sql \
+          20261229110000_arquivar_com_motivo.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
