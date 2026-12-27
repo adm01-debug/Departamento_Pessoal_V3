@@ -5,6 +5,7 @@
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { avosDesdeInicio, avosMesCivil } from '../_shared/avos.ts';
 import { conferirTabelas } from '../_shared/tabelasLegais.ts';
 import { OBSERVACAO_SEGURO, parcelaSeguroDesemprego, SEGURO_SEM_TABELA } from '../_shared/seguroDesemprego.ts';
 
@@ -15,25 +16,8 @@ export const round2 = roundCents;
 export const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
-// Avos proporcionais (CLT): fração >= 15 dias conta como mês integral.
-// Portado de src/utils/rescisaoCalc.ts::calcularAvos (motor canônico).
-export function calcularAvos(inicio: Date, fim: Date): number {
-  if (fim < inicio) return 0;
-  let meses = (fim.getFullYear() - inicio.getFullYear()) * 12;
-  meses += fim.getMonth() - inicio.getMonth();
-  const diaInicio = inicio.getDate();
-  const diaFim = fim.getDate();
-  if (diaFim < diaInicio - 1) {
-    meses--;
-  }
-  const anoRef = inicio.getFullYear();
-  const mesRef = inicio.getMonth() + meses;
-  const ultimoDiaMesRef = new Date(anoRef, mesRef + 1, 0).getDate();
-  const dataReferencia = new Date(anoRef, mesRef, Math.min(inicio.getDate(), ultimoDiaMesRef));
-  const diffTime = fim.getTime() - dataReferencia.getTime();
-  const diasRestantes = Math.floor(diffTime / DIA_MS);
-  return diasRestantes >= 15 ? meses + 1 : meses;
-}
+/** Avos de férias, contados da admissão. O 13º usa `avosMesCivil` (mês do calendário). */
+export const calcularAvos = avosDesdeInicio;
 
 // Anos completos de serviço pela regra do aniversário (Lei 12.506/2011).
 function anosCompletosServico(inicio: Date, fim: Date): number {
@@ -150,7 +134,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   // 4. 13º proporcional (Lei 4.090/62) — ano-base do desligamento.
   const inicioAno = new Date(desl.getFullYear(), 0, 1);
   const dataBase13 = adm > inicioAno ? adm : inicioAno;
-  const meses13 = Math.min(12, calcularAvos(dataBase13, dataFimProjetada));
+  const meses13 = Math.min(12, avosMesCivil(dataBase13, dataFimProjetada));
   let decimoTerceiro = 0;
   if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
     decimoTerceiro = round2((salarioBase / 12) * meses13);
@@ -214,7 +198,8 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   const inssB = calcularINSS(decimoTerceiro, referencia);
   const inss = somaCents([inssA, inssB]);
   const irrfA = calcIRRF(saldoSalario, p.dependentes ?? 0, referencia);
-  const irrfB = calcIRRF(decimoTerceiro, 0, referencia);
+  // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
+  const irrfB = calcIRRF(decimoTerceiro, p.dependentes ?? 0, referencia);
   const irrf = somaCents([irrfA, irrfB]);
   const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480]));
   // Descontos > proventos → saldo devedor do empregado (art. 480), não
