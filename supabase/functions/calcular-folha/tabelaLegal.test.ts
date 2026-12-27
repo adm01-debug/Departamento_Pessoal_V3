@@ -34,7 +34,7 @@ Deno.test('calcular-folha: 01/2027 sem portaria responde 422 e não toca em tabe
     );
     const corpo = await res.json();
     assertEquals([res.status, corpo.error?.code], [422, 'TABELA_LEGAL_AUSENTE']);
-    assertStringIncludes(corpo.error.message, 'INSS e de salário-família para 01/2027');
+    assertStringIncludes(corpo.error.message, 'INSS e salário-família para 01/2027');
     assertEquals(chamadas, []);
   } finally {
     globalThis.fetch = original;
