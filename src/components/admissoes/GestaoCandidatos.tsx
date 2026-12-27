@@ -1430,16 +1430,16 @@ export function GestaoCandidatos({
       {/* ── 2. Filtros + 3. Etapas ────────────────────────────────────────── */}
       <div className="space-y-2.5">
         <Collapsible open={maisFiltros} onOpenChange={setMaisFiltros}>
-          {/* BLOCO 1 — busca + filtros + ações numa ÚNICA linha, SEMPRE.
-              · `flex-nowrap` (sem prefixo): a linha NUNCA quebra, em nenhum
-                viewport — era o defeito ("Limpar filtros" caindo para baixo).
-              · Quem absorve a sobra da linha é SÓ a busca (`flex-1`), que por
-                isso é sempre o maior elemento; os filtros ficam com largura
-                fixa e controlada.
-              · Se a coluna ficar mais estreita que a soma dos `min-w`, o
-                `overflow-auto` do `<main>` (MainLayout) rola na horizontal —
-                encolher/rolar, nunca empilhar. */}
-          <div className="flex flex-nowrap items-center gap-2">
+          {/* BLOCO 1 — busca + filtros + ações.
+              · `flex-wrap` abaixo de xl: em 1280 px de viewport a soma dos
+                itens já não cabia e "Limpar filtros" saía da tela; quebrar
+                linha é melhor do que rolar a página para o lado.
+              · `xl:flex-nowrap xl:gap-1`: de 1280 px em diante continua uma
+                linha só — o vão de 4 px é o que faz caber em 1280.
+              · Quem absorve a sobra é a busca (`flex-1`), com piso de
+                `min-w-[180px]`; abaixo de md ela ocupa a linha inteira
+                (`basis-full`). */}
+          <div className="flex flex-wrap items-center gap-2 xl:flex-nowrap xl:gap-1 2xl:gap-2">
             {/* Busca: único item elástico (`flex-1` = basis 0 + grow 1) e com
                 piso de `min-w-[180px]` para nunca ser esmagada — é sempre o
                 maior elemento da linha. `h-10` = mesma altura dos filtros. */}
@@ -1448,7 +1448,7 @@ export function GestaoCandidatos({
               variants={cardVariants}
               initial="hidden"
               animate="visible"
-              className="relative min-w-[180px] flex-1"
+              className="relative min-w-[180px] flex-1 basis-full md:basis-0"
             >
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -1471,49 +1471,79 @@ export function GestaoCandidatos({
                 `min-w-[100px]` deixa encolher quando a coluna aperta (aí sim o
                 valor corta com "…" — `[&>span:last-child]:truncate` —, nunca
                 quebra a linha). */}
-            <motion.div custom={slotFiltro(1)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(1)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Departamento"
                 value={departamento}
                 onChange={comReset(setDepartamento)}
                 options={opcoesDepartamento}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(2)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(2)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Cargo"
                 value={cargo}
                 onChange={comReset(setCargo)}
                 options={opcoesCargo}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(3)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(3)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Status"
                 value={status}
                 onChange={comReset(setStatus)}
                 options={opcoesStatus}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(4)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(4)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Responsável"
                 value={responsavel}
                 onChange={comReset(setResponsavel)}
                 options={opcoesResponsavel}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(5)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(5)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Período"
                 value={periodo}
                 onChange={comReset(setPeriodo)}
                 options={PERIODOS}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
 

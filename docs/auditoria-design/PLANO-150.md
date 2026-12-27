@@ -366,7 +366,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '"flex flex-nowrap items-center gap-2"' src/components/admissoes/GestaoCandidatos.tsx` = 0 (hoje 1). Em /admissoes, aba Gestão de Candidatos, a 1280 e a 1366x768, tudo fica em uma linha, 'Limpar filtros' aparece inteiro e `main.scrollWidth <= main.clientWidth`. Em 375 px a busca ocupa a primeira linha, os filtros quebram abaixo e a página não rola para o lado. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E016 — Manter Cancelar e Criar Admissão sempre visíveis na janela Nova Admissão
 
