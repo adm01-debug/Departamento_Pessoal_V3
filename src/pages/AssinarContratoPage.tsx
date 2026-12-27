@@ -46,15 +46,19 @@ export default function AssinarContratoPage() {
   const [textoContrato, setTextoContrato] = useState<string | null>(null);
   const [assinado, setAssinado] = useState<{ hash: string; em: string } | null>(null);
 
+  const cpfCompleto = cpf.replace(/\D/g, '').length === 11;
+
   async function handlePreview() {
     if (!token) return;
     setPreviewLoading(true);
     try {
       const { data, error } = await supabase.rpc('contrato_preview_url_por_token', {
         p_token: token,
+        p_cpf: cpf.replace(/\D/g, '') || undefined,
       });
       if (error) throw error;
-      const res = data as unknown as { html?: string } | null;
+      const res = data as unknown as { html?: string; requer_cpf?: boolean } | null;
+      if (res?.requer_cpf) throw new Error('Este CPF não é o do contrato. Confira o número ou fale com o RH.');
       if (!res?.html) throw new Error('O texto do contrato não está disponível. Fale com o RH.');
       setTextoContrato(res.html);
     } catch (e) {
@@ -99,10 +103,7 @@ export default function AssinarContratoPage() {
     };
   }, [token]);
 
-  const canSubmit = useMemo(
-    () => aceite && nome.trim().length >= 5 && cpf.replace(/\D/g, '').length === 11,
-    [aceite, nome, cpf]
-  );
+  const canSubmit = useMemo(() => aceite && nome.trim().length >= 5 && cpfCompleto, [aceite, nome, cpfCompleto]);
 
   async function handleAssinar() {
     if (!canSubmit) return;
@@ -348,10 +349,32 @@ export default function AssinarContratoPage() {
             </p>
           </div>
 
-          <Button type="button" variant="outline" className="w-full" disabled={previewLoading} onClick={handlePreview}>
+          <div>
+            <Label htmlFor="cpf">CPF</Label>
+            <Input
+              id="cpf"
+              inputMode="numeric"
+              autoComplete="off"
+              value={cpf}
+              onChange={(e) => setCpf(formatarCpfDigitacao(e.target.value))}
+              placeholder="000.000.000-00"
+              maxLength={14}
+            />
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            disabled={previewLoading || (info.requer_cpf && !cpfCompleto)}
+            onClick={handlePreview}
+          >
             <FileText className="h-4 w-4 mr-2" />
             {previewLoading ? 'Abrindo…' : 'Ler contrato completo'}
           </Button>
+          {info.requer_cpf && !cpfCompleto && (
+            <p className="text-xs text-muted-foreground">Informe o seu CPF para ler o contrato.</p>
+          )}
           <Dialog open={textoContrato !== null} onOpenChange={(aberto) => !aberto && setTextoContrato(null)}>
             <DialogContent className="flex h-[85vh] max-w-3xl flex-col">
               <DialogHeader>
@@ -376,19 +399,6 @@ export default function AssinarContratoPage() {
               value={nome}
               onChange={(e) => setNome(e.target.value)}
               placeholder="Como consta no documento"
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="cpf">CPF</Label>
-            <Input
-              id="cpf"
-              inputMode="numeric"
-              autoComplete="off"
-              value={cpf}
-              onChange={(e) => setCpf(formatarCpfDigitacao(e.target.value))}
-              placeholder="000.000.000-00"
-              maxLength={14}
             />
           </div>
 

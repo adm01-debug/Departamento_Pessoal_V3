@@ -230,7 +230,9 @@ BEGIN
 END;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.contrato_preview_url_por_token(p_token text)
+-- audit-migration-style: allow-silent-drop a mesma funcao volta logo abaixo com o CPF; duas versoes deixariam a chamada ambigua
+DROP FUNCTION IF EXISTS public.contrato_preview_url_por_token(text);
+CREATE OR REPLACE FUNCTION public.contrato_preview_url_por_token(p_token text, p_cpf text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -264,6 +266,19 @@ BEGIN
     RAISE EXCEPTION 'Token expirado';
   END IF;
 
+  IF v_tok.tentativas > 20 THEN
+    RAISE EXCEPTION 'Muitas tentativas';
+  END IF;
+
+  -- Com CPF informado pelo RH, a previa pede o mesmo CPF da assinatura. E resposta, e nao erro, para a contagem ficar gravada.
+  IF v_tok.cpf_esperado IS NOT NULL
+     AND regexp_replace(COALESCE(p_cpf, ''), '\D', '', 'g') <> regexp_replace(v_tok.cpf_esperado, '\D', '', 'g') THEN
+    IF COALESCE(p_cpf, '') <> '' THEN
+      UPDATE public.contrato_assinatura_tokens SET tentativas = tentativas + 1 WHERE id = v_tok.id;
+    END IF;
+    RETURN jsonb_build_object('requer_cpf', true);
+  END IF;
+
   SELECT id, html_final, sha256 INTO v_contrato
   FROM public.contratos_gerados
   WHERE id = v_tok.contrato_id
@@ -277,6 +292,8 @@ BEGIN
   RETURN jsonb_build_object('html', v_contrato.html_final, 'sha256', v_contrato.sha256);
 END;
 $function$;
+REVOKE ALL ON FUNCTION public.contrato_preview_url_por_token(text, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.contrato_preview_url_por_token(text, text) TO anon, authenticated, service_role;
 
 -- Periodo aquisitivo: a conta usava um tipo que o extract nao aceita.
 CREATE OR REPLACE FUNCTION public.fn_calculate_periodo_aquisitivo(_colaborador_id uuid)

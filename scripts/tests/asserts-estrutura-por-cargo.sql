@@ -130,3 +130,30 @@ SELECT pg_temp.confere('com o efeito no ponto escrito', bool_or(mensagem ~ 'horÃ
 UPDATE public.departamentos SET expediente_intervalo_minutos = 72 WHERE nome ILIKE 'vendas' AND ativo;
 SELECT pg_temp.confere('almoco preenchido: sai da lista', NOT 'jornada_id' = ANY (falta_completar)) FROM public.vw_colaboradores_situacao_cadastro WHERE colaborador_id = '00000000-0000-4000-8000-0000000000c9';
 SELECT pg_temp.confere('dia que nao existe e recusado', pg_temp.tenta('2', 'UPDATE public.departamentos SET expediente_dias = ''{1,8}'' WHERE nome ILIKE ''vendas'' RETURNING 1') ~ 'departamentos_expediente_chk');
+
+-- a carga aponta o erro pelo nome, em vez de parar com erro do banco
+CREATE FUNCTION pg_temp.problema(j jsonb) RETURNS text LANGUAGE sql AS $$ SELECT coalesce(string_agg(DISTINCT p ->> 'tipo', ',' ORDER BY p ->> 'tipo'), 'nenhum') FROM jsonb_array_elements(public.estrutura_carregar('00000000-0000-4000-8000-0000000000a1', j, true) -> 'problemas') p $$;
+SELECT pg_temp.confere('carga recusa: ' || n, r = e, r) FROM (SELECT n, e, pg_temp.problema(jsonb_set(h.j, caminho, valor)) r FROM hora h, (VALUES
+  ('almoco de 5 horas', 'expediente_invalido', '{departamentos,2,expediente,intervalo}'::text[], '300'::jsonb),
+  ('dia repetido', 'expediente_invalido', '{departamentos,2,expediente,dias}', '[1, 2, 1]'),
+  ('dia que nao existe', 'expediente_invalido', '{departamentos,2,expediente,dias}', '[7]'),
+  ('departamento em circulo', 'departamento_em_circulo', '{departamentos,0,pai}', '"Vendas"'),
+  ('nome de origem repetido', 'de_para_repetido', '{de_para,1}', '{"origem": "BITRIX", "nome": "ti - antigo", "departamento": "Vendas"}'),
+  ('lista certa passa', 'nenhum', '{departamentos,2,expediente,intervalo}', '240')) x(n, e, caminho, valor)) y;
+
+-- ferias em analise nao tira o substituto do posto; aprovada tira
+CREATE TEMP TABLE quem AS SELECT '00000000-0000-4000-8000-0000000000c3'::uuid titular, '00000000-0000-4000-8000-0000000000c9'::uuid reserva;
+SET LOCAL session_replication_role = replica;
+UPDATE public.colaboradores SET cargo_id = (SELECT d FROM alvo), status = 'ativo' WHERE id = (SELECT titular FROM quem);
+UPDATE public.colaboradores SET cargo_id = (SELECT a FROM alvo), status = 'ativo', tipo_contrato = 'clt', empresa_id = '00000000-0000-4000-8000-0000000000a1' WHERE id = (SELECT reserva FROM quem);
+DELETE FROM public.cargos_substitutos WHERE cargo_id = (SELECT d FROM alvo);
+INSERT INTO public.cargos_substitutos(cargo_id, substituto_id, empresa_id, ordem) SELECT d, a, '00000000-0000-4000-8000-0000000000a1', 1 FROM alvo;
+DELETE FROM public.ferias WHERE colaborador_id = (SELECT reserva FROM quem); DELETE FROM public.afastamentos WHERE colaborador_id = (SELECT reserva FROM quem);
+CREATE FUNCTION pg_temp.presente(s text) RETURNS boolean LANGUAGE plpgsql AS $$ BEGIN
+  DELETE FROM public.ferias WHERE colaborador_id = (SELECT reserva FROM quem);
+  INSERT INTO public.ferias(colaborador_id, empresa_id, periodo_aquisitivo_id, data_inicio, data_fim, dias_gozo, salario_base, valor_ferias, valor_terco, valor_total, valor_liquido, status)
+  SELECT reserva, '00000000-0000-4000-8000-0000000000a1', gen_random_uuid(), '2027-03-01', '2027-03-30', 30, 1, 1, 1, 1, 1, s FROM quem;
+  RETURN (SELECT bool_or(q.presente) FROM public.quem_substitui((SELECT titular FROM quem), '2027-03-10') q WHERE q.colaborador_id = (SELECT reserva FROM quem)); END $$;
+SELECT pg_temp.confere('substituto com ferias ' || s || ': presente = ' || e, r IS NOT DISTINCT FROM e, r::text) FROM (SELECT s, e, pg_temp.presente(s) r FROM (VALUES ('solicitada', true), ('em_analise', true), ('pendente_aprovacao', true), ('vencida', true), ('rejeitada', true), ('aprovada', false), ('agendada', false), ('em_gozo', false)) x(s, e)) y;
+SET LOCAL session_replication_role = origin;
+SELECT pg_temp.confere('representante nao entra no banco de horas', count(*) = 1) FROM pg_trigger WHERE tgrelid = 'public.banco_horas'::regclass AND tgname = 'trg_representante_fora_da_clt';
