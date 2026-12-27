@@ -1,0 +1,62 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+
+const { rpc, erro } = vi.hoisted(() => ({ rpc: vi.fn(), erro: vi.fn() }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc } }));
+vi.mock('sonner', () => ({ toast: { error: erro, success: vi.fn() } }));
+vi.mock('@/components/ui/dialog', () => {
+  const Bloco = ({ children }: { children: React.ReactNode }) => <div>{children}</div>;
+  return {
+    Dialog: ({ open, children }: { open: boolean; children: React.ReactNode }) => (open ? <div>{children}</div> : null),
+    DialogContent: Bloco,
+    DialogHeader: Bloco,
+    DialogTitle: Bloco,
+    DialogDescription: Bloco,
+  };
+});
+
+import AssinarContratoPage from '../AssinarContratoPage';
+
+const abrir = (
+  previa: unknown,
+  consulta: unknown = { data: { contrato_id: 'c1', status: 'enviado' }, error: null }
+) => {
+  rpc.mockImplementation((nome: string) =>
+    Promise.resolve(nome === 'contrato_preview_url_por_token' ? previa : consulta)
+  );
+  render(
+    <MemoryRouter initialEntries={['/assinar-contrato/chave-ficticia-numero-1']}>
+      <Routes>
+        <Route path="/assinar-contrato/:token" element={<AssinarContratoPage />} />
+      </Routes>
+    </MemoryRouter>
+  );
+};
+
+describe('AssinarContratoPage', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('mostra o contrato na própria página, isolado, sem abrir endereço de arquivo', async () => {
+    const janela = vi.spyOn(window, 'open').mockReturnValue(null);
+    abrir({ data: { html: '<p>cláusula primeira</p>' }, error: null });
+    await userEvent.click(await screen.findByRole('button', { name: 'Ler contrato completo' }));
+    const quadro = await screen.findByTitle('Texto do contrato');
+    expect(quadro).toHaveAttribute('srcdoc', '<p>cláusula primeira</p>');
+    expect(quadro).toHaveAttribute('sandbox', '');
+    expect(janela).not.toHaveBeenCalled();
+  });
+
+  it('sem texto, avisa em vez de abrir vazio', async () => {
+    abrir({ data: {}, error: null });
+    await userEvent.click(await screen.findByRole('button', { name: 'Ler contrato completo' }));
+    await vi.waitFor(() => expect(erro).toHaveBeenCalledWith(expect.stringContaining('não está disponível')));
+    expect(screen.queryByTitle('Texto do contrato')).toBeNull();
+  });
+
+  it('link cancelado pelo RH explica o que fazer', async () => {
+    abrir(null, { data: null, error: new Error('Token revogado') });
+    expect(await screen.findByText('Link revogado')).toBeInTheDocument();
+  });
+});

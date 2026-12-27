@@ -17,7 +17,8 @@ BEGIN
     empresa_id,
     dados_anteriores
   ) VALUES (
-    COALESCE(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid),
+    -- vazio quando quem exclui e uma rotina: o autor precisa ser uma conta que existe
+    auth.uid(),
     'DELETE',
     TG_TABLE_NAME,
     OLD.id,

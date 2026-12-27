@@ -6,7 +6,7 @@ import AdminRegimentoInternoPage from '@/pages/AdminRegimentoInternoPage';
 
 const h = vi.hoisted(() => {
   const updates: Array<{ payload: unknown; filtros: Array<[string, unknown]> }> = [];
-  const state = { documentos: [] as unknown[] };
+  const state = { documentos: [] as unknown[], erroPendentes: null as { message: string } | null };
   const from = vi.fn(() => ({
     select: () => ({
       eq: () => ({ order: () => ({ limit: () => Promise.resolve({ data: state.documentos, error: null }) }) }),
@@ -26,8 +26,11 @@ const h = vi.hoisted(() => {
   }));
   const rpc = vi.fn((nome: string) =>
     Promise.resolve({
-      data: nome === 'sst_regimento_dashboard' ? { documento: null, total_colaboradores: 0 } : [],
-      error: null,
+      data:
+        nome === 'sst_regimento_dashboard'
+          ? { documento: state.erroPendentes ? { id: 'd1' } : null, total_colaboradores: 0 }
+          : [],
+      error: nome === 'sst_regimento_pendentes_lista' ? state.erroPendentes : null,
     })
   );
   return { updates, state, from, rpc };
@@ -69,6 +72,14 @@ describe('AdminRegimentoInternoPage — editar rascunho e arquivar publicado', (
     await screen.findByText('Regimento v2');
     expect(screen.getAllByRole('button', { name: /Editar/ })).toHaveLength(1);
     expect(screen.getAllByRole('button', { name: /Arquivar/ })).toHaveLength(1);
+  });
+
+  it('lista que falhou não vira "todos já assinaram"', async () => {
+    h.state.erroPendentes = { message: 'falhou' };
+    renderPage();
+    expect(await screen.findByText(/Não foi possível carregar/)).toBeInTheDocument();
+    expect(screen.queryByText(/já assinaram/)).toBeNull();
+    h.state.erroPendentes = null;
   });
 
   it('salva a edição do rascunho restrita a status RASCUNHO da empresa', async () => {

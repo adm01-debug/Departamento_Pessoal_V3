@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CheckCircle2, ShieldCheck, FileSignature, AlertTriangle, Ban, Clock, RotateCcw, FileText } from 'lucide-react';
 import { toast } from 'sonner';
@@ -42,6 +43,7 @@ export default function AssinarContratoPage() {
   const [aceite, setAceite] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [textoContrato, setTextoContrato] = useState<string | null>(null);
   const [assinado, setAssinado] = useState<{ hash: string; em: string } | null>(null);
 
   async function handlePreview() {
@@ -52,11 +54,11 @@ export default function AssinarContratoPage() {
         p_token: token,
       });
       if (error) throw error;
-      const res = data as unknown as { signed_url: string };
-      if (!res?.signed_url) throw new Error('URL não disponível.');
-      window.open(res.signed_url, '_blank', 'noopener,noreferrer');
+      const res = data as unknown as { html?: string } | null;
+      if (!res?.html) throw new Error('O texto do contrato não está disponível. Fale com o RH.');
+      setTextoContrato(res.html);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : 'Falha ao gerar prévia.';
+      const msg = e instanceof Error ? e.message : 'Não foi possível abrir o contrato.';
       toast.error(msg);
     } finally {
       setPreviewLoading(false);
@@ -348,8 +350,23 @@ export default function AssinarContratoPage() {
 
           <Button type="button" variant="outline" className="w-full" disabled={previewLoading} onClick={handlePreview}>
             <FileText className="h-4 w-4 mr-2" />
-            {previewLoading ? 'Gerando prévia…' : 'Ler contrato completo (PDF)'}
+            {previewLoading ? 'Abrindo…' : 'Ler contrato completo'}
           </Button>
+          <Dialog open={textoContrato !== null} onOpenChange={(aberto) => !aberto && setTextoContrato(null)}>
+            <DialogContent className="flex h-[85vh] max-w-3xl flex-col">
+              <DialogHeader>
+                <DialogTitle>Contrato completo</DialogTitle>
+                <DialogDescription>Leia até o fim antes de assinar.</DialogDescription>
+              </DialogHeader>
+              {/* sandbox vazio: o texto do contrato não executa nada nem navega. */}
+              <iframe
+                title="Texto do contrato"
+                sandbox=""
+                srcDoc={textoContrato ?? ''}
+                className="w-full flex-1 rounded-md border bg-white"
+              />
+            </DialogContent>
+          </Dialog>
 
           <div>
             <Label htmlFor="nome">Nome completo</Label>
