@@ -17156,6 +17156,7 @@ export type Database = {
           nome: string
           numero_rep?: string | null
           revogado_em?: string | null
+          tipo_rep?: number
           token_hash: string
           token_prefixo: string
           ultima_marcacao_em?: string | null
@@ -17173,7 +17174,6 @@ export type Database = {
           nome?: string
           numero_rep?: string | null
           revogado_em?: string | null
-          tipo_rep?: number
           tipo_rep?: number
           token_hash?: string
           token_prefixo?: string
