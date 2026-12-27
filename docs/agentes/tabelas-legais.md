@@ -22,13 +22,15 @@ números, buraco e sobreposição de datas.
 | Seguro-desemprego | por volta de 11 de janeiro (vale do dia 11, não do dia 1º) | nada |
 | IRRF, dependente, simplificado e PLR | só por lei, sem data | confira a página "Tributação" do ano na Receita |
 
-## As duas chaves
+## O que decide sem mexer nos números
 
-- `POLITICA_SEM_TABELA`: `'recusar'` avisa e não calcula. `'provisoria'` calcula com a última tabela publicada, marca
-  tela e holerite como provisórios e não deixa a folha fechar até recalcular.
-- `DIVISOR_EC_141_LIGADO`: `false` mantém 220 horas em qualquer competência. `true` usa 210 desde 16/12/2026 e 200
-  desde 16/12/2027 (Decreto nº 13.173/2026, art. 5º). A troca cai no meio de dezembro: antes de ligar, o cálculo de
-  12/2026 e de 12/2027 precisa separar as horas de antes e de depois do dia 16.
+- `POLITICA_SEM_TABELA`, no mesmo arquivo: `'recusar'` avisa e não calcula. `'provisoria'` calcula com a última tabela
+  publicada, marca tela e holerite como provisórios e não deixa a folha fechar até recalcular. Guia de recolhimento e
+  seguro-desemprego não saem provisórios em nenhuma das duas.
+- Divisor da hora: não está no código. Fica em `parametros_fiscais` (tipo `divisor_hora`), com a data em que passa a
+  valer, e muda em Configurações sem publicar nada. Sem parâmetro vale 220. Se a data cair no meio do mês, a hora de
+  cada dia usa o divisor do dia. O Decreto nº 13.173/2026, art. 5º, fala em 210 desde 16/12/2026 e 200 desde
+  16/12/2027; em 27/12/2026 aguardava o contador.
 
 O banco tem uma cópia por ano (`faixas_inss` e `faixas_irrf`) que não alimenta o cálculo. Se ela divergir da fonte
 única, a tela registra um aviso.

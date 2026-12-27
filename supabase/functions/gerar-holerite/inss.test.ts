@@ -1,5 +1,6 @@
 import { assertEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
 import { calcularInssEmpregado } from './inss.ts';
+import { comPolitica } from '../_shared/tabelasLegais.ts';
 
 Deno.test('INSS uses the 2025 progressive table for a 2025 competence', () => {
   assertEquals(calcularInssEmpregado(1518, '2025-12'), 113.85);
@@ -15,7 +16,8 @@ Deno.test('INSS uses the official 2026 progressive table and ceiling', () => {
 });
 
 Deno.test('INSS fails closed for a competence without a homologated table', () => {
-  assertThrows(() => calcularInssEmpregado(3000, '2027-01'), Error, 'falta a tabela oficial de INSS');
+  comPolitica('recusar', () =>
+    assertThrows(() => calcularInssEmpregado(3000, '2027-01'), Error, 'falta a tabela oficial de INSS'));
   assertThrows(() => calcularInssEmpregado(3000, '2026-13'), Error, 'Competência inválida');
   // Base não positiva não tributa — retorna 0 antes de avaliar a tabela.
   assertEquals(calcularInssEmpregado(0, '2028-01'), 0);

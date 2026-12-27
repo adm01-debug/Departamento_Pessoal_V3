@@ -1,6 +1,6 @@
 import { assertEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
 import { calcIRRF } from './irrf.ts';
-import { TabelaLegalAusenteError } from './tabelasLegais.ts';
+import { comPolitica, TabelaLegalAusenteError } from './tabelasLegais.ts';
 
 // Valores feitos à mão pela tabela da Receita (base × alíquota − parcela a
 // deduzir − redução); as contas estão em src/calculators/__tests__/verbas-oficiais.test.ts.
@@ -66,7 +66,10 @@ Deno.test('calcIRRF nos casos de férias e 13º de 2026', () => {
 // competência. Em 01/2027 o IRRF já tem tabela, mas o INSS (que entra na base)
 // ainda não: o cálculo para, e a mensagem diz qual tabela falta.
 Deno.test('calcIRRF recusa competência sem tabela oficial', () => {
-  assertThrows(() => calcIRRF(5000, 0, '2027-01'), TabelaLegalAusenteError, 'falta a tabela oficial de INSS para 01/2027');
+  comPolitica('recusar', () =>
+    assertThrows(() => calcIRRF(5000, 0, '2027-01'), TabelaLegalAusenteError, 'falta a tabela oficial de INSS para 01/2027'));
+  // Opção em vigor até a resposta do dono: última tabela publicada, com aviso na tela.
+  comPolitica('provisoria', () => assertEquals(calcIRRF(8000, 0, '2027-01'), calcIRRF(8000, 0, '2026-12')));
   assertThrows(() => calcIRRF(5000, 0, '2024-12'), TabelaLegalAusenteError, 'falta a tabela oficial de IRRF para 12/2024');
 });
 
