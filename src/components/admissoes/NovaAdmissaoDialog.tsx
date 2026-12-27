@@ -361,7 +361,10 @@ export function NovaAdmissaoDialog({
                     </motion.div>
 
                     {/* RODAPÉ — bloco próprio da cascata (entra por último). */}
-                    <motion.div variants={cascadeItemVariants} className="flex justify-end gap-2 pt-2">
+                    <motion.div
+                      variants={cascadeItemVariants}
+                      className="sticky -bottom-5 z-10 -mx-5 -mb-5 flex justify-end gap-2 border-t border-border bg-background px-5 py-3"
+                    >
                       <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                         Cancelar
                       </Button>
