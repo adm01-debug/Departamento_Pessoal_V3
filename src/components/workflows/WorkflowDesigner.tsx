@@ -497,8 +497,19 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                         {conn.label}
                       </text>
                     )}
-                    {/* Hover: show delete */}
-                    <g className="opacity-0 group-hover:opacity-100 transition-opacity">
+                    {/* E132: o botão de remover aparece no toque e no foco, e é alcançável pelo teclado */}
+                    <g
+                      className="opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100"
+                      role="button"
+                      tabIndex={0}
+                      aria-label="Remover conexão"
+                      onKeyDown={(ev) => {
+                        if (ev.key === 'Enter' || ev.key === ' ') {
+                          ev.preventDefault();
+                          removeConnection(conn.id);
+                        }
+                      }}
+                    >
                       <circle
                         cx={(fromPos.x + toPos.x) / 2}
                         cy={(fromPos.y + toPos.y) / 2}

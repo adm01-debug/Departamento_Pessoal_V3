@@ -183,12 +183,9 @@ export function MetricCard({
         className={cn(
           'group relative h-full min-h-[62px] overflow-hidden border border-border hover:border-primary/40',
           'transition-all duration-500 rounded-xl',
-          target && 'cursor-pointer',
+          target && 'cursor-pointer focus-within:ring-2 focus-within:ring-ring',
           className
         )}
-        onClick={() => {
-          if (target) window.location.assign(target);
-        }}
       >
         <CardContent className="relative flex h-full items-center gap-2 px-2.5 py-2">
           {/* Ícone no chip do tom — bloco de 36 px, raio pequeno: em 62 px de
@@ -208,9 +205,15 @@ export function MetricCard({
                 passa por baixo dele, apenas trunca. */}
             <div className="flex items-center gap-1">
               <p className="flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground normal-case">
-                <span className="truncate">{title}</span>
+                {target ? (
+                  <a href={target} className="truncate outline-hidden after:absolute after:inset-0">
+                    {title}
+                  </a>
+                ) : (
+                  <span className="truncate">{title}</span>
+                )}
                 {tooltip && (
-                  <span className="shrink-0" onClick={(e) => e.stopPropagation()}>
+                  <span className="relative z-10 shrink-0">
                     <InfoTooltip content={tooltip} />
                   </span>
                 )}
@@ -264,12 +267,9 @@ export function MetricCard({
       className={cn(
         'group relative h-full overflow-hidden border border-border hover:border-primary/40',
         'transition-all duration-500 rounded-xl',
-        target && 'cursor-pointer',
+        target && 'cursor-pointer focus-within:ring-2 focus-within:ring-ring',
         className
       )}
-      onClick={() => {
-        if (target) window.location.assign(target);
-      }}
     >
       <CardContent className="relative flex h-full items-center gap-2.5 p-4">
         <div
@@ -286,9 +286,15 @@ export function MetricCard({
               de frase, não versalete — e a versão maiúscula+tracking largo
               cortava títulos como "Colaboradores Ativos" antes do fim. */}
           <p className="flex items-center gap-1 text-xs font-normal tracking-wide leading-snug text-muted-foreground normal-case truncate">
-            <span className="truncate">{title}</span>
+            {target ? (
+              <a href={target} className="truncate outline-hidden after:absolute after:inset-0" title={title}>
+                {title}
+              </a>
+            ) : (
+              <span className="truncate">{title}</span>
+            )}
             {tooltip && (
-              <span onClick={(e) => e.stopPropagation()}>
+              <span className="relative z-10">
                 <InfoTooltip content={tooltip} />
               </span>
             )}

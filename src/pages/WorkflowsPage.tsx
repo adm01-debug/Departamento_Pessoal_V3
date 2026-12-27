@@ -41,6 +41,7 @@ import {
   History,
   Zap,
   ArrowRight,
+  Eye,
   type LucideIcon,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -464,13 +465,12 @@ export default function WorkflowsPage() {
                       <TableHead className="font-display">Data</TableHead>
                       <TableHead className="font-display">SLA</TableHead>
                       <TableHead className="font-display">Ações</TableHead>
-                      <TableHead className="font-display">SLA</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {execucoes.length === 0 ? (
                       <TableEmpty
-                        colSpan={6}
+                        colSpan={7}
                         titulo="Nenhuma execução registrada"
                         descricao="As execuções aparecem aqui quando um workflow rodar."
                       />
@@ -534,36 +534,51 @@ export default function WorkflowsPage() {
                               )}
                             </TableCell>
                             <TableCell>
-                              {canAct && (
-                                <div className="flex gap-1">
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
-                                    onClick={(e_ev) => {
-                                      e_ev.stopPropagation();
-                                      aprovar.mutate(e.id);
-                                    }}
-                                    disabled={aprovar.isPending && aprovar.variables === e.id}
-                                  >
-                                    <CheckCircle className="h-3 w-3 mr-1" />
-                                    Aprovar
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
-                                    onClick={(e_ev) => {
-                                      e_ev.stopPropagation();
-                                      setRejeitarAlvo(e as LooseRow<'workflows_execucoes'>);
-                                    }}
-                                    disabled={rejeitar.isPending && rejeitar.variables === e.id}
-                                  >
-                                    <XCircle className="h-3 w-3 mr-1" />
-                                    Rejeitar
-                                  </Button>
-                                </div>
-                              )}
+                              <div className="flex items-center gap-1">
+                                <Button
+                                  variant="ghost"
+                                  size="icon-sm"
+                                  title="Ver detalhes"
+                                  aria-label={`Ver detalhes da execução de ${e.workflow?.nome || 'workflow'}`}
+                                  onClick={(ev) => {
+                                    ev.stopPropagation();
+                                    setSelectedExec({ ...e } as LooseRow<'workflows_execucoes'>);
+                                    setShowLog(true);
+                                  }}
+                                >
+                                  <Eye className="h-4 w-4" />
+                                </Button>
+                                {canAct && (
+                                  <>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
+                                      onClick={(e_ev) => {
+                                        e_ev.stopPropagation();
+                                        aprovar.mutate(e.id);
+                                      }}
+                                      disabled={aprovar.isPending && aprovar.variables === e.id}
+                                    >
+                                      <CheckCircle className="h-3 w-3 mr-1" />
+                                      Aprovar
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
+                                      onClick={(e_ev) => {
+                                        e_ev.stopPropagation();
+                                        setRejeitarAlvo(e as LooseRow<'workflows_execucoes'>);
+                                      }}
+                                      disabled={rejeitar.isPending && rejeitar.variables === e.id}
+                                    >
+                                      <XCircle className="h-3 w-3 mr-1" />
+                                      Rejeitar
+                                    </Button>
+                                  </>
+                                )}
+                              </div>
                             </TableCell>
                           </TableRow>
                         );

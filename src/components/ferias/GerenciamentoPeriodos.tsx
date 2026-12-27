@@ -284,7 +284,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                     </TableCell>
                     <TableCell>{getStatusBadge(p.status || '')}</TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex justify-end gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity">
                         <Button
                           variant="ghost"
                           size="icon"

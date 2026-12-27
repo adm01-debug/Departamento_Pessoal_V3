@@ -587,6 +587,7 @@ export default function SegurosVidaPage() {
                             <Button
                               variant="ghost"
                               size="sm"
+                              aria-expanded={expandedSeguro === r.id}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setExpandedSeguro(expandedSeguro === r.id ? null : r.id);
