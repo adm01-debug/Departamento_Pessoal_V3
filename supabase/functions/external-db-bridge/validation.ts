@@ -222,6 +222,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // dentro; a empresa nao e apagada (prazo legal de guarda do dado
   // trabalhista). Chamada so pela tela /empresas, por admin.
   "qa154_encerrar_empresa",
+  "qa154_reativar_empresa",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
   // Consome a pendencia de desconto disciplinar no holerite da competencia

@@ -7,7 +7,7 @@
     "itens_de_menu": 99,
     "urls_admin": 25,
     "urls_publicas": 10,
-    "hooks_distintos": 212,
+    "hooks_distintos": 213,
     "problemas": 0
   },
   "urls": [
@@ -1683,7 +1683,7 @@
           "rotulo": "Agendamento de Exames"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1716,6 +1716,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -1755,6 +1759,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "clinicas_proximas",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -1857,7 +1862,7 @@
           "rotulo": "Clínicas Parceiras"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1890,6 +1895,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -1928,6 +1937,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -1956,7 +1966,7 @@
           "rotulo": "Diagnóstico Migração"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1993,6 +2003,10 @@
         {
           "nome": "useSystemHealthHistory",
           "arquivo": "src/hooks/useSystemHealthHistory.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -2031,6 +2045,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_cron_jobs_health",
         "get_my_user_empresas",
         "get_security_alerts_summary",
@@ -2161,7 +2176,7 @@
           "rotulo": "Papéis de Acesso"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2206,6 +2221,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -2245,6 +2264,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "admin_list_user_roles",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -2272,7 +2292,7 @@
           "rotulo": "Manutenção e Observabilidade"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAcessoBancarioAuditoria",
@@ -2329,6 +2349,10 @@
         {
           "nome": "useTrilhaAuditoriaUnificada",
           "arquivo": "src/hooks/useTrilhaAuditoriaUnificada.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -2367,6 +2391,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -2602,7 +2627,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 202,
+      "arquivos_lidos": 203,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2667,6 +2692,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -2727,6 +2756,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "contrato_estender_expiracao",
         "contrato_gerar_token_assinatura",
@@ -2756,6 +2786,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -2793,6 +2824,7 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -2954,7 +2986,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAfastamentos",
@@ -3007,6 +3039,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -3047,6 +3083,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -3079,7 +3116,7 @@
           "rotulo": "Ambientes e DR"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3128,6 +3165,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -3166,6 +3207,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -3333,6 +3375,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -3366,6 +3409,7 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -3498,7 +3542,7 @@
           "rotulo": "Assistente IA"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3531,6 +3575,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -3569,6 +3617,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -3594,7 +3643,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3635,6 +3684,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -3673,6 +3726,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_audit_trail",
         "get_audit_trail_by_user",
         "get_my_user_empresas",
@@ -3721,7 +3775,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 240,
+      "arquivos_lidos": 241,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3770,6 +3824,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -3826,6 +3884,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -3852,6 +3911,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -3886,6 +3946,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -4016,7 +4077,7 @@
           "rotulo": "Backup e Exportação"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4053,6 +4114,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -4091,6 +4156,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -4117,7 +4183,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 198,
+      "arquivos_lidos": 199,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4178,6 +4244,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -4234,6 +4304,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -4260,6 +4331,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -4294,6 +4366,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -4420,7 +4493,7 @@
         "/beneficios/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4461,6 +4534,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -4499,6 +4576,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -4526,7 +4604,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 115,
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4559,6 +4637,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -4607,6 +4689,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -4631,6 +4714,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -4662,6 +4746,7 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -4788,7 +4873,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 41,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4825,6 +4910,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -4863,6 +4952,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_audit_trail",
         "get_my_user_empresas",
         "get_security_alerts_summary",
@@ -4896,7 +4986,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4941,6 +5031,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -4998,6 +5092,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -5024,6 +5119,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -5058,6 +5154,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -5191,7 +5288,7 @@
           "rotulo": "Canal Ética"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5236,6 +5333,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -5292,6 +5393,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -5318,6 +5420,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -5352,6 +5455,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -5527,7 +5631,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5572,6 +5676,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -5628,6 +5736,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -5654,6 +5763,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -5688,6 +5798,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -5836,7 +5947,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 229,
+      "arquivos_lidos": 230,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -6167,6 +6278,10 @@
           "arquivo": "src/hooks/useColaboradorDetalhes.ts"
         },
         {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
+        },
+        {
           "nome": "useVinculosColaborador",
           "arquivo": "src/hooks/useVinculos.ts"
         },
@@ -6229,6 +6344,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -6255,6 +6371,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -6290,6 +6407,7 @@
         "cnab_remessas",
         "colaborador_lotacoes",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -6495,7 +6613,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6556,6 +6674,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -6613,6 +6735,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -6639,6 +6762,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -6673,6 +6797,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -6803,7 +6928,7 @@
           "rotulo": "Comissões"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6840,6 +6965,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -6893,7 +7022,7 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "cargos",
+        "cargos_publicos",
         "comissao_percentual_autorizados",
         "comissao_percentual_historico",
         "empresas",
@@ -6916,7 +7045,7 @@
           "rotulo": "Comunicação"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6961,6 +7090,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -7017,6 +7150,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -7043,6 +7177,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -7077,6 +7212,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -7207,7 +7343,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 195,
+      "arquivos_lidos": 196,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7272,6 +7408,10 @@
         {
           "nome": "useTheme",
           "arquivo": "src/providers/ThemeProvider.tsx"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -7333,6 +7473,7 @@
         "autorizar_comissao_percentual",
         "claim_admission_esocial_event",
         "comissao_pode_ajustar",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -7359,6 +7500,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -7395,6 +7537,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "comissao_percentual_autorizados",
         "comissao_percentual_historico",
         "competencias_config",
@@ -7535,7 +7678,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 104,
+      "arquivos_lidos": 105,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7568,6 +7711,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -7616,6 +7763,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -7640,6 +7788,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -7666,6 +7815,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -7925,7 +8075,7 @@
           "rotulo": "Controle Acesso"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7970,6 +8120,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -8026,6 +8180,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -8052,6 +8207,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -8086,6 +8242,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -8216,7 +8373,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8265,6 +8422,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -8321,6 +8482,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -8347,6 +8509,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -8381,6 +8544,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -8514,7 +8678,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 76,
+      "arquivos_lidos": 77,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8603,6 +8767,10 @@
         {
           "nome": "useToast",
           "arquivo": "src/hooks/useToast.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -8641,6 +8809,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_audit_trail",
         "get_my_user_empresas",
         "get_personnel_cost_projection",
@@ -8925,7 +9094,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8974,6 +9143,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -9030,6 +9203,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -9056,6 +9230,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -9091,6 +9266,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -9237,7 +9413,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 66,
+      "arquivos_lidos": 67,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9286,6 +9462,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -9326,6 +9506,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "assinar_desligamento",
+        "comissao_pode_ver",
         "get_audit_trail",
         "get_my_user_empresas",
         "get_security_alerts_summary",
@@ -9360,7 +9541,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9405,6 +9586,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -9461,6 +9646,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -9487,6 +9673,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -9521,6 +9708,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -9651,7 +9839,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 107,
+      "arquivos_lidos": 108,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9692,6 +9880,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -9741,6 +9933,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -9765,6 +9958,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -9791,6 +9985,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -9876,7 +10071,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 117,
+      "arquivos_lidos": 118,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9921,6 +10116,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -9969,6 +10168,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -9993,6 +10193,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -10019,6 +10220,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -10127,11 +10329,10 @@
       "rpcs": [
         "log_frontend_error",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "registrar_auditoria"
       ],
-      "tabelas": [
-        "empresas"
-      ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -10146,7 +10347,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAtualizarEpi",
@@ -10195,6 +10396,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -10251,6 +10456,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -10277,6 +10483,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -10311,6 +10518,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -10441,7 +10649,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10486,6 +10694,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -10542,6 +10754,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -10568,6 +10781,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -10602,6 +10816,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -10733,7 +10948,7 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 50,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10778,6 +10993,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -10819,6 +11038,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "fail_admission_esocial_event",
         "get_my_user_empresas",
@@ -10856,7 +11076,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10905,6 +11125,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -10961,6 +11185,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -10987,6 +11212,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -11021,6 +11247,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -11152,7 +11379,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11197,6 +11424,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -11253,6 +11484,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -11279,6 +11511,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -11313,6 +11546,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -11443,7 +11677,7 @@
           "rotulo": "Feriados"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11480,6 +11714,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -11518,6 +11756,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -11544,7 +11783,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 146,
+      "arquivos_lidos": 147,
       "hooks": [
         {
           "nome": "useAlertasCriticosFerias",
@@ -11649,6 +11888,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -11700,6 +11943,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_aviso_ferias",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -11724,6 +11968,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -11753,6 +11998,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -11909,7 +12155,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 102,
+      "arquivos_lidos": 103,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11942,6 +12188,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -11990,6 +12240,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -12014,6 +12265,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -12040,6 +12292,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -12128,7 +12381,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12165,6 +12418,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -12203,6 +12460,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -12225,7 +12483,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 223,
+      "arquivos_lidos": 224,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12294,6 +12552,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -12353,6 +12615,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -12379,6 +12642,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -12414,6 +12678,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -12556,7 +12821,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 76,
+      "arquivos_lidos": 77,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12613,6 +12878,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -12653,6 +12922,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -12707,7 +12977,7 @@
           "rotulo": "Gerador Docs"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12748,6 +13018,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -12786,6 +13060,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -12812,7 +13087,7 @@
           "rotulo": "Governança de Dados"
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuditConfig",
@@ -12857,6 +13132,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -12895,6 +13174,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -12923,7 +13203,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12972,6 +13252,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -13029,6 +13313,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "consumir_pendencias_medida_no_holerite",
         "criar_feedback_seguro",
@@ -13057,6 +13342,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -13091,6 +13377,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -13222,7 +13509,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13271,6 +13558,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -13309,6 +13600,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -13337,7 +13629,7 @@
           "rotulo": "Importação"
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13382,6 +13674,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -13420,6 +13716,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -13447,7 +13744,7 @@
           "rotulo": "Indicadores de Pessoal"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13484,6 +13781,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -13522,6 +13823,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_indicadores_pessoal",
         "get_my_user_empresas",
         "get_security_alerts_summary",
@@ -13548,7 +13850,7 @@
           "rotulo": "Integrações"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13597,6 +13899,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -13638,6 +13944,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "definir_tipo_dia_justificativa_relogio",
         "desvincular_funcionario_relogio",
         "gerar_token_coletor_ponto",
@@ -13680,7 +13987,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 46,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13725,6 +14032,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -13769,6 +14080,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
+        "comissao_pode_ver",
         "enfileirar_esocial_medida_disciplinar",
         "get_my_user_empresas",
         "get_security_alerts_summary",
@@ -13789,6 +14101,7 @@
         "banco_horas_config",
         "batidas_ponto",
         "colaboradores",
+        "colaboradores_publicos",
         "configuracoes_ponto",
         "empresas",
         "epis",
@@ -13821,7 +14134,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 182,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13874,6 +14187,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -13933,6 +14250,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -13959,6 +14277,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -13993,6 +14312,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -14200,7 +14520,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14245,6 +14565,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -14301,6 +14625,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -14327,6 +14652,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -14361,6 +14687,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -14492,7 +14819,7 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14533,6 +14860,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -14571,6 +14902,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -14599,7 +14931,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 191,
+      "arquivos_lidos": 192,
       "hooks": [
         {
           "nome": "useAtualizarMedidaDisciplinar",
@@ -14668,6 +15000,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -14724,6 +15060,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -14752,6 +15089,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -14786,6 +15124,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -14916,7 +15255,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14961,6 +15300,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -15017,6 +15360,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -15043,6 +15387,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -15078,6 +15423,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -15264,7 +15610,7 @@
         "/notificacoes"
       ],
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15301,6 +15647,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -15339,6 +15689,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -15368,7 +15719,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 185,
+      "arquivos_lidos": 186,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15413,6 +15764,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -15469,6 +15824,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -15495,6 +15851,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -15529,6 +15886,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -15665,7 +16023,7 @@
           "rotulo": "Onboarding"
         }
       ],
-      "arquivos_lidos": 41,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAtualizarKit",
@@ -15726,6 +16084,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -15764,6 +16126,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -15794,7 +16157,7 @@
           "rotulo": "Organograma"
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15831,6 +16194,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -15869,6 +16236,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -15895,7 +16263,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15928,6 +16296,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -15966,6 +16338,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -15996,7 +16369,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16045,6 +16418,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -16101,6 +16478,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -16127,6 +16505,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -16161,6 +16540,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -16287,7 +16667,7 @@
         "/perfil"
       ],
       "menu": [],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16324,6 +16704,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -16365,6 +16749,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -16392,7 +16777,7 @@
           "rotulo": "Pesquisas Clima"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16441,6 +16826,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -16497,6 +16886,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -16523,6 +16913,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -16557,6 +16948,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -16687,7 +17079,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16744,6 +17136,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -16782,6 +17178,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -16817,7 +17214,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16866,6 +17263,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -16922,6 +17323,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -16948,6 +17350,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -16985,6 +17388,7 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -17171,6 +17575,7 @@
       "tabelas": [
         "batidas_ponto",
         "colaboradores",
+        "colaboradores_publicos",
         "configuracoes_ponto",
         "empresas",
         "registros_ponto",
@@ -17190,7 +17595,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 245,
+      "arquivos_lidos": 246,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17275,6 +17680,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -17337,6 +17746,7 @@
         "assinar_espelho_ponto",
         "claim_admission_esocial_event",
         "colaborador_usa_relogio",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -17365,6 +17775,7 @@
         "pode_gerir_avaliacoes",
         "processar_ajuste_aprovado",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "reconciliar_afdt",
         "record_pii_access",
         "registrar_auditoria",
@@ -17405,6 +17816,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -17540,7 +17952,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 115,
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17581,6 +17993,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -17630,6 +18046,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -17654,6 +18071,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -17682,6 +18100,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -17776,7 +18195,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 206,
+      "arquivos_lidos": 207,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17829,6 +18248,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -17885,6 +18308,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -17911,6 +18335,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -17945,6 +18370,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -18080,7 +18506,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18129,6 +18555,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -18185,6 +18615,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -18211,6 +18642,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -18245,6 +18677,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -18376,7 +18809,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 104,
+      "arquivos_lidos": 105,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18409,6 +18842,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -18457,6 +18894,7 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "comissao_pode_ver",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
@@ -18481,6 +18919,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -18507,6 +18946,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -18596,7 +19036,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 217,
+      "arquivos_lidos": 218,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18657,6 +19097,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -18713,6 +19157,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -18739,6 +19184,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -18775,6 +19221,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -18924,7 +19371,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 41,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18969,6 +19416,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -19007,6 +19458,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_audit_trail",
         "get_my_user_empresas",
         "get_security_alerts_summary",
@@ -19044,7 +19496,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19089,6 +19541,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -19145,6 +19601,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -19171,6 +19628,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -19205,6 +19663,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -19331,7 +19790,7 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19368,6 +19827,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -19406,6 +19869,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -19441,7 +19905,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19490,6 +19954,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -19546,6 +20014,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -19572,6 +20041,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -19609,6 +20079,7 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -19769,7 +20240,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19814,6 +20285,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -19870,6 +20345,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -19896,6 +20372,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -19930,6 +20407,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -20065,7 +20543,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20118,6 +20596,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -20160,6 +20642,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -20198,7 +20681,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20243,6 +20726,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -20299,6 +20786,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -20325,6 +20813,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -20359,6 +20848,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -20489,7 +20979,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 232,
+      "arquivos_lidos": 233,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20542,6 +21032,10 @@
         {
           "nome": "useTrainingImages",
           "arquivo": "src/hooks/useTrainingImages.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -20598,6 +21092,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -20624,6 +21119,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -20658,6 +21154,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -20790,7 +21287,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 193,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20851,6 +21348,10 @@
         {
           "nome": "useTurnosEscalas",
           "arquivo": "src/components/turnos/useTurnosEscalas.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -20907,6 +21408,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -20933,6 +21435,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -20967,6 +21470,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -21097,7 +21601,7 @@
           "rotulo": "Usuários"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21134,6 +21638,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -21173,6 +21681,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "admin_list_profiles",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -21198,7 +21707,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21243,6 +21752,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -21299,6 +21812,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -21325,6 +21839,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -21359,6 +21874,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -21527,7 +22043,7 @@
           "rotulo": "Vínculos Promo"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21560,6 +22076,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -21598,6 +22118,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -21626,7 +22147,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21675,6 +22196,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
@@ -21731,6 +22256,7 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
+        "comissao_pode_ver",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -21757,6 +22283,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "qa154_encerrar_empresa",
+        "qa154_reativar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -21791,6 +22318,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "colaboradores_publicos",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -24121,6 +24649,97 @@
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useVeComissao": {
+      "arquivo": "src/hooks/useVeComissao.ts",
+      "telas": [
+        "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminClinicasPartnersPage.tsx",
+        "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
+        "src/pages/AdmissoesPage.tsx",
+        "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
+        "src/pages/AssistenteIAPage.tsx",
+        "src/pages/AuditoriaPage.tsx",
+        "src/pages/AvaliacaoPage.tsx",
+        "src/pages/BackupPage.tsx",
+        "src/pages/BancoHorasPage.tsx",
+        "src/pages/BeneficioFormPage.tsx",
+        "src/pages/BeneficiosPage.tsx",
+        "src/pages/CalculadoraRescisaoPage.tsx",
+        "src/pages/CanalContabilidadePage.tsx",
+        "src/pages/CanalEticaPage.tsx",
+        "src/pages/CentrosCustoPage.tsx",
+        "src/pages/ColaboradorDetalhesPage.tsx",
+        "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComissoesPage.tsx",
+        "src/pages/ComunicacaoInternaPage.tsx",
+        "src/pages/ConfiguracoesPage.tsx",
+        "src/pages/ContabilidadePage.tsx",
+        "src/pages/ControleAcessoPage.tsx",
+        "src/pages/ConveniosPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DescontosPage.tsx",
+        "src/pages/DesligamentosPage.tsx",
+        "src/pages/DespesasPage.tsx",
+        "src/pages/DocumentosPage.tsx",
+        "src/pages/EPIsPage.tsx",
+        "src/pages/ESocialPage.tsx",
+        "src/pages/EmpresaFormPage.tsx",
+        "src/pages/EscalasPage.tsx",
+        "src/pages/ExamesPage.tsx",
+        "src/pages/FaltasPage.tsx",
+        "src/pages/FeriadosPage.tsx",
+        "src/pages/FeriasPage.tsx",
+        "src/pages/FinanceiroBancarioPage.tsx",
+        "src/pages/FolhaCompliancePage.tsx",
+        "src/pages/FolhaPagamentoPage.tsx",
+        "src/pages/FolhaPage.tsx",
+        "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
+        "src/pages/HoleritesPage.tsx",
+        "src/pages/HorasExtrasPage.tsx",
+        "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
+        "src/pages/IntegracoesPage.tsx",
+        "src/pages/JornadasPage.tsx",
+        "src/pages/LGPDPage.tsx",
+        "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
+        "src/pages/MedidasDisciplinaresPage.tsx",
+        "src/pages/MovimentacoesPage.tsx",
+        "src/pages/NotificacoesPage.tsx",
+        "src/pages/ObrigacoesFiscaisPage.tsx",
+        "src/pages/OnboardingPage.tsx",
+        "src/pages/OrganogramaPage.tsx",
+        "src/pages/PassivoTrabalhistaPage.tsx",
+        "src/pages/PensoesPage.tsx",
+        "src/pages/PerfilPage.tsx",
+        "src/pages/PesquisasClimaPage.tsx",
+        "src/pages/PlanoCargosSalariosPage.tsx",
+        "src/pages/PlanosSaudePage.tsx",
+        "src/pages/PontoPage.tsx",
+        "src/pages/PortalPage.tsx",
+        "src/pages/PremiacoesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx",
+        "src/pages/ProvisoesPage.tsx",
+        "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RelatoriosPage.tsx",
+        "src/pages/RubricasPage.tsx",
+        "src/pages/SSTPage.tsx",
+        "src/pages/SegurancaPage.tsx",
+        "src/pages/SegurosVidaPage.tsx",
+        "src/pages/SindicatosPage.tsx",
+        "src/pages/TimesPage.tsx",
+        "src/pages/TreinamentosPage.tsx",
+        "src/pages/TurnosPage.tsx",
+        "src/pages/UsuariosPage.tsx",
+        "src/pages/ValesPage.tsx",
+        "src/pages/VinculosPromoPage.tsx",
+        "src/pages/WorkflowsPage.tsx"
       ]
     },
     "useVinculosColaborador": {
