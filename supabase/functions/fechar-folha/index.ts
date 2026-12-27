@@ -52,7 +52,8 @@ const BodySchema = z.object({
 let idemId: string | null = null;
 let clienteAdmin: SupabaseClient | null = null;
 
-serve(async (req: Request): Promise<Response> => {
+// Handler exportado para teste de contrato (etapa 275); servidor só no entrypoint.
+export async function handler(req: Request): Promise<Response> {
   // reinício por requisição: o isolate é reaproveitado entre chamadas
   idemId = null;
   clienteAdmin = null;
@@ -333,4 +334,6 @@ serve(async (req: Request): Promise<Response> => {
     if (idemId && clienteAdmin) await failIdempotency(clienteAdmin, idemId);
     return createErrorResponse('Erro interno. Nenhuma nova tentativa de fechamento ficou bloqueada — verifique o estado da folha antes de repetir.', 500, 'INTERNAL_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);
