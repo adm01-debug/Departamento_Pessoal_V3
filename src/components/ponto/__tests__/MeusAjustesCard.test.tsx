@@ -115,6 +115,21 @@ describe('MeusAjustesCard', () => {
     expect(screen.getByText(/peça a correção ao RH/)).toBeInTheDocument();
   });
 
+  it('só cancela depois de confirmar', async () => {
+    montar([pedido('pendente')]);
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(cancelar).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar pedido' }));
+    await waitFor(() => expect(cancelar).toHaveBeenCalledWith('p-pendente'));
+  });
+
+  it('mostra os 10 mais recentes e avisa que há mais', () => {
+    montar(Array.from({ length: 12 }, (_, i) => pedido('aprovada', { id: `p-${i}` })));
+    expect(screen.getAllByRole('listitem')).toHaveLength(10);
+    fireEvent.click(screen.getByRole('button', { name: 'Ver todos (12)' }));
+    expect(screen.getAllByRole('listitem')).toHaveLength(12);
+  });
+
   it('recusa dia futuro', () => {
     const p = {
       data_ponto: '2026-12-28',
