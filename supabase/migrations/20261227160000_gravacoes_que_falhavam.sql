@@ -57,6 +57,9 @@ BEGIN
     RAISE EXCEPTION 'Empresa informada nao corresponde ao colaborador';
   END IF;
 
+  IF p_tipo IS NULL OR p_tipo NOT IN ('entrada', 'saida') THEN
+    RAISE EXCEPTION 'Tipo de batida inválido.' USING ERRCODE = '22023';
+  END IF;
   IF NOT (public.sou_o_colaborador(p_colaborador_id)
           OR public.pode_gerir_rh(p_empresa_id)
           OR public.pode_gerir_pessoas(p_empresa_id)) THEN
@@ -106,7 +109,8 @@ BEGIN
     hashtext(p_colaborador_id::text || v_data::text)
   );
 
-  SELECT COALESCE(MAX(ordem), 0) + 1
+  -- 1 a 12 sao as posicoes do relogio: o lancamento feito por pessoa vem depois delas
+  SELECT GREATEST(COALESCE(MAX(ordem), 0), CASE WHEN v_motivo IS NOT NULL THEN 12 ELSE 0 END) + 1
     INTO v_ordem
     FROM public.batidas_ponto
    WHERE colaborador_id = p_colaborador_id
@@ -124,7 +128,7 @@ BEGIN
     v_dentro, p_timezone, p_foto_biometria_url,
     v_motivo IS NOT NULL, CASE WHEN v_motivo IS NOT NULL THEN auth.uid()::text END, v_motivo,
     -- as marcas de correcao sao do banco, nao de quem chama
-    (COALESCE(p_metadata, '{}'::jsonb) - ARRAY['solicitacao_ajuste_id', 'corrige_batida', 'batidas_antes', 'hora_original']) || jsonb_strip_nulls(jsonb_build_object('device_hash', p_hash_integridade))
+    (COALESCE(p_metadata, '{}'::jsonb) - ARRAY['solicitacao_ajuste_id', 'ajustes', 'corrige_batida', 'batidas_antes', 'hora_original']) || jsonb_strip_nulls(jsonb_build_object('device_hash', p_hash_integridade))
   )
   RETURNING * INTO v_batida;
 
@@ -148,6 +152,10 @@ COMMENT ON COLUMN public.batidas_ponto.desconsiderada_em IS 'Correcao: a batida 
 COMMENT ON COLUMN public.batidas_ponto.desconsiderada_por IS 'Conta de quem corrigiu.';
 COMMENT ON COLUMN public.batidas_ponto.substituida_por IS 'Batida que vale no lugar desta.';
 CREATE INDEX IF NOT EXISTS idx_batidas_ponto_substituida_por ON public.batidas_ponto (substituida_por) WHERE substituida_por IS NOT NULL;
+
+-- Horario repetido so e recusado entre as batidas que valem.
+ALTER TABLE public.batidas_ponto DROP CONSTRAINT IF EXISTS batidas_ponto_no_duplicate_batida;
+CREATE UNIQUE INDEX IF NOT EXISTS batidas_ponto_no_duplicate_batida ON public.batidas_ponto (colaborador_id, data, hora, tipo) WHERE desconsiderada_em IS NULL;
 
 REVOKE INSERT, UPDATE, DELETE ON public.batidas_ponto, public.registros_ponto FROM authenticated;
 -- audit-migration-style: allow-silent-drop a gravacao passou para as funcoes do banco
@@ -259,6 +267,23 @@ DROP TRIGGER IF EXISTS trg_impedir_insert_batida_periodo_fechado ON public.batid
 CREATE TRIGGER trg_impedir_insert_batida_periodo_fechado
   BEFORE INSERT ON public.batidas_ponto
   FOR EACH ROW EXECUTE FUNCTION public.impedir_alteracao_batida_em_periodo_fechado();
+
+-- O relogio confirma um horario que o RH ja lancou: fica o lancamento, e o resto do dia entra.
+CREATE OR REPLACE FUNCTION public.fn_relogio_confirma_lancamento()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  IF EXISTS (SELECT 1 FROM public.batidas_ponto b WHERE b.colaborador_id = NEW.colaborador_id AND b.data = NEW.data AND b.hora = NEW.hora
+                AND b.tipo = NEW.tipo AND b.desconsiderada_em IS NULL AND b.origem IS DISTINCT FROM 'relogio') THEN
+    RETURN NULL;
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_relogio_confirma_lancamento() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_relogio_confirma_lancamento ON public.batidas_ponto;
+CREATE TRIGGER trg_relogio_confirma_lancamento BEFORE INSERT ON public.batidas_ponto
+  FOR EACH ROW WHEN (NEW.origem = 'relogio') EXECUTE FUNCTION public.fn_relogio_confirma_lancamento();
 
 -- O resumo do dia, o espelho e as consultas contam so a batida que vale.
 -- As consultas leem o diretorio de trabalho, como a 20261227100000 deixou.
@@ -455,18 +480,27 @@ REVOKE ALL ON FUNCTION public.fn_batida_desconsiderar(uuid, uuid, text) FROM PUB
 -- Uso interno: a batida que passa a valer. Voltar para um horario ja marcado traz de volta a mesma batida.
 CREATE OR REPLACE FUNCTION public.fn_batida_de_correcao(_colaborador_id uuid, _empresa_id uuid, _data date, _hora time, _tipo text, _motivo text, _detalhe jsonb)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
-DECLARE v_id uuid;
+DECLARE
+  v_id uuid;
+  v_detalhe jsonb := _detalhe || jsonb_build_object('ajustes', CASE WHEN _detalhe ? 'solicitacao_ajuste_id' THEN jsonb_build_array(_detalhe -> 'solicitacao_ajuste_id') ELSE '[]'::jsonb END);
 BEGIN
   -- mesma trava de registrar_batida_ponto
   PERFORM pg_advisory_xact_lock(hashtext(_colaborador_id::text || _data::text));
-  UPDATE public.batidas_ponto SET desconsiderada_em = NULL, desconsiderada_por = NULL, substituida_por = NULL, ajustado = true,
-         ajustado_por = auth.uid()::text, motivo_ajuste = _motivo, device_metadata = COALESCE(device_metadata, '{}'::jsonb) || _detalhe, updated_at = now()
+  IF EXISTS (SELECT 1 FROM public.batidas_ponto b WHERE b.colaborador_id = _colaborador_id AND b.data = _data AND b.hora = _hora AND b.tipo = _tipo
+                AND b.desconsiderada_em IS NULL) THEN
+    RAISE EXCEPTION 'Já existe % às % neste dia.', CASE _tipo WHEN 'entrada' THEN 'entrada' ELSE 'saída' END, to_char(_hora, 'HH24:MI') USING ERRCODE = '23505';
+  END IF;
+  -- "ajustes" guarda todo pedido que ja passou por esta batida; "solicitacao_ajuste_id", so o que vale agora
+  UPDATE public.batidas_ponto b SET desconsiderada_em = NULL, desconsiderada_por = NULL, substituida_por = NULL, ajustado = true,
+         ajustado_por = auth.uid()::text, motivo_ajuste = _motivo, updated_at = now(),
+         device_metadata = (COALESCE(b.device_metadata, '{}'::jsonb) - ARRAY['solicitacao_ajuste_id', 'corrige_batida', 'batidas_antes', 'hora_original'])
+           || v_detalhe || jsonb_build_object('ajustes', COALESCE(b.device_metadata -> 'ajustes', '[]'::jsonb) || (v_detalhe -> 'ajustes'))
    WHERE colaborador_id = _colaborador_id AND data = _data AND hora = _hora AND tipo = _tipo AND desconsiderada_em IS NOT NULL
   RETURNING id INTO v_id;
   IF NOT FOUND THEN
     -- hash_integridade: o gatilho do banco sela o que foi gravado
     INSERT INTO public.batidas_ponto (colaborador_id, empresa_id, data, hora, ordem, tipo, origem, ajustado, ajustado_por, motivo_ajuste, device_metadata)
-    SELECT _colaborador_id, _empresa_id, _data, _hora, COALESCE(MAX(b.ordem), 0) + 1, _tipo, 'ajuste_manual', true, auth.uid()::text, _motivo, _detalhe
+    SELECT _colaborador_id, _empresa_id, _data, _hora, GREATEST(COALESCE(MAX(b.ordem), 0), 12) + 1, _tipo, 'ajuste_manual', true, auth.uid()::text, _motivo, v_detalhe
       FROM public.batidas_ponto b WHERE b.colaborador_id = _colaborador_id AND b.data = _data
     RETURNING id INTO v_id;
   END IF;
@@ -1315,7 +1349,7 @@ BEGIN
     -- a aprovacao ja criou a batida: quem chamar de novo nao duplica
     IF EXISTS (SELECT 1 FROM public.batidas_ponto b
                 WHERE b.colaborador_id = v_solicitacao.colaborador_id AND b.data = v_solicitacao.data_ponto
-                  AND b.device_metadata ->> 'solicitacao_ajuste_id' = v_solicitacao.id::text) THEN
+                  AND b.device_metadata -> 'ajustes' ? v_solicitacao.id::text) THEN
         RETURN;
     END IF;
 
@@ -1332,7 +1366,7 @@ BEGIN
     -- o dia como estava antes do ajuste fica guardado na propria batida
     v_nova := public.fn_batida_de_correcao(v_solicitacao.colaborador_id, v_solicitacao.empresa_id, v_solicitacao.data_ponto,
       v_solicitacao.hora_sugerida, v_solicitacao.tipo_ponto, v_solicitacao.motivo,
-      jsonb_build_object('solicitacao_ajuste_id', v_solicitacao.id, 'hora_original', v_solicitacao.hora_original,
+      jsonb_build_object('solicitacao_ajuste_id', v_solicitacao.id, 'hora_original', v_solicitacao.hora_original, 'corrige_batida', v_original,
         'batidas_antes', (SELECT COALESCE(jsonb_agg(to_char(b.hora, 'HH24:MI') || ' ' || b.tipo ORDER BY b.hora, b.ordem), '[]'::jsonb)
                             FROM public.batidas_ponto b
                            WHERE b.colaborador_id = v_solicitacao.colaborador_id AND b.data = v_solicitacao.data_ponto AND b.desconsiderada_em IS NULL)));
@@ -1382,21 +1416,23 @@ CREATE TRIGGER trg_ajuste_ponto_decisao
 -- Aprovar cria a batida na mesma transacao, e estornar a retira: ou as duas coisas acontecem, ou nenhuma.
 CREATE OR REPLACE FUNCTION public.fn_ajuste_aprovado_vira_batida()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
-DECLARE v_batida uuid;
+DECLARE
+  v_batida uuid;
+  v_volta uuid;
 BEGIN
   IF NEW.status = 'aprovada' THEN
     PERFORM public.processar_ajuste_aprovado(NEW.id);
     RETURN NULL;
   END IF;
-  -- estornar desfaz o efeito: a batida do ajuste deixa de valer e a que ela substituiu volta
-  SELECT b.id INTO v_batida FROM public.batidas_ponto b
+  -- estornar desfaz o efeito: a batida do ajuste deixa de valer e a que ela corrigiu volta
+  SELECT b.id, (b.device_metadata ->> 'corrige_batida')::uuid INTO v_batida, v_volta FROM public.batidas_ponto b
    WHERE b.colaborador_id = NEW.colaborador_id AND b.data = NEW.data_ponto AND b.desconsiderada_em IS NULL
      AND b.device_metadata ->> 'solicitacao_ajuste_id' = NEW.id::text;
-  IF FOUND THEN
-    UPDATE public.batidas_ponto SET desconsiderada_em = NULL, desconsiderada_por = NULL, substituida_por = NULL, updated_at = now()
-     WHERE substituida_por = v_batida;
-    PERFORM public.fn_batida_desconsiderar(v_batida, NULL, 'Ajuste estornado');
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'A batida deste ajuste foi corrigida depois. Desfaça primeiro a correção mais nova.' USING ERRCODE = '22023';
   END IF;
+  PERFORM public.fn_batida_desconsiderar(v_batida, NULL, 'Ajuste estornado');
+  UPDATE public.batidas_ponto SET desconsiderada_em = NULL, desconsiderada_por = NULL, substituida_por = NULL, updated_at = now() WHERE id = v_volta;
   RETURN NULL;
 END
 $fn$;
