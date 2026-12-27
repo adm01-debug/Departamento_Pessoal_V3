@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -103,6 +103,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `pode_gerir_pessoas(empresa_id)` |
+| WITH CHECK |  |
+
+### `folhas_pagamento_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()) OR folha_do_colaborador(id))` |
 | WITH CHECK |  |
 
 ### `folhas_pagamento_self_read`

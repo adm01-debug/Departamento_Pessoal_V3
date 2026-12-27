@@ -33,7 +33,8 @@ AS $function$
                            CASE WHEN lower(btrim(c.email)) LIKE '%@promobrindes.com.br'
                                 THEN lower(btrim(c.email)) END),
     'status',            c.status::text,
-    'ativo',             c.status::text IN ('ativo', 'ferias', 'afastado'),
+    'ativo',             c.status::text IN ('ativo', 'ferias', 'afastado')
+                         OR (c.cadastro_incompleto AND c.status::text = 'pendente'),
     'tipo_contrato',     c.tipo_contrato::text,
     'data_admissao',     c.data_admissao,
     'data_desligamento', c.data_desligamento,

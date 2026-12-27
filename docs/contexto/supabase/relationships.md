@@ -108,6 +108,10 @@
 | public.colaboradores_pin_origem | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.comissao_percentual_autorizados | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.comissao_percentual_historico | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.comissao_regras | cargo_id | public.cargos | id | NO ACTION | NO ACTION |
+| public.comissao_regras | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.comissao_regras | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.comissao_regras | encerrada_por_regra_id | public.comissao_regras | id | NO ACTION | NO ACTION |
 | public.competencias_config | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.competencias_matriz | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.comunicados | empresa_id | public.empresas | id | NO ACTION | NO ACTION |

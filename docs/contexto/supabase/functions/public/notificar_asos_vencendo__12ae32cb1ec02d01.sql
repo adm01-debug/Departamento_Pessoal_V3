@@ -23,7 +23,8 @@ BEGIN
       JOIN public.colaboradores c ON c.id = a.colaborador_id
      WHERE a.data_validade IS NOT NULL
        -- exclui desligado: exame de quem saiu não gera ação de RH
-       AND COALESCE(c.status, '') <> 'desligado'
+       -- status e enum: comparar com '' reprova a consulta inteira
+       AND c.status IS DISTINCT FROM 'desligado'
        AND a.data_validade <= CURRENT_DATE + 7
   LOOP
     IF v_aso.dias < 0 THEN
@@ -48,6 +49,7 @@ BEGIN
       SELECT DISTINCT ur.user_id
         FROM public.user_roles ur
         JOIN public.user_empresas ue ON ue.user_id = ur.user_id
+        JOIN auth.users au ON au.id = ur.user_id  -- papel de conta que nao existe mais nao recebe aviso
        WHERE ue.empresa_id = v_aso.empresa_id
          AND ur.role IN ('admin', 'rh')
     LOOP
@@ -70,14 +72,17 @@ BEGIN
     END LOOP;
   END LOOP;
 
-  INSERT INTO public.logs_sistema (nivel, categoria, mensagem, metadata)
-  VALUES ('info', 'aso_vencendo', format('Notificações de ASO geradas: %s', v_count),
-          jsonb_build_object('executed_at', now(), 'count', v_count));
+  -- Colunas reais de logs_sistema; categoria é chave do jsonb, como em
+  -- notificar_ferias_pagamento_d5().
+  INSERT INTO public.logs_sistema (nivel, mensagem, contexto)
+  VALUES ('info', format('Notificações de ASO geradas: %s', v_count),
+          jsonb_build_object('categoria', 'aso_vencendo', 'executed_at', now(), 'count', v_count));
 
   RETURN v_count;
 EXCEPTION WHEN OTHERS THEN
-  INSERT INTO public.logs_sistema (nivel, categoria, mensagem, metadata)
-  VALUES ('error', 'aso_vencendo', SQLERRM, jsonb_build_object('sqlstate', SQLSTATE));
+  INSERT INTO public.logs_sistema (nivel, mensagem, contexto)
+  VALUES ('error', SQLERRM,
+          jsonb_build_object('categoria', 'aso_vencendo', 'sqlstate', SQLSTATE));
   RAISE;
 END;
 $function$

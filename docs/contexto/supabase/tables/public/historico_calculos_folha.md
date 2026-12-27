@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -76,6 +76,26 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(pertence_a_empresa(empresa_id) AND is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `historico_calculos_folha_restrito_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
+
+### `historico_calculos_folha_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
 | WITH CHECK |  |
 
 

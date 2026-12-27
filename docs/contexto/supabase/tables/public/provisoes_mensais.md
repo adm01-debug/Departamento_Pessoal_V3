@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 12 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -126,6 +126,46 @@
 | roles | authenticated |
 | USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | WITH CHECK |  |
+
+### `provisoes_mensais_restrito_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `provisoes_mensais_restrito_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
+
+### `provisoes_mensais_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `provisoes_mensais_restrito_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
+| WITH CHECK | `(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))` |
 
 ### `provisoes_mensais_tenant_select`
 

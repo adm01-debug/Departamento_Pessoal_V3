@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -101,6 +101,16 @@
 
 
 ## Policies (RLS)
+
+### `registros_ponto_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = registros_ponto.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = registros_ponto.colaborador_id)))) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
 
 ### `registros_ponto_tenant_select`
 

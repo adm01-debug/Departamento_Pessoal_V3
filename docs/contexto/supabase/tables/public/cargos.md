@@ -47,6 +47,7 @@
 | public.beneficio_regras_elegibilidade | beneficio_regras_elegibilidade_cargo_id_fkey | cargo_id | NO ACTION |
 | public.cargo_faixas_salariais | cargo_faixas_salariais_cargo_id_fkey | cargo_id | CASCADE |
 | public.colaboradores | colaboradores_cargo_id_fkey | cargo_id | SET NULL |
+| public.comissao_regras | comissao_regras_cargo_id_fkey | cargo_id | NO ACTION |
 | public.contrato_templates | contrato_templates_cargo_id_fkey | cargo_id | SET NULL |
 | public.pcs_avaliacoes_cargo | pcs_avaliacoes_cargo_cargo_id_fkey | cargo_id | CASCADE |
 | public.pcs_pesquisa_salarial | pcs_pesquisa_salarial_cargo_id_fkey | cargo_id | SET NULL |

@@ -10542,7 +10542,7 @@
         "identity": null,
         "is_enum": false,
         "name": "cpf",
-        "nullable": false,
+        "nullable": true,
         "position": 7,
         "schema": "public",
         "table": "colaboradores",
@@ -10685,7 +10685,7 @@
         "identity": null,
         "is_enum": false,
         "name": "nome_mae",
-        "nullable": false,
+        "nullable": true,
         "position": 18,
         "schema": "public",
         "table": "colaboradores",
@@ -11101,7 +11101,7 @@
         "identity": null,
         "is_enum": false,
         "name": "data_admissao",
-        "nullable": false,
+        "nullable": true,
         "position": 50,
         "schema": "public",
         "table": "colaboradores",
@@ -12435,6 +12435,19 @@
       },
       {
         "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cadastro_incompleto",
+        "nullable": false,
+        "position": 153,
+        "schema": "public",
+        "table": "colaboradores",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -12847,6 +12860,227 @@
         "position": 8,
         "schema": "public",
         "table": "comissao_percentual_historico",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escopo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "percentual",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "numeric(6,3)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vigencia_inicio",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vigencia_fim",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_por",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_por_email",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrado_por_email",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrado_em",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_por_regra_id",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por_email",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "comissao_regras",
         "type": "timestamp with time zone"
       },
       {
@@ -76251,6 +76485,24 @@
       },
       {
         "columns": [
+          "cadastro_incompleto",
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (NOT cadastro_incompleto OR (status::text = ANY (ARRAY['pendente'::text, 'desligado'::text])))",
+        "name": "colaboradores_incompleto_nunca_ativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "insalubridade_grau"
         ],
         "deferrable": false,
@@ -76335,6 +76587,26 @@
         "table": "colaboradores",
         "type": "CHECK",
         "validated": false
+      },
+      {
+        "columns": [
+          "cadastro_incompleto",
+          "cpf",
+          "nome_mae",
+          "data_admissao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cadastro_incompleto OR cpf IS NOT NULL AND nome_mae IS NOT NULL AND data_admissao IS NOT NULL)",
+        "name": "colaboradores_obrigatorios_quando_completo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores",
+        "type": "CHECK",
+        "validated": true
       },
       {
         "columns": [
@@ -76677,6 +76949,187 @@
         "schema": "public",
         "table": "comissao_percentual_historico",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "escopo",
+          "cargo_id",
+          "colaborador_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (escopo = 'cargo'::text AND cargo_id IS NOT NULL AND colaborador_id IS NULL OR escopo = 'colaborador'::text AND colaborador_id IS NOT NULL AND cargo_id IS NULL)",
+        "name": "comissao_regras_alvo_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cargo_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cargo_id) REFERENCES cargos(id)",
+        "name": "comissao_regras_cargo_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "cargos",
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "colaborador_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id)",
+        "name": "comissao_regras_colaborador_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "colaboradores",
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id)",
+        "name": "comissao_regras_empresa_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "encerrada_por_regra_id"
+        ],
+        "deferrable": true,
+        "definition": "FOREIGN KEY (encerrada_por_regra_id) REFERENCES comissao_regras(id) DEFERRABLE INITIALLY DEFERRED",
+        "name": "comissao_regras_encerrada_por_regra_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "comissao_regras",
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "escopo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (escopo = ANY (ARRAY['cargo'::text, 'colaborador'::text]))",
+        "name": "comissao_regras_escopo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(motivo) <= 500)",
+        "name": "comissao_regras_motivo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "percentual"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (percentual >= 0::numeric AND percentual <= 100::numeric)",
+        "name": "comissao_regras_percentual_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "comissao_regras_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "vigencia_fim",
+          "vigencia_inicio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (vigencia_fim IS NULL OR vigencia_fim >= vigencia_inicio)",
+        "name": "comissao_regras_vigencia_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_regras",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -87690,7 +88143,7 @@
           "tipo"
         ],
         "deferrable": false,
-        "definition": "CHECK (tipo IS NULL OR (tipo = ANY (ARRAY['info'::text, 'sucesso'::text, 'aviso'::text, 'erro'::text, 'sistema'::text, 'ponto'::text, 'ferias'::text, 'folha'::text, 'beneficio'::text, 'documento'::text, 'avaliacao'::text, 'treinamento'::text, 'admissao'::text, 'desligamento'::text, 'alerta'::text, 'aprovacao'::text, 'tarefa'::text, 'notificacao'::text, 'ciencia'::text, 'nova_admissao'::text, 'holerites'::text, 'rescisao'::text, 'pdi'::text, 'ferias_vencendo'::text, 'ferias_aprovada'::text, 'ferias_pagamento_d5'::text, 'ferias_reconciliacao'::text, 'sla_reconciliacao_ferias'::text, 'periodo_aquisitivo'::text, 'contrato_vencendo'::text, 'contrato_pendente'::text, 'contrato_gerado'::text, 'contrato_assinatura_pendente'::text, 'documento_vencendo'::text, 'ponto_aprovado'::text, 'ponto_recusado'::text, 'sem_batida'::text, 'medida_aplicada'::text, 'regimento_sst_pendente'::text, 'sst_regimento_pendente'::text])))",
+        "definition": "CHECK (tipo IS NULL OR (tipo = ANY (ARRAY['info'::text, 'sucesso'::text, 'aviso'::text, 'erro'::text, 'sistema'::text, 'ponto'::text, 'ferias'::text, 'folha'::text, 'beneficio'::text, 'documento'::text, 'avaliacao'::text, 'treinamento'::text, 'admissao'::text, 'desligamento'::text, 'alerta'::text, 'aprovacao'::text, 'tarefa'::text, 'notificacao'::text, 'ciencia'::text, 'nova_admissao'::text, 'holerites'::text, 'rescisao'::text, 'pdi'::text, 'ferias_vencendo'::text, 'ferias_aprovada'::text, 'ferias_pagamento_d5'::text, 'ferias_reconciliacao'::text, 'sla_reconciliacao_ferias'::text, 'periodo_aquisitivo'::text, 'contrato_vencendo'::text, 'contrato_pendente'::text, 'contrato_gerado'::text, 'contrato_assinatura_pendente'::text, 'documento_vencendo'::text, 'ponto_aprovado'::text, 'ponto_recusado'::text, 'sem_batida'::text, 'medida_aplicada'::text, 'regimento_sst_pendente'::text, 'sst_regimento_pendente'::text, 'aso_vencendo'::text, 'backup_parado'::text])))",
         "name": "chk_notificacoes_tipo",
         "on_delete": null,
         "on_update": null,
@@ -99658,6 +100111,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_regra_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ed0d74d69888a531",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "arquivar_comissao_regra",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -101581,7 +102069,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2e0c2807dc6dd981",
+        "definition_sha": "3e93af78aa12b357",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -101835,6 +102323,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "_empresa_id uuid, _colaborador_id uuid, _data date",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "63430fbc37dde141",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "comissao_percentual_efetivo",
+        "owner": "postgres",
+        "returns": "TABLE(percentual numeric, origem text, regra_id uuid, vigencia_inicio date)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_empresa_id uuid, _papel text",
         "callers": {
           "code": [
@@ -101905,7 +102423,13 @@
           "code_total_files": 4,
           "cron": [],
           "db": [
-            "public.salvar_comissao_percentual"
+            "public.arquivar_comissao_regra",
+            "public.comissao_percentual_efetivo",
+            "public.comissao_por_colaborador",
+            "public.comissao_regras_listar",
+            "public.encerrar_comissao_regra",
+            "public.salvar_comissao_percentual",
+            "public.salvar_comissao_regra"
           ],
           "triggers": [],
           "views": []
@@ -101915,7 +102439,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c439f499cd664e5d",
+        "definition_sha": "209d7fe165c1c193",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -101925,6 +102449,156 @@
         "name": "comissao_pode_ajustar",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_empresa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/comissoes/useComissaoPorColaborador.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2f59c00395f40fe6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "comissao_por_colaborador",
+        "owner": "postgres",
+        "returns": "TABLE(colaborador_id uuid, nome text, cargo text, percentual numeric, origem text, vigencia_inicio date)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_empresa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "f4a16ab75fd98d99",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "comissao_regras_listar",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, escopo text, alvo_id uuid, alvo_nome text, percentual numeric, vigencia_inicio date, vigencia_fim date, situacao text, motivo text, criado_por_email text, criado_em timestamp with time zone, encerrado_por_email text, arquivado_por_email text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.comissao_regras.tr_comissao_regras_protege",
+            "public.comissao_regras.tr_comissao_regras_protege_truncate"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "96e5f25f44380e0b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "comissao_regras_protege",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid, _colaborador_id uuid, _data date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.comissao_percentual_efetivo",
+            "public.comissao_por_colaborador"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "be485a48b461a101",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "comissao_resolver",
+        "owner": "postgres",
+        "returns": "TABLE(percentual numeric, origem text, regra_id uuid, vigencia_inicio date)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -104381,7 +105055,7 @@
               "hits": 2
             },
             {
-              "file": "supabase/functions/limpeza/index.ts",
+              "file": "supabase/functions/limpeza/rotina-desligada.ts",
               "hits": 1
             },
             {
@@ -104733,6 +105407,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "_regra_id uuid, _fim date",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "1196db98bbecb599",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "encerrar_comissao_regra",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -107157,6 +107866,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.colaboradores.trg_colaborador_conclui_cadastro"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d652cb1b8109819f",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_colaborador_conclui_cadastro",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261118235000_consignado_margem_consignavel_trigger.sql",
               "hits": 1
             },
@@ -107512,6 +108258,41 @@
         "name": "fn_folha_optimistic_lock",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa uuid, p_linhas jsonb, p_arquivar uuid[]",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "3118ab4340b86000",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_importar_colaboradores_bitrix",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -110654,10 +111435,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/relatorio/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20251220135248_07ac8a88-5e83-476f-900f-e6ea9bc68ff2.sql",
               "hits": 6
             },
@@ -110720,9 +111497,13 @@
             {
               "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260713125122_10586a25-75f3-4d51-a949-e4a59fded62e.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 102,
+          "code_total_files": 101,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -111925,7 +112706,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f18981209d57651c",
+        "definition_sha": "0b647881bf15895e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -111972,7 +112753,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b685f327d10e3f80",
+        "definition_sha": "ec9bb9ba04326ab6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -112053,7 +112834,9 @@
           ],
           "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.notificar_asos_vencendo"
+          ],
           "triggers": [],
           "views": []
         },
@@ -113475,6 +114258,7 @@
             "public.admin_definir_pin_quiosque",
             "public.claim_admission_esocial_event",
             "public.colaborador_usa_relogio_por_id",
+            "public.comissao_pode_ajustar",
             "public.complete_admission_esocial_event",
             "public.consumir_pendencias_medida_no_holerite",
             "public.decrypt_dados_bancarios_tenant",
@@ -117401,7 +118185,7 @@
               "hits": 3
             },
             {
-              "file": "supabase/functions/limpeza/index.ts",
+              "file": "supabase/functions/limpeza/rotina-desligada.ts",
               "hits": 1
             },
             {
@@ -117520,6 +118304,41 @@
         "name": "salvar_comissao_percentual",
         "owner": "postgres",
         "returns": "TABLE(papel text, percentual numeric, percentual_anterior numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid, _escopo text, _alvo_id uuid, _percentual numeric, _inicio date, _motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "7bbb9092bbf59cd3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "salvar_comissao_regra",
+        "owner": "postgres",
+        "returns": "uuid",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -120643,10 +121462,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/relatorio/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260314204312_e1d7f934-fdab-47cd-bbb4-fe652d0db8bd.sql",
               "hits": 4
             },
@@ -120733,9 +121548,13 @@
             {
               "file": "supabase/migrations/20260925130000_storage_documentos_delete_tenant_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261002102900_p0_rls_tenant_or_admin_helper.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 45,
+          "code_total_files": 44,
           "cron": [],
           "db": [
             "public.admissao_anexar_documento_rh",
@@ -123846,6 +124665,24 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "comissao_percentual_historico"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_regras"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_regras"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_regras"
         },
         {
           "grantee": "authenticated",
@@ -134611,6 +135448,21 @@
       {
         "columns": [
           "empresa_id",
+          "bitrix_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX colaboradores_empresa_bitrix_key ON public.colaboradores USING btree (empresa_id, bitrix_id) WHERE (bitrix_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaboradores_empresa_bitrix_key",
+        "predicate": "(bitrix_id IS NOT NULL)",
+        "schema": "public",
+        "table": "colaboradores"
+      },
+      {
+        "columns": [
+          "empresa_id",
           "cpf"
         ],
         "definition": "CREATE UNIQUE INDEX colaboradores_empresa_cpf_key ON public.colaboradores USING btree (empresa_id, cpf)",
@@ -135127,6 +135979,49 @@
         "predicate": null,
         "schema": "public",
         "table": "comissao_percentual_historico"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX comissao_regras_pkey ON public.comissao_regras USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comissao_regras_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "comissao_regras"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "vigencia_inicio"
+        ],
+        "definition": "CREATE INDEX idx_comissao_regras_alvo ON public.comissao_regras USING btree (empresa_id, COALESCE(colaborador_id, cargo_id), vigencia_inicio DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_comissao_regras_alvo",
+        "predicate": null,
+        "schema": "public",
+        "table": "comissao_regras"
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_comissao_regras_aberta ON public.comissao_regras USING btree (empresa_id, COALESCE(colaborador_id, cargo_id)) WHERE ((vigencia_fim IS NULL) AND (arquivado_em IS NULL))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_comissao_regras_aberta",
+        "predicate": "((vigencia_fim IS NULL) AND (arquivado_em IS NULL))",
+        "schema": "public",
+        "table": "comissao_regras"
       },
       {
         "columns": [
@@ -152395,6 +153290,24 @@
         "severity": "BAIXA"
       },
       {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['cargo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.comissao_regras.comissao_regras_cargo_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['colaborador_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.comissao_regras.comissao_regras_colaborador_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['encerrada_por_regra_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.comissao_regras.comissao_regras_encerrada_por_regra_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.admissao_tokens.Tenant scoped admissao_tokens",
@@ -152476,6 +153389,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.afdt_registros_raw.afdt_raw_tenant_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ajustes_ponto.ajustes_ponto_restrito_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ajustes_ponto.ajustes_ponto_restrito_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ajustes_ponto.ajustes_ponto_restrito_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ajustes_ponto.ajustes_ponto_restrito_update",
         "severity": "BAIXA"
       },
       {
@@ -152601,6 +153538,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.banco_horas.banco_horas_restrito_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.banco_horas.banco_horas_restrito_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.banco_horas.banco_horas_restrito_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.banco_horas.banco_horas_restrito_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.banco_horas.banco_horas_tenant_select",
         "severity": "BAIXA"
       },
@@ -152620,6 +153581,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.banco_horas_config.banco_horas_config_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.batidas_ponto.batidas_ponto_restrito_select",
         "severity": "BAIXA"
       },
       {
@@ -153633,6 +154600,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.folhas_pagamento.folhas_pagamento_restrito_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.geo_allowed_countries.Admins can manage geo_allowed_countries",
         "severity": "BAIXA"
       },
@@ -153687,6 +154660,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.historico_calculos_folha.historico_calculos_folha_restrito_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.historico_calculos_folha.historico_calculos_folha_restrito_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.historico_cargo.tenant_historico_cargo",
         "severity": "BAIXA"
       },
@@ -153706,6 +154691,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.holerite_distribuicoes.Distribuicoes visiveis por empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.holerite_distribuicoes.holerite_distribuicoes_restrito_select",
         "severity": "BAIXA"
       },
       {
@@ -153766,6 +154757,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.itens_folha.Acesso aos itens via folha",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.itens_folha.itens_folha_restrito_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.itens_folha.itens_folha_restrito_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.itens_folha.itens_folha_restrito_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.itens_folha.itens_folha_restrito_update",
         "severity": "BAIXA"
       },
       {
@@ -154533,6 +155548,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.provisoes_mensais.provisoes_mensais_restrito_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.provisoes_mensais.provisoes_mensais_restrito_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.provisoes_mensais.provisoes_mensais_restrito_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.provisoes_mensais.provisoes_mensais_restrito_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.provisoes_mensais.provisoes_mensais_tenant_select",
         "severity": "BAIXA"
       },
@@ -154600,6 +155639,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.recrutamento_testes.Testes acessíveis por empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.registros_ponto.registros_ponto_restrito_select",
         "severity": "BAIXA"
       },
       {
@@ -162689,10 +163734,40 @@
         "version": "20261222153000"
       },
       {
+        "name": "cron_aso_backup_logs_sistema_colunas",
+        "statements": 1,
+        "statements_sha": "61d5dd53b498a992",
+        "version": "20261223190000"
+      },
+      {
         "name": "promo_eventos_kit_0201",
         "statements": 1,
         "statements_sha": "e64c9cb1dd7c7c53",
         "version": "20261224200000"
+      },
+      {
+        "name": "comissao_regras_cargo_pessoa",
+        "statements": 1,
+        "statements_sha": "3c5d6ea4136dd001",
+        "version": "20261225110000"
+      },
+      {
+        "name": "folha_ponto_restritos_rh",
+        "statements": 1,
+        "statements_sha": "e71702cd781bae46",
+        "version": "20261225120000"
+      },
+      {
+        "name": "carga_colaboradores_bitrix",
+        "statements": 1,
+        "statements_sha": "05be1bee6b634a1b",
+        "version": "20261225130000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": 1,
+        "statements_sha": "aaf800bceeb5b4e8",
+        "version": "20261226210000"
       }
     ],
     "policies": [
@@ -162900,6 +163975,54 @@
         "table": "afdt_registros_raw",
         "using": "(empresa_id IN ( SELECT ue.empresa_id\n   FROM user_empresas ue\n  WHERE (ue.user_id = auth.uid())))",
         "with_check": "(empresa_id IN ( SELECT ue.empresa_id\n   FROM user_empresas ue\n  WHERE (ue.user_id = auth.uid())))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "ajustes_ponto_restrito_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ajustes_ponto",
+        "using": "(pode_gerir_rh(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "ajustes_ponto_restrito_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ajustes_ponto",
+        "using": null,
+        "with_check": "(pode_gerir_rh(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR sou_o_colaborador(colaborador_id))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ajustes_ponto_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ajustes_ponto",
+        "using": "(pode_gerir_rh(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR sou_o_colaborador(colaborador_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "ajustes_ponto_restrito_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ajustes_ponto",
+        "using": "(pode_gerir_rh(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))))",
+        "with_check": "(pode_gerir_rh(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = ajustes_ponto.colaborador_id))))"
       },
       {
         "cmd": "ALL",
@@ -163204,6 +164327,54 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "banco_horas_restrito_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": "(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "banco_horas_restrito_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": null,
+        "with_check": "(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "banco_horas_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": "(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))) OR sou_o_colaborador(colaborador_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "banco_horas_restrito_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": "(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))))",
+        "with_check": "(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = banco_horas.colaborador_id)))))"
+      },
+      {
         "cmd": "SELECT",
         "name": "banco_horas_tenant_select",
         "permissive": "PERMISSIVE",
@@ -163249,6 +164420,18 @@
         "schema": "public",
         "table": "banco_horas_config",
         "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "batidas_ponto_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "batidas_ponto",
+        "using": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id) OR sou_o_colaborador(colaborador_id))",
         "with_check": null
       },
       {
@@ -164059,6 +165242,18 @@
         ],
         "schema": "public",
         "table": "comissao_percentual_historico",
+        "using": "comissao_pode_ajustar(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "comissao_regras_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "comissao_regras",
         "using": "comissao_pode_ajustar(empresa_id)",
         "with_check": null
       },
@@ -166300,6 +167495,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "folhas_pagamento_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "folhas_pagamento",
+        "using": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()) OR folha_do_colaborador(id))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "folhas_pagamento_self_read",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -166588,6 +167795,30 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "historico_calculos_folha_restrito_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_calculos_folha",
+        "using": null,
+        "with_check": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "historico_calculos_folha_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_calculos_folha",
+        "using": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "tenant_historico_cargo",
         "permissive": "PERMISSIVE",
@@ -166657,6 +167888,18 @@
         "schema": "public",
         "table": "holerite_distribuicoes",
         "using": "(EXISTS ( SELECT 1\n   FROM (folhas_pagamento fp\n     JOIN user_empresas ue ON ((ue.empresa_id = fp.empresa_id)))\n  WHERE ((fp.id = holerite_distribuicoes.folha_id) AND (ue.user_id = auth.uid()))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "holerite_distribuicoes_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "holerite_distribuicoes",
+        "using": "(pode_gerir_rh(( SELECT f.empresa_id\n   FROM folhas_pagamento f\n  WHERE (f.id = holerite_distribuicoes.folha_id))) OR is_admin(auth.uid()) OR sou_o_colaborador(colaborador_id))",
         "with_check": null
       },
       {
@@ -166829,6 +168072,54 @@
         "table": "itens_folha",
         "using": "(EXISTS ( SELECT 1\n   FROM folhas_pagamento f\n  WHERE ((f.id = itens_folha.folha_id) AND (f.empresa_id IN ( SELECT user_empresas.empresa_id\n           FROM user_empresas\n          WHERE (user_empresas.user_id = auth.uid()))))))",
         "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "itens_folha_restrito_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "itens_folha",
+        "using": "(pode_gerir_rh(( SELECT f.empresa_id\n   FROM folhas_pagamento f\n  WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "itens_folha_restrito_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "itens_folha",
+        "using": null,
+        "with_check": "(pode_gerir_rh(( SELECT f.empresa_id\n   FROM folhas_pagamento f\n  WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "itens_folha_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "itens_folha",
+        "using": "(pode_gerir_rh(( SELECT f.empresa_id\n   FROM folhas_pagamento f\n  WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()) OR sou_o_colaborador(colaborador_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "itens_folha_restrito_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "itens_folha",
+        "using": "(pode_gerir_rh(( SELECT f.empresa_id\n   FROM folhas_pagamento f\n  WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))",
+        "with_check": "(pode_gerir_rh(( SELECT f.empresa_id\n   FROM folhas_pagamento f\n  WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))"
       },
       {
         "cmd": "ALL",
@@ -167538,6 +168829,42 @@
         "table": "parametros_sistema",
         "using": "pertence_a_empresa(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "parametros_comissao_sem_delete_direto",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "parametros_sistema",
+        "using": "(nome !~~ 'comissao.%'::text)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "parametros_comissao_sem_insert_direto",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "parametros_sistema",
+        "using": null,
+        "with_check": "(nome !~~ 'comissao.%'::text)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "parametros_comissao_sem_update_direto",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "parametros_sistema",
+        "using": "(nome !~~ 'comissao.%'::text)",
+        "with_check": "(nome !~~ 'comissao.%'::text)"
       },
       {
         "cmd": "ALL",
@@ -168981,6 +170308,54 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "provisoes_mensais_restrito_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "provisoes_mensais",
+        "using": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "provisoes_mensais_restrito_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "provisoes_mensais",
+        "using": null,
+        "with_check": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "provisoes_mensais_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "provisoes_mensais",
+        "using": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "provisoes_mensais_restrito_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "provisoes_mensais",
+        "using": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))",
+        "with_check": "(pode_gerir_rh(empresa_id) OR is_admin(auth.uid()))"
+      },
+      {
         "cmd": "SELECT",
         "name": "provisoes_mensais_tenant_select",
         "permissive": "PERMISSIVE",
@@ -169237,6 +170612,18 @@
         "table": "recrutamento_testes",
         "using": "(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))",
         "with_check": "(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "registros_ponto_restrito_select",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registros_ponto",
+        "using": "(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = registros_ponto.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id\n   FROM colaboradores c\n  WHERE (c.id = registros_ponto.colaborador_id)))) OR sou_o_colaborador(colaborador_id))",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -173766,6 +175153,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "comissao_percentual_historico",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "comissao_regras",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -180256,6 +181658,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_colaborador_conclui_cadastro BEFORE UPDATE ON colaboradores FOR EACH ROW EXECUTE FUNCTION fn_colaborador_conclui_cadastro()",
+        "events": "UPDATE",
+        "function": "public.fn_colaborador_conclui_cadastro",
+        "level": "ROW",
+        "name": "trg_colaborador_conclui_cadastro",
+        "schema": "public",
+        "status": "enabled",
+        "table": "colaboradores",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_colaboradores_publicar_evento AFTER INSERT OR DELETE OR UPDATE ON colaboradores FOR EACH ROW EXECUTE FUNCTION colaboradores_publicar_evento()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.colaboradores_publicar_evento",
@@ -180308,6 +181721,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "comissao_percentual_historico",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER tr_comissao_regras_protege BEFORE DELETE OR UPDATE ON comissao_regras FOR EACH ROW EXECUTE FUNCTION comissao_regras_protege()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.comissao_regras_protege",
+        "level": "ROW",
+        "name": "tr_comissao_regras_protege",
+        "schema": "public",
+        "status": "enabled",
+        "table": "comissao_regras",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER tr_comissao_regras_protege_truncate BEFORE TRUNCATE ON comissao_regras FOR EACH STATEMENT EXECUTE FUNCTION comissao_regras_protege()",
+        "events": "TRUNCATE",
+        "function": "public.comissao_regras_protege",
+        "level": "STATEMENT",
+        "name": "tr_comissao_regras_protege_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "comissao_regras",
         "timing": "BEFORE"
       },
       {

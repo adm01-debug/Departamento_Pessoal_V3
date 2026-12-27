@@ -246,6 +246,7 @@ Uso e tamanho em `stats.md`.
 | public.colaborador_lotacoes | idx_colaborador_lotacoes_empresa | btree | empresa_id | não | sim |  |
 | public.colaborador_lotacoes | idx_colaborador_lotacoes_lotacao | btree | lotacao_id | não | sim |  |
 | public.colaboradores | colaboradores_cpf_key | btree | cpf | sim | sim |  |
+| public.colaboradores | colaboradores_empresa_bitrix_key | btree | empresa_id, bitrix_id | sim | sim | `(bitrix_id IS NOT NULL)` |
 | public.colaboradores | colaboradores_empresa_cpf_key | btree | empresa_id, cpf | sim | sim |  |
 | public.colaboradores | colaboradores_empresa_email_key | btree | empresa_id, email | sim | sim |  |
 | public.colaboradores | colaboradores_empresa_matricula_key | btree | empresa_id, matricula | sim | sim |  |
@@ -282,6 +283,9 @@ Uso e tamanho em `stats.md`.
 | public.comissao_percentual_autorizados | comissao_percentual_autorizados_uniq | btree | empresa_id, user_id | sim | sim |  |
 | public.comissao_percentual_historico | comissao_percentual_historico_pkey | btree | id | sim | sim |  |
 | public.comissao_percentual_historico | idx_comissao_percentual_hist_empresa | btree | empresa_id, papel, alterado_em | não | sim |  |
+| public.comissao_regras | comissao_regras_pkey | btree | id | sim | sim |  |
+| public.comissao_regras | idx_comissao_regras_alvo | btree | empresa_id, vigencia_inicio | não | sim |  |
+| public.comissao_regras | uq_comissao_regras_aberta | btree | empresa_id | sim | sim | `((vigencia_fim IS NULL) AND (arquivado_em IS NULL))` |
 | public.competencias_config | competencias_config_pkey | btree | id | sim | sim |  |
 | public.competencias_config | idx_competencias_config_empresa_id | btree | empresa_id | não | sim |  |
 | public.competencias_matriz | competencias_matriz_pkey | btree | id | sim | sim |  |

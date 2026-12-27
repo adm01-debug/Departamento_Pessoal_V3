@@ -23,7 +23,7 @@
 | 4 | `created_by` | `uuid` | sim |  |  |  |
 | 5 | `nome_completo` | `text` | não |  |  |  |
 | 6 | `nome_social` | `text` | sim |  |  |  |
-| 7 | `cpf` | `text` | não |  |  |  |
+| 7 | `cpf` | `text` | sim |  |  |  |
 | 8 | `rg` | `text` | sim |  |  |  |
 | 9 | `rg_orgao_emissor` | `text` | sim |  |  |  |
 | 10 | `rg_uf` | `text` | sim |  |  |  |
@@ -34,7 +34,7 @@
 | 15 | `nacionalidade` | `text` | sim | `'Brasileira'::text` |  |  |
 | 16 | `naturalidade_cidade` | `text` | sim |  |  |  |
 | 17 | `naturalidade_uf` | `text` | sim |  |  |  |
-| 18 | `nome_mae` | `text` | não |  |  |  |
+| 18 | `nome_mae` | `text` | sim |  |  |  |
 | 19 | `nome_pai` | `text` | sim |  |  |  |
 | 20 | `pis_pasep` | `text` | sim |  |  |  |
 | 21 | `ctps_numero` | `text` | sim |  |  |  |
@@ -66,7 +66,7 @@
 | 47 | `pix_tipo` | `text` | sim |  |  |  |
 | 48 | `pix_chave` | `text` | sim |  |  |  |
 | 49 | `matricula` | `text` | sim |  |  |  |
-| 50 | `data_admissao` | `date` | não |  |  |  |
+| 50 | `data_admissao` | `date` | sim |  |  |  |
 | 51 | `data_desligamento` | `date` | sim |  |  |  |
 | 52 | `tipo_contrato` | `tipo_contrato` | não | `'clt'::tipo_contrato` |  |  |
 | 53 | `cargo` | `text` | não |  |  |  |
@@ -169,6 +169,7 @@
 | 150 | `metadata` | `jsonb` | sim | `'{}'::jsonb` |  |  |
 | 151 | `insalubridade_grau` | `text` | sim |  |  | Grau de insalubridade em percentual do salario minimo (NR-15): 10, 20 ou 40. NULL = sem adicional. |
 | 152 | `periculosidade` | `boolean` | não | `false` |  | Adicional de periculosidade de 30% do salario base (CLT art. 193). |
+| 153 | `cadastro_incompleto` | `boolean` | não | `false` |  |  |
 
 
 ## Constraints
@@ -188,11 +189,13 @@
 | colaboradores_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_genero_documento_id_fkey | FOREIGN KEY | `FOREIGN KEY (genero_documento_id) REFERENCES generos_documento(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_gestor_ferias_id_fkey | FOREIGN KEY | `FOREIGN KEY (gestor_ferias_id) REFERENCES colaboradores(id)` | NO ACTION | NO ACTION | sim |
+| colaboradores_incompleto_nunca_ativo | CHECK | `CHECK (NOT cadastro_incompleto OR (status::text = ANY (ARRAY['pendente'::text, 'desligado'::text])))` |  |  | sim |
 | colaboradores_insalubridade_grau_check | CHECK | `CHECK (insalubridade_grau IS NULL OR (insalubridade_grau = ANY (ARRAY['10'::text, '20'::text, '40'::text])))` |  |  | sim |
 | colaboradores_intervalo_positivo | CHECK | `CHECK (intervalo_minutos IS NULL OR intervalo_minutos >= 0)` |  |  | sim |
 | colaboradores_matricula_key | UNIQUE | `UNIQUE (matricula)` |  |  | sim |
 | colaboradores_nacionalidade_id_fkey | FOREIGN KEY | `FOREIGN KEY (nacionalidade_id) REFERENCES nacionalidades(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_nome_completo_minimo | CHECK | `CHECK (nome_completo IS NULL OR length(btrim(nome_completo)) >= 3) NOT VALID` |  |  | não |
+| colaboradores_obrigatorios_quando_completo | CHECK | `CHECK (cadastro_incompleto OR cpf IS NOT NULL AND nome_mae IS NOT NULL AND data_admissao IS NOT NULL)` |  |  | sim |
 | colaboradores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | colaboradores_salario_base_nao_negativo | CHECK | `CHECK (salario_base IS NULL OR salario_base >= 0::numeric)` |  |  | sim |
 | colaboradores_salario_nao_negativo | CHECK | `CHECK (salario_base >= 0::numeric)` |  |  | sim |
@@ -228,6 +231,7 @@
 | public.colaboradores | colaboradores_supervisor_id_fkey | supervisor_id | NO ACTION |
 | public.colaboradores_pin | colaboradores_pin_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.colaboradores_pin_origem | colaboradores_pin_origem_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.comissao_regras | comissao_regras_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.contas_bancarias | contas_bancarias_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.contatos_emergencia | contatos_emergencia_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.contratos | contratos_colaborador_id_fkey | colaborador_id | CASCADE |
@@ -322,6 +326,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | colaboradores_cpf_key | btree | cpf | sim | sim |  | `CREATE UNIQUE INDEX colaboradores_cpf_key ON public.colaboradores USING btree (cpf)` |
+| colaboradores_empresa_bitrix_key | btree | empresa_id, bitrix_id | sim | sim | `(bitrix_id IS NOT NULL)` | `CREATE UNIQUE INDEX colaboradores_empresa_bitrix_key ON public.colaboradores USING btree (empresa_id, bitrix_id) WHERE (bitrix_id IS NOT NULL)` |
 | colaboradores_empresa_cpf_key | btree | empresa_id, cpf | sim | sim |  | `CREATE UNIQUE INDEX colaboradores_empresa_cpf_key ON public.colaboradores USING btree (empresa_id, cpf)` |
 | colaboradores_empresa_email_key | btree | empresa_id, email | sim | sim |  | `CREATE UNIQUE INDEX colaboradores_empresa_email_key ON public.colaboradores USING btree (empresa_id, email)` |
 | colaboradores_empresa_matricula_key | btree | empresa_id, matricula | sim | sim |  | `CREATE UNIQUE INDEX colaboradores_empresa_matricula_key ON public.colaboradores USING btree (empresa_id, matricula)` |
@@ -405,6 +410,7 @@
 | tr_increment_version_colab | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_audit_delete_colaboradores | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | trg_colab_cpf_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colab_cpf_hash |
+| trg_colaborador_conclui_cadastro | BEFORE | UPDATE | ROW | enabled | public.fn_colaborador_conclui_cadastro |
 | trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |
 | trg_prevent_empty_empresa_colaboradores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
 | trigger_lgpd_limpeza_desligamento | AFTER | UPDATE | ROW | enabled | public.agendar_limpeza_pos_desligamento |

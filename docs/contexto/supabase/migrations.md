@@ -1334,4 +1334,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261220180000 | [fix_ferias_evento_sem_coluna_tipo](migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql) | 1 |
 | 20261221110000 | [secdef_rpc_prova_autorizacao](migrations/20261221110000_secdef_rpc_prova_autorizacao.sql) | 1 |
 | 20261222153000 | [rls_audit_delete_triggers_tenants](migrations/20261222153000_rls_audit_delete_triggers_tenants.sql) | 1 |
+| 20261223190000 | [cron_aso_backup_logs_sistema_colunas](migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql) | 1 |
 | 20261224200000 | [promo_eventos_kit_0201](migrations/20261224200000_promo_eventos_kit_0201.sql) | 1 |
+| 20261225110000 | [comissao_regras_cargo_pessoa](migrations/20261225110000_comissao_regras_cargo_pessoa.sql) | 1 |
+| 20261225120000 | [folha_ponto_restritos_rh](migrations/20261225120000_folha_ponto_restritos_rh.sql) | 1 |
+| 20261225130000 | [carga_colaboradores_bitrix](migrations/20261225130000_carga_colaboradores_bitrix.sql) | 1 |
+| 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 1 |

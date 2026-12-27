@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -59,6 +59,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM (folhas_pagamento fp      JOIN user_empresas ue ON ((ue.empresa_id = fp.empresa_id)))   WHERE ((fp.id = holerite_distribuicoes.folha_id) AND (ue.user_id = auth.uid()))))` |
+| WITH CHECK |  |
+
+### `holerite_distribuicoes_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT f.empresa_id    FROM folhas_pagamento f   WHERE (f.id = holerite_distribuicoes.folha_id))) OR is_admin(auth.uid()) OR sou_o_colaborador(colaborador_id))` |
 | WITH CHECK |  |
 
 

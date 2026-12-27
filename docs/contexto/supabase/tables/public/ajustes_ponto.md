@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -50,6 +50,46 @@
 
 
 ## Policies (RLS)
+
+### `ajustes_ponto_restrito_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))))` |
+| WITH CHECK |  |
+
+### `ajustes_ponto_restrito_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_gerir_rh(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR sou_o_colaborador(colaborador_id))` |
+
+### `ajustes_ponto_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
+
+### `ajustes_ponto_restrito_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))))` |
+| WITH CHECK | `(pode_gerir_rh(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = ajustes_ponto.colaborador_id))))` |
 
 ### `tenant_ajustes_ponto`
 

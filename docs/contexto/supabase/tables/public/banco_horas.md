@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -57,6 +57,46 @@
 
 
 ## Policies (RLS)
+
+### `banco_horas_restrito_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))))` |
+| WITH CHECK |  |
+
+### `banco_horas_restrito_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))))` |
+
+### `banco_horas_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
+
+### `banco_horas_restrito_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))))` |
+| WITH CHECK | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = banco_horas.colaborador_id)))))` |
 
 ### `banco_horas_tenant_select`
 

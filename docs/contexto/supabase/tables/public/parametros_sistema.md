@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -53,6 +53,36 @@
 | roles | authenticated |
 | USING | `pertence_a_empresa(empresa_id)` |
 | WITH CHECK |  |
+
+### `parametros_comissao_sem_delete_direto`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(nome !~~ 'comissao.%'::text)` |
+| WITH CHECK |  |
+
+### `parametros_comissao_sem_insert_direto`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(nome !~~ 'comissao.%'::text)` |
+
+### `parametros_comissao_sem_update_direto`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(nome !~~ 'comissao.%'::text)` |
+| WITH CHECK | `(nome !~~ 'comissao.%'::text)` |
 
 ### `parametros_sistema_tenant_manage`
 

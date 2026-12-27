@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -57,6 +57,46 @@
 | roles | authenticated, dp_mcp_role |
 | USING | `(EXISTS ( SELECT 1    FROM folhas_pagamento f   WHERE ((f.id = itens_folha.folha_id) AND (f.empresa_id IN ( SELECT user_empresas.empresa_id            FROM user_empresas           WHERE (user_empresas.user_id = auth.uid()))))))` |
 | WITH CHECK |  |
+
+### `itens_folha_restrito_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT f.empresa_id    FROM folhas_pagamento f   WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `itens_folha_restrito_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_gerir_rh(( SELECT f.empresa_id    FROM folhas_pagamento f   WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))` |
+
+### `itens_folha_restrito_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT f.empresa_id    FROM folhas_pagamento f   WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
+
+### `itens_folha_restrito_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(( SELECT f.empresa_id    FROM folhas_pagamento f   WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))` |
+| WITH CHECK | `(pode_gerir_rh(( SELECT f.empresa_id    FROM folhas_pagamento f   WHERE (f.id = itens_folha.folha_id))) OR is_admin(auth.uid()))` |
 
 
 ## Triggers

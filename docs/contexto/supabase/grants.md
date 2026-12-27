@@ -214,6 +214,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.comissao_percentual_historico | authenticated | SELECT |
 | public.comissao_percentual_historico | dp_mcp_role | SELECT |
 | public.comissao_percentual_historico | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.comissao_regras | authenticated | SELECT |
+| public.comissao_regras | dp_mcp_role | SELECT |
+| public.comissao_regras | service_role | SELECT |
 | public.competencias_config | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.competencias_config | dp_mcp_role | SELECT |
 | public.competencias_config | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
