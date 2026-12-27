@@ -16,20 +16,14 @@
 export type Referencia = string | number;
 
 /**
- * CHAVE 1: o que fazer com competência cuja tabela ainda não foi publicada.
+ * CHAVE: o que fazer com competência cuja tabela ainda não foi publicada.
  *  - 'recusar': avisa e não calcula.
  *  - 'provisoria': calcula com a última tabela publicada, marca o resultado
  *    como provisório e a folha não fecha até ser recalculada.
  */
 export type PoliticaSemTabela = 'recusar' | 'provisoria';
-export const POLITICA_SEM_TABELA: PoliticaSemTabela = 'recusar';
-
-/**
- * CHAVE 2: divisor da hora da EC 141/2026 (210 desde 16/12/2026 e 200 desde
- * 16/12/2027; Decreto 13.173/2026, art. 5º). Desligada até a decisão do dono e
- * do contador: enquanto `false`, vale 220 em qualquer competência.
- */
-export const DIVISOR_EC_141_LIGADO: boolean = false;
+// 27/12/2026: provisória até o dono responder se prefere parar o cálculo.
+export const POLITICA_SEM_TABELA: PoliticaSemTabela = 'provisoria';
 
 export interface Vigencia<T> {
   /** Primeiro dia de validade, 'AAAA-MM-DD'. */
@@ -288,27 +282,6 @@ export const SEGURO_DESEMPREGO: Vigencia<TabelaSeguroDesemprego>[] = [
   },
 ];
 
-const DIVISOR_44H: Vigencia<number> = {
-  de: '2024-01-01',
-  ate: '2028-12-31',
-  valor: 220,
-  norma: 'CLT, art. 64, com a semana de 44 horas',
-  link: `${PLANALTO}decreto-lei/del5452.htm`,
-};
-const DECRETO_13173 = {
-  norma: 'EC nº 141/2026, art. 6º, e Decreto nº 13.173/2026, art. 5º',
-  link: `${PLANALTO}_ato2023-2026/2026/decreto/D13173.htm`,
-};
-/** Horas do mês usadas para achar o valor da hora. Ver `DIVISOR_EC_141_LIGADO`. */
-export function divisoresDaHora(ecLigada: boolean = DIVISOR_EC_141_LIGADO): Vigencia<number>[] {
-  if (!ecLigada) return [DIVISOR_44H];
-  return [
-    { ...DIVISOR_44H, ate: '2026-12-15' },
-    { de: '2026-12-16', ate: '2027-12-15', valor: 210, ...DECRETO_13173 },
-    { de: '2027-12-16', ate: '2028-12-31', valor: 200, ...DECRETO_13173 },
-  ];
-}
-
 // ───────────────────────────── Consulta ─────────────────────────────
 
 /** 'INSS, salário-família e IRRF' */
@@ -386,19 +359,65 @@ export const tabelaSalarioFamilia = (r: Referencia) => consultar(SALARIO_FAMILIA
 export const salarioMinimo = (r: Referencia) => consultar(SALARIO_MINIMO, 'salário mínimo', r).valor;
 
 /**
- * Divisor da hora de quem trabalha a jornada cheia, ou o do cadastro. Com a
- * EC 141 ligada, cadastro acima do limite legal cai para o limite (vale o mais
- * favorável ao empregado: Decreto 13.173/2026, art. 5º, parágrafo único).
+ * Divisor da hora: quantas horas do mês dividem o salário para achar o valor da
+ * hora. É o único valor daqui que não mora no código: fica em
+ * `parametros_fiscais` (tipo 'divisor_hora'), com a data em que passa a valer,
+ * para mudar em Configurações sem publicar nada. Sem parâmetro vale 220 (CLT,
+ * art. 64, semana de 44 horas).
+ *
+ * O Decreto nº 13.173/2026, art. 5º, manda usar 210 desde 16/12/2026 e 200 desde
+ * 16/12/2027; aguarda a decisão do dono e do contador (27/12/2026).
+ */
+export const DIVISOR_PADRAO = 220;
+export interface DivisorPorData {
+  /** 'AAAA-MM-DD' */
+  de: string;
+  horas: number;
+}
+
+/** Linhas de `parametros_fiscais` → parâmetro do cálculo. Valor fora de 1 a 220 é erro, não 220 calado. */
+export function lerDivisores(
+  linhas: Array<{ vigencia_inicio: string; valor_fixo: number | string | null }> | null
+): DivisorPorData[] {
+  return (linhas ?? []).map((l) => {
+    const horas = Number(l.valor_fixo);
+    if (!(horas > 0 && horas <= DIVISOR_PADRAO)) {
+      throw new Error(`Divisor da hora inválido a partir de ${l.vigencia_inicio}: ${l.valor_fixo}`);
+    }
+    return { de: l.vigencia_inicio.slice(0, 10), horas };
+  });
+}
+
+/**
+ * Divisor na data. Jornada menor no cadastro vence; maior que a do parâmetro,
+ * não (vale o mais favorável ao empregado: art. 5º, parágrafo único).
  */
 export function divisorDaHora(
   referencia: Referencia,
   jornadaDoCadastro?: number | string | null,
-  ecLigada: boolean = DIVISOR_EC_141_LIGADO
+  parametros: DivisorPorData[] = []
 ): number {
-  const legal = consultar(divisoresDaHora(ecLigada), 'divisor da hora', referencia).valor;
+  const data = dataDaReferencia(referencia);
+  const vigente = parametros.reduce<DivisorPorData>(
+    (atual, p) => (p.de <= data && p.de >= atual.de ? p : atual),
+    { de: '', horas: DIVISOR_PADRAO }
+  ).horas;
   const cadastro = Number(jornadaDoCadastro);
-  if (!Number.isFinite(cadastro) || cadastro <= 0) return legal;
-  return ecLigada ? Math.min(cadastro, legal) : cadastro;
+  return Number.isFinite(cadastro) && cadastro > 0 ? Math.min(cadastro, vigente) : vigente;
+}
+
+/**
+ * Peso das horas de um dia quando o divisor muda no meio do mês. A folha usa o
+ * divisor do dia 1º; hora de dia com divisor menor vale mais, na mesma proporção
+ * (220 ÷ 210). Sem mudança no mês, é 1.
+ */
+export function pesoDaHora(
+  dia: string,
+  jornadaDoCadastro: number | string | null | undefined,
+  parametros: DivisorPorData[]
+): number {
+  const doMes = divisorDaHora(dia.slice(0, 7), jornadaDoCadastro, parametros);
+  return doMes / divisorDaHora(dia, jornadaDoCadastro, parametros);
 }
 
 const POR_NOME = {

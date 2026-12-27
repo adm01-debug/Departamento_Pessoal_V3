@@ -19,7 +19,7 @@ import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
-import { conferirTabelas, divisorDaHora, tabelaSalarioFamilia } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorDaHora, lerDivisores, pesoDaHora, tabelaSalarioFamilia } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
@@ -247,6 +247,16 @@ export async function handler(req: Request): Promise<Response> {
         ? percentualNoturnoBruto
         : 20;
 
+    // Divisor da hora por data, o mesmo lido pela tela (`parametrosFolhaService.divisores`).
+    // Falha de leitura para o cálculo: 220 calado pagaria hora extra a menos.
+    const { data: divisoresRows, error: divisoresErr } = await admin
+      .from('parametros_fiscais')
+      .select('vigencia_inicio, valor_fixo')
+      .eq('tipo', 'divisor_hora')
+      .eq('ativo', true);
+    if (divisoresErr) throw divisoresErr;
+    const divisores = lerDivisores(divisoresRows);
+
     // DSR real da competência: domingos + feriados (empresa ou nacionais) —
     // mesmo cômputo do cálculo em lote do front (calculoLoteService).
     const { data: feriadosMes, error: feriadosErr } = await admin
@@ -379,7 +389,7 @@ export async function handler(req: Request): Promise<Response> {
       // não duplicar horas já apuradas.
       const { data: pontoRows, error: pontoErr } = await admin
         .from('registros_ponto')
-        .select('colaborador_id, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta')
+        .select('colaborador_id, data, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta')
         .eq('empresa_id', empresa_id)
         .eq('aprovado', true)
         .gte('data', dataInicio)
@@ -387,7 +397,10 @@ export async function handler(req: Request): Promise<Response> {
         .in('colaborador_id', colabIds);
       if (pontoErr) throw pontoErr;
       const variaveisPorColaborador = new Map<string, { he50: number; he100: number; noturno: number; faltas: number }>();
+      const jornadaDoCadastro = new Map(colabs.map((c) => [c.id as string, c.jornada_horas_mensais]));
       for (const r of pontoRows ?? []) {
+        // Divisor que muda no meio do mês (ex.: dia 16): a hora de cada dia entra com o peso dele.
+        const peso = pesoDaHora(r.data, jornadaDoCadastro.get(r.colaborador_id), divisores);
         const acc = variaveisPorColaborador.get(r.colaborador_id) ?? { he50: 0, he100: 0, noturno: 0, faltas: 0 };
         // Legado = colunas da onda 5 NULL (registro anterior a elas): o total
         // de horas_extras vira HE 50%, como o front faz. '00:00' gravado é
@@ -395,13 +408,13 @@ export async function handler(req: Request): Promise<Response> {
         // horas seriam pagas de novo.
         const legado = r.horas_extras_50 === null && r.horas_extras_100 === null && r.he_banco_horas === null;
         if (legado) {
-          acc.he50 += intervalParaHoras(r.horas_extras);
+          acc.he50 += intervalParaHoras(r.horas_extras) * peso;
         } else {
-          acc.he50 += intervalParaHoras(r.horas_extras_50);
-          acc.he100 += intervalParaHoras(r.horas_extras_100);
+          acc.he50 += intervalParaHoras(r.horas_extras_50) * peso;
+          acc.he100 += intervalParaHoras(r.horas_extras_100) * peso;
         }
-        acc.noturno += intervalParaHoras(r.horas_noturnas);
-        acc.faltas += intervalParaHoras(r.horas_falta);
+        acc.noturno += intervalParaHoras(r.horas_noturnas) * peso;
+        acc.faltas += intervalParaHoras(r.horas_falta) * peso;
         variaveisPorColaborador.set(r.colaborador_id, acc);
       }
 
@@ -524,7 +537,7 @@ export async function handler(req: Request): Promise<Response> {
 
       for (const c of colabs) {
         const salarioBase = Number(c.salario_base) || 0;
-        const jornada = divisorDaHora(competencia, c.jornada_horas_mensais);
+        const jornada = divisorDaHora(competencia, c.jornada_horas_mensais, divisores);
         const variaveis = variaveisPorColaborador.get(c.id) ?? { he50: 0, he100: 0, noturno: 0, faltas: 0 };
 
         // Mesmas fórmulas do motor do front (trabalhista-base.ts +
