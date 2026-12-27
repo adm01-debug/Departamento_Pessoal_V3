@@ -259,7 +259,7 @@ export default function AdminCatPage() {
       title="CAT Eletrônica (S-2210)"
       description="Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal."
       icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
-      backTo={false}
+      backTo="/sst"
       actions={
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>

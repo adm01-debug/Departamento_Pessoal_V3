@@ -237,7 +237,7 @@ export default function AdminPontoDivergenciasPage() {
     <PageLayout
       title="Divergências AFDT"
       description="Conciliação entre arquivo legal de ponto e batidas registradas no sistema."
-      backTo={false}
+      backTo="/ponto"
       actions={
         <Button variant="outline" onClick={() => refetch()} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar

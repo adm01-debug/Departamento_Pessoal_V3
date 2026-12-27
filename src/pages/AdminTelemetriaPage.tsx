@@ -234,7 +234,7 @@ export default function AdminTelemetriaPage() {
         title="Telemetria"
         description="Monitoramento de performance do banco externo"
         icon={<Activity className="h-5 w-5 text-primary-foreground" />}
-        backTo={false}
+        backTo="/configuracoes"
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleExportCSV}>

@@ -99,6 +99,7 @@ export default function AdminManutencaoObservabilidadePage() {
         description="Advisors de segurança, consultas lentas, trilha unificada de auditoria e rotinas de manutenção"
       />
       <PageLayout
+        backTo="/configuracoes"
         title="Manutenção e Observabilidade"
         description="Advisors de segurança, consultas lentas, trilhas de auditoria e as rotinas de manutenção do banco"
         icon={<Wrench className="h-5 w-5 text-primary-foreground" />}
