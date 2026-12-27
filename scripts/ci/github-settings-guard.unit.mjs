@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assinaturaDe } from './github-settings-guard.mjs';
@@ -14,6 +15,7 @@ import { assinaturaDe } from './github-settings-guard.mjs';
 //   - environments: copilot, Preview, Production (3 items)
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'github-settings-guard.mjs');
+const BASELINE = JSON.parse(readFileSync(join(dirname(SCRIPT), 'github-settings-baseline.json'), 'utf8'));
 const TITULO = '[settings-guard] perimeter regression detected';
 
 // DP V3: branch protection clássica sempre retorna 404.
@@ -39,6 +41,24 @@ const SELECTED_API = SELECTED_OK;
 const ENVS_OK =
   "send({ environments: [{ name: 'copilot' },{ name: 'Preview' },{ name: 'Production' }] })";
 
+/** A trava de banco como a API devolve no detalhe da regra, conforme o baseline. */
+function travaOk(extra = {}) {
+  const [exigida] = BASELINE.rulesets_obrigatorios;
+  return {
+    id: 7,
+    name: exigida.nome,
+    enforcement: 'active',
+    conditions: { ref_name: { include: exigida.ramos, exclude: [] } },
+    rules: [
+      {
+        type: 'required_status_checks',
+        parameters: { required_status_checks: exigida.verificacoes.map((context) => ({ context })) },
+      },
+    ],
+    ...extra,
+  };
+}
+
 /**
  * Stub de `fetch`. `modo`:
  *   ok        — tudo conforme o baseline (branch protection sempre 404 em DP V3)
@@ -57,6 +77,8 @@ function stub(
     autorMarcador = 'github-actions[bot]',
     patchStatus = 200,
     selected = SELECTED_OK,
+    regras = [{ id: 1 }, { id: 7, name: travaOk().name }],
+    trava = travaOk(),
   } = {},
 ) {
   // DP V3: branch protection clássica sempre 404
@@ -111,7 +133,8 @@ function stub(
     "  if (p.endsWith('/actions/permissions/workflow')) return " + workflowPerms + ';',
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
-    "  if (method === 'GET' && p.endsWith('/rulesets')) return send([{ id: 1 }]);",
+    "  if (method === 'GET' && p.endsWith('/rulesets')) return send(" + JSON.stringify(regras) + ');',
+    "  if (method === 'GET' && p.endsWith('/rulesets/7')) return send(" + JSON.stringify(trava) + ');',
     "  if (p.indexOf('/environments') !== -1) return " + ENVS_OK + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
@@ -169,6 +192,25 @@ describe('settings-guard DP V3: perimetro conforme o baseline', () => {
     const r = rodarGuard('ok', { selected: SELECTED_API });
     assert.equal(r.code, 0, `esperava exit 0, veio ${r.code}:\n${r.out}`);
     assert.ok(!r.out.includes('selected_actions.patterns_allowed'), `divergencia falsa:\n${r.out}`);
+  });
+
+  it('trava de banco: acusa quando some, e desligada, troca de ramo ou perde a verificacao', () => {
+    const casos = [
+      ['apagada', { regras: [{ id: 1 }, { id: 2, name: 'outra' }] }, ']'],
+      ['desligada', { trava: travaOk({ enforcement: 'disabled' }) }, '].situacao'],
+      ['outro ramo', { trava: travaOk({ conditions: { ref_name: { include: ['refs/heads/x'] } } }) }, '].ramos'],
+      ['sem a verificacao', { trava: travaOk({ rules: [] }) }, '].verificacoes'],
+    ];
+    for (const [nome, opts, fim] of casos) {
+      const r = rodarGuard('ok', opts);
+      assert.equal(r.code, 1, `${nome}\n${r.out}`);
+      assert.ok(r.out.includes(`rulesets["${travaOk().name}"${fim}`), `${nome}\n${r.out}`);
+    }
+  });
+
+  it('trava de banco: detalhe ilegivel nao conta como conferida', () => {
+    const r = rodarGuard('ok', { trava: {} });
+    assert.ok(!r.out.includes('rulesets: OK'), r.out);
   });
 
   it('acao a mais em selected-actions e divergencia', () => {
