@@ -89,6 +89,24 @@ CREATE TRIGGER trg_empresa_reativada_devolve_vinculos
   FOR EACH ROW WHEN (OLD.encerrada_em IS NOT NULL AND NEW.encerrada_em IS NULL)
   EXECUTE FUNCTION public.fn_empresa_reativada_devolve_vinculos();
 
+-- Todo vinculo criado, por qualquer caminho, da baixa no que estava pendente para a mesma pessoa e
+-- empresa: acesso refeito a mao e depois retirado de proposito nao volta num segundo Reativar.
+CREATE OR REPLACE FUNCTION public.fn_vinculo_criado_baixa_arquivo()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  UPDATE public.user_empresas_arquivo
+     SET devolvido_em = now(), devolvido_por = auth.uid()
+   WHERE user_id = NEW.user_id AND empresa_id = NEW.empresa_id AND devolvido_em IS NULL;
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_vinculo_criado_baixa_arquivo() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_vinculo_criado_baixa_arquivo ON public.user_empresas;
+CREATE TRIGGER trg_vinculo_criado_baixa_arquivo
+  AFTER INSERT ON public.user_empresas
+  FOR EACH ROW EXECUTE FUNCTION public.fn_vinculo_criado_baixa_arquivo();
+
 -- Com a empresa ja ativa, devolve o que ficou pendente do ultimo encerramento (quem foi readmitido ou
 -- desbloqueado depois).
 CREATE OR REPLACE FUNCTION public.qa154_reativar_empresa(p_empresa_id uuid)
