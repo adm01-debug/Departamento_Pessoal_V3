@@ -318,7 +318,7 @@ export default function PerfilPage() {
                   <button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploadingAvatar}
-                    className="absolute inset-0 bg-black/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    className="absolute inset-0 bg-black/50 rounded-2xl opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity flex items-center justify-center"
                   >
                     {uploadingAvatar ? (
                       <Loader2 className="h-5 w-5 text-primary-foreground animate-spin" />

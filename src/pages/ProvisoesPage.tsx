@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   Activity,
   AlertCircle,
+  Eye,
   X,
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
@@ -451,12 +452,15 @@ export default function ProvisoesPage() {
                       <TableHead className="text-xs">Duração</TableHead>
                       <TableHead className="text-xs">Colaboradores</TableHead>
                       <TableHead className="text-xs text-right">Valor Total</TableHead>
+                      <TableHead className="w-10">
+                        <span className="sr-only">Ações</span>
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {!auditLogs?.length ? (
                       <TableEmpty
-                        colSpan={4}
+                        colSpan={7}
                         titulo="Nenhum log disponível"
                         descricao="O log registra cada recálculo de provisão."
                       />
@@ -496,6 +500,20 @@ export default function ProvisoesPage() {
                           <TableCell className="text-right text-numeric font-bold text-primary">
                             {formatCurrency(log.valor_total_provisionado || 0)}
                           </TableCell>
+                          <TableCell>
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              title="Ver detalhes"
+                              aria-label={`Ver detalhes da execução de ${competenciaTexto(log.competencia)}`}
+                              onClick={(ev) => {
+                                ev.stopPropagation();
+                                setSelectedLog(log);
+                              }}
+                            >
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                          </TableCell>
                         </TableRow>
                       ))
                     )}
@@ -508,8 +526,14 @@ export default function ProvisoesPage() {
 
         {selectedLog && (
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Detalhes da Auditoria"
             className="fixed inset-0 bg-background/80 backdrop-blur-xs z-50 flex items-center justify-center p-4"
             onClick={() => setSelectedLog(null)}
+            onKeyDown={(ev) => {
+              if (ev.key === 'Escape') setSelectedLog(null);
+            }}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -524,6 +548,7 @@ export default function ProvisoesPage() {
                 <Button
                   variant="ghost"
                   size="icon"
+                  autoFocus
                   className="h-8 w-8 rounded-full"
                   onClick={() => setSelectedLog(null)}
                   aria-label="Fechar"
