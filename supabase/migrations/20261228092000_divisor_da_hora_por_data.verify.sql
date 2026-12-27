@@ -1,0 +1,15 @@
+SELECT CASE WHEN
+  (SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'parametros_fiscais'
+      AND policyname IN ('divisor_hora_admin_insere', 'divisor_hora_admin_altera')
+      AND roles = '{authenticated}') = 2
+  AND NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
+      AND tablename = 'parametros_fiscais' AND cmd IN ('DELETE', 'ALL'))
+  AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public.parametros_fiscais'::regclass
+      AND tgname = 'audit_parametros_fiscais' AND tgenabled = 'O')
+  AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'public.parametros_fiscais'::regclass
+      AND conname = 'parametros_fiscais_divisor_hora_ck' AND convalidated)
+THEN 'ok' ELSE 'FALHOU: regras do divisor da hora' END
+UNION ALL
+SELECT CASE WHEN EXISTS (SELECT 1 FROM public.parametros_fiscais
+  WHERE tipo = 'divisor_hora' AND ativo AND vigencia_inicio <= DATE '2026-12-01')
+THEN 'ok' ELSE 'FALHOU: divisor da hora sem valor inicial' END;
