@@ -593,7 +593,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "w-32 text-right" src/pages/AdminClinicasPartnersPage.tsx` retorna 0 linhas (hoje 1) e `rg -c "flex justify-end gap-1" src/pages/AdminClinicasPartnersPage.tsx` retorna 1 (hoje não retorna nada). Em 1366x768 e 1920 os 3 ícones ficam na mesma linha e a linha da tabela mede até 64 px quando os tipos de exame cabem em uma linha. A lupa aparece dentro do campo em 375 e 1366, sem cobrir o texto digitado.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E032 — Fazer a tabela de Processos do Recrutamento caber em 1366
 
