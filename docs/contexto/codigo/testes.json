@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1222,
+ "total": 1224,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1172
+  "unit": 1174
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 162
+   "arquivos": 164
   },
   {
    "padrao": "e2e/",
@@ -522,11 +522,11 @@
   {
    "arquivo": "scripts/tests/audit-cron-jobs.test.mjs",
    "tipo": "unit",
-   "linhas": 45,
+   "linhas": 64,
    "testa": [
     "scripts/audit-cron-jobs.mjs"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "scripts/tests/audit-edge-audit-log-contract.test.mjs",
@@ -4396,7 +4396,7 @@
   {
    "arquivo": "src/components/__tests__/SystemHealthTab.test.tsx",
    "tipo": "unit",
-   "linhas": 83,
+   "linhas": 82,
    "testa": [
     "src/components/settings/SystemHealthTab.tsx"
    ],
@@ -4405,11 +4405,11 @@
   {
    "arquivo": "src/components/__tests__/SystemStatusCard.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 69,
    "testa": [
     "src/components/dashboard/SystemStatusCard.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/__tests__/TelemetryCharts.test.tsx",
@@ -11068,6 +11068,15 @@
    "casos": 18
   },
   {
+   "arquivo": "supabase/functions/limpeza/index.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "supabase/functions/limpeza/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/limpeza/triagem.test.ts",
    "tipo": "unit",
    "linhas": 56,
@@ -11267,6 +11276,15 @@
     "supabase/functions/reabrir-folha/guardaReabertura.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/relatorio/index.test.ts",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "supabase/functions/relatorio/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/tabelas-dominio/colunas.test.ts",
@@ -12454,6 +12472,7 @@
   "supabase/functions/importacao/index.ts": 1,
   "supabase/functions/importacao/resultado.ts": 1,
   "supabase/functions/ingest-ponto-rep/logica.ts": 1,
+  "supabase/functions/limpeza/index.ts": 1,
   "supabase/functions/limpeza/triagem.ts": 1,
   "supabase/functions/metabase-embed/dashboardAccess.ts": 1,
   "supabase/functions/metrics/metricsMath.ts": 1,
@@ -12472,6 +12491,7 @@
   "supabase/functions/processar-ponto/logica.ts": 2,
   "supabase/functions/processar-ponto/tetoBancoHoras.ts": 1,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
+  "supabase/functions/relatorio/index.ts": 1,
   "supabase/functions/tabelas-dominio/mapas.ts": 1,
   "supabase/functions/upload-certificado/certParser.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,
@@ -12595,7 +12615,6 @@
    "metricas",
    "pix-lote",
    "process-document-ocr",
-   "relatorio",
    "sincronizar-bitrix",
    "training-image-dispatch",
    "training-image-generate",

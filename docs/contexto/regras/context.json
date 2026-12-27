@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a403acd92e74ec318e7abdd8e967ca26b2f6f3f3",
+  "sha": "75d9db03fa59538317b5f0605e04865917637386",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-26 23:11 UTC",
-  "files_total": 5577,
-  "code_files": 4828,
-  "code_lines": 713659
+  "generated_at": "2026-12-27 04:07 UTC",
+  "files_total": 5580,
+  "code_files": 4831,
+  "code_lines": 713754
  },
  "version": "1.3.2",
- "facts_hash": "052661ae54984ebb",
+ "facts_hash": "06eb6547afc306ca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1724,
-   ".ts": 1445,
+   ".ts": 1448,
    ".tsx": 1337,
    ".mjs": 289,
    ".js": 15,
@@ -116366,24 +116366,12 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [
-     "auditoria",
-     "blocked_ips",
-     "login_attempts",
-     "rate_limit_logs",
-     "user_roles",
-     "user_sessions",
-     "verification_tokens"
-    ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "auth": "n/d",
+    "tables": [],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "Desligada de propósito: histórico, auditoria e dado de pessoa são guardados para sempre (regra do dono, 12/2026). A função continua publicada só para responder isto a quem ainda a chame. O que ela fazia está em rotina-desligada.ts.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -116788,7 +116776,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "relatorio — Onda 38: hardening completo - CSRF fail-closed + JWT via getUser() - Zod strict com discriminated union por tipo de relatório (rejeita campos extras) - Tenant scope obrigatório em toda ação: empresaId validado via user_belongs_to_empresa / is_admin - Filtros de data/paginação com caps rí …",
+    "doc": "relatorio — Onda 38: hardening completo - CSRF fail-closed + JWT via getUser() - Zod strict com discriminated union por tipo de relatório (rejeita campos extras) - Tenant scope obrigatório em toda ação: empresaId validado via requireRh (RH ou administrador) - Filtros de data/paginação com caps rígid …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -120017,7 +120005,7 @@
   {
    "module": "scripts",
    "files": 337,
-   "lines": 58925,
+   "lines": 58968,
    "tables": [
     "a",
     "anexos",
@@ -120062,7 +120050,7 @@
    ],
    "exports": [
     "audit-branch-resgate.mjs: arquivosDe, blobDe, branchesParaConferir, mapaDeBlobs, baseComum, arquivosDaBranch",
-    "audit-cron-jobs.mjs: SECOES, avaliar",
+    "audit-cron-jobs.mjs: EXPURGO_PAUSADO, SECOES, avaliar",
     "audit-migration-sidecar.mjs: CORTE_PADRAO, carimboDe, ehMigration, sidecarDe, migrationsSemSidecar, adicionadasNoDiff",
     "audit-migration-style.mjs: hasCascadeGuard",
     "audit-migrations-ledger.mjs: carimboDe, lerMigrationsDoRepo, lerLoteDoWorkflow, lerLedger, comparar",
@@ -120362,7 +120350,7 @@
   {
    "module": "src/components",
    "files": 1340,
-   "lines": 257881,
+   "lines": 257805,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -120605,7 +120593,7 @@
   {
    "module": "src/constants",
    "files": 11,
-   "lines": 1268,
+   "lines": 1267,
    "tables": [],
    "exports": [
     "estadosCivis.ts: ESTADOS_CIVIS, EstadoCivil, ESTADOS_CIVIS_VALORES, ESTADOS_CIVIS_OPCOES, rotuloEstadoCivil",
@@ -122285,8 +122273,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 363,
-   "lines": 47869,
+   "files": 366,
+   "lines": 47998,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -123000,7 +122988,7 @@
      "supabase/functions/dctfweb/index.ts",
      "supabase/functions/emprestimo-consignado/index.ts",
      "supabase/functions/fgts-digital/index.ts",
-     "supabase/functions/limpeza/index.ts",
+     "supabase/functions/limpeza/rotina-desligada.ts",
      "supabase/functions/manutencao-observabilidade/index.ts",
      "supabase/functions/pix-lote/index.ts",
      "supabase/functions/webhook/index.ts"
@@ -123161,7 +123149,7 @@
     "select": [
      "src/components/settings/IPBlockingTab.tsx",
      "src/services/securityService.ts",
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ],
     "insert": [
      "src/components/settings/IPBlockingTab.tsx"
@@ -123169,7 +123157,7 @@
     "delete": [
      "src/components/settings/IPBlockingTab.tsx",
      "src/services/securityService.ts",
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ]
    },
    "campos_customizados": {
@@ -124830,10 +124818,10 @@
    "login_attempts": {
     "select": [
      "src/services/securityService.ts",
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ],
     "delete": [
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ]
    },
    "login_lockouts": {
@@ -125555,10 +125543,10 @@
    "rate_limit_logs": {
     "select": [
      "src/services/securityService.ts",
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ],
     "delete": [
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ]
    },
    "recargas_vale": {
@@ -126155,7 +126143,7 @@
      "scripts/e2e/verify-seed.mjs",
      "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/alertas-dp/index.ts",
-     "supabase/functions/limpeza/index.ts",
+     "supabase/functions/limpeza/rotina-desligada.ts",
      "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
      "supabase/functions/training-image-generate/index.ts"
     ],
@@ -126175,10 +126163,10 @@
    "user_sessions": {
     "select": [
      "src/pages/SegurancaPage.tsx",
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ],
     "delete": [
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ]
    },
    "v_audit_events_unified": {
@@ -126360,10 +126348,10 @@
    },
    "verification_tokens": {
     "delete": [
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ],
     "select": [
-     "supabase/functions/limpeza/index.ts"
+     "supabase/functions/limpeza/rotina-desligada.ts"
     ]
    },
    "versao_banco": {
@@ -129141,7 +129129,7 @@
     "supabase/functions/gerar-pgr/index.ts",
     "supabase/functions/importacao/index.ts",
     "supabase/functions/integracao/index.ts",
-    "supabase/functions/limpeza/index.ts",
+    "supabase/functions/limpeza/rotina-desligada.ts",
     "supabase/functions/manutencao-observabilidade/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
@@ -129251,7 +129239,7 @@
     "supabase/functions/importacao/index.ts",
     "supabase/functions/ingest-ponto-rep/index.ts",
     "supabase/functions/integracao/index.ts",
-    "supabase/functions/limpeza/index.ts",
+    "supabase/functions/limpeza/rotina-desligada.ts",
     "supabase/functions/manutencao-observabilidade/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
@@ -129344,7 +129332,7 @@
     "supabase/functions/importacao/index.ts",
     "supabase/functions/ingest-ponto-rep/index.ts",
     "supabase/functions/integracao/index.ts",
-    "supabase/functions/limpeza/index.ts",
+    "supabase/functions/limpeza/rotina-desligada.ts",
     "supabase/functions/manutencao-observabilidade/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
@@ -129796,7 +129784,7 @@
     "src/services/telemetriaService.ts"
    ],
    "drenar_fila_limpeza_lgpd": [
-    "supabase/functions/limpeza/index.ts"
+    "supabase/functions/limpeza/rotina-desligada.ts"
    ],
    "edge_rate_limit_check": [
     "supabase/functions/_shared/rateLimit.ts"
@@ -129947,8 +129935,7 @@
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
-    "supabase/functions/processar-agendamentos/index.ts",
-    "supabase/functions/relatorio/index.ts"
+    "supabase/functions/processar-agendamentos/index.ts"
    ],
    "listar_auditoria": [
     "src/hooks/useBackupRunbook.ts",
@@ -130134,7 +130121,7 @@
     "src/services/folhaPagamentoService.ts"
    ],
    "run_lgpd_purge": [
-    "supabase/functions/limpeza/index.ts"
+    "supabase/functions/limpeza/rotina-desligada.ts"
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -130212,8 +130199,7 @@
     "supabase/functions/integracao/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
-    "supabase/functions/notificacao/index.ts",
-    "supabase/functions/relatorio/index.ts"
+    "supabase/functions/notificacao/index.ts"
    ],
    "validar_potencial_avaliacao": [
     "src/services/avaliacaoService.ts"
@@ -140407,10 +140393,6 @@
     "value": "true"
    },
    {
-    "file": "supabase/functions/relatorio/index.ts",
-    "value": "true"
-   },
-   {
     "file": "supabase/migrations/20260619205621_3a99bd41-5d32-4b65-ac90-6f6610ad707b.sql",
     "value": "admin"
    },
@@ -147406,6 +147388,10 @@
    },
    {
     "file": "supabase/functions/limpeza/index.ts",
+    "text": "sempre (regra do dono, 12/2026). A função continua publicada só para responder"
+   },
+   {
+    "file": "supabase/functions/limpeza/rotina-desligada.ts",
     "text": "Cleanup old rate limit logs (>7 days)"
    },
    {
@@ -147715,6 +147701,10 @@
    {
     "file": "supabase/functions/relatorio/index.ts",
     "text": "4) Validação Zod strict"
+   },
+   {
+    "file": "supabase/functions/relatorio/index.ts",
+    "text": "5) Somente RH/admin da empresa."
    },
    {
     "file": "supabase/functions/relatorio/index.ts",
@@ -192370,7 +192360,7 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/limpeza/index.ts",
+    "file": "supabase/functions/limpeza/rotina-desligada.ts",
     "field": "role",
     "value": "admin",
     "kind": "filtra"
@@ -199764,6 +199754,14 @@
    {
     "file": "scripts/tests/audit-cron-jobs.test.mjs",
     "name": "rotina desativada reprova nomeando o job"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "expurgo pausado por decisao passa; outra rotina parada junto continua reprovando"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "expurgo que volta a rodar reprova nomeando o job"
    },
    {
     "file": "scripts/tests/audit-cron-jobs.test.mjs",
@@ -217099,7 +217097,7 @@
    },
    {
     "file": "src/components/__tests__/SystemHealthTab.test.tsx",
-    "name": "renders Limpeza de DB button"
+    "name": "não oferece rotina que apaga registros"
    },
    {
     "file": "src/components/__tests__/SystemHealthTab.test.tsx",
@@ -217144,6 +217142,10 @@
    {
     "file": "src/components/__tests__/SystemStatusCard.test.tsx",
     "name": "campo nulo não vira NaN nem 0 — continua travessão"
+   },
+   {
+    "file": "src/components/__tests__/SystemStatusCard.test.tsx",
+    "name": "não oferece rotina que apaga registros"
    },
    {
     "file": "src/components/__tests__/TelemetryCharts.test.tsx",
@@ -251662,6 +251664,14 @@
     "name": "lote nao regrava vinculo que outra execucao acabou de atribuir"
    },
    {
+    "file": "supabase/functions/limpeza/index.test.ts",
+    "name": "limpeza: sem sessão, com sessão e com GET respondem 410"
+   },
+   {
+    "file": "supabase/functions/limpeza/index.test.ts",
+    "name": "limpeza: a função publicada não abre conexão nem importa a rotina antiga"
+   },
+   {
     "file": "supabase/functions/limpeza/triagem.test.ts",
     "name": "tabela que falhou entra no resultado com sufixo _erro"
    },
@@ -252144,6 +252154,14 @@
    {
     "file": "supabase/functions/reabrir-folha/guardas.test.ts",
     "name": "reabertura: data de fechamento corrompida não vira passe livre"
+   },
+   {
+    "file": "supabase/functions/relatorio/index.test.ts",
+    "name": "relatorio ${pedido.tipo} em ${formato}: só RH e administrador recebem"
+   },
+   {
+    "file": "supabase/functions/relatorio/index.test.ts",
+    "name": "relatorio: RH de uma empresa não recebe o de outra"
    },
    {
     "file": "supabase/functions/tabelas-dominio/colunas.test.ts",
@@ -283902,7 +283920,7 @@
     "limit": "50"
    },
    {
-    "file": "supabase/functions/limpeza/index.ts",
+    "file": "supabase/functions/limpeza/rotina-desligada.ts",
     "limit": "1"
    },
    {
@@ -288582,7 +288600,7 @@
       "escreve:src/components/settings/UserRolesTab.tsx",
       "escreve:supabase/migrations/20261203230000_drop_policy_logs_sistema_user_metadata.sql",
       "filtra:supabase/functions/alertas-dp/index.ts",
-      "filtra:supabase/functions/limpeza/index.ts",
+      "filtra:supabase/functions/limpeza/rotina-desligada.ts",
       "filtra:supabase/functions/processar-agendamentos/tentativasEntrega.ts"
      ],
      "user": [
@@ -296577,7 +296595,7 @@
    "supabase/functions/importacao/index.ts",
    "supabase/functions/ingest-ponto-rep/index.ts",
    "supabase/functions/integracao/index.ts",
-   "supabase/functions/limpeza/index.ts",
+   "supabase/functions/limpeza/rotina-desligada.ts",
    "supabase/functions/manutencao-observabilidade/handler_test.ts",
    "supabase/functions/manutencao-observabilidade/index.ts",
    "supabase/functions/metabase-embed/index.ts",
@@ -296593,6 +296611,7 @@
    "supabase/functions/processar-ponto/index.ts",
    "supabase/functions/rateLimit/index.ts",
    "supabase/functions/reabrir-folha/index.ts",
+   "supabase/functions/relatorio/index.test.ts",
    "supabase/functions/relatorio/index.ts",
    "supabase/functions/tabelas-dominio/index.ts",
    "supabase/functions/training-image-dispatch/index.ts",
@@ -324550,8 +324569,9 @@
   },
   "scripts/audit-cron-jobs.mjs": {
    "path": "scripts/audit-cron-jobs.mjs",
-   "lines": 104,
+   "lines": 128,
    "exports": [
+    "const EXPURGO_PAUSADO",
     "const SECOES",
     "function avaliar"
    ],
@@ -327957,7 +327977,7 @@
   },
   "scripts/tests/audit-cron-jobs.test.mjs": {
    "path": "scripts/tests/audit-cron-jobs.test.mjs",
-   "lines": 45,
+   "lines": 64,
    "is_test": true,
    "doc": "Contrato do gate do pg_cron (etapa 290, achado DB-15): a diferenca entre \"nenhuma rotina agendada\" e \"nao consigo ver as rotinas\" tem de cair para lados opostos do veredito.",
    "tests": [
@@ -327965,6 +327985,8 @@
     "view no ar e zero jobs e leitura cega: reprova",
     "view responde mas a secao de jobs falhou: reprova citando o motivo",
     "rotina desativada reprova nomeando o job",
+    "expurgo pausado por decisao passa; outra rotina parada junto continua reprovando",
+    "expurgo que volta a rodar reprova nomeando o job",
     "tudo ativo passa com o total medido",
     "as duas secoes devolvem a coluna j e so leem"
    ]
@@ -337925,13 +337947,13 @@
   },
   "src/components/__tests__/SystemHealthTab.test.tsx": {
    "path": "src/components/__tests__/SystemHealthTab.test.tsx",
-   "lines": 83,
+   "lines": 82,
    "is_test": true,
    "tests": [
     "SystemHealthTab",
     "renders Console de Manutenção title",
     "renders Health Check button",
-    "renders Limpeza de DB button",
+    "não oferece rotina que apaga registros",
     "renders Gerar Backup button",
     "renders Disparar Alertas button",
     "renders Limpar Cache button",
@@ -337941,7 +337963,7 @@
   },
   "src/components/__tests__/SystemStatusCard.test.tsx": {
    "path": "src/components/__tests__/SystemStatusCard.test.tsx",
-   "lines": 62,
+   "lines": 69,
    "is_test": true,
    "tests": [
     "SystemStatusCard — contratos do useSystemHealth",
@@ -337949,7 +337971,8 @@
     "lê success_rate_pct (o nome novo) para a taxa de sucesso",
     "abaixo de 90% a taxa de sucesso é sinalizada como alerta",
     "sem métricas, mostra travessão em vez de valor fabricado",
-    "campo nulo não vira NaN nem 0 — continua travessão"
+    "campo nulo não vira NaN nem 0 — continua travessão",
+    "não oferece rotina que apaga registros"
    ]
   },
   "src/components/__tests__/TelemetryCharts.test.tsx": {
@@ -346083,7 +346106,7 @@
   },
   "src/components/dashboard/MorningBriefing.tsx": {
    "path": "src/components/dashboard/MorningBriefing.tsx",
-   "lines": 348,
+   "lines": 333,
    "exports": [
     "function MorningBriefing"
    ],
@@ -346144,7 +346167,7 @@
   },
   "src/components/dashboard/SystemStatusCard.tsx": {
    "path": "src/components/dashboard/SystemStatusCard.tsx",
-   "lines": 250,
+   "lines": 231,
    "exports": [
     "function SystemStatusCard"
    ],
@@ -358337,11 +358360,10 @@
   },
   "src/components/settings/SystemHealthTab.tsx": {
    "path": "src/components/settings/SystemHealthTab.tsx",
-   "lines": 344,
+   "lines": 296,
    "exports": [
     "interface HealthServiceStatus",
     "interface HealthcheckResult",
-    "interface CleanupResult",
     "interface BackupResult",
     "function SystemHealthTab"
    ],
@@ -362883,7 +362905,7 @@
   },
   "src/constants/tooltips.ts": {
    "path": "src/constants/tooltips.ts",
-   "lines": 206,
+   "lines": 205,
    "exports": [
     "const dashboardTooltips"
    ],
@@ -409755,9 +409777,33 @@
     "status"
    ]
   },
+  "supabase/functions/limpeza/index.test.ts": {
+   "path": "supabase/functions/limpeza/index.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "doc": "Nenhuma chamada apaga: 410 para qualquer pessoa, e nenhum caminho até o banco.",
+   "tests": [
+    "limpeza: sem sessão, com sessão e com GET respondem 410",
+    "limpeza: a função publicada não abre conexão nem importa a rotina antiga"
+   ]
+  },
   "supabase/functions/limpeza/index.ts": {
    "path": "supabase/functions/limpeza/index.ts",
-   "lines": 195,
+   "lines": 18,
+   "exports": [
+    "function handler"
+   ],
+   "rule_comments": [
+    "sempre (regra do dono, 12/2026). A função continua publicada só para responder"
+   ],
+   "doc": "Desligada de propósito: histórico, auditoria e dado de pessoa são guardados para sempre (regra do dono, 12/2026). A função continua publicada só para responder isto a quem ainda a chame. O que ela fazia está em rotina-desligada.ts."
+  },
+  "supabase/functions/limpeza/rotina-desligada.ts": {
+   "path": "supabase/functions/limpeza/rotina-desligada.ts",
+   "lines": 196,
+   "exports": [
+    "function rotinaDesligada"
+   ],
    "tables": [
     {
      "table": "user_roles",
@@ -412335,9 +412381,37 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/relatorio/index.test.ts": {
+   "path": "supabase/functions/relatorio/index.test.ts",
+   "lines": 92,
+   "is_test": true,
+   "params": [
+    {
+     "name": "BASE",
+     "value": "\"http://supabase.teste\""
+    },
+    {
+     "name": "EMPRESA",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "OUTRA_EMPRESA",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    }
+   ],
+   "doc": "O relatório confere o papel de quem pede: o handler real roda contra um Supabase de mentira, para provar também que quem é recusado não chega à leitura.",
+   "tests": [
+    "relatorio ${pedido.tipo} em ${formato}: só RH e administrador recebem",
+    "relatorio: RH de uma empresa não recebe o de outra"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/relatorio/index.ts": {
    "path": "supabase/functions/relatorio/index.ts",
-   "lines": 308,
+   "lines": 304,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "folhas_pagamento",
@@ -412393,10 +412467,6 @@
      "empresa_id"
     ]
    },
-   "rpc": [
-    "is_admin",
-    "user_belongs_to_empresa"
-   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -412467,17 +412537,15 @@
      "kind": "compara"
     }
    ],
-   "role_checks": [
-    "true"
-   ],
    "rule_comments": [
     "limiting. A camada de rate limiting deve ser adicionada quando a",
     "2) JWT (getUser — validação server-side da sessão)",
     "3) Rate-limit",
     "4) Validação Zod strict",
+    "5) Somente RH/admin da empresa.",
     "6) Validação de janela temporal (quando aplicável)"
    ],
-   "doc": "relatorio — Onda 38: hardening completo - CSRF fail-closed + JWT via getUser() - Zod strict com discriminated union por tipo de relatório (rejeita campos extras) - Tenant scope obrigatório em toda ação: empresaId validado via user_belongs_to_empresa / is_admin - Filtros de data/paginação com caps rí …",
+   "doc": "relatorio — Onda 38: hardening completo - CSRF fail-closed + JWT via getUser() - Zod strict com discriminated union por tipo de relatório (rejeita campos extras) - Tenant scope obrigatório em toda ação: empresaId validado via requireRh (RH ou administrador) - Filtros de data/paginação com caps rígid …",
    "calc_fns": [
     {
      "name": "validateWindow",
@@ -421232,10 +421300,32 @@
   }
  },
  "git": {
-  "sha": "a403acd92e74ec318e7abdd8e967ca26b2f6f3f3",
+  "sha": "75d9db03fa59538317b5f0605e04865917637386",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "75d9db0",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(relatorio): relatório confere o papel de quem pede (#2077)",
+    "files": [
+     "scripts/audit-cron-jobs.mjs",
+     "scripts/tests/audit-cron-jobs.test.mjs",
+     "src/components/__tests__/SystemHealthTab.test.tsx",
+     "src/components/__tests__/SystemStatusCard.test.tsx",
+     "src/components/dashboard/MorningBriefing.tsx",
+     "src/components/dashboard/SystemStatusCard.tsx",
+     "src/components/settings/SystemHealthTab.tsx",
+     "src/constants/tooltips.ts",
+     "supabase/functions/limpeza/index.test.ts",
+     "supabase/functions/limpeza/index.ts",
+     "supabase/functions/limpeza/rotina-desligada.ts",
+     "supabase/functions/limpeza/triagem.test.ts",
+     "supabase/functions/relatorio/index.test.ts",
+     "supabase/functions/relatorio/index.ts"
+    ]
+   },
    {
     "sha": "a403acd",
     "date": "2026-12-26",
@@ -422677,15 +422767,6 @@
      "docs/auditoria-design/PLANO-150.md",
      "src/pages/AssinaturasPage.tsx"
     ]
-   },
-   {
-    "sha": "0994298",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/orfaos.md"
-    ]
    }
   ],
   "hot_files": [
@@ -422726,6 +422807,14 @@
     4
    ],
    [
+    "src/components/dashboard/SystemStatusCard.tsx",
+    3
+   ],
+   [
+    "src/components/settings/SystemHealthTab.tsx",
+    3
+   ],
+   [
     "src/App.tsx",
     3
    ],
@@ -422759,14 +422848,6 @@
    ],
    [
     "src/components/ferias/FeriasInsights.tsx",
-    3
-   ],
-   [
-    "src/components/ferias/programacao/CardProgramacao.tsx",
-    3
-   ],
-   [
-    "src/pages/ContabilidadePage.tsx",
     3
    ]
   ]

@@ -1477,7 +1477,7 @@
   {
    "arquivo": "scripts/audit-cron-jobs.mjs",
    "descricao": "* Gate do pg_cron: as rotinas agendadas estao visiveis e ativas?",
-   "linhas": 104,
+   "linhas": 128,
    "env": [
     "DATABASE_URL",
     "SUPABASE_DB_URL"

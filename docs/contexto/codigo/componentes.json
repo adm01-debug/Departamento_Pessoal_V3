@@ -3267,7 +3267,7 @@
     "MorningBriefing"
    ],
    "export_default": null,
-   "linhas": 348,
+   "linhas": 333,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useMorningBriefing"
@@ -3340,7 +3340,7 @@
     "SystemStatusCard"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 231,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useEmpresaStore",
@@ -8035,13 +8035,12 @@
    "arquivo": "src/components/settings/SystemHealthTab.tsx",
    "exports": [
     "BackupResult",
-    "CleanupResult",
     "HealthServiceStatus",
     "HealthcheckResult",
     "SystemHealthTab"
    ],
    "export_default": null,
-   "linhas": 344,
+   "linhas": 296,
    "dominio": "components/settings",
    "hooks_locais": [
     "useEmpresaStore"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a403acd92e` · branch `main` · 2026-12-26 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75d9db03fa` · branch `main` · 2026-12-27 04:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5919,7 +5919,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `supabase/functions/gerar-pgr/index.ts` |
 | 20000 | `supabase/functions/ingest-ponto-rep/index.ts` |
 | 50 | `supabase/functions/integracao/index.ts` |
-| 1 | `supabase/functions/limpeza/index.ts` |
+| 1 | `supabase/functions/limpeza/rotina-desligada.ts` |
 | 100 | `supabase/functions/manutencao-observabilidade/index.ts` |
 | 1 | `supabase/functions/metricas/index.ts` |
 | 2 | `supabase/functions/metricas/index.ts` |
@@ -6297,7 +6297,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin` | `supabase/functions/external-db-bridge/validation.ts` |
 | `true` | `supabase/functions/notificacao/index.ts` |
 | `true` | `supabase/functions/reabrir-folha/index.ts` |
-| `true` | `supabase/functions/relatorio/index.ts` |
 | `admin` | `supabase/migrations/20260619205621_3a99bd41-5d32-4b65-ac90-6f6610ad707b.sql` |
 | `admin` | `supabase/migrations/20260712222525_efdf4704-8024-4e4a-8fd4-414856e9b4fe.sql` |
 | `admin` | `supabase/migrations/20260723100640_4128fdf3-5b37-4921-a5e6-9b7b981028e1.sql` |
@@ -6326,7 +6325,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13311 testes em 1172 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13318 testes em 1174 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6630,7 +6629,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
-| … +872 linhas — lista completa em `context.json` | | |
+| … +874 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7005,4 +7004,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1558 linhas — lista completa em `context.json` | |
+| … +1560 linhas — lista completa em `context.json` | |

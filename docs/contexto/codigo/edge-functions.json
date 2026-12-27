@@ -2250,8 +2250,8 @@
   {
    "nome": "limpeza",
    "entrada": "supabase/functions/limpeza/index.ts",
-   "arquivos": 2,
-   "linhas": 230,
+   "arquivos": 3,
+   "linhas": 249,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2289,7 +2289,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "manutencao-observabilidade",
@@ -2883,7 +2883,7 @@
    "nome": "relatorio",
    "entrada": "supabase/functions/relatorio/index.ts",
    "arquivos": 1,
-   "linhas": 308,
+   "linhas": 304,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2897,10 +2897,7 @@
     "folhas_pagamento",
     "registros_ponto"
    ],
-   "rpcs": [
-    "is_admin",
-    "user_belongs_to_empresa"
-   ],
+   "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -2910,6 +2907,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "escape.ts",
@@ -2919,7 +2917,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "sincronizar-bitrix",

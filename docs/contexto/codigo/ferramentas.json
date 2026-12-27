@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2782)",
+   "TypeScript (2785)",
    "SQL (1724)",
    "Markdown (470)",
    "JavaScript (316)",
@@ -2081,7 +2081,7 @@
   "hosts_externos": [
    {
     "host": "departamento-pessoal-v3.vercel.app",
-    "arquivos": 12
+    "arquivos": 13
    },
    {
     "host": "example.test",
@@ -2400,6 +2400,10 @@
     "arquivos": 1
    },
    {
+    "host": "supabase.teste",
+    "arquivos": 1
+   },
+   {
     "host": "teste.example",
     "arquivos": 1
    },
@@ -2500,7 +2504,7 @@
    },
    {
     "papel": "rh",
-    "ocorrencias": 38
+    "ocorrencias": 39
    },
    {
     "papel": "alert",
@@ -2516,7 +2520,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 26
+    "ocorrencias": 27
    },
    {
     "papel": "user",
@@ -2524,7 +2528,7 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 19
+    "ocorrencias": 20
    },
    {
     "papel": "combobox",

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a403acd92e` · branch `main` · 2026-12-26 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75d9db03fa` · branch `main` · 2026-12-27 04:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 522 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 523 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -447,7 +447,7 @@
 - `supabase/functions/importacao/index.ts`
 - `supabase/functions/ingest-ponto-rep/index.ts`
 - `supabase/functions/integracao/index.ts`
-- `supabase/functions/limpeza/index.ts`
+- `supabase/functions/limpeza/rotina-desligada.ts`
 - `supabase/functions/manutencao-observabilidade/handler_test.ts`
 - `supabase/functions/manutencao-observabilidade/index.ts`
 - `supabase/functions/metabase-embed/index.ts`
@@ -463,6 +463,7 @@
 - `supabase/functions/processar-ponto/index.ts`
 - `supabase/functions/rateLimit/index.ts`
 - `supabase/functions/reabrir-folha/index.ts`
+- `supabase/functions/relatorio/index.test.ts`
 - `supabase/functions/relatorio/index.ts`
 - `supabase/functions/tabelas-dominio/index.ts`
 - `supabase/functions/training-image-dispatch/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/validar-biometria/index.ts`
 - `supabase/functions/whatsapp-config/index.ts`
 - `supabase/functions/whatsapp-send/index.ts`
-- `supabase/functions/zapp-sync-identidades/index.ts`
-- … +372 (lista completa em `context.json`)
+- … +373 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

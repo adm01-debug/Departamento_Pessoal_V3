@@ -11072,6 +11072,9 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/limpeza/index.ts": [
+   "supabase/functions/_shared/contract.ts"
+  ],
+  "supabase/functions/limpeza/rotina-desligada.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -11226,6 +11229,7 @@
    "supabase/functions/reabrir-folha/guardaReabertura.ts"
   ],
   "supabase/functions/relatorio/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/escape.ts",
