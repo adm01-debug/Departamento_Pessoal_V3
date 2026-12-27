@@ -703,7 +703,8 @@ jobs:
           20261225130000_carga_colaboradores_bitrix.sql \
           20261226210000_pausa_rotinas_de_expurgo.sql \
           20261227130000_guardar_tudo_expurgos_recusam.sql \
-          20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql
+          20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql \
+          20261227170000_funcoes_que_falhavam_ao_ler.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
