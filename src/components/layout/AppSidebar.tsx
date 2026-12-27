@@ -676,22 +676,24 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
   const currentPath = location.pathname;
   const navRef = useRef<HTMLElement>(null);
 
-  // E122: rola o menu até o item da tela aberta, sem fechar nem reordenar grupos.
-  useEffect(() => {
+  const itemAtivo = useMemo(() => {
     const itens = visibleGroups.flatMap((g) => g.items.map((i) => ({ path: i.path, grupoId: g.id })));
-    const alvo = itens
+    return itens
       .filter((i) => currentPath === i.path || currentPath.startsWith(`${i.path}/`))
       .sort((a, b) => b.path.length - a.path.length)[0];
-    if (!alvo) return;
+  }, [visibleGroups, currentPath]);
 
-    setOpenGroups((prev) => (prev[alvo.grupoId] ? prev : { ...prev, [alvo.grupoId]: true }));
+  // E122: rola o menu até o item da tela aberta, sem fechar nem reordenar grupos.
+  useEffect(() => {
+    const alvo = itemAtivo;
+    if (!alvo) return;
 
     const frame = requestAnimationFrame(() => {
       const link = navRef.current?.querySelector<HTMLElement>(`a[href="${alvo.path}"]`);
       link?.scrollIntoView?.({ block: 'nearest' });
     });
     return () => cancelAnimationFrame(frame);
-  }, [currentPath, collapsed, visibleGroups]);
+  }, [currentPath, collapsed, itemAtivo]);
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -778,7 +780,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
               group={group}
               collapsed={collapsed}
               currentPath={currentPath}
-              isOpen={openGroups[group.id] ?? true}
+              isOpen={(openGroups[group.id] ?? true) || itemAtivo?.grupoId === group.id}
               onToggle={() => toggleGroup(group.id)}
             />
           ))}
