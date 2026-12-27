@@ -2,11 +2,12 @@ import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-const { maybeSingleMock, enviarLinkMock, toastMock, workflowMock } = vi.hoisted(() => ({
+const { maybeSingleMock, enviarLinkMock, toastMock, workflowMock, useAuthMock } = vi.hoisted(() => ({
   maybeSingleMock: vi.fn(),
   enviarLinkMock: vi.fn(),
   toastMock: { success: vi.fn(), error: vi.fn() },
   workflowMock: vi.fn(),
+  useAuthMock: vi.fn(),
 }));
 
 vi.mock('sonner', () => ({ toast: toastMock }));
@@ -51,6 +52,12 @@ vi.mock('@/hooks/useAdmissaoWorkflow', () => ({
 
 vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: vi.fn(() => ({ empresaAtual: { id: 'emp-1' } })),
+}));
+
+// O papel do usuario vem do AuthContext, que lanca sem AuthProvider: aqui ele e
+// mockado como todos os outros hooks da janela.
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: useAuthMock,
 }));
 
 vi.mock('@/components/admissao/AdmissaoChecklist', () => ({
@@ -144,6 +151,8 @@ const MOCK_ADMISSAO = {
 describe('DetalhesAdmissaoDialog', () => {
   beforeEach(() => {
     workflowMock.mockReturnValue({ workflow: null, isLoading: false, isError: false });
+    // Padrao do AuthContext para quem nao tem o papel: `isAdmin` e false.
+    useAuthMock.mockReturnValue({ isAdmin: false });
   });
 
   it('returns null when admissao is null', () => {
@@ -224,5 +233,29 @@ describe('DetalhesAdmissaoDialog', () => {
   it('afirma histórico vazio só quando a consulta terminou sem erro', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
     expect(screen.getByText(/Nenhum evento registrado/i)).toBeInTheDocument();
+  });
+
+  /**
+   * A janela chegou a fixar `const isAdmin = true`, o que daria o papel de
+   * administrador a QUALQUER usuário que a abrisse. O papel tem de vir do
+   * `useAuth`, que o resolve de `user.roles`.
+   *
+   * Não dá para afirmar o comportamento do botão de aprovar aqui: o guarda é
+   * `isAdmin && doc.status === 'enviado'`, e `documentosDaAdmissao` só produz
+   * `validado` ou `pendente` — o ramo é inalcançável enquanto for assim. O que
+   * este teste garante é que o papel é CONSULTADO, não presumido: com o `true`
+   * fixo de volta, `useAuth` não é chamado e ele falha.
+   */
+  it('lê o papel do usuário do useAuth em vez de presumir administrador', () => {
+    useAuthMock.mockClear();
+    render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
+    expect(useAuthMock).toHaveBeenCalled();
+  });
+
+  it('não mostra ação de aprovar documento para quem não é administrador', () => {
+    useAuthMock.mockReturnValue({ isAdmin: false });
+    render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: /Aprovar/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Rejeitar/i })).not.toBeInTheDocument();
   });
 });
