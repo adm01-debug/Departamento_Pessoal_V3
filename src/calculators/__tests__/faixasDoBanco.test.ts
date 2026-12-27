@@ -95,7 +95,7 @@ describe('chave: competência sem tabela publicada', () => {
 
   it('(a) recusar: avisa quais faltam, quando saem, e não calcula', () => {
     expect(() => conferirTabelas('2027-01')).toThrow(
-      'Cálculo não feito: falta a tabela oficial de INSS e de salário-família para 01/2027. ' +
+      'Cálculo não feito: falta a tabela oficial de INSS e salário-família para 01/2027. ' +
         'A portaria costuma sair entre 9 e 13 de janeiro.'
     );
     expect(() => calcularINSS(3000, '2027-01')).toThrow(TabelaLegalAusenteError);
