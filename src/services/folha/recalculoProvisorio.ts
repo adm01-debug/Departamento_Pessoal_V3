@@ -12,10 +12,9 @@
  * quem decide como acertar é o RH.
  */
 import { calcularINSS } from '@/calculators/impostos';
-import { conferirTabelas, TabelaLegalAusenteError } from '@/calculators/tabelas';
 import { supabase } from '@/integrations/supabase/client';
 import { roundCents } from '@/lib/money';
-import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
+import { tabelaPublicada, tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
 
 /** Primeira competência que pode ter sido calculada antes da tabela oficial. */
 export const PRIMEIRA_COMPETENCIA = '2027-01';
@@ -28,16 +27,6 @@ export interface ItemRecalcular {
   competencia: string;
   /** `true` = a tabela oficial já saiu e o cálculo pode ser refeito. */
   podeRecalcular: boolean;
-}
-
-/** A tabela oficial de INSS da competência já foi publicada? */
-export function tabelaPublicada(competencia: string): boolean {
-  try {
-    return conferirTabelas(competencia, ['INSS']).length === 0;
-  } catch (e) {
-    if (e instanceof TabelaLegalAusenteError) return false;
-    throw e;
-  }
 }
 
 interface FeriasGravada {

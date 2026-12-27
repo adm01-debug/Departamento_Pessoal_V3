@@ -1,3 +1,5 @@
+import { conferirTabelas, TabelaLegalAusenteError } from '@/calculators/tabelas';
+
 /**
  * Marca de folha provisória.
  *
@@ -15,4 +17,14 @@ export function comMarcaProvisoria<T extends object>(detalhes: T, tabelas: strin
 export function tabelasProvisoriasDe(detalhes: unknown): string[] {
   const lista = (detalhes as { tabelas_provisorias?: unknown } | null)?.tabelas_provisorias;
   return Array.isArray(lista) ? lista.filter((t): t is string => typeof t === 'string') : [];
+}
+
+/** A tabela oficial de INSS da competência já foi publicada? */
+export function tabelaPublicada(competencia: string): boolean {
+  try {
+    return conferirTabelas(competencia, ['INSS']).length === 0;
+  } catch (e) {
+    if (e instanceof TabelaLegalAusenteError) return false;
+    throw e;
+  }
 }

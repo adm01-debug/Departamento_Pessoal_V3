@@ -39,6 +39,7 @@ import { AnimatedTabsList, AnimatedTabsTrigger } from '@/components/ui/animated-
 import { MotionCard, entradaCard } from '@/components/ui/entrada-cards';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { cn } from '@/lib/utils';
+import { avisoProvisorio } from '@/calculators/tabelas';
 import { fmt, type RescisaoResult } from '@/utils/rescisaoCalc';
 import {
   aliquotaEfetiva,
@@ -388,6 +389,11 @@ export function ResultadoRescisao({
           Cabeçalho, KPIs, líquido e botões têm altura natural; quem absorve a
           sobra é a `Tabs` (abaixo), que também é `flex-1`. */}
       <CardContent className="flex flex-1 flex-col gap-4">
+        {result?.tabelasProvisorias?.length ? (
+          <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
+            {avisoProvisorio(result.tabelasProvisorias)}
+          </p>
+        ) : null}
         {/* ── KPIs superiores ──────────────────────────────────────────── */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <KpiResultado
