@@ -30,6 +30,7 @@ import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import type { Json, Database } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // O enum `tipo_desligamento` do banco usa nomes distintos dos tipos do motor
 // (e não cobre culpa_reciproca — esse tipo fica só no histórico).
@@ -253,7 +254,12 @@ export default function CalculadoraRescisaoPage() {
    * o botão "Salvar" mandava o cálculo para uma tabela que nenhuma tela exibia.
    * Fluxo pela metade (AGENTS.md, seção 3). Aqui ele fecha.
    */
-  const { data: historico = [], isLoading: carregandoHistorico } = useQuery({
+  const {
+    data: historico = [],
+    isLoading: carregandoHistorico,
+    isError: erroHistorico,
+    refetch: recarregarHistorico,
+  } = useQuery({
     queryKey: ['historico-rescisoes', empresaAtual?.id],
     queryFn: async () => {
       if (!empresaAtual?.id) return [];
@@ -866,6 +872,14 @@ export default function CalculadoraRescisaoPage() {
             {carregandoHistorico ? (
               <div className="flex justify-center py-10">
                 <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+              </div>
+            ) : erroHistorico ? (
+              <div className="p-4">
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Não foi possível carregar o histórico"
+                  onTentarNovamente={() => void recarregarHistorico()}
+                />
               </div>
             ) : historico.length === 0 ? (
               <div className="py-10 text-center">
