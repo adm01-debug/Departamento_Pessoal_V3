@@ -8632,6 +8632,13 @@ export type Database = {
             foreignKeyName: "epis_fichas_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "epis_fichas_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -9536,6 +9543,13 @@ export type Database = {
             foreignKeyName: "feedbacks_360_avaliado_id_fkey"
             columns: ["avaliado_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedbacks_360_avaliado_id_fkey"
+            columns: ["avaliado_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -9558,6 +9572,13 @@ export type Database = {
             columns: ["avaliador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedbacks_360_avaliador_id_fkey"
+            columns: ["avaliador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -13080,6 +13101,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lgpd_consentimentos_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -21464,6 +21492,13 @@ export type Database = {
             foreignKeyName: "transferencias_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transferencias_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -21706,6 +21741,13 @@ export type Database = {
             columns: ["instrutor_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treinamento_instancias_instrutor_id_fkey"
+            columns: ["instrutor_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
