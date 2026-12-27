@@ -41,6 +41,16 @@ SET LOCAL session_replication_role=origin;
 SELECT pg_temp.confere('contrato: quem tem o link le o texto', r='<p>contrato 1</p>', r) FROM (SELECT pg_temp.pede('anon','SELECT public.contrato_preview_url_por_token(''chave-ficticia-numero-1'')->>''html''') r) t;
 SELECT pg_temp.confere('contrato: a previa nao devolve caminho nem endereco', r='html sha256', r) FROM (SELECT pg_temp.pede('anon','SELECT string_agg(k,'' '' ORDER BY k) FROM jsonb_object_keys(public.contrato_preview_url_por_token(''chave-ficticia-numero-1'')) k') r) t;
 SELECT pg_temp.confere('contrato: link '||n||' nao mostra o texto', r ~ e, r) FROM (SELECT n, e, pg_temp.pede('anon','SELECT public.contrato_preview_url_por_token(''chave-ficticia-numero-'||n||''')') r FROM (VALUES (2,'revogado'),(3,'expirado'),(4,'indispon'),(5,'assinado'),(9,'inválido')) v(n,e)) t;
+-- com CPF informado pelo RH, o texto so abre para quem o souber; errar conta tentativa
+UPDATE public.contrato_assinatura_tokens SET cpf_esperado = '111.222.333-44', tentativas = 0 WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
+CREATE FUNCTION pg_temp.previa(c text) RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.pede('anon', format('SELECT public.contrato_preview_url_por_token(''chave-ficticia-numero-1'', %L)::text', c)) $$;
+SELECT pg_temp.confere('contrato: sem CPF pede o CPF e nao mostra nada', r = '{"requer_cpf": true}', r) FROM (SELECT pg_temp.previa(NULL) r) t;
+SELECT pg_temp.confere('contrato: CPF errado nao mostra nada', r = '{"requer_cpf": true}', r) FROM (SELECT pg_temp.previa('99999999999') r) t;
+SELECT pg_temp.confere('contrato: so o CPF errado conta tentativa', tentativas = 1, tentativas::text) FROM public.contrato_assinatura_tokens WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
+SELECT pg_temp.confere('contrato: CPF certo mostra o texto', r ~ 'contrato 1', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
+SELECT count(pg_temp.previa(lpad(n::text, 11, '0'))) > 0 FROM generate_series(1, 25) n;
+SELECT pg_temp.confere('contrato: depois de 20 erros, nem o CPF certo abre', r ~ 'Muitas tentativas', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
+UPDATE public.contrato_assinatura_tokens SET cpf_esperado = NULL, tentativas = 0 WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
 SELECT pg_temp.confere('contrato: link cancelado nao abre', r ~ 'revogado', r) FROM (SELECT pg_temp.pede('anon','SELECT public.contrato_consultar_por_token(''chave-ficticia-numero-2'')') r) t;
 SELECT pg_temp.confere('contrato: link cancelado nao assina', r ~ 'revogado', r) FROM (SELECT pg_temp.pede('anon','SELECT public.contrato_assinar_por_token(''chave-ficticia-numero-2'',''22222222222'',''Comum Ficticio'')') r) t;
 SELECT pg_temp.confere('contrato: cancelado continua sem assinatura', status='enviado' AND assinado_em IS NULL, status) FROM public.contratos_gerados WHERE id='00000000-0000-4000-8000-0000000000d2';

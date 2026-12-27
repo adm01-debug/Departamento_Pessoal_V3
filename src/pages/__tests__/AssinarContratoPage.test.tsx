@@ -55,6 +55,23 @@ describe('AssinarContratoPage', () => {
     expect(screen.queryByTitle('Texto do contrato')).toBeNull();
   });
 
+  it('com CPF informado pelo RH, só lê depois de digitar o CPF', async () => {
+    abrir(
+      { data: { requer_cpf: true }, error: null },
+      { data: { contrato_id: 'c1', status: 'enviado', requer_cpf: true }, error: null }
+    );
+    const ler = await screen.findByRole('button', { name: 'Ler contrato completo' });
+    expect(ler).toBeDisabled();
+    await userEvent.type(screen.getByLabelText('CPF'), '11122233344');
+    await userEvent.click(ler);
+    expect(rpc).toHaveBeenCalledWith('contrato_preview_url_por_token', {
+      p_token: 'chave-ficticia-numero-1',
+      p_cpf: '11122233344',
+    });
+    await vi.waitFor(() => expect(erro).toHaveBeenCalledWith(expect.stringContaining('Este CPF não é o do contrato')));
+    expect(screen.queryByTitle('Texto do contrato')).toBeNull();
+  });
+
   it('link cancelado pelo RH explica o que fazer', async () => {
     abrir(null, { data: null, error: new Error('Token revogado') });
     expect(await screen.findByText('Link revogado')).toBeInTheDocument();

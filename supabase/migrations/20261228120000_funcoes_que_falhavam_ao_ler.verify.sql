@@ -14,7 +14,7 @@ SELECT CASE WHEN count(*) = 3 THEN 'ok' ELSE 'FALHOU: link cancelado ainda e ace
 
 SELECT CASE WHEN prosrc LIKE '%html_final%' AND prosrc NOT LIKE '%create_signed_url%' THEN 'ok'
             ELSE 'FALHOU: previa do contrato ainda pede endereco de arquivo' END
-  FROM pg_proc WHERE oid = 'public.contrato_preview_url_por_token(text)'::regprocedure;
+  FROM pg_proc WHERE oid = 'public.contrato_preview_url_por_token(text,text)'::regprocedure;
 
 SELECT CASE WHEN prosrc LIKE '%WITH movidas AS%' AND prosrc NOT LIKE '%session_replication_role%' THEN 'ok'
             ELSE 'FALHOU: arquivo da auditoria apaga sem confirmar a copia' END
