@@ -58,6 +58,12 @@ function ultimoRascunhoDeSessao(): { rota: string; quando: number } | null {
   }
 }
 
+/** Respostas em que a senha não chegou a ser conferida e que pedem aviso próprio. */
+const AVISO_SEM_CONFERENCIA: Record<string, string> = {
+  RATE_LIMIT_EXCEEDED: 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.',
+  VALIDATION_ERROR: 'Email ou senha inválidos.',
+};
+
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -145,14 +151,19 @@ export default function LoginPage() {
         return;
       }
       const msg = typeof errObj.message === 'string' ? errObj.message : undefined;
-      if (msg && msg.includes('bloqueada')) {
+      if (errObj.code === 'ACCOUNT_LOCKED' || msg?.includes('bloqueada')) {
         // Bloqueio decidido pelo servidor (auth-login): reflete na UI em vez de
         // tratar como mais uma falha de senha.
         applyServerLock(email, 0);
-        setError(msg);
-      } else {
+        setError(msg ?? 'Conta temporariamente bloqueada por excesso de tentativas.');
+      } else if (errObj.code === 'INVALID_CREDENTIALS') {
         await recordFailedAttempt(email);
         setError('Email ou senha inválidos.');
+      } else {
+        // O servidor não chegou a conferir a senha: avisa, sem contar como falha dela.
+        setError(
+          AVISO_SEM_CONFERENCIA[String(errObj.code)] ?? 'Não foi possível entrar agora. Tente de novo em instantes.'
+        );
       }
     } finally {
       setLoading(false);
