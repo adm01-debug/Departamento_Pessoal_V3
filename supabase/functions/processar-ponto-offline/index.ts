@@ -5,6 +5,7 @@ import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
+import { podeGerirPessoas, type AdminClient } from '../_shared/authz.ts';
 import { classificarConflitoInsert } from './conflitoBatida.ts';
 import { schemaBatidaOffline, schemaLoteOffline } from './schemaBatida.ts';
 import {
@@ -41,6 +42,8 @@ async function computeExpectedHash(payload: {
   ).join("");
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -48,7 +51,7 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
@@ -116,9 +119,10 @@ serve(async (req: Request): Promise<Response> => {
     // uma linha com empresa_id NULL fica invisível às policies de RLS.
     const colaboradorIds: string[] = [
       ...new Set(
+        // Só UUID vai ao banco: um id malformado derrubaria a consulta do lote inteiro.
         registros.map((r: any) => r?.colaborador_id).filter((
           v: unknown,
-        ): v is string => typeof v === "string" && v.length > 0),
+        ): v is string => typeof v === "string" && UUID.test(v)),
       ),
     ];
     const datasEnvolvidas: string[] = [
@@ -137,16 +141,20 @@ serve(async (req: Request): Promise<Response> => {
     ];
 
     const empresaPorColaborador = new Map<string, string | null>();
+    const ehAPropriaPessoa = new Set<string>();
     if (colaboradorIds.length > 0) {
-      const { data: colabs } = await supabase
+      const { data: colabs, error: erroColabs } = await supabase
         .from("colaboradores")
-        .select("id, empresa_id")
+        .select("id, empresa_id, user_id")
         .in("id", colaboradorIds);
+      // Sem esta leitura não há como decidir: o lote volta inteiro para a fila.
+      if (erroColabs) throw erroColabs;
       for (const c of colabs ?? []) {
         empresaPorColaborador.set(
           c.id as string,
           (c as any).empresa_id ?? null,
         );
+        if ((c as any).user_id === userId) ehAPropriaPessoa.add(c.id as string);
       }
     }
 
@@ -157,13 +165,14 @@ serve(async (req: Request): Promise<Response> => {
         (v): v is string => typeof v === "string" && v.length > 0,
       )),
     ];
-    const { data: memberships } = derivedEmpresaIds.length > 0
+    const { data: memberships, error: erroVinculos } = derivedEmpresaIds.length > 0
       ? await supabase
         .from("user_empresas")
         .select("empresa_id")
         .eq("user_id", userId)
         .in("empresa_id", derivedEmpresaIds)
-      : { data: [] };
+      : { data: [], error: null };
+    if (erroVinculos) throw erroVinculos;
     const allowedEmpresas = new Set(
       (memberships ?? []).map((m: any) => String(m.empresa_id)),
     );
@@ -172,14 +181,10 @@ serve(async (req: Request): Promise<Response> => {
       _role: "admin",
     });
 
-    for (const reg of registros) {
-      const derivedEmpresa = empresaPorColaborador.get(reg?.colaborador_id);
-      if (!derivedEmpresa || reg?.empresa_id !== derivedEmpresa) {
-        return createErrorResponse('Tenant do registro divergente', 403, 'TENANT_MISMATCH', undefined, req);
-      }
-      if (!allowedEmpresas.has(derivedEmpresa) && !isGlobalAdmin) {
-        return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN', undefined, req);
-      }
+    // Mesma regra da tabela batidas_ponto: a própria pessoa, o RH ou o gestor.
+    const gerePessoas = new Set<string>();
+    for (const empresa of derivedEmpresaIds) {
+      if (await podeGerirPessoas(supabase as unknown as AdminClient, userId, empresa)) gerePessoas.add(empresa);
     }
 
     // Semente do contador de ordem = MAX(ordem) já existente por (colaborador_id, data)
@@ -257,6 +262,26 @@ serve(async (req: Request): Promise<Response> => {
             status: 422,
             campo,
           });
+          continue;
+        }
+
+        // Recusa só deste item, nunca do lote. Fica em `details` com o motivo: o app
+        // guarda a batida, visível, até quem pode registrar entrar no aparelho.
+        const empresaDaPessoa = empresaPorColaborador.get(reg.colaborador_id);
+        const recusar = (error: string, code: string) => {
+          results.error_count++;
+          results.details.push({ id: reg.id, error, code });
+        };
+        if (!empresaDaPessoa || reg.empresa_id !== empresaDaPessoa) {
+          recusar('Pessoa não encontrada nesta empresa', 'TENANT_MISMATCH');
+          continue;
+        }
+        if (!allowedEmpresas.has(empresaDaPessoa) && !isGlobalAdmin) {
+          recusar('Quem está neste aparelho não tem acesso a esta empresa', 'FORBIDDEN');
+          continue;
+        }
+        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gerePessoas.has(empresaDaPessoa)) {
+          recusar('Só a própria pessoa, o RH ou o gestor registra este ponto', 'FORBIDDEN');
           continue;
         }
 
@@ -515,4 +540,6 @@ serve(async (req: Request): Promise<Response> => {
     try { captureException(error, { function: 'processar-ponto-offline' }); } catch { /* noop */ }
     return createErrorResponse('Erro interno no processamento offline', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
-});
+}
+
+if (import.meta.main) serve(handler);

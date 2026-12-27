@@ -127,7 +127,7 @@ Legenda de chamador: `EFS` = via `src/services/edgeFunctionsService.ts`; `INV` =
 | **auth-gov-br** | `SUGERIDO_OU_INICIADO` | HTTP real `index.ts:161` (`GOVBR_TOKEN_URL`); grava `govbr_auth_state`, `profiles`; INV (2 chamadores) | `govbr_auth_state`=**0** ⇒ nenhum fluxo gov.br iniciado. Depende de credenciais (`NAO_VERIFICADO`) |
 | **consultarCEP** | `IMPLEMENTADO_TOTAL` (sem tabela) | HTTP real `index.ts:54` (ViaCEP) + fallback `:74` (BrasilAPI); INV | Sem persistência por natureza. Não há prova de execução em prod |
 | **consultarCNPJ** | `IMPLEMENTADO_TOTAL` (sem tabela) | HTTP real `index.ts:50` (BrasilAPI); INV | Idem |
-| **tabelas-dominio** | `IMPLEMENTADO_PARCIAL` | `index.ts:32-38` TABLE_MAP; INV | **Sem autenticação, sem CSRF, CORS `*`, service_role** (`:23-25, 56-58`). 4 dos 6 tipos (`cbo`, `cnae`, `irrf`, `inss`) apontam para tabelas **inexistentes** (F8) |
+| **tabelas-dominio** | `IMPLEMENTADO_PARCIAL` | `index.ts:32-38` TABLE_MAP; INV | Acesso: ver registro interno. 4 dos 6 tipos (`cbo`, `cnae`, `irrf`, `inss`) apontam para tabelas **inexistentes** (F8) |
 | **webhook** | `SUGERIDO_OU_INICIADO` | HMAC `index.ts:9-32`, replay TTL `:37`, rate por IP `:44-51`; grava `webhook_logs` | `webhook_logs`=**0** ⇒ nunca recebeu evento. Endpoint de entrada: `NAO_VERIFICADO` se algum sistema externo o conhece |
 | **warmup** | `MORTO_OU_ABANDONADO` | `index.ts:50-53` retorna `{ warmed: true, timestamp }` **hardcoded**, sem tocar nada; nenhum chamador em nenhum lugar do repo | Stub puro. Nome sugere pré-aquecimento, mas não faz query alguma |
 

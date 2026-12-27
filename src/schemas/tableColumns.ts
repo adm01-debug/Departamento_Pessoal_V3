@@ -4294,6 +4294,17 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'updated_at',
   ],
   user_empresas: ['created_at', 'empresa_id', 'id', 'is_default', 'user_id'],
+  user_empresas_arquivo: [
+    'arquivado_em',
+    'arquivado_por',
+    'empresa_id',
+    'id',
+    'is_default',
+    'motivo',
+    'user_id',
+    'vinculo_criado_em',
+    'vinculo_id',
+  ],
   user_mfa: [
     'backup_codes',
     'created_at',

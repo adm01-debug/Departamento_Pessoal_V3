@@ -2585,8 +2585,7 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "dp_telemetria_listar",
-        "dp_telemetria_purgar"
+        "dp_telemetria_listar"
       ],
       "tabelas": [],
       "imports_quebrados": []
