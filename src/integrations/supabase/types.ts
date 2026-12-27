@@ -21651,6 +21651,50 @@ export type Database = {
           },
         ]
       }
+      user_empresas_arquivo: {
+        Row: {
+          arquivado_em: string
+          arquivado_por: string | null
+          empresa_id: string
+          id: string
+          is_default: boolean | null
+          motivo: string
+          user_id: string
+          vinculo_criado_em: string | null
+          vinculo_id: string
+        }
+        Insert: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          empresa_id: string
+          id?: string
+          is_default?: boolean | null
+          motivo: string
+          user_id: string
+          vinculo_criado_em?: string | null
+          vinculo_id: string
+        }
+        Update: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          empresa_id?: string
+          id?: string
+          is_default?: boolean | null
+          motivo?: string
+          user_id?: string
+          vinculo_criado_em?: string | null
+          vinculo_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_empresas_arquivo_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_mfa: {
         Row: {
           backup_codes: string[] | null

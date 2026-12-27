@@ -53,6 +53,10 @@ BRIDGE_CORS_ORIGINS="${BRIDGE_CORS_ORIGINS:-https://departamento-pessoal-v3.verc
 # W91a: SHA esperado no <meta name="build-sha"> do deploy sob teste.
 EXPECTED_BUILD_SHA="${EXPECTED_BUILD_SHA:-${GITHUB_SHA:-}}"
 TIMEOUT="${HEALTHCHECK_TIMEOUT:-10}"
+# O site e as funções são publicados em separado: logo depois de um merge a função
+# ainda pode ser a anterior. A resposta errada só vale depois destas tentativas.
+PAPEL_TENTATIVAS="${PAPEL_TENTATIVAS:-15}"
+PAPEL_ESPERA="${PAPEL_ESPERA:-20}"
 FAILURES=0
 
 check() {
@@ -195,7 +199,7 @@ como_comum() {
 }
 
 check_papel_comum() {
-  local origem="${BRIDGE_CORS_ORIGINS%%,*}" empresa caso funcao espera corpo code
+  local origem="${BRIDGE_CORS_ORIGINS%%,*}" empresa caso funcao espera corpo code n
   empresa=$(como_comum "$SUPABASE_URL/rest/v1/user_empresas?select=empresa_id&limit=1" \
     | grep -oE '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}' | head -1)
   if [[ -z "$TOKEN_COMUM" ]] || [[ -z "$empresa" ]]; then
@@ -205,11 +209,16 @@ check_papel_comum() {
   fi
   for caso in \
     "relatorio 403 {\"tipo\":\"colaboradores\",\"empresaId\":\"$empresa\",\"limit\":1}" \
+    "cache 403 {\"action\":\"query_cached\",\"table\":\"colaboradores\",\"empresaId\":\"$empresa\",\"query\":{\"select\":\"id\",\"limit\":1}}" \
     "limpeza 410 {}"; do
     read -r funcao espera corpo <<< "$caso"
-    code=$(como_comum -o /dev/null -w '%{http_code}' -X POST -H "Origin: $origem" \
-      -H "Content-Type: application/json" -d "$corpo" "$SUPABASE_URL/functions/v1/$funcao")
-    [[ -z "$code" ]] && code="000"
+    for ((n = 1; n <= PAPEL_TENTATIVAS; n++)); do
+      code=$(como_comum -o /dev/null -w '%{http_code}' -X POST -H "Origin: $origem" \
+        -H "Content-Type: application/json" -d "$corpo" "$SUPABASE_URL/functions/v1/$funcao")
+      [[ -z "$code" ]] && code="000"
+      [[ "$code" = "$espera" ]] && break
+      ((n < PAPEL_TENTATIVAS)) && sleep "$PAPEL_ESPERA"
+    done
     if [[ "$code" = "$espera" ]]; then
       echo "✅ papel (usuário comum) em $funcao → HTTP $code"
     else

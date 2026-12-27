@@ -201,8 +201,8 @@ administrativa exposta.
 
 - **Ao vivo:** `backup_logs` tem 1 linha, de 26/11/2026, e os 20 buckets têm 0 objetos: não há backup lógico recente comprovável. PITR do
   Supabase: NÃO AUDITÁVEL.
-- **Evidência:** a chave `service_role` de um projeto legado está no histórico público e constava ativa em 21/12
-  (`INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md`). Se ainda funciona hoje: NÃO VERIFICADO (não testei).
+- **Evidência:** pendência de credencial acompanhada no registro interno de segurança (fora deste repositório)
+  (`REGISTRO_SEGURANCA_2026-12-13.md`).
 - **Evidência:** `e2e.yml:70, 206` obriga os testes a usar o banco de produção; sem infraestrutura como código; 24 arquivos-esqueleto em
   `docker/` e `monitoring/`; ambiente `Production` do GitHub sem revisor.
 - **Ao vivo:** 6 dos 10 últimos deploys de produção ficaram bloqueados na Vercel (motivo NÃO VERIFICADO).
@@ -310,7 +310,7 @@ lentidão.
 **Por quê:** headers fortes, CORS por lista, webhooks com HMAC, guarda de SSRF, DOMPurify, 0 alerta de Dependabot e de secret scanning. Pesam a
 chave legada exposta, a senha de teste em texto e as falhas da dimensão 3.
 
-- **Crítico:** chave `service_role` legada no histórico público (dimensão 8), com dados pessoais segundo o documento do incidente.
+- **Crítico:** pendência de credencial (dimensão 8), acompanhada no registro interno de segurança (fora deste repositório).
 - **Alto:** senha da conta E2E em texto em 10 linhas: `PENDENCIAS.md:92`, sete `scripts/_tmp-*.mjs` e dois arquivos de
   `LEVANTAMENTO_EXAUSTIVO_2026-11-29/`. O gitleaks não reconhece. Lista exata no anexo B.
 - **Alto:** dado de conta real em 2 arquivos `docs/ninebox-aprovacao-gestor-vinculo-*.sql`; `canonical-sql-diag.yml:21-28` pode publicar resultado
@@ -411,10 +411,8 @@ Aceite: cálculo real da empresa de teste com HTTP 200 e teste que reprova se a 
 **2. `[🔴] [Autorização] — Itens em correção`** · Alto · Baixo · Código
 Detalhe no registro interno.
 
-**3. `[🔴] [Segurança] — Revogar a chave do projeto legado e trocar a senha E2E`** · Alto · Baixo · Processo (só o dono)
-Arquivos: `INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md`, 10 linhas listadas no anexo B. Girar o segredo ou pausar o projeto legado; trocar a senha e
-só então apagar as linhas.
-Aceite: chave antiga responde 401, gitleaks verde na main, senha antiga não entra.
+**3. `[🔴] [Segurança] — Encerrar as pendências de credencial`** · Alto · Baixo · Processo (só o dono)
+Passos e critério de aceite no registro interno de segurança (`REGISTRO_SEGURANCA_2026-12-13.md` é só o ponteiro).
 
 **4. `[🔴] [Autorização] — Itens em correção`** · Alto · Baixo · Migration (dono)
 Detalhe no registro interno.

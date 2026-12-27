@@ -20,6 +20,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, createErrorResponse, createFieldErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { uuidPg } from '../_shared/schemas/common.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
@@ -106,11 +107,8 @@ export async function handler(req: Request): Promise<Response> {
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const [{ data: belongs }, { data: isAdm }] = await Promise.all([
-    admin.rpc('user_belongs_to_empresa', { _user_id: userId, _empresa_id: empresaId }),
-    admin.rpc('is_admin', { _user_id: userId }),
-  ]);
-  if (!belongs && !isAdm) return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
+  const authz = await requireRh(admin as unknown as AdminClient, userId, empresaId, req);
+  if (authz.denied) return authz.denied;
 
   const rl = await checkRateLimit(admin, {
     key: `metabase-embed:${userId}`,
