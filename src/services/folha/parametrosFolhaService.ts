@@ -1,4 +1,4 @@
-import { lerDivisores, type DivisorPorData } from '@/calculators/tabelas';
+import { lerDivisores, lerJornadas, type DivisorPorData, type JornadaPorData } from '@/calculators/tabelas';
 import { supabase } from '@/integrations/supabase/client';
 
 /**
@@ -46,6 +46,27 @@ export const parametrosFolhaService = {
       .eq('ativo', true);
     if (error) throw error;
     return lerDivisores(data);
+  },
+
+  /** Jornada padrão por data (horas e dias por semana); sem linha, 44 horas em 6 dias. */
+  async jornadas(): Promise<JornadaPorData[]> {
+    const { data, error } = await supabase
+      .from('parametros_fiscais')
+      .select('tipo, vigencia_inicio, valor_fixo')
+      .in('tipo', ['jornada_semanal', 'dias_por_semana'])
+      .eq('ativo', true);
+    if (error) throw error;
+    return lerJornadas(data);
+  },
+
+  async definirJornada(aPartirDe: string, horas: number, dias: number, motivo: string): Promise<void> {
+    const { error } = await supabase.rpc('definir_jornada_padrao', {
+      p_a_partir_de: aPartirDe,
+      p_horas: horas,
+      p_dias: dias,
+      p_motivo: motivo,
+    });
+    if (error) throw error;
   },
 
   /** O banco confere quem pede (administrador ou RH de todas as empresas), exige o motivo e registra. */

@@ -477,6 +477,52 @@ export function divisorSemDia(
   return Math.min(...divisoresDoMes(competencia, jornadaDoCadastro, parametros).map((d) => d.horas));
 }
 
+/**
+ * Jornada padrão da empresa: horas por semana e em quantos dias. Vale para quem não
+ * tem jornada própria no cadastro. Manda o que estiver em `parametros_fiscais`
+ * (tipos 'jornada_semanal' e 'dias_por_semana'); sem linha lá, esta regra.
+ *
+ * 44 horas em 6 dias é o que o sistema sempre usou. A EC 141/2026 fala em 42 horas e
+ * dois repousos desde 16/12/2026: muda por data, na tela de Jornadas, quando o
+ * contador responder (27/12/2026).
+ */
+export interface JornadaPorData {
+  /** Primeiro dia de validade, 'AAAA-MM-DD'. */
+  de: string;
+  horas: number;
+  dias: number;
+}
+export const JORNADA_PADRAO: JornadaPorData = { de: '1988-10-05', horas: 44, dias: 6 };
+
+/** Linhas de `parametros_fiscais` dos dois tipos → uma regra por data. Valor impossível é erro. */
+export function lerJornadas(
+  linhas: Array<{ tipo: string; vigencia_inicio: string; valor_fixo: number | string | null }> | null
+): JornadaPorData[] {
+  const regras = [JORNADA_PADRAO];
+  for (const l of [...(linhas ?? [])].sort((a, b) => a.vigencia_inicio.localeCompare(b.vigencia_inicio))) {
+    const de = l.vigencia_inicio.slice(0, 10);
+    const valor = Number(l.valor_fixo);
+    const ehDias = l.tipo === 'dias_por_semana';
+    if (!(valor > 0 && valor <= (ehDias ? 7 : 44))) {
+      throw new Error(`Jornada padrão inválida a partir de ${de}: ${l.valor_fixo}`);
+    }
+    const ultima = regras[regras.length - 1];
+    const nova = { ...ultima, de, ...(ehDias ? { dias: valor } : { horas: valor }) };
+    if (ultima.de === de) regras[regras.length - 1] = nova;
+    else regras.push(nova);
+  }
+  return regras;
+}
+
+export function jornadaPadrao(referencia: Referencia, regras: JornadaPorData[] = [JORNADA_PADRAO]): JornadaPorData {
+  const data = dataDaReferencia(referencia);
+  return regras.filter((r) => r.de <= data).at(-1) ?? regras[0] ?? JORNADA_PADRAO;
+}
+
+/** Minutos de trabalho esperados por dia, a partir da jornada da semana. */
+export const minutosPorDia = ({ horas, dias }: { horas: number; dias: number }): number =>
+  Math.round((horas * 60) / dias);
+
 const POR_NOME = {
   'salário mínimo': SALARIO_MINIMO as Vigencia<unknown>[],
   INSS: INSS as Vigencia<unknown>[],

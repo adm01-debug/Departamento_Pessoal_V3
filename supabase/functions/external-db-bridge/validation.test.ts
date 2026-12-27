@@ -360,8 +360,9 @@ Deno.test("listas: sanidade e disjunção", () => {
   // (20261225110000: listar por colaborador e regras, salvar, encerrar e
   // arquivar; todas checam comissao_pode_ajustar() por dentro).
   // 150 desde definir_divisor_hora (20261228092000: administrador ou RH de
-  // todas as empresas, conferido por dentro, com motivo e trilha).
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 150, "rpc allowlist com tamanho esperado");
+  // todas as empresas, conferido por dentro, com motivo e trilha); 151 com
+  // definir_jornada_padrao (20261228140000, a mesma regra).
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 151, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
