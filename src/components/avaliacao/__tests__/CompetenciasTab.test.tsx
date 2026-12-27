@@ -10,6 +10,11 @@ const mocks = vi.hoisted(() => ({
   excluir: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
+  papel: 'gestor',
+}));
+
+vi.mock('@/contexts/AuthContext', () => ({
+  useAuth: () => ({ isAdmin: mocks.papel === 'admin', hasRole: (p: string) => p === mocks.papel }),
 }));
 
 vi.mock('@/services/avaliacaoService', () => ({
@@ -47,9 +52,18 @@ const renderTab = (empresaId: string | undefined) => {
 describe('CompetenciasTab', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.papel = 'gestor';
     mocks.listar.mockResolvedValue([COMUNICACAO]);
     mocks.criar.mockResolvedValue({ id: 'c2' });
     mocks.excluir.mockResolvedValue(undefined);
+  });
+
+  it('quem não gere pessoas consulta, sem cadastrar nem excluir', async () => {
+    mocks.papel = 'user';
+    renderTab(EMPRESA);
+    expect(await screen.findByText('Comunicação com o cliente')).toBeInTheDocument();
+    expect(screen.queryByTestId('competencia-nova')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Excluir/ })).not.toBeInTheDocument();
   });
 
   it('lista as competências da empresa com nível e categoria', async () => {
