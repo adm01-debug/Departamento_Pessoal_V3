@@ -22,6 +22,8 @@ import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicio
 import { conferirTabelas, divisorDaHora, divisoresDoMes, lerDivisores, pesoDaHora } from '../_shared/tabelasLegais.ts';
 import { CONTRATOS_NA_FOLHA } from '../_shared/contratosNaFolha.ts';
 import { salarioFamilia } from '../_shared/salarioFamilia.ts';
+import { horasDoDia } from '../_shared/horasDoPonto.ts';
+import { CHAVE_NOTURNO, percentualNoturno as percentualNoturnoDe } from '../_shared/percentualNoturno.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import {
   diasTrabalhados, FERIAS_FOLHA_SELECT, feriasDoMes, type FeriasNoMes, type FeriasRegistro, FeriasSemReciboError, marcaFerias, salarioSemFerias,
@@ -40,25 +42,6 @@ const PAYROLL_TYPE = 'mensal';
 const round2 = roundCents;
 // IN RFB 2110/2022: contribuições previdenciárias e IR truncam centavos
 const trunc2 = truncCents;
-
-// Interval do Postgres ("HH:MM:SS" ou {hours,minutes,seconds}) → horas decimais.
-// Mesmo parser do front (pontoIntegracaoUtils.intervalToDecimal).
-const intervalParaHoras = (v: unknown): number => {
-  if (!v) return 0;
-  if (typeof v === 'string') {
-    const parts = v.split(':');
-    if (parts.length >= 2) {
-      return (parseInt(parts[0], 10) || 0) + (parseInt(parts[1], 10) || 0) / 60 + (parseInt(parts[2], 10) || 0) / 3600;
-    }
-  }
-  if (typeof v === 'object') {
-    const o = v as { hours?: number; minutes?: number; seconds?: number };
-    return (o.hours || 0) + (o.minutes || 0) / 60 + (o.seconds || 0) / 3600;
-  }
-  return 0;
-};
-
-
 
 // Handler exportado para teste de contrato (etapa 275); servidor so no entrypoint.
 export async function handler(req: Request): Promise<Response> {
@@ -260,13 +243,9 @@ export async function handler(req: Request): Promise<Response> {
     const { data: cfgNoturno } = await admin
       .from('configuracoes')
       .select('valor')
-      .eq('chave', 'folha.percentual_adicional_noturno')
+      .eq('chave', CHAVE_NOTURNO)
       .maybeSingle();
-    const percentualNoturnoBruto = Number(cfgNoturno?.valor);
-    const percentualNoturno =
-      Number.isFinite(percentualNoturnoBruto) && percentualNoturnoBruto > 0 && percentualNoturnoBruto <= 100
-        ? percentualNoturnoBruto
-        : 20;
+    const percentualNoturno = percentualNoturnoDe(cfgNoturno?.valor);
 
     // Divisor da hora por data, o mesmo lido pela tela (`parametrosFolhaService.divisores`).
     // Falha de leitura para o cálculo: divisor errado calado pagaria a hora a menos.
@@ -428,19 +407,11 @@ export async function handler(req: Request): Promise<Response> {
         // Divisor que muda no meio do mês (ex.: dia 16): a hora de cada dia entra com o peso dele.
         const peso = pesoDaHora(r.data, jornadaDoCadastro.get(r.colaborador_id), divisores);
         const acc = variaveisPorColaborador.get(r.colaborador_id) ?? { he50: 0, he100: 0, noturno: 0, faltas: 0 };
-        // Legado = colunas da onda 5 NULL (registro anterior a elas): o total
-        // de horas_extras vira HE 50%, como o front faz. '00:00' gravado é
-        // zero explícito, não legado — senão horas já enviadas ao banco de
-        // horas seriam pagas de novo.
-        const legado = r.horas_extras_50 === null && r.horas_extras_100 === null && r.he_banco_horas === null;
-        if (legado) {
-          acc.he50 += intervalParaHoras(r.horas_extras) * peso;
-        } else {
-          acc.he50 += intervalParaHoras(r.horas_extras_50) * peso;
-          acc.he100 += intervalParaHoras(r.horas_extras_100) * peso;
-        }
-        acc.noturno += intervalParaHoras(r.horas_noturnas) * peso;
-        acc.faltas += intervalParaHoras(r.horas_falta) * peso;
+        const h = horasDoDia(r);
+        acc.he50 += h.he50 * peso;
+        acc.he100 += h.he100 * peso;
+        acc.noturno += h.noturno * peso;
+        acc.faltas += h.faltas * peso;
         variaveisPorColaborador.set(r.colaborador_id, acc);
       }
 

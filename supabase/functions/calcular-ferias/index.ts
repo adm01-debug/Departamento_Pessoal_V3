@@ -18,6 +18,9 @@ import { calcIRRF } from '../_shared/irrf.ts';
 import { conferirTabelas, divisorSemDia, lerDivisores } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
+import { COLUNAS_HORAS, type DiaDoPonto } from '../_shared/horasDoPonto.ts';
+import { mediaHorasFerias } from '../_shared/mediaHorasFerias.ts';
+import { CHAVE_NOTURNO, percentualNoturno } from '../_shared/percentualNoturno.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -26,7 +29,8 @@ const BodySchema = z.object({
   salario_base: z.number().positive().max(1_000_000),
   dias_ferias: z.number().int().min(1).max(30).default(30),
   dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT
-  dependentes_irrf: z.number().int().min(0).max(30).optional().default(0),
+  // Ausente com colaborador_id: conta os dependentes de IRRF do cadastro.
+  dependentes_irrf: z.number().int().min(0).max(30).optional(),
   // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano.
   // Opcional: simulações sem competência usam o mês corrente.
   competencia: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
@@ -43,7 +47,8 @@ const BodySchema = z.object({
   path: ['dias_abono'],
 });
 
-Deno.serve(async (req) => {
+// Handler exportado para teste de contrato (etapa 275); servidor só no entrypoint.
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
@@ -75,8 +80,9 @@ Deno.serve(async (req) => {
 
     const parsed = BodySchema.safeParse(raw);
     if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
-    const { salario_base, dias_abono, dependentes_irrf, colaborador_id, empresa_id, competencia, ferias_id, periodo_aquisitivo_id } = parsed.data;
+    const { salario_base, dias_abono, colaborador_id, empresa_id, competencia, ferias_id, periodo_aquisitivo_id } = parsed.data;
     let { dias_ferias } = parsed.data;
+    let dependentes_irrf = parsed.data.dependentes_irrf ?? 0;
 
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -158,33 +164,48 @@ Deno.serve(async (req) => {
         faltasPeriodo = Number((pa as Record<string, unknown>).faltas_periodo) || 0;
         emDobra = (pa as Record<string, unknown>).em_dobra === true;
         if (diasDireito !== null && diasDireito < dias_ferias) dias_ferias = Math.max(0, diasDireito);
-        // Média de variáveis (HE 50/100 + noturno) do período aquisitivo.
-        const { data: regs } = await admin
+        // Média de horas extras e noturno do período aquisitivo, só do ponto aprovado, como na folha.
+        const inicio = (pa as Record<string, unknown>).data_inicio as string;
+        const fim = (pa as Record<string, unknown>).data_fim as string;
+        const { data: regs, error: regsErr } = await admin
           .from('registros_ponto')
-          .select('horas_extras_50, horas_extras_100, horas_noturnas')
+          .select(COLUNAS_HORAS)
           .eq('colaborador_id', colaborador_id)
-          .gte('data', (pa as Record<string, unknown>).data_inicio as string)
-          .lte('data', (pa as Record<string, unknown>).data_fim as string);
-        const rows = (regs ?? []) as { horas_extras_50: number | null; horas_extras_100: number | null; horas_noturnas: number | null }[];
-        if (rows.length > 0) {
+          .eq('aprovado', true)
+          .gte('data', inicio)
+          .lte('data', fim);
+        if (regsErr) throw regsErr;
+        const dias = (regs ?? []) as DiaDoPonto[];
+        if (dias.length > 0) {
           const { data: divisores, error: divisoresErr } = await admin
             .from('parametros_fiscais')
             .select('vigencia_inicio, valor_fixo')
             .eq('tipo', 'divisor_hora')
             .eq('ativo', true);
           if (divisoresErr) throw divisoresErr;
-          const valorHora = salario_base / divisorSemDia(inssRef, jornadaDoCadastro, lerDivisores(divisores));
-          const meses = Math.max(1, Math.ceil(rows.length / 30));
-          const soma = rows.reduce(
-            (acc, r) =>
-              acc +
-              (Number(r.horas_extras_50) || 0) * 1.5 +
-              (Number(r.horas_extras_100) || 0) * 2 +
-              (Number(r.horas_noturnas) || 0) * 0.2,
-            0,
-          );
-          mediaVariaveis = round2((soma * valorHora) / meses);
+          const { data: cfgNoturno } = await admin
+            .from('configuracoes')
+            .select('valor')
+            .eq('chave', CHAVE_NOTURNO)
+            .maybeSingle();
+          mediaVariaveis = mediaHorasFerias({
+            dias,
+            valorHora: salario_base / divisorSemDia(inssRef, jornadaDoCadastro, lerDivisores(divisores)),
+            percentualNoturno: percentualNoturno(cfgNoturno?.valor),
+            inicio,
+            fim,
+            hoje: new Date().toISOString().slice(0, 10),
+          });
         }
+      }
+      if (parsed.data.dependentes_irrf === undefined) {
+        const { count, error: depsErr } = await admin
+          .from('dependentes')
+          .select('id', { count: 'exact', head: true })
+          .eq('colaborador_id', colaborador_id)
+          .eq('para_irrf', true);
+        if (depsErr) throw depsErr;
+        dependentes_irrf = count ?? 0;
       }
     }
 
@@ -281,4 +302,6 @@ Deno.serve(async (req) => {
     try { captureException(err, { fn: 'calcular-ferias' }); } catch { /* noop */ }
     return createErrorResponse('Erro interno no cálculo de férias', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);
