@@ -49,6 +49,7 @@ describe('LoginPage — o que cada recusa mostra', () => {
   it.each([
     ['serviço de login fora', comCodigo('LOGIN_SERVICE_UNAVAILABLE'), /não foi possível entrar agora/i],
     ['proteção de login fora', comCodigo('LOGIN_PROTECTION_UNAVAILABLE'), /não foi possível entrar agora/i],
+    ['limite de pedidos fora', comCodigo('RATE_LIMIT_UNAVAILABLE'), /não foi possível entrar agora/i],
     ['sem rede', new TypeError('Failed to fetch'), /não foi possível entrar agora/i],
     ['muitos pedidos', comCodigo('RATE_LIMIT_EXCEEDED'), /aguarde alguns minutos/i],
   ])('%s: avisa sem contar como falha', async (_caso, erro, aviso) => {
