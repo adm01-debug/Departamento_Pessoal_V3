@@ -93,6 +93,7 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
         : vi.fn();
     const gte = vi.fn().mockReturnValue({ lte: vi.fn().mockResolvedValue(result) });
     const lte = vi.fn().mockResolvedValue(result);
+    const porLista = { in: () => porLista, then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn) };
     const eq = vi.fn().mockReturnValue({
       eq: vi.fn().mockReturnValue({
         eq: vi.fn().mockReturnValue({ maybeSingle }),
@@ -102,7 +103,7 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
       }),
       maybeSingle,
       gte,
-      in: vi.fn().mockResolvedValue(result),
+      in: () => porLista,
       then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
     });
     const select = vi.fn().mockReturnValue({ eq, maybeSingle, single, gte, lte });

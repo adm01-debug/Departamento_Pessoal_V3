@@ -400,8 +400,7 @@ const DIVISOR_MAXIMO = 220;
 export function lerDivisores(
   linhas: Array<{ vigencia_inicio: string; valor_fixo: number | string | null }> | null
 ): DivisorPorData[] {
-  if (!linhas?.length) return DIVISOR_HORA;
-  return linhas.map((l) => {
+  return (linhas ?? []).map((l) => {
     const horas = Number(l.valor_fixo);
     if (!(horas > 0 && horas <= DIVISOR_MAXIMO)) {
       throw new Error(`Divisor da hora inválido a partir de ${l.vigencia_inicio}: ${l.valor_fixo}`);
@@ -416,6 +415,13 @@ function comCadastro(p: DivisorPorData, jornadaDoCadastro?: number | string | nu
   return Number.isFinite(cadastro) && cadastro > 0 && cadastro < p.horas ? { de: '', horas: cadastro } : p;
 }
 
+/** Datas que o cadastro não cobre (ou cadastro vazio) seguem a tabela legal: nunca falta divisor. */
+function comLei(parametros: DivisorPorData[]): DivisorPorData[] {
+  const ordenados = [...parametros].sort((a, b) => a.de.localeCompare(b.de));
+  const primeiro = ordenados[0]?.de ?? '9999';
+  return [...DIVISOR_HORA.filter((d) => d.de < primeiro), ...ordenados];
+}
+
 /** Divisor na data. */
 export function divisorDaHora(
   referencia: Referencia,
@@ -423,10 +429,8 @@ export function divisorDaHora(
   parametros: DivisorPorData[] = DIVISOR_HORA
 ): number {
   const data = dataDaReferencia(referencia);
-  const vigente = parametros.reduce<DivisorPorData>(
-    (atual, p) => (p.de <= data && p.de >= atual.de ? p : atual),
-    { de: '', horas: DIVISOR_MAXIMO }
-  );
+  const regras = comLei(parametros);
+  const vigente = regras.filter((p) => p.de <= data).at(-1) ?? regras[0];
   return comCadastro(vigente, jornadaDoCadastro).horas;
 }
 
@@ -452,14 +456,12 @@ export function divisoresDoMes(
 ): DivisorPorData[] {
   const mes = dataDaReferencia(competencia).slice(0, 7);
   const usados: DivisorPorData[] = [];
-  [...parametros]
-    .sort((a, b) => a.de.localeCompare(b.de))
-    .forEach((p, i, lista) => {
-      const proximo = lista[i + 1]?.de;
-      if (p.de > `${mes}-31` || (proximo && proximo <= `${mes}-01`)) return;
-      const { de, horas } = comCadastro(p, jornadaDoCadastro);
-      if (!usados.some((u) => u.de === de && u.horas === horas)) usados.push({ de, horas });
-    });
+  comLei(parametros).forEach((p, i, lista) => {
+    const proximo = lista[i + 1]?.de;
+    if (p.de > `${mes}-31` || (proximo && proximo <= `${mes}-01`)) return;
+    const { de, horas } = comCadastro(p, jornadaDoCadastro);
+    if (!usados.some((u) => u.de === de && u.horas === horas)) usados.push({ de, horas });
+  });
   return usados;
 }
 
