@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -249,12 +249,7 @@ export default function VinculosPromoPage() {
                     </TableRow>
                   ))}
                   {vinculos.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
-                        <Link className="h-12 w-12 mx-auto mb-3 opacity-20" />
-                        <p>Nenhum vínculo encontrado.</p>
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty colSpan={5} titulo="Nenhum vínculo encontrado" descricao="Vincule um brinde do catálogo Promo a este colaborador para começar." />
                   )}
                 </TableBody>
               </Table>

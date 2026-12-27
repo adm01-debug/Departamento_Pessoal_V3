@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
@@ -475,13 +475,7 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ) : null}
-                      {!erroVA && !va?.length && (
-                        <TableRow>
-                          <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
-                            Nenhum VA/VR cadastrado
-                          </TableCell>
-                        </TableRow>
-                      )}
+                      {!erroVA && !va?.length && <TableEmpty colSpan={7} titulo="Nenhum VA/VR cadastrado" />}
                     </TableBody>
                   </Table>
                 )}
@@ -649,13 +643,7 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ) : null}
-                      {!erroVT && !vt?.length && (
-                        <TableRow>
-                          <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
-                            Nenhum VT cadastrado
-                          </TableCell>
-                        </TableRow>
-                      )}
+                      {!erroVT && !vt?.length && <TableEmpty colSpan={7} titulo="Nenhum VT cadastrado" />}
                     </TableBody>
                   </Table>
                 )}
@@ -757,13 +745,7 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {recargas.length === 0 && (
-                        <TableRow>
-                          <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
-                            Nenhuma recarga registrada
-                          </TableCell>
-                        </TableRow>
-                      )}
+                      {recargas.length === 0 && <TableEmpty colSpan={4} titulo="Nenhuma recarga registrada" />}
                     </TableBody>
                   </Table>
                 )}

@@ -12,7 +12,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { contabilidadeService, folhaService } from '@/services';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { competenciaTexto, formatDate } from '@/utils/format';
 import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
@@ -282,11 +282,11 @@ export default function ContabilidadePage() {
                             </TableCell>
                           </TableRow>
                         ) : lancamentos.length === 0 ? (
-                          <TableRow>
-                            <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
-                              Nenhum lançamento contábil encontrado
-                            </TableCell>
-                          </TableRow>
+                          <TableEmpty
+                            colSpan={5}
+                            titulo="Nenhum lançamento contábil encontrado"
+                            descricao="Os lançamentos são gerados a partir da folha e das guias."
+                          />
                         ) : (
                           lancamentos.map((l) => (
                             <TableRow key={l.id} className="hover:bg-accent/30 transition-colors">

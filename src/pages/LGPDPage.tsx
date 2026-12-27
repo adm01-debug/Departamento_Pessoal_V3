@@ -14,7 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
@@ -437,11 +437,7 @@ export default function LGPDPage() {
                         </TableCell>
                       </TableRow>
                     ) : totalCons === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
-                          Nenhum consentimento registrado
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty colSpan={6} titulo="Nenhum consentimento registrado" />
                     ) : (
                       consentimentos.map((c) => (
                         <TableRow key={c.id} className="hover:bg-accent/30 transition-colors">
@@ -529,11 +525,7 @@ export default function LGPDPage() {
                         </TableCell>
                       </TableRow>
                     ) : totalSol === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
-                          Nenhuma solicitação
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty colSpan={6} titulo="Nenhuma solicitação" />
                     ) : (
                       solicitacoes.map((s) => {
                         const prazoCritico =

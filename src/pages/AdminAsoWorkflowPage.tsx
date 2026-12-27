@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
@@ -288,11 +288,13 @@ export default function AdminAsoWorkflowPage() {
                   );
                 })}
                 {(asos ?? []).length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
-                      Nenhum ASO encontrado
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty
+                    colSpan={7}
+                    titulo="Nenhum ASO encontrado"
+                    descricao="Os ASOs chegam pela clínica após o exame."
+                    filtrado={filtroStatus !== 'todos'}
+                    onLimpar={() => setFiltroStatus('todos')}
+                  />
                 )}
               </TableBody>
             </Table>

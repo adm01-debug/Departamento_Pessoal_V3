@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { controleAcessoService } from '@/services/controleAcessoService';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
@@ -215,11 +215,7 @@ export default function ControleAcessoPage() {
               </TableHeader>
               <TableBody>
                 {registros.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                      Nenhum registro de acesso
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty colSpan={6} titulo="Nenhum registro de acesso" />
                 ) : (
                   registros.map((r) => (
                     <TableRow key={r.id}>

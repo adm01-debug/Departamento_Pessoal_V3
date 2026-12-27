@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { supabase } from '@/integrations/supabase/client';
@@ -595,11 +595,12 @@ export default function ComunicacaoInternaPage() {
                         </TableCell>
                       </TableRow>
                     ) : denuncias.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                          Nenhum relato registrado
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty
+                        colSpan={5}
+                        titulo="Nenhum relato registrado"
+                        filtrado={filtroTipo !== 'todos'}
+                        onLimpar={() => setFiltroTipo('todos')}
+                      />
                     ) : (
                       denuncias.map((d) => (
                         <TableRow key={d.id}>

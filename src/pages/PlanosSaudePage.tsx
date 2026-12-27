@@ -17,7 +17,7 @@ import { CPFInput } from '@/components/ui/cpf-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { beneficiariosPlanoService } from '@/services/tabelasComplementaresService';
@@ -584,13 +584,7 @@ export default function PlanosSaudePage() {
                       )}
                     </>
                   ))}
-                  {planos.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
-                        Nenhum plano
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {planos.length === 0 && <TableEmpty colSpan={6} titulo="Nenhum plano" />}
                 </TableBody>
               </Table>
             </CardContent>
@@ -692,13 +686,7 @@ export default function PlanosSaudePage() {
                       <TableCell>{formatCurrency(s.capital_segurado)}</TableCell>
                     </TableRow>
                   ))}
-                  {seguros.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={4} className="text-center text-muted-foreground">
-                        Nenhum seguro
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {seguros.length === 0 && <TableEmpty colSpan={4} titulo="Nenhum seguro" />}
                 </TableBody>
               </Table>
             </CardContent>

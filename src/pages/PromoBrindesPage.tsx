@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
@@ -303,12 +303,7 @@ export default function PromoBrindesPage() {
                     </TableRow>
                   ))}
                   {brindes.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
-                        <Gift className="h-12 w-12 mx-auto mb-3 opacity-20" />
-                        <p>Nenhum brinde encontrado.</p>
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty colSpan={5} titulo="Nenhum brinde encontrado" filtrado={Boolean(busca)} onLimpar={() => setSearchTerm('')} />
                   )}
                 </TableBody>
               </Table>
