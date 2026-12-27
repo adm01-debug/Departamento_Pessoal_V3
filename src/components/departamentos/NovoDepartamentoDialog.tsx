@@ -17,6 +17,7 @@ import { useDepartamentos } from '@/hooks/useDepartamentos';
 import { useCargos } from '@/hooks/useCargos';
 import { FormSelect } from '@/components/forms/FormSelect';
 import { UFS } from '@/constants/ufs';
+import { ExpedienteDoDepartamento, type Expediente } from './ExpedienteDoDepartamento';
 import { departamentoService } from '@/services/departamentoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { useSyncedState } from '@/hooks/useSyncedState';
@@ -41,6 +42,12 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
       cargo_chefe_id: d?.cargo_chefe_id ?? null,
       cidade: d?.cidade ?? '',
       uf: d?.uf ?? '',
+      expediente: {
+        dias: d?.expediente_dias ?? [],
+        entrada: d?.expediente_entrada?.slice(0, 5) ?? '',
+        saida: d?.expediente_saida?.slice(0, 5) ?? '',
+        intervalo: d?.expediente_intervalo_minutos?.toString() ?? '',
+      } as Expediente,
       ativo: d?.ativo !== false,
     }),
     open
@@ -56,7 +63,16 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
       toast.error('Informe a cidade e o estado, ou deixe os dois em branco.');
       return;
     }
-    const dados = { ...form, cidade: cidade || null, uf: form.uf || null };
+    const { expediente, ...resto } = form;
+    const dados = {
+      ...resto,
+      cidade: cidade || null,
+      uf: form.uf || null,
+      expediente_dias: expediente.dias.length > 0 ? expediente.dias : null,
+      expediente_entrada: expediente.entrada || null,
+      expediente_saida: expediente.saida || null,
+      expediente_intervalo_minutos: expediente.intervalo === '' ? null : Number(expediente.intervalo),
+    };
     setSaving(true);
     try {
       if (departamento?.id) {
@@ -90,7 +106,7 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[520px]">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[520px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-display">
             <Building2 className="h-5 w-5 text-primary" />
@@ -141,6 +157,11 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
               onChange={(v) => setForm((p) => ({ ...p, uf: v === 'nenhum' ? '' : v }))}
             />
           </div>
+
+          <ExpedienteDoDepartamento
+            value={form.expediente}
+            onChange={(expediente) => setForm((p) => ({ ...p, expediente }))}
+          />
 
           <div className="flex items-center justify-between rounded-xl border border-border p-3">
             <div>
