@@ -14,6 +14,9 @@ const { from, insert, update, eqUpdate } = vi.hoisted(() => {
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from } }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+// O campo de data do sistema é um calendário próprio, com teste dele.
+vi.mock('@/components/ui/input', () => ({ Input: (p: React.ComponentProps<'input'>) => <input {...p} /> }));
+
 import { DivisorHoraCard } from '../DivisorHoraCard';
 
 const abrir = (linhas: unknown[]) => {
