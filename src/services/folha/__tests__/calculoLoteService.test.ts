@@ -384,25 +384,55 @@ describe('calculoLoteService.processarLote', () => {
   });
 
   // Folha de competência sem tabela oficial: avisa e não grava nada, nem o cabeçalho.
-  it('01/2027 sem portaria: avisa e não consulta nem grava', async () => {
+  it('01/2027 sem portaria, na opção de recusar: avisa e não consulta nem grava', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
+    definirPoliticaParaTeste('recusar');
     await expect(calculoLoteService.processarLote('emp-1', '2027-01')).rejects.toThrow(
       'falta a tabela oficial de INSS e salário-família para 01/2027'
     );
     expect(mockFrom).not.toHaveBeenCalled();
+    definirPoliticaParaTeste();
   });
 
   it('modo provisório: cada item guarda quais tabelas faltavam; com tabela, não guarda nada', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
-    definirPoliticaParaTeste('provisoria');
-    try {
-      await calculoLoteService.processarLote('emp-1', '2027-01');
-      expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes.tabelas_provisorias).toEqual(['INSS', 'salário-família']);
-      await calculoLoteService.processarLote('emp-1', '2026-07');
-      expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes).not.toHaveProperty('tabelas_provisorias');
-    } finally {
-      definirPoliticaParaTeste();
-    }
+    await calculoLoteService.processarLote('emp-1', '2027-01');
+    expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes.tabelas_provisorias).toEqual(['INSS', 'salário-família']);
+    await calculoLoteService.processarLote('emp-1', '2026-07');
+    expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes).not.toHaveProperty('tabelas_provisorias');
+  });
+
+  // Decreto 13.173/2026 no meio de dezembro: 10 h antes do dia 16 e 10 h depois.
+  it('divisor que muda no dia 16: a hora de cada dia vale o divisor do dia', async () => {
+    const { folhaCalc } = await import('@/utils/folhaCalc');
+    const ponto = (data: string) => ({
+      colaborador_id: 'c1',
+      data,
+      horas_extras: null,
+      horas_extras_50: '10:00:00',
+      horas_extras_100: '00:00:00',
+      he_banco_horas: '00:00:00',
+      horas_noturnas: null,
+      horas_falta: null,
+    });
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        registros_ponto: { data: [ponto('2026-12-10'), ponto('2026-12-20')], error: null },
+        parametros_fiscais: { data: [{ vigencia_inicio: '2026-12-16', valor_fixo: 210 }], error: null },
+      })
+    );
+    await calculoLoteService.processarLote('emp-1', '2026-12');
+    const params = vi.mocked(folhaCalc.processar).mock.calls.at(-1)?.[1];
+    expect(params?.jornada).toBe(220);
+    expect(params?.horasExtras50).toBeCloseTo(10 + (10 * 220) / 210, 6);
+  });
+
+  it('falha ao ler o divisor para o cálculo em vez de usar 220 calado', async () => {
+    mockFrom.mockImplementation(
+      buildSupabaseChain({ parametros_fiscais: { data: null, error: new Error('divisor fora do ar') } })
+    );
+    await expect(calculoLoteService.processarLote('emp-1', '2026-12')).rejects.toThrow('divisor fora do ar');
+    expect(mockItemUpsert).not.toHaveBeenCalled();
   });
 
   it('returns progress with success count', async () => {

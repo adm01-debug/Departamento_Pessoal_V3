@@ -16,7 +16,9 @@ describe('exercício 2027', () => {
 
   it('IRRF de 2027 mantém a tabela em vigor; INSS segue recusado até a portaria', () => {
     expect(tabelaIRRF(2027)).toEqual(tabelaIRRF(2026));
-    expect(() => calcularINSS(5000, 2027)).toThrow(/falta a tabela oficial de INSS para 12\/2027/);
+    comPolitica('recusar', () =>
+      expect(() => calcularINSS(5000, 2027)).toThrow(/falta a tabela oficial de INSS para 12\/2027/)
+    );
   });
 
   const rescisao = (dataDesligamento: string) =>
@@ -30,8 +32,10 @@ describe('exercício 2027', () => {
       saldoFGTS: 0,
     });
 
-  it('rescisão de janeiro avisa e não calcula enquanto o INSS não sai', () => {
-    expect(() => rescisao('2027-01-05')).toThrow(/falta a tabela oficial de INSS para 01\/2027/);
+  it('na opção de recusar, a rescisão de janeiro avisa e não calcula enquanto o INSS não sai', () => {
+    comPolitica('recusar', () =>
+      expect(() => rescisao('2027-01-05')).toThrow(/falta a tabela oficial de INSS para 01\/2027/)
+    );
   });
 
   it('na opção provisória calcula, sai marcada, e o seguro usa o mínimo de 2027 como piso', () => {
