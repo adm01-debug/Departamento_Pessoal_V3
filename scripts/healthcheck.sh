@@ -154,23 +154,27 @@ check_sentry() {
 # W91b: POST /auth/v1/token?grant_type=password com a identidade E2E
 # não-admin. JSON vai via stdin (--data-binary @-) para a senha nunca
 # aparecer como argumento de processo (ps/logs). Só confirma que o Auth
-# aceita login de verdade — não é um teste E2E completo.
+# aceita login de verdade — não é um teste E2E completo. O token fica só em
+# TOKEN_COMUM (nunca impresso), para check_papel_comum.
+TOKEN_COMUM=""
 check_login() {
-  local email="$1" password="$2" url="$3" json code
+  local email="$1" password="$2" url="$3" json code resposta
   # Escape só o necessário para um JSON string válido (\ e "); e-mail/senha
   # de teste não devem conter newlines/control chars.
   local e_esc="${email//\\/\\\\}"; e_esc="${e_esc//\"/\\\"}"
   local p_esc="${password//\\/\\\\}"; p_esc="${p_esc//\"/\\\"}"
   json="{\"email\":\"${e_esc}\",\"password\":\"${p_esc}\"}"
-  code=$(printf '%s' "$json" | curl -sS -o /dev/null -w '%{http_code}' --max-time "$TIMEOUT" \
+  resposta=$(printf '%s' "$json" | curl -sS -w '\n%{http_code}' --max-time "$TIMEOUT" \
     -X POST \
     -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
     -H "Content-Type: application/json" \
     --data-binary @- \
     "$url" 2>/dev/null)
+  code="${resposta##*$'\n'}"
   [[ -z "$code" ]] && code="000"
   if [[ "$code" = "200" ]]; then
     echo "✅ login (E2E não-admin) → HTTP $code"
+    TOKEN_COMUM=$(printf '%s' "$resposta" | sed -nE 's/.*"access_token" *: *"([^"]+)".*/\1/p' | head -1)
     return 0
   fi
   if [[ "$REQUIRE_LOGIN" = "1" ]]; then
@@ -179,6 +183,40 @@ check_login() {
   else
     echo "⚠️  login (E2E não-admin) → HTTP $code (REQUIRE_LOGIN=0 — não bloqueante) — $url"
   fi
+  return 1
+}
+
+# Usuário comum, na empresa dele, contra funções que são só do RH ou estão
+# desligadas. O corpo da resposta é descartado: só o código HTTP aparece. O token
+# vai por stdin (-K -) para não virar argumento de processo.
+como_comum() {
+  printf 'header = "Authorization: Bearer %s"\n' "$TOKEN_COMUM" | curl -sS -K - --max-time "$TIMEOUT" \
+    -H "apikey: $SUPABASE_PUBLISHABLE_KEY" "$@" 2>/dev/null
+}
+
+check_papel_comum() {
+  local origem="${BRIDGE_CORS_ORIGINS%%,*}" empresa caso funcao espera corpo code
+  empresa=$(como_comum "$SUPABASE_URL/rest/v1/user_empresas?select=empresa_id&limit=1" \
+    | grep -oE '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}' | head -1)
+  if [[ -z "$TOKEN_COMUM" ]] || [[ -z "$empresa" ]]; then
+    echo "❌ papel (usuário comum) → sem sessão ou sem empresa: nada foi conferido"
+    FAILURES=$((FAILURES + 1))
+    return 0
+  fi
+  for caso in \
+    "relatorio 403 {\"tipo\":\"colaboradores\",\"empresaId\":\"$empresa\",\"limit\":1}" \
+    "limpeza 410 {}"; do
+    read -r funcao espera corpo <<< "$caso"
+    code=$(como_comum -o /dev/null -w '%{http_code}' -X POST -H "Origin: $origem" \
+      -H "Content-Type: application/json" -d "$corpo" "$SUPABASE_URL/functions/v1/$funcao")
+    [[ -z "$code" ]] && code="000"
+    if [[ "$code" = "$espera" ]]; then
+      echo "✅ papel (usuário comum) em $funcao → HTTP $code"
+    else
+      echo "❌ papel (usuário comum) em $funcao → HTTP $code (esperado $espera)"
+      FAILURES=$((FAILURES + 1))
+    fi
+  done
 }
 
 # W97: smoke de CORS da bridge com o Origin REAL do app. O method-gate (GET
@@ -295,7 +333,9 @@ if [[ -n "$SUPABASE_URL" ]]; then
 
   # W91b: login da identidade E2E não-admin (não bloqueante salvo REQUIRE_LOGIN=1)
   if [[ -n "$SUPABASE_PUBLISHABLE_KEY" ]] && [[ -n "$E2E_NON_ADMIN_EMAIL" ]] && [[ -n "$E2E_NON_ADMIN_PASSWORD" ]]; then
-    check_login "$E2E_NON_ADMIN_EMAIL" "$E2E_NON_ADMIN_PASSWORD" "$SUPABASE_URL/auth/v1/token?grant_type=password"
+    if check_login "$E2E_NON_ADMIN_EMAIL" "$E2E_NON_ADMIN_PASSWORD" "$SUPABASE_URL/auth/v1/token?grant_type=password"; then
+      check_papel_comum
+    fi
   else
     echo "⚠️  login (E2E não-admin): E2E_NON_ADMIN_EMAIL/PASSWORD não definidas — pulando"
   fi
