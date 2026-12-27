@@ -22,6 +22,7 @@ DECLARE c text; BEGIN
 END $$;
 
 SET LOCAL session_replication_role = replica;
+UPDATE colaboradores SET supervisor_id = pg_temp.u('c3') WHERE id IN (pg_temp.u('c4'), pg_temp.u('c9'));
 SELECT count(pg_temp.semeia(t, jsonb_build_object('id', pg_temp.u(i), 'empresa_id', pg_temp.u('a1')) || j)) FROM (VALUES
   ('medidas_disciplinares', 'd1', '{"tipo":"suspensao","descricao":"x","data_ocorrencia":"2026-12-01","status_workflow":"aplicada","colaborador_id":"00000000-0000-4000-8000-0000000000c9"}'::jsonb),
   ('medidas_disciplinares_anexos', 'd2', '{"medida_id":"00000000-0000-4000-8000-0000000000d1","nome_arquivo":"x","storage_path":"x"}'),
