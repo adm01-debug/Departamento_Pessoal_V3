@@ -88,6 +88,7 @@ export function EmpresaSelector({
         onClick={() => temMultiplasEmpresas && setMenuOpen(!menuOpen)}
         aria-expanded={menuOpen}
         aria-label={`Empresa: ${empresaNome}`}
+        title={empresaNome}
         className={cn(
           'flex items-center rounded-xl transition-all duration-200 bg-sidebar-accent/60 hover:bg-sidebar-accent border border-border',
           noHeader ? 'gap-2 px-2 py-1 max-w-[10rem]' : 'w-full gap-2.5 px-3 py-2.5',
@@ -102,7 +103,7 @@ export function EmpresaSelector({
         >
           <Building2 className={noHeader ? 'h-3.5 w-3.5 text-primary' : 'h-4 w-4 text-primary'} />
         </div>
-        <div className="flex-1 min-w-0 text-left">
+        <div className={cn('flex-1 min-w-0 text-left', noHeader && 'hidden sm:block md:hidden')}>
           <p className="text-xs font-body font-medium text-foreground truncate">{empresaNome}</p>
           {/* No header o chip é de uma linha só: o CNPJ é o que estourava a altura. */}
           {!noHeader && (

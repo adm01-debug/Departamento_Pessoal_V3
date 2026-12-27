@@ -28,8 +28,10 @@
 //   - `secret` do webhook nunca sai na resposta nem nos logs.
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { crypto } from 'https://deno.land/std@0.177.0/crypto/mod.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { sanitizarErro } from '../_shared/outboundDelivery.ts';
 import { cabecalhosDeEntrega, compatV1Ligado } from './assinatura-envio.ts';
@@ -47,14 +49,12 @@ interface WebhookConfigRow {
   secret: string | null;
 }
 
-interface Corpo {
-  empresa_id?: unknown;
-  evento?: unknown;
-  payload?: unknown;
-  event_id?: unknown;
-}
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const BodySchema = z.object({
+  empresa_id: uuidPg('empresa_id inválido'),
+  evento: z.string().trim().min(1, 'evento obrigatório'),
+  payload: z.unknown(),
+  event_id: uuidPg('event_id deve ser um UUID').nullish(),
+});
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -163,20 +163,19 @@ serve(async (req: Request): Promise<Response> => {
     return createErrorResponse('Payload muito grande', 413, 'PAYLOAD_TOO_LARGE');
   }
 
-  let corpo: Corpo;
+  let corpo: unknown;
   try {
-    corpo = JSON.parse(texto) as Corpo;
+    corpo = JSON.parse(texto);
   } catch {
     return createErrorResponse('JSON inválido', 400, 'INVALID_JSON');
   }
 
-  const empresaId = typeof corpo.empresa_id === 'string' ? corpo.empresa_id : '';
-  const evento = typeof corpo.evento === 'string' ? corpo.evento.trim() : '';
-  if (!UUID.test(empresaId)) return createErrorResponse('empresa_id inválido', 400, 'INVALID_EMPRESA_ID');
-  if (!evento) return createErrorResponse('evento obrigatório', 400, 'INVALID_EVENTO');
+  const entrada = BodySchema.safeParse(corpo);
+  if (!entrada.success) return createValidationErrorResponse(entrada.error, req);
+  const { empresa_id: empresaId, evento, payload } = entrada.data;
 
-  const eventId = typeof corpo.event_id === 'string' && UUID.test(corpo.event_id) ? corpo.event_id : crypto.randomUUID();
-  const envelope = { event_id: eventId, event: evento, data: corpo.payload ?? null, timestamp: new Date().toISOString() };
+  const eventId = entrada.data.event_id ?? crypto.randomUUID();
+  const envelope = { event_id: eventId, event: evento, data: payload ?? null, timestamp: new Date().toISOString() };
   const corpoEnvio = JSON.stringify(envelope);
 
   const supabase = createClient(
