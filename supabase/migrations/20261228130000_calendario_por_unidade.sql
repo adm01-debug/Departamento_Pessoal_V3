@@ -1,7 +1,8 @@
 -- Calendario por unidade: o feriado de Sao Paulo nao para Rio Verde, e o de Rio Verde nao para Sao Paulo.
 --   1. regra unica de onde o feriado vale, e o lugar de cada pessoa pelo departamento;
 --   2. dia util, prazo e inicio de ferias aceitam o lugar; sem lugar, contam todos os feriados, como antes;
---   3. datas que a lei define: 20/11 nacional, Corpus Christi municipal de Sao Paulo, os dois municipais de Rio Verde.
+--   3. alterar feriado volta a gravar (o aviso aos outros sistemas saia sem chave);
+--   4. datas que a lei define: 20/11 nacional, Corpus Christi municipal de Sao Paulo, os dois municipais de Rio Verde.
 -- Nada e apagado. Carnaval e Corpus Christi em Rio Verde sao escolha da empresa e nao mudam aqui.
 SET lock_timeout = '10s';
 
@@ -291,6 +292,133 @@ BEGIN
     GRANT EXECUTE ON FUNCTION public.eh_dia_valido_inicio_ferias(uuid, date, text, text) TO dp_mcp_role;
   END IF;
 END $acesso$;
+
+-- Quem esta sem cidade aparece na lista do RH e no aviso da semana.
+CREATE OR REPLACE VIEW public.vw_colaboradores_situacao_cadastro
+WITH (security_invoker = true) AS
+SELECT c.id AS colaborador_id,
+       c.empresa_id,
+       c.nome_completo,
+       c.status,
+       c.cadastro_incompleto,
+       array_remove(ARRAY[
+         CASE WHEN c.cpf IS NULL THEN 'cpf' END,
+         CASE WHEN c.nome_mae IS NULL THEN 'nome_mae' END,
+         CASE WHEN c.data_admissao IS NULL THEN 'data_admissao' END,
+         CASE WHEN c.tipo_contrato IS NULL THEN 'tipo_contrato' END,
+         CASE WHEN NOT c.salario_base > 0 AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'salario_base' END
+       ], NULL) AS falta_para_ativar,
+       array_remove(ARRAY[
+         -- sem ligacao com a lista de cargos: regra por cargo e outros sistemas nao reconhecem
+         CASE WHEN c.cargo = 'A definir' OR c.cargo_id IS NULL THEN 'cargo' END,
+         CASE WHEN c.departamento = 'A definir' THEN 'departamento' END,
+         CASE WHEN c.unidade IS NULL THEN 'unidade' END,
+         CASE WHEN c.jornada_id IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'jornada_id' END,
+         CASE WHEN c.pis_pasep IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'pis_pasep' END,
+         CASE WHEN c.data_nascimento IS NULL THEN 'data_nascimento' END,
+         CASE WHEN c.status = 'desligado' AND c.data_desligamento IS NULL THEN 'data_desligamento' END,
+         -- sem cidade, contam os feriados de todas as unidades: paga a mais
+         CASE WHEN COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante')
+                   AND NOT EXISTS (SELECT 1 FROM public.local_do_colaborador(c.id) l WHERE l.cidade IS NOT NULL) THEN 'cidade_do_departamento' END,
+         CASE WHEN c.empregador_id IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'empregador_id' END,
+         -- o cadastro diz um vinculo e o cargo pede outro
+         CASE WHEN c.tipo_contrato IS NOT NULL AND (SELECT k.tipo_contrato_padrao FROM public.cargos k WHERE k.id = c.cargo_id) <> c.tipo_contrato
+              THEN 'tipo_contrato_do_cargo' END
+       ], NULL) AS falta_completar,
+       (SELECT count(*) FROM public.colaboradores_conferencia f
+         WHERE f.colaborador_id = c.id AND f.situacao = 'pendente') AS conferencias_pendentes
+  FROM public.colaboradores c
+ WHERE NOT COALESCE(c.metadata, '{}'::jsonb) ? 'arquivado';
+
+CREATE OR REPLACE FUNCTION public.avisar_rh_cadastro_pendente()
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  r record;
+  v_linhas integer;
+  v_total integer := 0;
+BEGIN
+  FOR r IN
+    SELECT v.empresa_id, count(*) FILTER (WHERE 'empregador_id' = ANY (v.falta_completar)) AS sem_cnpj,
+           count(*) FILTER (WHERE 'tipo_contrato_do_cargo' = ANY (v.falta_completar)) AS vinculo,
+           count(*) FILTER (WHERE 'cidade_do_departamento' = ANY (v.falta_completar)) AS sem_cidade
+      FROM public.vw_colaboradores_situacao_cadastro v JOIN public.colaboradores c ON c.id = v.colaborador_id
+     WHERE public.colaborador_trabalha(c.status, c.metadata)
+     GROUP BY v.empresa_id
+    HAVING count(*) FILTER (WHERE v.falta_completar && ARRAY['empregador_id', 'tipo_contrato_do_cargo', 'cidade_do_departamento']) > 0
+  LOOP
+    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+    SELECT DISTINCT ur.user_id, r.empresa_id, 'aviso', 'Cadastros para completar',
+           concat_ws(' ', CASE WHEN r.sem_cnpj > 0 THEN r.sem_cnpj || ' pessoa(s) sem o CNPJ de registro definido.' END,
+                          CASE WHEN r.vinculo > 0 THEN r.vinculo || ' pessoa(s) com vínculo diferente do previsto para o cargo.' END,
+                          CASE WHEN r.sem_cidade > 0 THEN r.sem_cidade || ' pessoa(s) sem cidade no departamento: recebem os feriados de todas as unidades.' END),
+           'cadastro_pendente', r.empresa_id
+      FROM public.user_roles ur
+      JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = r.empresa_id
+     WHERE (ur.role = 'rh' OR (ur.role = 'admin' AND NOT EXISTS (
+              SELECT 1 FROM public.user_roles x JOIN public.user_empresas y ON y.user_id = x.user_id
+               WHERE x.role = 'rh' AND y.empresa_id = r.empresa_id)))
+       AND NOT EXISTS (SELECT 1 FROM public.notificacoes n WHERE n.user_id = ur.user_id AND n.entidade_tipo = 'cadastro_pendente'
+                          AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');
+    GET DIAGNOSTICS v_linhas = ROW_COUNT;
+    v_total := v_total + v_linhas;
+  END LOOP;
+  RETURN v_total;
+END
+$fn$;
+
+-- Alterar um feriado publicava o aviso sem a chave que o kit exige, e a alteracao inteira era recusada.
+CREATE OR REPLACE FUNCTION public.feriados_publicar_evento() RETURNS trigger
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+DECLARE
+  v_row   public.feriados;
+  v_tipo  text;
+  v_chave text := NULL;
+  v_dados jsonb;
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    v_row := OLD;
+    v_tipo := 'calendario.feriado.removido';
+    v_chave := 'dp:feriado:' || OLD.id || ':removido';
+  ELSE
+    v_row := NEW;
+    IF TG_OP = 'INSERT' THEN
+      v_tipo := 'calendario.feriado.criado';
+      v_chave := 'dp:feriado:' || NEW.id || ':criado';
+    ELSE
+      IF (NEW.data, NEW.descricao, NEW.tipo, NEW.uf, NEW.cidade, NEW.empresa_id)
+         IS NOT DISTINCT FROM (OLD.data, OLD.descricao, OLD.tipo, OLD.uf, OLD.cidade, OLD.empresa_id) THEN
+        RETURN NULL;                                   -- nada mudou
+      END IF;
+      v_tipo := 'calendario.feriado.alterado';
+      -- cada alteracao e um fato novo: voltar a um valor antigo tambem precisa sair
+      v_chave := 'dp:feriado:' || NEW.id || ':alterado:' || to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDHH24MISSUS');
+    END IF;
+  END IF;
+
+  v_dados := jsonb_build_object(
+    'feriado_id', v_row.id,
+    'empresa_id', v_row.empresa_id,
+    'data',       v_row.data,
+    'descricao',  v_row.descricao,
+    'tipo',       v_row.tipo,
+    'uf',         v_row.uf,
+    'cidade',     v_row.cidade,
+    'global',     v_row.empresa_id IS NULL,
+    -- AFTER: a versão já reflete a mudança (inclusive a remoção).
+    'versao',     public.calendario_versao_lista(v_row.empresa_id));
+  IF TG_OP = 'UPDATE' THEN
+    v_dados := v_dados || jsonb_build_object('data_anterior', OLD.data, 'empresa_id_anterior', OLD.empresa_id);
+  END IF;
+
+  PERFORM public.eventos_publicar(
+    v_tipo, 'dp', v_dados,
+    jsonb_strip_nulls(jsonb_build_object('dp_empresa_id', v_row.empresa_id::text)),
+    v_chave);
+  RETURN NULL;
+END;
+$$;
 
 -- 3. DATAS QUE A LEI DEFINE ---------------------------------------------------------
 -- Lei 14.759/2023
