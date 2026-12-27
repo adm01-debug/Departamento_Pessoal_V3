@@ -96,14 +96,21 @@ interface Crumb {
   isLast: boolean;
 }
 
-function montarTrilha(segments: string[]): Crumb[] {
+// exportado só para teste (mesmo motivo de menuGroups em AppSidebar)
+// eslint-disable-next-line react-refresh/only-export-components
+export function montarTrilha(segments: string[]): Crumb[] {
   const caminho = '/' + segments.join('/');
 
   // /admin/<área>/<tela>: os níveis antes do último viram um único item com o grupo do menu.
   if (segments[0] === 'admin' && segments.length >= 2) {
     const doMenu = menuMapa.get(caminho);
     if (doMenu) {
-      const grupo = menuMapa.get('/admin/' + segments[1])?.grupo ?? 'Administração';
+      // /admin/sst/aso -> item do menu /admin/sst/dashboard pertence ao grupo "SST / Saúde Ocupacional";
+      // /admin/telemetria -> grupo "Administração". Prefere o prefixo mais específico.
+      const grupo =
+        [...menuMapa.entries()]
+          .filter(([p]) => p.startsWith(`/${segments[0]}/${segments[1]}/`))
+          .map(([, v]) => v.grupo)[0] ?? 'Administração';
       return [
         { path: '/' + segments[0], label: grupo, link: false, isLast: false },
         { path: caminho, label: doMenu.rotulo, link: false, isLast: true },
@@ -111,10 +118,22 @@ function montarTrilha(segments: string[]): Crumb[] {
     }
   }
 
+  const prefixoReal = [...menuMapa.keys()]
+    .filter((p) => caminho.startsWith(`${p}/`))
+    .sort((a, b) => b.length - a.length)[0];
   const crumbs: Crumb[] = [];
+  // grupo do menu que contém este caminho: /admin/sst/aso -> "SST / Saúde Ocupacional"
+  // (itens de raiz como /sst e /relatorios não definem grupo; quem define é /sst/x, /admin/x)
+  const prefixoGrupo = [...menuMapa.entries()]
+    .filter(([p]) => caminho.startsWith(`${p}/`) && p !== prefixoReal)
+    .sort((a, b) => b[0].length - a[0].length)[0];
+  if (prefixoGrupo && segments[0] === 'admin') {
+    crumbs.push({ path: prefixoGrupo[1].grupo, label: prefixoGrupo[1].grupo, link: false, isLast: false });
+  }
   segments.forEach((seg, i) => {
     const path = '/' + segments.slice(0, i + 1).join('/');
     const isLast = i === segments.length - 1;
+    if (prefixoGrupo && segments[0] === 'admin' && i === 0) return; // já representado pelo grupo
     const doMenu = menuMapa.get(path);
 
     if (doMenu) {
