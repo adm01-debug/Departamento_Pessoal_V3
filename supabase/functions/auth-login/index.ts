@@ -8,8 +8,8 @@
 //  1. IP-level rate limit (30 req / 5 min) via _shared/rateLimit — anonymous
 //  2. Account lockout check (5 failures / 15 min) via SECURITY DEFINER RPC
 //  3. Forward email+password to Supabase Auth REST API
-//  4. Record attempt outcome in public.login_attempts
-//  5. Return token on success / 429 or 401 on failure
+//  4. Record attempt outcome in public.login_attempts (only credential refusals count as failures)
+//  5. Return token on success / 429 or 401 on failure / 503 when Auth itself fails
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
@@ -20,6 +20,7 @@ import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/
 import { getClientIp } from '../_shared/clientIp.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { parseLockoutState } from './lockoutContract.ts';
+import { ehRecusaDeCredencial } from './falhaDoAuth.ts';
 
 const BodySchema = z.object({
   email: z.string().email().max(254).toLowerCase(),
@@ -164,6 +165,22 @@ serve(async (req: Request): Promise<Response> => {
       password,
     });
     const success = !authErr && !!authData?.session?.access_token;
+
+    // Falha do serviço de login: 503, sem gravar tentativa.
+    if (!success && !ehRecusaDeCredencial(authErr)) {
+      console.error('[auth-login] serviço de login falhou:', authErr?.status, authErr?.code, authErr?.name);
+      await captureException(new Error(`serviço de login falhou: ${authErr?.status ?? 'sem status'} ${authErr?.code ?? ''}`), {
+        function: 'auth-login',
+      });
+      return createErrorResponse(
+        'Login temporariamente indisponível. Tente novamente em instantes.',
+        503,
+        'LOGIN_SERVICE_UNAVAILABLE',
+        undefined,
+        req,
+      );
+    }
+
     // Nunca repassar authErr.message ao cliente — mensagens distintas
     // revelam se o e-mail existe (enumeração de usuários).
     const errorMessage = 'Credenciais inválidas';
