@@ -147,7 +147,8 @@ export function ImportarAFDTDialog() {
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>
-            O AFD é o arquivo que o relógio emite. Aceita o formato atual (Portaria MTP 671) e o antigo (1510), até 3 MB.
+            O AFD é o arquivo que o relógio emite. Aceita o formato atual (Portaria MTP 671) e o antigo (1510), até 3
+            MB.
           </DialogDescription>
         </DialogHeader>
 
