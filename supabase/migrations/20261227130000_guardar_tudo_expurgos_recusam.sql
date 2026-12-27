@@ -4,6 +4,8 @@
 --      simulação (p_dry_run = true), que só conta, continua funcionando.
 --   2. Desligar uma pessoa deixa de agendar a anonimização dela. A fila não muda.
 --   3. Encerrar empresa arquiva os vínculos de acesso antes de revogá-los.
+--      A auditoria não aceitava a ação EMPRESA_ENCERRADA e o encerramento falhava sempre:
+--      passa a STATUS_CHANGE, com o evento no detalhe.
 --
 -- Nenhuma linha é apagada por esta migration. Pode rodar mais de uma vez.
 -- Para voltar (só com ordem do dono): recriar as funções das migrations de origem e o gatilho
@@ -341,9 +343,10 @@ BEGIN
   VALUES (
     'empresas',
     p_empresa_id,
-    'EMPRESA_ENCERRADA',
+    'STATUS_CHANGE',
     _uid,
     jsonb_build_object(
+      'evento', 'EMPRESA_ENCERRADA',
       'razao_social', _razao,
       'motivo', NULLIF(btrim(COALESCE(p_motivo, '')), ''),
       'vinculos_revogados', _revogados,
