@@ -712,6 +712,7 @@ jobs:
           20261227140000_comissao_cargo_na_data.sql \
           20261227150000_avisos_exame_backup_ip_e_cargos.sql \
           20261227160000_gravacoes_que_falhavam.sql \
+          20261227170000_editar_feriado_volta_a_gravar.sql \
           20261228100000_estrutura_por_cargo.sql \
           20261228110000_relogio_com_lancamento_no_dia.sql \
           20261228120000_funcoes_que_falhavam_ao_ler.sql \
