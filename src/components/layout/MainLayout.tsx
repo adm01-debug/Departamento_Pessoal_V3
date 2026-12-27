@@ -43,11 +43,17 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, []);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const { pathname } = useLocation();
-
-  // E127: trocar de tela fecha a gaveta do menu no celular
-  useEffect(() => {
-    setMobileSidebarOpen(false);
-  }, [pathname]);
+  // E127: trocar de tela fecha a gaveta do menu no celular. Guardar a tela em que
+  // a gaveta foi aberta evita fechar por efeito (o render já nasce fechado).
+  const [telaDaGaveta, setTelaDaGaveta] = useState(pathname);
+  const gavetaAberta = mobileSidebarOpen && telaDaGaveta === pathname;
+  const alternarGaveta = useCallback(
+    (aberta: boolean) => {
+      setMobileSidebarOpen(aberta);
+      if (aberta) setTelaDaGaveta(pathname);
+    },
+    [pathname]
+  );
 
   // E127: celular deitado (>= 768px) esconde o menu; fechar para não sobrar fundo escuro
   useEffect(() => {
@@ -91,7 +97,7 @@ export function MainLayout({ children }: MainLayoutProps) {
         />
       </div>
 
-      <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
+      <Sheet open={gavetaAberta} onOpenChange={alternarGaveta}>
         <SheetContent
           side="left"
           ocultarFechar
@@ -101,7 +107,7 @@ export function MainLayout({ children }: MainLayoutProps) {
           <SheetTitle className="sr-only">Menu principal</SheetTitle>
           <MemoizedSidebar
             onSearchOpen={() => {
-              setMobileSidebarOpen(false);
+              alternarGaveta(false);
               setCommandPaletteOpen(true);
             }}
           />
@@ -109,7 +115,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       </Sheet>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <MemoizedHeader onMenuClick={() => setMobileSidebarOpen(true)} user={headerUser} />
+        <MemoizedHeader onMenuClick={() => alternarGaveta(true)} user={headerUser} />
         <main role="main" className="flex-1 overflow-auto p-page pb-20 lg:pb-page">
           <a
             href="#main-content"
