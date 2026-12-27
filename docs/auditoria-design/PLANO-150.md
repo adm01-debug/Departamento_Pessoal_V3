@@ -579,7 +579,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '"grid gap-6"' src/pages/PromoBrindesPage.tsx src/pages/VinculosPromoPage.tsx` retorna 0 linhas (hoje 2). Em 375, nas duas rotas, o conteúdo principal (elemento main) não rola na horizontal, só a tabela rola dentro do card, e busca e botão terminam dentro da margem da página. O ícone do item mede 40 x 40 px. O cabeçalho global tem causa própria (E001) e não entra na medida. Em 1366 as duas telas ficam iguais a hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E031 — Pôr as 3 ações da clínica em uma linha e a lupa dentro da busca
 
