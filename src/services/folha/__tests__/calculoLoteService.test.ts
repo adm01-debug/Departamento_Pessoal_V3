@@ -421,7 +421,10 @@ describe('calculoLoteService.processarLote', () => {
         parametros_fiscais: { data: [{ vigencia_inicio: '2026-12-16', valor_fixo: 210 }], error: null },
       })
     );
+    const { pontoIntegracaoUtils } = await import('@/utils/folha/pontoIntegracaoUtils');
+    vi.mocked(pontoIntegracaoUtils.intervalToDecimal).mockImplementation((v) => (v ? parseInt(String(v), 10) : 0));
     await calculoLoteService.processarLote('emp-1', '2026-12');
+    vi.mocked(pontoIntegracaoUtils.intervalToDecimal).mockReturnValue(0);
     const params = vi.mocked(folhaCalc.processar).mock.calls.at(-1)?.[1];
     expect(params?.jornada).toBe(220);
     expect(params?.horasExtras50).toBeCloseTo(10 + (10 * 220) / 210, 6);
