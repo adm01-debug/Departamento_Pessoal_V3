@@ -18,27 +18,32 @@ export interface LinhaDoRelogio {
   erro: string | null;
 }
 
+/** O motor "arruma" 31/02 para março: a data só vale se voltar igual. Uma inválida derrubaria o lote inteiro no banco. */
+function dataExiste(iso: string): boolean {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso;
+}
+
 function parseData(ddmmaaaa: string): string | null {
   if (!/^\d{8}$/.test(ddmmaaaa)) return null;
   const d = ddmmaaaa.slice(0, 2);
   const m = ddmmaaaa.slice(2, 4);
   const y = ddmmaaaa.slice(4, 8);
-  return `${y}-${m}-${d}`;
+  return dataExiste(`${y}-${m}-${d}`) ? `${y}-${m}-${d}` : null;
 }
 
 function parseHora(hhmm: string): string | null {
-  if (!/^\d{4}$/.test(hhmm)) return null;
+  if (!/^([01]\d|2[0-3])[0-5]\d$/.test(hhmm)) return null;
   return `${hhmm.slice(0, 2)}:${hhmm.slice(2, 4)}:00`;
 }
 
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
-const DATA_HORA = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})([+-]\d{2})(\d{2})$/;
+const DATA_HORA = /^(\d{4}-\d{2}-\d{2})(T([01]\d|2[0-3]):[0-5]\d:[0-5]\d)([+-](0\d|1[0-4]))([0-5]\d)$/;
 
 /** Instante de `AAAA-MM-ddThh:mm:00-0300`, ou null se a data não existe. */
 function instante(texto: string): string | null {
   const m = DATA_HORA.exec(texto);
-  const iso = m && `${m[1]}${m[2]}:${m[3]}`;
-  return iso && !Number.isNaN(Date.parse(iso)) ? iso : null;
+  return m && dataExiste(m[1]) ? `${m[1]}${m[2]}${m[4]}:${m[6]}` : null;
 }
 
 /** CPF em campo de 12 posições: 11 dígitos, com zero à esquerda ou espaço sobrando. */
@@ -58,12 +63,16 @@ export function lerArquivoDoRelogio(texto: string): {
   let cnpj: string | null = null;
   let dtIni: string | null = null;
   let dtFim: string | null = null;
+  let rodape = false;
 
   texto.split(/\r?\n/).forEach((bruta, idx) => {
     const linha = bruta.trim();
-    if (!linha || linha.startsWith('999999999')) return; // rodapé
+    if (!linha || rodape) return; // depois do rodapé vem só a assinatura digital
+    if (/^9{9}\d+$/.test(linha)) {
+      rodape = true;
+      return;
+    }
     const nsr = /^\d{9}/.test(linha) ? parseInt(linha.slice(0, 9), 10) : null;
-    if (nsr === null && rows.length > 0 && !/^\d/.test(linha)) return; // assinatura digital, depois do rodapé
     const tipo = linha.slice(9, 10);
     const base = { nsr, tipo_registro: tipo, linha_numero: idx + 1, conteudo_original: linha };
 

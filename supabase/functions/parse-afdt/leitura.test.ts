@@ -21,7 +21,7 @@ Deno.test('AFD atual (Portaria 671, leiaute 004): CPF e hora com fuso', () => {
     `${n(4, 9)}3${dh}11122233344 ABCD`,
     `${n(5, 9)}7${dh}011122233344${dh}010${'f'.repeat(64)}`,
     `${n(6, 9)}6${dh}02`,
-    `${n(7, 9)}32027-02-31T99:00:00-0300011122233344ABCD`,
+    `${n(7, 9)}32027-02-31T08:00:00-0300011122233344ABCD`,
     `${n(8, 9)}3${dh}000000000000`.slice(0, 40),
     `999999999${n(1, 9)}${n(4, 9)}${n(0, 9)}${n(1, 9)}${n(1, 9)}${n(1, 9)}9`,
     'ASSINATURA_DIGITAL_EM_ARQUIVO_P7S'.padEnd(100, ' '),
@@ -40,11 +40,11 @@ Deno.test('AFD atual (Portaria 671, leiaute 004): CPF e hora com fuso', () => {
 
 Deno.test('AFD antigo (Portaria 1510): PIS e hora de parede, com horário de verão', () => {
   const texto = [
-    `0000000001112345678000195${a('', 12)}${a('Empresa Fictícia Ltda', 150)}00012345678901234010120193101201901022019080 0`.replace(' ', ''),
+    `0000000001112345678000195${a('', 12)}${a('Empresa Fictícia Ltda', 150)}000123456789012340101201931012019010220190800`,
     `${n(1, 9)}3150120190800012345678901`,
     `${n(2, 9)}3100620190800012345678901`,
     `${n(3, 9)}4100620190800100620190801`,
-    `${n(4, 9)}3999920190800012345678901`,
+    `${n(4, 9)}3310220190800012345678901`,
     `999999999${n(0, 9)}${n(3, 9)}${n(1, 9)}${n(0, 9)}9`,
   ].join('\n');
   assertEquals(resumo(texto), {
@@ -57,5 +57,8 @@ Deno.test('AFD antigo (Portaria 1510): PIS e hora de parede, com horário de ver
 });
 
 Deno.test('arquivo que não é do relógio vira erro, não silêncio', () => {
-  assertEquals(resumo('nome;data;hora\nFulano;04/01/2027;08:00').rows, [[null, 'a', null, null, 'Linha fora do leiaute']]);
+  assertEquals(resumo('nome;data;hora\nFulano;04/01/2027;08:00').rows, [
+    [null, ';', null, null, 'Linha fora do leiaute'],
+    [null, '/', null, null, 'Linha fora do leiaute'],
+  ]);
 });

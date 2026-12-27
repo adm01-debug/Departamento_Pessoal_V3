@@ -96,3 +96,19 @@ SELECT pg_temp.confere('destino: gestor nao le', r = '0', r) FROM (SELECT pg_tem
 SELECT pg_temp.confere('trilha: substitutos e destino ficam registrados', count(DISTINCT tabela) = 2, string_agg(DISTINCT tabela, ',')) FROM public.audit_log WHERE tabela IN ('cargos_substitutos', 'comissao_destinos');
 SELECT pg_temp.confere('destino: a carga grava o que o dono decidiu, e repetir nao mexe', a::jsonb @> '{"destinos_novos_ou_mudados": 1}' AND b::jsonb @> '{"destinos_novos_ou_mudados": 0}', a || b) FROM (
   SELECT pg_temp.tenta('2', c) a, pg_temp.tenta('2', c) b FROM (SELECT 'SELECT public.estrutura_carregar(''00000000-0000-4000-8000-0000000000a1'', (SELECT j FROM lista) || ''{"comissao_destinos": {"representante": "conta_a_pagar", "clt": "folha"}}'', true)' c) x) t;
+
+-- trocar os substitutos pela tela, de uma vez
+CREATE TEMP TABLE alvo AS SELECT (SELECT id FROM public.cargos WHERE nome = 'Direcao Teste' AND ativo) d, (SELECT id FROM public.cargos WHERE nome = 'Analista Teste' AND ativo) a, (SELECT id FROM public.cargos WHERE nome = 'Tecnologia Teste' AND ativo) t;
+CREATE FUNCTION pg_temp.troca(n text, ids uuid[], juntos boolean) RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.tenta(n, format('SELECT public.definir_substitutos_do_cargo(%L, %L, %L)::text', (SELECT d FROM alvo), ids, juntos)) $$;
+CREATE FUNCTION pg_temp.lista_de() RETURNS text LANGUAGE sql AS $$ SELECT concat_ws(' ', k.substituicao, (SELECT string_agg(z.nome, '>' ORDER BY s.ordem) FROM public.cargos_substitutos s JOIN public.cargos z ON z.id = s.substituto_id WHERE s.cargo_id = k.id)) FROM public.cargos k WHERE k.id = (SELECT d FROM alvo) $$;
+SELECT pg_temp.confere('substitutos: usuario ' || n || ' nao troca', r ~ 'Só o RH', r) FROM (SELECT n, pg_temp.troca(n, ARRAY[a], false) r FROM alvo, unnest(ARRAY['3','4','5']) n) x;
+SELECT pg_temp.confere('substitutos: juntos pede dois', r ~ 'pelo menos dois', r) FROM (SELECT pg_temp.troca('2', ARRAY[a], true) r FROM alvo) x;
+SELECT pg_temp.confere('substitutos: repetido e recusado', r ~ 'duas vezes', r) FROM (SELECT pg_temp.troca('2', ARRAY[a, a], false) r FROM alvo) x;
+SELECT pg_temp.confere('substitutos: RH troca a ordem', r !~ 'erro', r) FROM (SELECT pg_temp.troca('2', ARRAY[t, a], false) r FROM alvo) x;
+SELECT pg_temp.confere('substitutos: ficou a lista nova', pg_temp.lista_de() = 'um Tecnologia Teste>Analista Teste', pg_temp.lista_de());
+SELECT pg_temp.confere('substitutos: o proprio cargo e recusado', r ~ 'erro', r) FROM (SELECT pg_temp.troca('2', ARRAY[a, d], true) r FROM alvo) x;
+SELECT pg_temp.confere('substitutos: recusa nao deixa pela metade', pg_temp.lista_de() = 'um Tecnologia Teste>Analista Teste', pg_temp.lista_de());
+SELECT pg_temp.confere('substitutos: dois juntos', pg_temp.troca('2', ARRAY[a, t], true) !~ 'erro') FROM alvo;
+SELECT pg_temp.confere('substitutos: valem so juntos', pg_temp.lista_de() = 'juntos Analista Teste>Tecnologia Teste', pg_temp.lista_de());
+SELECT pg_temp.confere('substitutos: lista vazia tira todos', pg_temp.troca('2', '{}', false) !~ 'erro');
+SELECT pg_temp.confere('substitutos: ninguem', pg_temp.lista_de() = 'um', pg_temp.lista_de());

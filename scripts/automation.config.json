@@ -200,6 +200,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-audit-funcoes-gravacao",
+      "kind": "legacy",
+      "files": ["scripts/audit-funcoes-gravacao.mjs", "scripts/tests/audit-funcoes-gravacao.test.mjs"],
+      "manual": ["node", "scripts/audit-funcoes-gravacao.mjs"],
+      "triggers": ["manual"],
+      "reason": "Roda no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-gravacoes-de-funcoes",
+      "kind": "legacy",
+      "files": ["scripts/tests/migrations-p0-zz-gravacoes-de-funcoes.sh"],
+      "manual": ["bash", "scripts/tests/migrations-p0-zz-gravacoes-de-funcoes.sh"],
+      "triggers": ["manual"],
+      "reason": "Teste em PostgreSQL descartavel; roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-64605f8ca6ecfadd",
       "kind": "legacy",
       "files": ["scripts/audit-migration-style.mjs"],

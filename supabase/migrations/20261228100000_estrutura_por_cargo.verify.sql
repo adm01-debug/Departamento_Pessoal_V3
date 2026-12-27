@@ -26,3 +26,6 @@ SELECT CASE WHEN has_function_privilege('anon', 'public.estrutura_carregar(uuid,
 SELECT CASE WHEN pg_get_viewdef('public.vw_colaboradores_situacao_cadastro'::regclass) LIKE '%tipo_contrato_do_cargo%'
               AND 'security_invoker=true' = ANY (reloptions) THEN 'ok' ELSE 'FALHOU: pendencia de vinculo ausente' END
   FROM pg_class WHERE oid = 'public.vw_colaboradores_situacao_cadastro'::regclass;
+
+SELECT CASE WHEN has_function_privilege('anon', 'public.definir_substitutos_do_cargo(uuid,uuid[],boolean)', 'EXECUTE') THEN 'FALHOU: anon define substituto'
+            WHEN (SELECT prosecdef FROM pg_proc WHERE oid = 'public.definir_substitutos_do_cargo(uuid,uuid[],boolean)'::regprocedure) THEN 'FALHOU: definir substituto fora das politicas' ELSE 'ok' END;

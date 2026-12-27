@@ -7,6 +7,10 @@ export const departamentoSchema = z.object({
   responsavel_id: uuidPg().optional(),
   gestor_id: uuidPg().optional(),
   departamento_pai_id: uuidPg().optional(),
+  /** Quem ocupa este cargo é o responsável: o banco preenche `responsavel_id`. */
+  cargo_chefe_id: uuidPg().nullable().optional(),
+  uf: z.string().length(2, 'Use a sigla do estado').nullable().optional(),
+  cidade: z.string().nullable().optional(),
   codigo_centro_custo: z.string().optional(),
   empresa_id: uuidPg().optional(),
   ativo: z.boolean().default(true),
