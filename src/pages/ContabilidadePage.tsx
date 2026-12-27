@@ -18,6 +18,7 @@ import { competenciaTexto, formatDate } from '@/utils/format';
 import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function ContabilidadePage() {
   const { empresaAtual } = useEmpresas();
   /** Espelha `contabil_lancamentos` (campos opcionais = nem sempre projetados) */
