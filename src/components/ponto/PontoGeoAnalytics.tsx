@@ -187,7 +187,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-display font-bold">{Math.round(geoStats.percentDentro)}%</span>
+                <span className="text-data">{Math.round(geoStats.percentDentro)}%</span>
                 <span className="text-[10px] text-muted-foreground font-bold">EM CONFORMIDADE</span>
               </div>
             </div>
@@ -195,11 +195,11 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
             <div className="grid grid-cols-2 gap-4 w-full mt-6">
               <div className="p-3 rounded-xl bg-success/5 border border-success/10 text-center">
                 <p className="text-[10px] text-muted-foreground mb-1">DENTRO</p>
-                <p className="text-xl font-bold text-success">{geoStats.dentro}</p>
+                <p className="text-data text-success">{geoStats.dentro}</p>
               </div>
               <div className="p-3 rounded-xl bg-destructive/5 border border-destructive/10 text-center">
                 <p className="text-[10px] text-muted-foreground mb-1">FORA</p>
-                <p className="text-xl font-bold text-destructive">{geoStats.fora}</p>
+                <p className="text-data text-destructive">{geoStats.fora}</p>
               </div>
             </div>
           </CardContent>
@@ -212,7 +212,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
             </div>
             <div>
               <p className="text-[10px] uppercase text-muted-foreground font-bold">Distância Média</p>
-              <h3 className="text-xl font-display font-bold text-primary">{Math.round(geoStats.avgDist)} metros</h3>
+              <h3 className="text-data text-primary">{Math.round(geoStats.avgDist)} metros</h3>
               <p className="text-[10px] text-muted-foreground">do perímetro autorizado</p>
             </div>
           </CardContent>

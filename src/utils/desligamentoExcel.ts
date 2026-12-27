@@ -1,6 +1,6 @@
 import { toast } from 'sonner';
 import { buildTabularWorkbook, downloadWorkbook } from './importacao/excelDownload';
-import { todayLocalISO } from '@/utils/dateLocal';
+import { todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import type { DesligamentoComColaborador } from '@/services/desligamentoService';
 
 const TIPO_LABELS: Record<string, string> = {
@@ -39,13 +39,13 @@ const HEADERS = [
 function rowFor(d: DesligamentoComColaborador): unknown[] {
   return [
     d.colaborador?.nome_completo || '—',
-    d.data_desligamento ? new Date(d.data_desligamento).toLocaleDateString('pt-BR') : '—',
+    d.data_desligamento ? dataLocal(d.data_desligamento).toLocaleDateString('pt-BR') : '—',
     TIPO_LABELS[d.tipo] || d.tipo || '—',
     STATUS_LABELS[d.status] || d.status || '—',
     d.motivo || '—',
     d.salario_base || 0,
     d.valor_liquido || 0,
-    d.data_aviso_previo ? new Date(d.data_aviso_previo).toLocaleDateString('pt-BR') : '—',
+    d.data_aviso_previo ? dataLocal(d.data_aviso_previo).toLocaleDateString('pt-BR') : '—',
     d.saldo_salario || 0,
     d.decimo_terceiro || 0,
     d.ferias_proporcionais || 0,

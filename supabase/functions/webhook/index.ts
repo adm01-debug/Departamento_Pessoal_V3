@@ -5,6 +5,7 @@ import { webhookSchema } from '../_shared/schemas/common.ts';
 import { withMonitoring } from '../_shared/monitor.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { avaliarVersao } from './versionamento.ts';
 
 async function verifySignature(payload: string, signature: string | null, secret: string | undefined): Promise<boolean> {
   if (!signature || !secret) return false;
@@ -162,6 +163,11 @@ export async function handler(req: Request): Promise<Response> {
 
     const webhookData = data!;
 
+    const versao = avaliarVersao(webhookData.version, Deno.env.get('WEBHOOK_V1_SUNSET'));
+    if (versao.encerrada) {
+      return createErrorResponse('Versão v1 do webhook encerrada; envie version "v2"', 410, 'VERSION_SUNSET');
+    }
+
     // Idempotência: se event_id já foi processado, retornamos 200 com replay=true
     // sem re-executar side-effects (garante at-least-once → exactly-once semântica).
     const { data: existing } = await supabase
@@ -173,7 +179,7 @@ export async function handler(req: Request): Promise<Response> {
     if (existing) {
       return new Response(
         JSON.stringify({ success: true, replay: true, event_id: webhookData.event_id }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, status: 200 }
+        { headers: { ...corsHeaders, ...versao.headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, status: 200 }
       );
     }
 
@@ -199,7 +205,7 @@ export async function handler(req: Request): Promise<Response> {
     if (insertErr && (insertErr.code === '23505' || /duplicate|unique/i.test(insertErr.message))) {
       return new Response(
         JSON.stringify({ success: true, replay: true, event_id: webhookData.event_id }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, status: 200 }
+        { headers: { ...corsHeaders, ...versao.headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, status: 200 }
       );
     }
     if (insertErr) {
@@ -240,7 +246,7 @@ export async function handler(req: Request): Promise<Response> {
         aviso: result.aviso,
       }),
       {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        headers: { ...corsHeaders, ...versao.headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
         status: result.processed ? 200 : 202,
       }
     );
