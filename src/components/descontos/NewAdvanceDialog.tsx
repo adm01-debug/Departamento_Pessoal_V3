@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -11,11 +11,22 @@ import type { ColaboradorResumoBasico, NovoAdiantamentoInput } from '@/types/des
 export function NewAdvanceDialog({
   colaboradores,
   onSave,
+  abertoExterno,
+  onAbrirExternoConsumido,
 }: {
   colaboradores: ColaboradorResumoBasico[];
   onSave: (v: NovoAdiantamentoInput) => void;
+  /** Abertura pedida por fora (E121: botão do estado vazio da tabela). */
+  abertoExterno?: boolean;
+  onAbrirExternoConsumido?: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (abertoExterno) {
+      setOpen(true);
+      onAbrirExternoConsumido?.();
+    }
+  }, [abertoExterno, onAbrirExternoConsumido]);
   const [form, setForm] = useState({
     colaborador_id: '',
     valor_solicitado: '',

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -38,13 +38,24 @@ export function NewLoanDialog({
   colaboradores,
   emprestimos = [],
   onSave,
+  abertoExterno,
+  onAbrirExternoConsumido,
 }: {
   colaboradores: ColaboradorResumoBasico[];
   /** Empréstimos já carregados da empresa: as parcelas ativas consomem a mesma margem. */
   emprestimos?: Array<Omit<ParcelaAtivaEmprestimo, 'id'> & { id?: string }>;
   onSave: (v: NovoEmprestimoInput) => void;
+  /** Abertura pedida por fora (E121: botão do estado vazio da tabela). */
+  abertoExterno?: boolean;
+  onAbrirExternoConsumido?: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (abertoExterno) {
+      setOpen(true);
+      onAbrirExternoConsumido?.();
+    }
+  }, [abertoExterno, onAbrirExternoConsumido]);
   const [form, setForm] = useState({
     colaborador_id: '',
     instituicao_financeira: '',

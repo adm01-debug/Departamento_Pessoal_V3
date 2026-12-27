@@ -72,7 +72,7 @@ const MOCK_EMPRESTIMOS = [
 describe('EmprestimosTable', () => {
   it('shows empty state when no emprestimos', () => {
     render(<EmprestimosTable emprestimos={[]} fmt={fmt} />);
-    expect(screen.getByText('Nenhum empréstimo registrado.')).toBeInTheDocument();
+    expect(screen.getByText('Nenhum empréstimo registrado')).toBeInTheDocument();
   });
 
   it('renders Colaborador header', () => {

@@ -1,6 +1,6 @@
 import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -35,6 +35,15 @@ export default function DescontosPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [activeTab, setActiveTab] = useState('emprestimos');
+  const [abaNovo, setAbaNovo] = useState<'emprestimo' | 'adiantamento' | null>(null);
+
+  const abrirNovo = useCallback(
+    (aba: 'emprestimo' | 'adiantamento') => {
+      setActiveTab(aba === 'emprestimo' ? 'emprestimos' : 'adiantamentos');
+      setAbaNovo(aba);
+    },
+    [setActiveTab],
+  );
   const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<EmprestimoItem | null>(null);
 
   const { data: colaboradores = [] } = useQuery({
@@ -207,9 +216,16 @@ export default function DescontosPage() {
                   colaboradores={colaboradores}
                   emprestimos={emprestimos}
                   onSave={(v) => criarEmprestimo.mutate(v)}
+                  abertoExterno={abaNovo === 'emprestimo'}
+                  onAbrirExternoConsumido={() => setAbaNovo(null)}
                 />
               ) : (
-                <NewAdvanceDialog colaboradores={colaboradores} onSave={(v) => criarAdiantamento.mutate(v)} />
+                <NewAdvanceDialog
+                  colaboradores={colaboradores}
+                  onSave={(v) => criarAdiantamento.mutate(v)}
+                  abertoExterno={abaNovo === 'adiantamento'}
+                  onAbrirExternoConsumido={() => setAbaNovo(null)}
+                />
               )}
             </div>
           </div>
@@ -234,6 +250,7 @@ export default function DescontosPage() {
                     onUpdate={(v) => atualizarEmprestimo.mutate(v)}
                     updating={atualizarEmprestimo.isPending}
                     onEditar={setEmprestimoEmEdicao}
+                    onCriar={() => setAbrirNovo('emprestimo')}
                   />
                 )}
               </CardContent>
@@ -259,6 +276,7 @@ export default function DescontosPage() {
                     fmt={fmt}
                     onUpdateStatus={(v) => atualizarStatusAdiantamento.mutate(v)}
                     cn={cn}
+                    onCriar={() => setAbrirNovo('adiantamento')}
                   />
                 )}
               </CardContent>
