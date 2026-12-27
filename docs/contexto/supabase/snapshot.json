@@ -100061,9 +100061,17 @@
             {
               "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.notificar_backup_parado"
@@ -100230,9 +100238,13 @@
             {
               "file": "supabase/migrations/20261209200000_versiona_funcoes_orfas.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.trg_medida_aplicada_integrar"
@@ -100267,9 +100279,13 @@
             {
               "file": "src/services/despesaService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -101692,9 +101708,13 @@
             {
               "file": "supabase/migrations/20261217021000_fix_medida_verificar_ciencia_hash.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.medida_consultar_por_token",
@@ -102510,8 +102530,13 @@
       {
         "args": "_empresa_id uuid, _colaborador_id uuid, _data date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -102603,9 +102628,17 @@
             {
               "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.arquivar_comissao_regra",
@@ -102646,9 +102679,13 @@
             {
               "file": "src/components/comissoes/useComissaoPorColaborador.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -102681,9 +102718,13 @@
             {
               "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -102758,9 +102799,21 @@
             {
               "file": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227110000_comissao_percentual_definido_evento.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.comissao_percentual_efetivo",
@@ -103101,9 +103154,13 @@
             {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106802,9 +106859,17 @@
             {
               "file": "supabase/migrations/20261224200000_promo_eventos_kit_0201.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227110000_comissao_percentual_definido_evento.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.colaboradores_publicar_evento",
@@ -108571,9 +108636,13 @@
             {
               "file": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227090000_base_carga_unica_pessoas.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110309,9 +110378,13 @@
             {
               "file": "supabase/migrations/20261217074000_dashboard_refresh_status_join.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110720,7 +110793,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 108,
+          "code_total_files": 109,
           "cron": [],
           "db": [
             "public.aplicar_medida_folha_ponto",
@@ -111105,7 +111178,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 95,
+          "code_total_files": 98,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -111259,9 +111332,13 @@
             {
               "file": "supabase/migrations/20260712212452_5801f12c-747a-4d40-93c3-aaf7f2c961c3.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -111883,7 +111960,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 101,
+          "code_total_files": 104,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -112223,9 +112300,13 @@
             {
               "file": "supabase/migrations/20261217051000_auditoria_colaboradores_sem_duplicata.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [
@@ -112574,9 +112655,13 @@
             {
               "file": "src/services/medidasDisciplinaresService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -112609,9 +112694,13 @@
             {
               "file": "src/services/medidasDisciplinaresService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -112722,9 +112811,13 @@
             {
               "file": "src/services/medidasDisciplinaresService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -112847,9 +112940,13 @@
             {
               "file": "src/services/medidasDisciplinaresService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113074,9 +113171,13 @@
             {
               "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
               "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113121,9 +113222,13 @@
             {
               "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql",
               "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113438,9 +113543,13 @@
             {
               "file": "src/services/pcsService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113477,9 +113586,13 @@
             {
               "file": "supabase/migrations/20260912202000_p1_pcs_contract.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.pcs_enquadramento",
@@ -113519,9 +113632,13 @@
             {
               "file": "supabase/migrations/20260912202000_p1_pcs_contract.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.pcs_grades_mercado",
@@ -113635,9 +113752,13 @@
             {
               "file": "src/services/pcsService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113863,7 +113984,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 41,
+          "code_total_files": 44,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
@@ -114418,9 +114539,17 @@
             {
               "file": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
               "hits": 12
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 20
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 24,
+          "code_total_files": 26,
           "cron": [],
           "db": [
             "public.bloquear_aprovacao_ponto_sem_rh",
@@ -114633,7 +114762,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 70,
+          "code_total_files": 75,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -114822,9 +114951,13 @@
             {
               "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.registrar_batida_ponto"
@@ -114968,6 +115101,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/processar-ponto-offline/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
               "hits": 3
             },
@@ -114976,7 +115113,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.bloquear_autoatendimento_quem_usa_relogio",
@@ -115021,9 +115158,17 @@
             {
               "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.ponto_rep_processar_dias"
@@ -115062,9 +115207,13 @@
             {
               "file": "supabase/migrations/20261123090000_ponto_rep_converter_batidas.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.ponto_rep_converter_dia"
@@ -115111,9 +115260,13 @@
             {
               "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -115158,9 +115311,13 @@
             {
               "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -115482,9 +115639,13 @@
             {
               "file": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -115714,9 +115875,13 @@
             {
               "file": "src/hooks/ferias/useProgramacaoFerias.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -117908,6 +118073,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/batidasPontoService.ts",
+              "hits": 1
+            },
+            {
               "file": "src/services/pontoService.ts",
               "hits": 1
             },
@@ -117930,9 +118099,13 @@
             {
               "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -118035,9 +118208,13 @@
             {
               "file": "src/services/despesaService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -118718,9 +118895,13 @@
             {
               "file": "src/components/settings/ComissaoConfigTab.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -119565,9 +119746,25 @@
             {
               "file": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261225200000_acesso_por_papel_tabelas_abertas.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+              "hits": 10
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 22,
           "cron": [],
           "db": [
             "public.colaborador_usa_relogio_por_id",
@@ -119984,9 +120181,13 @@
             {
               "file": "supabase/migrations/20261203160000_admissao_documento_path_por_empresa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -120055,9 +120256,13 @@
             {
               "file": "supabase/migrations/20261203200000_storage_higiene_buckets.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -121991,7 +122196,7 @@
               "hits": 10
             }
           ],
-          "code_total_files": 41,
+          "code_total_files": 43,
           "cron": [],
           "db": [
             "public.admissao_anexar_documento_rh",
