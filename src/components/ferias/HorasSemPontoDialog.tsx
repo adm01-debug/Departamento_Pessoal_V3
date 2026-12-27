@@ -13,13 +13,13 @@ import { Label } from '@/components/ui/label';
 import type { HorasSemPonto } from '@/services/reciboFeriasService';
 
 const CAMPOS = [
-  { chave: 'he50', rotulo: 'Horas extras a 50%' },
-  { chave: 'he100', rotulo: 'Horas extras a 100%' },
-  { chave: 'noturno', rotulo: 'Horas noturnas' },
+  { chave: 'he50', rotulo: 'Horas extras a 50%', teto: 1000 },
+  { chave: 'he100', rotulo: 'Horas extras a 100%', teto: 1000 },
+  { chave: 'noturno', rotulo: 'Horas noturnas', teto: 2500 },
 ] as const;
 
 interface Props {
-  /** Texto do servidor: desde quando há ponto e quantos meses faltam. */
+  /** Texto do servidor: quantos e quais meses não têm ponto. */
   mensagem: string;
   isPending: boolean;
   onCancelar: () => void;
@@ -30,9 +30,9 @@ interface Props {
 export function HorasSemPontoDialog({ mensagem, isPending, onCancelar, onConfirmar }: Props) {
   const id = useId();
   const [valores, setValores] = useState({ he50: '', he100: '', noturno: '' });
-  const valido = CAMPOS.every(({ chave }) => {
+  const valido = CAMPOS.every(({ chave, teto }) => {
     const horas = Number(valores[chave]);
-    return valores[chave].trim() !== '' && horas >= 0 && horas <= 1000;
+    return valores[chave].trim() !== '' && horas >= 0 && horas <= teto;
   });
 
   return (
@@ -41,7 +41,8 @@ export function HorasSemPontoDialog({ mensagem, isPending, onCancelar, onConfirm
         <DialogHeader>
           <DialogTitle>Faltam horas para a média das férias</DialogTitle>
           <DialogDescription>
-            {mensagem} Some as horas desses meses, pelo controle antigo. Se não houve, escreva 0.
+            {mensagem} Some as horas desses meses, pelo controle da época. Mês sem hora extra, de férias ou de
+            afastamento vale 0.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -52,7 +53,7 @@ export function HorasSemPontoDialog({ mensagem, isPending, onCancelar, onConfirm
             onConfirmar({ he50: Number(valores.he50), he100: Number(valores.he100), noturno: Number(valores.noturno) });
           }}
         >
-          {CAMPOS.map(({ chave, rotulo }) => (
+          {CAMPOS.map(({ chave, rotulo, teto }) => (
             <div key={chave} className="space-y-1">
               <Label htmlFor={`${id}-${chave}`}>{rotulo}</Label>
               <Input
@@ -60,7 +61,7 @@ export function HorasSemPontoDialog({ mensagem, isPending, onCancelar, onConfirm
                 type="number"
                 inputMode="decimal"
                 min={0}
-                max={1000}
+                max={teto}
                 step="0.01"
                 value={valores[chave]}
                 onChange={(e) => setValores((v) => ({ ...v, [chave]: e.target.value }))}

@@ -6,7 +6,7 @@ function abrir() {
   const onConfirmar = vi.fn();
   render(
     <HorasSemPontoDialog
-      mensagem="O ponto desta pessoa começa em 14/07/2026: faltam as horas de 6 mês(es)."
+      mensagem="Não há ponto desta pessoa em 6 mês(es) do período das férias: de 10/01/2026 a 09/07/2026."
       isPending={false}
       onCancelar={vi.fn()}
       onConfirmar={onConfirmar}
@@ -20,7 +20,7 @@ const escrever = (rotulo: string, value: string) =>
 describe('HorasSemPontoDialog', () => {
   it('explica o que falta e não aceita campo vazio', () => {
     const { botao } = abrir();
-    expect(screen.getByText(/começa em 14\/07\/2026/)).toBeInTheDocument();
+    expect(screen.getByText(/de 10\/01\/2026 a 09\/07\/2026/)).toBeInTheDocument();
     escrever('Horas extras a 50%', '12.5');
     escrever('Horas extras a 100%', '0');
     expect(botao).toBeDisabled();

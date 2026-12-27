@@ -388,6 +388,7 @@ export const calculoLoteService = {
       }
 
       // 4. Processar cada colaborador
+      const naoCalculados: string[] = [];
       for (const colab of colaboradores) {
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
@@ -676,10 +677,20 @@ export const calculoLoteService = {
             err instanceof Error ? err : new Error(String(err))
           );
           progress.errors++;
+          naoCalculados.push(colab.nome_completo);
           onProgress?.({ ...progress });
         }
 
         progress.current++;
+      }
+
+      // Sem alguém, a folha fecharia e a pessoa ficaria sem receber: os totais não são
+      // gravados. Os nomes vão só para a tela, fora do erro que segue para o registro.
+      if (naoCalculados.length > 0) {
+        toast.error(`Não calculados: ${naoCalculados.join(', ')}.`, { duration: 20000 });
+        throw new Error(
+          `O cálculo falhou para ${naoCalculados.length} pessoa(s) e a folha não foi atualizada. Tente calcular de novo.`
+        );
       }
 
       // 4. Totais do cabeçalho = soma dos itens (o fechamento exige que batam)

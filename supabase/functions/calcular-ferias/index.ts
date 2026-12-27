@@ -25,7 +25,7 @@ import { CHAVE_NOTURNO, percentualNoturno } from '../_shared/percentualNoturno.t
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
 
-const horas = z.number().min(0).max(1000);
+const horas = (teto: number) => z.number().min(0).max(teto);
 const dataBr = (iso: string): string => iso.slice(0, 10).split('-').reverse().join('/');
 
 const BodySchema = z.object({
@@ -45,8 +45,8 @@ const BodySchema = z.object({
   // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza o mais
   // antigo com saldo, que justamente e o vencido).
   periodo_aquisitivo_id: z.string().uuid().optional(),
-  // Soma das horas dos meses do período anteriores ao ponto, informada pelo RH. Zero é resposta.
-  horas_sem_ponto: z.object({ he50: horas, he100: horas, noturno: horas }).strict().optional(),
+  // Soma das horas dos meses do período sem ponto, informada pelo RH. Zero é resposta.
+  horas_sem_ponto: z.object({ he50: horas(1000), he100: horas(1000), noturno: horas(2500) }).strict().optional(),
 }).refine((d) => d.dias_ferias + d.dias_abono <= 30, {
   message: 'Soma de férias + abono não pode exceder 30 dias',
   path: ['dias_abono'],
@@ -188,34 +188,24 @@ export async function handler(req: Request): Promise<Response> {
         const fim = (pa as Record<string, unknown>).data_fim as string;
         const { data: regs, error: regsErr } = await admin
           .from('registros_ponto')
-          .select(`aprovado, ${COLUNAS_HORAS}`)
+          .select(`data, aprovado, ${COLUNAS_HORAS}`)
           .eq('colaborador_id', colaborador_id)
           .gte('data', inicio)
           .lte('data', fim);
         if (regsErr) throw regsErr;
-        const { data: primeiro, error: primeiroErr } = await admin
-          .from('registros_ponto')
-          .select('data')
-          .eq('colaborador_id', colaborador_id)
-          .order('data', { ascending: true })
-          .limit(1)
-          .maybeSingle();
-        if (primeiroErr) throw primeiroErr;
-        const desde = (primeiro as { data?: string } | null)?.data ?? null;
         const hoje = new Date().toISOString().slice(0, 10);
-        const todos = (regs ?? []) as unknown as Array<DiaDoPonto & { aprovado: boolean | null }>;
+        const todos = (regs ?? []) as unknown as Array<DiaDoPonto & { data: string; aprovado: boolean | null }>;
         const dias = todos.filter((d) => d.aprovado === true);
         diasSemAprovar = todos.length - dias.length;
-        mesesForaDoPonto = mesesSemPonto({ inicio, fim, hoje, desde });
+        const vazios = mesesSemPonto({ inicio, fim, hoje, datas: todos.map((d) => d.data) });
+        mesesForaDoPonto = vazios.meses;
         const semPonto = mesesForaDoPonto > 0 ? parsed.data.horas_sem_ponto : undefined;
         if (mesesForaDoPonto > 0 && ferias_id && !semPonto) {
           // Dividir por 12 sem esses meses pagaria a menos, calado.
-          const origem = desde && desde <= fim
-            ? `O ponto desta pessoa começa em ${dataBr(desde)}`
-            : 'Esta pessoa não tem ponto no sistema neste período';
+          const quais = vazios.trechos.map((t) => `de ${dataBr(t.de)} a ${dataBr(t.ate)}`).join(' e ');
           const pendentes = diasSemAprovar > 0 ? ` Há também ${diasSemAprovar} dia(s) de ponto sem aprovação, fora da média.` : '';
           return createErrorResponse(
-            `${origem}: faltam as horas de ${mesesForaDoPonto} mês(es) do período de ${dataBr(inicio)} a ${dataBr(fim)}.${pendentes}`,
+            `Não há ponto desta pessoa em ${mesesForaDoPonto} mês(es) do período das férias: ${quais}.${pendentes}`,
             422,
             'PONTO_INCOMPLETO',
             undefined,
@@ -233,7 +223,7 @@ export async function handler(req: Request): Promise<Response> {
               evento: 'horas_sem_ponto',
               empresa_id: empresaIdFinal ?? null,
               meses: mesesForaDoPonto,
-              ponto_desde: desde,
+              trechos: vazios.trechos,
               ...semPonto,
             },
           });

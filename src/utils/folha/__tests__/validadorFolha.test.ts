@@ -65,6 +65,12 @@ describe('validadorFolha.validarFolha', () => {
     expect(result).toEqual([]);
   });
 
+  it('folha sem nenhum item não consulta rubricas', async () => {
+    setupMocks([]);
+    expect(await validadorFolha.validarFolha('folha-1')).toEqual([]);
+    expect(mockFrom).not.toHaveBeenCalledWith('rubricas_folha');
+  });
+
   it('falha de leitura não vira folha sem alerta', async () => {
     setupMocks(null as never, [], { message: 'error' });
     await expect(validadorFolha.validarFolha('folha-1')).rejects.toMatchObject({ message: 'error' });

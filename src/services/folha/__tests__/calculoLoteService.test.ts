@@ -288,14 +288,20 @@ describe('calculoLoteService.processarLote', () => {
     }
   );
 
-  it('falha ao ler benefícios deixa a pessoa como erro, sem gravar item', async () => {
+  it('pessoa não calculada para o lote, sem gravar os totais', async () => {
     mockItemUpsert.mockClear();
     mockFrom.mockImplementation(
       buildSupabaseChain({ beneficios_colaborador: { data: null, error: { message: 'fora do ar' } } })
     );
-    const progresso = await calculoLoteService.processarLote('emp-1', '2026-07');
-    expect([progresso.success, progresso.errors]).toEqual([0, 1]);
+    mockFolhaUpdate.mockClear();
+    const erro = await calculoLoteService.processarLote('emp-1', '2026-07').catch((e: Error) => e);
+    // O nome vai para a tela, não para o erro que segue ao registro.
+    expect((erro as Error).message).toBe(
+      'O cálculo falhou para 1 pessoa(s) e a folha não foi atualizada. Tente calcular de novo.'
+    );
+    expect(mockToast.error).toHaveBeenCalledWith('Não calculados: Ana Silva.', { duration: 20000 });
     expect(mockItemUpsert).not.toHaveBeenCalled();
+    expect(mockFolhaUpdate).not.toHaveBeenCalled();
   });
 
   it('throws when no colaboradores found', async () => {
@@ -549,9 +555,9 @@ describe('calculoLoteService.processarLote', () => {
       throw new Error('calc error');
     });
     mockFrom.mockImplementation(buildSupabaseChain());
-    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
-    expect(progress?.errors).toBe(1);
-    expect(progress?.success).toBe(0);
+    const onProgress = vi.fn();
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07', onProgress)).rejects.toThrow('falhou para 1');
+    expect(onProgress.mock.lastCall?.[0]).toMatchObject({ errors: 1, success: 0 });
   });
 
   it('counts an item upsert failure as an error instead of reporting false success', async () => {
@@ -560,9 +566,9 @@ describe('calculoLoteService.processarLote', () => {
         folha_itens: { data: null, error: new Error('unique constraint missing') },
       })
     );
-    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
-    expect(progress?.errors).toBe(1);
-    expect(progress?.success).toBe(0);
+    const onProgress = vi.fn();
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07', onProgress)).rejects.toThrow('falhou para 1');
+    expect(onProgress.mock.lastCall?.[0]).toMatchObject({ errors: 1, success: 0 });
   });
 
   it('uses the folha/colaborador compound conflict target for batch item writes', async () => {

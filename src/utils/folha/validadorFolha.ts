@@ -37,7 +37,7 @@ export const validadorFolha = {
 
     // Falha de leitura não é "nenhum alerta": a folha fecharia sem conferência.
     if (error) throw error;
-    if (!itens) return [];
+    if (!itens?.length) return [];
 
     // Busca rubricas da empresa para validação de eSocial
     const { data: rubricas, error: rubricasErro } = await supabase

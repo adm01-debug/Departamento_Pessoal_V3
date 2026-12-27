@@ -6,7 +6,7 @@ type DadosDoRecibo = Pick<
   'colaborador_id' | 'periodo_aquisitivo_id' | 'salario_base' | 'dias_gozo' | 'data_inicio'
 > & { dias_abono?: number | null };
 
-/** Soma das horas dos meses do período aquisitivo anteriores ao ponto. */
+/** Soma das horas dos meses do período aquisitivo sem ponto. */
 export type HorasSemPonto = { he50: number; he100: number; noturno: number };
 
 export interface ReciboFerias {
