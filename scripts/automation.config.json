@@ -1971,6 +1971,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts (test:deploy-pat). O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-healthcheck-papel",
+      "kind": "legacy",
+      "files": ["scripts/tests/healthcheck-papel.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/healthcheck-papel.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Roda scripts/healthcheck.sh contra um backend local de mentira e trava a conferência do usuário comum; executado pelo CI ao lado do teste de CORS."
+    },
+    {
       "id": "legacy-healthcheck-bridge-cors",
       "kind": "legacy",
       "files": ["scripts/tests/healthcheck-bridge-cors.test.mjs"],

@@ -123,7 +123,7 @@ function toCsv(rows: Record<string, unknown>[]): string {
 }
 
 // ---------- Handler ----------
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED');
@@ -298,4 +298,6 @@ serve(async (req: Request): Promise<Response> => {
     console.error('[relatorio] error:', err instanceof Error ? err.message : err);
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);

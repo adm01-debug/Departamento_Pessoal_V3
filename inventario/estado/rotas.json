@@ -2585,8 +2585,7 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "dp_telemetria_listar",
-        "dp_telemetria_purgar"
+        "dp_telemetria_listar"
       ],
       "tabelas": [],
       "imports_quebrados": []
@@ -6882,6 +6881,7 @@
         "arquivar_comissao_regra",
         "autorizar_comissao_percentual",
         "comissao_pode_ajustar",
+        "comissao_pode_ver",
         "comissao_por_colaborador",
         "comissao_regras_listar",
         "encerrar_comissao_regra",
@@ -17139,7 +17139,7 @@
         "/ponto/kiosk"
       ],
       "menu": [],
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17190,7 +17190,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 244,
+      "arquivos_lidos": 245,
       "hooks": [
         {
           "nome": "useAuth",

@@ -16,13 +16,13 @@
  */
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import { podeGerirRh, type AdminClient } from '../_shared/authz.ts';
 import { metricasSchema } from '../_shared/schemas/common.ts';
 import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getOrCreateTraceId } from '../_shared/trace.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
-import { podeGerirRh, type AdminClient } from '../_shared/authz.ts';
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -145,7 +145,7 @@ async function getFolhaKpis(
 
 // ── Main handler ──────────────────────────────────────────────
 
-serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
@@ -194,8 +194,8 @@ serve(async (req) => {
       admin.rpc('is_admin', { _user_id: userId }),
     ]);
     if (!belongs && !isAdm) return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
-    // Totais da folha só para RH/admin; os demais indicadores são de operação.
-    const veFolha = await podeGerirRh(admin as unknown as AdminClient, userId, empresaId);
+    // O cabeçalho de todos usa a saúde do sistema; quadro, folha e eSocial são do RH.
+    const ehRh = await podeGerirRh(admin as unknown as AdminClient, userId, empresaId);
 
     // Rate limit
     const rl = await checkRateLimit(admin, { key: `metricas:${userId}`, limit: 60, windowSec: 60 });
@@ -214,12 +214,12 @@ serve(async (req) => {
       folhaKpis,
     ] = await Promise.allSettled([
       // Colaboradores: status breakdown
-      userClient2
+      !ehRh ? null : userClient2
         .from('colaboradores')
         .select('status, departamento', { count: 'exact' })
         .eq('empresa_id', empresaId),
       // eSocial: status breakdown
-      userClient2
+      !ehRh ? null : userClient2
         .from('esocial_eventos')
         .select('status', { count: 'exact' })
         .eq('empresa_id', empresaId),
@@ -232,13 +232,13 @@ serve(async (req) => {
       // Bridge KPIs (P3-054)
       getBridgeKpis(userClient2, empresaId),
       // Folha KPIs via MV (P4-072)
-      veFolha ? getFolhaKpis(userClient2, empresaId) : Promise.resolve(null),
+      ehRh ? getFolhaKpis(userClient2, empresaId) : null,
     ]);
 
     // ── Processamento dos resultados ───────────────────────────
-    const colabs = colabsResult.status === 'fulfilled' ? colabsResult.value.data ?? [] : [];
-    const colabsCount = colabsResult.status === 'fulfilled' ? (colabsResult.value.count ?? 0) : 0;
-    const esocial = esocialResult.status === 'fulfilled' ? esocialResult.value.data ?? [] : [];
+    const colabs = colabsResult.status === 'fulfilled' ? colabsResult.value?.data ?? [] : [];
+    const colabsCount = colabsResult.status === 'fulfilled' ? (colabsResult.value?.count ?? 0) : 0;
+    const esocial = esocialResult.status === 'fulfilled' ? esocialResult.value?.data ?? [] : [];
     const processing = processingResult.status === 'fulfilled' ? processingResult.value.data ?? [] : [];
 
     const ativos = colabs.filter((c: any) => c.status === 'ativo').length;
@@ -257,7 +257,7 @@ serve(async (req) => {
       trace_id: traceId,
       timestamp: new Date().toISOString(),
       empresa_id: empresaId,
-      colaboradores: {
+      colaboradores: !ehRh ? null : {
         total: colabsCount,
         ativos,
         em_ferias: colabs.filter((c: any) => c.status === 'ferias').length,
@@ -265,8 +265,8 @@ serve(async (req) => {
         desligados: colabs.filter((c: any) => c.status === 'desligado').length,
         departamentos: deptos.length,
       },
-      folha: folhaKpis ?? { source: 'table_fallback', competencia: null },
-      esocial: {
+      folha: !ehRh ? null : folhaKpis ?? { source: 'table_fallback', competencia: null },
+      esocial: !ehRh ? null : {
         enviados: esocialEnviados,
         pendentes: esocialPendente,
         erros: esocialErros,
@@ -296,4 +296,6 @@ serve(async (req) => {
     captureException(error, { fn: 'metricas', trace_id: traceId });
     return createErrorResponse('Erro interno ao obter métricas', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);

@@ -707,6 +707,7 @@ jobs:
           20261227093000_relogio_pessoa_em_duas_sedes.sql \
           20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql \
           20261227110000_comissao_percentual_definido_evento.sql \
+          20261227130000_guardar_tudo_expurgos_recusam.sql \
           20261227140000_comissao_cargo_na_data.sql \
           20261227150000_avisos_exame_backup_ip_e_cargos.sql
           do
