@@ -11,7 +11,10 @@ const EMPRESA_ID = 'test-empresa-id';
 const { mockFrom, mockGetUser } = vi.hoisted(() => ({ mockFrom: vi.fn(), mockGetUser: vi.fn() }));
 
 const { mockRecibo } = vi.hoisted(() => ({ mockRecibo: vi.fn().mockResolvedValue({}) }));
-vi.mock('../reciboFeriasService', () => ({ gravarReciboFerias: mockRecibo }));
+vi.mock('../reciboFeriasService', async (original) => ({
+  ...(await original<typeof import('../reciboFeriasService')>()),
+  gravarReciboFerias: mockRecibo,
+}));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
@@ -325,13 +328,19 @@ describe('feriasService.aprovarRH', () => {
   it('refaz o recibo antes de aprovar; se não der para calcular, não aprova', async () => {
     const atual = { aprovado_gestor: true, colaborador_id: 'c1', salario_base: 3000, dias_gozo: 14 };
     const { updateFn } = setupLeituraEUpdate(atual);
-    mockRecibo.mockResolvedValueOnce({ pontoDesde: '2026-07-14' });
-    expect(await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1')).toEqual({ pontoDesde: '2026-07-14' });
-    expect(mockRecibo).toHaveBeenCalledWith('ferias-1', atual);
+    const horas = { he50: 10, he100: 0, noturno: 0 };
+    mockRecibo.mockResolvedValueOnce({ diasSemAprovar: 2 });
+    expect(await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1', horas)).toEqual({ diasSemAprovar: 2 });
+    expect(mockRecibo).toHaveBeenCalledWith('ferias-1', atual, horas);
     expect(updateFn).toHaveBeenCalledTimes(1);
 
     mockRecibo.mockRejectedValueOnce(new Error('fora do ar'));
     await expect(feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1')).rejects.toThrow('Férias não aprovadas');
+
+    // O pedido das horas chega inteiro à tela, com o texto do servidor.
+    const falta = Object.assign(new Error('faltam as horas de 6 mês(es)'), { code: 'PONTO_INCOMPLETO' });
+    mockRecibo.mockRejectedValueOnce(falta);
+    await expect(feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1')).rejects.toBe(falta);
     expect(updateFn).toHaveBeenCalledTimes(1);
   });
 

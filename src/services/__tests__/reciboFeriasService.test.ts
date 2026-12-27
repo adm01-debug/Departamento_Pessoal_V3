@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 const { calcularFerias } = vi.hoisted(() => ({ calcularFerias: vi.fn() }));
 vi.mock('@/services/edgeFunctionsService', () => ({ edgeFunctionsService: { calcularFerias } }));
 
-import { avisoPontoIncompleto, gravarReciboFerias } from '../reciboFeriasService';
+import { gravarReciboFerias } from '../reciboFeriasService';
 
 const ferias = {
   colaborador_id: 'c1',
@@ -14,17 +14,19 @@ const ferias = {
 };
 
 describe('recibo de férias', () => {
-  it('ponto que não cobre o período vira aviso com a data', async () => {
-    calcularFerias.mockResolvedValueOnce({ data: { ponto_incompleto_desde: '2026-07-14' } });
-    const recibo = await gravarReciboFerias('f1', ferias);
-    expect(avisoPontoIncompleto(recibo)).toContain('começa em 14/07/2026');
+  it('manda as horas informadas pelo RH e devolve os dias sem aprovação', async () => {
+    calcularFerias.mockResolvedValueOnce({ data: { dias_sem_aprovar: 3 } });
+    const horas = { he50: 12.5, he100: 0, noturno: 0 };
+    expect(await gravarReciboFerias('f1', ferias, horas)).toEqual({ diasSemAprovar: 3 });
+    expect(calcularFerias).toHaveBeenLastCalledWith(
+      expect.objectContaining({ ferias_id: 'f1', horas_sem_ponto: horas })
+    );
   });
 
-  it('pessoa sem ponto nenhum também avisa; ponto completo, não', async () => {
-    calcularFerias.mockResolvedValueOnce({ data: { ponto_incompleto_desde: null } });
-    expect(avisoPontoIncompleto(await gravarReciboFerias('f1', ferias))).toContain('não tem ponto no sistema');
+  it('sem horas informadas, o campo nem vai', async () => {
     calcularFerias.mockResolvedValueOnce({ data: { success: true } });
-    expect(avisoPontoIncompleto(await gravarReciboFerias('f1', ferias))).toBeNull();
+    expect(await gravarReciboFerias('f1', ferias)).toEqual({ diasSemAprovar: 0 });
+    expect(calcularFerias.mock.lastCall?.[0]).not.toHaveProperty('horas_sem_ponto');
   });
 
   it('falha do servidor chega a quem chamou', async () => {

@@ -8,7 +8,7 @@ import { feriasSchema } from '@/schemas/ferias';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { loggerService } from './loggerService';
 import { workflowService } from './workflowService';
-import { gravarReciboFerias, type ReciboFerias } from './reciboFeriasService';
+import { ehPontoIncompleto, gravarReciboFerias, type HorasSemPonto, type ReciboFerias } from './reciboFeriasService';
 
 type PeriodoAquisitivo = Tables<'periodos_aquisitivos'>;
 type PeriodoAquisitivoInsert = Insertable<'periodos_aquisitivos'>;
@@ -254,7 +254,12 @@ class FeriasService extends BaseService<Ferias> {
     if (error) throw error;
   }
 
-  async aprovarRH(id: string, empresaId: string, userId?: string): Promise<ReciboFerias> {
+  async aprovarRH(
+    id: string,
+    empresaId: string,
+    userId?: string,
+    horasSemPonto?: HorasSemPonto
+  ): Promise<ReciboFerias> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     // Etapa 315: a cadeia é gestor → RH. Sem esta leitura, o RH conclui a
     // solicitação pulando o gestor, e o registro fica aprovado sem rastro de
@@ -295,8 +300,9 @@ class FeriasService extends BaseService<Ferias> {
     let recibo: ReciboFerias = {};
     if (!atual.pagamento_confirmado_em) {
       try {
-        recibo = await gravarReciboFerias(id, atual);
+        recibo = await gravarReciboFerias(id, atual, horasSemPonto);
       } catch (e) {
+        if (ehPontoIncompleto(e)) throw e;
         void loggerService.error('Recibo de férias não calculado na aprovação', { ferias_id: id }, e as Error);
         throw new Error('Férias não aprovadas: o recibo não pôde ser calculado. Tente de novo em instantes.', {
           cause: e,

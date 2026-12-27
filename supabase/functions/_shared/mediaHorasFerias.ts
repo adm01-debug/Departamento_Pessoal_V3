@@ -15,6 +15,22 @@ const data = (iso: string) => {
   return new Date(ano, mes - 1, dia);
 };
 
+/** Horas somadas dos meses sem ponto no sistema, informadas pelo RH. */
+export interface HorasSemPonto {
+  he50: number;
+  he100: number;
+  noturno: number;
+}
+
+/** Meses do período sem ponto no sistema. Sobra menor que 15 dias não conta (CLT, art. 146). */
+export function mesesSemPonto(p: { inicio: string; fim: string; hoje: string; desde: string | null }): number {
+  const ate = p.hoje < p.fim ? p.hoje : p.fim;
+  if (p.desde === null || p.desde > ate) return avosDesdeInicio(data(p.inicio), data(ate));
+  const vespera = data(p.desde);
+  vespera.setDate(vespera.getDate() - 1);
+  return avosDesdeInicio(data(p.inicio), vespera);
+}
+
 export function mediaHorasFerias(p: {
   dias: DiaDoPonto[];
   valorHora: number;
@@ -23,10 +39,11 @@ export function mediaHorasFerias(p: {
   inicio: string;
   fim: string;
   hoje: string;
+  semPonto?: HorasSemPonto;
 }): number {
   const ate = p.hoje < p.fim ? p.hoje : p.fim;
   const meses = Math.min(12, Math.max(1, avosDesdeInicio(data(p.inicio), data(ate))));
-  const horasPagas = p.dias.map(horasDoDia).reduce(
+  const horasPagas = [...p.dias.map(horasDoDia), ...(p.semPonto ? [p.semPonto] : [])].reduce(
     (t, h) => t + h.he50 * 1.5 + h.he100 * 2 + h.noturno * FATOR_HORA_NOTURNA * (p.percentualNoturno / 100),
     0,
   );
