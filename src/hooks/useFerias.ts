@@ -3,7 +3,7 @@ import { feriasService } from '@/services';
 import { useEmpresas } from './useEmpresas';
 import { auditLogger } from '@/utils/auditLogger';
 import { toast } from 'sonner';
-import type { Insertable, Tables, Updatable } from '@/integrations/supabase/database.types';
+import type { Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { safeErrorMessage } from '@/utils/safeError';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 
@@ -12,10 +12,10 @@ import { edgeFunctionsService } from '@/services/edgeFunctionsService';
  * extras do período aquisitivo e os dependentes do cadastro. Só RH e administrador
  * podem: pedido feito por gestor fica com o valor do salário até o RH conferir.
  */
-async function gravarRecibo(ferias: Tables<'ferias'>): Promise<boolean> {
+async function gravarRecibo(id: string, ferias: Insertable<'ferias'>): Promise<boolean> {
   try {
     await edgeFunctionsService.calcularFerias({
-      ferias_id: ferias.id,
+      ferias_id: id,
       colaborador_id: ferias.colaborador_id,
       periodo_aquisitivo_id: ferias.periodo_aquisitivo_id ?? undefined,
       salario_base: Number(ferias.salario_base),
@@ -46,7 +46,7 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
   const createMutation = useMutation({
     mutationFn: async (data: Insertable<'ferias'>) => {
       const ferias = await feriasService.criar({ ...data, empresa_id: empresaId });
-      return { ferias, calculado: await gravarRecibo(ferias) };
+      return { ferias, calculado: await gravarRecibo(ferias.id, data) };
     },
     onSuccess: ({ ferias: data, calculado }) => {
       qc.invalidateQueries({ queryKey: ['ferias', empresaId] });

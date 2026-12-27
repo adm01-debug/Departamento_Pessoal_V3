@@ -3,6 +3,7 @@ import { AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { supabase } from '@/integrations/supabase/client';
+import { formatDateLocalISO } from '@/utils/dateLocal';
 import { formatDate } from '@/utils/format';
 
 /**
@@ -14,7 +15,7 @@ export function FeriasSemAprovacaoAviso({ empresaId, competencia }: { empresaId?
     queryKey: ['ferias-sem-aprovacao', empresaId, competencia],
     queryFn: async () => {
       const [ano, mes] = competencia.split('-').map(Number);
-      const ultimoDia = new Date(Date.UTC(ano, mes, 0)).toISOString().slice(0, 10);
+      const ultimoDia = formatDateLocalISO(new Date(ano, mes, 0));
       const { data: linhas, error } = await supabase
         .from('ferias')
         .select(
