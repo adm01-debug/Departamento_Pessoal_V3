@@ -269,6 +269,7 @@ CREATE INDEX IF NOT EXISTS idx_user_empresas_arquivo_empresa ON public.user_empr
 ALTER TABLE public.user_empresas_arquivo ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.user_empresas_arquivo FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.user_empresas_arquivo TO authenticated;
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
 DROP POLICY IF EXISTS user_empresas_arquivo_admin_le ON public.user_empresas_arquivo;
 CREATE POLICY user_empresas_arquivo_admin_le ON public.user_empresas_arquivo
   FOR SELECT TO authenticated
