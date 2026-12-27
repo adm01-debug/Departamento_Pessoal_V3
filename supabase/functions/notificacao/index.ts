@@ -10,6 +10,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { notificacaoSchema } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
@@ -35,7 +36,7 @@ async function sha256Hex(input: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
@@ -92,8 +93,9 @@ serve(async (req: Request): Promise<Response> => {
       case 'enviar': {
         const { empresaId, tipo, destinatarios, assunto, conteudo } = body;
 
-        const tenantDenied = await assertTenantAccess(empresaId);
-        if (tenantDenied) return tenantDenied;
+        // Aviso em nome do sistema: somente RH/admin da empresa.
+        const authz = await requireRh(admin as unknown as AdminClient, userId, empresaId, req);
+        if (authz.denied) return authz.denied;
 
         // Sanitiza + re-valida tamanhos pós-strip
         const safeAssunto = toNotificationPlainText(assunto).slice(0, 200);
@@ -216,4 +218,6 @@ serve(async (req: Request): Promise<Response> => {
     await captureException(err, { function: 'notificacao' });
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);

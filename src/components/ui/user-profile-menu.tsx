@@ -64,9 +64,19 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             </Avatar>
             <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-success border-2 border-card" />
           </div>
-          <div className="hidden md:flex flex-col items-start">
-            <span className="text-sm font-medium font-body leading-tight">{user?.name || 'Usuário'}</span>
-            <span className="text-[11px] text-muted-foreground font-body leading-tight">{user?.email || ''}</span>
+          <div className="hidden xl:flex min-w-0 max-w-44 flex-col items-start">
+            <span
+              title={user?.name || 'Usuário'}
+              className="text-sm font-medium font-body leading-tight max-w-full truncate"
+            >
+              {user?.name || 'Usuário'}
+            </span>
+            <span
+              title={user?.email || ''}
+              className="text-[11px] text-muted-foreground font-body leading-tight max-w-full truncate"
+            >
+              {user?.email || ''}
+            </span>
           </div>
         </Button>
       </DropdownMenuTrigger>

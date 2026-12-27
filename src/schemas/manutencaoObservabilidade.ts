@@ -22,7 +22,7 @@
 import { maskGeneric } from '@/utils/piiMask';
 
 /** Rotinas que o painel pode executar. Qualquer outro nome é recusado na edge. */
-export type IdRotinaManutencao = 'purgar_ferias_reconciliacao_logs_antigos' | 'cleanup_ciencia_rate_limits';
+export type IdRotinaManutencao = 'cleanup_ciencia_rate_limits';
 
 export interface DefinicaoRotina {
   id: IdRotinaManutencao;
@@ -46,19 +46,8 @@ export interface DefinicaoRotina {
   devolveContagem: boolean;
 }
 
+// O expurgo do histórico de férias saiu daqui: os registros são guardados para sempre.
 export const ROTINAS_MANUTENCAO: readonly DefinicaoRotina[] = [
-  {
-    id: 'purgar_ferias_reconciliacao_logs_antigos',
-    nome: 'Expurgo de log antigo de reconciliação de férias',
-    oQueFaz:
-      'Apaga de ferias_reconciliacao_logs os registros com mais de 90 dias. O histórico recente de reconciliação continua intacto.',
-    textoConfirmacao:
-      'Vou apagar os registros de ferias_reconciliacao_logs com mais de 90 dias. A exclusão é definitiva e não tem desfazer. Nenhum cálculo de férias é refeito e nenhum dado de colaborador é alterado. Ao terminar, mostro quantas linhas foram apagadas.',
-    expurgo: true,
-    jobCron: 'purgar_ferias_reconciliacao_logs_diario',
-    unidade: 'linhas apagadas',
-    devolveContagem: true,
-  },
   {
     id: 'cleanup_ciencia_rate_limits',
     nome: 'Limpeza do rate limit da ciência de medida',
