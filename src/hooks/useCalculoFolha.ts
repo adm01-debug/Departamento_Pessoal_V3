@@ -11,7 +11,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import type { Json } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
-import { conferirTabelas } from '@/calculators/tabelas';
+import { conferirTabelas, divisorDaHora } from '@/calculators/tabelas';
 import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
 
 export function useCalculoFolha() {
@@ -42,6 +42,7 @@ export function useCalculoFolha() {
           ...params,
           competencia,
           percentualNoturno: params?.percentualNoturno ?? (await parametrosFolhaService.percentualNoturno()),
+          jornada: params?.jornada ?? divisorDaHora(competencia, null, await parametrosFolhaService.divisores()),
         });
         setResultado(res);
 
