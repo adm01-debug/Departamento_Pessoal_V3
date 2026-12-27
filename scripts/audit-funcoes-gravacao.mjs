@@ -34,13 +34,7 @@ const RAIZ = resolve(import.meta.dirname, '..');
  * Defeitos conhecidos, com a PR que conserta cada um. Só encolhe: quem entra com o conserto tira a linha.
  * Sem o número da PR ao lado, a verificação reprova. Função nova nunca entra aqui.
  */
-export const PENDENTES = new Map([
-  ['resolver_divergencia_afdt', '#2070'],
-  ['criar_batida_da_divergencia_afdt', '#2070'],
-  ['associar_pis_colaborador_afdt', '#2070'],
-  ['solicitar_adiantamento_13_ferias', '#2093'],
-  ['gerar_rubricas_ferias', '#2106'],
-]);
+export const PENDENTES = new Map([['solicitar_adiantamento_13_ferias', '#2093']]);
 
 /** Apaga comentários e o miolo dos textos entre aspas simples, sem mudar o tamanho. */
 export function limpar(sql) {
@@ -260,7 +254,8 @@ export function funcoesDasMigrations(arquivos) {
         const corpoIni = abre.index + abre[0].length;
         const corpo = depois.slice(corpoIni, depois.indexOf(abre[1], corpoIni));
         const n = m[2].toLowerCase();
-        funcoes.set(`${n}/${contaParametros(args)}`, { nome: n, corpo, origem: arquivo });
+        const argumentos = contaParametros(args);
+        funcoes.set(`${n}/${argumentos}`, { nome: n, argumentos, corpo, origem: arquivo });
       }
     }
   }
@@ -274,6 +269,25 @@ export function funcoesDasMigrations(arquivos) {
   return { funcoes: [...funcoes.values()], preenchidas };
 }
 
+/** Quantos argumentos tem cada versão das funções em types.ts, que é gerado do banco. */
+export function argumentosDosTipos(ts) {
+  const versoes = new Map();
+  const bloco = ts.slice(Math.max(0, ts.indexOf('\n    Functions: {')));
+  for (const [, nome, corpo] of bloco.matchAll(/^ {6}(\w+):([\s\S]*?)(?=^ {6}\w+:|^ {4}\})/gm)) {
+    const contagens = [...corpo.matchAll(/\bArgs: (?:never|\{([^}]*)\})/g)].map(
+      (a) => (a[1]?.match(/\w+\??:/g) ?? []).length
+    );
+    if (contagens.length) versoes.set(nome.toLowerCase(), new Set(contagens));
+  }
+  return versoes;
+}
+
+/** Tira a versão antiga que o banco não tem mais: outra, com o número de argumentos que está nos tipos, ficou no lugar. */
+export function soAsQueExistem(funcoes, versoes) {
+  const noBanco = (f) => versoes.get(f.nome)?.has(f.argumentos);
+  return funcoes.filter((f) => noBanco(f) || !funcoes.some((outra) => outra.nome === f.nome && noBanco(outra)));
+}
+
 function lerRepositorio() {
   const pasta = resolve(RAIZ, 'supabase/migrations');
   const arquivos = readdirSync(pasta)
@@ -281,11 +295,12 @@ function lerRepositorio() {
     .sort()
     .map((arquivo) => ({ arquivo, sql: readFileSync(resolve(pasta, arquivo), 'utf8') }));
   const { funcoes, preenchidas } = funcoesDasMigrations(arquivos);
+  const tipos = readFileSync(resolve(RAIZ, 'src/integrations/supabase/types.ts'), 'utf8');
   const tabelas = somarColunas(
-    tabelasDosTipos(readFileSync(resolve(RAIZ, 'src/integrations/supabase/types.ts'), 'utf8')),
+    tabelasDosTipos(tipos),
     arquivos.map((a) => a.sql)
   );
-  return { funcoes, tabelas: dispensar(tabelas, preenchidas) };
+  return { funcoes: soAsQueExistem(funcoes, argumentosDosTipos(tipos)), tabelas: dispensar(tabelas, preenchidas) };
 }
 
 const CONSULTA = `SELECT json_build_object(

@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   PENDENTES,
+  argumentosDosTipos,
   colunasDoGatilho,
   conferir,
   funcoesDasMigrations,
   gravacoes,
   lerResposta,
+  soAsQueExistem,
   somarColunas,
   tabelasDosTipos,
 } from '../audit-funcoes-gravacao.mjs';
@@ -89,6 +91,16 @@ test('aceita a coluna que a própria migration cria e a exceção revisada', () 
     }),
     []
   );
+});
+
+test('versão antiga que o banco não tem mais não conta; função nova, fora dos tipos, conta', () => {
+  const tipos = argumentosDosTipos(TIPOS);
+  assert.deepEqual([...tipos.get('registrar_auditoria')], [6]);
+  const f = (nome, argumentos) => ({ nome, argumentos });
+  const todas = [f('registrar_auditoria', 5), f('registrar_auditoria', 6), f('ainda_nao_aplicada', 2)];
+  assert.deepEqual(soAsQueExistem(todas, tipos), [todas[1], todas[2]]);
+  // sem outra no lugar, a versão diferente dos tipos continua sendo conferida
+  assert.deepEqual(soAsQueExistem([f('registrar_auditoria', 5)], tipos), [f('registrar_auditoria', 5)]);
 });
 
 test('todo defeito conhecido diz qual PR conserta', () => {
