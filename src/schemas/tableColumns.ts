@@ -846,6 +846,16 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
   ],
   cnae: ['codigo', 'descricao', 'subclasse'],
   colaborador_beneficios: ['beneficio_id', 'colaborador_id', 'created_at', 'id'],
+  colaborador_cargos_historico: [
+    'cargo',
+    'cargo_id',
+    'colaborador_id',
+    'desde',
+    'empresa_id',
+    'id',
+    'registrado_em',
+    'registrado_por',
+  ],
   colaborador_lotacoes: ['colaborador_id', 'created_at', 'empresa_id', 'id', 'lotacao_id', 'principal', 'updated_at'],
   colaboradores: [
     'agencia',
@@ -1039,6 +1049,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
   ],
   comissao_regras: [
     'arquivado_em',
+    'arquivado_por',
     'arquivado_por_email',
     'cargo_id',
     'colaborador_id',
@@ -1048,6 +1059,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'empresa_id',
     'encerrada_por_regra_id',
     'encerrado_em',
+    'encerrado_por',
     'encerrado_por_email',
     'escopo',
     'id',

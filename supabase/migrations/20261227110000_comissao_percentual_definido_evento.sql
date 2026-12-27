@@ -190,34 +190,4 @@ CREATE CONSTRAINT TRIGGER trg_comissao_cargo_publicar
   AFTER UPDATE OF nome ON public.cargos DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW WHEN (NEW.nome IS DISTINCT FROM OLD.nome) EXECUTE FUNCTION public.fn_comissao_cargo_publicar();
 
--- O padrao da empresa tambem e remuneracao de quem nao tem regra propria: le quem ajusta a comissao.
--- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
-DROP POLICY IF EXISTS comissao_padrao_so_quem_ajusta ON public.parametros_sistema;
-CREATE POLICY comissao_padrao_so_quem_ajusta ON public.parametros_sistema AS RESTRICTIVE FOR SELECT TO authenticated
-  USING (nome NOT LIKE 'comissao.%' OR public.comissao_pode_ajustar(empresa_id));
-
--- Troca so o trecho indicado; o resto do corpo fica igual ao que esta no banco.
---   comissao_percentual_vigente: a mesma regra de leitura acima;
---   comissao_resolver: antes da primeira mudanca do padrao valia 4%, mesmo sem valor anterior gravado.
-DO $funcoes$
-DECLARE
-  f record;
-  v_def text;
-BEGIN
-  FOR f IN
-    SELECT * FROM (VALUES
-      ('public.comissao_percentual_vigente(uuid,text)',
-       'NOT public.pertence_a_empresa(_empresa_id)', 'NOT COALESCE(public.comissao_pode_ajustar(_empresa_id), false)'),
-      ('public.comissao_resolver(uuid,uuid,date)',
-       '(SELECT h.percentual_anterior FROM', '(SELECT COALESCE(h.percentual_anterior, 4) FROM')
-    ) t(funcao, de, para)
-  LOOP
-    v_def := pg_get_functiondef(f.funcao::regprocedure);
-    CONTINUE WHEN strpos(v_def, f.para) > 0 AND strpos(v_def, f.de) = 0;
-    IF strpos(v_def, f.de) = 0 THEN
-      RAISE EXCEPTION '% mudou: o trecho esperado nao foi encontrado', f.funcao;
-    END IF;
-    EXECUTE replace(v_def, f.de, f.para);
-  END LOOP;
-END
-$funcoes$;
+-- Quem le o padrao da empresa e o valor de antes da primeira mudanca: 20261227140000_comissao_cargo_na_data.

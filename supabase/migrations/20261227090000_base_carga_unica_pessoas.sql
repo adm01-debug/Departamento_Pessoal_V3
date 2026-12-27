@@ -373,7 +373,8 @@ SELECT c.id AS colaborador_id,
          CASE WHEN NOT c.salario_base > 0 THEN 'salario_base' END
        ], NULL) AS falta_para_ativar,
        array_remove(ARRAY[
-         CASE WHEN c.cargo = 'A definir' THEN 'cargo' END,
+         -- sem ligacao com a lista de cargos: regra por cargo e outros sistemas nao reconhecem
+         CASE WHEN c.cargo = 'A definir' OR c.cargo_id IS NULL THEN 'cargo' END,
          CASE WHEN c.departamento = 'A definir' THEN 'departamento' END,
          CASE WHEN c.unidade IS NULL THEN 'unidade' END,
          CASE WHEN c.jornada_id IS NULL THEN 'jornada_id' END,
@@ -619,6 +620,13 @@ BEGIN
       UPDATE _carga c SET dados = c.dados - 'matricula' FROM rep WHERE c.ref = rep.ref RETURNING c.ref)
     SELECT v_prob || COALESCE(jsonb_agg(jsonb_build_object('ref', ref, 'tipo', 'matricula_repetida', 'campo', 'matricula', 'bloqueia', false)), '[]')
       INTO v_prob FROM limpa;
+
+    -- Cargo fora da lista da empresa nao impede: entra com o nome, sem ligacao, e o RH cria ou escolhe.
+    SELECT v_prob || COALESCE(jsonb_agg(jsonb_build_object('ref', c.ref, 'tipo', 'cargo_fora_da_lista', 'campo', 'cargo', 'bloqueia', false)), '[]')
+      INTO v_prob FROM _carga c
+     WHERE NOT c.bloqueada AND c.dados ? 'cargo' AND NOT c.dados ? 'cargo_id'
+       AND NOT EXISTS (SELECT 1 FROM public.cargos g
+                        WHERE g.empresa_id = p_empresa AND g.ativo AND lower(btrim(g.nome)) = lower(c.dados ->> 'cargo'));
 
     -- PIS repetido nao impede, mas o relogio nao reconhece ninguem por ele.
     SELECT v_prob || COALESCE(jsonb_agg(jsonb_build_object('ref', c.ref, 'tipo', 'pis_repetido', 'campo', 'pis_pasep', 'bloqueia', false)), '[]')

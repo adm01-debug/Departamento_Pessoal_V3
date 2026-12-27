@@ -20,7 +20,7 @@ SET LOCAL session_replication_role=replica;
 INSERT INTO evento_destinos(nome,url,tipos,segredo_env,ativo) VALUES ('champions.teste','http://127.0.0.1:1/c',ARRAY['comissao.percentual.definido'],'PROMO_EVENTOS_TESTE',true);
 INSERT INTO cargos(id,empresa_id,nome) VALUES ('00000000-0000-4000-8000-0000000000ca',:e,'Vendedor');
 SET LOCAL session_replication_role=origin;
-SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
+SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 
 SELECT 'publicados: '||comissao_publicar_todos(:e, current_date); SELECT pg_temp.fecha();
 SELECT pg_temp.espera((SELECT count(*)=3 FROM outbox WHERE tipo='comissao.percentual.definido') AND pg_temp.bate(:c), 'carga inicial: um por pessoa, com o padrao');
@@ -48,7 +48,7 @@ SAVEPOINT p0;
 SET LOCAL session_replication_role=replica; DELETE FROM outbox; DELETE FROM comissao_regras; DELETE FROM comissao_percentual_historico; SET LOCAL session_replication_role=origin;
 SELECT comissao_publicar_todos(:e,'2020-01-01'); SELECT pg_temp.fecha();
 UPDATE colaboradores SET status='desligado', data_desligamento=current_date-5 WHERE id=:c; SELECT pg_temp.fecha();
-SELECT salvar_comissao_regra(:e,'cargo','00000000-0000-4000-8000-0000000000ca',6,current_date-20,'x'); SELECT pg_temp.fecha();
+SELECT salvar_comissao_regra(:e,'cargo','00000000-0000-4000-8000-0000000000ca',6,GREATEST(current_date-20,date_trunc('month',current_date)::date),'x'); SELECT pg_temp.fecha();
 SELECT pg_temp.espera(pg_temp.champions(:c,current_date-10)=6, 'desligado recebe a mudanca que vale antes da saida');
 UPDATE colaboradores SET status='ativo', data_desligamento=NULL, cargo='Vendedor' WHERE id=:c; SELECT pg_temp.fecha();
 UPDATE colaboradores SET cargo='Estoquista' WHERE id=:c; SELECT pg_temp.fecha();
