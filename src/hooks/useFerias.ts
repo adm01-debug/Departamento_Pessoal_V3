@@ -5,29 +5,7 @@ import { auditLogger } from '@/utils/auditLogger';
 import { toast } from 'sonner';
 import type { Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { safeErrorMessage } from '@/utils/safeError';
-import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-
-/**
- * A tela grava o recibo pelo salário-base; o servidor refaz com a média de horas
- * extras do período aquisitivo e os dependentes do cadastro. Só RH e administrador
- * podem: pedido feito por gestor fica com o valor do salário até o RH conferir.
- */
-async function gravarRecibo(id: string, ferias: Insertable<'ferias'>): Promise<boolean> {
-  try {
-    await edgeFunctionsService.calcularFerias({
-      ferias_id: id,
-      colaborador_id: ferias.colaborador_id,
-      periodo_aquisitivo_id: ferias.periodo_aquisitivo_id ?? undefined,
-      salario_base: Number(ferias.salario_base),
-      dias_ferias: ferias.dias_gozo,
-      dias_abono: ferias.dias_abono ?? 0,
-      competencia: ferias.data_inicio.slice(0, 7),
-    });
-    return true;
-  } catch {
-    return false;
-  }
-}
+import { gravarReciboFerias } from '@/services/reciboFeriasService';
 
 export function useFerias(params?: { page?: number; limit?: number; search?: string; status?: string }) {
   const { empresaAtual } = useEmpresas();
@@ -46,7 +24,13 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
   const createMutation = useMutation({
     mutationFn: async (data: Insertable<'ferias'>) => {
       const ferias = await feriasService.criar({ ...data, empresa_id: empresaId });
-      return { ferias, calculado: await gravarRecibo(ferias.id, data) };
+      // Pedido feito por gestor fica com o valor do salário: ele não pode calcular. O
+      // recibo é refeito na aprovação do RH (feriasService.aprovarRH).
+      const calculado = await gravarReciboFerias(ferias.id, data).then(
+        () => true,
+        () => false
+      );
+      return { ferias, calculado };
     },
     onSuccess: ({ ferias: data, calculado }) => {
       qc.invalidateQueries({ queryKey: ['ferias', empresaId] });
@@ -62,7 +46,7 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
       if (calculado) toast.success('Solicitação de férias criada com sucesso');
       else
         toast.warning(
-          'Férias criadas com o valor do salário-base. Falta o RH conferir a média de horas extras e os dependentes antes de aprovar.'
+          'Férias criadas com o valor do salário-base. A média de horas extras e os dependentes entram na aprovação do RH.'
         );
     },
     onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao criar solicitação de férias.')),

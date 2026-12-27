@@ -149,7 +149,7 @@ describe('useFerias', () => {
       await result.current.create(feriasPayload);
     });
     await waitFor(() =>
-      expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('Falta o RH conferir a média'))
+      expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('entram na aprovação do RH'))
     );
   });
 
