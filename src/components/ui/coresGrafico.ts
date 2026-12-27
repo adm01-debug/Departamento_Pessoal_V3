@@ -13,4 +13,6 @@ export const CORES_GRAFICO = [
   'hsl(var(--chart-4))',
   'hsl(var(--info))',
   'hsl(var(--chart-5))',
+  // Sétima fatia: sem ela, Benefícios repetia a cor da primeira.
+  'hsl(var(--muted-foreground))',
 ] as const;
