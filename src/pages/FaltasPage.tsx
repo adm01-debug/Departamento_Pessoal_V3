@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { faltasService } from '@/services';
 import { formatDate } from '@/utils/format';
@@ -528,11 +528,12 @@ export default function FaltasPage() {
                   </TableRow>
                 ))}
                 {filtered.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={8} className="text-center text-muted-foreground py-8 font-body">
-                      Nenhuma falta registrada
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty
+                    colSpan={8}
+                    titulo="Nenhuma falta registrada"
+                    filtrado={statusFilter !== 'todos'}
+                    onLimpar={() => setStatusFilter('todos')}
+                  />
                 )}
               </TableBody>
             </Table>

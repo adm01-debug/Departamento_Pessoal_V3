@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { supabase } from '@/integrations/supabase/client';
@@ -44,6 +44,7 @@ import {
   Send,
   Filter,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const tipoColors: Record<string, string> = {
@@ -504,9 +505,13 @@ export default function ComunicacaoInternaPage() {
               />
             ) : comunicadosFiltrados.length === 0 ? (
               <Card className="border rounded-xl">
-                <CardContent className="py-12 text-center text-muted-foreground">
-                  <Megaphone className="mx-auto h-12 w-12 mb-4 opacity-30" />
-                  <p className="font-body">Nenhum comunicado encontrado</p>
+                <CardContent>
+                  <EmptyState
+                    className="py-12"
+                    icon={Megaphone}
+                    title="Nenhum comunicado encontrado"
+                    description="Os comunicados publicados para os colaboradores aparecem aqui."
+                  />
                 </CardContent>
               </Card>
             ) : (
@@ -595,11 +600,12 @@ export default function ComunicacaoInternaPage() {
                         </TableCell>
                       </TableRow>
                     ) : denuncias.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                          Nenhum relato registrado
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty
+                        colSpan={5}
+                        titulo="Nenhum relato registrado"
+                        filtrado={filtroTipo !== 'todos'}
+                        onLimpar={() => setFiltroTipo('todos')}
+                      />
                     ) : (
                       denuncias.map((d) => (
                         <TableRow key={d.id}>

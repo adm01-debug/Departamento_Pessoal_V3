@@ -13,10 +13,10 @@
  * lista (um bloco por conflito).
  * ============================================================================
  */
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { CASCADE_SAIDA_RAPIDA, cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -50,10 +50,8 @@ export function DialogoConflitos({
   const turnosPorId = new Map(turnos.map((turno) => [turno.id, turno]));
   // Um clique em "Excluir" na lista nao apaga nada: a linha vira a confirmacao
   // e so o segundo clique chama `onExcluir`. Fechar a janela zera o pedido.
-  const [confirmandoId, setConfirmandoId] = useState<string | null>(null);
   const fechar = (aberto: boolean) => {
-    if (!aberto) setConfirmandoId(null);
-    onOpenChange(aberto);
+    if (!aberto) onOpenChange(aberto);
   };
 
   return (
@@ -103,44 +101,26 @@ export function DialogoConflitos({
                       <span className="min-w-0 flex-1 truncate text-[10px]">
                         {turno?.nome ?? escala.turno?.nome ?? 'Turno'} · {faixaHoraria(turno ?? escala.turno ?? null)}
                       </span>
-                      {podeGerenciar &&
-                        (confirmandoId === escala.id ? (
-                          <span className="flex shrink-0 items-center gap-1">
-                            <span className="text-[10px] text-muted-foreground">Excluir esta escala?</span>
+                      {podeGerenciar && (
+                        <ConfirmDialog
+                          trigger={
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-6 px-1.5 text-[10px]"
-                              onClick={() => setConfirmandoId(null)}
+                              className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
                               disabled={excluindo}
                             >
-                              Cancelar
-                            </Button>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              className="h-6 px-1.5 text-[10px]"
-                              onClick={() => {
-                                setConfirmandoId(null);
-                                onExcluir(escala.id);
-                              }}
-                              disabled={excluindo}
-                            >
+                              <Trash2 className="h-3 w-3" aria-hidden />
                               Excluir
                             </Button>
-                          </span>
-                        ) : (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
-                            onClick={() => setConfirmandoId(escala.id)}
-                            disabled={excluindo}
-                          >
-                            <Trash2 className="h-3 w-3" aria-hidden />
-                            Excluir
-                          </Button>
-                        ))}
+                          }
+                          titulo="Excluir esta escala?"
+                          descricao="O colaborador sai da escala deste dia e não pode ser recuperado."
+                          textoConfirmar="Excluir"
+                          onConfirm={() => onExcluir(escala.id)}
+                          pendente={excluindo}
+                        />
+                      )}
                     </li>
                   );
                 })}
