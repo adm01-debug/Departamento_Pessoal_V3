@@ -25,6 +25,7 @@ import { toast } from 'sonner';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { csvEscapeCell } from '@/utils/csv';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type ComplianceRow = {
   audit_id: string | null;
@@ -211,9 +212,11 @@ export default function FolhaCompliancePage() {
               <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Carregando trilha…
             </div>
           ) : error ? (
-            <div className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-destructive">
-              Falha ao carregar a trilha de compliance.
-            </div>
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Falha ao carregar a trilha de compliance"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
               <FileSearch className="h-8 w-8 opacity-60" />
