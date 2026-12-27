@@ -943,8 +943,11 @@ DROP POLICY IF EXISTS "Gestores e RH aprovam solicitações" ON public.solicitac
 -- audit-migration-style: allow-silent-drop criada nesta migration; o drop so permite reaplicar
 DROP POLICY IF EXISTS ajuste_ponto_decisao ON public.solicitacoes_ajuste_ponto;
 CREATE POLICY ajuste_ponto_decisao ON public.solicitacoes_ajuste_ponto FOR UPDATE TO authenticated
-  USING (public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id))
-  WITH CHECK (public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id));
+  -- o papel por extenso e o que a auditoria de tabelas por empresa reconhece; a funcao tira o proprio pedido
+  USING ((public.pode_gerir_rh(empresa_id) OR public.pode_gerir_pessoas(empresa_id))
+    AND public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id))
+  WITH CHECK ((public.pode_gerir_rh(empresa_id) OR public.pode_gerir_pessoas(empresa_id))
+    AND public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id));
 
 CREATE OR REPLACE FUNCTION public.processar_ajuste_aprovado(p_solicitacao_id uuid)
  RETURNS void
