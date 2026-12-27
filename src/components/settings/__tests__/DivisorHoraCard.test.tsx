@@ -77,7 +77,11 @@ describe('DivisorHoraCard', () => {
         p_motivo: 'Orientação do contador',
       })
     );
-    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(toast.success).toHaveBeenCalledWith(
+        'Divisor da hora atualizado. Recalcule a folha aberta para usar o valor novo.'
+      )
+    );
   });
 
   it.each(['gestor', 'user'])('%s vê, mas não muda', async (papel) => {
@@ -104,7 +108,7 @@ describe('DivisorHoraCard', () => {
     await screen.findByText(/210/);
     preencher('200', 'Orientação do contador');
     fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/.+/)));
     expect(toast.success).not.toHaveBeenCalled();
   });
 });
