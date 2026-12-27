@@ -113,12 +113,12 @@ const LINHAS_POR_PAGINA = 20;
 /**
  * Template único das colunas (cabeçalho e linhas compartilham a régua).
  *
- * A primeira coluna é fixa em `10.5rem` (210px na base de 20px do DS) — largura
+ * A primeira coluna é fixa em `8.5rem` (136px na base de 20px do DS) — largura
  * que cabe avatar, nome e departamento sem truncar a maioria dos nomes. As sete
  * colunas de dia dividem o resto por igual, então os dias continuam
- * proporcionais entre si. O `min-w` do bloco interno (52rem = 1040px) garante
+ * proporcionais entre si. O `min-w` do bloco interno (48rem = 768px) garante
  * que, com o container curto, a grade role na horizontal em vez de esmagar as
- * células (~117px por dia — o mínimo em que o nome do turno mais longo,
+ * células (~85px por dia em 1366 — o mínimo em que o nome do turno mais longo,
  * "Administrativo", e o horário "08:00 – 17:00" ainda cabem inteiros); a coluna
  * de colaboradores é `sticky`, então o nome nunca sai de vista durante a
  * rolagem. Acima disso a grade estica: em 1920 as células passam de 130px e os
@@ -132,7 +132,7 @@ const LINHAS_POR_PAGINA = 20;
  * esticado para alinhar a base com a coluna lateral. Nada de `min-width`
  * maior: largura a mais só voltaria a achatar as células.
  */
-const GRADE = 'grid grid-cols-[minmax(0,10.5rem)_repeat(7,minmax(0,1fr))] gap-1';
+const GRADE = 'grid grid-cols-[minmax(0,8.5rem)_repeat(7,minmax(0,1fr))] gap-1';
 
 /**
  * Largura máxima do bloco da grade (78.5rem = 1570px na base de 20px).
@@ -245,7 +245,7 @@ function CelulaComEscala({
             // `py-1` é PISO, não o respiro final: quem dá os 8–16px acima e
             // abaixo é a centralização — e ele é o que garante que os 48px de
             // altura mínima das telas estreitas (1024/768) não cortem texto.
-            'flex w-full flex-col justify-center overflow-hidden border px-1.5 py-1 text-left',
+            'flex w-full flex-col justify-center overflow-hidden border px-1 py-1 text-left',
             '@min-[121px]:px-2',
             // Três camadas da mesma cor: cor de fundo (a que o hover acende),
             // gradiente por cima (volume) e borda colorida (contorno).
@@ -365,7 +365,7 @@ export function CalendarioSemanal({
           passa da altura disponível, ex.: 20 colaboradores expandidos). */}
       <div className="flex h-full min-h-fit flex-col overflow-hidden rounded-2xl border border-border bg-card/40">
         <div className="flex-1 overflow-x-auto">
-          <div className={cn('mx-auto flex min-h-full w-full min-w-[52rem] flex-col p-2', LARGURA_MAX_GRADE)}>
+          <div className={cn('mx-auto flex min-h-full w-full min-w-[48rem] flex-col p-2', LARGURA_MAX_GRADE)}>
             {/* Cabeçalho: rótulo da primeira coluna + os sete dias.
                 `items-stretch` + `flex items-center` no rótulo: a primeira
                 célula tem a MESMA altura da linha de cabeçalhos e o texto fica
