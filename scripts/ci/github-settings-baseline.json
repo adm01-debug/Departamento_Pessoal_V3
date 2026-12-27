@@ -41,7 +41,19 @@
   ],
   "selected_actions_verified_allowed": true,
   "selected_actions_github_owned_allowed": true,
-  "rulesets_count": 1,
+  "rulesets_count": 2,
+  "rulesets_obrigatorios": [
+    {
+      "nome": "NAO DESLIGAR - ordem do dono 27-12 - trava de banco - pedir rotulo ao joaquim-x na Promo_Ecossistema 200",
+      "situacao": "active",
+      "ramos": [
+        "~DEFAULT_BRANCH"
+      ],
+      "verificacoes": [
+        "Liberacao de banco"
+      ]
+    }
+  ],
   "environments": [
     "copilot",
     "Preview",
