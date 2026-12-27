@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f84dae321421db676b46a472c724d35a7a8f7b6",
+  "commit": "cafc94060ec599db202d50694690885df1807c4e",
   "branch": "main",
-  "data_commit": "2026-12-27T13:31:03Z",
+  "data_commit": "2026-12-27T15:27:04Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cafc940",
+    "data": "2026-12-27",
+    "assunto": "fix(empresas): reativar devolve os acessos e o arquivo de vínculos não se apaga (#2080)"
+   },
    {
     "sha": "8f84dae",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "171b09e",
     "data": "2026-12-25",
     "assunto": "fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)"
-   },
-   {
-    "sha": "110b2a3",
-    "data": "2026-12-25",
-    "assunto": "fix(design): bordas com uma unica opacidade (E083) (#1990)"
    }
   ],
-  "arquivos_mudados_7d": 1034,
+  "arquivos_mudados_7d": 1041,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 140
+    "mudancas": 141
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 140
+    "mudancas": 141
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -226,15 +226,19 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 9
    },
    {
@@ -246,11 +250,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 8
    },
    {
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5583,
-  "arquivos_codigo": 3128,
-  "linhas_codigo": 597973,
+  "arquivos_total": 5587,
+  "arquivos_codigo": 3130,
+  "linhas_codigo": 598073,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -324,11 +324,11 @@
   "modulos": 102,
   "componentes": 771,
   "hooks": 158,
-  "edge_functions": 79,
+  "edge_functions": 80,
   "tabelas": 458,
-  "migrations": 1640,
+  "migrations": 1642,
   "cron_jobs": 45,
-  "testes": 1240,
+  "testes": 1241,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1344,11 +1344,11 @@
   },
   "src/hooks": {
    "arquivos": 269,
-   "linhas": 33491
+   "linhas": 33495
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28485
+   "linhas": 28491
   },
   "src/lib": {
    "arquivos": 53,
@@ -1372,11 +1372,11 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10717
+   "linhas": 10719
   },
   "src/services": {
    "arquivos": 251,
-   "linhas": 52566
+   "linhas": 52580
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 381,
-   "linhas": 48627
+   "arquivos": 383,
+   "linhas": 48701
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,11 +1438,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26987
+   "linhas": 26993
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4522
+   "linhas": 4524
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1538,7 +1538,7 @@
   }
  ],
  "qualidade": {
-  "any": 286,
+  "any": 285,
   "console_log": 721,
   "ts_ignore": 1,
   "eslint_disable": 4,
@@ -1767,7 +1767,8 @@
    "relatorio",
    "sincronizar-bitrix",
    "training-image-dispatch",
-   "training-image-generate"
+   "training-image-generate",
+   "warmup"
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [

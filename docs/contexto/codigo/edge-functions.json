@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 79,
+ "total": 80,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
@@ -435,7 +435,7 @@
    "nome": "assinaturaDigital",
    "entrada": "supabase/functions/assinaturaDigital/index.ts",
    "arquivos": 1,
-   "linhas": 164,
+   "linhas": 165,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1595,7 +1595,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1729,
+   "linhas": 1730,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2135,7 +2135,7 @@
    "nome": "importacao",
    "entrada": "supabase/functions/importacao/index.ts",
    "arquivos": 2,
-   "linhas": 411,
+   "linhas": 430,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3150,6 +3150,30 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "warmup",
+   "entrada": "supabase/functions/warmup/index.ts",
+   "arquivos": 1,
+   "linhas": 11,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
    "testes": 1
   },
   {

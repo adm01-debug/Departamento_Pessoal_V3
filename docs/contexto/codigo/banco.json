@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1640,
+ "migrations": 1642,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -455,7 +455,10 @@
   "fn_consignado_valida_margem",
   "fn_consolidar_batidas",
   "fn_create_default_onboarding_tasks",
+  "fn_departamento_mesma_empresa",
+  "fn_devolver_vinculos_empresa",
   "fn_documentos_afastamento_validacao",
+  "fn_empresa_reativada_devolve_vinculos",
   "fn_enqueue_notification",
   "fn_faltas_sync_faltas_periodo",
   "fn_fila_dlq_check",
@@ -473,7 +476,9 @@
   "fn_update_admissao_checklist",
   "fn_update_candidatura_history",
   "fn_update_ferias_status_by_date",
+  "fn_user_empresas_arquivo_protege",
   "fn_validar_medida_disciplinar_clt",
+  "fn_vinculo_criado_baixa_arquivo",
   "fn_workflow_admissao_auto",
   "folha_conflict_stats",
   "folha_do_colaborador",
@@ -639,6 +644,7 @@
   "purge_rate_limits",
   "qa145_criar_consignado_com_margem",
   "qa154_encerrar_empresa",
+  "qa154_reativar_empresa",
   "qa154_status_empresa",
   "qa198_folha_cabecalho",
   "qa198_folha_consolidar",
@@ -1810,6 +1816,13 @@
    "evento": "insert",
    "tabela": "empresas",
    "funcao": "auto_vincular_admins_empresa"
+  },
+  {
+   "nome": "trg_empresa_reativada_devolve_vinculos",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "empresas",
+   "funcao": "fn_empresa_reativada_devolve_vinculos"
   },
   {
    "nome": "update_empresas_updated_at",
@@ -3161,6 +3174,27 @@
    "evento": "update",
    "tabela": "turnos",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_vinculo_criado_baixa_arquivo",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "user_empresas",
+   "funcao": "fn_vinculo_criado_baixa_arquivo"
+  },
+  {
+   "nome": "trg_user_empresas_arquivo_protege",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "user_empresas_arquivo",
+   "funcao": "fn_user_empresas_arquivo_protege"
+  },
+  {
+   "nome": "trg_user_empresas_arquivo_protege_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "user_empresas_arquivo",
+   "funcao": "fn_user_empresas_arquivo_protege"
   },
   {
    "nome": "set_vagas_updated_at",
@@ -25984,7 +26018,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 11,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "calcular-provisoes",
     "gerar-aej",
@@ -25996,6 +26030,7 @@
    ],
    "triggers": [
     "trg_auto_vincular_admins",
+    "trg_empresa_reativada_devolve_vinculos",
     "update_empresas_updated_at"
    ],
    "sem_rls": false,
@@ -64349,7 +64384,9 @@
     "tabelas-dominio",
     "training-image-generate"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_vinculo_criado_baixa_arquivo"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -64363,6 +64400,20 @@
      "ref": null
     },
     "arquivado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "devolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "devolvido_por": {
      "tipo": "uuid",
      "nn": false,
      "pk": false,
@@ -64442,6 +64493,8 @@
    "colunas_types": {
     "arquivado_em": "string",
     "arquivado_por": "string | null",
+    "devolvido_em": "string | null",
+    "devolvido_por": "string | null",
     "empresa_id": "string",
     "id": "string",
     "is_default": "boolean | null",
@@ -64456,7 +64509,10 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_user_empresas_arquivo_protege",
+    "trg_user_empresas_arquivo_protege_truncate"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -68271,6 +68327,11 @@
   },
   {
    "nome": "qa154_encerrar_empresa",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "qa154_reativar_empresa",
    "definida": true,
    "usada_em": 1
   },

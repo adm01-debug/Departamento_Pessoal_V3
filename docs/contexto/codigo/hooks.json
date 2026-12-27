@@ -4008,7 +4008,7 @@
    "hooks_exportados": [
     "useTodasEmpresas"
    ],
-   "linhas": 58,
+   "linhas": 62,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

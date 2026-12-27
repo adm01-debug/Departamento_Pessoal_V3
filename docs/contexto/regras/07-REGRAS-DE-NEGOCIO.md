@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f84dae321` · branch `main` · 2026-12-27 14:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cafc94060e` · branch `main` · 2026-12-27 15:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -740,6 +740,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tr_comissao_regras_protege | BEFORE UPDATE OR DELETE | `comissao_regras` | `comissao_regras_protege` |  |
 | tr_comissao_regras_protege_truncate | BEFORE TRUNCATE | `comissao_regras` | `comissao_regras_protege` |  |
 | trg_colaborador_conclui_cadastro | BEFORE UPDATE | `colaboradores` | `fn_colaborador_conclui_cadastro` |  |
+| trg_user_empresas_arquivo_protege | BEFORE UPDATE OR DELETE | `user_empresas_arquivo` | `fn_user_empresas_arquivo_protege` |  |
+| trg_user_empresas_arquivo_protege_truncate | BEFORE TRUNCATE | `user_empresas_arquivo` | `fn_user_empresas_arquivo_protege` |  |
+| trg_empresa_reativada_devolve_vinculos | AFTER UPDATE | `empresas` | `fn_empresa_reativada_devolve_vinculos` | `OLD.encerrada_em IS NOT NULL AND NEW.encerrada_em IS NULL` |
+| trg_vinculo_criado_baixa_arquivo | AFTER INSERT | `user_empresas` | `fn_vinculo_criado_baixa_arquivo` |  |
+| trg_departamento_mesma_empresa | BEFORE INSERT OR UPDATE OF RESPONSAVEL_ID, GESTOR_ID, DEPARTAMENTO_PAI_ID, EMPRESA_ID | `departamentos` | `fn_departamento_mesma_empresa` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -918,12 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_enforce_batida_ponto_hash | BEFORE INSERT | `batidas_ponto` | `enforce_batida_ponto_hash` |  |
 | trg_enforce_cnab_remessa_hash | BEFORE INSERT OR UPDATE | `cnab_remessas` | `enforce_cnab_remessa_hash` |  |
 | trg_enforce_desligamento_hash | BEFORE INSERT OR UPDATE | `desligamentos` | `enforce_desligamento_hash` |  |
-| trg_enforce_esocial_evento_hash | BEFORE INSERT OR UPDATE | `esocial_eventos` | `enforce_esocial_evento_hash` |  |
-| trg_enforce_ferias_hash | BEFORE INSERT OR UPDATE | `ferias` | `enforce_ferias_hash` |  |
-| trg_enforce_folha_pagamento_hash | BEFORE INSERT OR UPDATE | `folhas_pagamento` | `enforce_folha_pagamento_hash` |  |
-| trg_enforce_holerite_signed_hash | BEFORE INSERT OR UPDATE | `holerites` | `enforce_holerite_signed_hash` |  |
-| trg_epi_item_ca | BEFORE INSERT OR UPDATE | `epis_fichas_itens` | `validate_epi_item_ca` |  |
-| … +205 linhas — lista completa em `context.json` | | | | |
+| … +210 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1194,6 +1194,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `qa154_encerrar_empresa` | QA-154: empresa % nao encontrada | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
 | `qa154_encerrar_empresa` | QA-154: empresa % ja encerrada em % | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
 | `qa154_encerrar_empresa` | QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `fn_user_empresas_arquivo_protege` | o arquivo de vinculos nao se altera nem se apaga | `supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql` |
+| `qa154_reativar_empresa` | QA-154: apenas administradores podem reativar empresas | `supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql` |
+| `qa154_reativar_empresa` | QA-154: empresa % nao encontrada | `supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql` |
+| `qa154_reativar_empresa` | QA-154: empresa % nao esta encerrada | `supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql` |
+| `fn_departamento_mesma_empresa` | responsavel ou gestor nao e desta empresa | `supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql` |
+| `fn_departamento_mesma_empresa` | departamento pai nao e desta empresa | `supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -1223,13 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_somar_horas_uteis` | horas_uteis_longe_demais: % horas | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_ajustar_para_janela` | janela_invalida: % a % (%) | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_antes_de_gravar` | prazo da tarefa % so muda por quem criou ou pelo chefe do responsavel | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_fechamento` | tarefa % só cancela com motivo | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_fechamento` | motivo "%" não está na lista do quadro | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_fechamento` | tarefa % só conclui com o resultado escrito | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_coluna` | coluna % nao pertence ao quadro % ou tem status diferente de % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| … +340 linhas — lista completa em `context.json` | | |
+| … +346 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -6327,7 +6327,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13352 testes em 1189 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13359 testes em 1190 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6551,6 +6551,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/AmbientesDrPage.test.tsx` | 16 | AmbientesDrPage — ambientes e RPO · lista os ambientes com RTO/RPO e o selo de CI · ambiente com RPO estourado aparece em alerta · erro de leitura mostra estado de erro, não lista vazia … |
 | `src/pages/__tests__/VerificarCienciaPage.test.tsx` | 16 | hashCienciaValido · aceita 64 hexadecimais · aceita maiúsculas e espaços nas bordas · recusa comprimento errado … |
 | `src/schemas/esocial/__tests__/rubricaValidator.test.ts` | 16 | validarRubricaESocial · returns valid for unknown codigo with correct required fields · errors when codigo is missing · errors when descricao is missing … |
+| `src/services/__tests__/empresaService.test.ts` | 16 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
 | `src/services/__tests__/folhaService.test.ts` | 16 | folhaService.list · returns folhas from supabase · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/intervaloService.test.ts` | 16 | intervaloService.listar · returns intervalos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/tabelas/__tests__/beneficiosService.test.ts` | 16 | beneficiariosPlanoService · listar queries beneficiarios_plano · listar returns [] when data is null · criar calls insert … |
@@ -6630,8 +6631,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
-| `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
-| … +889 linhas — lista completa em `context.json` | | |
+| … +890 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

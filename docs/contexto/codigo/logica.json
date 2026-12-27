@@ -514,7 +514,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26987,
+   "linhas": 26993,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2408,7 +2408,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4522,
+   "linhas": 4524,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3842,15 +3842,15 @@
    "arquivo": "src/services/empresaService.ts",
    "camada": "services",
    "exports": [
+    "EmpresaReativada",
     "empresaService"
    ],
    "export_default": null,
-   "linhas": 75,
-   "tabelas": [
-    "empresas"
-   ],
+   "linhas": 69,
+   "tabelas": [],
    "rpcs": [
-    "qa154_encerrar_empresa"
+    "qa154_encerrar_empresa",
+    "qa154_reativar_empresa"
    ],
    "edges": [],
    "env": [],

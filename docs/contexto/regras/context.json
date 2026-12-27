@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f84dae321421db676b46a472c724d35a7a8f7b6",
+  "sha": "cafc94060ec599db202d50694690885df1807c4e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 14:19 UTC",
-  "files_total": 5601,
-  "code_files": 4852,
-  "code_lines": 715068
+  "generated_at": "2026-12-27 15:36 UTC",
+  "files_total": 5605,
+  "code_files": 4856,
+  "code_lines": 715378
  },
  "version": "1.3.2",
- "facts_hash": "69d60ed0fe1abe83",
+ "facts_hash": "5a9ec1ada23e9d27",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -412,8 +412,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1726,
-   ".ts": 1464,
+   ".sql": 1728,
+   ".ts": 1466,
    ".tsx": 1339,
    ".mjs": 290,
    ".js": 15,
@@ -43447,6 +43447,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "devolvido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+     },
+     {
+      "name": "devolvido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
      }
     ],
     "constraints": [],
@@ -59522,6 +59536,51 @@
     "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
    },
    {
+    "name": "trg_user_empresas_arquivo_protege",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "user_empresas_arquivo",
+    "function": "fn_user_empresas_arquivo_protege",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_user_empresas_arquivo_protege_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "user_empresas_arquivo",
+    "function": "fn_user_empresas_arquivo_protege",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_empresa_reativada_devolve_vinculos",
+    "when": "AFTER UPDATE",
+    "table": "empresas",
+    "function": "fn_empresa_reativada_devolve_vinculos",
+    "condition": "OLD.encerrada_em IS NOT NULL AND NEW.encerrada_em IS NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_vinculo_criado_baixa_arquivo",
+    "when": "AFTER INSERT",
+    "table": "user_empresas",
+    "function": "fn_vinculo_criado_baixa_arquivo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_departamento_mesma_empresa",
+    "when": "BEFORE INSERT OR UPDATE OF RESPONSAVEL_ID, GESTOR_ID, DEPARTAMENTO_PAI_ID, EMPRESA_ID",
+    "table": "departamentos",
+    "function": "fn_departamento_mesma_empresa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -71702,6 +71761,103 @@
      "v_id"
     ]
    },
+   "fn_user_empresas_arquivo_protege": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP <> 'UPDATE' OR OLD.devolvido_em IS NOT NULL OR NEW.devolvido_em IS NULL OR to_jsonb(NEW) - '{devolvido_em,devolvido_por}'::text[] IS DISTINCT FROM to_jsonb(OLD) - '{devolvido_em,devolvido_por}'::text[] THEN RAISE EXCEPTION 'o arquivo de vinculos nao se altera nem se apaga' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "raises": [
+     "o arquivo de vinculos nao se altera nem se apaga"
+    ],
+    "tables": [
+     "to_jsonb"
+    ]
+   },
+   "fn_devolver_vinculos_empresa": {
+    "args": "p_empresa_id uuid, p_arquivado_em timestamptz",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_devolvidos integer; BEGIN WITH pendentes AS ( SELECT a.* FROM public.user_empresas_arquivo a JOIN auth.users u ON u.id = a.user_id WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = p_arquivado_em AND a.devolvido_em IS NULL AND (u.banned_until IS NULL OR u.banned_until <= now()) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.user_id = a.user_id AND c.empresa_id = a.empresa_id AND c.status = 'desligado') ), voltaram AS ( INSERT INTO public.user_empresas (id, user_id, empresa_id, is_default, created_at) SELECT p.vinculo_id, p.user_id, p.empresa_id, coalesce(p.is_default, false) AND NOT EXISTS ( SELECT 1 FROM public.user_empresas e WHERE e.user_id = p.user_id AND e.i …",
+    "raises": [],
+    "tables": [
+     "auth",
+     "colaboradores",
+     "pendentes",
+     "user_empresas",
+     "user_empresas_arquivo",
+     "voltaram"
+    ]
+   },
+   "fn_empresa_reativada_devolve_vinculos": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.fn_devolver_vinculos_empresa(NEW.id, OLD.encerrada_em); RETURN NULL; END",
+    "raises": [],
+    "tables": []
+   },
+   "fn_vinculo_criado_baixa_arquivo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.user_empresas_arquivo SET devolvido_em = now(), devolvido_por = auth.uid() WHERE user_id = NEW.user_id AND empresa_id = NEW.empresa_id AND devolvido_em IS NULL; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "user_empresas_arquivo"
+    ]
+   },
+   "qa154_reativar_empresa": {
+    "args": "p_empresa_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_encerrada timestamptz; v_arquivado timestamptz; v_antes integer; v_pendentes integer; BEGIN IF NOT coalesce(public.is_admin(v_uid), false) THEN RAISE EXCEPTION 'QA-154: apenas administradores podem reativar empresas' USING ERRCODE = '42501'; END IF; SELECT encerrada_em INTO v_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002'; END IF; v_arquivado := coalesce(v_encerrada, (SELECT max(a.arquivado_em) FROM public.user_empresas_arquivo a WHERE a.empresa_id = p_empresa_id)); SELECT count(*) INTO v_antes FROM public.user_empresas_arquivo a W …",
+    "raises": [
+     "QA-154: apenas administradores podem reativar empresas",
+     "QA-154: empresa % nao encontrada",
+     "QA-154: empresa % nao esta encerrada"
+    ],
+    "tables": [
+     "audit_log",
+     "empresas",
+     "user_empresas_arquivo",
+     "v_antes",
+     "v_encerrada",
+     "v_pendentes"
+    ]
+   },
+   "fn_departamento_mesma_empresa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF EXISTS (SELECT 1 FROM unnest(ARRAY[NEW.responsavel_id, NEW.gestor_id]) AS x(id) WHERE x.id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = x.id AND c.empresa_id = NEW.empresa_id)) THEN RAISE EXCEPTION 'responsavel ou gestor nao e desta empresa' USING ERRCODE = '23514'; END IF; IF NEW.departamento_pai_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.departamentos d WHERE d.id = NEW.departamento_pai_id AND d.empresa_id = NEW.empresa_id) THEN RAISE EXCEPTION 'departamento pai nao e desta empresa' USING ERRCODE = '23514'; END IF; RETURN NEW; END",
+    "raises": [
+     "responsavel ou gestor nao e desta empresa",
+     "departamento pai nao e desta empresa"
+    ],
+    "tables": [
+     "colaboradores",
+     "departamentos",
+     "unnest"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -82912,6 +83068,8 @@
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql",
    "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
    "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+   "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+   "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -98424,6 +98582,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_user_empresas_arquivo_protege",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_devolver_vinculos_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_empresa_reativada_devolve_vinculos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_vinculo_criado_baixa_arquivo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa154_reativar_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "qa154_reativar_empresa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_departamento_mesma_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -101861,6 +102091,36 @@
     "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
    },
    {
+    "function": "fn_user_empresas_arquivo_protege",
+    "msg": "o arquivo de vinculos nao se altera nem se apaga",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "qa154_reativar_empresa",
+    "msg": "QA-154: apenas administradores podem reativar empresas",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "qa154_reativar_empresa",
+    "msg": "QA-154: empresa % nao encontrada",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "qa154_reativar_empresa",
+    "msg": "QA-154: empresa % nao esta encerrada",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "fn_departamento_mesma_empresa",
+    "msg": "responsavel ou gestor nao e desta empresa",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "fn_departamento_mesma_empresa",
+    "msg": "departamento pai nao e desta empresa",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -104671,6 +104931,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -104948,6 +105209,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -105204,6 +105466,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -105427,6 +105690,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -105641,6 +105905,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -105869,6 +106134,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -106061,6 +106327,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -106281,6 +106548,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -106481,6 +106749,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -106676,6 +106945,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -106939,6 +107209,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -107257,6 +107528,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -107542,6 +107814,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -107735,6 +108008,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -108034,6 +108308,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -108275,6 +108550,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -108416,6 +108692,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -108609,6 +108886,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -108795,6 +109073,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -108827,6 +109106,7 @@
      "get_user_roles",
      "log_frontend_error",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "registrar_auditoria",
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
@@ -109015,6 +109295,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -109208,6 +109489,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -109401,6 +109683,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -109579,6 +109862,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -109752,6 +110036,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -110537,6 +110822,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -110756,6 +111042,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -110982,6 +111269,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -111173,6 +111461,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -111438,6 +111727,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -111724,6 +112014,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -111946,6 +112237,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -112208,6 +112500,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -112436,6 +112729,7 @@
      "pode_gerir_avaliacoes",
      "processar_ajuste_aprovado",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "reconciliar_afdt",
      "record_pii_access",
      "registrar_auditoria",
@@ -112578,6 +112872,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -112778,6 +113073,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -112971,6 +113267,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -113110,6 +113407,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -113309,6 +113607,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -113535,6 +113834,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -113835,6 +114135,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -114028,6 +114329,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -114226,6 +114528,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -114420,6 +114723,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -114802,6 +115106,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -115033,6 +115338,7 @@
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "qa154_encerrar_empresa",
+     "qa154_reativar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -117061,6 +117367,23 @@
     "external": [],
     "invokes": [],
     "doc": "Remediação de auditoria (achado E1 / CRÍTICO): • JWT + CSRF obrigatórios (antes: sem autenticação alguma, service_role exposto) • Tenant scope: caller precisa pertencer à empresa do colaborador ou ser admin • QA-043: NAO compara rostos por IA. Grava a foto e marca a batida como pendente de conferenc …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "warmup",
+    "file": "supabase/functions/warmup/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "n/d",
+    "tables": [],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "Fora do ar de propósito: o aquecimento saiu do sistema (QA-183, 12/2026) e ninguém a chama, mas a versão antiga continuava publicada. Só responde isto.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -120832,7 +121155,7 @@
   {
    "module": "src/hooks",
    "files": 269,
-   "lines": 33491,
+   "lines": 33495,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -121581,7 +121904,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10717,
+   "lines": 10719,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -121685,7 +122008,7 @@
   {
    "module": "src/services",
    "files": 251,
-   "lines": 52566,
+   "lines": 52580,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -121959,7 +122282,7 @@
     "dominioAlterdataService.ts: DominioConfig, AlterdataConfig, SyncResult, SyncError, dominioService, alterdataService",
     "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow",
     "edgeFunctionsService.ts: EdgeFunctionErrorField, EdgeFunctionInvokeError, lerCamposDoErro, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult",
-    "empresaService.ts: empresaService"
+    "empresaService.ts: EmpresaReativada, empresaService"
    ],
    "docs": [
     "assistenteIAService.ts: P5-081: Assistente IA — service layer Simulação de cenários: 1. Edge function timeout (30s) → AbortController + friendly error 2. Request em andamento → cancela anterior (same-key cancellation) 3. 401 Unauthorized → refresh token + retry 4. Resposta malformada → fallback com mensagem CLT 5. Offline …",
@@ -122400,8 +122723,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 381,
-   "lines": 48627,
+   "files": 383,
+   "lines": 48701,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -122665,8 +122988,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1640,
-   "lines": 124984,
+   "files": 1642,
+   "lines": 125200,
    "tables": [
     "colaboradores",
     "documentos",
@@ -122934,7 +123257,8 @@
      "src/hooks/useAdmissaoWorkflow.ts",
      "src/hooks/useAssinaturaDigital.ts",
      "src/hooks/useContratacaoDigital.ts",
-     "src/services/contratacaoService.ts"
+     "src/services/contratacaoService.ts",
+     "supabase/functions/assinaturaDigital/index.ts"
     ],
     "update": [
      "supabase/functions/assinaturaDigital/index.ts"
@@ -124199,8 +124523,7 @@
     ],
     "update": [
      "src/components/settings/InlineTabs.tsx",
-     "src/hooks/useEmpresas.ts",
-     "src/services/empresaService.ts"
+     "src/hooks/useEmpresas.ts"
     ],
     "delete": [
      "supabase/tests/storage_documentos_tenant_isolation.test.ts"
@@ -126710,7 +127033,6 @@
    ],
    "admissao_tokens": [
     "admissao_id",
-    "assinado_em",
     "contrato_assinado",
     "data_expiracao",
     "email_candidato",
@@ -130169,6 +130491,9 @@
     "supabase/functions/emprestimo-consignado/index.ts"
    ],
    "qa154_encerrar_empresa": [
+    "src/services/empresaService.ts"
+   ],
+   "qa154_reativar_empresa": [
     "src/services/empresaService.ts"
    ],
    "qa198_folha_cabecalho": [
@@ -240106,6 +240431,18 @@
     "name": "delegates to listar and returns the same result"
    },
    {
+    "file": "src/services/__tests__/empresaService.test.ts",
+    "name": "empresaService.reativar"
+   },
+   {
+    "file": "src/services/__tests__/empresaService.test.ts",
+    "name": "reativa pelo banco, que devolve os acessos arquivados; nunca muda a tabela direto"
+   },
+   {
+    "file": "src/services/__tests__/empresaService.test.ts",
+    "name": "repassa a recusa do banco"
+   },
+   {
     "file": "src/services/__tests__/encryptionService.test.ts",
     "name": "validateCPF"
    },
@@ -250922,6 +251259,10 @@
     "name": "assinaturaDigital: com o token do link confere e assina"
    },
    {
+    "file": "supabase/functions/assinaturaDigital/papel.test.ts",
+    "name": "assinaturaDigital: a lista é do administrador e não leva o token do link"
+   },
+   {
     "file": "supabase/functions/assistente-ia/schema.test.ts",
     "name": "QA-045: injecao por role=system no historico e recusada"
    },
@@ -251826,6 +252167,14 @@
     "name": "importacao: dependente sem a pessoa informada é recusado"
    },
    {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao: pessoa vazia não derruba; identificador inválido é recusado com o motivo"
+   },
+   {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao: responsável e gestor também têm de ser da empresa"
+   },
+   {
     "file": "supabase/functions/importacao/parserTeto.test.ts",
     "name": "aborta ao passar de 5000 linhas (teto padrão)"
    },
@@ -252576,6 +252925,10 @@
    {
     "file": "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
     "name": "nenhum caminho produz veredito automatico (429/JSON invalido/excecao)"
+   },
+   {
+    "file": "supabase/functions/warmup/index.test.ts",
+    "name": "warmup: responde 410 a qualquer chamada"
    },
    {
     "file": "supabase/functions/webhook/index.test.ts",
@@ -266559,6 +266912,51 @@
     "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
    },
    {
+    "name": "trg_user_empresas_arquivo_protege",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "user_empresas_arquivo",
+    "function": "fn_user_empresas_arquivo_protege",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_user_empresas_arquivo_protege_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "user_empresas_arquivo",
+    "function": "fn_user_empresas_arquivo_protege",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_empresa_reativada_devolve_vinculos",
+    "when": "AFTER UPDATE",
+    "table": "empresas",
+    "function": "fn_empresa_reativada_devolve_vinculos",
+    "condition": "OLD.encerrada_em IS NOT NULL AND NEW.encerrada_em IS NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_vinculo_criado_baixa_arquivo",
+    "when": "AFTER INSERT",
+    "table": "user_empresas",
+    "function": "fn_vinculo_criado_baixa_arquivo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "name": "trg_departamento_mesma_empresa",
+    "when": "BEFORE INSERT OR UPDATE OF RESPONSAVEL_ID, GESTOR_ID, DEPARTAMENTO_PAI_ID, EMPRESA_ID",
+    "table": "departamentos",
+    "function": "fn_departamento_mesma_empresa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -278739,6 +279137,103 @@
      "v_id"
     ]
    },
+   "fn_user_empresas_arquivo_protege": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP <> 'UPDATE' OR OLD.devolvido_em IS NOT NULL OR NEW.devolvido_em IS NULL OR to_jsonb(NEW) - '{devolvido_em,devolvido_por}'::text[] IS DISTINCT FROM to_jsonb(OLD) - '{devolvido_em,devolvido_por}'::text[] THEN RAISE EXCEPTION 'o arquivo de vinculos nao se altera nem se apaga' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "raises": [
+     "o arquivo de vinculos nao se altera nem se apaga"
+    ],
+    "tables": [
+     "to_jsonb"
+    ]
+   },
+   "fn_devolver_vinculos_empresa": {
+    "args": "p_empresa_id uuid, p_arquivado_em timestamptz",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_devolvidos integer; BEGIN WITH pendentes AS ( SELECT a.* FROM public.user_empresas_arquivo a JOIN auth.users u ON u.id = a.user_id WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = p_arquivado_em AND a.devolvido_em IS NULL AND (u.banned_until IS NULL OR u.banned_until <= now()) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.user_id = a.user_id AND c.empresa_id = a.empresa_id AND c.status = 'desligado') ), voltaram AS ( INSERT INTO public.user_empresas (id, user_id, empresa_id, is_default, created_at) SELECT p.vinculo_id, p.user_id, p.empresa_id, coalesce(p.is_default, false) AND NOT EXISTS ( SELECT 1 FROM public.user_empresas e WHERE e.user_id = p.user_id AND e.i …",
+    "raises": [],
+    "tables": [
+     "auth",
+     "colaboradores",
+     "pendentes",
+     "user_empresas",
+     "user_empresas_arquivo",
+     "voltaram"
+    ]
+   },
+   "fn_empresa_reativada_devolve_vinculos": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.fn_devolver_vinculos_empresa(NEW.id, OLD.encerrada_em); RETURN NULL; END",
+    "raises": [],
+    "tables": []
+   },
+   "fn_vinculo_criado_baixa_arquivo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.user_empresas_arquivo SET devolvido_em = now(), devolvido_por = auth.uid() WHERE user_id = NEW.user_id AND empresa_id = NEW.empresa_id AND devolvido_em IS NULL; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "user_empresas_arquivo"
+    ]
+   },
+   "qa154_reativar_empresa": {
+    "args": "p_empresa_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_encerrada timestamptz; v_arquivado timestamptz; v_antes integer; v_pendentes integer; BEGIN IF NOT coalesce(public.is_admin(v_uid), false) THEN RAISE EXCEPTION 'QA-154: apenas administradores podem reativar empresas' USING ERRCODE = '42501'; END IF; SELECT encerrada_em INTO v_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002'; END IF; v_arquivado := coalesce(v_encerrada, (SELECT max(a.arquivado_em) FROM public.user_empresas_arquivo a WHERE a.empresa_id = p_empresa_id)); SELECT count(*) INTO v_antes FROM public.user_empresas_arquivo a W …",
+    "raises": [
+     "QA-154: apenas administradores podem reativar empresas",
+     "QA-154: empresa % nao encontrada",
+     "QA-154: empresa % nao esta encerrada"
+    ],
+    "tables": [
+     "audit_log",
+     "empresas",
+     "user_empresas_arquivo",
+     "v_antes",
+     "v_encerrada",
+     "v_pendentes"
+    ]
+   },
+   "fn_departamento_mesma_empresa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF EXISTS (SELECT 1 FROM unnest(ARRAY[NEW.responsavel_id, NEW.gestor_id]) AS x(id) WHERE x.id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = x.id AND c.empresa_id = NEW.empresa_id)) THEN RAISE EXCEPTION 'responsavel ou gestor nao e desta empresa' USING ERRCODE = '23514'; END IF; IF NEW.departamento_pai_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.departamentos d WHERE d.id = NEW.departamento_pai_id AND d.empresa_id = NEW.empresa_id) THEN RAISE EXCEPTION 'departamento pai nao e desta empresa' USING ERRCODE = '23514'; END IF; RETURN NEW; END",
+    "raises": [
+     "responsavel ou gestor nao e desta empresa",
+     "departamento pai nao e desta empresa"
+    ],
+    "tables": [
+     "colaboradores",
+     "departamentos",
+     "unnest"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -281661,6 +282156,36 @@
     "function": "qa154_encerrar_empresa",
     "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
     "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "fn_user_empresas_arquivo_protege",
+    "msg": "o arquivo de vinculos nao se altera nem se apaga",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "qa154_reativar_empresa",
+    "msg": "QA-154: apenas administradores podem reativar empresas",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "qa154_reativar_empresa",
+    "msg": "QA-154: empresa % nao encontrada",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "qa154_reativar_empresa",
+    "msg": "QA-154: empresa % nao esta encerrada",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "fn_departamento_mesma_empresa",
+    "msg": "responsavel ou gestor nao e desta empresa",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "function": "fn_departamento_mesma_empresa",
+    "msg": "departamento pai nao e desta empresa",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
    },
    {
     "function": "acesso_pode",
@@ -297353,6 +297878,8 @@
    "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
    "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
    "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
+   "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+   "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -297550,7 +298077,10 @@
    "fn_consignado_valida_margem",
    "fn_consolidar_batidas",
    "fn_create_default_onboarding_tasks",
+   "fn_departamento_mesma_empresa",
+   "fn_devolver_vinculos_empresa",
    "fn_documentos_afastamento_validacao",
+   "fn_empresa_reativada_devolve_vinculos",
    "fn_enqueue_notification",
    "fn_faltas_sync_faltas_periodo",
    "fn_folha_itens_bloquear_pos_pagamento",
@@ -297563,6 +298093,7 @@
    "fn_update_admissao_checklist",
    "fn_update_candidatura_history",
    "fn_validar_medida_disciplinar_clt",
+   "fn_vinculo_criado_baixa_arquivo",
    "fn_workflow_admissao_auto",
    "folha_conflict_stats",
    "folha_do_colaborador",
@@ -297673,6 +298204,7 @@
    "purge_rate_limits",
    "qa145_criar_consignado_com_margem",
    "qa154_encerrar_empresa",
+   "qa154_reativar_empresa",
    "qa154_status_empresa",
    "qa198_folha_cabecalho",
    "qa198_folha_consolidar",
@@ -312799,6 +313331,78 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_user_empresas_arquivo_protege",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_devolver_vinculos_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_empresa_reativada_devolve_vinculos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_vinculo_criado_baixa_arquivo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa154_reativar_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "qa154_reativar_empresa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_departamento_mesma_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql"
    },
    {
     "kind": "revoke",
@@ -367928,7 +368532,7 @@
   },
   "src/hooks/useTodasEmpresas.ts": {
    "path": "src/hooks/useTodasEmpresas.ts",
-   "lines": 58,
+   "lines": 62,
    "exports": [
     "function useTodasEmpresas"
    ],
@@ -383754,7 +384358,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4522,
+   "lines": 4524,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -387859,23 +388463,14 @@
   },
   "src/services/empresaService.ts": {
    "path": "src/services/empresaService.ts",
-   "lines": 75,
+   "lines": 69,
    "exports": [
+    "interface EmpresaReativada",
     "const empresaService"
    ],
-   "tables": [
-    {
-     "table": "empresas",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "empresas": [
-     "id"
-    ]
-   },
    "rpc": [
-    "qa154_encerrar_empresa"
+    "qa154_encerrar_empresa",
+    "qa154_reativar_empresa"
    ],
    "rule_comments": [
     "prazo legal de guarda. */"
@@ -392692,7 +393287,7 @@
   },
   "src/services/__tests__/empresaService.test.ts": {
    "path": "src/services/__tests__/empresaService.test.ts",
-   "lines": 113,
+   "lines": 133,
    "is_test": true,
    "tests": [
     "empresaService.listar",
@@ -392707,7 +393302,10 @@
     "throws on DB error",
     "selects with count:exact",
     "empresaService.list",
-    "delegates to listar and returns the same result"
+    "delegates to listar and returns the same result",
+    "empresaService.reativar",
+    "reativa pelo banco, que devolve os acessos arquivados; nunca muda a tabela direto",
+    "repassa a recusa do banco"
    ]
   },
   "src/services/__tests__/encryptionService.test.ts": {
@@ -401962,7 +402560,7 @@
   },
   "supabase/functions/_shared/contratos/registro.ts": {
    "path": "supabase/functions/_shared/contratos/registro.ts",
-   "lines": 351,
+   "lines": 352,
    "exports": [
     "interface ContratoComSchema",
     "type Contrato",
@@ -404159,7 +404757,7 @@
   },
   "supabase/functions/assinaturaDigital/index.ts": {
    "path": "supabase/functions/assinaturaDigital/index.ts",
-   "lines": 164,
+   "lines": 165,
    "exports": [
     "function handler"
    ],
@@ -404182,16 +404780,14 @@
     },
     {
      "table": "admissao_tokens",
-     "op": "select"
+     "op": "ref"
     }
    ],
    "table_cols": {
     "admissao_tokens": [
-     "assinado_em",
      "contrato_assinado",
      "data_expiracao",
      "id",
-     "token",
      "token_hash"
     ]
    },
@@ -404226,11 +404822,12 @@
   },
   "supabase/functions/assinaturaDigital/papel.test.ts": {
    "path": "supabase/functions/assinaturaDigital/papel.test.ts",
-   "lines": 31,
+   "lines": 37,
    "is_test": true,
    "tests": [
     "assinaturaDigital: só o id não basta, tem de vir o token do link",
-    "assinaturaDigital: com o token do link confere e assina"
+    "assinaturaDigital: com o token do link confere e assina",
+    "assinaturaDigital: a lista é do administrador e não leva o token do link"
    ]
   },
   "supabase/functions/assistente-ia/index.ts": {
@@ -408258,7 +408855,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 519,
+   "lines": 520,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -409752,7 +410349,7 @@
   },
   "supabase/functions/importacao/index.ts": {
    "path": "supabase/functions/importacao/index.ts",
-   "lines": 340,
+   "lines": 359,
    "exports": [
     "function parseCSVStrict",
     "function handler"
@@ -409819,7 +410416,7 @@
   },
   "supabase/functions/importacao/papel.test.ts": {
    "path": "supabase/functions/importacao/papel.test.ts",
-   "lines": 45,
+   "lines": 70,
    "is_test": true,
    "params": [
     {
@@ -409830,7 +410427,9 @@
    "tests": [
     "importacao ${tabela}: exige empresa e papel de RH",
     "importacao ${tabela}: RH grava para pessoa da empresa e não para a de fora",
-    "importacao: dependente sem a pessoa informada é recusado"
+    "importacao: dependente sem a pessoa informada é recusado",
+    "importacao: pessoa vazia não derruba; identificador inválido é recusado com o motivo",
+    "importacao: responsável e gestor também têm de ser da empresa"
    ]
   },
   "supabase/functions/importacao/parserTeto.test.ts": {
@@ -413693,6 +414292,22 @@
    ],
    "doc": "Remediação de auditoria (achado E1 / CRÍTICO): • JWT + CSRF obrigatórios (antes: sem autenticação alguma, service_role exposto) • Tenant scope: caller precisa pertencer à empresa do colaborador ou ser admin • QA-043: NAO compara rostos por IA. Grava a foto e marca a batida como pendente de conferenc …",
    "uses_service_role": true
+  },
+  "supabase/functions/warmup/index.test.ts": {
+   "path": "supabase/functions/warmup/index.test.ts",
+   "lines": 10,
+   "is_test": true,
+   "tests": [
+    "warmup: responde 410 a qualquer chamada"
+   ]
+  },
+  "supabase/functions/warmup/index.ts": {
+   "path": "supabase/functions/warmup/index.ts",
+   "lines": 11,
+   "exports": [
+    "function handler"
+   ],
+   "doc": "Fora do ar de propósito: o aquecimento saiu do sistema (QA-183, 12/2026) e ninguém a chama, mas a versão antiga continuava publicada. Só responde isto."
   },
   "supabase/functions/webhook/contract_test.ts": {
    "path": "supabase/functions/webhook/contract_test.ts",
@@ -421527,6 +422142,16 @@
    "path": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
    "lines": 36
   },
+  "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql": {
+   "path": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+   "lines": 184,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql": {
+   "path": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql",
+   "lines": 32,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -421982,10 +422607,35 @@
   }
  },
  "git": {
-  "sha": "8f84dae321421db676b46a472c724d35a7a8f7b6",
+  "sha": "cafc94060ec599db202d50694690885df1807c4e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "cafc940",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(empresas): reativar devolve os acessos e o arquivo de vínculos não se apaga (#2080)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "src/hooks/useTodasEmpresas.ts",
+     "src/integrations/supabase/types.ts",
+     "src/schemas/tableColumns.ts",
+     "src/services/__tests__/empresaService.test.ts",
+     "src/services/empresaService.ts",
+     "supabase/functions/_shared/contratos/registro.ts",
+     "supabase/functions/assinaturaDigital/index.ts",
+     "supabase/functions/assinaturaDigital/papel.test.ts",
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/functions/external-db-bridge/validation.ts",
+     "supabase/functions/importacao/index.ts",
+     "supabase/functions/importacao/papel.test.ts",
+     "supabase/functions/warmup/index.test.ts",
+     "supabase/functions/warmup/index.ts",
+     "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+     "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql"
+    ]
+   },
    {
     "sha": "8f84dae",
     "date": "2026-12-27",
@@ -423500,39 +424150,6 @@
      "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
      "src/components/banco-horas/LancamentoBancoHorasDialog.tsx"
     ]
-   },
-   {
-    "sha": "9b2a547",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     ".promo-tarefas.lock",
-     "scripts/.types-drift-baseline.json",
-     "scripts/check-promo-tarefas.mjs",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
-     "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
-     "supabase/functions/_shared/promo-tarefas/http.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/migrations/20261224200000_promo_eventos_kit_0201.sql",
-     "supabase/migrations/20261224200000_promo_eventos_kit_0201.verify.sql",
-     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-     "supabase/promo-tarefas/promo_acessos_modelo.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -423545,15 +424162,19 @@
     6
    ],
    [
+    ".github/workflows/canonical-migrations.yml",
+    4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
     "inventario/estado/rotas.json",
     4
    ],
    [
     "src/pages/LoginPage.tsx",
-    4
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
     4
    ],
    [
@@ -423589,31 +424210,27 @@
     4
    ],
    [
+    "src/schemas/tableColumns.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/contratos/registro.ts",
+    3
+   ],
+   [
+    "supabase/functions/assinaturaDigital/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/importacao/index.ts",
+    3
+   ],
+   [
     "src/components/treinamentos/TurmaCard.tsx",
     3
    ],
    [
     "src/index.css",
-    3
-   ],
-   [
-    "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "src/services/edgeFunctionsService.ts",
-    3
-   ],
-   [
-    "src/components/dashboard/SystemStatusCard.tsx",
-    3
-   ],
-   [
-    "src/components/settings/SystemHealthTab.tsx",
     3
    ]
   ]

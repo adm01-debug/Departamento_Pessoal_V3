@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1240,
+ "total": 1241,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1190
+  "unit": 1191
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 178
+   "arquivos": 179
   },
   {
    "padrao": "e2e/",
@@ -8985,11 +8985,11 @@
   {
    "arquivo": "src/services/__tests__/empresaService.test.ts",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 133,
    "testa": [
     "src/services/empresaService.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "src/services/__tests__/encryptionService.test.ts",
@@ -10704,13 +10704,13 @@
   {
    "arquivo": "supabase/functions/assinaturaDigital/papel.test.ts",
    "tipo": "unit",
-   "linhas": 31,
+   "linhas": 37,
    "testa": [
     "supabase/functions/_shared/integrityHash.ts",
     "supabase/functions/_shared/supabaseFalso.ts",
     "supabase/functions/assinaturaDigital/index.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/assistente-ia/schema.test.ts",
@@ -11099,12 +11099,12 @@
   {
    "arquivo": "supabase/functions/importacao/papel.test.ts",
    "tipo": "unit",
-   "linhas": 45,
+   "linhas": 70,
    "testa": [
     "supabase/functions/_shared/supabaseFalso.ts",
     "supabase/functions/importacao/index.ts"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/importacao/parserTeto.test.ts",
@@ -11475,6 +11475,15 @@
     "supabase/functions/validar-biometria/decisaoBiometria.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/warmup/index.test.ts",
+   "tipo": "unit",
+   "linhas": 10,
+   "testa": [
+    "supabase/functions/warmup/index.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "supabase/functions/webhook/index.test.ts",
@@ -12664,6 +12673,7 @@
   "supabase/functions/upload-certificado/certRow.ts": 1,
   "supabase/functions/upload-certificado/duplicata.ts": 1,
   "supabase/functions/validar-biometria/decisaoBiometria.ts": 1,
+  "supabase/functions/warmup/index.ts": 1,
   "supabase/functions/webhook/versionamento.ts": 1,
   "supabase/functions/zapp-sync-identidades/index.ts": 1,
   "supabase/functions/zapp-sync-identidades/payload.ts": 1
