@@ -93,6 +93,7 @@ import {
   type OrdemOnboarding,
 } from '@/components/admissoes/onboardingDerivacoes';
 import type { KitOnboarding, KitOnboardingInput } from '@/services/onboardingJornadaService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /** Teto do `custom` da cascata (mesma trava das outras grades do produto). */
 const MAX_STAGGER_INDEX = 5;

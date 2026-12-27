@@ -25,7 +25,9 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
+
 import { dataLocal } from '@/utils/dateLocal';
+
 
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
@@ -102,7 +104,12 @@ export default function FaltasPage() {
   const [statusFilter, setStatusFilter] = useState('todos');
   /** Falta escolhida para rejeitar: o diálogo só abre com clique explícito. */
   const [rejeitarAlvo, setRejeitarAlvo] = useState<FaltaComColaborador | null>(null);
-  const { data: faltas = [], isLoading } = useQuery<FaltaComColaborador[]>({
+  const {
+    data: faltas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<FaltaComColaborador[]>({
     queryKey: ['faltas', empresaAtual?.id],
     queryFn: () => faltasService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -179,6 +186,13 @@ export default function FaltasPage() {
   });
 
   if (isLoading)
+    return (
+      <PageLayout title="Faltas">
+        <Spinner />
+      </PageLayout>
+    );
+
+  if (isError)
     return (
       <PageLayout title="Faltas">
         <Spinner />

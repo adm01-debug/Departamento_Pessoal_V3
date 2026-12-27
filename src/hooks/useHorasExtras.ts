@@ -60,6 +60,7 @@ export function useHorasExtras() {
   return {
     solicitacoes: query.data || [],
     isLoading: query.isLoading,
+    isError: query.isError,
     criar: criarMutation.mutateAsync,
     aprovar: aprovarMutation.mutateAsync,
     rejeitar: rejeitarMutation.mutateAsync,

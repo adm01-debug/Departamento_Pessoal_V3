@@ -34,7 +34,9 @@ import type { MedidaFormState } from '@/components/medidas-disciplinares/medidaF
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
 import { Plus, AlertTriangle } from 'lucide-react';
+
 import { dataLocal } from '@/utils/dateLocal';
+
 
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
 
@@ -63,7 +65,12 @@ export default function MedidasDisciplinaresPage() {
   });
   const isRHOrAdmin = (userRoles as string[]).some((r: string) => r === 'admin' || r === 'rh');
 
-  const { data: medidas = [], isLoading } = useQuery({
+  const {
+    data: medidas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['medidas-disciplinares', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -275,6 +282,11 @@ export default function MedidasDisciplinaresPage() {
           <TabsContent value="lista" className="mt-4">
             {isLoading ? (
               <TableSkeleton rows={6} columns={9} />
+            ) : isError ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar as medidas disciplinares"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : (
               <MedidasTable
                 data={filtered}

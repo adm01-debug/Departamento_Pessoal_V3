@@ -40,7 +40,9 @@ import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
 
 
+
 import { dataLocal } from '@/utils/dateLocal';
+
 
 
 
@@ -217,7 +219,7 @@ export default function SegurosVidaPage() {
     }
   };
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['seguros-vida', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('seguros_vida').select('*').order('created_at', { ascending: false });
@@ -541,6 +543,14 @@ export default function SegurosVidaPage() {
               {isLoading ? (
                 <div className="p-8 flex justify-center">
                   <Spinner />
+                </div>
+              ) : isError ? (
+                <div className="p-4">
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os seguros de vida"
+                    onTentarNovamente={() => void refetch()}
+                  />
                 </div>
               ) : (
                 <Table>

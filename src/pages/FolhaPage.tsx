@@ -38,13 +38,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
   const { exportarExcel } = useExcelExport();
   const { exportarPDF } = usePDFExport();
-  const { folhas, isLoading } = useFolha(competencia || undefined);
+  const { folhas, isLoading, isError, refetch } = useFolha(competencia || undefined);
 
   // Summary KPIs from loaded data
   const totais = (folhas || []).reduce(
@@ -181,6 +182,11 @@ export default function FolhaPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar as folhas de pagamento"
+            onTentarNovamente={() => void refetch()}
+          />
         ) : !folhas?.length ? (
           <EmptyList entityName="folha" onCreate={() => navigate('/folha/calcular')} />
         ) : (

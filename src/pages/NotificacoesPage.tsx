@@ -36,6 +36,7 @@ import { cn } from '@/lib/utils';
 import { useState, useEffect, useMemo } from 'react';
 import { useNotificacoes } from '@/hooks/useNotificacoes';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const tipoIcon: Record<string, React.ElementType> = {
   info: Info,
@@ -108,7 +109,12 @@ export default function NotificacoesPage() {
     };
   }, [user?.id, queryClient]);
 
-  const { data: notificacoesDB, isLoading } = useQuery({
+  const {
+    data: notificacoesDB,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['notificacoes-db', user?.id],
     enabled: !!user?.id,
     queryFn: async () => {
@@ -343,6 +349,11 @@ export default function NotificacoesPage() {
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar as notificações"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : filtradas.length === 0 ? (
               <EmptyList entityName="notificação" />
             ) : (

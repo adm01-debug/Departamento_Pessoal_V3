@@ -25,6 +25,7 @@ import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { auditoriaService } from '@/services/auditoriaService';
 import { toCsv } from '@/utils/csv';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const relatorios: ReportDef[] = [
   {
@@ -390,7 +391,11 @@ export default function RelatoriosPage() {
   const [emailTo, setEmailTo] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
 
-  const { data: analytics } = useQuery({
+  const {
+    data: analytics,
+    isError: erroAnalytics,
+    refetch: refazerAnalytics,
+  } = useQuery({
     queryKey: ['relatorios_analytics', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -587,7 +592,14 @@ export default function RelatoriosPage() {
             </Select>
           </div>
           <TabsContent value="analytics">
-            <RelatoriosAnalyticsTab analytics={analytics} />
+            {erroAnalytics ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os analytics"
+                onTentarNovamente={() => void refazerAnalytics()}
+              />
+            ) : (
+              <RelatoriosAnalyticsTab analytics={analytics} />
+            )}
           </TabsContent>
           <TabsContent value="exportar">
             <RelatoriosExportTab

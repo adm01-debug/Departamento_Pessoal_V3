@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { ClinicaServicosHorariosDialog, type ClinicaResumo } from '@/components/clinicas/ClinicaServicosHorariosDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type Clinica = Tables<'clinicas_partners'>;
 
@@ -68,7 +69,7 @@ export default function AdminClinicasPartnersPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['clinicas-partners', empresaId, statusFilter],
     enabled: !!empresaId,
     staleTime: 60_000,
@@ -467,6 +468,12 @@ export default function AdminClinicasPartnersPage() {
           <CardContent>
             {isLoading ? (
               <p className="text-muted-foreground text-center py-8">Carregando...</p>
+            ) : isError ? (
+              <EstadoErroConsulta
+                variante="compacto"
+                titulo="Não foi possível carregar as clínicas"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : filtered.length === 0 ? (
               <div className="text-center py-12">
                 <Building2 className="h-12 w-12 mx-auto text-muted-foreground mb-2" />

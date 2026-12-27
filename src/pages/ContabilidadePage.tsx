@@ -18,6 +18,7 @@ import { competenciaTexto, formatDate } from '@/utils/format';
 import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function ContabilidadePage() {
   const { empresaAtual } = useEmpresas();
   /** Espelha `contabil_lancamentos` (campos opcionais = nem sempre projetados) */
@@ -258,63 +259,71 @@ export default function ContabilidadePage() {
                   </Button>
                 </CardHeader>
                 <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow className="bg-muted/30">
-                        <TableHead>Data</TableHead>
-                        <TableHead>Descrição</TableHead>
-                        <TableHead>Débito / Crédito</TableHead>
-                        <TableHead className="text-right">Valor</TableHead>
-                        <TableHead>Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {loading ? (
-                        <TableRow>
-                          <TableCell colSpan={5} className="text-center py-12">
-                            <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
-                          </TableCell>
+                  {contabilQuery.isError ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os lançamentos"
+                      onTentarNovamente={loadData}
+                    />
+                  ) : (
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="bg-muted/30">
+                          <TableHead>Data</TableHead>
+                          <TableHead>Descrição</TableHead>
+                          <TableHead>Débito / Crédito</TableHead>
+                          <TableHead className="text-right">Valor</TableHead>
+                          <TableHead>Status</TableHead>
                         </TableRow>
-                      ) : lancamentos.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
-                            Nenhum lançamento contábil encontrado
-                          </TableCell>
-                        </TableRow>
-                      ) : (
-                        lancamentos.map((l) => (
-                          <TableRow key={l.id} className="hover:bg-accent/30 transition-colors">
-                            <TableCell className="font-body">{formatDate(l.data_lancamento)}</TableCell>
-                            <TableCell className="font-body max-w-[200px] truncate" title={l.descricao}>
-                              {l.descricao}
-                            </TableCell>
-                            <TableCell>
-                              <div className="flex flex-col gap-1">
-                                <div className="flex items-center gap-1.5 text-xs">
-                                  <span className="text-success font-bold uppercase w-4">D:</span>
-                                  <span className="text-muted-foreground">
-                                    {l.conta_debito?.codigo} - {l.conta_debito?.nome}
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-1.5 text-xs">
-                                  <span className="text-destructive font-bold uppercase w-4">C:</span>
-                                  <span className="text-muted-foreground">
-                                    {l.conta_credito?.codigo} - {l.conta_credito?.nome}
-                                  </span>
-                                </div>
-                              </div>
-                            </TableCell>
-                            <TableCell className="text-right font-display font-bold">
-                              {formatCurrency(l.valor ?? 0)}
-                            </TableCell>
-                            <TableCell>
-                              <StatusBadge status={l.status ?? 'desconhecido'} />
+                      </TableHeader>
+                      <TableBody>
+                        {loading ? (
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-12">
+                              <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
                             </TableCell>
                           </TableRow>
-                        ))
-                      )}
-                    </TableBody>
-                  </Table>
+                        ) : lancamentos.length === 0 ? (
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
+                              Nenhum lançamento contábil encontrado
+                            </TableCell>
+                          </TableRow>
+                        ) : (
+                          lancamentos.map((l) => (
+                            <TableRow key={l.id} className="hover:bg-accent/30 transition-colors">
+                              <TableCell className="font-body">{formatDate(l.data_lancamento)}</TableCell>
+                              <TableCell className="font-body max-w-[200px] truncate" title={l.descricao}>
+                                {l.descricao}
+                              </TableCell>
+                              <TableCell>
+                                <div className="flex flex-col gap-1">
+                                  <div className="flex items-center gap-1.5 text-xs">
+                                    <span className="text-success font-bold uppercase w-4">D:</span>
+                                    <span className="text-muted-foreground">
+                                      {l.conta_debito?.codigo} - {l.conta_debito?.nome}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-1.5 text-xs">
+                                    <span className="text-destructive font-bold uppercase w-4">C:</span>
+                                    <span className="text-muted-foreground">
+                                      {l.conta_credito?.codigo} - {l.conta_credito?.nome}
+                                    </span>
+                                  </div>
+                                </div>
+                              </TableCell>
+                              <TableCell className="text-right font-display font-bold">
+                                {formatCurrency(l.valor ?? 0)}
+                              </TableCell>
+                              <TableCell>
+                                <StatusBadge status={l.status ?? 'desconhecido'} />
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

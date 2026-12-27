@@ -44,6 +44,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function PerfilPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -64,7 +65,12 @@ export default function PerfilPage() {
   });
   const mfaHabilitado = !!mfaFactors?.totp?.some((f) => f.status === 'verified');
 
-  const { data: profile, isLoading } = useQuery({
+  const {
+    data: profile,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['meu-perfil', user?.id],
     enabled: !!user?.id,
     queryFn: async () => {

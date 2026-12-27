@@ -33,6 +33,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type TransferenciaComJoins = Tables<'transferencias'> & {
   colaborador: { nome_completo: string; empresa_id: string | null } | null;
@@ -121,7 +122,12 @@ export default function MovimentacoesPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: transferencias = [], isLoading: loadTransf } = useQuery<TransferenciaComJoins[]>({
+  const {
+    data: transferencias = [],
+    isLoading: loadTransf,
+    isError: erroTransf,
+    refetch: recarregarTransf,
+  } = useQuery<TransferenciaComJoins[]>({
     queryKey: ['transferencias', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -137,7 +143,12 @@ export default function MovimentacoesPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: promocoes = [], isLoading: loadPromo } = useQuery<PromocaoComJoins[]>({
+  const {
+    data: promocoes = [],
+    isLoading: loadPromo,
+    isError: erroPromo,
+    refetch: recarregarPromo,
+  } = useQuery<PromocaoComJoins[]>({
     queryKey: ['promocoes', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -459,6 +470,18 @@ export default function MovimentacoesPage() {
     return (
       <PageLayout title="Movimentações">
         <Spinner />
+      </PageLayout>
+    );
+  if (erroTransf || erroPromo)
+    return (
+      <PageLayout title="Movimentações">
+        <EstadoErroConsulta
+          titulo="Não foi possível carregar as movimentações"
+          onTentarNovamente={() => {
+            void recarregarTransf();
+            void recarregarPromo();
+          }}
+        />
       </PageLayout>
     );
 

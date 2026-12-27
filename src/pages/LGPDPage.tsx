@@ -46,6 +46,7 @@ import {
   Download,
   Fingerprint,
 } from 'lucide-react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const tipoConsentimento: Record<string, string> = {
   dados_pessoais: 'Dados Pessoais',
@@ -121,12 +122,22 @@ export default function LGPDPage() {
 
   // Etapa 250: as duas listagens trazem só a página pedida (recorte e contagem
   // no servidor). Os cards usam contagens `head: true`, sem baixar linhas.
-  const { data: paginaCons, isLoading: loadCons } = useQuery({
+  const {
+    data: paginaCons,
+    isLoading: loadCons,
+    isError: erroCons,
+    refetch: recarregarCons,
+  } = useQuery({
     queryKey: ['lgpd_consentimentos', empresaAtual?.id, pageCons],
     queryFn: () => lgpdService.listarConsentimentosPagina(empresaAtual!.id, pageCons, PAGE_SIZE),
     enabled: !!empresaAtual?.id,
   });
-  const { data: paginaSol, isLoading: loadSol } = useQuery({
+  const {
+    data: paginaSol,
+    isLoading: loadSol,
+    isError: erroSol,
+    refetch: recarregarSol,
+  } = useQuery({
     queryKey: ['lgpd_solicitacoes', empresaAtual?.id, pageSol],
     queryFn: () => lgpdService.listarSolicitacoesPagina(empresaAtual!.id, pageSol, PAGE_SIZE),
     enabled: !!empresaAtual?.id,
@@ -415,7 +426,17 @@ export default function LGPDPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {totalCons === 0 ? (
+                    {erroCons ? (
+                      <TableRow>
+                        <TableCell colSpan={6} className="p-4">
+                          <EstadoErroConsulta
+                            variante="compacto"
+                            titulo="Não foi possível carregar os consentimentos"
+                            onTentarNovamente={() => void recarregarCons()}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    ) : totalCons === 0 ? (
                       <TableRow>
                         <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
                           Nenhum consentimento registrado
@@ -497,7 +518,17 @@ export default function LGPDPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {totalSol === 0 ? (
+                    {erroSol ? (
+                      <TableRow>
+                        <TableCell colSpan={6} className="p-4">
+                          <EstadoErroConsulta
+                            variante="compacto"
+                            titulo="Não foi possível carregar as solicitações"
+                            onTentarNovamente={() => void recarregarSol()}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    ) : totalSol === 0 ? (
                       <TableRow>
                         <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
                           Nenhuma solicitação

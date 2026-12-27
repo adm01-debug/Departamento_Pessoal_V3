@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, HardHat, Package } from 'lucide-react';
 import { addMonths, parseISO, isBefore } from 'date-fns';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const categorias = ['cabeca', 'olhos', 'auditiva', 'respiratoria', 'maos', 'pes', 'corpo', 'queda', 'outros'];
 const categoriaLabels: Record<string, string> = {
@@ -70,7 +71,12 @@ export default function EPIsPage() {
   const [catFilter, setCatFilter] = useState('');
   const [searchEntregas, setSearchEntregas] = useState('');
 
-  const { data: epis = [], isLoading } = useQuery({
+  const {
+    data: epis = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['epis', empresaAtual?.id],
     queryFn: () => episService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -376,6 +382,12 @@ export default function EPIsPage() {
 
                 {isLoading ? (
                   <TableSkeleton rows={5} columns={5} />
+                ) : isError ? (
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os EPIs"
+                    onTentarNovamente={() => void refetch()}
+                  />
                 ) : (
                   <EpiCatalogoTable
                     data={filteredEpis}

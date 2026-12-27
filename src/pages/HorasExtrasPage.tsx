@@ -70,7 +70,7 @@ import {
 } from '@/components/horas-extras/horasExtrasComum';
 
 export default function HorasExtrasPage() {
-  const { solicitacoes, isLoading, criar, aprovar, rejeitar, rejeitando, excluir } = useHorasExtras();
+  const { solicitacoes, isLoading, isError, refetch, criar, aprovar, rejeitar, rejeitando, excluir } = useHorasExtras();
   const { colaboradores } = useColaboradores();
   /** Solicitação que o cartão da fila quer rejeitar — só grava após confirmação. */
   const [rejeitarAlvo, setRejeitarAlvo] = useState<SolicitacaoHoraExtra | null>(null);
@@ -189,6 +189,8 @@ export default function HorasExtrasPage() {
         <HistoricoSolicitacoes
           solicitacoes={doPeriodo}
           isLoading={isLoading}
+          isError={isError}
+          onTentarNovamente={() => void refetch()}
           onVerDetalhes={abrirDetalhes}
           // A linha da tabela NÃO recebe aprovar/rejeitar: a coluna AÇÕES é
           // sempre o mesmo par [ 👁 ] [ 🗑 ]. A decisão mora nos cartões da fila

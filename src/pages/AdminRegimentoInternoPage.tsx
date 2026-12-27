@@ -43,6 +43,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { validateTablePayload } from '@/schemas/validate';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type Documento = {
   id: string;
@@ -492,6 +493,12 @@ const AdminRegimentoInternoPage = () => {
             <div className="flex items-center gap-2 text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
             </div>
+          ) : regimentoQuery.isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar o regimento interno"
+              onTentarNovamente={() => void regimentoQuery.refetch()}
+            />
           ) : documentos.length === 0 ? (
             <div className="text-muted-foreground text-sm">Nenhum documento criado ainda.</div>
           ) : (

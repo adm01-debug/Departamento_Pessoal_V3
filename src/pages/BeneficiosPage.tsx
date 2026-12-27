@@ -24,6 +24,7 @@ import { BeneficiosDashboard } from '@/components/beneficios/BeneficiosDashboard
 import { CustoBeneficiosPorTipo } from '@/components/beneficios/CustoBeneficiosPorTipo';
 import { BeneficioHistorico } from '@/components/beneficios/BeneficioHistorico';
 import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/beneficios/AdesoesBeneficioDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function BeneficiosPage() {
   const [search, setSearch] = useState('');
@@ -34,7 +35,12 @@ export default function BeneficiosPage() {
   const queryClient = useQueryClient();
   const empresaId = empresaAtual?.id;
 
-  const { data: beneficios = [], isLoading } = useQuery({
+  const {
+    data: beneficios = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['beneficios-full', empresaId],
     queryFn: () => beneficioService.listComAdesao(empresaId!),
     enabled: !!empresaId,
@@ -69,6 +75,11 @@ export default function BeneficiosPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar benefício.')),
   });
+
+  if (isError)
+    return (
+      <EstadoErroConsulta titulo="Não foi possível carregar os benefícios" onTentarNovamente={() => void refetch()} />
+    );
 
   const filtered = beneficios.filter((b) => !search || b.nome.toLowerCase().includes(search.toLowerCase()));
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

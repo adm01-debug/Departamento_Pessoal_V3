@@ -23,6 +23,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateTime } from '@/utils/format';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type TipoDiv = 'ok' | 'sem_colaborador' | 'sem_batida' | 'duplicado';
 
@@ -72,6 +73,7 @@ export default function AdminPontoDivergenciasPage() {
   const {
     data: divergencias = [],
     isLoading,
+    isError,
     refetch,
   } = useQuery({
     queryKey: ['afdt-divergencias', empresaId, tipoFiltro, statusFiltro],
@@ -311,6 +313,12 @@ export default function AdminPontoDivergenciasPage() {
             <div className="p-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin mx-auto text-muted-foreground" />
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as divergências"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : divergenciasFiltradas.length === 0 ? (
             <div className="p-12 text-center text-muted-foreground">
               <CheckCircle2 className="h-12 w-12 mx-auto mb-3 text-success" />

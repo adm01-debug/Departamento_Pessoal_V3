@@ -18,6 +18,7 @@ import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, CalendarClock, Pencil } from 'lucide-react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const DIAS_SEMANA = [
   { value: 0, label: 'Dom' },
@@ -118,7 +119,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
 }
 
 export default function JornadasPage() {
-  const { jornadas, isLoading, criar, atualizar, excluir } = useJornadas();
+  const { jornadas, isLoading, isError, refetch, criar, atualizar, excluir } = useJornadas();
 
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -166,6 +167,12 @@ export default function JornadasPage() {
     return (
       <PageLayout title="Jornadas">
         <Spinner />
+      </PageLayout>
+    );
+  if (isError)
+    return (
+      <PageLayout title="Jornadas">
+        <EstadoErroConsulta titulo="Não foi possível carregar as jornadas" onTentarNovamente={() => void refetch()} />
       </PageLayout>
     );
 

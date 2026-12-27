@@ -29,6 +29,7 @@ import { podeEditarEmprestimo } from '@/components/descontos/emprestimoEdicao';
 import { NewAdvanceDialog } from '@/components/descontos/NewAdvanceDialog';
 import { validateTablePayload } from '@/schemas/validate';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function DescontosPage() {
   const { empresaAtual } = useEmpresas();
@@ -50,7 +51,12 @@ export default function DescontosPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: emprestimos = [], isLoading: loadEmp } = useQuery({
+  const {
+    data: emprestimos = [],
+    isLoading: loadEmp,
+    isError: erroEmp,
+    refetch: refazerEmp,
+  } = useQuery({
     queryKey: ['emprestimos-consignados', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -63,7 +69,12 @@ export default function DescontosPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: adiantamentos = [], isLoading: loadAdi } = useQuery({
+  const {
+    data: adiantamentos = [],
+    isLoading: loadAdi,
+    isError: erroAdi,
+    refetch: refazerAdi,
+  } = useQuery({
     queryKey: ['adiantamentos-salariais', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -212,6 +223,12 @@ export default function DescontosPage() {
                   <div className="p-12 flex justify-center">
                     <Spinner />
                   </div>
+                ) : erroEmp ? (
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os empréstimos"
+                    onTentarNovamente={() => void refazerEmp()}
+                  />
                 ) : (
                   <EmprestimosTable
                     emprestimos={emprestimos}
@@ -232,6 +249,12 @@ export default function DescontosPage() {
                   <div className="p-12 flex justify-center">
                     <Spinner />
                   </div>
+                ) : erroAdi ? (
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os adiantamentos"
+                    onTentarNovamente={() => void refazerAdi()}
+                  />
                 ) : (
                   <AdiantamentosTable
                     adiantamentos={adiantamentos}

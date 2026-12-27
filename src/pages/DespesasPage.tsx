@@ -35,6 +35,7 @@ import {
   Send,
 } from 'lucide-react';
 import { formatCurrency, formatDate } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const statusLabels: Record<DespesaStatus, string> = {
   rascunho: 'Rascunho',
@@ -84,7 +85,12 @@ export default function DespesasPage() {
   const [rejectMotivo, setRejectMotivo] = useState('');
   const [integrando, setIntegrando] = useState<DespesaParaFolha | null>(null);
 
-  const { data: despesas = [], isLoading } = useQuery({
+  const {
+    data: despesas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['despesas', empresaAtual?.id],
     queryFn: () => despesaService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -354,6 +360,8 @@ export default function DespesasPage() {
 
         {isLoading ? (
           <Spinner />
+        ) : isError ? (
+          <EstadoErroConsulta titulo="Não foi possível carregar as despesas" onTentarNovamente={() => void refetch()} />
         ) : (
           <Card>
             <Table>

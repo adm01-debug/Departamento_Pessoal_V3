@@ -13,6 +13,7 @@ import { TelemetryFilters } from '@/components/admin/telemetry/TelemetryFilters'
 import { toast } from 'sonner';
 import { csvEscapeCell } from '@/utils/csv';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /**
  * A linha vem da RPC `dp_telemetria_listar`, nao de um SELECT na tabela:
@@ -48,6 +49,7 @@ export default function AdminTelemetriaPage() {
   const {
     data: rows = [],
     isLoading,
+    isError,
     refetch,
     isRefetching,
   } = useQuery<TelemetryRow[]>({
@@ -253,7 +255,14 @@ export default function AdminTelemetriaPage() {
           setCustomDateTo={setCustomDateTo}
           rowCount={rows.length}
         />
-        <TelemetryTable rows={rows} isLoading={isLoading} />
+        {isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar a telemetria"
+            onTentarNovamente={() => void refetch()}
+          />
+        ) : (
+          <TelemetryTable rows={rows} isLoading={isLoading} />
+        )}
       </PageLayout>
     </>
   );
