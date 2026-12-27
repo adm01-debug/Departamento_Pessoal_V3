@@ -13,15 +13,18 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 // O hook delega a limpeza para `sessaoLocal`; o comportamento real dela está
-// coberto em `src/lib/__tests__/sessaoLocal.test.ts` (4/4). Aqui basta provar
-// que o logout CHAMA a limpeza.
-const { mockLimparSessaoLocalComSync } = vi.hoisted(() => ({
-  mockLimparSessaoLocalComSync: vi.fn().mockResolvedValue(undefined),
+// coberto em `src/lib/__tests__/sessaoLocal.test.ts`. Aqui basta provar que o
+// logout envia/guarda as batidas ANTES de revogar o token e limpa no fim.
+const { mockEnviarOuGuardar, mockLimparSessaoLocal } = vi.hoisted(() => ({
+  mockEnviarOuGuardar: vi.fn().mockResolvedValue(0),
+  mockLimparSessaoLocal: vi.fn(),
 }));
 
 vi.mock('@/lib/sessaoLocal', () => ({
   IDLE_ACTIVITY_KEY: 'dp_last_activity_at',
-  limparSessaoLocalComSync: mockLimparSessaoLocalComSync,
+  comPrazo: (p: Promise<unknown>) => p,
+  enviarOuGuardarBatidas: mockEnviarOuGuardar,
+  limparSessaoLocal: mockLimparSessaoLocal,
 }));
 
 vi.mock('@/lib/queryClient', () => ({
@@ -83,11 +86,10 @@ describe('useSessionTimeout', () => {
     await vi.advanceTimersByTimeAsync(31 * 60 * 1000);
 
     expect(mockSignOut).toHaveBeenCalled();
-    // Etapa 054: a limpeza da sessão (token, fingerprint e fila do ponto) é da
-    // `sessaoLocal`, que sincroniza a fila antes de apagar.
-    expect(mockLimparSessaoLocalComSync).toHaveBeenCalled();
+    const ordem = (m: { mock: { invocationCallOrder: number[] } }) => m.mock.invocationCallOrder[0];
+    expect(ordem(mockEnviarOuGuardar)).toBeLessThan(ordem(mockSignOut));
+    expect(ordem(mockSignOut)).toBeLessThan(ordem(mockLimparSessaoLocal));
     expect(localStorage.getItem('dp-desempenho-demo-registros')).toBe('dados-demo');
-    // A fila do ponto é apagada pela `sessaoLocal` (mockada acima), não pelo hook.
     expect(localStorage.getItem('ponto_offline_queue')).toBe('fila-offline');
     expect(localStorage.getItem('ui-theme')).toBe('dark');
   });

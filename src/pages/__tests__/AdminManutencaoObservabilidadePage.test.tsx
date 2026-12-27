@@ -90,17 +90,27 @@ vi.mock('@/components/ui/alert-dialog', () => {
 import AdminManutencaoObservabilidadePage from '../AdminManutencaoObservabilidadePage';
 import { ROTINAS_MANUTENCAO, ERRO_EXECUTAR_EXIGE_ADMIN } from '@/schemas/manutencaoObservabilidade';
 
-const PURGA = ROTINAS_MANUTENCAO[0];
-const LIMPEZA = ROTINAS_MANUTENCAO[1];
+const LIMPEZA = ROTINAS_MANUTENCAO[0];
+// A tela desenha o que o hook entregar; aqui, uma rotina que conta linhas.
+const COM_CONTAGEM = {
+  ...LIMPEZA,
+  id: 'rotina_com_contagem' as typeof LIMPEZA.id,
+  nome: 'Rotina com contagem',
+  jobCron: 'rotina-com-contagem',
+  expurgo: true,
+  devolveContagem: true,
+  unidade: 'linhas apagadas',
+  textoConfirmacao: 'Vou apagar os registros de exemplo.',
+};
 
 function rotinasPadrao(sobrescrever: Record<string, unknown> = {}) {
   return {
     rotinas: [
       {
-        definicao: PURGA,
+        definicao: COM_CONTAGEM,
         estado: {
-          id: PURGA.id,
-          job_cron: PURGA.jobCron,
+          id: COM_CONTAGEM.id,
+          job_cron: COM_CONTAGEM.jobCron,
           cron_ativo: true,
           cron_schedule: '15 7 * * *',
           cron_ultima_execucao: '2026-12-09T07:15:00Z',
@@ -337,10 +347,10 @@ describe('AdminManutencaoObservabilidadePage — trilha de acesso bancário', ()
 describe('AdminManutencaoObservabilidadePage — rotinas de manutenção', () => {
   it('cada rotina diz o que faz e quando rodou por último', () => {
     renderizar();
-    const bloco = screen.getByTestId(`rotina-${PURGA.id}`);
-    expect(bloco).toHaveTextContent(PURGA.oQueFaz);
+    const bloco = screen.getByTestId(`rotina-${COM_CONTAGEM.id}`);
+    expect(bloco).toHaveTextContent(COM_CONTAGEM.oQueFaz);
     expect(bloco).toHaveTextContent(/Última execução automática/);
-    expect(bloco).toHaveTextContent(PURGA.jobCron);
+    expect(bloco).toHaveTextContent(COM_CONTAGEM.jobCron);
     expect(bloco).toHaveTextContent(/7 linhas apagadas/);
   });
 
@@ -356,25 +366,25 @@ describe('AdminManutencaoObservabilidadePage — rotinas de manutenção', () =>
 
   it('pede confirmação dizendo em texto o que vai acontecer antes de executar', async () => {
     renderizar();
-    const bloco = screen.getByTestId(`rotina-${PURGA.id}`);
+    const bloco = screen.getByTestId(`rotina-${COM_CONTAGEM.id}`);
     fireEvent.click(within(bloco).getByRole('button', { name: /Executar agora/i }));
 
     const dialogo = await screen.findByRole('alertdialog');
-    expect(dialogo).toHaveTextContent(PURGA.textoConfirmacao);
+    expect(dialogo).toHaveTextContent(COM_CONTAGEM.textoConfirmacao);
     expect(dialogo).toHaveTextContent(/apagar os registros/i);
     // Abrir a confirmação não executa nada.
     expect(executarRotinaMock).not.toHaveBeenCalled();
 
     fireEvent.click(within(dialogo).getByRole('button', { name: 'Executar agora' }));
-    await waitFor(() => expect(executarRotinaMock).toHaveBeenCalledWith(PURGA.id));
+    await waitFor(() => expect(executarRotinaMock).toHaveBeenCalledWith(COM_CONTAGEM.id));
   });
 
   it('depois da execução mostra quantas linhas foram afetadas', () => {
     estadoRotinas.value = rotinasPadrao({
       ultimoResultado: {
-        rotina: PURGA.id,
+        rotina: COM_CONTAGEM.id,
         linhasAfetadas: 42,
-        mensagem: `${PURGA.nome}: executada. 42 linhas (${PURGA.unidade}).`,
+        mensagem: `${COM_CONTAGEM.nome}: executada. 42 linhas (${COM_CONTAGEM.unidade}).`,
         executadoEm: '2026-12-09T12:00:00Z',
       },
     });
@@ -387,7 +397,7 @@ describe('AdminManutencaoObservabilidadePage — rotinas de manutenção', () =>
     renderizar();
 
     expect(screen.getByTestId('bloqueio-papel')).toHaveTextContent(ERRO_EXECUTAR_EXIGE_ADMIN);
-    const bloco = screen.getByTestId(`rotina-${PURGA.id}`);
+    const bloco = screen.getByTestId(`rotina-${COM_CONTAGEM.id}`);
     expect(within(bloco).getByRole('button', { name: /Executar agora/i })).toBeDisabled();
   });
 });
