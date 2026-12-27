@@ -297,7 +297,9 @@ class FeriasService extends BaseService<Ferias> {
         await gravarReciboFerias(id, atual);
       } catch (e) {
         void loggerService.error('Recibo de férias não calculado na aprovação', { ferias_id: id }, e as Error);
-        throw new Error('Férias não aprovadas: o recibo não pôde ser calculado. Tente de novo em instantes.');
+        throw new Error('Férias não aprovadas: o recibo não pôde ser calculado. Tente de novo em instantes.', {
+          cause: e,
+        });
       }
     }
     const { error } = await this.getQuery()
