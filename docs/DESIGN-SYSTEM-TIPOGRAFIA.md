@@ -55,11 +55,12 @@ Definida em `src/index.css` (`:root` → `--text-*` + classes em `@layer base`).
 | Caption             | `.text-caption`    | 12 px   | 1.4        | herdado                 | Plus Jakarta Sans |
 | Overline            | `.text-overline`   | 11 px   | 1.4        | 500 + uppercase + 0.1em | Plus Jakarta Sans |
 | Badge               | `.text-badge`      | 10 px   | 1.5        | herdado                 | Plus Jakarta Sans |
-| Controle            | `.text-control`    | 13 px   | 1.5        | herdado                 | Plus Jakarta Sans |
+| Controle            | `.text-control`    | 14 px   | 1.5        | herdado                 | Plus Jakarta Sans |
 
 `text-control`, `text-body-sm`, `text-label` e `text-badge` foram criados para
 substituir `text-[13px]`/`text-[12px]`/`text-[10px]` soltos **sem mudar nenhum
 pixel**: os valores são exatamente os já usados nas telas aprovadas.
+Exceção: `text-control` passou de 13 para 14 px na etapa E062 (menu, botões e campos).
 
 ## 4. Tipografia numérica
 
