@@ -9,15 +9,18 @@ import { useProximosEventos } from '@/hooks/useProximosEventos';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AnimatedTabsList, AnimatedTabsTrigger } from '@/components/ui/animated-tabs';
+import { AnimatedDossieTabsList, AnimatedDossieTabsTrigger } from '@/components/colaboradores/AnimatedDossieTabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { Spinner } from '@/components/ui/spinner';
 import { colaboradorService } from '@/services';
+
+// text-foreground troca o limao da skin, que no tema claro fica ~1,1:1.
+const ABA_DOSSIE = 'shrink-0 px-3 data-[state=active]:text-foreground';
 import {
   Users,
   Briefcase,
-  ShieldCheck,
   Landmark,
   FileText,
   Info,
@@ -282,7 +285,7 @@ export default function ColaboradorDetalhesPage() {
         {/* Profile Header Summary */}
         <Card className="border shadow-elevated rounded-2xl overflow-hidden mb-6">
           <CardContent className="p-6">
-            <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
+            <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
               <div className="relative group">
                 <div className="h-24 w-24 rounded-3xl bg-muted flex items-center justify-center border-2 border-border overflow-hidden">
                   <UserIcon className="h-10 w-10 text-muted-foreground/30" />
@@ -294,17 +297,16 @@ export default function ColaboradorDetalhesPage() {
                     />
                   )}
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-full bg-success border-2 border-card flex items-center justify-center">
-                  <ShieldCheck className="h-3 w-3 text-white" />
-                </div>
               </div>
 
-              <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-6">
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
-                  <Badge variant={colaborador.status === 'ativo' ? 'default' : 'secondary'} className="rounded-full">
-                    {colaborador.status}
-                  </Badge>
+                  <ColaboradorStatus status={colaborador.status} />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
+                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
@@ -317,7 +319,7 @@ export default function ColaboradorDetalhesPage() {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Documento</p>
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">CPF</p>
                   <p className="font-mono text-sm">{colaborador.cpf ? pii.cpf(colaborador.cpf) : '—'}</p>
                 </div>
               </div>
@@ -327,53 +329,46 @@ export default function ColaboradorDetalhesPage() {
 
         {/* Master Tabs */}
         <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="space-y-6">
-          {/* Indicador deslizante entre abas, resgatado da PR #546 (muri),
-              AnimatedDossieTabs.tsx. A muri trazia um componente NOVO; a main já
-              tem o mesmo recurso em ui/animated-tabs.tsx, usado por Avaliação e
-              Premiações — então aqui se APLICA o que existe em vez de duplicar.
-              Os 9 valores, ícones e rótulos são os mesmos de antes. */}
-          <AnimatedTabsList
-            value={activeMainTab}
-            onValueChange={setActiveMainTab}
-            containerClassName="bg-muted/50 rounded-xl p-1 border border-border w-full overflow-x-auto no-scrollbar"
-            highlightClassName="rounded-lg bg-background shadow-xs"
-            listClassName="flex w-full items-center justify-start text-muted-foreground"
-          >
-            <AnimatedTabsTrigger value="geral" className="rounded-lg font-body px-6 gap-2">
+          {/* Indicador deslizante entre abas: a skin pronta do Dossiê
+              (AnimatedDossieTabs.tsx), que já traz o `relative z-10` do
+              trigger e o alinhamento em linha. Os 9 valores, ícones e
+              rótulos são os mesmos de antes. */}
+          <AnimatedDossieTabsList value={activeMainTab} onValueChange={setActiveMainTab}>
+            <AnimatedDossieTabsTrigger value="geral" className={ABA_DOSSIE}>
               <Info className="h-4 w-4" /> Resumo
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="pessoal" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="pessoal" className={ABA_DOSSIE}>
               <Users className="h-4 w-4" /> Pessoal
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="profissional" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="profissional" className={ABA_DOSSIE}>
               <Briefcase className="h-4 w-4" /> Carreira
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="jornada" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="jornada" className={ABA_DOSSIE}>
               <Clock className="h-4 w-4" /> Jornada & Ponto
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="financeiro" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="financeiro" className={ABA_DOSSIE}>
               <Landmark className="h-4 w-4" /> Financeiro
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="documentos" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="documentos" className={ABA_DOSSIE}>
               <FileText className="h-4 w-4" /> Documentação
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="beneficios" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="beneficios" className={ABA_DOSSIE}>
               <Gift className="h-4 w-4" /> Benefícios
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="historico" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="historico" className={ABA_DOSSIE}>
               <HistoryIcon className="h-4 w-4" /> Histórico
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="timeline" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="timeline" className={ABA_DOSSIE}>
               <GitCommitVertical className="h-4 w-4" /> Timeline
-            </AnimatedTabsTrigger>
-          </AnimatedTabsList>
+            </AnimatedDossieTabsTrigger>
+          </AnimatedDossieTabsList>
 
           <TabsContent value="geral">
             {activeMainTab === 'geral' && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Card className="md:col-span-2 border rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg">
+                    <div className="flex items-center gap-2 text-heading">
                       <Info className="h-5 w-5 text-primary" /> Perfil Executivo
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -413,83 +408,89 @@ export default function ColaboradorDetalhesPage() {
                     </div>
                   </CardContent>
                 </Card>
+                <div className="space-y-6">
+                  {pendenciasDetalhadas.length > 0 && (
+                    <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
+                      <CardContent className="p-6 space-y-4">
+                        <div className="flex items-center gap-2 text-heading">
+                          <AlertTriangle className="h-5 w-5 text-warning" /> Pendências
+                          <Badge variant="warning" size="sm" className="ml-auto">
+                            {pendenciasDetalhadas.length}
+                          </Badge>
+                        </div>
+                        <ul className="space-y-2">
+                          {pendenciasDetalhadas.map((p) => (
+                            <li key={p.texto} className="flex items-center gap-3 text-sm">
+                              <p.icon
+                                className={`h-4 w-4 shrink-0 ${p.severidade === 'alta' ? 'text-destructive' : 'text-warning'}`}
+                              />
+                              <span className="min-w-0">{p.texto}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full"
+                          onClick={() => setPendenciasAberto(true)}
+                        >
+                          Ver detalhes
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  )}
 
-                {pendenciasDetalhadas.length > 0 && (
-                  <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
-                    <CardContent className="p-6 space-y-4">
-                      <div className="flex items-center gap-2 font-display font-bold text-lg">
-                        <AlertTriangle className="h-5 w-5 text-warning" /> Pendências
-                        <Badge variant="warning" size="sm" className="ml-auto">
-                          {pendenciasDetalhadas.length}
-                        </Badge>
+                  <Card className="border border-border rounded-2xl overflow-hidden shadow-elevated">
+                    <CardContent className="p-6 space-y-6">
+                      <div className="flex items-center gap-2 text-heading">
+                        <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
                       </div>
-                      <ul className="space-y-2">
-                        {pendenciasDetalhadas.map((p) => (
-                          <li key={p.texto} className="flex items-center gap-3 text-sm">
-                            <p.icon
-                              className={`h-4 w-4 shrink-0 ${p.severidade === 'alta' ? 'text-destructive' : 'text-warning'}`}
-                            />
-                            <span className="min-w-0">{p.texto}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <Button variant="outline" size="sm" className="w-full" onClick={() => setPendenciasAberto(true)}>
-                        Ver detalhes
-                      </Button>
-                    </CardContent>
-                  </Card>
-                )}
-
-                <Card className="border rounded-2xl overflow-hidden shadow-elevated">
-                  <CardContent className="p-6 space-y-6">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg">
-                      <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
-                    </div>
-                    {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
+                      {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
                         ("Período vence em 45 dias", "ASO em conformidade") — dizia
                         conformidade mesmo para quem tinha ASO vencido. O hook
                         distingue lista vazia de falha de carga (`isError`), e o
                         cartão respeita essa diferença: ver o comentário em
                         `ProximosEventosResultado`. */}
-                    {proximosEventos.isError ? (
-                      <p className="text-xs text-muted-foreground">
-                        Não foi possível carregar os próximos eventos. A lista pode estar incompleta.
-                      </p>
-                    ) : eventosDetalhados.length === 0 ? (
-                      <p className="text-xs text-muted-foreground">
-                        {proximosEventos.isLoading ? 'Carregando…' : 'Nenhum evento futuro identificado.'}
-                      </p>
-                    ) : (
-                      <div className="space-y-3">
-                        {eventosDetalhados.slice(0, 3).map((e) => (
-                          <div
-                            key={`${e.titulo}-${e.dataFormatada}`}
-                            className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20"
-                          >
-                            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                              <e.icon className="h-4 w-4 text-primary" />
+                      {proximosEventos.isError ? (
+                        <p className="text-xs text-muted-foreground">
+                          Não foi possível carregar os próximos eventos. A lista pode estar incompleta.
+                        </p>
+                      ) : eventosDetalhados.length === 0 ? (
+                        <p className="text-xs text-muted-foreground">
+                          {proximosEventos.isLoading ? 'Carregando…' : 'Nenhum evento futuro identificado.'}
+                        </p>
+                      ) : (
+                        <div className="space-y-3">
+                          {eventosDetalhados.slice(0, 3).map((e) => (
+                            <div
+                              key={`${e.titulo}-${e.dataFormatada}`}
+                              className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20"
+                            >
+                              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                <e.icon className="h-4 w-4 text-primary" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-xs font-bold truncate">{e.titulo}</p>
+                                <p className="text-[10px] text-muted-foreground">
+                                  {e.dataFormatada}
+                                  {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
+                                </p>
+                              </div>
+                              <Badge variant={e.badge.tone} size="sm" className="shrink-0">
+                                {e.badge.label}
+                              </Badge>
                             </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold truncate">{e.titulo}</p>
-                              <p className="text-[10px] text-muted-foreground">
-                                {e.dataFormatada}
-                                {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
-                              </p>
-                            </div>
-                            <Badge variant={e.badge.tone} size="sm" className="shrink-0">
-                              {e.badge.label}
-                            </Badge>
-                          </div>
-                        ))}
-                        <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
-                          {eventosDetalhados.length > 3
-                            ? `Ver todos os ${eventosDetalhados.length} eventos`
-                            : 'Ver detalhes'}
-                        </Button>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
+                          ))}
+                          <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
+                            {eventosDetalhados.length > 3
+                              ? `Ver todos os ${eventosDetalhados.length} eventos`
+                              : 'Ver detalhes'}
+                          </Button>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
               </div>
             )}
           </TabsContent>

@@ -256,7 +256,7 @@ export default function AdminPontoDivergenciasPage() {
               <s.icon className={`h-8 w-8 ${s.color}`} />
               <div>
                 <p className="text-xs text-muted-foreground">{s.label}</p>
-                <p className="text-2xl font-bold tabular-nums">{s.value}</p>
+                <p className="text-data tabular-nums">{s.value}</p>
               </div>
             </CardContent>
           </Card>

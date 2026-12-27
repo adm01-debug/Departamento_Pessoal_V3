@@ -95,7 +95,7 @@ function valorPadraoRosca(valor: number) {
  *
  * Visual (idêntico ao da referência): caixa do Design System — `bg-card`,
  * `border-border`, `rounded-lg`, `shadow-md`, `px-2.5 py-1.5` — com UMA linha
- * `categoria : valor` em `text-[11px] font-bold` na COR DA FATIA (`payload[0]
+ * `categoria : valor` em `text-caption font-bold` na COR DA FATIA (`payload[0]
  * .color`). A caixa é do tamanho do conteúdo (sem largura fixa).
  *
  * Movimento: o da régua (`CLASSE_ENTRADA_TOOLTIP` — só opacidade, 150 ms,
@@ -115,7 +115,7 @@ export function ConteudoTooltipRosca({ active, payload, formatarValor }: Conteud
 
   return (
     <div className={cn('rounded-lg border border-border bg-card px-2.5 py-1.5 shadow-md', CLASSE_ENTRADA_TOOLTIP)}>
-      <p className="text-[11px] font-bold" style={{ color: fatia?.color }}>
+      <p className="text-caption font-bold" style={{ color: fatia?.color }}>
         {fatia?.name} : {formatar(valor)}
       </p>
     </div>

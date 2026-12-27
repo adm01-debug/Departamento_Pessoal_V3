@@ -12,17 +12,20 @@
  */
 export const TZ_BRASILIA = 'America/Sao_Paulo';
 
+// Criar o formatador custa muito mais que usá-lo, e a função roda uma vez por linha do arquivo.
+const FORMATO_BRASILIA = new Intl.DateTimeFormat('en-US', {
+  timeZone: TZ_BRASILIA,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
 export function offsetHorarioBrasilia(localSemOffset: string): string {
   // Sem offset explícito o motor assume UTC; o que interessa é qual parede
   // local essa interpretação produz em Brasília.
   const instante = new Date(`${localSemOffset}Z`);
   if (Number.isNaN(instante.getTime())) return '-03:00';
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: TZ_BRASILIA,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).formatToParts(instante);
+  const parts = FORMATO_BRASILIA.formatToParts(instante);
   const hora = Number(parts.find((p) => p.type === 'hour')?.value ?? '0') % 24;
   const minuto = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
   const diferenca = hora * 60 + minuto - instante.getUTCHours() * 60 - instante.getUTCMinutes();
