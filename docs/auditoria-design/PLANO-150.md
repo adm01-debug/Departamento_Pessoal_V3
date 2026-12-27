@@ -1967,7 +1967,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -UoP "<TableCell[^>]*colSpan(?:(?!</TableCell>)[\s\S])*?Nenhum" src/pages -g '!**/__tests__/**' -g '!AvaliacaoPage.tsx' --count-matches` sem resultado (hoje 37 em 27 arquivos). `rg -c 'export.*TableEmpty|TableEmpty,' src/components/ui/table.tsx` = 1 ou mais (hoje sem resultado). `rg -n 'Carregando' src/pages/Admin{ClinicasPartners,AgendamentoExames,EpisFichas,Extintores,Cat,RegimentoInterno}Page.tsx` sem resultado (hoje 6). npm run verificar:layout e npm run verificar:tipografia passam, e os 4 testes ajustados também. A 1366x768, com lista vazia, /faltas, /planos-saude e /centros-custo mostram ícone, título, descrição e ação sem rolagem vertical dentro da tabela. Em /faltas, com um filtro sem resultado, aparece "Ver todas" e o botão volta a lista. A 375 o vazio fica centralizado e o botão não é cortado.
 - **Impacto:** M · **Esforço:** G · **Risco:** B
 - **Depende de:** E035, E081, E108
-- **Status:** [ ]
+- **Status:** [x] 2026-12-27 — TableEmpty nas 37 tabelas + EmptyState em 14 listas vazias + 5 componentes de tabela (onCriar) + Skeleton em SST; aceite `rg` colSpan/"Nenhum" = vazio; 63 testes OK
 
 ## Onda 8 — Navegação e acessibilidade
 
@@ -1983,7 +1983,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'scrollIntoView' src/components/layout/AppSidebar.tsx` = 1 ou mais (hoje sem resultado). A 1366x768, abrir /configuracoes direto pela URL: o item Configurações aparece inteiro dentro da área visível do menu. Clicar em um item já visível não faz o menu pular. Fechar o grupo de outra tela e navegar mantém esse grupo fechado.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x] 2026-12-27 — AppSidebar rola até o item da rota atual (navRef + scrollIntoView block nearest), abre o grupo se fechado, sem reordenar; `rg -c scrollIntoView` = 1; tsc 0
 
 ### E123 — Apontar o botão Voltar das subtelas para uma rota que existe
 
