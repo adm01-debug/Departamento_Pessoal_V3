@@ -33,6 +33,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Tooltip as TooltipUI, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -51,7 +52,7 @@ function formatCurrency(value: number): string {
 
 export default function ProvisoesPage() {
   const [competencia, setCompetencia] = useState(currentCompetenciaLocal());
-  const [aba, setAba] = useState('relatorio');
+  const [aba, setAba] = useAbaNaUrl('relatorio', ['relatorio', 'auditoria']);
   const [selectedLog, setSelectedLog] = useState<Tables<'provisao_logs'> | null>(null);
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();

@@ -2,6 +2,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { rotulo } from '@/constants/rotulos';
 import { useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -72,6 +73,7 @@ const ETAPAS_PADRAO = [
 ];
 
 export default function WorkflowsPage() {
+  const [aba, setAba] = useAbaNaUrl('definicoes', ['definicoes', 'execucoes', 'pipeline', 'designer']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const now = useNow();
@@ -221,7 +223,7 @@ export default function WorkflowsPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="definicoes">
+        <Tabs value={aba} onValueChange={setAba}>
           <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">

@@ -36,6 +36,7 @@ import { ConsignadosPanel } from '@/components/convenios/ConsignadosPanel';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function ConveniosPage() {
   const idCampo1 = useId();
@@ -49,7 +50,7 @@ export default function ConveniosPage() {
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
-  const [tab, setTab] = useState('convenios');
+  const [tab, setTab] = useAbaNaUrl('convenios', ['convenios', 'colaboradores', 'consignados']);
 
   // === Convênios ===
   const [open, setOpen] = useState(false);

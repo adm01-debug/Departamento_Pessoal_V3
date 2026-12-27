@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import { TrendingUp } from 'lucide-react';
 import { usePcsPlanos } from '@/hooks/usePcs';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { PcsPlanoHeader } from '@/components/pcs/PcsPlanoHeader';
 import { PcsFatoresTab } from '@/components/pcs/PcsFatoresTab';
 import { PcsAvaliacaoTab } from '@/components/pcs/PcsAvaliacaoTab';
@@ -19,6 +20,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
  * equidade interna, benchmark de mercado e simulação de impacto na folha.
  */
 export default function PlanoCargosSalariosPage() {
+  const [aba, setAba] = useAbaNaUrl('fatores', ['fatores', 'avaliacao', 'grades', 'equidade', 'mercado']);
   const { planos, isLoading, isError, refetch, criar, atualizar } = usePcsPlanos();
   const [selecionado, setSelecionado] = useState<string | null>(null);
 
@@ -59,7 +61,7 @@ export default function PlanoCargosSalariosPage() {
               isCriando={criar.isPending}
             />
 
-            <Tabs defaultValue="fatores">
+            <Tabs value={aba} onValueChange={setAba}>
               <TabsList>
                 <TabsTrigger value="fatores">Fatores</TabsTrigger>
                 <TabsTrigger value="avaliacao">Avaliação de cargos</TabsTrigger>

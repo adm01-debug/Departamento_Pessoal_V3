@@ -22,6 +22,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, HardHat, Package } from 'lucide-react';
 import { addMonths, parseISO, isBefore } from 'date-fns';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const categorias = ['cabeca', 'olhos', 'auditiva', 'respiratoria', 'maos', 'pes', 'corpo', 'queda', 'outros'];
 const categoriaLabels: Record<string, string> = {
@@ -48,6 +49,7 @@ const FORM_EPI_VAZIO = {
 };
 
 export default function EPIsPage() {
+  const [aba, setAba] = useAbaNaUrl('epis', ['epis', 'entregas']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -248,7 +250,7 @@ export default function EPIsPage() {
       >
         <EpiKPIs stats={stats} />
 
-        <Tabs defaultValue="epis" className="space-y-4">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
           <TabsList>
             <TabsTrigger value="epis" className="gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})

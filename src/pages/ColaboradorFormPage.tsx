@@ -26,6 +26,7 @@ import { User, MapPin, Landmark, Briefcase, FileText, Save, Loader2, Camera } fr
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useCargos } from '@/hooks/useCargos';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
@@ -42,7 +43,7 @@ export default function ColaboradorFormPage() {
   const queryClient = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<FormInput>();
-  const [activeTab, setActiveTab] = useState('geral');
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral']);
   const isEditing = !!id;
 
   // pageSize 100 (teto do BaseService): os selects do formulario precisam da

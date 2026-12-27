@@ -1,6 +1,7 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useAdmissoes } from '@/hooks/useAdmissoes';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -37,7 +38,7 @@ export default function AdmissoesPage() {
   const dadosIndisponiveis = !!error || semEmpresa;
   // Aba ativa em estado próprio: é o que dá destino aos botões "Resolver agora"
   // dos modais do dashboard (`onAbrirAba`).
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useAbaNaUrl('dashboard', ['dashboard', 'gestao', 'kanban', 'auditoria']);
   const [sendingLink, setSendingLink] = useState<string | null>(null);
   const [selectedAdmissao, setSelectedAdmissao] = useState<Tables<'admissoes'> | null>(null);
   /**

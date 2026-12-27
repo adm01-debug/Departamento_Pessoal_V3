@@ -34,6 +34,7 @@ import { beneficiariosSeguroService, segurosColaboradoresService } from '@/servi
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/contexts';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
@@ -184,7 +185,7 @@ export default function SegurosVidaPage() {
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
-  const [tab, setTab] = useState('seguros');
+  const [tab, setTab] = useAbaNaUrl('seguros', ['seguros', 'colaboradores', 'sinistros']);
   /** Vínculo escolhido para desvincular: o diálogo só abre com clique explícito. */
   const [vinculoParaRemover, setVinculoParaRemover] = useState<{
     id: string;

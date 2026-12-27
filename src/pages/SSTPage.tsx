@@ -30,6 +30,7 @@ import { GerarPgrButton } from '@/components/sst/GerarPgrButton';
 import { GerarLtcatOsButton } from '@/components/sst/GerarLtcatOsButton';
 import type { AsoComColaborador } from '@/types/entities';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const RISCO_LEVELS = [
   { label: 'Trivial', value: 1 },
@@ -40,6 +41,15 @@ const RISCO_LEVELS = [
 ];
 
 export default function SSTPage() {
+  const [aba, setAba] = useAbaNaUrl('exames', [
+    'exames',
+    'epis',
+    'programas',
+    'riscos',
+    'nrs',
+    'documentos',
+    'incidentes',
+  ]);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   // PGR e OS/LTCAT passam a ser gravados só por RH/admin no servidor
@@ -272,7 +282,7 @@ export default function SSTPage() {
           totalEntregas={entregas.length}
         />
 
-        <Tabs defaultValue="exames">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList className="mb-4">
             <TabsTrigger value="exames" className="font-body">
               🩺 Exames
