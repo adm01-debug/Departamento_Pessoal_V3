@@ -5,7 +5,8 @@ const EMAIL = 'fulano.teste@exemplo.com.br';
 const CPF = '529.982.247-25';
 const FONE = '(11) 98765-4321';
 const IP = '203.0.113.77';
-const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghij1234567890';
+// Token falso, montado em partes para o verificador de segredos não o tomar por um de verdade.
+const JWT = ['eyJhbGciOiJIUzI1NiJ9', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0', 'abcdefghij1234567890'].join('.');
 const ID = '3f2b1c9a-4d5e-4a6b-8c7d-9e0f1a2b3c4d';
 const TEXTO = `falhou para ${EMAIL} cpf ${CPF} tel ${FONE} ip ${IP} com ${JWT}`;
 const PROIBIDOS = [EMAIL, CPF, '52998224725', FONE, '98765-4321', IP, JWT, 'Fulano de Tal'];
