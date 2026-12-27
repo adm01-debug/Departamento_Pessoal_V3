@@ -24,7 +24,7 @@ export type ItemFolhaPersistido = {
   inss_mes?: number | null;
   irrf_mes?: number | null;
   fgts_mes?: number | null;
-  detalhes?: { detalheEventos?: EventoPersistido[] | null } | null;
+  detalhes?: { detalheEventos?: EventoPersistido[] | null; tabelas_provisorias?: string[] | null } | null;
 };
 
 /** Espelho `holerites` do motor canônico: retrato do documento no cálculo. */

@@ -1,5 +1,6 @@
 import { assertEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
 import { calcIRRF } from './irrf.ts';
+import { TabelaLegalAusenteError } from './tabelasLegais.ts';
 
 // Referências calculadas pela implementação do front
 // (src/calculators/impostos.ts — calcularIRRF, ano 2026, Lei 15.270/2025) —
@@ -63,12 +64,9 @@ Deno.test('calcIRRF nos casos de férias e 13º de 2026', () => {
 // Exercício sem tabela homologada FALHA, não cai na tabela do ano vizinho.
 // Antes `calcIRRF(5000, 0, '2027-01')` devolvia o imposto da tabela de 2026 em
 // silêncio, enquanto `calcularINSS(5000, '2027-01')` recusava a mesma
-// competência — front e edge agora erram juntos e para o mesmo lado.
-Deno.test('calcIRRF recusa exercício sem tabela homologada', () => {
-  assertThrows(
-    () => calcIRRF(5000, 0, '2027-01'),
-    Error,
-    'Tabela IRRF não homologada para a referência 2027-01',
-  );
-  assertThrows(() => calcIRRF(5000, 0, '2024-12'), Error, 'Tabela IRRF não homologada');
+// competência. Em 01/2027 o IRRF já tem tabela, mas o INSS (que entra na base)
+// ainda não: o cálculo para, e a mensagem diz qual tabela falta.
+Deno.test('calcIRRF recusa competência sem tabela oficial', () => {
+  assertThrows(() => calcIRRF(5000, 0, '2027-01'), TabelaLegalAusenteError, 'falta a tabela oficial de INSS para 01/2027');
+  assertThrows(() => calcIRRF(5000, 0, '2024-12'), TabelaLegalAusenteError, 'falta a tabela oficial de IRRF para 12/2024');
 });
