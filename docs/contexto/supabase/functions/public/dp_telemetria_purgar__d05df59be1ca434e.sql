@@ -7,6 +7,8 @@ AS $function$
 DECLARE
   v_removidas integer;
 BEGIN
+  RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000';
+
   IF auth.uid() IS NULL OR NOT public.is_admin(auth.uid()) THEN
     RAISE EXCEPTION 'telemetria: somente admin' USING ERRCODE = '42501';
   END IF;

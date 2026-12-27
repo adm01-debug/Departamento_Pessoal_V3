@@ -555,6 +555,7 @@
 | public.trilhas_cursos | trilha_id | public.trilhas_aprendizado | id | CASCADE | NO ACTION |
 | public.turnos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.user_empresas | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.user_empresas_arquivo | empresa_id | public.empresas | id | RESTRICT | NO ACTION |
 | public.user_mfa | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_sessions | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.vaga_entrevistas | candidatura_id | public.candidaturas | id | CASCADE | NO ACTION |

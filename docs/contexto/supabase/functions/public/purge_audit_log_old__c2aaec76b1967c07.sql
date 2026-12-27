@@ -7,6 +7,8 @@ AS $function$
 DECLARE
   _deleted integer;
 BEGIN
+  RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000';
+
   IF _dias < 30 THEN
     RAISE EXCEPTION 'Retenção mínima de 30 dias por compliance';
   END IF;

@@ -413,7 +413,6 @@
 | trg_colaborador_conclui_cadastro | BEFORE | UPDATE | ROW | enabled | public.fn_colaborador_conclui_cadastro |
 | trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |
 | trg_prevent_empty_empresa_colaboradores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
-| trigger_lgpd_limpeza_desligamento | AFTER | UPDATE | ROW | enabled | public.agendar_limpeza_pos_desligamento |
 | update_colaboradores_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

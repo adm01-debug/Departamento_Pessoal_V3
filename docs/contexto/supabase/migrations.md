@@ -1340,3 +1340,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261225120000 | [folha_ponto_restritos_rh](migrations/20261225120000_folha_ponto_restritos_rh.sql) | 1 |
 | 20261225130000 | [carga_colaboradores_bitrix](migrations/20261225130000_carga_colaboradores_bitrix.sql) | 1 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 1 |
+| 20261227130000 | [guardar_tudo_expurgos_recusam](migrations/20261227130000_guardar_tudo_expurgos_recusam.sql) | 1 |
+| 20261227135000 | [vinculos_voltam_e_arquivo_nao_se_apaga](migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql) | 1 |

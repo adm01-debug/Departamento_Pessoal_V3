@@ -14,6 +14,10 @@ DECLARE
   v_cfg_dias  INTEGER;
   v_cfg_batch INTEGER;
 BEGIN
+  IF p_dry_run IS NOT TRUE THEN
+    RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000';
+  END IF;
+
 
     SELECT dias, batch_size INTO v_cfg_dias, v_cfg_batch
     FROM public.config_retencao

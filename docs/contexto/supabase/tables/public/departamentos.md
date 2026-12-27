@@ -110,6 +110,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | audit_departamentos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
+| trg_departamento_mesma_empresa | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_departamento_mesma_empresa |
 | update_departamentos_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

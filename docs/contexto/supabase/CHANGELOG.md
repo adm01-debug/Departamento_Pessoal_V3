@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 16:25 UTC
+
+- **colunas** adicionado (11): `public.user_empresas_arquivo.arquivado_em`, `public.user_empresas_arquivo.arquivado_por`, `public.user_empresas_arquivo.devolvido_em`, `public.user_empresas_arquivo.devolvido_por`, `public.user_empresas_arquivo.empresa_id`, `public.user_empresas_arquivo.id`, `public.user_empresas_arquivo.is_default`, `public.user_empresas_arquivo.motivo`, `public.user_empresas_arquivo.user_id`, `public.user_empresas_arquivo.vinculo_criado_em`, `public.user_empresas_arquivo.vinculo_id`
+- **constraints** adicionado (2): `public.user_empresas_arquivo.user_empresas_arquivo_empresa_id_fkey`, `public.user_empresas_arquivo.user_empresas_arquivo_pkey`
+- **functions** adicionado (6): `public.fn_departamento_mesma_empresa()`, `public.fn_devolver_vinculos_empresa(p_empresa_id uuid, p_arquivado_em timestamp with time zone)`, `public.fn_empresa_reativada_devolve_vinculos()`, `public.fn_user_empresas_arquivo_protege()`, `public.fn_vinculo_criado_baixa_arquivo()`, `public.qa154_reativar_empresa(p_empresa_id uuid)`
+- **functions** alterado (8): `public.agendar_limpeza_pos_desligamento()`, `public.dp_telemetria_purgar(_antes timestamp with time zone)`, `public.is_admin(_user_id uuid)`, `public.purgar_ferias_reconciliacao_logs_antigos()`, `public.purge_audit_log_old(_dias integer)`, `public.purge_old_records(p_tabela text, p_dias integer, p_batch_size integer, p_dry_run boolean)`, `public.qa154_encerrar_empresa(p_empresa_id uuid, p_motivo text, p_user_id uuid)`, `public.run_lgpd_purge(p_dry_run boolean)`
+- **grants** adicionado (3): `public.user_empresas_arquivo:authenticated`, `public.user_empresas_arquivo:dp_mcp_role`, `public.user_empresas_arquivo:service_role`
+- **indexes** adicionado (2): `public.idx_user_empresas_arquivo_empresa`, `public.user_empresas_arquivo_pkey`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.user_empresas_arquivo.user_empresas_arquivo_admin_le`
+- **migrations** adicionado (2): `20261227130000_guardar_tudo_expurgos_recusam`, `20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga`
+- **policies (RLS)** adicionado (1): `public.user_empresas_arquivo.user_empresas_arquivo_admin_le`
+- **tabelas** adicionado (1): `public.user_empresas_arquivo`
+- **triggers** adicionado (5): `public.departamentos.trg_departamento_mesma_empresa`, `public.empresas.trg_empresa_reativada_devolve_vinculos`, `public.user_empresas.trg_vinculo_criado_baixa_arquivo`, `public.user_empresas_arquivo.trg_user_empresas_arquivo_protege`, `public.user_empresas_arquivo.trg_user_empresas_arquivo_protege_truncate`
+- **triggers** removido (1): `public.colaboradores.trigger_lgpd_limpeza_desligamento`
+
 ## 2026-12-27 05:14 UTC
 
 - **functions** alterado (12): `public._purge_audit_log_internal(_dias integer)`, `public.agendar_limpeza_pos_desligamento()`, `public.dp_telemetria_purgar(_antes timestamp with time zone)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin(_user_id uuid)`, `public.pertence_a_empresa(_empresa_id uuid)`, `public.purgar_ferias_reconciliacao_logs_antigos()`, `public.purge_audit_log_old(_dias integer)`, `public.purge_old_records(p_tabela text, p_dias integer, p_batch_size integer, p_dry_run boolean)`, `public.qa154_encerrar_empresa(p_empresa_id uuid, p_motivo text, p_user_id uuid)`, `public.run_lgpd_purge(p_dry_run boolean)`, `public.user_belongs_to_empresa(_user_id uuid, _empresa_id uuid)`

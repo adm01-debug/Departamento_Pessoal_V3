@@ -12,6 +12,10 @@ DECLARE
   v_total      integer;
   v_batches    integer;
 BEGIN
+  IF p_dry_run IS NOT TRUE THEN
+    RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000';
+  END IF;
+
   IF NOT p_dry_run THEN
     PERFORM set_config('app.audit_log_purge', 'on', true);
   END IF;

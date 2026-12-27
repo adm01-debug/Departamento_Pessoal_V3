@@ -1421,6 +1421,8 @@ Uso e tamanho em `stats.md`.
 | public.user_empresas | user_empresas_one_default_per_user | btree | user_id | sim | sim | `(is_default IS TRUE)` |
 | public.user_empresas | user_empresas_pkey | btree | id | sim | sim |  |
 | public.user_empresas | user_empresas_user_id_empresa_id_key | btree | user_id, empresa_id | sim | sim |  |
+| public.user_empresas_arquivo | idx_user_empresas_arquivo_empresa | btree | empresa_id | não | sim |  |
+| public.user_empresas_arquivo | user_empresas_arquivo_pkey | btree | id | sim | sim |  |
 | public.user_mfa | user_mfa_pkey | btree | id | sim | sim |  |
 | public.user_mfa | user_mfa_user_id_key | btree | user_id | sim | sim |  |
 | public.user_roles | user_roles_pkey | btree | id | sim | sim |  |

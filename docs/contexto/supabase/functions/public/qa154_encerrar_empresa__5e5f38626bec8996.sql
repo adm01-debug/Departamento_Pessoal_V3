@@ -54,6 +54,12 @@ BEGIN
          updated_at = _agora
    WHERE id = p_empresa_id;
 
+  INSERT INTO public.user_empresas_arquivo
+    (vinculo_id, user_id, empresa_id, is_default, vinculo_criado_em, motivo, arquivado_por, arquivado_em)
+  SELECT ue.id, ue.user_id, ue.empresa_id, ue.is_default, ue.created_at, 'empresa encerrada', _uid, _agora
+    FROM public.user_empresas AS ue
+   WHERE ue.empresa_id = p_empresa_id;
+
   DELETE FROM public.user_empresas WHERE empresa_id = p_empresa_id;
   GET DIAGNOSTICS _revogados = ROW_COUNT;
 
@@ -61,9 +67,10 @@ BEGIN
   VALUES (
     'empresas',
     p_empresa_id,
-    'EMPRESA_ENCERRADA',
+    'STATUS_CHANGE',
     _uid,
     jsonb_build_object(
+      'evento', 'EMPRESA_ENCERRADA',
       'razao_social', _razao,
       'motivo', NULLIF(btrim(COALESCE(p_motivo, '')), ''),
       'vinculos_revogados', _revogados,

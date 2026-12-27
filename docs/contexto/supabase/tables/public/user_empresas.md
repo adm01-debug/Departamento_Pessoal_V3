@@ -68,7 +68,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_vinculo_criado_baixa_arquivo | AFTER | INSERT | ROW | enabled | public.fn_vinculo_criado_baixa_arquivo |
 
 
 ## Grants

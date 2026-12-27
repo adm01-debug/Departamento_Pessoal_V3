@@ -1189,6 +1189,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_empresas | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.user_empresas | dp_mcp_role | SELECT |
 | public.user_empresas | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.user_empresas_arquivo | authenticated | SELECT |
+| public.user_empresas_arquivo | dp_mcp_role | SELECT |
+| public.user_empresas_arquivo | service_role | INSERT, SELECT |
 | public.user_mfa | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.user_mfa | dp_mcp_role | SELECT |
 | public.user_mfa | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

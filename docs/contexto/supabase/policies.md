@@ -701,6 +701,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.turnos | empresa_turnos | ALL | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | public.user_empresas | user_empresas_admin_da_empresa | ALL | PERMISSIVE | authenticated | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
 | public.user_empresas | user_empresas_propria_leitura | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
+| public.user_empresas_arquivo | user_empresas_arquivo_admin_le | SELECT | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.user_mfa | Users can manage own MFA | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.user_roles | Admins can delete roles | DELETE | PERMISSIVE | authenticated, dp_mcp_role | `is_admin(auth.uid())` |  |
 | public.user_roles | Admins can insert roles | INSERT | PERMISSIVE | authenticated, dp_mcp_role |  | `is_admin(auth.uid())` |

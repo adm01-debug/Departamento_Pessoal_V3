@@ -61817,6 +61817,149 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vinculo_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_default",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vinculo_criado_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "devolvido_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "devolvido_por",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "user_mfa",
         "type": "uuid"
       },
@@ -97546,6 +97689,42 @@
       },
       {
         "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT",
+        "name": "user_empresas_arquivo_empresa_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "user_empresas_arquivo_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -99840,9 +100019,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.colaboradores.trigger_lgpd_limpeza_desligamento"
-          ],
+          "triggers": [],
           "views": []
         },
         "comment": null,
@@ -104994,7 +105171,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9d44d4dd7c3d0384",
+        "definition_sha": "4023c396e4daf43f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -108038,6 +108215,85 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.departamentos.trg_departamento_mesma_empresa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "00d88c6b7c0f4dd0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_departamento_mesma_empresa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa_id uuid, p_arquivado_em timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.fn_empresa_reativada_devolve_vinculos",
+            "public.qa154_reativar_empresa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "eb5a02f433673bea",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_devolver_vinculos_empresa",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260728172754_24c29f77-4e55-46a6-be26-75b319a2aacd.sql",
               "hits": 1
             },
@@ -108067,6 +108323,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "fn_documentos_afastamento_validacao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.empresas.trg_empresa_reativada_devolve_vinculos"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "23f5199fa1c08437",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_empresa_reativada_devolve_vinculos",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -108754,6 +109047,44 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.user_empresas_arquivo.trg_user_empresas_arquivo_protege",
+            "public.user_empresas_arquivo.trg_user_empresas_arquivo_protege_truncate"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2ff4d5eb752a8286",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_user_empresas_arquivo_protege",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260723131308_9ce49b12-6741-430d-8799-7b15f8f5bd6a.sql",
               "hits": 1
             }
@@ -108779,6 +109110,47 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "fn_validar_medida_disciplinar_clt",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.user_empresas.trg_vinculo_criado_baixa_arquivo"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "7d6d177d4d8bf406",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_vinculo_criado_baixa_arquivo",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -111511,7 +111883,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 99,
+          "code_total_files": 101,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -111536,6 +111908,7 @@
             "public.pode_gerir_pessoas_para",
             "public.pode_gerir_rh_para",
             "public.qa154_encerrar_empresa",
+            "public.qa154_reativar_empresa",
             "public.qa154_status_empresa",
             "public.refresh_passivo_trabalhista",
             "public.registrar_auditoria",
@@ -116126,7 +116499,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ff7c124b2e1a81e3",
+        "definition_sha": "dd75443533865991",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -116161,7 +116534,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1f21667e926bbc3c",
+        "definition_sha": "60fe1099885072b1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -116337,7 +116710,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f790c43fa0b90302",
+        "definition_sha": "ddf28e1c580c28f1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -116501,7 +116874,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "4a18f15579c04bd6",
+        "definition_sha": "14ad68feba37828d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -116509,6 +116882,45 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "qa154_encerrar_empresa",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/empresaService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.verify.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Desfaz o encerramento da empresa e devolve os vinculos de acesso que ele arquivou. So administrador.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "8a2d14171bb38ade",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "qa154_reativar_empresa",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -118237,7 +118649,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f74fdabf30a48b9f",
+        "definition_sha": "cb9d68091a4719e4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -130540,6 +130952,24 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "user_empresas"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_empresas_arquivo"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_empresas_arquivo"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "INSERT, SELECT",
+          "schema": "public",
+          "table": "user_empresas_arquivo"
         },
         {
           "grantee": "authenticated",
@@ -152184,6 +152614,34 @@
       },
       {
         "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE INDEX idx_user_empresas_arquivo_empresa ON public.user_empresas_arquivo USING btree (empresa_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_user_empresas_arquivo_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "user_empresas_arquivo"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX user_empresas_arquivo_pkey ON public.user_empresas_arquivo USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "user_empresas_arquivo_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "user_empresas_arquivo"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX user_mfa_pkey ON public.user_mfa USING btree (id)",
@@ -156144,6 +156602,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_empresas.user_empresas_propria_leitura",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_empresas_arquivo.user_empresas_arquivo_admin_le",
         "severity": "BAIXA"
       },
       {
@@ -163793,6 +164257,18 @@
         "statements": 1,
         "statements_sha": "aaf800bceeb5b4e8",
         "version": "20261226210000"
+      },
+      {
+        "name": "guardar_tudo_expurgos_recusam",
+        "statements": 1,
+        "statements_sha": "66e782f152e02e53",
+        "version": "20261227130000"
+      },
+      {
+        "name": "vinculos_voltam_e_arquivo_nao_se_apaga",
+        "statements": 1,
+        "statements_sha": "18c074889ec6435c",
+        "version": "20261227135000"
       }
     ],
     "policies": [
@@ -172225,6 +172701,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "user_empresas_arquivo_admin_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "user_empresas_arquivo",
+        "using": "is_admin(auth.uid())",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Users can manage own MFA",
         "permissive": "PERMISSIVE",
@@ -180033,6 +180521,21 @@
         "schema": "public"
       },
       {
+        "comment": "Vínculos de acesso retirados de user_empresas. Só entra linha; nenhuma tela altera ou apaga.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "user_empresas_arquivo",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -181716,17 +182219,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trigger_lgpd_limpeza_desligamento AFTER UPDATE ON colaboradores FOR EACH ROW EXECUTE FUNCTION agendar_limpeza_pos_desligamento()",
-        "events": "UPDATE",
-        "function": "public.agendar_limpeza_pos_desligamento",
-        "level": "ROW",
-        "name": "trigger_lgpd_limpeza_desligamento",
-        "schema": "public",
-        "status": "enabled",
-        "table": "colaboradores",
-        "timing": "AFTER"
-      },
-      {
         "definition": "CREATE TRIGGER update_colaboradores_updated_at BEFORE UPDATE ON colaboradores FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -182055,6 +182547,17 @@
         "status": "enabled",
         "table": "departamentos",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_departamento_mesma_empresa BEFORE INSERT OR UPDATE OF responsavel_id, gestor_id, departamento_pai_id, empresa_id ON departamentos FOR EACH ROW EXECUTE FUNCTION fn_departamento_mesma_empresa()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_departamento_mesma_empresa",
+        "level": "ROW",
+        "name": "trg_departamento_mesma_empresa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "departamentos",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER update_departamentos_updated_at BEFORE UPDATE ON departamentos FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -182777,6 +183280,17 @@
         "function": "public.auto_vincular_admins_empresa",
         "level": "ROW",
         "name": "trg_auto_vincular_admins",
+        "schema": "public",
+        "status": "enabled",
+        "table": "empresas",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_empresa_reativada_devolve_vinculos AFTER UPDATE ON empresas FOR EACH ROW WHEN (old.encerrada_em IS NOT NULL AND new.encerrada_em IS NULL) EXECUTE FUNCTION fn_empresa_reativada_devolve_vinculos()",
+        "events": "UPDATE",
+        "function": "public.fn_empresa_reativada_devolve_vinculos",
+        "level": "ROW",
+        "name": "trg_empresa_reativada_devolve_vinculos",
         "schema": "public",
         "status": "enabled",
         "table": "empresas",
@@ -185596,6 +186110,39 @@
         "schema": "public",
         "status": "enabled",
         "table": "turnos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_vinculo_criado_baixa_arquivo AFTER INSERT ON user_empresas FOR EACH ROW EXECUTE FUNCTION fn_vinculo_criado_baixa_arquivo()",
+        "events": "INSERT",
+        "function": "public.fn_vinculo_criado_baixa_arquivo",
+        "level": "ROW",
+        "name": "trg_vinculo_criado_baixa_arquivo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_empresas",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_user_empresas_arquivo_protege BEFORE DELETE OR UPDATE ON user_empresas_arquivo FOR EACH ROW EXECUTE FUNCTION fn_user_empresas_arquivo_protege()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.fn_user_empresas_arquivo_protege",
+        "level": "ROW",
+        "name": "trg_user_empresas_arquivo_protege",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_empresas_arquivo",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_user_empresas_arquivo_protege_truncate BEFORE TRUNCATE ON user_empresas_arquivo FOR EACH STATEMENT EXECUTE FUNCTION fn_user_empresas_arquivo_protege()",
+        "events": "TRUNCATE",
+        "function": "public.fn_user_empresas_arquivo_protege",
+        "level": "STATEMENT",
+        "name": "trg_user_empresas_arquivo_protege_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_empresas_arquivo",
         "timing": "BEFORE"
       },
       {

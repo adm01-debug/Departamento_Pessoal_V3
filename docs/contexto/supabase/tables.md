@@ -396,6 +396,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.trilhas_cursos](tables/public/trilhas_cursos.md) | table | sim | 3 | 5 | não |  |
 | [public.turnos](tables/public/turnos.md) | table | sim | 1 | 10 | não |  |
 | [public.user_empresas](tables/public/user_empresas.md) | table | sim | 2 | 5 | não |  |
+| [public.user_empresas_arquivo](tables/public/user_empresas_arquivo.md) | table | sim | 1 | 11 | não | Vínculos de acesso retirados de user_empresas. Só entra linha; nenhuma tela altera ou apaga. |
 | [public.user_mfa](tables/public/user_mfa.md) | table | sim | 1 | 11 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 5 | 5 | não |  |
 | [public.user_sessions](tables/public/user_sessions.md) | table | sim | 2 | 11 | não |  |

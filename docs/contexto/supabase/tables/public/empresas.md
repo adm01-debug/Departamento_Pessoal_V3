@@ -221,6 +221,7 @@
 | public.trilhas_aprendizado | trilhas_aprendizado_empresa_id_fkey | empresa_id | NO ACTION |
 | public.turnos | turnos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.user_empresas | user_empresas_empresa_id_fkey | empresa_id | CASCADE |
+| public.user_empresas_arquivo | user_empresas_arquivo_empresa_id_fkey | empresa_id | RESTRICT |
 | public.vaga_entrevistas | vaga_entrevistas_empresa_id_fkey | empresa_id | CASCADE |
 | public.vaga_etapas | vaga_etapas_empresa_id_fkey | empresa_id | CASCADE |
 | public.vagas | vagas_empresa_id_fkey | empresa_id | CASCADE |
@@ -273,6 +274,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_auto_vincular_admins | AFTER | INSERT | ROW | enabled | public.auto_vincular_admins_empresa |
+| trg_empresa_reativada_devolve_vinculos | AFTER | UPDATE | ROW | enabled | public.fn_empresa_reativada_devolve_vinculos |
 | update_empresas_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
