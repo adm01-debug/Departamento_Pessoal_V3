@@ -685,9 +685,12 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'nome',
     'requisitos',
     'salario_base',
+    'substituicao',
+    'tipo_contrato_padrao',
     'updated_at',
     'version',
   ],
+  cargos_substitutos: ['cargo_id', 'created_at', 'empresa_id', 'id', 'ordem', 'substituto_id'],
   catalogo_cursos: [
     'ativo',
     'carga_horaria',
@@ -917,6 +920,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'email',
     'email_corporativo',
     'email_pessoal',
+    'empregador_id',
     'empresa_id',
     'escolaridade',
     'estado_civil',
@@ -1032,6 +1036,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'valores',
   ],
   colaboradores_pin_origem: ['colaborador_id', 'failed_attempts', 'locked_until', 'origem', 'updated_at'],
+  comissao_destinos: ['definido_por', 'destino', 'empresa_id', 'id', 'tipo_contrato', 'updated_at'],
   comissao_percentual_autorizados: [
     'concedido_por',
     'created_at',
@@ -1407,6 +1412,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
   ],
   departamentos: [
     'ativo',
+    'cargo_chefe_id',
+    'cidade',
     'codigo_centro_custo',
     'created_at',
     'departamento_pai_id',
@@ -1415,6 +1422,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'id',
     'nome',
     'responsavel_id',
+    'uf',
     'updated_at',
   ],
   dependentes: [
