@@ -88,7 +88,7 @@ export default function FeriasPage() {
   const [openSolicitarManual, setOpenSolicitar] = useState(false);
   // Derivado da URL (não só no mount): o atalho "Solicitar Férias" abre o diálogo mesmo já estando em /ferias.
   const openSolicitar = podeSolicitar && (openSolicitarManual || searchParams.get('solicitar') === '1');
-  const { ferias, totalCount, isLoading, isFetching, error, refetch, create, isCreating } = useFerias({
+  const { ferias, totalCount, isLoading, isFetching, isError, refetch, create, isCreating } = useFerias({
     page,
     limit,
     search: search.length >= 3 ? search : undefined,
@@ -404,7 +404,7 @@ export default function FeriasPage() {
 
             {isLoading ? (
               <TableSkeleton rows={6} columns={7} />
-            ) : error ? (
+            ) : isError ? (
               <div>
                 <EstadoErroConsulta
                   variante="compacto"

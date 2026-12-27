@@ -93,7 +93,7 @@ export default function FolhaCompliancePage() {
   const [acao, setAcao] = useState<string>('all');
   const [q, setQ] = useState('');
 
-  const { data, isLoading, error, refetch, isRefetching } = useQuery({
+  const { data, isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: ['folha-compliance', empresaAtualId],
     enabled: !!empresaAtualId,
     staleTime: 60_000,
@@ -211,7 +211,7 @@ export default function FolhaCompliancePage() {
             <div className="flex items-center justify-center py-12 text-muted-foreground">
               <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Carregando trilha…
             </div>
-          ) : error ? (
+          ) : isError ? (
             <EstadoErroConsulta
               variante="compacto"
               titulo="Falha ao carregar a trilha de compliance"
