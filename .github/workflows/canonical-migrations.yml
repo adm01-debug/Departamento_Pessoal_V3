@@ -716,6 +716,7 @@ jobs:
           20261228100000_estrutura_por_cargo.sql \
           20261228110000_relogio_com_lancamento_no_dia.sql \
           20261228120000_funcoes_que_falhavam_ao_ler.sql \
+          20261228125000_contrato_limite_de_tentativas.sql \
           20261228130000_calendario_por_unidade.sql \
           20261228172000_usa_sistema_e_email_corporativo.sql \
           20261228175000_desligamento_repetido_avisa.sql \

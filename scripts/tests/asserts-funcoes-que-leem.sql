@@ -1,4 +1,4 @@
--- Provas da 20261228120000, por papel, com pessoas ficticias (ensaio-semente.sql). Roda dentro de BEGIN/ROLLBACK.
+-- Provas da 20261228120000 e da 20261228125000, por papel, com pessoas ficticias (ensaio-semente.sql). Roda dentro de BEGIN/ROLLBACK.
 -- Usuarios da semente: 1 admin, 2 RH, 3 gestor, 4 comum, 5 RH da empresa B.
 CREATE FUNCTION pg_temp.confere(nome text, passou boolean, detalhe text DEFAULT NULL) RETURNS text LANGUAGE sql AS
 $$ SELECT CASE WHEN passou IS TRUE THEN 'ok: ' || nome ELSE 'FALHOU: ' || nome || ' -> ' || coalesce(detalhe, 'nulo') END $$;
