@@ -122145,14 +122145,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20260820000000_p0_fix_auditoria_rpc.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260821000000_p0_rls_dashboard_audit.sql",
-              "hits": 20
-            },
-            {
               "file": "supabase/migrations/20260912143239_p0_secdef_search_path.sql",
               "hits": 1
             },
@@ -122165,7 +122157,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 14,
           "cron": [],
           "db": [],
           "triggers": [],

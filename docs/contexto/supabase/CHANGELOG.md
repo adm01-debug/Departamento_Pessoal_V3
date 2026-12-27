@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 17:21 UTC
+
+- **functions** alterado (1): `public.user_empresa_id()`
+
 ## 2026-12-27 16:25 UTC
 
 - **colunas** adicionado (11): `public.user_empresas_arquivo.arquivado_em`, `public.user_empresas_arquivo.arquivado_por`, `public.user_empresas_arquivo.devolvido_em`, `public.user_empresas_arquivo.devolvido_por`, `public.user_empresas_arquivo.empresa_id`, `public.user_empresas_arquivo.id`, `public.user_empresas_arquivo.is_default`, `public.user_empresas_arquivo.motivo`, `public.user_empresas_arquivo.user_id`, `public.user_empresas_arquivo.vinculo_criado_em`, `public.user_empresas_arquivo.vinculo_id`
