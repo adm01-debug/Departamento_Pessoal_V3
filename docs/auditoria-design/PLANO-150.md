@@ -931,7 +931,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '#[0-9a-fA-F]{6}|hsl\([0-9]' src/pages/PassivoTrabalhistaPage.tsx src/components/ferias/FeriasDashboard.tsx src/components/metabase/MetabaseEmbed.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/ponto/GestaoPontoAnalytics.tsx src/components/premiacoes/RewardsSimulator.tsx src/components/desligamentos/TurnoverChart.tsx src/components/folha/folhaDashboardData.ts = 0 (hoje 21). rg -n '(stroke|fill|stopColor)="hsl\(var\(--primary\)\)"' src -g '_.tsx' = 0 (hoje 30). rg -n "^\s_'hsl\(var\(--primary\)\)',?$" src = 0 (hoje 5). rg -n 'hsl\(var\(--destructive\)\)|hsl\(var\(--destructive\) / 0\.2\)' src -g '_.ts_' -g '!_.test._' -g '!**/avaliacao/**' = 0 (hoje 21). rg -n "'hsl\(var\(--accent\)\)'" src = 0 (hoje 2). rg -n "(ring:|color =) 'hsl\(var\(--primary\)\)'|fill=\"hsl\(var\(--primary\) / 0\.1\)" src -g '*.tsx' = 0 (hoje 3). Vitest de folhaDashboardData, TurnoverChart, PontoCardsMotion e RewardsSimulator passa. Em /dashboard-executivo a 1366x768, tema claro, a linha principal aparece em verde-oliva; em /workflows, aba Designer, os ícones Notificação, Atraso e Webhook têm fundo colorido e desenho legível nos dois temas. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E056 — Reduzir a margem da página para 16 px no celular
 
