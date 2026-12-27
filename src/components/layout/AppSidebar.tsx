@@ -698,7 +698,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
                 </div>
                 <div>
                   <h1 className="text-heading font-medium text-foreground">TIME | PROMO BRINDES</h1>
-                  <p className="text-overline normal-case tracking-normal text-muted-foreground">Gestão de Pessoas</p>
+                  <p className="whitespace-nowrap text-overline normal-case tracking-normal text-muted-foreground">Gestão de Pessoas</p>
                 </div>
               </div>
             )}
