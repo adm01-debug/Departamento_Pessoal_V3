@@ -363,8 +363,8 @@ export function PagamentosTab({
     <EntradaPresenca>
       {aviso && <div className="mb-3.5">{aviso}</div>}
       {/* Grade principal: tabela e fluxo (~80%) + painéis laterais (~20%).
-          Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
-      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
+          Abaixo de `2xl` as colunas empilham (a lateral desce inteira). */}
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 2xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
         {/* ─── COLUNA PRINCIPAL ─────────────────────────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-3.5">
           {/* 2 · Indicadores financeiros */}

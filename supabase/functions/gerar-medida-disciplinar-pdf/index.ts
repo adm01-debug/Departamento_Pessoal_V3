@@ -6,12 +6,13 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
-import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handlePreflight, createValidationErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { escapeHtml } from '../_shared/escape.ts';
+import { dataBr } from '../_shared/dataBr.ts';
 
 const BodySchema = z.object({
   medida_id: z.string().uuid(),
@@ -47,7 +48,7 @@ async function sha256(text: string): Promise<string> {
 function renderHTML(m: Record<string, unknown>, colaborador: Record<string, unknown>, empresa: Record<string, unknown>): string {
   const tipoLabel = TIPO_LABELS[m.tipo as string] ?? 'MEDIDA DISCIPLINAR';
   const artigoLabel = m.artigo_clt ? (ARTIGOS_CLT[m.artigo_clt as string] ?? m.artigo_clt) : '';
-  const dataOcorrencia = new Date(m.data_ocorrencia as string).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const dataOcorrencia = dataBr(m.data_ocorrencia as string);
   const dataEmissao = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
   return `<!DOCTYPE html>
@@ -156,9 +157,7 @@ serve(async (req: Request): Promise<Response> => {
   const { body, errorResponse } = await parseJsonBody(req);
   if (errorResponse) return errorResponse;
   const parsed = BodySchema.safeParse(body ?? {});
-  if (!parsed.success) {
-    return createErrorResponse('Parâmetros inválidos', 400, 'VALIDATION_ERROR');
-  }
+  if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
   const { medida_id } = parsed.data;
 
   try {

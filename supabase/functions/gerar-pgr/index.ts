@@ -1,11 +1,19 @@
 // Edge Function: gerar-pgr
 // Gera PGR (NR-01) em PDF, armazena em bucket privado, versionamento + hash SHA-256 legal
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
+
+const BodySchema = z.object({
+  empresa_id: uuidPg('empresa_id deve ser um UUID'),
+  responsavel_tecnico: z.string().nullish(),
+  registro_profissional: z.string().nullish(),
+});
 
 interface Risco {
   categoria: string;
@@ -54,10 +62,9 @@ Deno.serve(async (req) => {
     const rl = await checkRateLimit(admin, { key: `gerar-pgr:${user.id}`, limit: 5, windowSec: 60 });
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
-    const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
+    const { data: entrada, errorResponse: _pe } = await validateRequest(req, BodySchema);
     if (_pe) return _pe;
-    const { empresa_id, responsavel_tecnico, registro_profissional } = _pb as Record<string, unknown>;
-    if (typeof empresa_id !== 'string') return json({ error: 'empresa_id é obrigatório' }, 400);
+    const { empresa_id, responsavel_tecnico, registro_profissional } = entrada!;
 
     // Gera o PGR vigente e arquiva a versao anterior: acao de RH, nao de
     // colaborador. Vinculo com a empresa sozinho nao autoriza (authz.ts).

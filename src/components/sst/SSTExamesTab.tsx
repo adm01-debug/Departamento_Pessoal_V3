@@ -6,6 +6,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieCha
 import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 const CHART_COLORS = [
   'hsl(var(--success))',
@@ -77,8 +78,8 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
+                <XAxis type="number" tick={EIXO_GRAFICO} />
+                <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
                 <TooltipGrafico />
                 <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
               </BarChart>

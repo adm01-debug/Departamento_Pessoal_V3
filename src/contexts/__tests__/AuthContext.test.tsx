@@ -75,6 +75,9 @@ vi.mock('@/utils/passwordPolicy', () => ({
   ),
 }));
 
+const { mockToastWarning } = vi.hoisted(() => ({ mockToastWarning: vi.fn() }));
+vi.mock('sonner', () => ({ toast: { warning: mockToastWarning } }));
+
 vi.mock('dompurify', () => ({
   default: { sanitize: (s: string) => s },
 }));
@@ -249,6 +252,26 @@ describe('useAuth', () => {
     });
 
     expect(mockUnsubscribeCurrentDevice).toHaveBeenCalledWith('user-1');
+  });
+
+  it('signOut envia as batidas antes de revogar o token e preserva as que sobraram', async () => {
+    const { pontoOfflineService } = await import('@/services/pontoOfflineService');
+    const sync = vi.spyOn(pontoOfflineService, 'syncOfflineQueue').mockRejectedValue(new Error('sem rede'));
+    vi.spyOn(pontoOfflineService, 'reterSomenteBatidas').mockResolvedValue(2);
+    localStorage.setItem('ponto_offline_queue', 'fila');
+    localStorage.setItem('dado-da-sessao', 'x');
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await act(async () => {
+      await result.current.signOut();
+    });
+
+    expect(sync.mock.invocationCallOrder[0]).toBeLessThan(mockSignOut.mock.invocationCallOrder[0]);
+    expect(localStorage.getItem('ponto_offline_queue')).toBe('fila');
+    expect(localStorage.getItem('dado-da-sessao')).toBeNull();
+    expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('2 batida(s)'), expect.anything());
+    localStorage.clear();
+    vi.restoreAllMocks();
   });
 
   it('signOut deixa o cache do react-query vazio (mesma aba, outro usuario)', async () => {

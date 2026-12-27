@@ -253,11 +253,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
   // montar o workflow — sem isso os passos andavam sem salvar nada.
   if (!tokenData)
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center p-4 bg-muted">
         <Card className="w-full max-w-md border-0 shadow-xl rounded-3xl">
           <CardContent className="p-8 text-center space-y-4">
             <ShieldCheck className="w-12 h-12 text-destructive mx-auto" />
-            <h2 className="font-display font-bold text-xl text-slate-800">Link inválido ou expirado</h2>
+            <h2 className="font-display font-bold text-xl text-foreground">Link inválido ou expirado</h2>
             <p className="text-sm text-muted-foreground">Confira o link recebido por e-mail ou peça um novo ao RH.</p>
             <Button onClick={onInvalidToken} className="w-full">
               Digitar código manualmente
@@ -270,17 +270,17 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
   const progress = ((step + (step === 3 ? 1 : 0)) / STEPS.length) * 100;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-muted flex flex-col">
       {/* Mobile Top Header */}
-      <div className="bg-white border-b border-slate-200 p-4 sticky top-0 z-50">
+      <div className="bg-card border-b border-border p-4 sticky top-0 z-50">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-white" />
+              <ShieldCheck className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-display font-bold text-slate-800">Contratação Digital</span>
+            <span className="font-display font-bold text-foreground">Contratação Digital</span>
           </div>
-          <Badge variant="secondary" className="font-mono text-[10px] tracking-widest bg-slate-100">
+          <Badge variant="secondary" className="font-mono text-[10px] tracking-widest bg-muted">
             #{token.slice(0, 8).toUpperCase()}
           </Badge>
         </div>
@@ -288,7 +288,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
       <div className="flex-1 max-w-3xl w-full mx-auto p-4 md:p-8 space-y-6">
         {/* Stepper Card */}
-        <Card className="border-0 shadow-xs rounded-3xl overflow-hidden bg-white">
+        <Card className="border-0 shadow-xs rounded-3xl overflow-hidden bg-card">
           <CardContent className="p-6">
             <div className="space-y-4">
               <div className="flex justify-between items-center px-2">
@@ -297,7 +297,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                 </span>
                 <span className="text-xs font-bold text-primary">{Math.round(progress)}% Concluído</span>
               </div>
-              <Progress value={progress} className="h-2 bg-slate-100" />
+              <Progress value={progress} className="h-2 bg-muted" />
               <div className="flex justify-between relative pt-2">
                 {STEPS.map((s, i) => (
                   <div key={s.id} className="flex flex-col items-center gap-2 z-10">
@@ -305,10 +305,10 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       className={cn(
                         'w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-500',
                         i < step
-                          ? 'bg-success text-white shadow-success/20 shadow-lg'
+                          ? 'bg-success text-success-foreground shadow-success/20 shadow-lg'
                           : i === step
-                            ? 'bg-primary text-white shadow-glow'
-                            : 'bg-slate-100 text-slate-400'
+                            ? 'bg-primary text-primary-foreground shadow-glow'
+                            : 'bg-muted text-muted-foreground'
                       )}
                     >
                       {i < step ? <CheckCircle2 className="w-5 h-5" /> : <s.icon className="w-5 h-5" />}
@@ -316,7 +316,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     <span
                       className={cn(
                         'text-[10px] font-bold uppercase tracking-tight hidden sm:block',
-                        i <= step ? 'text-slate-800' : 'text-slate-400'
+                        i <= step ? 'text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       {s.label}
@@ -337,11 +337,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <Card className="border-0 shadow-xl rounded-3xl overflow-hidden bg-white min-h-[400px]">
+            <Card className="border-0 shadow-xl rounded-3xl overflow-hidden bg-card min-h-[400px]">
               <CardContent className="p-6 md:p-8">
                 {step === 0 && (
                   <div className="space-y-6">
-                    <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                    <div className="flex items-center gap-3 border-b border-border pb-4">
                       <div className="p-2 rounded-xl bg-primary/10 text-primary">
                         <User className="w-5 h-5" />
                       </div>
@@ -415,7 +415,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
 
                       <div className="space-y-2 md:col-span-2">
-                        <div className="h-px bg-slate-100 my-2" />
+                        <div className="h-px bg-border my-2" />
                         <Label htmlFor={idCampo6} className="font-bold flex items-center gap-2">
                           <MapPin className="w-4 h-4 text-muted-foreground" /> CEP para busca de Endereço
                         </Label>
@@ -437,7 +437,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                             <Input
                               value={formData.logradouro}
                               readOnly
-                              className="h-12 rounded-xl bg-slate-50"
+                              className="h-12 rounded-xl bg-muted"
                               id={idCampo7}
                             />
                           </div>
@@ -460,7 +460,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                             <Input
                               value={`${formData.cidade} - ${formData.uf}`}
                               readOnly
-                              className="h-12 rounded-xl bg-slate-50"
+                              className="h-12 rounded-xl bg-muted"
                               id={idCampo9}
                             />
                           </div>
@@ -468,7 +468,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       )}
                     </div>
 
-                    <div className="flex justify-end pt-6 border-t border-slate-100">
+                    <div className="flex justify-end pt-6 border-t border-border">
                       <Button
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
@@ -483,7 +483,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                 {step === 1 && (
                   <div className="space-y-6">
-                    <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                    <div className="flex items-center gap-3 border-b border-border pb-4">
                       <div className="p-2 rounded-xl bg-primary/10 text-primary">
                         <Upload className="w-5 h-5" />
                       </div>
@@ -518,12 +518,12 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           <div
                             key={doc.id}
                             className={cn(
-                              'group flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl border-2 transition-all bg-white gap-4',
+                              'group flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl border-2 transition-all bg-card gap-4',
                               status?.status === 'success'
                                 ? 'border-success/30 bg-success/5'
                                 : status?.status === 'error'
                                   ? 'border-destructive/30 bg-destructive/5'
-                                  : 'border-slate-100 hover:border-primary/30'
+                                  : 'border-border hover:border-primary/30'
                             )}
                           >
                             <div className="flex items-center gap-4">
@@ -534,7 +534,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                     ? 'bg-success/20 text-success'
                                     : status?.status === 'error'
                                       ? 'bg-destructive/20 text-destructive'
-                                      : 'bg-slate-50 text-slate-400 group-hover:bg-primary/10 group-hover:text-primary'
+                                      : 'bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary'
                                 )}
                               >
                                 {status?.status === 'success' ? (
@@ -544,12 +544,12 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                 )}
                               </div>
                               <div>
-                                <p className="font-bold text-slate-800">{doc.label}</p>
+                                <p className="font-bold text-foreground">{doc.label}</p>
                                 <div className="flex gap-2 items-center">
                                   {doc.required && (
                                     <Badge
                                       variant="secondary"
-                                      className="text-[10px] uppercase bg-slate-100 text-slate-500"
+                                      className="text-[10px] uppercase bg-muted text-muted-foreground"
                                     >
                                       Obrigatório
                                     </Badge>
@@ -563,7 +563,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                     <span
                                       className={cn(
                                         'text-[10px] font-bold uppercase',
-                                        status.result?.valid ? 'text-success' : 'text-amber-600'
+                                        status.result?.valid ? 'text-success' : 'text-warning'
                                       )}
                                     >
                                       {status.result?.valid ? 'Validado' : 'Enviado'}
@@ -585,7 +585,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                               />
                               <Button
                                 variant={status?.status === 'success' ? 'secondary' : 'outline'}
-                                className="flex-1 sm:flex-none rounded-xl border-slate-200 h-10"
+                                className="flex-1 sm:flex-none rounded-xl border-border h-10"
                                 onClick={() => document.getElementById(`file-${doc.id}`)?.click()}
                                 disabled={status?.status === 'uploading'}
                               >
@@ -602,8 +602,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       })}
                     </div>
 
-                    <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(0)} className="rounded-xl">
+                    <div className="flex justify-between pt-6 border-t border-border">
+                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
@@ -619,7 +619,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                 {step === 2 && (
                   <div className="space-y-6">
-                    <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                    <div className="flex items-center gap-3 border-b border-border pb-4">
                       <div className="p-2 rounded-xl bg-primary/10 text-primary">
                         <FileText className="w-5 h-5" />
                       </div>
@@ -629,7 +629,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
                     </div>
 
-                    <div className="p-6 md:p-10 rounded-3xl border-2 border-slate-100 bg-slate-50 shadow-inner max-h-[500px] overflow-y-auto">
+                    <div className="p-6 md:p-10 rounded-3xl border-2 border-border bg-muted shadow-inner max-h-[500px] overflow-y-auto">
                       {contractHtml ? (
                         <div
                           dangerouslySetInnerHTML={{ __html: sanitizeContractHtml(contractHtml) }}
@@ -642,10 +642,10 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         </div>
                       )}
 
-                      <div className="h-px bg-slate-200 my-8" />
+                      <div className="h-px bg-border my-8" />
 
                       <div className="space-y-6">
-                        <h4 className="font-bold text-sm uppercase text-slate-800 tracking-wider">
+                        <h4 className="font-bold text-sm uppercase text-foreground tracking-wider">
                           Assinatura Eletrônica
                         </h4>
                         <p className="text-sm italic">
@@ -656,8 +656,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
                     </div>
 
-                    <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(1)} className="rounded-xl">
+                    <div className="flex justify-between pt-6 border-t border-border">
+                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
@@ -666,8 +666,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         className={cn(
                           ' px-10 rounded-2xl text-lg font-bold transition-all',
                           signature
-                            ? 'bg-success hover:bg-success/90 text-white shadow-success/20 shadow-lg'
-                            : 'bg-slate-200 text-slate-400'
+                            ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
+                            : 'bg-muted text-muted-foreground'
                         )}
                       >
                         {signContract.isPending ? (
@@ -694,15 +694,17 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </motion.div>
 
                     <div className="space-y-3">
-                      <h2 className="text-3xl font-display font-bold text-slate-800">Tudo Pronto!</h2>
+                      <h2 className="text-3xl font-display font-bold text-foreground">Tudo Pronto!</h2>
                       <p className="text-lg text-muted-foreground max-w-md mx-auto">
                         Sua admissão digital foi concluída com sucesso. Seus dados e o contrato assinado já estão com o
                         RH.
                       </p>
                     </div>
 
-                    <div className="p-6 bg-slate-50 rounded-3xl border-2 border-slate-100 max-w-sm mx-auto space-y-4">
-                      <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Próximos Passos</p>
+                    <div className="p-6 bg-muted rounded-3xl border-2 border-border max-w-sm mx-auto space-y-4">
+                      <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">
+                        Próximos Passos
+                      </p>
                       <div className="space-y-3 text-left">
                         <div className="flex gap-3 items-center">
                           <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary">
@@ -711,13 +713,13 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           <p className="text-xs font-medium">Análise de documentos pelo RH</p>
                         </div>
                         <div className="flex gap-3 items-center opacity-50">
-                          <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold">
+                          <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">
                             2
                           </div>
                           <p className="text-xs font-medium">Envio ao eSocial</p>
                         </div>
                         <div className="flex gap-3 items-center opacity-50">
-                          <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold">
+                          <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">
                             3
                           </div>
                           <p className="text-xs font-medium">Liberação de acessos aos sistemas</p>
@@ -737,7 +739,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
       </div>
 
       {/* Footer Branding */}
-      <div className="p-8 text-center text-slate-400">
+      <div className="p-8 text-center text-muted-foreground">
         <div className="flex items-center justify-center gap-2 mb-2">
           <ShieldCheck className="w-4 h-4" />
           <span className="text-[10px] font-bold uppercase tracking-widest">Processo Seguro & Criptografado</span>

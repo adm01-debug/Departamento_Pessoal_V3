@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { dataLocal } from '@/utils/dateLocal';
 
 type StatusAso = 'rascunho' | 'emitido_clinica' | 'recebido_rh' | 'validado' | 'arquivado' | 'cancelado';
 
@@ -163,7 +164,7 @@ export default function AdminAsoWorkflowPage() {
     <div className="container mx-auto p-6 space-y-6">
       <header className="flex items-start justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">ASO Digital</h1>
+          <h1 className="text-data tracking-tight">ASO Digital</h1>
           <p className="text-muted-foreground mt-1">
             Workflow entre clínica parceira e RH — recebimento, validação e arquivamento
           </p>
@@ -176,7 +177,7 @@ export default function AdminAsoWorkflowPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">Total</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{kpis.total}</div>
+            <div className="text-data">{kpis.total}</div>
           </CardContent>
         </Card>
         <Card>
@@ -187,7 +188,7 @@ export default function AdminAsoWorkflowPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{kpis.pendentes_rh}</div>
+            <div className="text-data">{kpis.pendentes_rh}</div>
           </CardContent>
         </Card>
         <Card>
@@ -198,7 +199,7 @@ export default function AdminAsoWorkflowPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{kpis.recebidos}</div>
+            <div className="text-data">{kpis.recebidos}</div>
           </CardContent>
         </Card>
         <Card>
@@ -209,7 +210,7 @@ export default function AdminAsoWorkflowPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{kpis.validados}</div>
+            <div className="text-data">{kpis.validados}</div>
           </CardContent>
         </Card>
       </div>
@@ -259,9 +260,9 @@ export default function AdminAsoWorkflowPage() {
                     <TableRow key={aso.id}>
                       <TableCell className="font-medium">{aso.colaboradores?.nome_completo ?? '—'}</TableCell>
                       <TableCell className="capitalize">{aso.tipo}</TableCell>
-                      <TableCell>{new Date(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
+                      <TableCell>{dataLocal(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
                       <TableCell>
-                        {aso.data_validade ? new Date(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_validade ? dataLocal(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
                       </TableCell>
                       <TableCell>{aso.clinicas_partners?.razao_social ?? '—'}</TableCell>
                       <TableCell>
