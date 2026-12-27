@@ -99150,9 +99150,13 @@
             {
               "file": "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.run_lgpd_purge"
@@ -99827,9 +99831,13 @@
             {
               "file": "supabase/migrations/20260513194604_d9a9515d-c19d-4c95-9be2-50e5d2c70c92.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -104967,12 +104975,12 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/telemetriaService.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+              "hits": 1
             }
           ],
           "code_total_files": 2,
@@ -110725,7 +110733,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 94,
+          "code_total_files": 95,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -111403,23 +111411,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/cache/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/exportacao/index.ts",
               "hits": 1
             },
             {
               "file": "supabase/functions/external-db-bridge/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/integracao/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/metabase-embed/index.ts",
               "hits": 1
             },
             {
@@ -111501,9 +111497,21 @@
             {
               "file": "supabase/migrations/20260713125122_10586a25-75f3-4d51-a949-e4a59fded62e.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20260718220000_rls_remediacao_auditoria.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260718230000_admin_role_management_rpc.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20260719000000_bloqueio_pagamento_rescisao_lgpd.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 101,
+          "code_total_files": 99,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -113482,7 +113490,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 40,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
@@ -116095,15 +116103,15 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/manutencao-observabilidade/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261014120000_fix_cron_jobs_onda3b.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
               "hits": 1
             }
           ],
@@ -116136,8 +116144,13 @@
       {
         "args": "_dias integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -116307,9 +116320,13 @@
             {
               "file": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -116467,9 +116484,13 @@
             {
               "file": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -118199,9 +118220,13 @@
             {
               "file": "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -121438,19 +121463,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/cache/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/external-db-bridge/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/integracao/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/metabase-embed/index.ts",
               "hits": 1
             },
             {
@@ -121552,9 +121565,21 @@
             {
               "file": "supabase/migrations/20261002102900_p0_rls_tenant_or_admin_helper.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261005160000_wave7_audit_fixes.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261023120000_training_images_infrastructure.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261117193000_storage_documentos_tenant_scope.sql",
+              "hits": 10
             }
           ],
-          "code_total_files": 44,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.admissao_anexar_documento_rh",

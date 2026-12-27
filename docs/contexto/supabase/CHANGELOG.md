@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 05:14 UTC
+
+- **functions** alterado (12): `public._purge_audit_log_internal(_dias integer)`, `public.agendar_limpeza_pos_desligamento()`, `public.dp_telemetria_purgar(_antes timestamp with time zone)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin(_user_id uuid)`, `public.pertence_a_empresa(_empresa_id uuid)`, `public.purgar_ferias_reconciliacao_logs_antigos()`, `public.purge_audit_log_old(_dias integer)`, `public.purge_old_records(p_tabela text, p_dias integer, p_batch_size integer, p_dry_run boolean)`, `public.qa154_encerrar_empresa(p_empresa_id uuid, p_motivo text, p_user_id uuid)`, `public.run_lgpd_purge(p_dry_run boolean)`, `public.user_belongs_to_empresa(_user_id uuid, _empresa_id uuid)`
+
 ## 2026-12-27 04:15 UTC
 
 - **colunas** adicionado (18): `public.colaboradores.cadastro_incompleto`, `public.comissao_regras.arquivado_em`, `public.comissao_regras.arquivado_por_email`, `public.comissao_regras.cargo_id`, `public.comissao_regras.colaborador_id`, `public.comissao_regras.criado_em`, `public.comissao_regras.criado_por`, `public.comissao_regras.criado_por_email`, `public.comissao_regras.empresa_id`, `public.comissao_regras.encerrada_por_regra_id`, `public.comissao_regras.encerrado_em`, `public.comissao_regras.encerrado_por_email`, `public.comissao_regras.escopo`, `public.comissao_regras.id`, `public.comissao_regras.motivo`, `public.comissao_regras.percentual`, `public.comissao_regras.vigencia_fim`, `public.comissao_regras.vigencia_inicio`
