@@ -28,7 +28,7 @@ for passada in 1 2; do
   } | q -At 2>&1 | grep -E '^ok$|FALHOU|ERROR' | sort | uniq -c | sed "s/^/passada $passada:/"
 done
 q -q < "$SEMENTE" >/dev/null
-for prova in scripts/tests/asserts-base-carga-unica.sql scripts/tests/asserts-relogio-duas-sedes.sql scripts/tests/asserts-acesso-gestor.sql scripts/tests/asserts-comissao-evento.sql scripts/tests/asserts-comissao-cargo-na-data.sql scripts/tests/asserts-avisos-e-cargos.sql; do
+for prova in scripts/tests/asserts-base-carga-unica.sql scripts/tests/asserts-relogio-duas-sedes.sql scripts/tests/asserts-acesso-gestor.sql scripts/tests/asserts-comissao-evento.sql scripts/tests/asserts-comissao-cargo-na-data.sql scripts/tests/asserts-avisos-e-cargos.sql scripts/tests/asserts-ferias-programacao.sql; do
   echo "== $prova"
   { echo 'BEGIN;'; cat "$prova"; echo 'ROLLBACK;'; } | q -At 2>&1 | grep -E '^ok|^papel|FALHOU|ERROR' || true
 done
