@@ -7,6 +7,7 @@
 // Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
 // importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
 import { salarioMinimo, VA_VR_MAX_DESCONTO_PAT, type Referencia } from './tabelas';
+import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
 import { calcularINSS, calcularIRRF } from './impostos';
 import { roundCents, somaCents } from '@/lib/money';
 import { calcularDSR as calcularDSRBase } from './trabalhista-base';
@@ -17,6 +18,10 @@ export interface ParamsDecimo13 {
   mediasVariaveis?: number;
   parcela: 1 | 2;
   dependentes?: number;
+  /** O que já foi pago de 1ª parcela. Omitido: metade do valor de hoje. */
+  primeiraParcelaPaga?: number;
+  /** Pensão sobre o 13º: abate também da base do IRRF. */
+  pensao?: number;
   /** Competência ('AAAA-MM') — seleciona a tabela de INSS/IRRF. */
   competencia: Referencia;
 }
@@ -36,25 +41,17 @@ export function calcularDecimo13(params: ParamsDecimo13): {
     return { bruto: 0, inss: 0, irrf: 0, fgts: 0, liquido: 0, mensagem: 'Mínimo de 15 dias trabalhados no ano.' };
   }
 
-  const valorIntegral = salarioBase + mediasVariaveis;
-  const valorProporcional = (valorIntegral / 12) * meses;
-
-  if (parcela === 1) {
-    const bruto = Math.round((valorProporcional / 2) * 100) / 100;
-    const fgts = Math.trunc(bruto * 0.08 * 100) / 100;
-    return { bruto, inss: 0, irrf: 0, fgts, liquido: bruto };
-  }
-  const brutoTotal = Math.round(valorProporcional * 100) / 100;
-  const primeiraParcelaJaPaga = Math.round((brutoTotal / 2) * 100) / 100;
-
-  const inss = calcularINSS(brutoTotal, competencia);
-  const irrf = calcularIRRF(brutoTotal, dependentes, 0, false, competencia);
-  const fgts = Math.trunc((brutoTotal - primeiraParcelaJaPaga) * 0.08 * 100) / 100;
-
-  const brutoSegunda = Math.round((brutoTotal - primeiraParcelaJaPaga) * 100) / 100;
-  const liquido = Math.round((brutoTotal - inss - irrf - primeiraParcelaJaPaga) * 100) / 100;
-
-  return { bruto: brutoSegunda, inss, irrf, fgts, liquido };
+  const r = calcular13({
+    salarioBase,
+    mediaVariaveis: mediasVariaveis,
+    avos: meses,
+    parcela: parcela === 1 ? '1' : '2',
+    primeiraParcelaPaga: params.primeiraParcelaPaga,
+    dependentes,
+    pensao: params.pensao,
+    competencia,
+  });
+  return { bruto: r.valorParcela, inss: r.inss, irrf: r.irrf, fgts: r.fgts, liquido: r.liquido };
 }
 
 // Etapa 115 do QA: mesma ordem e mesmo arredondamento da edge

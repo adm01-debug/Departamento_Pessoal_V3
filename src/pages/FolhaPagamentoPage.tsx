@@ -292,7 +292,7 @@ export default function FolhaPagamentoPage() {
           </Button>
           <RubricasDialog />
           <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-          <Simulador13Dialog />
+          <Simulador13Dialog empresaId={empresaAtual?.id} />
           <SimuladorWhatIf />
           <AlertDialog>
             <AlertDialogTrigger asChild>

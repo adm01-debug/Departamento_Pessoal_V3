@@ -37,8 +37,8 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
     const salarioBase = 4000.0;
     const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', meses13: 12, parcela13: 2 });
 
-    // 2ª parcela = 100% - INSS e IRRF incidindo
-    expect(resultado.decimoTerceiro).toBe(4000.0);
+    // 2ª parcela = valor cheio menos a 1ª, já paga.
+    expect(resultado.decimoTerceiro).toBe(2000.0);
   });
 
   it('deve calcular 13º salário proporcional (6 meses)', () => {

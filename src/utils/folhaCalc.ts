@@ -8,6 +8,7 @@ import {
 } from '@/calculators/impostos';
 import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
 import { divisorDaHora, type Referencia } from '@/calculators/tabelas';
+import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
 
 // Configure Decimal for financial precision
 Decimal.set({ precision: 20, rounding: Decimal.ROUND_HALF_UP });
@@ -170,16 +171,31 @@ export const folhaCalc = {
     if (dsr > 0)
       detalheEventos.push({ codigo: '1003', descricao: 'DSR sobre Horas Extras', tipo: 'provento', valor: dsr });
 
-    // 4. 13º Salário
+    // 4. 13º Salário: tem INSS e IRRF próprios, só na 2ª parcela, sobre o valor
+    // cheio e fora da base do salário do mês. Na 1ª parcela só há FGTS.
     let decimoTerceiro = 0;
     if (parcela13) {
-      decimoTerceiro = calcular13Salario(salarioBase, meses13 || 12, parcela13);
+      const r13 = calcular13({
+        salarioBase,
+        avos: meses13 || 12,
+        parcela: parcela13 === 1 ? '1' : '2',
+        dependentes,
+        competencia,
+      });
+      decimoTerceiro = r13.valorParcela;
       detalheEventos.push({
-        codigo: parcela13 === 1 ? '1011' : '1012',
+        // '1012' é o adicional de periculosidade: a 2ª parcela não pode usá-lo.
+        codigo: parcela13 === 1 ? '1011' : '1014',
         descricao: `13º Salário - ${parcela13}ª Parcela`,
         tipo: 'provento',
         valor: decimoTerceiro,
+        incideInss: false,
+        incideIrrf: false,
       });
+      if (r13.inss > 0)
+        detalheEventos.push({ codigo: '5021', descricao: 'INSS sobre 13º', tipo: 'desconto', valor: r13.inss });
+      if (r13.irrf > 0)
+        detalheEventos.push({ codigo: '5022', descricao: 'IRRF sobre 13º', tipo: 'desconto', valor: r13.irrf });
     }
 
     // 5. Adicionais
