@@ -230,8 +230,8 @@ export function WorkforceHealthScore({
           </p>
         )}
 
-        {/* Metric breakdown em coluna ?nica sempre: a grade de 2 colunas cortava
-            r?tulos como "Absente?smo" em "A..." a 1366 px e at? a 1920. */}
+        {/* Metric breakdown em coluna única sempre: a grade de 2 colunas cortava
+            rótulos como "Absenteísmo" em "A..." a 1366 px e até a 1920. */}
         {!bare && (
           <div className="grid grid-cols-1 gap-1">
             {metrics.map((m, i) => (
