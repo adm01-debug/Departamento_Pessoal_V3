@@ -257,6 +257,7 @@ export default function AdminAgendamentoExamesPage() {
     <>
       <PageTitle title="Autoagendamento de Exames" description="Agende exames ocupacionais pela clínica mais próxima" />
       <PageLayout
+        backTo="/sst"
         title="Autoagendamento de Exames"
         description="Busca por geolocalização (Haversine) na rede credenciada"
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}

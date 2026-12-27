@@ -224,6 +224,7 @@ export default function AdminDiagnosticoMigracaoPage() {
     <>
       <PageTitle title="Diagnóstico da Migração" description="Sanity-check pós-cutover Supabase" />
       <PageLayout
+        backTo="/configuracoes"
         title="Diagnóstico da Migração"
         description="Valida se o novo projeto responde a queries, edge functions, cron jobs, storage e integrações"
         icon={<Activity className="h-5 w-5 text-primary-foreground" />}
