@@ -99,3 +99,8 @@ $function$;
 UPDATE public.rubricas_folha
    SET incide_fgts = false, updated_at = now()
  WHERE codigo = '1056' AND incide_fgts IS DISTINCT FROM false;
+
+-- As duas rubricas novas ficam guardadas, inativas: nenhum dado se apaga.
+UPDATE public.rubricas_folha
+   SET ativo = false, updated_at = now()
+ WHERE codigo IN ('5018', '5019') AND empresa_id IS NULL AND ativo;
