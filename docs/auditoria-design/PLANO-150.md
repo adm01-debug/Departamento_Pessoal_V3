@@ -649,7 +649,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'medidas.length > 0' src/pages/MedidasDisciplinaresPage.tsx` = 1 (hoje sem resultado). Em /medidas-disciplinares sem registros, 1366x768: 24px entre os indicadores e a busca, a mensagem de lista vazia aparece sem rolar e o cartão "Distribuição por Gravidade" não é desenhado. Com 1 medida ou mais, a tela fica igual à de hoje. Os testes MedidasTimeline e MedidasTableTimeline passam sem edição.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E036 — Quebrar em linhas os dados do documento no celular em Assinaturas
 
