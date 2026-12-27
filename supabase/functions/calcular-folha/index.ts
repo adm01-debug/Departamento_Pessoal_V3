@@ -19,8 +19,12 @@ import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
-import { conferirTabelas, divisorDaHora, lerDivisores, pesoDaHora, tabelaSalarioFamilia } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorDaHora, divisoresDoMes, lerDivisores, pesoDaHora } from '../_shared/tabelasLegais.ts';
+import { salarioFamilia } from '../_shared/salarioFamilia.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
+import {
+  diasTrabalhados, FERIAS_FOLHA_SELECT, feriasDoMes, type FeriasNoMes, type FeriasRegistro, FeriasSemReciboError, marcaFerias, salarioSemFerias,
+} from '../_shared/feriasNaFolha.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 
@@ -95,7 +99,6 @@ export async function handler(req: Request): Promise<Response> {
     // da competência a folha não é calculada. Antes, o cabeçalho era gravado como
     // 'calculada' com total zero e só depois o INSS recusava o ano.
     const tabelasProvisorias = conferirTabelas(competencia);
-    const salarioFamiliaVigente = tabelaSalarioFamilia(competencia);
     // Intervalo de datas da competência (AAAA-MM) para a apuração de ponto.
     const [anoComp, mesComp] = competencia.split('-').map(Number);
     const dataInicio = `${competencia}-01`;
@@ -131,6 +134,22 @@ export async function handler(req: Request): Promise<Response> {
       const authz = await requireRh(admin as unknown as AdminClient, userId, empresa_id, req);
       if (authz.denied) return authz.denied;
     }
+    // Férias que tocam o mês, antes de gravar: férias sem recibo calculado param a folha.
+    const { data: feriasRows, error: feriasErr } = await admin
+      .from('ferias')
+      .select(FERIAS_FOLHA_SELECT)
+      .eq('empresa_id', empresa_id)
+      .gte('data_fim', dataInicio)
+      .lte('data_inicio', dataFim);
+    if (feriasErr) throw feriasErr;
+    let feriasPorColaborador: Map<string, FeriasNoMes>;
+    try {
+      feriasPorColaborador = feriasDoMes((feriasRows ?? []) as unknown as FeriasRegistro[], competencia);
+    } catch (e) {
+      if (e instanceof FeriasSemReciboError) return createErrorResponse(e.message, 422, e.code);
+      throw e;
+    }
+
     // Idempotência — Onda 41
     // Payload canonicalizado (empresa_id + competencia + userId) evita replay cruzado entre usuários.
     const idem = await beginIdempotency(admin, {
@@ -222,7 +241,7 @@ export async function handler(req: Request): Promise<Response> {
       .from('colaboradores')
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresa_id)
-      .eq('status', 'ativo');
+      .in('status', ['ativo', 'ferias']); // quem está de férias continua na folha
 
     if (!totalColabs) {
       await failIdempotency(admin, idempotencyId);
@@ -248,7 +267,7 @@ export async function handler(req: Request): Promise<Response> {
         : 20;
 
     // Divisor da hora por data, o mesmo lido pela tela (`parametrosFolhaService.divisores`).
-    // Falha de leitura para o cálculo: 220 calado pagaria hora extra a menos.
+    // Falha de leitura para o cálculo: divisor errado calado pagaria a hora a menos.
     const { data: divisoresRows, error: divisoresErr } = await admin
       .from('parametros_fiscais')
       .select('vigencia_inicio, valor_fixo')
@@ -326,6 +345,7 @@ export async function handler(req: Request): Promise<Response> {
     const calculados = new Set<string>();
     const eventosPorColaborador = new Map<string, Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>>();
     const salarioBasePorColaborador = new Map<string, number>();
+    const jornadaPorColaborador = new Map<string, number | string | null>();
     // Dados cadastrais exigidos por `holerites` (NOT NULL no schema canônico).
     const cpfsPorColaborador = new Map<string, string>();
     const departamentosPorColaborador = new Map<string, string>();
@@ -343,7 +363,7 @@ export async function handler(req: Request): Promise<Response> {
         .from('colaboradores')
         .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais, periculosidade, insalubridade_grau')
         .eq('empresa_id', empresa_id)
-        .eq('status', 'ativo')
+        .in('status', ['ativo', 'ferias'])
         .range(offset, offset + CHUNK_SIZE - 1);
       if (e) throw e;
       if (!colabs?.length) break;
@@ -423,7 +443,7 @@ export async function handler(req: Request): Promise<Response> {
       // (geração automática de férias), com a rubrica embutida.
       const { data: eventosRows, error: eventosErr } = await admin
         .from('eventos_variaveis')
-        .select('colaborador_id, valor, rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)')
+        .select('colaborador_id, valor, origem_ferias_id, rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)')
         .eq('empresa_id', empresa_id)
         .in('competencia', [competencia, dataInicio])
         .in('colaborador_id', colabIds);
@@ -436,6 +456,8 @@ export async function handler(req: Request): Promise<Response> {
         const rubrica = ev.rubrica as { codigo: string; descricao: string; tipo: string; incide_inss?: boolean | null; incide_irrf?: boolean | null; incide_fgts?: boolean | null } | null;
         const tipo = rubrica?.tipo;
         if (!rubrica || (tipo !== 'provento' && tipo !== 'desconto')) continue;
+        // As férias entram pelo recibo (feriasDoMes), não pelas linhas geradas para a contabilidade.
+        if (ev.origem_ferias_id) continue;
         const lista = eventosVariaveisPorColaborador.get(ev.colaborador_id) ?? [];
         lista.push({
           codigo: rubrica.codigo,
@@ -537,6 +559,9 @@ export async function handler(req: Request): Promise<Response> {
 
       for (const c of colabs) {
         const salarioBase = Number(c.salario_base) || 0;
+        const ferias = feriasPorColaborador.get(c.id);
+        const diasFerias = ferias?.dias ?? 0;
+        const salarioDoMes = salarioSemFerias(salarioBase, competencia, diasFerias);
         const jornada = divisorDaHora(competencia, c.jornada_horas_mensais, divisores);
         const variaveis = variaveisPorColaborador.get(c.id) ?? { he50: 0, he100: 0, noturno: 0, faltas: 0 };
 
@@ -564,7 +589,13 @@ export async function handler(req: Request): Promise<Response> {
         const periculosidadeValor = c.periculosidade === true ? calcularPericulosidade(salarioBase) : 0;
 
         const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }> = [
-          { codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase },
+          {
+            codigo: '1000',
+            descricao: diasFerias > 0 ? `Salário (${diasTrabalhados(competencia, diasFerias)} dias)` : 'Salário Base',
+            tipo: 'provento',
+            valor: salarioDoMes,
+          },
+          ...(ferias?.eventos ?? []),
         ];
         if (periculosidadeValor > 0) {
           eventos.push({ codigo: '1012', descricao: 'Adicional de Periculosidade 30%', tipo: 'provento', valor: periculosidadeValor });
@@ -583,22 +614,17 @@ export async function handler(req: Request): Promise<Response> {
           });
         if (dsrValor > 0) eventos.push({ codigo: '1003', descricao: 'DSR sobre Horas Extras', tipo: 'provento', valor: dsrValor });
 
-        // Salário-família (Decreto 3.048/99): dependentes marcados para o
-        // benefício e remuneração até o teto — mesmo cálculo do lote.
-        const salFamiliaDeps = salFamiliaDepsPorColaborador.get(c.id as string) ?? 0;
-        const salarioFamilia = salFamiliaDeps > 0 && salarioBase <= salarioFamiliaVigente.limite
-          ? round2(salarioFamiliaVigente.cota * salFamiliaDeps)
-          : 0;
-        if (salarioFamilia > 0) {
-          // Etapa 131: benefício previdenciário — fora das bases de INSS, IRRF
-          // e FGTS (Decreto 3.048/99, art. 28 §9º; IN RFB 2110 art. 8º §1º).
-          eventos.push({ codigo: '1010', descricao: 'Salário-Família', tipo: 'provento', valor: salarioFamilia, incideInss: false, incideIrrf: false, incideFgts: false });
-        }
-
         // Eventos variáveis lançados (comissão, bônus, adicionais por
         // rubrica etc.) — o código já vem da rubrica cadastrada.
         const eventosVariaveis = eventosVariaveisPorColaborador.get(c.id) ?? [];
         for (const ev of eventosVariaveis) eventos.push(ev);
+
+        // Salário-família: depois de todos os proventos, porque o limite é a remuneração do mês.
+        // Etapa 131: benefício previdenciário, fora das bases de INSS, IRRF e FGTS.
+        const cotaFamilia = salarioFamilia(salFamiliaDepsPorColaborador.get(c.id as string) ?? 0, salarioBase, eventos, competencia);
+        if (cotaFamilia > 0) {
+          eventos.push({ codigo: '1010', descricao: 'Salário-Família', tipo: 'provento', valor: cotaFamilia, incideInss: false, incideIrrf: false, incideFgts: false });
+        }
 
         // Descontos cadastrais: benefícios (VT 6% + coparticipação),
         // pensão, consignado e adiantamento aprovado na competência.
@@ -609,7 +635,7 @@ export async function handler(req: Request): Promise<Response> {
             const beneficio = v.beneficio as { nome: string; codigo: string } | null;
             if (!beneficio) continue;
             if (beneficio.codigo === 'VT') {
-              const descontoVT = Math.min(Number(v.valor ?? 0), salarioBase * 0.06);
+              const descontoVT = Math.min(Number(v.valor ?? 0), salarioDoMes * 0.06);
               if (descontoVT > 0) {
                 descontosVariaveis.push({ codigo: '5010', descricao: 'Desconto Vale Transporte (Portaria 671)', tipo: 'desconto', valor: trunc2(descontoVT) });
               }
@@ -620,7 +646,7 @@ export async function handler(req: Request): Promise<Response> {
         } else {
           const vtLegacy = vtPorColaborador.get(c.id);
           if (vtLegacy) {
-            const descontoVT = Math.min(Number(vtLegacy.valor_mensal ?? 0), salarioBase * 0.06);
+            const descontoVT = Math.min(Number(vtLegacy.valor_mensal ?? 0), salarioDoMes * 0.06);
             if (descontoVT > 0) {
               descontosVariaveis.push({ codigo: '5010', descricao: 'Desconto Vale Transporte (Legacy)', tipo: 'desconto', valor: trunc2(descontoVT) });
             }
@@ -668,10 +694,14 @@ export async function handler(req: Request): Promise<Response> {
         const baseIrrf = somaBase('incideIrrf');
         const baseFgts = somaBase('incideFgts');
         const bruto = round2(proventos);
-        const inss = calcularINSS(baseInss, competencia);
+        // O INSS é um só no mês; o que o recibo de férias já descontou não se cobra de novo.
+        const inssFerias = ferias?.inss ?? 0;
+        const inssDaFolha = Math.max(0, somaCents([calcularINSS(baseInss, competencia), -inssFerias]));
+        const inss = somaCents([inssDaFolha, inssFerias]);
         const dependentes = dependentesPorColaborador.get(c.id as string) ?? 0;
         // Pensão deduz da base legal do IRRF (outrasDeducoes).
-        const irrf = calcIRRF(baseIrrf, dependentes, competencia, pensaoValor);
+        const irrfDaFolha = calcIRRF(baseIrrf, dependentes, competencia, pensaoValor, diasFerias > 0 ? inssDaFolha : undefined);
+        const irrf = somaCents([irrfDaFolha, ferias?.irrf ?? 0]);
         const fgts = trunc2(baseFgts * 0.08);
         // Etapa folha-paga-0692: eventos variáveis de tipo 'desconto' (rubrica
         // cadastrada, ex. lançamento manual) entravam no holerite via `eventos`
@@ -680,12 +710,16 @@ export async function handler(req: Request): Promise<Response> {
         const descontosEventosVariaveis = somaCents(
           eventosVariaveis.filter((e) => e.tipo === 'desconto').map((e) => e.valor),
         );
-        const descontos = round2(somaCents([inss, irrf, ...descontosVariaveis.map((d) => d.valor), descontosEventosVariaveis]));
+        const descontosFerias = (ferias?.eventos ?? []).filter((e) => e.tipo === 'desconto').map((e) => e.valor);
+        const descontos = round2(
+          somaCents([inssDaFolha, irrfDaFolha, ...descontosFerias, ...descontosVariaveis.map((d) => d.valor), descontosEventosVariaveis]),
+        );
         const liquido = round2(bruto - descontos);
-        eventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
-        if (irrf > 0) eventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
+        eventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inssDaFolha });
+        if (irrfDaFolha > 0) eventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrfDaFolha });
         eventosPorColaborador.set(c.id, eventos);
         salarioBasePorColaborador.set(c.id, salarioBase);
+        jornadaPorColaborador.set(c.id, c.jornada_horas_mensais);
 
         itens.push({
           colaborador_id: c.id,
@@ -788,6 +822,8 @@ export async function handler(req: Request): Promise<Response> {
           irrf: item.irrf,
           fgts: item.fgts,
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
+          divisor_hora: divisoresDoMes(competencia, jornadaPorColaborador.get(item.colaborador_id), divisores),
+          ...(feriasPorColaborador.has(item.colaborador_id) && { ferias: marcaFerias(feriasPorColaborador.get(item.colaborador_id)!) }),
           ...(tabelasProvisorias.length > 0 ? { tabelas_provisorias: tabelasProvisorias } : {}),
         },
       }));

@@ -17,6 +17,8 @@ export {
   avisoProvisorio,
   conferirTabelas,
   divisorDaHora,
+  divisoresDoMes,
+  divisorSemDia,
   lerDivisores,
   pesoDaHora,
   salarioMinimo,

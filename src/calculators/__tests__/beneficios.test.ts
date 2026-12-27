@@ -73,12 +73,12 @@ describe('calcularFerias', () => {
 
 describe('calcularHorasExtrasComDsr', () => {
   it('50% adicional adds 50% per hour', () => {
-    const result = calcularHorasExtrasComDsr(3000, 10);
+    const result = calcularHorasExtrasComDsr(3000, 10, 0, 220);
     expect(result.valor50).toBeGreaterThan(0);
   });
 
   it('total = valor50 + valor100 + dsr', () => {
-    const result = calcularHorasExtrasComDsr(3000, 10, 0);
+    const result = calcularHorasExtrasComDsr(3000, 10, 0, 220);
     expect(result.totalComDsr).toBeCloseTo(result.total + result.dsr, 1);
   });
 });
@@ -99,11 +99,11 @@ describe('calcularAdicionalNoturno', () => {
     const valorHora = 3000 / 220;
     // Etapa 134: hora noturna reduzida (52min30s) => fator 60/52,5.
     const expected = valorHora * (60 / 52.5) * 0.2 * 44;
-    expect(calcularAdicionalNoturno(3000, 44)).toBeCloseTo(expected, 1);
+    expect(calcularAdicionalNoturno(3000, 44, 220)).toBeCloseTo(expected, 1);
   });
 
   it('returns 0 for 0 hours', () => {
-    expect(calcularAdicionalNoturno(3000, 0)).toBe(0);
+    expect(calcularAdicionalNoturno(3000, 0, 220)).toBe(0);
   });
 });
 
@@ -176,14 +176,14 @@ describe('calcularAuxilioDoenca', () => {
 describe('calcularSobreaviso', () => {
   it('is 1/3 of hour value times hours', () => {
     const valorHora = 3000 / 220;
-    expect(calcularSobreaviso(3000, 66)).toBeCloseTo(valorHora * (1 / 3) * 66, 1);
+    expect(calcularSobreaviso(3000, 66, 220)).toBeCloseTo(valorHora * (1 / 3) * 66, 1);
   });
 });
 
 describe('calcularProntidao', () => {
   it('is 2/3 of hour value times hours', () => {
     const valorHora = 3000 / 220;
-    expect(calcularProntidao(3000, 66)).toBeCloseTo(valorHora * (2 / 3) * 66, 1);
+    expect(calcularProntidao(3000, 66, 220)).toBeCloseTo(valorHora * (2 / 3) * 66, 1);
   });
 });
 

@@ -113,7 +113,7 @@ export function calcularHorasExtrasComDsr(
   salarioBase: number,
   horasExtras50 = 0,
   horasExtras100 = 0,
-  jornadaMensal = 220,
+  jornadaMensal: number,
   diasUteis = 26,
   domingosEFeriados = 4
 ) {
@@ -136,7 +136,7 @@ export function calcularDSR(totalVariaveis: number, diasUteis: number, domingosE
 export function calcularAdicionalNoturno(
   salarioBase: number,
   horasNoturnas: number,
-  jornadaMensal = 220,
+  jornadaMensal: number,
   percentual = 20
 ): number {
   const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0;
@@ -195,13 +195,13 @@ export function calcularAuxilioDoenca(mediaSalarial: number, competencia: Refere
   return Math.round(Math.max(salarioMinimo(competencia), beneficio) * 100) / 100;
 }
 
-export function calcularSobreaviso(salarioBase: number, horas: number, jornadaMensal = 220): number {
+export function calcularSobreaviso(salarioBase: number, horas: number, jornadaMensal: number): number {
   if (jornadaMensal <= 0 || horas <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
   return Math.round(valorHora * (1 / 3) * horas * 100) / 100;
 }
 
-export function calcularProntidao(salarioBase: number, horas: number, jornadaMensal = 220): number {
+export function calcularProntidao(salarioBase: number, horas: number, jornadaMensal: number): number {
   if (jornadaMensal <= 0 || horas <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
   return Math.round(valorHora * (2 / 3) * horas * 100) / 100;

@@ -57,12 +57,13 @@ export interface ResultadoAdicionalNoturno {
 
 export function calcularAdicionalNoturnoPorJanela(params: {
   salarioBase: number;
-  jornadaMensal?: number;
+  /** Divisor da hora na data (`divisorDaHora`). */
+  jornadaMensal: number;
   percentual?: number;
   /** Uma ou mais faixas trabalhadas; cada faixa aceita hora de inicio e fim. */
   faixas: Array<{ inicio: string; fim: string }>;
 }): ResultadoAdicionalNoturno {
-  const { salarioBase, jornadaMensal = 220, percentual = 20, faixas } = params;
+  const { salarioBase, jornadaMensal, percentual = 20, faixas } = params;
   const minutos = faixas.reduce((acc, f) => acc + minutosNoturnos(f.inicio, f.fim), 0);
   const horasRelogio = minutos / 60;
   const horasReduzidas = horasRelogio * FATOR_HORA_REDUZIDA;
