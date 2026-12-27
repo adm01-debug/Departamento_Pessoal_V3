@@ -205,7 +205,15 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'folha.read' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
-      { icon: Percent, label: 'Comissões', path: '/comissoes', color: 'text-success', adminOnly: true, tambemRh: true, tambemComissao: true },
+      {
+        icon: Percent,
+        label: 'Comissões',
+        path: '/comissoes',
+        color: 'text-success',
+        adminOnly: true,
+        tambemRh: true,
+        tambemComissao: true,
+      },
       { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
       { icon: Receipt, label: 'Despesas', path: '/despesas', color: 'text-destructive' },
       {
@@ -735,10 +743,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
   const { user, signOut, isAdmin } = useAuth();
   const { pode } = usePermissions();
   const veComissao = useVeComissao(!!user && !isAdmin && !pode('folha', 'read'));
-  const visibleGroups = useMemo(
-    () => filtrarMenu(menuGroups, isAdmin, pode, veComissao),
-    [isAdmin, pode, veComissao]
-  );
+  const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode, veComissao), [isAdmin, pode, veComissao]);
   const { isInstallable, installApp } = usePWA();
 
   const handleLogout = async () => {

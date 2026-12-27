@@ -92,9 +92,7 @@ export const pontoService = {
           .eq('id', colaboradorId)
           .maybeSingle();
         const workplace = cadastro?.locais_trabalho as
-          | Pick<Tables<'locais_trabalho'>, 'latitude' | 'longitude'>
-          | null
-          | undefined;
+          Pick<Tables<'locais_trabalho'>, 'latitude' | 'longitude'> | null | undefined;
         if (workplace?.latitude && workplace.longitude) {
           const distance = getDistance(workplace.latitude, workplace.longitude, options.latitude, options.longitude);
 
