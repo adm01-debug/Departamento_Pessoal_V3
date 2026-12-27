@@ -407,7 +407,7 @@ export function AnalyticsSection({
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
-              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning-glow">
+              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning/70">
                 <Bell className="h-4 w-4 text-white" />
               </div>
               Notificações

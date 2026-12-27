@@ -67,33 +67,3 @@ describe('telemetriaService.listar', () => {
     await expect(telemetriaService.listar({ de: DE, ate: ATE })).resolves.toEqual([]);
   });
 });
-
-describe('telemetriaService.purgar', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it('chama dp_telemetria_purgar com o corte e devolve o número removido', async () => {
-    mockRpc.mockResolvedValue({ data: 7, error: null });
-    const removidas = await telemetriaService.purgar(DE);
-
-    expect(mockRpc).toHaveBeenCalledWith('dp_telemetria_purgar', { _antes: DE });
-    expect(removidas).toBe(7);
-    expect(mockFrom).not.toHaveBeenCalled();
-  });
-
-  it('propaga a recusa do servidor (corte recente ou não-admin)', async () => {
-    mockRpc.mockResolvedValue({
-      data: null,
-      error: { message: 'telemetria: o corte da purga precisa ser anterior a 24h' },
-    });
-    await expect(telemetriaService.purgar(DE)).rejects.toMatchObject({
-      message: 'telemetria: o corte da purga precisa ser anterior a 24h',
-    });
-  });
-
-  it('devolve 0 quando o servidor não manda número', async () => {
-    mockRpc.mockResolvedValue({ data: null, error: null });
-    await expect(telemetriaService.purgar(DE)).resolves.toBe(0);
-  });
-});

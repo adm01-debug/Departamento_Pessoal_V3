@@ -252,7 +252,7 @@ export default function AdminAgendamentoExamesPage() {
               <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold">{kpis.total}</p>
+              <p className="text-data">{kpis.total}</p>
             </CardContent>
           </Card>
           <Card>
@@ -260,7 +260,7 @@ export default function AdminAgendamentoExamesPage() {
               <CardTitle className="text-sm text-muted-foreground">Agendados</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-primary">{kpis.agendados}</p>
+              <p className="text-data text-primary">{kpis.agendados}</p>
             </CardContent>
           </Card>
           <Card>
@@ -268,7 +268,7 @@ export default function AdminAgendamentoExamesPage() {
               <CardTitle className="text-sm text-muted-foreground">Próximos 7 dias</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-warning">{kpis.proximos7d}</p>
+              <p className="text-data text-warning">{kpis.proximos7d}</p>
             </CardContent>
           </Card>
           <Card>
@@ -276,7 +276,7 @@ export default function AdminAgendamentoExamesPage() {
               <CardTitle className="text-sm text-muted-foreground">Realizados</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-success">{kpis.realizados}</p>
+              <p className="text-data text-success">{kpis.realizados}</p>
             </CardContent>
           </Card>
         </div>

@@ -273,25 +273,25 @@ export default function ContratosGeradosPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Total</CardDescription>
-            <CardTitle className="text-3xl">{kpis.total}</CardTitle>
+            <p className="text-data">{kpis.total}</p>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Assinados</CardDescription>
-            <CardTitle className="text-3xl text-primary">{kpis.assinados}</CardTitle>
+            <p className="text-data text-primary">{kpis.assinados}</p>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Aguardando assinatura</CardDescription>
-            <CardTitle className="text-3xl">{kpis.enviados}</CardTitle>
+            <p className="text-data">{kpis.enviados}</p>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Conversão</CardDescription>
-            <CardTitle className="text-3xl">{kpis.conversao}%</CardTitle>
+            <p className="text-data">{kpis.conversao}%</p>
           </CardHeader>
         </Card>
       </div>
