@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
@@ -79,7 +80,7 @@ function evictLRUIfNeeded() {
   }
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
@@ -161,15 +162,9 @@ serve(async (req: Request): Promise<Response> => {
         if (!ALLOWED_TABLES.has(body.table)) {
           return createErrorResponse('Tabela não permitida em cache', 403, 'FORBIDDEN_TABLE');
         }
-        // Tenant scope obrigatório
-        const { data: belongs } = await admin.rpc('user_belongs_to_empresa', {
-          _user_id: userId,
-          _empresa_id: body.empresaId,
-        });
-        if (!belongs) {
-          const { data: isAdmin } = await admin.rpc('is_admin', { _user_id: userId });
-          if (!isAdmin) return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
-        }
+        // Somente RH/admin da empresa.
+        const authz = await requireRh(admin as unknown as AdminClient, userId, body.empresaId, req);
+        if (authz.denied) return authz.denied;
 
         const cacheKey = ns(
           `t:${body.table}:${body.empresaId}:${JSON.stringify(body.query ?? {})}`,
@@ -239,7 +234,9 @@ serve(async (req: Request): Promise<Response> => {
     await captureException(err, { function: 'cache' });
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);
 
 function json(body: unknown): Response {
   return new Response(JSON.stringify(body), {
