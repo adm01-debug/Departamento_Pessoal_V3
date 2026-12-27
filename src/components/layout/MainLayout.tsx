@@ -1,5 +1,6 @@
 // src/components/layout/MainLayout.tsx
-import { useState, type ReactNode, memo, useMemo, useCallback } from 'react';
+import { useState, useEffect, type ReactNode, memo, useMemo, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 // Item outros-0451: importar de './index' criava ciclo (index reexporta
 // MainLayout). Aponta direto para o modulo da Sidebar.
@@ -8,6 +9,7 @@ import { Header } from './Header';
 import { MobileBottomNav } from './MobileBottomNav';
 import { PageTransition } from './PageTransition';
 import { CommandPalette } from '@/components/ui/command-palette';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { GuidedTour } from '@/components/onboarding/GuidedTour';
 import { useAuth } from '@/contexts/AuthContext';
 import { useBackGesture } from '@/hooks/useBackGesture';
@@ -40,6 +42,28 @@ export function MainLayout({ children }: MainLayoutProps) {
     });
   }, []);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const { pathname } = useLocation();
+  // E127: trocar de tela fecha a gaveta do menu no celular. Guardar a tela em que
+  // a gaveta foi aberta evita fechar por efeito (o render já nasce fechado).
+  const [telaDaGaveta, setTelaDaGaveta] = useState(pathname);
+  const gavetaAberta = mobileSidebarOpen && telaDaGaveta === pathname;
+  const alternarGaveta = useCallback(
+    (aberta: boolean) => {
+      setMobileSidebarOpen(aberta);
+      if (aberta) setTelaDaGaveta(pathname);
+    },
+    [pathname]
+  );
+
+  // E127: celular deitado (>= 768px) esconde o menu; fechar para não sobrar fundo escuro
+  useEffect(() => {
+    const consulta = window.matchMedia('(min-width: 768px)');
+    const aoMudar = (evento: MediaQueryListEvent) => {
+      if (evento.matches) setMobileSidebarOpen(false);
+    };
+    consulta.addEventListener('change', aoMudar);
+    return () => consulta.removeEventListener('change', aoMudar);
+  }, []);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const { user } = useAuth();
 
@@ -73,22 +97,25 @@ export function MainLayout({ children }: MainLayoutProps) {
         />
       </div>
 
-      {mobileSidebarOpen && (
-        <div className="fixed inset-0 z-modal md:hidden" onClick={() => setMobileSidebarOpen(false)}>
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-xs" />
-          <div className="absolute left-0 top-0 h-full w-64" onClick={(e) => e.stopPropagation()}>
-            <MemoizedSidebar
-              onSearchOpen={() => {
-                setMobileSidebarOpen(false);
-                setCommandPaletteOpen(true);
-              }}
-            />
-          </div>
-        </div>
-      )}
+      <Sheet open={gavetaAberta} onOpenChange={alternarGaveta}>
+        <SheetContent
+          side="left"
+          ocultarFechar
+          aria-describedby={undefined}
+          className="z-modal w-64 max-w-none border-r-0 bg-transparent p-0 shadow-none md:hidden"
+        >
+          <SheetTitle className="sr-only">Menu principal</SheetTitle>
+          <MemoizedSidebar
+            onSearchOpen={() => {
+              alternarGaveta(false);
+              setCommandPaletteOpen(true);
+            }}
+          />
+        </SheetContent>
+      </Sheet>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <MemoizedHeader onMenuClick={() => setMobileSidebarOpen(true)} user={headerUser} />
+        <MemoizedHeader onMenuClick={() => alternarGaveta(true)} user={headerUser} />
         <main role="main" className="flex-1 overflow-auto p-page pb-20 lg:pb-page">
           <a
             href="#main-content"
