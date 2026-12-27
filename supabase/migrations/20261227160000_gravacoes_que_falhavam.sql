@@ -159,14 +159,12 @@ DROP POLICY IF EXISTS bp_del_role_gate ON public.batidas_ponto;
 
 -- O resumo do dia sai das batidas; pela tela, so a aprovacao.
 GRANT UPDATE (aprovado, aprovado_por, aprovado_em) ON public.registros_ponto TO authenticated;
--- audit-migration-style: allow-silent-drop trocada logo abaixo pela regra de aprovacao
+-- audit-migration-style: allow-silent-drop recriada logo abaixo so para a aprovacao
 DROP POLICY IF EXISTS registros_ponto_write ON public.registros_ponto;
--- audit-migration-style: allow-silent-drop criada nesta migration; o drop so permite reaplicar
-DROP POLICY IF EXISTS registros_ponto_aprovacao ON public.registros_ponto;
-CREATE POLICY registros_ponto_aprovacao ON public.registros_ponto FOR UPDATE TO authenticated
-  USING ((public.pode_gerir_rh(empresa_id) OR public.pode_gerir_pessoas(empresa_id))
+CREATE POLICY registros_ponto_write ON public.registros_ponto FOR UPDATE TO authenticated
+  USING ((public.pode_gerir_rh(empresa_id) OR (public.pode_gerir_pessoas(empresa_id) AND NOT public.sou_o_colaborador(colaborador_id)))
     AND public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id))
-  WITH CHECK ((public.pode_gerir_rh(empresa_id) OR public.pode_gerir_pessoas(empresa_id))
+  WITH CHECK ((public.pode_gerir_rh(empresa_id) OR (public.pode_gerir_pessoas(empresa_id) AND NOT public.sou_o_colaborador(colaborador_id)))
     AND public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id));
 
 CREATE OR REPLACE FUNCTION public.bloquear_aprovacao_ponto_sem_rh()
@@ -263,6 +261,7 @@ CREATE TRIGGER trg_impedir_insert_batida_periodo_fechado
   FOR EACH ROW EXECUTE FUNCTION public.impedir_alteracao_batida_em_periodo_fechado();
 
 -- O resumo do dia, o espelho e as consultas contam so a batida que vale.
+-- As consultas leem o diretorio de trabalho, como a 20261227100000 deixou.
 CREATE OR REPLACE FUNCTION public.fn_consolidar_batidas()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -408,7 +407,7 @@ SELECT b.colaborador_id, c.nome_completo AS colaborador_nome, b.data, count(*) A
        CASE WHEN count(*) % 2 <> 0 THEN 'Batida Ímpar (Possível esquecimento)'::text
             WHEN count(*) < 4 AND count(*) > 0 THEN 'Batidas Insuficientes'::text
             ELSE 'Ok'::text END AS status_alerta
-  FROM public.batidas_ponto b JOIN public.colaboradores c ON b.colaborador_id = c.id
+  FROM public.batidas_ponto b JOIN public.colaboradores_publicos c ON b.colaborador_id = c.id
  WHERE b.desconsiderada_em IS NULL
  GROUP BY b.colaborador_id, c.nome_completo, b.data
 HAVING count(*) % 2 <> 0 OR count(*) < 4;
@@ -416,7 +415,7 @@ HAVING count(*) % 2 <> 0 OR count(*) < 4;
 CREATE OR REPLACE VIEW public.vw_batidas_dia WITH (security_invoker = true) AS
 SELECT bp.id, bp.colaborador_id, bp.data, bp.hora, bp.ordem, bp.tipo, bp.origem, bp.ajustado, bp.latitude, bp.longitude,
        bp.dentro_raio, bp.empresa_id, c.nome_completo, c.foto_url, c.departamento
-  FROM public.batidas_ponto bp JOIN public.colaboradores c ON c.id = bp.colaborador_id
+  FROM public.batidas_ponto bp JOIN public.colaboradores_publicos c ON c.id = bp.colaborador_id
  WHERE bp.desconsiderada_em IS NULL;
 
 CREATE OR REPLACE VIEW public.vw_batidas_resumo WITH (security_invoker = true) AS
@@ -425,14 +424,14 @@ SELECT bp.colaborador_id, c.nome_completo, bp.data, bp.empresa_id,
        count(*) AS total_batidas,
        min(CASE WHEN bp.tipo = 'entrada' THEN bp.hora ELSE NULL::time END)::text AS primeira_entrada,
        max(CASE WHEN bp.tipo = 'saida' THEN bp.hora ELSE NULL::time END)::text AS ultima_saida
-  FROM public.batidas_ponto bp JOIN public.colaboradores c ON c.id = bp.colaborador_id
+  FROM public.batidas_ponto bp JOIN public.colaboradores_publicos c ON c.id = bp.colaborador_id
  WHERE bp.desconsiderada_em IS NULL
  GROUP BY bp.colaborador_id, c.nome_completo, bp.data, bp.empresa_id;
 
 CREATE OR REPLACE VIEW public.vw_espelho_ponto_mensal WITH (security_invoker = true) AS
 SELECT bp.colaborador_id, bp.data, min(bp.hora) FILTER (WHERE bp.tipo = 'entrada') AS entrada_1,
        max(bp.hora) FILTER (WHERE bp.tipo = 'saida') AS saida_1, count(bp.id) AS total_batidas, c.empresa_id
-  FROM public.batidas_ponto bp JOIN public.colaboradores c ON bp.colaborador_id = c.id
+  FROM public.batidas_ponto bp JOIN public.colaboradores_publicos c ON bp.colaborador_id = c.id
  WHERE bp.desconsiderada_em IS NULL
  GROUP BY bp.colaborador_id, bp.data, c.empresa_id;
 

@@ -484,6 +484,7 @@ jobs:
           node scripts/validate-plan-50.mjs
           node scripts/audit-canonical-project.mjs
           node scripts/audit-migration-style.mjs
+          node scripts/tests/audit-migration-style.test.mjs
           node scripts/audit-funcoes-gravacao.mjs
           node --test scripts/tests/audit-funcoes-gravacao.test.mjs
           node scripts/tests/rebaseline-artifact.test.mjs

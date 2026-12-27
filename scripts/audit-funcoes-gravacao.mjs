@@ -39,6 +39,7 @@ export const PENDENTES = new Map([
   ['criar_batida_da_divergencia_afdt', '#2070'],
   ['associar_pis_colaborador_afdt', '#2070'],
   ['solicitar_adiantamento_13_ferias', '#2093'],
+  ['gerar_rubricas_ferias', '#2106'],
 ]);
 
 /** Apaga comentários e o miolo dos textos entre aspas simples, sem mudar o tamanho. */
