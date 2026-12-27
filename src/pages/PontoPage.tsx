@@ -78,6 +78,7 @@ import { resumirEquipeDoDia, temSaidaPendente } from '@/utils/pontoEquipe';
 import { loggerService } from '@/services/loggerService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function PontoPage() {
   const [loading, setLoading] = useState<string | null>(null);
@@ -90,7 +91,7 @@ export default function PontoPage() {
 
   // configuracoes_ponto.exige_reconhecimento_facial — alimenta
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
-  const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
+  const [abaPrincipal, setAbaPrincipal] = useAbaNaUrl('meu-ponto', ['meu-ponto', 'gestao']);
   // Mesmo handler nos tr?s atalhos de card ("Ver detalhes", "Ver relatório",
   // "Ver todas"): os ids vêm de `ACOES_CARDS_PONTO` e as três ações levam à
   // aba de gestão, onde está a tabela completa.
@@ -582,11 +583,7 @@ export default function PontoPage() {
             onTentarNovamente={recarregarPonto}
           />
         ) : (
-          <Tabs
-            value={abaPrincipal}
-            onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
-            className="space-y-6"
-          >
+          <Tabs value={abaPrincipal} onValueChange={setAbaPrincipal} className="space-y-6">
             <TabsList className="p-1">
               <TabsTrigger
                 value="meu-ponto"

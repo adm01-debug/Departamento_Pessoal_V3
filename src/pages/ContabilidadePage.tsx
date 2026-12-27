@@ -9,6 +9,7 @@ import { BookOpen, History, Download, Zap, RefreshCcw, Table as TableIcon, Loade
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { contabilidadeService, folhaService } from '@/services';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -20,6 +21,7 @@ import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function ContabilidadePage() {
+  const [aba, setAba] = useAbaNaUrl('lancamentos', ['lancamentos', 'plano', 'provisoes']);
   const { empresaAtual } = useEmpresas();
   /** Espelha `contabil_lancamentos` (campos opcionais = nem sempre projetados) */
   interface Lancamento {
@@ -231,7 +233,7 @@ export default function ContabilidadePage() {
             </Card>
           </div>
 
-          <Tabs defaultValue="lancamentos" className="w-full">
+          <Tabs value={aba} onValueChange={setAba} className="w-full">
             <TabsList className="grid w-full grid-cols-3 max-w-[560px] mb-4">
               <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
               <TabsTrigger value="plano">Plano de Contas</TabsTrigger>

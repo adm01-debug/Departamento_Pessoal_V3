@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { gerarAfastamentosPDF } from '@/utils/afastamentoPDF';
 import { afastamentoService } from '@/services/afastamentoService';
@@ -59,7 +60,7 @@ export default function AfastamentosPage() {
   const { empresaAtual } = useEmpresas();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
-  const [activeTab, setActiveTab] = useState('afastamentos');
+  const [activeTab, setActiveTab] = useAbaNaUrl('afastamentos', ['afastamentos', 'prorrogacoes']);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTipo, setSelectedTipo] = useState<TipoAfastamento | null>(null);
 

@@ -11,6 +11,7 @@ import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText, Loa
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -380,6 +381,7 @@ function exportCSV(title: string, rows: Record<string, unknown>[], columns: stri
 }
 
 export default function RelatoriosPage() {
+  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'exportar', 'agendados']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
@@ -567,7 +569,7 @@ export default function RelatoriosPage() {
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <Tabs defaultValue="analytics">
+        <Tabs value={aba} onValueChange={setAba}>
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
             <TabsList>
               <TabsTrigger value="analytics" className="font-body">

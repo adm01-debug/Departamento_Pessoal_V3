@@ -30,7 +30,9 @@ import { SimuladorWhatIf } from '@/components/folha/SimuladorWhatIf';
 import { resumoSimulacao } from '@/components/obrigacoes/simulacaoResumo';
 import { validateTablePayload } from '@/schemas/validate';
 
+
 import { formatDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
+
 
 
 function formatCurrency(v: number) {
@@ -48,6 +50,16 @@ function gerarCompetencias(): string[] {
 }
 
 export default function ObrigacoesFiscaisPage() {
+  const [aba, setAba] = useAbaNaUrl('fgts', [
+    'fgts',
+    'fgts_digital',
+    'inss',
+    'dctf',
+    'sefip',
+    'darf',
+    'certificados',
+    'simulacoes',
+  ]);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
@@ -562,7 +574,7 @@ export default function ObrigacoesFiscaisPage() {
             }}
           />
         ) : (
-          <Tabs defaultValue="fgts">
+          <Tabs value={aba} onValueChange={setAba}>
             <TabsList className="mb-4">
               <TabsTrigger value="fgts" className="font-body">
                 <DollarSign className="h-4 w-4 mr-1" />

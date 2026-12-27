@@ -1,5 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useAuth } from '@/hooks/useAuth';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useSearchParams } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -52,13 +53,9 @@ export default function ConfiguracoesPage() {
     { value: 'sistema', label: 'Saúde do sistema', adminOnly: true },
   ];
 
-  const tabParam = searchParams.get('tab');
-  const initialTab =
-    tabParam && tabs.some((t) => t.value === tabParam && (!t.adminOnly || isAdmin))
-      ? tabParam
-      : isAdmin
-        ? 'empresa'
-        : 'seguranca';
+  // E130: a aba aberta vai para o endereço; só entram as que este perfil pode ver.
+  const abasVisiveis = tabs.filter((t) => !t.adminOnly || isAdmin).map((t) => t.value);
+  const [aba, setAba] = useAbaNaUrl(isAdmin ? 'empresa' : 'seguranca', abasVisiveis);
 
   return (
     <>
@@ -69,7 +66,9 @@ export default function ConfiguracoesPage() {
         icon={<Settings className="h-5 w-5 text-primary-foreground" />}
         gradient="from-muted-foreground to-foreground"
       >
+
         <Tabs defaultValue={initialTab} className="space-y-6">
+
 
           <div className="bg-muted/50 rounded-2xl p-1.5 border border-border">
 

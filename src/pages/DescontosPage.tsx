@@ -30,11 +30,12 @@ import { NewAdvanceDialog } from '@/components/descontos/NewAdvanceDialog';
 import { validateTablePayload } from '@/schemas/validate';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function DescontosPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
-  const [activeTab, setActiveTab] = useState('emprestimos');
+  const [activeTab, setActiveTab] = useAbaNaUrl('emprestimos', ['emprestimos', 'adiantamentos']);
   const [abaNovo, setAbaNovo] = useState<'emprestimo' | 'adiantamento' | null>(null);
 
   const abrirNovo = useCallback(

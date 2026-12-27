@@ -1,5 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useRealTimeSubscription } from '@/hooks/useRealTimeSubscription';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { PageLayout } from '@/components/layout';
 import { entradaConteudoGlobal, entradaKpiGlobal } from '@/components/ui/entradaGlobal';
 import { propsGrupoEntradaDashboard } from '@/components/dashboard/entradaDashboard';
@@ -84,6 +85,7 @@ const COLORS = [
 ];
 
 export default function DashboardExecutivoPage() {
+  const [aba, setAba] = useAbaNaUrl('evolucao', ['evolucao', 'custos', 'estrutura', 'estrategia', 'analitico']);
   const navigate = useNavigate();
   const { empresaAtualId } = useEmpresas();
   const [periodo, setPeriodo] = useState('6');
@@ -358,7 +360,7 @@ export default function DashboardExecutivoPage() {
           animate="visible"
           className="space-y-4"
         >
-          <Tabs defaultValue="evolucao">
+          <Tabs value={aba} onValueChange={setAba}>
             <TabsList className="mb-4">
               <TabsTrigger value="evolucao">
                 <TrendingUp className="mr-1 h-4 w-4" />

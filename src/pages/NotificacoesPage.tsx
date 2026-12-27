@@ -35,6 +35,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useState, useEffect, useMemo } from 'react';
 import { useNotificacoes } from '@/hooks/useNotificacoes';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { validateTablePayload } from '@/schemas/validate';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
@@ -78,7 +79,7 @@ const nivelColors: Record<string, string> = {
 export default function NotificacoesPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState('notificacoes');
+  const [tab, setTab] = useAbaNaUrl('notificacoes', ['notificacoes', 'historico']);
   const [filtroTipo, setFiltroTipo] = useState('todos');
   const [filtroStatus, setFiltroStatus] = useState('todas');
   const [busca, setBusca] = useState('');

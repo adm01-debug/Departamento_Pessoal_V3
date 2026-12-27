@@ -1,6 +1,7 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -50,7 +51,14 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function SegurancaPage() {
   const qc = useQueryClient();
   const { empresaAtualId } = useEmpresa();
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useAbaNaUrl('overview', [
+    'overview',
+    'alerts',
+    'logins',
+    'firewall',
+    'geo',
+    'policies',
+  ]);
   const { signOutOutrasSessoes } = useAuth();
   const [encerrandoOutras, setEncerrandoOutras] = useState(false);
   /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */

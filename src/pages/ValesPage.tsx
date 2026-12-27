@@ -26,8 +26,10 @@ import { UtensilsCrossed, Bus, CreditCard, Plus, RefreshCw, Pencil, Ban } from '
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function ValesPage() {
+  const [aba, setAba] = useAbaNaUrl('alimentacao', ['alimentacao', 'transporte', 'recargas']);
   const idCampo10 = useId();
   const idCampo11 = useId();
   const idCampo1 = useId();
@@ -300,7 +302,7 @@ export default function ValesPage() {
         description="Vale Alimentação, Vale Refeição e Vale Transporte"
         icon={<CreditCard className="h-5 w-5 text-primary-foreground" />}
       >
-        <Tabs defaultValue="alimentacao" className="space-y-4">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
           <TabsList>
             <TabsTrigger value="alimentacao">
               <UtensilsCrossed className="mr-1 h-4 w-4" />

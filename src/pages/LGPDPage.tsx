@@ -3,6 +3,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { formatDateLocalISO, addDaysLocal, dataLocal } from '@/utils/dateLocal';
 import { useEffect, useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -110,6 +111,15 @@ const MAPEAMENTO_DADOS = [
 const PAGE_SIZE = 25;
 
 export default function LGPDPage() {
+  const [aba, setAba] = useAbaNaUrl('consentimentos', [
+    'consentimentos',
+    'solicitacoes',
+    'mapeamento',
+    'conformidade',
+    'retencao',
+    'alertas',
+    'trilha',
+  ]);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { exportando, exportar: exportarDados } = useExportacaoDados();
@@ -374,7 +384,7 @@ export default function LGPDPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="consentimentos">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList className="mb-4">
             <TabsTrigger value="consentimentos" className="font-body">
               <Lock className="mr-1 h-4 w-4" />
