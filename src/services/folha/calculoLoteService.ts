@@ -1,7 +1,7 @@
 import { supabase, type QueryBuilderType } from '@/integrations/supabase/client';
 import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
-import { conferirTabelas, divisorDaHora, tabelaSalarioFamilia } from '@/calculators/tabelas';
+import { conferirTabelas, divisorDaHora, pesoDaHora, tabelaSalarioFamilia } from '@/calculators/tabelas';
 import { calcularInsalubridade, calcularPericulosidade } from '@/calculators/beneficios';
 import type { GrauInsalubridade } from '@/calculators/beneficios';
 // Etapa 116: mesma pol?tica de arredondamento do motor da folha.
@@ -139,6 +139,7 @@ export const calculoLoteService = {
 
       // Percentual do adicional noturno negociado na CCT (piso legal: 20%).
       const percentualNoturno = await parametrosFolhaService.percentualNoturno();
+      const divisores = await parametrosFolhaService.divisores();
 
       // 1. Buscar colaboradores ativos da empresa
       const { data: colaboradoresData, error: colabError } = await (
@@ -365,7 +366,9 @@ export const calculoLoteService = {
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
           const eventosVariaveis = eventosPorColaborador.get(colab.id) ?? [];
-          const jornada = divisorDaHora(competencia, colab.jornada_horas_mensais);
+          const jornada = divisorDaHora(competencia, colab.jornada_horas_mensais, divisores);
+          // Divisor que muda no meio do mês (ex.: dia 16): a hora de cada dia entra com o peso dele.
+          const peso = (dia: string) => pesoDaHora(dia, colab.jornada_horas_mensais, divisores);
 
           // 3.1 Integrar dados de PONTO ELETRÔNICO (Horas Extras e Faltas Aprovadas)
           const registrosPonto = pontoPorColaborador.get(colab.id) ?? [];
@@ -387,14 +390,14 @@ export const calculoLoteService = {
                 ? pontoIntegracaoUtils.intervalToDecimal(r.horas_extras)
                 : pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_50);
               if (!legado) {
-                totalHE100 += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_100);
+                totalHE100 += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_100) * peso(r.data);
               }
               const falta = pontoIntegracaoUtils.intervalToDecimal(r.horas_falta);
               porDia.set(r.data, {
                 extra50: (porDia.get(r.data)?.extra50 ?? 0) + extra50,
                 falta: (porDia.get(r.data)?.falta ?? 0) + falta,
               });
-              totalNoturno += pontoIntegracaoUtils.intervalToDecimal(r.horas_noturnas);
+              totalNoturno += pontoIntegracaoUtils.intervalToDecimal(r.horas_noturnas) * peso(r.data);
             });
 
             const ajustado = ajustarHeAprovadaNoPonto(
@@ -405,14 +408,15 @@ export const calculoLoteService = {
             );
             for (const [chaveDia, valores] of ajustado) {
               if (chaveDia.startsWith(`${colab.id}|`)) {
-                totalHE += valores.extra50;
-                totalFaltas += valores.falta;
+                const p = peso(chaveDia.slice(colab.id.length + 1));
+                totalHE += valores.extra50 * p;
+                totalFaltas += valores.falta * p;
               }
             }
             for (const [dia, valores] of porDia) {
               if (!ajustado.has(`${colab.id}|${dia}`)) {
-                totalHE += valores.extra50;
-                totalFaltas += valores.falta;
+                totalHE += valores.extra50 * peso(dia);
+                totalFaltas += valores.falta * peso(dia);
               }
             }
           }
