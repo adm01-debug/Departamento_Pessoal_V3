@@ -270,6 +270,29 @@ describe('cadastros para completar', () => {
   });
 });
 
+describe('ficha: quem usa sistema precisa de e-mail corporativo', () => {
+  const base = {
+    nome_completo: 'Fulano de Tal',
+    cpf: '52998224725',
+    data_nascimento: '1990-01-01',
+    nome_mae: 'Mãe',
+    data_admissao: '2027-01-04',
+    cargo: 'Analista',
+    departamento: 'Compras',
+    salario_base: 3000,
+  };
+  it.each([
+    [{ usa_sistema: true }, false],
+    [{ usa_sistema: true, email_corporativo: '' }, false],
+    [{ usa_sistema: true, email_corporativo: 'fulano@promobrindes.com.br' }, true],
+    [{ usa_sistema: false }, true],
+    [{ usa_sistema: null, email_corporativo: null }, true],
+    [{ email_corporativo: 'sem arroba' }, false],
+  ])('%j aceita = %s', (extra, aceita) => {
+    expect(colaboradorFormSchema.safeParse({ ...base, ...extra }).success).toBe(aceita);
+  });
+});
+
 describe('ficha: representante não tem salário fixo', () => {
   const ficha = {
     nome_completo: 'Fulano de Tal',

@@ -21,6 +21,9 @@ const O_QUE_FALTA: Record<string, string> = {
   data_desligamento: 'data de desligamento',
   empregador_id: 'CNPJ de registro',
   cidade_do_departamento: 'cidade do departamento (em branco ou sem feriado cadastrado)',
+  usa_sistema: 'se usa sistema',
+  email_corporativo: 'e-mail corporativo',
+  email_corporativo_repetido: 'e-mail corporativo igual ao de outra pessoa',
   tipo_contrato_do_cargo: 'vínculo diferente do previsto para o cargo',
 };
 

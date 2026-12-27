@@ -34,6 +34,8 @@ import { DefinirPinQuiosqueDialog } from '@/components/ponto/DefinirPinQuiosqueD
 type FormData = ColaboradorFormData;
 type FormInput = ColaboradorFormInput;
 
+const respostaUsaSistema = (v?: boolean | null) => (v == null ? 'nao_informado' : v ? 'sim' : 'nao');
+
 export default function ColaboradorFormPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -360,6 +362,28 @@ export default function ColaboradorFormPage() {
                         description="Sem definição, fica na lista de pendências do RH."
                       />
                     )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormSelect
+                      label="Usa algum sistema da empresa?"
+                      value={respostaUsaSistema(watch('usa_sistema'))}
+                      options={[
+                        { value: 'nao_informado', label: 'Não informado' },
+                        { value: 'sim', label: 'Sim' },
+                        { value: 'nao', label: 'Não' },
+                      ]}
+                      onChange={(v) =>
+                        setValue('usa_sistema', v === 'nao_informado' ? null : v === 'sim', { shouldDirty: true })
+                      }
+                    />
+                    <FormField
+                      label="E-mail corporativo"
+                      type="email"
+                      {...register('email_corporativo')}
+                      error={errors.email_corporativo?.message}
+                      placeholder="Obrigatório para quem usa sistema"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

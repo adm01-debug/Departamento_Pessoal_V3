@@ -51,6 +51,9 @@ export const colaboradorFormSchema = z
     tipo_contrato: z.enum(VINCULOS).default('clt'),
     // CNPJ que registra a pessoa. Vazio = ainda não definido, e vira pendência do RH.
     empregador_id: z.string().uuid().nullable().optional(),
+    // Vazio = ninguém respondeu, e vira pendência do RH.
+    usa_sistema: z.boolean().nullable().optional(),
+    email_corporativo: z.string().trim().email('E-mail corporativo inválido').nullable().optional().or(z.literal('')),
     // Enum fechado, igual ao `status_colaborador` do banco. Era `z.string()`, e
     // por isso a tela conseguia submeter um status que o Postgres recusa — o
     // usuário levava erro cru em vez de validação.
@@ -76,6 +79,13 @@ export const colaboradorFormSchema = z
     ctps_serie: z.string().optional(),
   })
   .superRefine((d, ctx) => {
+    if (d.usa_sistema && !d.email_corporativo) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['email_corporativo'],
+        message: 'Quem usa sistema precisa de e-mail corporativo',
+      });
+    }
     if (d.salario_base > 0 || d.tipo_contrato === 'representante') return;
     ctx.addIssue({ code: 'custom', path: ['salario_base'], message: 'Salário deve ser positivo' });
   });
