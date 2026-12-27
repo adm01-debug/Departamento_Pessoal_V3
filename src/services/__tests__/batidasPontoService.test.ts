@@ -4,10 +4,10 @@ import { batidasPontoService } from '../batidasPontoService';
 
 const EMPRESA_ID = 'test-empresa-id';
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRpc } = vi.hoisted(() => ({ mockFrom: vi.fn(), mockRpc: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)) },
+  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)), rpc: mockRpc },
 }));
 
 vi.mock('../pontoAuditService', () => ({
@@ -32,14 +32,6 @@ function setupListChain(data: unknown, error: { message: string; code?: string }
   const selectFn = vi.fn().mockReturnValue(chain);
   mockFrom.mockReturnValue({ select: selectFn });
   return { selectFn, chain };
-}
-
-function setupInsertChain(data: unknown, error: { message: string; code?: string } | null = null) {
-  const maybeSingle = vi.fn().mockResolvedValue({ data, error });
-  const selectFn = vi.fn().mockReturnValue({ maybeSingle });
-  const insertFn = vi.fn().mockReturnValue({ select: selectFn });
-  mockFrom.mockReturnValue({ insert: insertFn });
-  return { insertFn, selectFn, maybeSingle };
 }
 
 // ─── listar ───────────────────────────────────────────────────────────────────
@@ -137,77 +129,60 @@ describe('batidasPontoService.listarPorData', () => {
   });
 });
 
-// ─── registrar ────────────────────────────────────────────────────────────────
+// ─── registrar, ajustar e excluir: sempre pela função do banco, com motivo ─────
 
-describe('batidasPontoService.registrar', () => {
+describe('batidasPontoService: gravação', () => {
+  const lancamento = {
+    colaborador_id: 'c1',
+    empresa_id: EMPRESA_ID,
+    data: '2026-01-01',
+    hora: '08:00',
+    tipo: 'entrada',
+    motivo_ajuste: 'esqueceu de bater',
+  };
   beforeEach(() => {
     vi.clearAllMocks();
+    mockRpc.mockResolvedValue({ data: { id: 'b1' }, error: null });
   });
 
-  const batidaInsert = { colaborador_id: 'c1', data: '2026-01-01', hora: '08:00', ordem: 1, tipo: 'entrada' };
-
-  it('inserts and returns new batida', async () => {
-    const created = { id: 'b-new', ...batidaInsert };
-    const { insertFn } = setupInsertChain(created);
-    const result = await batidasPontoService.registrar(batidaInsert);
-    expect(insertFn).toHaveBeenCalledWith(batidaInsert);
-    expect(result).toEqual(created);
+  it('registrar manda data, hora e motivo', async () => {
+    expect(await batidasPontoService.registrar(lancamento)).toEqual({ id: 'b1' });
+    expect(mockRpc).toHaveBeenCalledWith('registrar_batida_ponto', {
+      p_colaborador_id: 'c1',
+      p_empresa_id: EMPRESA_ID,
+      p_data: '2026-01-01',
+      p_hora: '08:00',
+      p_tipo: 'entrada',
+      p_metadata: { motivo_ajuste: 'esqueceu de bater' },
+    });
   });
 
-  it('throws when data is null', async () => {
-    setupInsertChain(null);
-    await expect(batidasPontoService.registrar(batidaInsert)).rejects.toThrow();
+  it('ajustar e excluir pedem a correção com o motivo, sem gravar na tabela', async () => {
+    await batidasPontoService.ajustar('b1', { hora: '08:00', motivo: 'relógio atrasado' });
+    await batidasPontoService.excluir('b2', 'batida em dobro');
+    expect(mockRpc.mock.calls).toEqual([
+      [
+        'corrigir_batida_ponto',
+        { p_batida_id: 'b1', p_motivo: 'relógio atrasado', p_hora: '08:00', p_tipo: undefined },
+      ],
+      ['corrigir_batida_ponto', { p_batida_id: 'b2', p_motivo: 'batida em dobro' }],
+    ]);
+    expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it('throws on DB error', async () => {
-    setupInsertChain(null, { message: 'fail' });
-    await expect(batidasPontoService.registrar(batidaInsert)).rejects.toBeDefined();
-  });
-});
-
-// ─── ajustar ──────────────────────────────────────────────────────────────────
-
-describe('batidasPontoService.ajustar', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+  it('erro do banco chega a quem chamou', async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'Sem permissão' } });
+    await expect(batidasPontoService.registrar(lancamento)).rejects.toEqual({ message: 'Sem permissão' });
+    await expect(batidasPontoService.ajustar('b1', { motivo: 'x' })).rejects.toEqual({ message: 'Sem permissão' });
+    await expect(batidasPontoService.excluir('b1', 'x')).rejects.toEqual({ message: 'Sem permissão' });
   });
 
-  it('updates batida with ajustado=true and logs adjustment', async () => {
-    const anterior = { id: 'b1', hora: '07:50' };
-    const updated = { id: 'b1', hora: '08:00', ajustado: true };
-
-    // Call 1: select anterior (single)
-    const singleFn = vi.fn().mockResolvedValue({ data: anterior });
-    const eqSelect = vi.fn().mockReturnValue({ single: singleFn });
-    const selectFn1 = vi.fn().mockReturnValue({ eq: eqSelect });
-
-    // Call 2: update → eq → select → maybeSingle
-    const maybeSingle = vi.fn().mockResolvedValue({ data: updated, error: null });
-    const selectFn2 = vi.fn().mockReturnValue({ maybeSingle });
-    const eqUpdate = vi.fn().mockReturnValue({ select: selectFn2 });
-    const updateFn = vi.fn().mockReturnValue({ eq: eqUpdate });
-
-    mockFrom.mockReturnValueOnce({ select: selectFn1 }).mockReturnValueOnce({ update: updateFn });
-
-    const result = await batidasPontoService.ajustar('b1', { hora: '08:00' }, EMPRESA_ID);
-    expect(updateFn).toHaveBeenCalledWith({ hora: '08:00', ajustado: true });
-    expect(eqUpdate).toHaveBeenCalledWith('id', 'b1');
-    expect(result).toEqual(updated);
-  });
-
-  it('wraps errors in Falha message', async () => {
-    const singleFn = vi.fn().mockResolvedValue({ data: null });
-    const eqSelect = vi.fn().mockReturnValue({ single: singleFn });
-    const selectFn1 = vi.fn().mockReturnValue({ eq: eqSelect });
-
-    const maybeSingle = vi.fn().mockResolvedValue({ data: null, error: { message: 'db fail' } });
-    const selectFn2 = vi.fn().mockReturnValue({ maybeSingle });
-    const eqUpdate = vi.fn().mockReturnValue({ select: selectFn2 });
-    const updateFn = vi.fn().mockReturnValue({ eq: eqUpdate });
-
-    mockFrom.mockReturnValueOnce({ select: selectFn1 }).mockReturnValueOnce({ update: updateFn });
-
-    await expect(batidasPontoService.ajustar('b1', {}, EMPRESA_ID)).rejects.toThrow('Falha ao ajustar batida de ponto');
+  it('a batida corrigida não entra na lista do dia', async () => {
+    setupListChain([
+      { id: 'antiga', desconsiderada_em: '2026-01-02T10:00:00Z' },
+      { id: 'nova', desconsiderada_em: null },
+    ]);
+    expect((await batidasPontoService.listar('c1')).map((b) => b.id)).toEqual(['nova']);
   });
 });
 

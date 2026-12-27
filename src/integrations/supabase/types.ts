@@ -1702,6 +1702,8 @@ export type Database = {
           created_at: string | null
           data: string
           dentro_raio: boolean | null
+          desconsiderada_em: string | null
+          desconsiderada_por: string | null
           device_metadata: Json | null
           dispositivo_id: string | null
           distancia_local_metros: number | null
@@ -1725,6 +1727,7 @@ export type Database = {
           ordem: number
           origem: string | null
           precisao_metros: number | null
+          substituida_por: string | null
           sync_at: string | null
           timestamp_dispositivo: string | null
           timezone: string | null
@@ -1742,6 +1745,8 @@ export type Database = {
           created_at?: string | null
           data: string
           dentro_raio?: boolean | null
+          desconsiderada_em?: string | null
+          desconsiderada_por?: string | null
           device_metadata?: Json | null
           dispositivo_id?: string | null
           distancia_local_metros?: number | null
@@ -1765,6 +1770,7 @@ export type Database = {
           ordem: number
           origem?: string | null
           precisao_metros?: number | null
+          substituida_por?: string | null
           sync_at?: string | null
           timestamp_dispositivo?: string | null
           timezone?: string | null
@@ -1782,6 +1788,8 @@ export type Database = {
           created_at?: string | null
           data?: string
           dentro_raio?: boolean | null
+          desconsiderada_em?: string | null
+          desconsiderada_por?: string | null
           device_metadata?: Json | null
           dispositivo_id?: string | null
           distancia_local_metros?: number | null
@@ -1805,6 +1813,7 @@ export type Database = {
           ordem?: number
           origem?: string | null
           precisao_metros?: number | null
+          substituida_por?: string | null
           sync_at?: string | null
           timestamp_dispositivo?: string | null
           timezone?: string | null
@@ -1846,6 +1855,13 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "batidas_ponto_substituida_por_fkey"
+            columns: ["substituida_por"]
+            isOneToOne: false
+            referencedRelation: "batidas_ponto"
             referencedColumns: ["id"]
           },
         ]
@@ -24784,6 +24800,58 @@ export type Database = {
         Args: { _empresa_id: string }
         Returns: Json
       }
+      corrigir_batida_ponto: {
+        Args: { p_batida_id: string; p_hora?: string; p_motivo: string; p_tipo?: string }
+        Returns: {
+          ajustado: boolean | null
+          ajustado_por: string | null
+          anomalia_detectada: boolean | null
+          biometria_score: number | null
+          biometria_status: string | null
+          colaborador_id: string
+          created_at: string | null
+          data: string
+          dentro_raio: boolean | null
+          desconsiderada_em: string | null
+          desconsiderada_por: string | null
+          device_metadata: Json | null
+          dispositivo_id: string | null
+          distancia_local_metros: number | null
+          empresa_id: string | null
+          foto_biometria_url: string | null
+          hash_biometrico: string | null
+          hash_comprovante: string | null
+          hash_digital: string | null
+          hash_integridade: string | null
+          hora: string
+          id: string
+          id_fiscal_ponto: string | null
+          ip_address: string | null
+          is_offline: boolean | null
+          justificativa_anomalia: string | null
+          latitude: number | null
+          longitude: number | null
+          motivo_ajuste: string | null
+          offline: boolean | null
+          offset_timezone: number | null
+          ordem: number
+          origem: string | null
+          precisao_metros: number | null
+          substituida_por: string | null
+          sync_at: string | null
+          timestamp_dispositivo: string | null
+          timezone: string | null
+          tipo: string
+          updated_at: string | null
+          versao_app: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "batidas_ponto"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
@@ -26288,6 +26356,8 @@ export type Database = {
           created_at: string | null
           data: string
           dentro_raio: boolean | null
+          desconsiderada_em: string | null
+          desconsiderada_por: string | null
           device_metadata: Json | null
           dispositivo_id: string | null
           distancia_local_metros: number | null
@@ -26311,6 +26381,7 @@ export type Database = {
           ordem: number
           origem: string | null
           precisao_metros: number | null
+          substituida_por: string | null
           sync_at: string | null
           timestamp_dispositivo: string | null
           timezone: string | null
