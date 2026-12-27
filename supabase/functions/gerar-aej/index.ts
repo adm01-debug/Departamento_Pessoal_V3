@@ -8,6 +8,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
+import { type ExpedienteDepartamento, expedienteCompleto } from "../_shared/expediente.ts";
 import { type Ausencia, type Batida, type Horario, marcacoesDoDia, montarAej } from "./leiaute.ts";
 
 const LOTE = 1000;
@@ -114,8 +115,8 @@ export async function handler(req: Request): Promise<Response> {
       paginar((ini, fim) => filtro(admin.from(tabela).select(colunas)).order("id").range(ini, fim), tabela) as Promise<Linha[]>;
     const noPeriodo = (q: any) => q.eq("empresa_id", empresa_id).gte("data", periodo_inicio).lte("data", periodo_fim);
 
-    const [pessoas, batidas, reps, jornadas, grades, faltas, banco] = await Promise.all([
-      ler("colaboradores", "id,empresa_id,empregador_id,nome_completo,cpf,matricula,tipo_contrato,jornada_id,data_admissao,data_desligamento",
+    const [pessoas, batidas, reps, jornadas, grades, faltas, banco, departamentos] = await Promise.all([
+      ler("colaboradores", "id,empresa_id,empregador_id,nome_completo,cpf,matricula,tipo_contrato,jornada_id,departamento,horario_entrada,horario_saida,intervalo_minutos,data_admissao,data_desligamento",
         (q) => q.or(`empregador_id.eq.${empresa_id},and(empregador_id.is.null,empresa_id.eq.${empresa_id})`)),
       ler("batidas_ponto", "*", noPeriodo),
       ler("ponto_rep_dispositivos", "id,nome,unidade,numero_rep,tipo_rep", (q) => q.eq("empresa_id", empresa_id)),
@@ -123,6 +124,8 @@ export async function handler(req: Request): Promise<Response> {
       ler("jornadas_horarios", "id,jornada_id,dia_semana,entrada,saida,intervalo_inicio,intervalo_fim,dia_util", (q) => q),
       ler("faltas", "id,colaborador_id,data,tipo,status", (q) => noPeriodo(q).eq("tipo", "falta_injustificada")),
       ler("banco_horas", "id,colaborador_id,data,tipo,horas", noPeriodo),
+      ler("departamentos", "id,nome,expediente_dias,expediente_entrada,expediente_saida,expediente_intervalo_minutos",
+        (q) => q.eq("empresa_id", empresa_id).eq("ativo", true)),
     ]);
 
     // Todo empregado com vínculo no período, inclusive quem já saiu ou está de férias.
@@ -145,6 +148,12 @@ export async function handler(req: Request): Promise<Response> {
 
     // Um horário contratual por jornada e dia da semana; dias iguais dividem o mesmo código.
     const horarios: Horario[] = [];
+    const codigoPara = (pares: Horario["pares"], intervalo: number): string => {
+      const igual = horarios.find((h) => h.intervalo === intervalo && JSON.stringify(h.pares) === JSON.stringify(pares));
+      if (igual) return igual.codigo;
+      horarios.push({ codigo: `H${horarios.length + 1}`, pares, intervalo });
+      return `H${horarios.length}`;
+    };
     const codigoDe = new Map<string, string>();
     for (const j of jornadas) {
       for (let dia = 0; dia < 7; dia++) {
@@ -155,16 +164,21 @@ export async function handler(req: Request): Promise<Response> {
         const comHora = g?.intervalo_inicio && g?.intervalo_fim;
         const pares: Horario["pares"] = comHora ? [[entrada, g!.intervalo_inicio], [g!.intervalo_fim, saida]] : [[entrada, saida]];
         const intervalo = comHora ? 0 : Number(j.intervalo_minutos ?? 0);
-        const igual = horarios.find((h) => h.intervalo === intervalo && JSON.stringify(h.pares) === JSON.stringify(pares));
-        const codigo = igual?.codigo ?? `H${horarios.length + 1}`;
-        if (!igual) horarios.push({ codigo, pares, intervalo });
-        codigoDe.set(`${j.id}|${dia}`, codigo);
+        codigoDe.set(`${j.id}|${dia}`, codigoPara(pares, intervalo));
       }
     }
+    const chave = (s: unknown) => String(s ?? "").trim().toLowerCase();
+    const departamentoDe = new Map(departamentos.map((d) => [chave(d.nome), d as unknown as ExpedienteDepartamento]));
     const diaDaSemana = (data: string) => new Date(`${data}T12:00:00Z`).getUTCDay();
     const horarioDe = (pessoa: string, data: string): string | null => {
-      const jornada = porId.get(pessoa)?.jornada_id;
-      if (!jornada) return null;
+      const p = porId.get(pessoa);
+      const jornada = p?.jornada_id;
+      if (!jornada) {
+        // Mesma ordem do ponto: horário próprio, depois o do departamento, se estiver completo.
+        if (p?.horario_entrada && p?.horario_saida) return codigoPara([[p.horario_entrada, p.horario_saida]], Number(p.intervalo_minutos ?? 0));
+        const e = expedienteCompleto(departamentoDe.get(chave(p?.departamento)));
+        return e ? codigoPara([[e.horaEntrada, e.horaSaida]], e.intervalo) : null;
+      }
       // Trabalho em dia de folga: vale o horário de outro dia da mesma jornada.
       return codigoDe.get(`${jornada}|${diaDaSemana(data)}`) ?? [1, 2, 3, 4, 5, 6, 0].map((d) => codigoDe.get(`${jornada}|${d}`)).find(Boolean) ?? null;
     };
@@ -186,7 +200,7 @@ export async function handler(req: Request): Promise<Response> {
     const pendencias = [
       vinculos.length === 0 && "nenhum empregado com vínculo neste período",
       semCpf.length > 0 && `sem CPF: ${nomes(semCpf, "nome_completo")}`,
-      semJornada.length > 0 && `sem jornada: ${nomes(semJornada, "nome_completo")}`,
+      semJornada.length > 0 && `sem horário definido: ${nomes(semJornada, "nome_completo")}`,
       relogios.some((r) => !r.numero_rep) && `relógio sem número de fabricação: ${nomes(relogios.filter((r) => !r.numero_rep), "unidade")}`,
     ].filter(Boolean);
     if (pendencias.length) {
@@ -206,6 +220,8 @@ export async function handler(req: Request): Promise<Response> {
         .map((b) => ({ colaborador: b.colaborador_id, tipo: 3 as const, data: b.data, minutos: emMinutos(b.horas), movimento: b.tipo === "credito" ? (1 as const) : (2 as const) })),
     ].sort((a, b) => a.data.localeCompare(b.data));
 
+    // So os horarios que alguem cumpriu no periodo entram no arquivo.
+    const cumpridos = new Set(marcacoes.map((m) => horarioDe(m.colaborador, m.data)));
     const { bytes: arquivo } = montarAej({
       empregador: { cnpj: emp.cnpj, razao: emp.razao_social ?? "" },
       inicio: periodo_inicio,
@@ -213,7 +229,7 @@ export async function handler(req: Request): Promise<Response> {
       geradoEm: new Date(),
       reps: relogios.map((r) => ({ id: r.id, tipo: r.tipo_rep ?? 1, numero: r.numero_rep })),
       vinculos: vinculos.map((p) => ({ id: p.id, cpf: p.cpf, nome: p.nome_completo, matricula: p.matricula })),
-      horarios,
+      horarios: horarios.filter((h) => cumpridos.has(h.codigo)),
       horarioDe,
       marcacoes,
       ausencias,

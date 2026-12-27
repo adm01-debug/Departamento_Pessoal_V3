@@ -11,6 +11,7 @@ const comFator = (aal: string) => (req: Request) => {
 const RELOGIO = "77777777-7777-4777-8777-777777777777", JORNADA = "88888888-8888-4888-8888-888888888888";
 const pessoa = { id: PESSOA, empresa_id: EMPRESA, empregador_id: null, nome_completo: "Fulano", cpf: "11122233344", matricula: "1", tipo_contrato: "clt", jornada_id: JORNADA, data_admissao: "2020-01-01", data_desligamento: null };
 const batida = (id: string, hora: string, tipo: string, extra = {}) => ({ id, colaborador_id: PESSOA, data: "2027-01-04", hora, tipo, origem: "relogio", dispositivo_id: RELOGIO, motivo_ajuste: null, desconsiderada_em: null, ...extra });
+const DEPTO = { id: "d1", nome: "vendas ", expediente_dias: [1, 2, 3, 4, 5], expediente_entrada: "08:00:00", expediente_saida: "18:00:00", expediente_intervalo_minutos: 72 };
 const BASE: Record<string, unknown[]> = {
   empresas: [{ id: EMPRESA, cnpj: "12345678000195", razao_social: "Empresa Fictícia", email: "rh@teste.invalid" }],
   colaboradores: [pessoa],
@@ -43,10 +44,17 @@ Deno.test("gerar-aej: RH recebe o arquivo no leiaute oficial, com a corrigida e 
   ]);
 });
 
+Deno.test("gerar-aej: sem jornada ligada, vale o horário próprio ou o do departamento", async () => {
+  const semJornada = { ...pessoa, jornada_id: null, departamento: "Vendas" };
+  const quarto = async (p: object) => (await gerar("rh", { colaboradores: [p], departamentos: [DEPTO] })).linhas.filter((l) => l.startsWith("04"));
+  assertEquals(await quarto(semJornada), ["04|H2|528|0800|1800||"]);
+  assertEquals(await quarto({ ...semJornada, horario_entrada: "09:00", horario_saida: "16:00", intervalo_minutos: 60 }), ["04|H2|360|0900|1600||"]);
+});
+
 Deno.test("gerar-aej: faltando dado, não sai arquivo pela metade", async () => {
   const casos: Array<[Record<string, unknown[]>, RegExp]> = [
     [{ colaboradores: [{ ...pessoa, cpf: null }] }, /sem CPF: Fulano/],
-    [{ colaboradores: [{ ...pessoa, jornada_id: null }] }, /sem jornada: Fulano/],
+    [{ colaboradores: [{ ...pessoa, jornada_id: null, departamento: "Vendas" }], departamentos: [{ ...DEPTO, expediente_intervalo_minutos: null }] }, /sem horário definido: Fulano/],
     [{ ponto_rep_dispositivos: [{ id: RELOGIO, nome: "R", unidade: "SP", numero_rep: null, tipo_rep: 1 }] }, /número de fabricação: SP/],
     [{ colaboradores: [{ ...pessoa, tipo_contrato: "representante" }] }, /nenhum empregado/],
   ];
