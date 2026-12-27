@@ -83,7 +83,7 @@ export async function handler(req: Request): Promise<Response> {
 
     if (body.action === 'assinar') {
       // CSRF fail-closed em state-changing público
-      const csrf = await verifyCsrf(req.clone());
+      const csrf = await verifyCsrf(req); // só lê cabeçalho; o corpo já foi consumido
       if (!csrf.ok) return csrf.response!;
 
       const { data: token, error: fetchErr } = await supabase

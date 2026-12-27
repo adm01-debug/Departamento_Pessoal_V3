@@ -750,6 +750,8 @@ export const edgeFunctionsService = {
   assinaturaDigital: async (params: {
     action: 'verificar' | 'assinar' | 'listar';
     tokenId?: string;
+    /** Token do link de admissão: obrigatório em verificar e assinar. */
+    token?: string;
     admissaoId?: string;
     assinaturaBase64?: string;
     ipAddress?: string;
