@@ -10,6 +10,10 @@
 -- 3) FGTS. A 1ª parcela não tem INSS nem IRRF, mas tem FGTS no mês do pagamento
 --    (Lei 8.036/1990, art. 15). A rubrica 1056 estava fora da base.
 --
+-- 4) Quem pede: RH ou administrador da empresa, ou a própria pessoa. E só vale para
+--    férias que ainda vão acontecer e que não foram enviadas para a contabilidade:
+--    depois do envio as linhas da folha já nasceram, e a parcela ficaria de fora.
+--
 -- Não recalcula férias já pedidas nem folha já calculada (0 férias com
 -- adiantamento em 27/12/2026). O resto da função é o texto vivo no banco,
 -- lido em 27/12/2026. Idempotente. Volta:
@@ -47,11 +51,20 @@ BEGIN
 
   -- Autorização: RH/admin da empresa OU o próprio colaborador
   IF NOT (
-    public.has_role(v_uid, 'admin'::app_role)
-    OR EXISTS (SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_ferias.empresa_id)
+    public.pode_gerir_rh(v_ferias.empresa_id)
     OR EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = v_ferias.colaborador_id AND c.user_id = v_uid)
   ) THEN
     RAISE EXCEPTION 'Sem permissão' USING ERRCODE = '42501';
+  END IF;
+
+  IF v_ferias.cancelado IS TRUE OR COALESCE(v_ferias.status::text, 'solicitada')
+       NOT IN ('solicitada', 'em_analise', 'pendente_aprovacao', 'aprovada', 'agendada') THEN
+    RAISE EXCEPTION 'A 1ª parcela do 13º só pode ser pedida para férias que ainda vão acontecer (situação: %)',
+      CASE WHEN v_ferias.cancelado THEN 'cancelada' ELSE v_ferias.status::text END USING ERRCODE = 'P0001';
+  END IF;
+  IF v_ferias.enviado_contabilidade IS TRUE THEN
+    RAISE EXCEPTION 'Férias já enviadas para a contabilidade: a 1ª parcela do 13º tem de ser pedida antes do envio'
+      USING ERRCODE = 'P0001';
   END IF;
 
   v_ano := EXTRACT(YEAR FROM v_ferias.data_inicio)::INT;
