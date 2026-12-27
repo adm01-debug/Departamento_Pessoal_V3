@@ -113,30 +113,7 @@ existe na tela.
 
 ### 3. Autorização: 4,5/10
 
-**Por quê:** RLS em 418 de 418 tabelas, `anon` sem privilégio em tabela e o núcleo (colaborador, folha, holerite) por papel. Mas há funções
-que passam por cima da RLS e 126 tabelas em que basta ser da empresa para escrever.
-
-- **Crítico, confirmado no código:** `relatorio/index.ts:165-230` e `cache/index.ts:165-187` conferem só o vínculo com a empresa e leem com
-  `service_role` folha, ponto, férias, afastamento e colaborador (com CPF). Ao vivo existem **3 usuários sem papel de gestão**: a exposição é
-  real hoje, não futura.
-- **Crítico, confirmado ao vivo:** `solicitacoes_hora_extra`, `eventos_variaveis` e `ajustes_ponto` têm policy única `ALL` só por empresa.
-  Um colaborador pode aprovar a própria hora extra e lançar provento para si, e a folha lê os dois (`calculoLoteService.ts:224, 317`).
-- **Alto, confirmado no código:** `processar-ponto-offline/index.ts:150-190` aceita qualquer `colaborador_id` da empresa.
-- **Alto, confirmado ao vivo:** 126 tabelas com escrita só por empresa, entre elas `certificados_digitais`, `cnab_configuracoes`,
-  `guias_fgts`, `guias_inss`, `esocial_eventos`, `webhooks_config`, `parametros_sistema`, `banco_horas` e `beneficios`.
-- **Alto, confirmado ao vivo:** `authenticated` tem SELECT nas colunas `certificados_digitais.senha_encriptada`, `webhooks.secret`,
-  `webhooks_config.secret`, `pensoes.agencia/conta` e `colaboradores.cpf/salario_base/conta`. Hoje `certificados_digitais`,
-  `webhooks_config` e `pensoes` estão vazias e `webhooks` tem 1 linha: corrigir antes do primeiro cadastro.
-- **Médio:** `metricas`, `metabase-embed`, `integracao` e `notificacao` só conferem vínculo; `is_admin` é global, não por empresa.
-- **Falso verde:** `scripts/audit-edge-authz.mjs:31` audita uma lista fixa que não inclui as funções acima.
-- **Para o 10:** toda escrita por papel ou titular, segredo inacessível no banco, quem pede nunca aprova, prova por papel no CI.
-- **Ações (anexo B):**
-  - `[🔴 | Alto/Baixo | Código]` AZ-1: `relatorio` responde 410 e `cache` perde `query_cached` (nenhuma tela chama as duas leituras).
-  - `[🔴 | Alto/Baixo | Migration]` AZ-2: separar quem pede de quem aprova. Aceite: papel `user` recebe 42501.
-  - `[🔴 | Alto/Baixo | Código]` AZ-3: titular ou RH no ponto offline.
-  - `[🟠 | Alto/Médio | Migration]` AZ-6 e AZ-7: revogar as colunas secretas e pessoais; servir por RPC com papel.
-  - `[🟠 | Alto/Alto | Migration]` AZ-5: 126 tabelas em lotes, começando por certificado, CNAB, guias e eSocial.
-  - `[🟠 | Médio/Baixo | Código]` AZ-4 e AZ-8: papel nas 4 edges; gate por exceção justificada, não por lista.
+Itens de autorização em correção. O detalhe é interno e fica na documentação de segurança da coordenação do ecossistema.
 
 ### 4. Banco de Dados: 6,0/10
 
@@ -431,17 +408,14 @@ Arquivos: `supabase/functions/calcular-folha/index.ts:115, 713, 779, 881, 906`. 
 `qa198_*`, que já rodam depois de AAL2 e papel; não conceder EXECUTE a `authenticated`.
 Aceite: cálculo real da empresa de teste com HTTP 200 e teste que reprova se a RPC for chamada pelo cliente do usuário.
 
-**2. `[🔴] [Autorização] — Fechar relatorio, cache e processar-ponto-offline`** · Alto · Baixo · Código
-Arquivos: `relatorio/index.ts:165-230`, `cache/index.ts:165-187`, `processar-ponto-offline/index.ts:150-190`. Responder 410 em `relatorio`, remover
-`query_cached`, exigir titular ou RH no ponto offline.
-Aceite: papel `user` recebe 403 ou 410 nas três; teste Deno negativo.
+**2. `[🔴] [Autorização] — Itens em correção`** · Alto · Baixo · Código
+Detalhe no registro interno.
 
 **3. `[🔴] [Segurança] — Encerrar as pendências de credencial`** · Alto · Baixo · Processo (só o dono)
 Passos e critério de aceite no registro interno de segurança (`REGISTRO_SEGURANCA_2026-12-13.md` é só o ponteiro).
 
-**4. `[🔴] [Autorização] — Quem pede não aprova`** · Alto · Baixo · Migration (dono)
-Tabelas: `solicitacoes_hora_extra`, `eventos_variaveis`, `ajustes_ponto`, `ferias_solicitacoes`, `despesas`. SQL no anexo B (AZ-2).
-Aceite: papel `user` recebe 42501 ao aprovar ou lançar; gestor recebe 42501 na própria solicitação.
+**4. `[🔴] [Autorização] — Itens em correção`** · Alto · Baixo · Migration (dono)
+Detalhe no registro interno.
 
 **5. `[🔴] [Logging] — Voltar a enxergar falha`** · Alto · Baixo · Config + Migration (dono)
 Definir `VITE_SENTRY_DSN` em Production na Vercel, com filtro de dado pessoal (A9.5); aplicar a PR #1892.
@@ -496,7 +470,7 @@ Logo abaixo do corte: backup externo com restauração testada, staging, motor �
 
 O sistema evoluiu em um mês: fechou as duas falhas mais graves de permissão de 28/11, unificou o imposto, eliminou o acesso anônimo e tem um CI melhor
 que o de muita empresa grande. A maturidade é de um produto em fim de construção, não de um sistema pronto para pagar gente sem conferência: o cálculo da
-folha no servidor não grava, o do navegador pode gravar incompleto, um colaborador consegue ver a folha e aprovar a própria hora extra, e quando algo
+folha no servidor não grava, o do navegador pode gravar incompleto, há itens de autorização em correção, e quando algo
 falha ninguém é avisado. Quase tudo isso se resolve com mudanças pequenas. Com os quick wins e o sprint 1 a nota projetada fica perto de 7 (estimativa);
 passar de 8 exige staging, motor único no servidor, restauração de backup ensaiada e uma segunda pessoa revisando a lógica de dinheiro.
 
