@@ -2042,7 +2042,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '<Breadcrumbs' src/components/layout/PageLayout.tsx` sem resultado (hoje 1). `rg -c 'aria-label="Home"' src/components/layout/Breadcrumbs.tsx` sem resultado (hoje 1). Teste novo percorre os 21 caminhos do menu com 2 ou mais níveis: o último item da trilha é o rótulo do menu e todo href existe em inventario/estado/rotas.json (hoje 20 falham); rota de 1 nível continua sem trilha. A 1366x768, /admin/sst/aso e /folha/compliance mostram 1 trilha só, com nomes acentuados, o cabeçalho não passa da largura por causa da trilha e nenhum item abre Página não encontrada.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E001, E057, E058, E123
-- **Status:** [ ]
+- **Status:** [x] 2026-12-27 — trilha usa nomes do menu (`menuGroups`), /admin/<área> vira o grupo do menu, links só para rotas existentes, truncate max-w-48 + title, aria-label="Início", trilha duplicada do PageLayout removida; 4 testes novos em Breadcrumbs.trilha.test.ts
 
 ### E127 — Trocar a gaveta do menu no celular pelo componente Sheet
 
