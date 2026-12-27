@@ -115,6 +115,7 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
     // folha-paga-0328: o lote passou a buscar o ponto de todos os
     // colaboradores numa única query (`.in(...)`), fora do laço.
     Object.assign(chain, {
+      in: mockIn.mockReturnValue(chain),
       eq: vi.fn(() => chain),
       gte: vi.fn(() => chain),
       lte: vi.fn().mockResolvedValue(result),
@@ -456,6 +457,8 @@ describe('calculoLoteService.processarLote', () => {
     );
     await calculoLoteService.processarLote('emp-1', '2027-01');
     expect(mockIn).toHaveBeenCalledWith('status', ['ativo', 'ferias']);
+    // Só empregado: PJ, representante, estagiário e cadastro sem tipo não entram.
+    expect(mockIn).toHaveBeenCalledWith('tipo_contrato', ['clt', 'temporario', 'intermitente', 'aprendiz']);
     const params = vi.mocked(folhaCalc.processar).mock.calls.at(-1)?.[1];
     expect(params).toMatchObject({ eventos: [], ferias: { dias: 30, inss: 368.58, semPagamento: true } });
     expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes).toMatchObject({

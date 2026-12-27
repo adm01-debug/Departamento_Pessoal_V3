@@ -36,6 +36,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
+import { ForaDaFolhaAviso } from '@/components/folha/ForaDaFolhaAviso';
 import { DivisorHoraCard } from '@/components/settings/DivisorHoraCard';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -350,6 +351,7 @@ export default function FolhaPagamentoPage() {
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
             <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
+            <ForaDaFolhaAviso empresaId={empresaAtual?.id} />
 
             {!isLoading && resumo && (
               <FolhaValidationAlerts
