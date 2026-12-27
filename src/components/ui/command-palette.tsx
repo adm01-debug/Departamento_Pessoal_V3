@@ -6,7 +6,8 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { useEmpresa } from '@/contexts';
+import { useEmpresa, useAuth } from '@/contexts';
+import { menuGroups } from '@/components/layout/AppSidebar';
 import { useDebounce } from '@/hooks/useDebounce';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { secureJsonParse } from '@/utils/secureJson';
@@ -58,6 +59,8 @@ interface CommandItem {
   status?: string;
   /** Termos alternativos: quem digita "func" continua achando "colaborador". */
   keywords?: string[];
+  /** E129: item que só administrador vê no menu não aparece na busca dele. */
+  adminOnly?: boolean;
 }
 
 /* ─── Static commands ─── */
@@ -322,10 +325,72 @@ const staticCommands: CommandItem[] = [
   },
 ];
 
+// E129: as 97 telas do menu (mais o Portal) também entram na busca.
+const PATH_PORTAL = '/portal';
+
+const comandosDoMenu: CommandItem[] = (() => {
+  const vistos = new Set<string>();
+  const gerados: CommandItem[] = [];
+  const acrescentar = (path: string, label: string, grupo: string, icon: React.ElementType, adminOnly: boolean) => {
+    if (vistos.has(path)) return;
+    vistos.add(path);
+    const fixo = staticCommands.find((c) => c.path === path);
+    gerados.push({
+      id: `nav-${path}`,
+      label: fixo?.label ?? label,
+      description: fixo?.description ?? grupo,
+      keywords: fixo?.keywords,
+      icon: fixo?.icon ?? icon ?? FileText,
+      category: 'navigation',
+      path,
+      gradient: 'from-primary to-primary-glow',
+      ...(adminOnly ? { adminOnly: true } : {}),
+    });
+  };
+  menuGroups.forEach((grupo) =>
+    grupo.items.forEach((item) => acrescentar(item.path, item.label, grupo.label, item.icon, !!item.adminOnly))
+  );
+  acrescentar(PATH_PORTAL, 'Meu Portal', 'Portal', Home, false);
+  return gerados;
+})();
+
+/* ─── Busca ─── */
+/**
+ * E129: ordena por qualidade da correspondência — rótulo que começa com o termo,
+ * palavra do rótulo que começa com o termo, rótulo que contém, palavra-chave ou
+ * descrição que contém e, por último, letras em sequência.
+ */
+export function filtrarComandos(comandos: CommandItem[], termo: string): CommandItem[] {
+  const q = normalizar(termo.trim());
+  if (!q) return comandos;
+  const pontuar = (c: CommandItem): number => {
+    const rotulo = normalizar(c.label);
+    if (rotulo.startsWith(q)) return 0;
+    if (rotulo.split(/\s+/).some((palavra) => palavra.startsWith(q))) return 1;
+    if (rotulo.includes(q)) return 2;
+    const extras = [c.description ?? '', ...(c.keywords ?? [])];
+    if (extras.some((extra) => normalizar(extra).includes(q))) return 3;
+    return fuzzyMatch(c.label, q) || extras.some((extra) => fuzzyMatch(extra, q)) ? 4 : 5;
+  };
+  return comandos
+    .map((c, indice) => ({ c, indice, nota: pontuar(c) }))
+    .filter((item) => item.nota < 5)
+    .sort((a, b) => a.nota - b.nota || a.indice - b.indice)
+    .map((item) => item.c);
+}
+
 /* ─── Fuzzy match ─── */
+/** E129: "ferias" e "férias" são a mesma busca. */
+export function normalizar(t: string): string {
+  return t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
 function fuzzyMatch(text: string, query: string): boolean {
-  const t = text.toLowerCase();
-  const q = query.toLowerCase();
+  const t = normalizar(text);
+  const q = normalizar(query);
   // Direct includes
   if (t.includes(q)) return true;
   // Fuzzy: all chars in order
@@ -363,6 +428,7 @@ export function CommandPalette({
   onOpenChange?: (open: boolean) => void;
 }) {
   const pii = usePiiMask();
+  const { isAdmin } = useAuth();
   const [internalOpen, setInternalOpen] = useState(false);
   const open = externalOpen !== undefined ? externalOpen : internalOpen;
   const setOpen = setExternalOpen !== undefined ? setExternalOpen : setInternalOpen;
@@ -498,16 +564,13 @@ export function CommandPalette({
     return items;
   }, [dbColaboradores, dbEmpresas, pii]);
 
-  // Filter static commands
-  const filteredStatic = useMemo(() => {
-    if (!query) return staticCommands;
-    return staticCommands.filter(
-      (c) =>
-        fuzzyMatch(c.label, query) ||
-        (c.description && fuzzyMatch(c.description, query)) ||
-        (c.keywords?.some((k) => fuzzyMatch(k, query)) ?? false)
-    );
-  }, [query]);
+  // E129: catálogo da busca = telas do menu + ações rápidas, sem item só de administrador
+  const comandosEstaticos = useMemo(
+    () => [...comandosDoMenu, ...staticCommands].filter((c) => isAdmin || !c.adminOnly),
+    [isAdmin]
+  );
+
+  const filteredStatic = useMemo(() => filtrarComandos(comandosEstaticos, query), [comandosEstaticos, query]);
 
   // Group all results
   const grouped = useMemo(

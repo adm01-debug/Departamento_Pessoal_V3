@@ -2087,7 +2087,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "normalize\('NFD'\)" src/components/ui/command-palette.tsx` = 1 ou mais (hoje sem resultado). `rg -c 'menuGroups' src/components/ui/command-palette.tsx` = 1 ou mais (hoje sem resultado). Teste novo: para cada um dos 97 destinos, buscar o rótulo sem acento traz o item entre os 6 primeiros (hoje faltam 73); com perfil não administrador, nenhum item adminOnly aparece. A 1366x768, Ctrl+K e "rescisao" mostra a Calculadora de Rescisão, e o texto do campo do cabeçalho cabe inteiro.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E001
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E130 — Gravar a aba aberta na URL em 41 telas com um hook único
 

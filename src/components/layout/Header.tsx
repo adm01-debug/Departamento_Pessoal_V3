@@ -32,8 +32,10 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
       role="banner"
       className={cn(
 
+
         'flex items-center justify-between h-14 px-4 lg:px-6',
         'border-b border-border bg-background/80 backdrop-blur-xl',
+
 
         className
       )}
@@ -68,7 +70,9 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
 
           <span className="text-body font-body text-muted-foreground/60 min-w-0 max-w-72 flex-1 text-left truncate">
 
+
             Busque por colaboradores, departamentos, processos...
+
           </span>
           <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border border-border bg-muted px-1.5 text-overline font-mono text-muted-foreground">
             ⌘K
