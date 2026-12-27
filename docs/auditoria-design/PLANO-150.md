@@ -425,7 +425,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "font-bold truncate" src/components/desligamentos/DesligamentoKPIs.tsx` retorna 0 linhas (hoje 1). Em 375, 768, 1024, 1280 e 1366, 'R$ 123.456,78' aparece inteiro dentro do card. Em 375 e 768 nenhum card fica sozinho com espaço vazio ao lado. Em 1366 e 1920 os 5 cards ficam em uma fileira. `npx vitest run src/components/__tests__/DesligamentoKPIs.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E020 — Eliminar o vazio de 350 px entre indicadores e abas em Férias
 
