@@ -1,7 +1,7 @@
 import { supabase, type QueryBuilderType } from '@/integrations/supabase/client';
 import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
-import { SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR } from '@/calculators/tabelas';
+import { conferirTabelas, divisorDaHora, divisoresDoMes, pesoDaHora } from '@/calculators/tabelas';
 import { calcularInsalubridade, calcularPericulosidade } from '@/calculators/beneficios';
 import type { GrauInsalubridade } from '@/calculators/beneficios';
 // Etapa 116: mesma pol?tica de arredondamento do motor da folha.
@@ -16,7 +16,18 @@ import { loggerService } from '../loggerService';
 import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { feriadoService } from '@/services/feriadoService';
+import { descansoDoMes } from '../../../supabase/functions/_shared/descansoRemunerado';
+import { lugarPorDepartamento } from '../../../supabase/functions/_shared/feriadoDoLocal';
 import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
+import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
+import { CONTRATOS_NA_FOLHA } from '../../../supabase/functions/_shared/contratosNaFolha';
+import {
+  FERIAS_FOLHA_SELECT,
+  feriasDoMes,
+  marcaFerias,
+  salarioSemFerias,
+  type FeriasRegistro,
+} from '../../../supabase/functions/_shared/feriasNaFolha';
 
 export interface BatchProgress {
   total: number;
@@ -52,6 +63,8 @@ interface ColaboradorFolha {
   salario_base: number | null;
   jornada_horas_mensais?: string | null;
   tipo_contrato?: string | null;
+  /** Diz a cidade em que a pessoa trabalha: os feriados dela. */
+  departamento?: string | null;
   /** NR-15: '10' | '20' | '40' (colaboradores_insalubridade_grau_check). */
   insalubridade_grau?: string | null;
   /** CLT art. 193. */
@@ -76,7 +89,7 @@ const GRAU_INSALUBRIDADE: Record<string, GrauInsalubridade> = {
 
 // Código, descrição e natureza do evento vêm da rubrica, não do lançamento.
 export const EVENTO_VARIAVEL_SELECT =
-  'colaborador_id, valor, rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)';
+  'colaborador_id, valor, origem_ferias_id, rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)';
 // O banco ao vivo não tem `pensoes.empresa_id` (42703): filtra pela empresa do
 // colaborador via inner join, como em PensoesPage.
 export const PENSAO_FOLHA_SELECT =
@@ -84,6 +97,7 @@ export const PENSAO_FOLHA_SELECT =
 
 interface EventoVariavelRow {
   colaborador_id: string;
+  origem_ferias_id?: string | null;
   valor: number | string;
   rubrica: {
     codigo: string;
@@ -127,20 +141,35 @@ export const calculoLoteService = {
    */
   processarLote: async (empresaId: string, competencia: string, onProgress?: (progress: BatchProgress) => void) => {
     try {
+      // Antes de gravar qualquer coisa: competência sem tabela oficial não é
+      // calculada (ou sai marcada como provisória, conforme a chave da fonte única).
+      const tabelasProvisorias = conferirTabelas(competencia);
+
       const [ano, mes] = competencia.split('-');
       const dataInicio = `${ano}-${mes}-01`;
       const dataFim = formatDateLocalISO(new Date(Number(ano), Number(mes), 0));
 
       // Percentual do adicional noturno negociado na CCT (piso legal: 20%).
       const percentualNoturno = await parametrosFolhaService.percentualNoturno();
+      const divisores = await parametrosFolhaService.divisores();
 
-      // 1. Buscar colaboradores ativos da empresa
+      // Férias que tocam o mês. Lidas antes de gravar: férias sem recibo calculado param a folha.
+      const { data: feriasRows, error: feriasError } = await (supabase.from('ferias') as unknown as QueryBuilderType)
+        .select(FERIAS_FOLHA_SELECT)
+        .eq('empresa_id', empresaId)
+        .gte('data_fim', dataInicio)
+        .lte('data_inicio', dataFim);
+      if (feriasError) throw feriasError;
+      const feriasPorColaborador = feriasDoMes((feriasRows ?? []) as unknown as FeriasRegistro[], competencia);
+
+      // 1. Buscar colaboradores ativos da empresa (quem está de férias continua na folha)
       const { data: colaboradoresData, error: colabError } = await (
         supabase.from('v_colaboradores_pii_projetada') as unknown as QueryBuilderType
       )
         .select(COLABORADOR_FOLHA_SELECT)
         .eq('empresa_id', empresaId)
-        .eq('status', 'ativo');
+        .in('status', ['ativo', 'ferias'])
+        .in('tipo_contrato', CONTRATOS_NA_FOLHA);
 
       if (colabError) throw colabError;
       const colaboradores = (colaboradoresData ?? []) as unknown as ColaboradorFolha[];
@@ -230,23 +259,21 @@ export const calculoLoteService = {
       if (eventosError) throw eventosError;
       const eventosPorColaborador = new Map<string, EventoFolha[]>();
 
-      // DSR real da competência: domingos + feriados (empresa ou nacionais)
-      // dentro do mês — antes era a constante 26/4 para qualquer mês.
-      // Sem .or(): o bridge não aceita — filtra empresa/global no cliente.
-      // ponto-jorn-0023: mesma regra da tela de feriados, agora num serviço só.
-      const feriadosMes = await feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim);
-      const diasNoMes = Number(dataFim.slice(8, 10));
-      // Set único de datas DSR — feriado em domingo conta uma vez só.
-      const dsrDatas = new Set<string>(feriadosMes);
-      for (let d = 1; d <= diasNoMes; d++) {
-        const dt = new Date(Number(ano), Number(mes) - 1, d);
-        if (dt.getDay() === 0) dsrDatas.add(formatDateLocalISO(dt));
-      }
-      const domingosFeriados = dsrDatas.size;
-      const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
+      // Descanso remunerado: domingos + feriados de onde cada pessoa trabalha.
+      // Mesma conta da edge `calcular-folha` (_shared/descansoRemunerado).
+      const [feriadosMes, departamentosRes, empresaRes] = await Promise.all([
+        feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim),
+        supabase.from('departamentos').select('nome, uf, cidade').eq('empresa_id', empresaId).eq('ativo', true),
+        supabase.from('empresas').select('uf, cidade').eq('id', empresaId).maybeSingle(),
+      ]);
+      if (departamentosRes.error) throw departamentosRes.error;
+      if (empresaRes.error) throw empresaRes.error;
+      const lugarDe = lugarPorDepartamento(departamentosRes.data ?? [], empresaRes.data);
       for (const ev of (eventosData ?? []) as unknown as EventoVariavelRow[]) {
         const tipo = ev.rubrica?.tipo;
         if (!ev.rubrica || (tipo !== 'provento' && tipo !== 'desconto')) continue;
+        // As férias entram pelo recibo (feriasDoMes), não pelas linhas geradas para a contabilidade.
+        if (ev.origem_ferias_id) continue;
         const lista = eventosPorColaborador.get(ev.colaborador_id) ?? [];
         lista.push({
           codigo: ev.rubrica.codigo,
@@ -356,11 +383,15 @@ export const calculoLoteService = {
 
       // 4. Processar cada colaborador
       for (const colab of colaboradores) {
+        const { diasUteis, domingosFeriados } = descansoDoMes(competencia, feriadosMes, lugarDe(colab.departamento));
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
           const eventosVariaveis = eventosPorColaborador.get(colab.id) ?? [];
-          const jornadaInformada = Number(colab.jornada_horas_mensais);
-          const jornada = Number.isFinite(jornadaInformada) && jornadaInformada > 0 ? jornadaInformada : 220;
+          const ferias = feriasPorColaborador.get(colab.id);
+          const salarioDoMes = salarioSemFerias(Number(colab.salario_base || 0), competencia, ferias?.dias ?? 0);
+          const jornada = divisorDaHora(competencia, colab.jornada_horas_mensais, divisores);
+          // Divisor que muda no meio do mês (ex.: dia 16): a hora de cada dia entra com o peso dele.
+          const peso = (dia: string) => pesoDaHora(dia, colab.jornada_horas_mensais, divisores);
 
           // 3.1 Integrar dados de PONTO ELETRÔNICO (Horas Extras e Faltas Aprovadas)
           const registrosPonto = pontoPorColaborador.get(colab.id) ?? [];
@@ -382,14 +413,14 @@ export const calculoLoteService = {
                 ? pontoIntegracaoUtils.intervalToDecimal(r.horas_extras)
                 : pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_50);
               if (!legado) {
-                totalHE100 += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_100);
+                totalHE100 += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_100) * peso(r.data);
               }
               const falta = pontoIntegracaoUtils.intervalToDecimal(r.horas_falta);
               porDia.set(r.data, {
                 extra50: (porDia.get(r.data)?.extra50 ?? 0) + extra50,
                 falta: (porDia.get(r.data)?.falta ?? 0) + falta,
               });
-              totalNoturno += pontoIntegracaoUtils.intervalToDecimal(r.horas_noturnas);
+              totalNoturno += pontoIntegracaoUtils.intervalToDecimal(r.horas_noturnas) * peso(r.data);
             });
 
             const ajustado = ajustarHeAprovadaNoPonto(
@@ -400,14 +431,15 @@ export const calculoLoteService = {
             );
             for (const [chaveDia, valores] of ajustado) {
               if (chaveDia.startsWith(`${colab.id}|`)) {
-                totalHE += valores.extra50;
-                totalFaltas += valores.falta;
+                const p = peso(chaveDia.slice(colab.id.length + 1));
+                totalHE += valores.extra50 * p;
+                totalFaltas += valores.falta * p;
               }
             }
             for (const [dia, valores] of porDia) {
               if (!ajustado.has(`${colab.id}|${dia}`)) {
-                totalHE += valores.extra50;
-                totalFaltas += valores.falta;
+                totalHE += valores.extra50 * peso(dia);
+                totalFaltas += valores.falta * peso(dia);
               }
             }
           }
@@ -432,7 +464,7 @@ export const calculoLoteService = {
               if (v.beneficio) {
                 if (v.beneficio.codigo === 'VT') {
                   const custoVT = Number(v.valor || 0);
-                  const descontoMaximoVT = Number(colab.salario_base || 0) * 0.06;
+                  const descontoMaximoVT = salarioDoMes * 0.06;
                   const valorDescontoVT = Math.min(custoVT, descontoMaximoVT);
                   if (valorDescontoVT > 0) {
                     beneficiosEventos.push({
@@ -464,7 +496,7 @@ export const calculoLoteService = {
 
             if (vtLegacy) {
               const custoVT = Number(vtLegacy.valor_mensal || 0);
-              const descontoMaximoVT = Number(colab.salario_base || 0) * 0.06;
+              const descontoMaximoVT = salarioDoMes * 0.06;
               const valorDescontoVT = Math.min(custoVT, descontoMaximoVT);
               if (valorDescontoVT > 0) {
                 beneficiosEventos.push({
@@ -533,24 +565,6 @@ export const calculoLoteService = {
             }
           }
           const salFamiliaDeps = colab.dependentes?.filter((d) => d.para_salario_familia === true).length || 0;
-          const salarioFamilia =
-            salFamiliaDeps > 0 && salarioBase <= SALARIO_FAMILIA_TETO
-              ? roundCents(SALARIO_FAMILIA_VALOR * salFamiliaDeps)
-              : 0;
-          if (salarioFamilia > 0) {
-            cadastroEventos.push({
-              codigo: '1010',
-              descricao: 'Salário-Família',
-              tipo: 'provento',
-              valor: salarioFamilia,
-              // Etapa 131: o salário-família é benefício previdenciário — não
-              // integra a base de INSS, IRRF nem FGTS (Decreto 3.048/99, art.
-              // 28 §9º; IN RFB 2110 art. 8º, §1º). Antes entrava nas três.
-              incideInss: false,
-              incideIrrf: false,
-              incideFgts: false,
-            });
-          }
 
           // Adicionais de risco (NR-15 / CLT art. 193): o cadastro do
           // colaborador já guardava `insalubridade_grau` e `periculosidade`, e a
@@ -571,7 +585,7 @@ export const calculoLoteService = {
           }
           const grauInsalubridade = GRAU_INSALUBRIDADE[String(colab.insalubridade_grau ?? '')];
           if (grauInsalubridade) {
-            const valor = calcularInsalubridade(grauInsalubridade, Number(ano));
+            const valor = calcularInsalubridade(grauInsalubridade, competencia);
             if (valor > 0) {
               eventosRisco.push({
                 codigo: '1013',
@@ -595,7 +609,9 @@ export const calculoLoteService = {
             jornada,
             descontosExtras: 0,
             deducoesIrrf: pensaoValor,
-            ano: Number(ano),
+            competencia,
+            ferias,
+            dependentesSalarioFamilia: salFamiliaDeps,
           });
 
           // Salva o item da folha
@@ -609,7 +625,11 @@ export const calculoLoteService = {
             inss_mes: res.inss,
             irrf_mes: res.irrf,
             fgts_mes: res.fgts,
-            detalhes: res as unknown as Json,
+            detalhes: {
+              ...comMarcaProvisoria(res, tabelasProvisorias),
+              divisor_hora: divisoresDoMes(competencia, colab.jornada_horas_mensais, divisores),
+              ...(ferias && { ferias: marcaFerias(ferias) }),
+            } as unknown as Json,
           };
 
           const { error: itemUpsertError } = await supabase

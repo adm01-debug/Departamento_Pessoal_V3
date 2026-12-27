@@ -30,6 +30,7 @@ describe('calcularAdicionalNoturnoPorJanela', () => {
   it('aplica a hora reduzida de 52min30s sobre as horas noturnas', () => {
     const r = calcularAdicionalNoturnoPorJanela({
       salarioBase: 3000,
+      jornadaMensal: 220,
       faixas: [{ inicio: '22:00', fim: '05:00' }],
     });
     const valorHora = 3000 / 220;
@@ -43,6 +44,7 @@ describe('calcularAdicionalNoturnoPorJanela', () => {
   it('soma faixas diferentes do mesmo mês', () => {
     const r = calcularAdicionalNoturnoPorJanela({
       salarioBase: 2200,
+      jornadaMensal: 220,
       faixas: [
         { inicio: '22:00', fim: '05:00' },
         { inicio: '23:00', fim: '01:00' },
@@ -54,11 +56,13 @@ describe('calcularAdicionalNoturnoPorJanela', () => {
   it('respeita percentual de convenção coletiva', () => {
     const base = calcularAdicionalNoturnoPorJanela({
       salarioBase: 3000,
+      jornadaMensal: 220,
       faixas: [{ inicio: '22:00', fim: '05:00' }],
       percentual: 20,
     });
     const cct = calcularAdicionalNoturnoPorJanela({
       salarioBase: 3000,
+      jornadaMensal: 220,
       faixas: [{ inicio: '22:00', fim: '05:00' }],
       percentual: 30,
     });
@@ -68,6 +72,7 @@ describe('calcularAdicionalNoturnoPorJanela', () => {
   it('devolve zero sem faixas noturnas', () => {
     const r = calcularAdicionalNoturnoPorJanela({
       salarioBase: 3000,
+      jornadaMensal: 220,
       faixas: [{ inicio: '08:00', fim: '17:00' }],
     });
     expect(r.adicional).toBe(0);

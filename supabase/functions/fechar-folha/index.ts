@@ -131,6 +131,22 @@ serve(async (req: Request): Promise<Response> => {
       );
     }
 
+    // 5b) Folha calculada antes de sair a tabela oficial não fecha: precisa ser
+    // recalculada. A marca é gravada item a item por `calcular-folha` e pela tela.
+    const { data: provisorio, error: provErr } = await admin
+      .from('folha_itens')
+      .select('id')
+      .eq('folha_id', folhaId)
+      .not('detalhes->tabelas_provisorias', 'is', null)
+      .limit(1);
+    if (provErr) return createErrorResponse('Erro ao conferir a folha', 500, 'FOLHA_LOAD_ERROR');
+    if (provisorio?.length) {
+      return createErrorResponse(
+        'Folha provisória: recalcule com a tabela oficial antes de fechar.',
+        422, 'FOLHA_PROVISORIA',
+      );
+    }
+
     // 6) Integridade financeira: holerites + folha_itens (cruzamento duplo)
     const integrity = await verifyFolhaIntegrity(admin, folhaId, folha);
     if (!integrity.ok) {
