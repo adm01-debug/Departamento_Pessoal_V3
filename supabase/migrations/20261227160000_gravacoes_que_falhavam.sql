@@ -1,10 +1,11 @@
 -- Gravacoes que falhavam em toda chamada, por usar coluna que nao existe ou deixar de preencher uma obrigatoria:
 --   1. ponto: registrar_batida_ponto (bater ponto pela tela). Fora do RH, vale a hora do servidor;
---   2. ferias: programacao (mover, aprovar, rejeitar, converter), comunicado de ferias coletivas e a trilha do
---      pagamento. Mover passa a conferir o papel, como aprovar e rejeitar. Converter cria as ferias com os
+--   2. ferias: programacao (mover, aprovar, rejeitar, converter), comunicado de ferias coletivas, trilha do
+--      pagamento e rubricas para a folha. Mover passa a conferir o papel, como aprovar e rejeitar. Converter cria as ferias com os
 --      valores obrigatorios e diz o que falta quando nao da;
 --   3. promo_colaboradores_publicos: a ponte do Promo Gifts chama e a funcao nao existia.
---   4. medida disciplinar: contestar, responder a contestacao e dar ciencia pelo link;
+--   4. medida disciplinar: contestar, responder, abrir o link de ciencia, dar ciencia, e aplicar suspensao ou
+--      justa causa;
 --   5. pedido de ajuste de ponto: a regra de acesso so aceitava situacoes que a tabela recusa, entao ninguem
 --      criava nem aprovava. Aprovar passa a criar a batida na mesma transacao;
 --   6. avisos agendados de contrato (vencimento e assinatura);
@@ -419,6 +420,69 @@ BEGIN
   RETURN v_row;
 END $function$;
 
+-- Rubricas das ferias aprovadas, ao enviar para a contabilidade: tipo, chave e competencia certos.
+CREATE OR REPLACE FUNCTION public.gerar_rubricas_ferias(p_ferias_id uuid)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_ferias record;
+  v_competencia text;  -- AAAA-MM, como a folha le
+  v_inseridos integer := 0;
+  v_rid uuid;
+  v_rubricas jsonb := jsonb_build_array(
+    jsonb_build_object('codigo','1050','descricao','Férias','tipo','provento','campo','valor_ferias'),
+    jsonb_build_object('codigo','1051','descricao','1/3 Constitucional Férias','tipo','provento','campo','valor_terco'),
+    jsonb_build_object('codigo','1052','descricao','Abono Pecuniário','tipo','provento','campo','valor_abono'),
+    jsonb_build_object('codigo','1053','descricao','1/3 sobre Abono','tipo','provento','campo','valor_terco_abono'),
+    jsonb_build_object('codigo','1054','descricao','INSS Férias','tipo','desconto','campo','descontos_inss'),
+    jsonb_build_object('codigo','1055','descricao','IRRF Férias','tipo','desconto','campo','descontos_irrf'),
+    jsonb_build_object('codigo','1056','descricao','Adiantamento 13º nas Férias (Lei 4.749/65)','tipo','provento','campo','valor_adiantamento_13')
+  );
+  v_rubrica jsonb;
+  v_valor numeric;
+BEGIN
+  SELECT * INTO v_ferias FROM public.ferias WHERE id = p_ferias_id;
+  IF NOT FOUND THEN RETURN 0; END IF;
+
+  IF NOT public.pode_gerir_rh(v_ferias.empresa_id) THEN
+    RAISE EXCEPTION 'Sem permissão para esta operação';
+  END IF;
+
+  v_competencia := to_char(v_ferias.data_inicio, 'YYYY-MM');
+
+  FOR v_rubrica IN SELECT * FROM jsonb_array_elements(v_rubricas) LOOP
+    EXECUTE format('SELECT ($1).%I', v_rubrica->>'campo') INTO v_valor USING v_ferias;
+    IF COALESCE(v_valor, 0) <= 0 THEN CONTINUE; END IF;
+
+    SELECT id INTO v_rid FROM public.rubricas_folha
+      WHERE codigo = v_rubrica->>'codigo'
+        AND (empresa_id = v_ferias.empresa_id OR empresa_id IS NULL)
+      ORDER BY empresa_id NULLS LAST LIMIT 1;
+
+    INSERT INTO public.eventos_variaveis (
+      competencia, colaborador_id, rubrica_id, referencia, valor, observacao,
+      origem_ferias_id, empresa_id
+    ) VALUES (
+      v_competencia, v_ferias.colaborador_id, v_rid,
+      COALESCE(v_ferias.dias_gozo, 0),
+      v_valor,
+      format('Gerado automaticamente das férias %s (%s)', p_ferias_id, v_rubrica->>'descricao'),
+      p_ferias_id, v_ferias.empresa_id
+    )
+    ON CONFLICT (origem_ferias_id, rubrica_id) WHERE origem_ferias_id IS NOT NULL DO UPDATE
+      SET valor = EXCLUDED.valor,
+          referencia = EXCLUDED.referencia,
+          observacao = EXCLUDED.observacao;
+    v_inseridos := v_inseridos + 1;
+  END LOOP;
+
+  RETURN v_inseridos;
+END;
+$function$;
+
 -- 3. DIRETORIO PARA O PROMO GIFTS ------------------------------------------------
 -- So a chave de servico executa. Sem CPF, salario, banco, endereco nem telefone.
 CREATE OR REPLACE FUNCTION public.promo_colaboradores_publicos()
@@ -628,6 +692,138 @@ BEGIN
   WHERE ue.empresa_id = v_tok.empresa_id AND ur.role IN ('admin','rh');
 
   RETURN jsonb_build_object('success', true, 'acao', p_acao, 'hash', v_hash, 'registrado_em', now());
+END;
+$function$;
+
+-- Abrir o link de ciencia e aplicar suspensao ou justa causa (o aviso ao eSocial derrubava a aplicacao).
+CREATE OR REPLACE FUNCTION public.medida_consultar_por_token(p_token text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_result JSONB;
+  v_medida_id UUID;
+BEGIN
+  IF NOT public.check_ciencia_rate_limit('medida_consultar_por_token', left(p_token, 8)) THEN
+    RAISE EXCEPTION 'rate_limit_exceeded'
+      USING HINT = 'Muitas tentativas. Aguarde 10 minutos.';
+  END IF;
+
+  SELECT medida_id INTO v_medida_id
+  FROM public.medidas_ciencia_tokens
+  WHERE token = p_token
+    AND expires_at > now()
+    AND used_at IS NULL;
+
+  IF v_medida_id IS NULL THEN
+    RETURN jsonb_build_object('valid', false, 'reason', 'token_invalid_or_expired');
+  END IF;
+
+  SELECT jsonb_build_object(
+    'valid', true,
+    'medida_id', md.id,
+    'tipo', md.tipo,
+    'motivo', 'Art. ' || md.artigo_clt || ' da CLT',
+    'descricao', md.descricao,
+    'data_ocorrencia', md.data_ocorrencia,
+    'empresa_nome', e.nome_fantasia,
+    'colaborador_nome', c.nome_completo
+  ) INTO v_result
+  FROM public.medidas_disciplinares md
+  JOIN public.colaboradores c ON c.id = md.colaborador_id
+  JOIN public.empresas e ON e.id = md.empresa_id
+  WHERE md.id = v_medida_id;
+
+  RETURN v_result;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.enfileirar_esocial_medida_disciplinar(p_medida_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_medida record;
+  v_colab record;
+  v_evento_id uuid;
+  v_tipo_evento text;
+  v_dados jsonb;
+  v_competencia text;
+BEGIN
+  SELECT * INTO v_medida FROM medidas_disciplinares WHERE id = p_medida_id;
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('ok', false, 'erro', 'medida_nao_encontrada');
+  END IF;
+
+  -- Autorização por tenant
+  IF v_medida.empresa_id IS NULL OR v_medida.empresa_id NOT IN (SELECT get_user_empresas(auth.uid())) THEN
+    -- permitir trigger interna (auth.uid() null)
+    IF auth.uid() IS NOT NULL THEN
+      RETURN jsonb_build_object('ok', false, 'erro', 'sem_permissao');
+    END IF;
+  END IF;
+
+  SELECT id, nome_completo AS nome, cpf, matricula, cargo, salario_base
+    INTO v_colab
+  FROM colaboradores WHERE id = v_medida.colaborador_id;
+
+  v_competencia := to_char(coalesce(v_medida.data_ocorrencia, current_date), 'YYYY-MM');
+
+  IF v_medida.tipo = 'justa_causa' THEN
+    v_tipo_evento := 'S-2299';
+    v_dados := jsonb_build_object(
+      'medida_id', v_medida.id,
+      'colaborador', jsonb_build_object(
+        'id', v_colab.id, 'nome', v_colab.nome, 'cpf', v_colab.cpf, 'matricula', v_colab.matricula
+      ),
+      'desligamento', jsonb_build_object(
+        'motivo', 'justa_causa',
+        'artigo_clt', coalesce(v_medida.artigo_clt, '482'),
+        'data', v_medida.data_ocorrencia,
+        'descricao', v_medida.descricao
+      ),
+      'origem', 'medida_disciplinar'
+    );
+  ELSIF v_medida.tipo = 'suspensao' THEN
+    v_tipo_evento := 'S-2206';
+    v_dados := jsonb_build_object(
+      'medida_id', v_medida.id,
+      'colaborador', jsonb_build_object(
+        'id', v_colab.id, 'nome', v_colab.nome, 'cpf', v_colab.cpf, 'matricula', v_colab.matricula
+      ),
+      'alteracao', jsonb_build_object(
+        'motivo', 'suspensao_disciplinar',
+        'artigo_clt', coalesce(v_medida.artigo_clt, '474'),
+        'data_inicio', v_medida.data_ocorrencia,
+        'dias', v_medida.dias_suspensao
+      ),
+      'origem', 'medida_disciplinar'
+    );
+  ELSE
+    RETURN jsonb_build_object('ok', false, 'erro', 'tipo_nao_gera_esocial', 'tipo', v_medida.tipo);
+  END IF;
+
+  -- Idempotência: evita duplicidade para a mesma medida
+  SELECT id INTO v_evento_id
+  FROM esocial_eventos
+  WHERE empresa_id = v_medida.empresa_id
+    AND tipo_evento = v_tipo_evento
+    AND (dados->>'medida_id')::uuid = v_medida.id
+  LIMIT 1;
+
+  IF v_evento_id IS NOT NULL THEN
+    RETURN jsonb_build_object('ok', true, 'evento_id', v_evento_id, 'reused', true);
+  END IF;
+
+  INSERT INTO esocial_eventos (empresa_id, tipo_evento, dados, competencia, status)
+  VALUES (v_medida.empresa_id, v_tipo_evento, v_dados, v_competencia, 'rascunho')
+  RETURNING id INTO v_evento_id;
+
+  RETURN jsonb_build_object('ok', true, 'evento_id', v_evento_id, 'tipo', v_tipo_evento);
 END;
 $function$;
 

@@ -49,6 +49,13 @@ SELECT pg_temp.confere('pagamento: gestor nao confirma', r='FORBIDDEN', r) FROM 
 SELECT pg_temp.confere('pagamento: RH confirma', r='feito', r) FROM (SELECT pg_temp.tenta('2',format('SELECT public.registrar_pagamento_ferias(%L,100)',(SELECT ferias_id FROM public.ferias_programacao WHERE id='00000000-0000-4000-8000-0000000000e1'))) r) t;
 SELECT pg_temp.confere('pagamento: trilha gravada', pg_temp.trilha('FERIAS_PAGAMENTO_CONFIRMADO','2')=1, pg_temp.trilha('FERIAS_PAGAMENTO_CONFIRMADO','2')::text);
 
+-- rubricas para a folha
+SET LOCAL session_replication_role=replica;
+INSERT INTO public.rubricas_folha SELECT * FROM jsonb_populate_recordset(NULL::public.rubricas_folha,'[{"id":"00000000-0000-4000-8000-0000000000f1","codigo":"1050","descricao":"Ferias","tipo":"provento"},{"id":"00000000-0000-4000-8000-0000000000f2","codigo":"1051","descricao":"Terco","tipo":"provento"}]') r;
+SET LOCAL session_replication_role=origin;
+SELECT pg_temp.confere('rubricas: '||papel, r LIKE e, r) FROM (VALUES ('3','gestor nao gera','Sem permiss%'),('2','RH gera','feito'),('2','gerar de novo nao duplica','feito')) x(n,papel,e), LATERAL (SELECT pg_temp.tenta(n,format('SELECT public.gerar_rubricas_ferias(%L)',(SELECT ferias_id FROM public.ferias_programacao WHERE id='00000000-0000-4000-8000-0000000000e1'))) r) y;
+SELECT pg_temp.confere('rubricas: competencia, dias e valores certos', count(*)=2 AND bool_and(competencia='2027-04' AND referencia=30) AND sum(e.valor)=(SELECT valor_total FROM public.ferias WHERE id=min(e.origem_ferias_id::text)::uuid), count(*)::text) FROM public.eventos_variaveis e;
+
 -- comunicado das ferias coletivas
 SELECT pg_temp.confere('comunicado: gestor nao gera', r LIKE 'Apenas RH%', r) FROM (SELECT pg_temp.tenta('3','SELECT public.registrar_comunicado_ferias_coletivas(''00000000-0000-4000-8000-0000000000fc'',''a'',''b'',''c'',''d'',''Sindicato'')') r) t;
 SELECT pg_temp.confere('comunicado: RH gera', r='feito', r) FROM (SELECT pg_temp.tenta('2','SELECT public.registrar_comunicado_ferias_coletivas(''00000000-0000-4000-8000-0000000000fc'',''a'',''b'',''c'',''d'',''Sindicato'')') r) t;
@@ -82,10 +89,21 @@ SELECT pg_temp.confere('medida: trilha com quem, de e para', string_agg(right(at
   FROM public.medidas_disciplinares_workflow_log WHERE medida_id='00000000-0000-4000-8000-0000000000d1' AND ator_id IS NOT NULL AND acao LIKE 'contesta%';
 CREATE FUNCTION pg_temp.visitante(cmd text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v text; BEGIN PERFORM set_config('request.jwt.claims','{"role":"anon"}',true); SET LOCAL ROLE anon; EXECUTE cmd INTO v; RESET ROLE; RETURN v; EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
+SELECT pg_temp.confere('ciencia pelo link: a pagina abre', r LIKE '%"valid": true%' AND r LIKE '%Comum Ficticio%', r) FROM (SELECT pg_temp.visitante('SELECT public.medida_consultar_por_token(''token-ficticio'')::text') r) t;
 SELECT pg_temp.confere('ciencia pelo link: registra', r LIKE '%"success": true%', r) FROM (SELECT pg_temp.visitante('SELECT public.medida_registrar_ciencia_publica(''token-ficticio'',''recusa'',''motivo com dez letras'')::text') r) t;
 SELECT pg_temp.confere('ciencia pelo link: o mesmo link nao vale duas vezes', r LIKE '%"success": false%', r) FROM (SELECT pg_temp.visitante('SELECT public.medida_registrar_ciencia_publica(''token-ficticio'',''ciencia'')::text') r) t;
 SELECT pg_temp.confere('ciencia pelo link: trilha e um aviso por pessoa do RH', (SELECT count(*)=1 AND bool_and(de_status='aplicada' AND para_status='aplicada' AND ator_id IS NULL AND observacao LIKE 'Pelo link. Selo %') FROM public.medidas_disciplinares_workflow_log WHERE medida_id='00000000-0000-4000-8000-0000000000d2' AND acao='ciencia_recusa')
   AND (SELECT count(*)=2 AND count(DISTINCT user_id)=2 FROM public.notificacoes WHERE entidade_tipo='medida_disciplinar' AND entidade_id='00000000-0000-4000-8000-0000000000d2' AND titulo='Recusa de assinatura registrada'), NULL);
+
+-- aplicar suspensao e justa causa
+SET LOCAL session_replication_role=replica;
+INSERT INTO public.medidas_disciplinares(id,empresa_id,colaborador_id,tipo,data_ocorrencia,descricao,status_workflow,dias_suspensao) VALUES
+ ('00000000-0000-4000-8000-0000000000d3','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','suspensao',current_date-5,'x','aguardando_juridico',3),
+ ('00000000-0000-4000-8000-0000000000d4','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','justa_causa',current_date-3,'x','aguardando_juridico',NULL);
+SET LOCAL session_replication_role=origin;
+SELECT pg_temp.confere('medida: aplicar '||t, r='feito', r) FROM (VALUES ('suspensao','d3'),('justa causa','d4')) x(t,id), LATERAL (SELECT pg_temp.tenta('2',format('SELECT public.medida_aprovar(%L)','00000000-0000-4000-8000-0000000000'||id)) r) y;
+SELECT pg_temp.confere('medida: eSocial em rascunho, com o nome', (SELECT string_agg(tipo_evento||' '||status||' '||(dados#>>'{colaborador,nome}'),', ' ORDER BY tipo_evento) FROM public.esocial_eventos)='S-2206 rascunho Outro Ficticio, S-2299 rascunho Outro Ficticio', (SELECT string_agg(tipo_evento||' '||status,', ') FROM public.esocial_eventos));
+SELECT pg_temp.confere('medida: afastamento e desligamento criados, sem erro de integracao', count(*) FILTER (WHERE tipo_integracao IN ('afastamento','desligamento') AND status='aplicado')=2 AND count(*) FILTER (WHERE status='erro')=0, string_agg(tipo_integracao||' '||status||' '||coalesce(detalhes->>'erro',''),'; ')) FROM public.medidas_disciplinares_integracao;
 
 -- pedido de ajuste de ponto: criar, decidir e virar batida na mesma transacao
 CREATE FUNCTION pg_temp.pede(n text, id text, pessoa text, h text, tipo text, situacao text DEFAULT 'pendente') RETURNS text LANGUAGE sql AS $$
