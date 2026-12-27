@@ -188,10 +188,16 @@ export function ColaboradorTable({
                         className="rounded-xl shadow-xs"
                       />
                       <div className="min-w-0">
-                        <p className="font-display font-medium text-sm leading-tight truncate group-hover:text-primary transition-colors">
+                        <p
+                          className="font-display font-medium text-sm leading-tight truncate max-w-[220px] 2xl:max-w-[320px] group-hover:text-primary transition-colors"
+                          title={c.nome_completo}
+                        >
                           {c.nome_completo}
                         </p>
-                        <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">
+                        <p
+                          className="text-xs text-muted-foreground font-body mt-0.5 truncate max-w-[220px] 2xl:max-w-[320px]"
+                          title={c.email ? pii.email(c.email) : 'Sem e-mail cadastrado'}
+                        >
                           {c.email ? pii.email(c.email) : 'Sem e-mail cadastrado'}
                         </p>
                       </div>
@@ -199,7 +205,9 @@ export function ColaboradorTable({
                   </TableCell>
                   <TableCell className="hidden sm:table-cell py-2.5 text-center">
                     <div className="flex flex-col items-center">
-                      <span className="font-body text-xs text-foreground">CPF: {c.cpf ? pii.cpf(c.cpf) : '—'}</span>
+                      <span className="font-body text-xs text-foreground whitespace-nowrap tabular-nums">
+                        {c.cpf ? pii.cpf(c.cpf) : '—'}
+                      </span>
                       <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
                         MAT: {c.matricula || 'N/A'}
                       </span>
@@ -207,8 +215,13 @@ export function ColaboradorTable({
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-2.5 text-center">
                     <div className="flex flex-col items-center">
-                      <span className="font-body font-medium text-sm">{c.cargo}</span>
-                      <span className="text-[10px] text-primary font-medium uppercase tracking-wider">
+                      <span className="font-body font-medium text-sm block max-w-[160px] truncate" title={c.cargo}>
+                        {c.cargo}
+                      </span>
+                      <span
+                        className="text-[10px] text-primary font-medium uppercase tracking-wider block max-w-[160px] truncate"
+                        title={c.departamento}
+                      >
                         {c.departamento}
                       </span>
                     </div>
@@ -221,7 +234,10 @@ export function ColaboradorTable({
                       <div className="flex items-center justify-center gap-1.5">
                         <span className="font-body text-xs">{formatAdmissao(c.data_admissao)}</span>
                         {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
-                          <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal">
+                          <Badge
+                            variant="secondary"
+                            className="text-[9px] px-1.5 py-0 h-4 font-normal whitespace-nowrap"
+                          >
                             {passagensPorId![c.id].quantidadePassagens}ª passagem
                           </Badge>
                         )}
