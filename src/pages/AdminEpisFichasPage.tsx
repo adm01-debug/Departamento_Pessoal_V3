@@ -1,6 +1,6 @@
 import { useState, useId } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { PageLayout } from '@/components/layout/PageLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -241,12 +241,11 @@ export default function AdminEpisFichasPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <PageHeader
-        title="Fichas de EPI (NR-6)"
-        description="Controle digital de entregas com evidência e assinatura eletrônica"
-      />
-
+    <PageLayout
+      title="Fichas de EPI (NR-6)"
+      description="Controle digital de entregas com evidência e assinatura eletrônica"
+      backTo={false}
+    >
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
           { label: 'Total', v: kpis.total, cls: '' },
@@ -447,6 +446,6 @@ export default function AdminEpisFichasPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 }

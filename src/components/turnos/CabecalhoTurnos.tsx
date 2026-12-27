@@ -10,7 +10,7 @@
  *                      Planejamento de jornadas…             [Hoje][Semana|Mês|Lista] [+ Nova Escala][+ Novo Turno]
  *
  * TIPOGRAFIA: o `<h1>` repete, classe por classe, a receita do cabeçalho padrão
- * (`PageLayout` → `text-2xl font-display font-medium tracking-tight`), a MESMA
+ * (`PageLayout` → `text-h1`), a MESMA
  * usada por "Controle de Ponto" e pela faixa de Horas Extras. Nada de tamanho
  * aproximado — se o padrão mudar, esta linha muda junto por ser a mesma classe.
  *
@@ -74,7 +74,7 @@ export function CabecalhoTurnos({
             <CalendarClock className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-display font-medium tracking-tight">Turnos &amp; Escalas</h1>
+            <h1 className="text-h1">Turnos &amp; Escalas</h1>
             <p className="mt-0.5 font-body text-muted-foreground">Planejamento de jornadas de trabalho da equipe.</p>
           </div>
         </div>
