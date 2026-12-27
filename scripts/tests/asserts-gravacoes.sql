@@ -64,9 +64,10 @@ SELECT pg_temp.confere('ponto: '||papel||CASE WHEN pode THEN ' registra' ELSE ' 
                        ('4','comum, a propria','c4','03:33','entrada',true,NULL),('4','comum, a do colega','c9','03:33','entrada',false,NULL),('3','gestor, a da equipe','c9','03:33','entrada',true,NULL),('2','RH no totem, sem motivo','c3','03:33','entrada',true,NULL),('5','RH de outra empresa','c9','14:00','saida',false,NULL)) x(n,papel,pessoa,h,t,pode,motivo)) z;
 SELECT pg_temp.confere('ponto: sem motivo vale a hora do servidor, para todos', count(*)=3 AND bool_and(data=(now() AT TIME ZONE 'America/Sao_Paulo')::date AND hora=date_trunc('minute', now() AT TIME ZONE 'America/Sao_Paulo')::time), count(*)::text)
   FROM public.batidas_ponto WHERE data<>'2026-12-15' AND origem='web' AND NOT device_metadata ? 'solicitacao_ajuste_id';
-SELECT pg_temp.confere('ponto: ordem, selo do banco e hash do aparelho guardado', count(*)=3 AND array_agg(ordem ORDER BY hora)=ARRAY[1,2,3] AND bool_and(length(hash_integridade)=64 AND hash_integridade<>'do-aparelho' AND device_metadata @> '{"app":"x","device_hash":"do-aparelho"}'), count(*)::text)
+SELECT pg_temp.confere('ponto: ordem, selo do banco e hash do aparelho guardado', count(*)=3 AND array_agg(ordem ORDER BY hora)=ARRAY[13,14,15] AND bool_and(length(hash_integridade)=64 AND hash_integridade<>'do-aparelho' AND device_metadata @> '{"app":"x","device_hash":"do-aparelho"}'), count(*)::text)
   FROM public.batidas_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c9' AND data='2026-12-15';
 SELECT pg_temp.confere('ponto: consolidado do dia', (SELECT total_batidas=3 AND entrada_1='08:01' AND saida_1='12:00' AND entrada_2='13:00' FROM public.registros_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c9' AND data='2026-12-15'), NULL);
+SELECT pg_temp.confere('ponto: tipo que nao existe e recusado', r ~ 'Tipo de batida', r) FROM (SELECT pg_temp.tenta('4', pg_temp.bate('c4','08:00','xpto')) r) t;
 SELECT pg_temp.confere('ponto: mesma batida duas vezes e recusada', r ~ 'duplicate key', r) FROM (SELECT pg_temp.tenta('2', pg_temp.bate('c4','08:00','entrada','de novo')) r) t;
 
 -- medida disciplinar: contestar, responder e dar ciencia pelo link
@@ -122,7 +123,7 @@ SELECT pg_temp.confere('ajuste: a pessoa nao aprova o proprio', r LIKE '%row-lev
 SELECT pg_temp.confere('ajuste: pendente nao vira batida', r LIKE 'Apenas solicita%', r) FROM (SELECT pg_temp.tenta('2','SELECT public.processar_ajuste_aprovado(''00000000-0000-4000-8000-0000000000a7'')') r) t;
 SELECT pg_temp.confere('ajuste: RH de outra empresa nao decide', r='0 linha', r) FROM (SELECT pg_temp.decide('5','a7','aprovada') r) t;
 SELECT pg_temp.confere('ajuste: gestor aprova e a batida nasce junto', r='1 linha', r) FROM (SELECT pg_temp.decide('3','a7','aprovada') r) t;
-SELECT pg_temp.confere('ajuste: batida com quem aprovou, selo e o dia como estava', count(*)=1 AND bool_and(origem='ajuste_manual' AND ordem=2 AND ajustado AND right(ajustado_por,1)='3' AND motivo_ajuste='esqueci' AND length(hash_integridade)=64 AND device_metadata->'batidas_antes'='["08:00 entrada"]'), count(*)::text)
+SELECT pg_temp.confere('ajuste: batida com quem aprovou, selo e o dia como estava', count(*)=1 AND bool_and(origem='ajuste_manual' AND ordem=14 AND ajustado AND right(ajustado_por,1)='3' AND motivo_ajuste='esqueci' AND length(hash_integridade)=64 AND device_metadata->'batidas_antes'='["08:00 entrada"]'), count(*)::text)
   FROM public.batidas_ponto WHERE device_metadata->>'solicitacao_ajuste_id'='00000000-0000-4000-8000-0000000000a7';
 SELECT pg_temp.confere('ajuste: o pedido guarda quem e quando, e a trilha a mudanca', (SELECT right(aprovado_por::text,2)='93' AND right(analisado_por::text,1)='3' AND data_analise IS NOT NULL FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a7')
   AND EXISTS (SELECT 1 FROM public.audit_log WHERE tabela='solicitacoes_ajuste_ponto' AND registro_id::text='00000000-0000-4000-8000-0000000000a7' AND dados_anteriores->>'status'='pendente' AND dados_novos->>'status'='aprovada' AND right(user_id::text,1)='3'), NULL);
@@ -131,7 +132,7 @@ SELECT pg_temp.confere('ajuste: a tela chamar de novo nao duplica nem falha', r=
 SELECT pg_temp.confere('ajuste: gestor pede o proprio, mas nao decide', p='feito' AND r ~ 'row-level security' AND pg_temp.batidas_de('a8')=0, p||' / '||r) FROM (SELECT pg_temp.pede('3','a8','c3','08:10','entrada') p) x, LATERAL (SELECT pg_temp.decide('3','a8','rejeitada') r WHERE p IS NOT NULL) t;
 SELECT pg_temp.confere('ajuste: RH decide o do gestor', r='1 linha' AND pg_temp.batidas_de('a8')=1, r) FROM (SELECT pg_temp.decide('2','a8','aprovada') r) t;
 SELECT pg_temp.pede('4','a5','c4','12:05','saida') IS NOT NULL;
-SELECT pg_temp.confere('ajuste: batida repetida desfaz a aprovacao', r ~ 'duplicate key' AND (SELECT status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a5'), r) FROM (SELECT pg_temp.decide('2','a5','aprovada') r) t;
+SELECT pg_temp.confere('ajuste: batida repetida desfaz a aprovacao', r ~ 'Já existe saída às 12:05' AND (SELECT status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a5'), r) FROM (SELECT pg_temp.decide('2','a5','aprovada') r) t;
 SELECT pg_temp.confere('ajuste: a pessoa cancela o proprio pendente', r='1 linha', r) FROM (SELECT pg_temp.decide('4','a5','cancelada') r) t;
 
 -- tentativas de burlar
@@ -191,6 +192,22 @@ SELECT pg_temp.confere('ajuste: a pessoa nao estorna', pg_temp.decide('4','42','
 SELECT pg_temp.confere('ajuste: estornar devolve a batida anterior', pg_temp.decide('2','42','estornada')='1 linha' AND pg_temp.dia('c4','2026-12-17')='4: 08:40:00-12:00:00 13:00:00-17:00:00', pg_temp.dia('c4','2026-12-17'));
 SELECT pg_temp.confere('ajuste: estornar o que incluiu tira a batida, sem apagar', pg_temp.decide('2','41','estornada')='1 linha' AND pg_temp.dia('c4','2026-12-17') LIKE '3: %' AND (SELECT count(*)=5 FROM public.batidas_ponto WHERE data='2026-12-17'), pg_temp.dia('c4','2026-12-17'));
 
+-- ida e volta na mesma batida, e estorno na ordem errada
+SELECT pg_temp.tenta('2', replace(pg_temp.bate('c4',h,t,'lancamento'),'2026-12-15','2026-12-14')) IS NOT NULL FROM (VALUES ('08:40','entrada'),('12:00','saida')) x(h,t);
+INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_original,hora_sugerida,tipo_ponto,motivo) VALUES
+ ('00000000-0000-4000-8000-000000000051','00000000-0000-4000-8000-0000000000c4','00000000-0000-4000-8000-0000000000a1','2026-12-14','08:40','08:00','entrada','ida'),
+ ('00000000-0000-4000-8000-000000000052','00000000-0000-4000-8000-0000000000c4','00000000-0000-4000-8000-0000000000a1','2026-12-14','08:00','08:40','entrada','volta');
+SELECT pg_temp.confere('estorno: '||t, pg_temp.decide('2',p,st) ~ e AND pg_temp.dia('c4','2026-12-14')='2: '||h||':00-12:00:00', pg_temp.dia('c4','2026-12-14')) FROM (VALUES
+  (1,'ida aprovada','51','aprovada','1 linha','08:00'),(2,'volta aprovada','52','aprovada','1 linha','08:40'),(3,'o mais antigo primeiro e recusado','51','estornada','corrigida depois','08:40'),
+  (4,'o mais novo devolve a ida','52','estornada','1 linha','08:00'),(5,'e a ida devolve a original','51','estornada','1 linha','08:40')) x(i,t,p,st,e,h) ORDER BY i;
+SELECT pg_temp.pede('4','53','c4','07:30','entrada') IS NOT NULL;
+UPDATE public.solicitacoes_ajuste_ponto SET data_ponto='2026-12-13' WHERE id='00000000-0000-4000-8000-000000000053';
+SELECT pg_temp.confere('estorno: aprovado, corrigido e trazido de volta pelo RH', pg_temp.decide('2','53','aprovada')='1 linha' AND pg_temp.corrige('2','c4','2026-12-13','07:30','07:00',NULL,'motivo')='feito' AND pg_temp.corrige('2','c4','2026-12-13','07:00','07:30',NULL,'motivo')='feito', NULL);
+SELECT pg_temp.confere('estorno: a correcao mais nova do RH nao se desfaz pelo pedido', pg_temp.decide('2','53','estornada') ~ 'corrigida depois', NULL);
+SELECT pg_temp.confere('ajuste: chamar de novo depois da correcao nao cria outra', r='feito', r) FROM (SELECT pg_temp.tenta('2','SELECT public.processar_ajuste_aprovado(''00000000-0000-4000-8000-000000000053'')') r) t;
+SELECT pg_temp.confere('estorno: o dia segue com uma batida so', pg_temp.dia('c4','2026-12-13') LIKE '1: 07:30:00%', pg_temp.dia('c4','2026-12-13'));
+SELECT pg_temp.confere('corrigir: para um horario que ja existe avisa em portugues', pg_temp.corrige('2','c4','2026-12-14','12:00','08:40','entrada','motivo') ~ 'Já existe entrada às 08:40', NULL);
+
 -- relogio da unidade: a importacao roda com a chave de servico
 SET LOCAL session_replication_role=replica;
 INSERT INTO public.ponto_rep_dispositivos(id,empresa_id,nome,unidade,token_hash,token_prefixo) VALUES ('00000000-0000-4000-8000-0000000000aa','00000000-0000-4000-8000-0000000000a1','R','U',repeat('a',64),'aaaaaaaa');
@@ -203,6 +220,19 @@ INSERT INTO public.batidas_ponto(colaborador_id,empresa_id,data,hora,ordem,tipo,
 RESET ROLE; SELECT set_config('request.jwt.claims','',true) IS NOT NULL;
 SELECT pg_temp.confere('relogio: importou e o resumo respeita a posicao do relogio', (SELECT count(*)=3 FROM public.batidas_ponto WHERE data='2026-12-18' AND origem='relogio') AND (SELECT total_batidas=3 AND entrada_1='08:02' AND saida_1='12:00' AND entrada_2 IS NULL AND saida_2='17:01' FROM public.registros_ponto WHERE data='2026-12-18' AND colaborador_id='00000000-0000-4000-8000-0000000000c9'), pg_temp.dia('c9','2026-12-18'));
 SELECT pg_temp.confere('relogio: batida dele so se corrige no proprio relogio', pg_temp.corrige('2','c9','2026-12-18','08:02','08:00',NULL,'motivo') ~ 'AtecSoft', NULL);
+-- dia com correcao no meio: relogio 08:00 e 13:00, o RH lanca 12:00 e 17:00, e so depois o relogio manda a ultima e confirma 17:00
+CREATE FUNCTION pg_temp.relogio(d date, m jsonb) RETURNS text LANGUAGE plpgsql AS $$ DECLARE v uuid; n text; BEGIN
+  SET LOCAL session_replication_role=replica;
+  INSERT INTO public.ponto_rep_dias(empresa_id,dispositivo_id,funcionario_codigo,data,marcacoes,hash_conteudo) VALUES ('00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000aa',7,d,m,md5(m::text))
+    ON CONFLICT (dispositivo_id,funcionario_codigo,data) DO UPDATE SET marcacoes=EXCLUDED.marcacoes RETURNING id INTO v;
+  SET LOCAL session_replication_role=origin; PERFORM set_config('request.jwt.claims','{"role":"service_role"}',true); SET LOCAL ROLE service_role;
+  n := public.ponto_rep_converter_dia(v); RESET ROLE; PERFORM set_config('request.jwt.claims','',true); RETURN n;
+EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
+SELECT pg_temp.confere('relogio: dia pela metade', r='2', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"}]') r) t;
+SELECT pg_temp.tenta('2', replace(pg_temp.bate('c9',h,'saida','faltou'),'2026-12-15','2026-12-11')) IS NOT NULL FROM unnest(ARRAY['12:00','18:00']) h;
+SELECT pg_temp.confere('relogio: a batida que chega depois da correcao entra', r='1', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"}]') r) t;
+SELECT pg_temp.confere('relogio: confirmar o horario ja lancado nao derruba o dia', r='1', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"},{"pos":"E3","hora":"17:30"},{"pos":"S3","hora":"18:00"}]') r) t;
+SELECT pg_temp.confere('relogio: resumo do dia misto pela hora', pg_temp.dia('c9','2026-12-11')='6: 08:00:00-12:00:00 13:00:00-17:00:00 17:30:00-18:00:00', pg_temp.dia('c9','2026-12-11'));
 SELECT pg_temp.confere('sem internet: a chave de servico continua gravando', count(*)=1, count(*)::text) FROM public.batidas_ponto WHERE origem='offline';
 SET LOCAL session_replication_role=replica; DELETE FROM public.ponto_rep_funcionarios WHERE codigo=7; SET LOCAL session_replication_role=origin;
 
