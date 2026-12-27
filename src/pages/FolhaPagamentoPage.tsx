@@ -170,6 +170,7 @@ export default function FolhaPagamentoPage() {
 
   const { key: idemKey, reset: idemReset } = useIdempotencyKey();
   const stepUp = useStepUpMfa();
+  const provisoria = (resumo?.tabelasProvisorias.length ?? 0) > 0;
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
 
@@ -298,11 +299,7 @@ export default function FolhaPagamentoPage() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={
-                  encerrarFolha.isPending ||
-                  !podeEncerrarFolha(resumo?.status?.fechamento) ||
-                  (resumo?.tabelasProvisorias.length ?? 0) > 0
-                }
+                disabled={encerrarFolha.isPending || provisoria || !podeEncerrarFolha(resumo?.status?.fechamento)}
                 className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
               >
                 {encerrarFolha.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
@@ -326,8 +323,9 @@ export default function FolhaPagamentoPage() {
           {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
             <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
           )}
-          {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
-          {resumo?.id && <CNABDialog folhaId={resumo.id} />}
+          {/* Folha provisória não fecha nem vai para o banco: precisa ser recalculada antes. */}
+          {resumo?.id && !provisoria && <PagamentoBancarioWizard folhaId={resumo.id} />}
+          {resumo?.id && !provisoria && <CNABDialog folhaId={resumo.id} />}
           {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
         </div>
 

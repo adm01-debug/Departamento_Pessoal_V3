@@ -311,6 +311,9 @@ export function divisoresDaHora(ecLigada: boolean = DIVISOR_EC_141_LIGADO): Vige
 
 // ───────────────────────────── Consulta ─────────────────────────────
 
+/** 'INSS, salário-família e IRRF' */
+const enumerar = (nomes: string[]) => nomes.join(', ').replace(/, ([^,]*)$/, ' e $1');
+
 /** Falta a tabela oficial da competência: o cálculo para aqui, nunca usa outra em silêncio. */
 export class TabelaLegalAusenteError extends Error {
   readonly code = 'TABELA_LEGAL_AUSENTE';
@@ -320,7 +323,7 @@ export class TabelaLegalAusenteError extends Error {
     previsao?: string
   ) {
     super(
-      `Cálculo não feito: falta a tabela oficial de ${tabelas.join(' e de ')} para ${mesAno(referencia)}.` +
+      `Cálculo não feito: falta a tabela oficial de ${enumerar(tabelas)} para ${mesAno(referencia)}.` +
         (previsao ? ` ${previsao}.` : '')
     );
     this.name = 'TabelaLegalAusenteError';
@@ -342,14 +345,18 @@ function mesAno(data: string): string {
 
 let politica: PoliticaSemTabela = POLITICA_SEM_TABELA;
 
+/** Só para teste: troca a chave; sem argumento, volta à do código. */
+export function definirPoliticaParaTeste(outra: PoliticaSemTabela = POLITICA_SEM_TABELA): void {
+  politica = outra;
+}
+
 /** Só para teste: roda `fn` com a outra opção da chave e volta. */
 export function comPolitica<T>(outra: PoliticaSemTabela, fn: () => T): T {
-  const antes = politica;
-  politica = outra;
+  definirPoliticaParaTeste(outra);
   try {
     return fn();
   } finally {
-    politica = antes;
+    definirPoliticaParaTeste();
   }
 }
 
@@ -430,7 +437,7 @@ export function conferirTabelas(referencia: Referencia, nomes: NomeTabela[] = DA
 /** Frase única do aviso de "provisório" na tela, no holerite e na recusa de fechamento. */
 export function avisoProvisorio(tabelas: string[]): string {
   return (
-    `PROVISÓRIO: calculado com a última tabela publicada de ${tabelas.join(' e de ')}. ` +
+    `PROVISÓRIO: calculado com a última tabela publicada de ${enumerar(tabelas)}. ` +
     'Será recalculado quando sair a tabela oficial.'
   );
 }
