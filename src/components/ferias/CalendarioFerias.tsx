@@ -20,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { StatusBadge } from '@/components/ui/status-badge';
 import { Separator } from '@/components/ui/separator';
 import type { Ferias } from '@/types/entities';
+import { dataLocal } from '@/utils/dateLocal';
 
 // P2-051 (batch 2026-07-26): tipo concreto do tipo Ferias (já definido em entities.ts)
 // é usado em vez de um novo local. Mantém o componente em sync com o schema.
@@ -62,15 +63,15 @@ export function CalendarioFerias() {
   const feriasNoMes = (ferias as FeriasItem[])
     .filter((f) => {
       if (f.status === 'cancelada' || f.status === 'rejeitada') return false;
-      const start = new Date(f.data_inicio);
-      const end = new Date(f.data_fim);
+      const start = dataLocal(f.data_inicio);
+      const end = dataLocal(f.data_fim);
       return (
         isWithinInterval(start, { start: monthStart, end: monthEnd }) ||
         isWithinInterval(end, { start: monthStart, end: monthEnd }) ||
         (start < monthStart && end > monthEnd)
       );
     })
-    .sort((a, b) => new Date(a.data_inicio).getTime() - new Date(b.data_inicio).getTime());
+    .sort((a, b) => dataLocal(a.data_inicio).getTime() - dataLocal(b.data_inicio).getTime());
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -134,8 +135,8 @@ export function CalendarioFerias() {
             </div>
           ) : (
             feriasNoMes.map((f: FeriasItem) => {
-              const start = new Date(f.data_inicio);
-              const end = new Date(f.data_fim);
+              const start = dataLocal(f.data_inicio);
+              const end = dataLocal(f.data_fim);
               return (
                 <div
                   key={f.id}
@@ -208,13 +209,13 @@ export function CalendarioFerias() {
                   <div className="space-y-1">
                     <p className="text-xs text-muted-foreground font-body">Data Início</p>
                     <p className="font-display font-semibold">
-                      {format(new Date(selectedEvent.data_inicio), 'dd/MM/yyyy')}
+                      {format(dataLocal(selectedEvent.data_inicio), 'dd/MM/yyyy')}
                     </p>
                   </div>
                   <div className="space-y-1">
                     <p className="text-xs text-muted-foreground font-body">Data Fim</p>
                     <p className="font-display font-semibold">
-                      {format(new Date(selectedEvent.data_fim), 'dd/MM/yyyy')}
+                      {format(dataLocal(selectedEvent.data_fim), 'dd/MM/yyyy')}
                     </p>
                   </div>
                   <div className="space-y-1">
