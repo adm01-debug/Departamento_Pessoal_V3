@@ -4,8 +4,8 @@
 --      pagamento e rubricas para a folha. Mover passa a conferir o papel, como aprovar e rejeitar. Converter cria as ferias com os
 --      valores obrigatorios e diz o que falta quando nao da;
 --   3. promo_colaboradores_publicos: a ponte do Promo Gifts chama e a funcao nao existia.
---   4. medida disciplinar: contestar, responder, abrir o link de ciencia, dar ciencia, e aplicar suspensao ou
---      justa causa;
+--   4. medida disciplinar: registrar e aplicar suspensao ou justa causa, contestar, responder, abrir o link de
+--      ciencia e dar ciencia;
 --   5. pedido de ajuste de ponto: a regra de acesso so aceitava situacoes que a tabela recusa, entao ninguem
 --      criava nem aprovava. Aprovar passa a criar a batida na mesma transacao;
 --   6. avisos agendados de contrato (vencimento e assinatura);
@@ -428,7 +428,7 @@ CREATE OR REPLACE FUNCTION public.gerar_rubricas_ferias(p_ferias_id uuid)
  SET search_path TO 'public'
 AS $function$
 DECLARE
-  v_ferias record;
+  v_ferias public.ferias;  -- com tipo: de um record solto nao da para ler a coluna pelo nome
   v_competencia text;  -- AAAA-MM, como a folha le
   v_inseridos integer := 0;
   v_rid uuid;
@@ -827,6 +827,80 @@ BEGIN
 END;
 $function$;
 
+-- Avisos de medida grave e de contestacao: o tipo gravado nao era aceito e derrubava o registro da medida.
+CREATE OR REPLACE FUNCTION public.fn_alert_severe_disciplinary_measure()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+BEGIN
+    IF (NEW.tipo = 'justa_causa' OR NEW.tipo = 'suspensao') THEN
+        -- so quem e do RH ou administrador da empresa da medida
+        INSERT INTO public.notificacoes (user_id, empresa_id, titulo, mensagem, tipo, lida, entidade_tipo, entidade_id)
+        SELECT DISTINCT ur.user_id, NEW.empresa_id,
+            'ALERTA CRÍTICO: Medida Disciplinar Grave',
+            'O colaborador ' || (SELECT nome_completo FROM public.colaboradores WHERE id = NEW.colaborador_id) || ' recebeu uma ' || NEW.tipo || '.',
+            'alerta', false, 'medida_disciplinar', NEW.id
+        FROM public.user_roles ur
+        JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = NEW.empresa_id
+        WHERE ur.role IN ('admin', 'rh');
+    END IF;
+    RETURN NEW;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.trg_medida_contestacao_notify_after()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_colab_user uuid;
+  v_colab_nome text;
+  v_admin_ids uuid[];
+BEGIN
+  SELECT c.user_id, c.nome_completo INTO v_colab_user, v_colab_nome
+  FROM public.colaboradores c WHERE c.id = NEW.colaborador_id;
+
+  -- Aplicada -> notificar colaborador com prazo
+  IF NEW.status_workflow = 'aplicada' AND OLD.status_workflow IS DISTINCT FROM 'aplicada' AND v_colab_user IS NOT NULL THEN
+    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+    VALUES (v_colab_user, NEW.empresa_id, 'medida_aplicada',
+      'Medida disciplinar registrada',
+      'Você tem até ' || to_char(NEW.contestacao_prazo_ate AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI') || ' para contestar.',
+      'medida_disciplinar', NEW.id);
+  END IF;
+
+  -- Contestada -> notificar admins/rh da empresa
+  IF NEW.status_workflow = 'contestada' AND OLD.status_workflow IS DISTINCT FROM 'contestada' THEN
+    SELECT COALESCE(array_agg(DISTINCT ur.user_id), '{}') INTO v_admin_ids
+    FROM public.user_roles ur
+    JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = NEW.empresa_id
+    WHERE ur.role IN ('admin','rh');
+
+    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+    SELECT uid, NEW.empresa_id, 'aviso',
+      'Nova contestação de medida disciplinar',
+      COALESCE(v_colab_nome,'Colaborador') || ' contestou a medida. Prazo de resposta em análise.',
+      'medida_disciplinar', NEW.id
+    FROM unnest(v_admin_ids) uid;
+  END IF;
+
+  -- Resposta -> notificar colaborador
+  IF NEW.contestacao_respondida_em IS NOT NULL AND OLD.contestacao_respondida_em IS NULL AND v_colab_user IS NOT NULL THEN
+    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+    VALUES (v_colab_user, NEW.empresa_id, 'aviso',
+      CASE WHEN NEW.contestacao_aceita THEN 'Contestação aceita' ELSE 'Contestação analisada' END,
+      COALESCE(NEW.contestacao_resposta, 'Sua contestação foi analisada pelo RH.'),
+      'medida_disciplinar', NEW.id);
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
 -- 5. PEDIDO DE AJUSTE DE PONTO --------------------------------------------------
 -- Quem decide: RH e administrador; o gestor, menos o proprio pedido.
 CREATE OR REPLACE FUNCTION public.pode_decidir_ajuste_ponto(_empresa_id uuid, _colaborador_id uuid)
@@ -963,7 +1037,10 @@ BEGIN
   IF NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('em_analise', 'aprovada', 'rejeitada', 'estornada') THEN
     NEW.analisado_por := auth.uid();
     NEW.data_analise := now();
-    NEW.aprovado_por := CASE WHEN NEW.status = 'aprovada' THEN auth.uid() ELSE OLD.aprovado_por END;
+    -- aprovado_por aponta para profiles; analisado_por guarda a conta em todos os casos
+    NEW.aprovado_por := CASE WHEN NEW.status = 'aprovada'
+      THEN (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1)
+      ELSE OLD.aprovado_por END;
   ELSE
     NEW.analisado_por := OLD.analisado_por;
     NEW.data_analise := OLD.data_analise;
