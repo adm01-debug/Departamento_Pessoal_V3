@@ -21655,6 +21655,8 @@ export type Database = {
         Row: {
           arquivado_em: string
           arquivado_por: string | null
+          devolvido_em: string | null
+          devolvido_por: string | null
           empresa_id: string
           id: string
           is_default: boolean | null
@@ -21666,6 +21668,8 @@ export type Database = {
         Insert: {
           arquivado_em?: string
           arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
           empresa_id: string
           id?: string
           is_default?: boolean | null
@@ -21677,6 +21681,8 @@ export type Database = {
         Update: {
           arquivado_em?: string
           arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
           empresa_id?: string
           id?: string
           is_default?: boolean | null
