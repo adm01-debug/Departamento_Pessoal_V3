@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -21,12 +21,6 @@ export function NewAdvanceDialog({
   onAbrirExternoConsumido?: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (abertoExterno) {
-      setOpen(true);
-      onAbrirExternoConsumido?.();
-    }
-  }, [abertoExterno, onAbrirExternoConsumido]);
   const [form, setForm] = useState({
     colaborador_id: '',
     valor_solicitado: '',
@@ -35,7 +29,13 @@ export function NewAdvanceDialog({
   });
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open || Boolean(abertoExterno)}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (!o) onAbrirExternoConsumido?.();
+      }}
+    >
       <DialogTrigger asChild>
         <Button className="gap-2 rounded-xl">
           <HandCoins className="h-4 w-4" /> Novo Adiantamento

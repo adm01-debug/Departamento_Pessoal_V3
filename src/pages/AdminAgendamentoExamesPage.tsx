@@ -14,7 +14,17 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { CalendarCheck, CalendarClock, CheckCircle2, Loader2, MapPin, Navigation, Plus, Stethoscope, XCircle } from 'lucide-react';
+import {
+  CalendarCheck,
+  CalendarClock,
+  CheckCircle2,
+  Loader2,
+  MapPin,
+  Navigation,
+  Plus,
+  Stethoscope,
+  XCircle,
+} from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';

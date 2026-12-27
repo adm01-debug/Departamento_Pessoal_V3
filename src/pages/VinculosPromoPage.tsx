@@ -249,7 +249,11 @@ export default function VinculosPromoPage() {
                     </TableRow>
                   ))}
                   {vinculos.length === 0 && (
-                    <TableEmpty colSpan={5} titulo="Nenhum vínculo encontrado" descricao="Vincule um brinde do catálogo Promo a este colaborador para começar." />
+                    <TableEmpty
+                      colSpan={5}
+                      titulo="Nenhum vínculo encontrado"
+                      descricao="Vincule um brinde do catálogo Promo a este colaborador para começar."
+                    />
                   )}
                 </TableBody>
               </Table>

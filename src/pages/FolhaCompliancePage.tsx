@@ -219,11 +219,7 @@ export default function FolhaCompliancePage() {
               onTentarNovamente={() => void refetch()}
             />
           ) : filtered.length === 0 ? (
-            <EmptyState
-              className="py-12"
-              icon={FileSearch}
-              title="Nenhum evento encontrado para os filtros atuais"
-            />
+            <EmptyState className="py-12" icon={FileSearch} title="Nenhum evento encontrado para os filtros atuais" />
           ) : (
             <div className="space-y-2">
               {filtered.map((r) => {

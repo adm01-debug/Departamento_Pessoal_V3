@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -50,12 +50,6 @@ export function NewLoanDialog({
   onAbrirExternoConsumido?: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (abertoExterno) {
-      setOpen(true);
-      onAbrirExternoConsumido?.();
-    }
-  }, [abertoExterno, onAbrirExternoConsumido]);
   const [form, setForm] = useState({
     colaborador_id: '',
     instituicao_financeira: '',
@@ -84,7 +78,13 @@ export function NewLoanDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open || Boolean(abertoExterno)}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (!o) onAbrirExternoConsumido?.();
+      }}
+    >
       <DialogTrigger asChild>
         <Button className="gap-2 rounded-xl">
           <Plus className="h-4 w-4" /> Novo Empréstimo

@@ -382,7 +382,11 @@ export function MedidasTable({
                   <TableEmpty
                     colSpan={9}
                     titulo="Nenhuma medida disciplinar encontrada"
-                    descricao={onCriar ? 'Utilize os filtros ou registre uma nova medida' : 'As medidas disciplinares registradas aparecem aqui.'}
+                    descricao={
+                      onCriar
+                        ? 'Utilize os filtros ou registre uma nova medida'
+                        : 'As medidas disciplinares registradas aparecem aqui.'
+                    }
                     acao={onCriar ? { label: 'Nova medida', onClick: onCriar, icon: null } : undefined}
                   />
                 )}

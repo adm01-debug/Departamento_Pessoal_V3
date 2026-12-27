@@ -3,7 +3,18 @@ import { feriasService, colaboradorService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Calendar, CalendarOff, AlertTriangle, CheckCircle2, Clock, Plus, Trash2, Edit2, Loader2, Search } from 'lucide-react';
+import {
+  Calendar,
+  CalendarOff,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Plus,
+  Trash2,
+  Edit2,
+  Loader2,
+  Search,
+} from 'lucide-react';
 import { format, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';

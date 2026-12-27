@@ -303,7 +303,12 @@ export default function PromoBrindesPage() {
                     </TableRow>
                   ))}
                   {brindes.length === 0 && (
-                    <TableEmpty colSpan={5} titulo="Nenhum brinde encontrado" filtrado={Boolean(busca)} onLimpar={() => setSearchTerm('')} />
+                    <TableEmpty
+                      colSpan={5}
+                      titulo="Nenhum brinde encontrado"
+                      filtrado={Boolean(busca)}
+                      onLimpar={() => setSearchTerm('')}
+                    />
                   )}
                 </TableBody>
               </Table>

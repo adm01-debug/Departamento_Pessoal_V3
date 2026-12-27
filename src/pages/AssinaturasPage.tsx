@@ -221,7 +221,14 @@ export default function AssinaturasPage(): React.ReactElement {
             description="Os documentos aparecem aqui quando uma admissão é enviada para assinatura."
             action={
               filter !== 'todos' || search
-                ? { label: 'Limpar filtro', onClick: () => { setFilter('todos'); setSearch(''); }, icon: null }
+                ? {
+                    label: 'Limpar filtro',
+                    onClick: () => {
+                      setFilter('todos');
+                      setSearch('');
+                    },
+                    icon: null,
+                  }
                 : undefined
             }
           />

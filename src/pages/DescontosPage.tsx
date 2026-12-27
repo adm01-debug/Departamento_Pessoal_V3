@@ -42,7 +42,7 @@ export default function DescontosPage() {
       setActiveTab(aba === 'emprestimo' ? 'emprestimos' : 'adiantamentos');
       setAbaNovo(aba);
     },
-    [setActiveTab],
+    [setActiveTab]
   );
   const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<EmprestimoItem | null>(null);
 
