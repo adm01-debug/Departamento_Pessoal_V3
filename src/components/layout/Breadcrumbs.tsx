@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight, Home } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { menuGroups } from './AppSidebar';
 
 const routeLabels: Record<string, string> = {
   dashboard: 'Dashboard',
@@ -70,7 +71,67 @@ const routeLabels: Record<string, string> = {
   holerites: 'Holerites',
   lotacoes: 'Lotações',
   contratacao: 'Contratação',
+  programacao: 'Programação',
 };
+
+// E126: trilha com os nomes do menu e sem links para rotas inexistentes.
+const menuMapa = (() => {
+  const mapa = new Map<string, { rotulo: string; grupo: string }>();
+  menuGroups.forEach((grupo) => {
+    grupo.items.forEach((item) => {
+      if (!mapa.has(item.path)) mapa.set(item.path, { rotulo: item.label, grupo: grupo.label });
+    });
+  });
+  return mapa;
+})();
+
+function ehIdOpaco(seg: string) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(seg) || /^\d+$/.test(seg);
+}
+
+interface Crumb {
+  path: string;
+  label: string;
+  link: boolean;
+  isLast: boolean;
+}
+
+function montarTrilha(segments: string[]): Crumb[] {
+  const caminho = '/' + segments.join('/');
+
+  // /admin/<área>/<tela>: os níveis antes do último viram um único item com o grupo do menu.
+  if (segments[0] === 'admin' && segments.length >= 2) {
+    const doMenu = menuMapa.get(caminho);
+    if (doMenu) {
+      const grupo = menuMapa.get('/admin/' + segments[1])?.grupo ?? 'Administração';
+      return [
+        { path: '/' + segments[0], label: grupo, link: false, isLast: false },
+        { path: caminho, label: doMenu.rotulo, link: false, isLast: true },
+      ];
+    }
+  }
+
+  const crumbs: Crumb[] = [];
+  segments.forEach((seg, i) => {
+    const path = '/' + segments.slice(0, i + 1).join('/');
+    const isLast = i === segments.length - 1;
+    const doMenu = menuMapa.get(path);
+
+    if (doMenu) {
+      crumbs.push({ path, label: doMenu.rotulo, link: !isLast, isLast });
+      return;
+    }
+    const paiConhecido =
+      i > 0 && (menuMapa.has('/' + segments.slice(0, i).join('/')) || !!routeLabels[segments[i - 1]]);
+    if (ehIdOpaco(seg) || (paiConhecido && !routeLabels[seg])) {
+      crumbs.push({ path, label: 'Detalhes', link: false, isLast });
+      return;
+    }
+    const rotulo = routeLabels[seg] || seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ');
+    crumbs.push({ path, label: rotulo, link: false, isLast });
+  });
+  return crumbs;
+}
 
 export function Breadcrumbs({ className }: { className?: string }) {
   const location = useLocation();
@@ -78,29 +139,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
 
   if (segments.length <= 1) return null;
 
-  const crumbs = segments
-    .map((seg, i) => {
-      const path = '/' + segments.slice(0, i + 1).join('/');
-      const isLast = i === segments.length - 1;
-      // Detecção de identificadores para breadcrumbs legíveis.
-      // Além de UUID/numérico, tratamos como "Detalhes" qualquer segmento
-      // desconhecido que seja filho de uma rota conhecida (ex.: /colaboradores/col-1),
-      // pois nesses casos o segmento é sempre um ID opaco e nunca um rótulo.
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(seg);
-      const isNumericId = /^\d+$/.test(seg);
-      const parentIsKnownRoute = i > 0 && !!routeLabels[segments[i - 1]];
-      const isOpaqueChildId = parentIsKnownRoute && !routeLabels[seg];
-
-      let label: string;
-      if (isUuid || isNumericId || isOpaqueChildId) {
-        label = 'Detalhes';
-      } else {
-        label = routeLabels[seg] || seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ');
-      }
-
-      return { path, label, isLast };
-    })
-    .filter((c) => c.label);
+  const crumbs = montarTrilha(segments);
 
   return (
     <motion.nav
@@ -110,19 +149,32 @@ export function Breadcrumbs({ className }: { className?: string }) {
       className={cn('flex items-center gap-1 text-caption font-body', className)}
       aria-label="Breadcrumb"
     >
-      <Link to="/dashboard" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Home">
+      <Link
+        to="/dashboard"
+        className="text-muted-foreground hover:text-foreground transition-colors"
+        aria-label="Início"
+      >
         <Home className="h-3.5 w-3.5" />
       </Link>
 
       {crumbs.map((crumb, i) => (
-        <span key={i} className="flex items-center gap-1">
-          <ChevronRight className="h-3 w-3 text-muted-foreground" />
-          {crumb.isLast ? (
-            <span className="text-foreground font-medium">{crumb.label}</span>
-          ) : (
-            <Link to={crumb.path} className="text-muted-foreground hover:text-foreground transition-colors">
+        <span key={crumb.path} className="flex min-w-0 items-center gap-1">
+          <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground" />
+          {crumb.link ? (
+            <Link
+              to={crumb.path}
+              title={crumb.label}
+              className="max-w-48 truncate text-muted-foreground hover:text-foreground transition-colors"
+            >
               {crumb.label}
             </Link>
+          ) : (
+            <span
+              title={crumb.label}
+              className={cn('max-w-48 truncate', crumb.isLast && 'text-foreground font-medium')}
+            >
+              {crumb.label}
+            </span>
           )}
         </span>
       ))}
