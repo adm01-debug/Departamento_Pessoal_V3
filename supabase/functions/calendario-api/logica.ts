@@ -26,7 +26,7 @@ const instanteIso = z.string().max(40)
   .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|[+-]\d{2}:\d{2})$/, 'instante ISO 8601 com fuso (Z ou ±HH:MM)')
   .refine((s) => !Number.isNaN(Date.parse(s)), 'instante inválido');
 
-/** Onde o prazo corre. Sem isto, contam os feriados de todas as unidades, como antes. */
+/** Onde o prazo corre. Sem isto, vale a cidade padrão dos prazos da empresa. */
 const lugar = {
   uf: z.string().regex(/^[A-Z]{2}$/, 'sigla do estado').optional(),
   cidade: z.string().trim().min(2).max(100).optional(),

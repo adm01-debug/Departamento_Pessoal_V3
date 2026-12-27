@@ -1738,6 +1738,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'nome_fantasia',
     'numero',
     'ordem_exibicao',
+    'prazo_cidade',
+    'prazo_uf',
     'rat',
     'razao_social',
     'regime_tributario',

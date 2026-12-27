@@ -1,6 +1,7 @@
 -- Calendario por unidade: o feriado de Sao Paulo nao para Rio Verde, e o de Rio Verde nao para Sao Paulo.
 --   1. regra unica de onde o feriado vale, e o lugar de cada pessoa pelo departamento;
---   2. dia util, prazo e inicio de ferias aceitam o lugar; sem lugar, contam todos os feriados, como antes;
+--   2. dia util, prazo e inicio de ferias aceitam o lugar; sem lugar, vale a cidade padrao dos prazos da empresa,
+--      que comeca em Sao Paulo e devolve exatamente a lista de hoje;
 --   3. datas que a lei define: 20/11 nacional, Corpus Christi municipal de Sao Paulo, os dois municipais de Rio Verde.
 -- Nada e apagado. Carnaval e Corpus Christi em Rio Verde sao escolha da empresa e nao mudam aqui.
 SET lock_timeout = '10s';
@@ -8,11 +9,31 @@ SET lock_timeout = '10s';
 CREATE OR REPLACE FUNCTION public.feriado_vale_em(_uf text, _cidade text, _local_uf text, _local_cidade text)
 RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $fn$
   SELECT COALESCE(NULLIF(upper(btrim(_uf)), '') = NULLIF(upper(btrim(_local_uf)), ''), true)
-     AND COALESCE(NULLIF(lower(btrim(_cidade)), '') = NULLIF(lower(btrim(_local_cidade)), ''), true)
+     -- 'Sao Paulo' e 'São Paulo' sao a mesma cidade
+     AND COALESCE(NULLIF(translate(lower(btrim(_cidade)), 'áàâãäéèêëíìîïóòôõöúùûüç', 'aaaaaeeeeiiiiooooouuuuc'), '') = NULLIF(translate(lower(btrim(_local_cidade)), 'áàâãäéèêëíìîïóòôõöúùûüç', 'aaaaaeeeeiiiiooooouuuuc'), ''), true)
 $fn$;
 COMMENT ON FUNCTION public.feriado_vale_em(text, text, text, text) IS 'Feriado sem uf/cidade vale em todo lugar. Lugar desconhecido: vale todo feriado.';
 REVOKE ALL ON FUNCTION public.feriado_vale_em(text, text, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.feriado_vale_em(text, text, text, text) TO authenticated, service_role;
+
+-- Quem pede prazo sem dizer a cidade nao pode ganhar os feriados novos das outras unidades.
+ALTER TABLE public.empresas
+  ADD COLUMN IF NOT EXISTS prazo_uf text,
+  ADD COLUMN IF NOT EXISTS prazo_cidade text,
+  DROP CONSTRAINT IF EXISTS empresas_prazo_uf_chk,
+  ADD CONSTRAINT empresas_prazo_uf_chk CHECK (prazo_uf ~ '^[A-Z]{2}$');
+COMMENT ON COLUMN public.empresas.prazo_cidade IS 'Cidade dos prazos de quem nao informa lugar. Vazio: contam os feriados de todas as unidades.';
+UPDATE public.empresas e SET prazo_uf = 'SP', prazo_cidade = 'São Paulo'
+ WHERE e.prazo_uf IS NULL AND EXISTS (SELECT 1 FROM public.feriados f WHERE f.empresa_id = e.id AND f.cidade = 'São Paulo');
+
+CREATE OR REPLACE FUNCTION public.calendario_lugar(p_empresa_id uuid, p_uf text, p_cidade text)
+RETURNS TABLE (uf text, cidade text) LANGUAGE sql STABLE SET search_path = pg_catalog, public, pg_temp AS $fn$
+  SELECT CASE WHEN p_uf IS NULL AND p_cidade IS NULL THEN e.prazo_uf ELSE p_uf END,
+         CASE WHEN p_uf IS NULL AND p_cidade IS NULL THEN e.prazo_cidade ELSE p_cidade END
+    FROM (VALUES (1)) x(n) LEFT JOIN public.empresas e ON e.id = p_empresa_id
+$fn$;
+REVOKE ALL ON FUNCTION public.calendario_lugar(uuid, text, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.calendario_lugar(uuid, text, text) TO authenticated, service_role;
 
 -- O departamento diz onde a pessoa trabalha; sem isso, a cidade da empresa. Roda com a permissao de quem chama.
 CREATE OR REPLACE FUNCTION public.local_do_colaborador(_colaborador_id uuid)
@@ -42,12 +63,12 @@ CREATE OR REPLACE FUNCTION public.calendario_eh_dia_util(p_empresa_id uuid, p_da
        FROM public.feriados AS f
        WHERE f.data = p_data
          AND (f.empresa_id IS NULL OR f.empresa_id = p_empresa_id)
-         AND public.feriado_vale_em(f.uf, f.cidade, p_uf, p_cidade)
+         AND (SELECT public.feriado_vale_em(f.uf, f.cidade, l.uf, l.cidade) FROM public.calendario_lugar(p_empresa_id, p_uf, p_cidade) l)
      );
 $$;
 REVOKE ALL ON FUNCTION public.calendario_eh_dia_util(uuid, date, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.calendario_eh_dia_util(uuid, date, text, text) TO authenticated, service_role;
-COMMENT ON FUNCTION public.calendario_eh_dia_util(uuid, date, text, text) IS 'RB-005/DEC-02: seg–sex, fora dos feriados nacionais de data fixa (eh_dia_util_br) e dos feriados cadastrados da empresa ou globais. Com p_uf/p_cidade, so os feriados daquele lugar.';
+COMMENT ON FUNCTION public.calendario_eh_dia_util(uuid, date, text, text) IS 'RB-005/DEC-02: seg–sex, fora dos feriados nacionais de data fixa (eh_dia_util_br) e dos feriados cadastrados da empresa ou globais. Com p_uf/p_cidade, so os feriados daquele lugar; sem eles, os da cidade padrao dos prazos da empresa.';
 
 -- audit-migration-style: allow-silent-drop a mesma funcao volta logo abaixo com o lugar; duas versoes deixariam a chamada ambigua
 DROP FUNCTION IF EXISTS public.calendario_feriados(uuid, date, date);
@@ -73,14 +94,14 @@ CREATE OR REPLACE FUNCTION public.calendario_feriados(p_empresa_id uuid, p_de da
   LEFT JOIN public.feriados AS f
     ON f.data = dias.dia
    AND (f.empresa_id IS NULL OR f.empresa_id = p_empresa_id)
-   AND public.feriado_vale_em(f.uf, f.cidade, p_uf, p_cidade)
+   AND (SELECT public.feriado_vale_em(f.uf, f.cidade, l.uf, l.cidade) FROM public.calendario_lugar(p_empresa_id, p_uf, p_cidade) l)
   WHERE f.id IS NOT NULL
      OR public.eh_feriado_fixo_br(dias.dia)
   ORDER BY dias.dia, (f.empresa_id IS NULL), f.created_at;
 $$;
 REVOKE ALL ON FUNCTION public.calendario_feriados(uuid, date, date, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.calendario_feriados(uuid, date, date, text, text) TO authenticated, service_role;
-COMMENT ON FUNCTION public.calendario_feriados(uuid, date, date, text, text) IS 'RB-005/DEC-02: dias sem expediente entre p_de e p_ate (máx. 1100 dias): feriados cadastrados da empresa e globais + nacionais de data fixa. Dia útil = seg–sex fora desta lista. Com p_uf/p_cidade, so os feriados daquele lugar.';
+COMMENT ON FUNCTION public.calendario_feriados(uuid, date, date, text, text) IS 'RB-005/DEC-02: dias sem expediente entre p_de e p_ate (máx. 1100 dias): feriados cadastrados da empresa e globais + nacionais de data fixa. Dia útil = seg–sex fora desta lista. Com p_uf/p_cidade, so os feriados daquele lugar; sem eles, os da cidade padrao dos prazos da empresa.';
 
 -- audit-migration-style: allow-silent-drop a mesma funcao volta logo abaixo com o lugar; duas versoes deixariam a chamada ambigua
 DROP FUNCTION IF EXISTS public.calendario_horas_uteis_entre(uuid, timestamptz, timestamptz, time, time, text);
@@ -134,7 +155,7 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.calendario_horas_uteis_entre(uuid, timestamptz, timestamptz, time, time, text, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.calendario_horas_uteis_entre(uuid, timestamptz, timestamptz, time, time, text, text, text) TO authenticated, service_role;
-COMMENT ON FUNCTION public.calendario_horas_uteis_entre(uuid, timestamptz, timestamptz, time, time, text, text, text) IS 'RB-005/DEC-02: horas úteis entre p_inicio e p_fim (negativo se p_fim < p_inicio), mesmo expediente e feriados de calendario_somar_horas_uteis. Com p_uf/p_cidade, so os feriados daquele lugar.';
+COMMENT ON FUNCTION public.calendario_horas_uteis_entre(uuid, timestamptz, timestamptz, time, time, text, text, text) IS 'RB-005/DEC-02: horas úteis entre p_inicio e p_fim (negativo se p_fim < p_inicio), mesmo expediente e feriados de calendario_somar_horas_uteis. Com p_uf/p_cidade, so os feriados daquele lugar; sem eles, os da cidade padrao dos prazos da empresa.';
 
 -- audit-migration-style: allow-silent-drop a mesma funcao volta logo abaixo com o lugar; duas versoes deixariam a chamada ambigua
 DROP FUNCTION IF EXISTS public.calendario_somar_horas_uteis(uuid, timestamptz, numeric, time, time, text);
@@ -197,7 +218,7 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.calendario_somar_horas_uteis(uuid, timestamptz, numeric, time, time, text, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.calendario_somar_horas_uteis(uuid, timestamptz, numeric, time, time, text, text, text) TO authenticated, service_role;
-COMMENT ON FUNCTION public.calendario_somar_horas_uteis(uuid, timestamptz, numeric, time, time, text, text, text) IS 'RB-005/DEC-02: prazo = p_inicio + p_horas úteis (expediente padrão 08:00–18:00 seg–sex, America/Sao_Paulo; feriados de calendario_eh_dia_util). Prazo que termina no fim do expediente fica no fim do expediente. Com p_uf/p_cidade, so os feriados daquele lugar.';
+COMMENT ON FUNCTION public.calendario_somar_horas_uteis(uuid, timestamptz, numeric, time, time, text, text, text) IS 'RB-005/DEC-02: prazo = p_inicio + p_horas úteis (expediente padrão 08:00–18:00 seg–sex, America/Sao_Paulo; feriados de calendario_eh_dia_util). Prazo que termina no fim do expediente fica no fim do expediente. Com p_uf/p_cidade, so os feriados daquele lugar; sem eles, os da cidade padrao dos prazos da empresa.';
 
 -- audit-migration-style: allow-silent-drop a mesma funcao volta logo abaixo com o lugar; duas versoes deixariam a chamada ambigua
 DROP FUNCTION IF EXISTS public.eh_dia_valido_inicio_ferias(uuid, date);
@@ -232,7 +253,7 @@ BEGIN
     FROM public.feriados f
     WHERE data = v_dia
       AND (empresa_id IS NULL OR empresa_id = p_empresa_id)
-      AND public.feriado_vale_em(f.uf, f.cidade, p_uf, p_cidade)
+      AND (SELECT public.feriado_vale_em(f.uf, f.cidade, l.uf, l.cidade) FROM public.calendario_lugar(p_empresa_id, p_uf, p_cidade) l)
     LIMIT 1;
 
     IF FOUND THEN
@@ -284,6 +305,7 @@ DO $acesso$
 BEGIN
   IF to_regrole('dp_mcp_role') IS NOT NULL THEN
     GRANT EXECUTE ON FUNCTION public.feriado_vale_em(text, text, text, text) TO dp_mcp_role;
+    GRANT EXECUTE ON FUNCTION public.calendario_lugar(uuid, text, text) TO dp_mcp_role;
     GRANT EXECUTE ON FUNCTION public.calendario_eh_dia_util(uuid, date, text, text) TO dp_mcp_role;
     GRANT EXECUTE ON FUNCTION public.calendario_feriados(uuid, date, date, text, text) TO dp_mcp_role;
     GRANT EXECUTE ON FUNCTION public.calendario_horas_uteis_entre(uuid, timestamptz, timestamptz, time, time, text, text, text) TO dp_mcp_role;
@@ -319,9 +341,10 @@ SELECT c.id AS colaborador_id,
          CASE WHEN c.pis_pasep IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'pis_pasep' END,
          CASE WHEN c.data_nascimento IS NULL THEN 'data_nascimento' END,
          CASE WHEN c.status = 'desligado' AND c.data_desligamento IS NULL THEN 'data_desligamento' END,
-         -- sem cidade, contam os feriados de todas as unidades: paga a mais
+         -- sem cidade, contam os feriados de todas as unidades e paga a mais; cidade escrita errado perde o feriado municipal
          CASE WHEN COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante')
-                   AND NOT EXISTS (SELECT 1 FROM public.local_do_colaborador(c.id) l WHERE l.cidade IS NOT NULL) THEN 'cidade_do_departamento' END,
+                   AND NOT EXISTS (SELECT 1 FROM public.local_do_colaborador(c.id) l JOIN public.feriados f ON f.tipo = 'municipal' AND (f.empresa_id = c.empresa_id OR f.empresa_id IS NULL)
+                                      WHERE l.cidade IS NOT NULL AND public.feriado_vale_em(f.uf, f.cidade, l.uf, l.cidade)) THEN 'cidade_do_departamento' END,
          CASE WHEN c.empregador_id IS NULL AND COALESCE(c.tipo_contrato::text, '') NOT IN ('pj', 'representante') THEN 'empregador_id' END,
          -- o cadastro diz um vinculo e o cargo pede outro
          CASE WHEN c.tipo_contrato IS NOT NULL AND (SELECT k.tipo_contrato_padrao FROM public.cargos k WHERE k.id = c.cargo_id) <> c.tipo_contrato
@@ -354,7 +377,7 @@ BEGIN
            concat_ws(' ', CASE WHEN r.sem_cnpj > 0 THEN r.sem_cnpj || ' pessoa(s) sem o CNPJ de registro definido.' END,
                           CASE WHEN r.vinculo > 0 THEN r.vinculo || ' pessoa(s) com vínculo diferente do previsto para o cargo.' END,
                           CASE WHEN r.sem_jornada > 0 THEN r.sem_jornada || ' pessoa(s) com horário a confirmar: o ponto não gera hora extra nem falta.' END,
-                          CASE WHEN r.sem_cidade > 0 THEN r.sem_cidade || ' pessoa(s) sem cidade no departamento: recebem os feriados de todas as unidades.' END),
+                          CASE WHEN r.sem_cidade > 0 THEN r.sem_cidade || ' pessoa(s) sem cidade no departamento, ou com cidade sem feriado cadastrado.' END),
            'cadastro_pendente', r.empresa_id
       FROM public.user_roles ur
       JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = r.empresa_id

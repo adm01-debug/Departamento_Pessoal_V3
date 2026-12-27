@@ -20,7 +20,7 @@ const O_QUE_FALTA: Record<string, string> = {
   data_nascimento: 'data de nascimento',
   data_desligamento: 'data de desligamento',
   empregador_id: 'CNPJ de registro',
-  cidade_do_departamento: 'cidade no departamento (recebe os feriados de todas as unidades)',
+  cidade_do_departamento: 'cidade do departamento (em branco ou sem feriado cadastrado)',
   tipo_contrato_do_cargo: 'vínculo diferente do previsto para o cargo',
 };
 

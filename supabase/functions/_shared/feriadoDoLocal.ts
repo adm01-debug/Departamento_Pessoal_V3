@@ -12,9 +12,13 @@ export interface FeriadoCadastrado extends Local {
   data: string;
 }
 
+/** 'Sao Paulo' e 'São Paulo' são a mesma cidade. */
+const semAcento = (s: string | null | undefined): string =>
+  (s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 const igual = (a: string | null | undefined, b: string | null | undefined): boolean => {
-  const x = (a ?? '').trim().toLowerCase();
-  const y = (b ?? '').trim().toLowerCase();
+  const x = semAcento(a);
+  const y = semAcento(b);
   return !x || !y || x === y;
 };
 

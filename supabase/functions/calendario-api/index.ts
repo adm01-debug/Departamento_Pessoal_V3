@@ -18,7 +18,7 @@
  *   { "acao": "somar_horas_uteis", "empresa_id", "inicio": "<ISO com fuso>", "horas": 8 }
  *   { "acao": "horas_uteis_entre", "empresa_id", "inicio": "<ISO com fuso>", "fim": "<ISO com fuso>" }
  * Todas aceitam "uf" e "cidade" (mesma grafia do cadastro de feriados): aí só contam os feriados
- * daquele lugar. Sem eles, contam os de todas as unidades.
+ * daquele lugar. Sem eles, contam os da cidade padrão dos prazos da empresa (hoje, São Paulo).
  * Toda resposta traz o expediente usado, para quem calcula localmente contar
  * igual ao DP. A lista de feriados traz `versao` (muda quando a lista muda).
  */
