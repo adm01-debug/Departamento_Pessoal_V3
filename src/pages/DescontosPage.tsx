@@ -250,7 +250,7 @@ export default function DescontosPage() {
                     onUpdate={(v) => atualizarEmprestimo.mutate(v)}
                     updating={atualizarEmprestimo.isPending}
                     onEditar={setEmprestimoEmEdicao}
-                    onCriar={() => setAbrirNovo('emprestimo')}
+                    onCriar={() => abrirNovo('emprestimo')}
                   />
                 )}
               </CardContent>
@@ -276,7 +276,7 @@ export default function DescontosPage() {
                     fmt={fmt}
                     onUpdateStatus={(v) => atualizarStatusAdiantamento.mutate(v)}
                     cn={cn}
-                    onCriar={() => setAbrirNovo('adiantamento')}
+                    onCriar={() => abrirNovo('adiantamento')}
                   />
                 )}
               </CardContent>
