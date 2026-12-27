@@ -249,7 +249,7 @@ describe('DetalhesAdmissaoDialog', () => {
   it('lê o papel do usuário do useAuth em vez de presumir administrador', () => {
     useAuthMock.mockClear();
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(useAuthMock).toHaveBeenCalled();
+    expect(useAuthMock.mock.calls.length).toBeGreaterThan(0);
   });
 
   it('não mostra ação de aprovar documento para quem não é administrador', () => {
