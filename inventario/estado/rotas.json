@@ -16809,7 +16809,7 @@
         "/ponto/kiosk"
       ],
       "menu": [],
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16860,7 +16860,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 243,
+      "arquivos_lidos": 244,
       "hooks": [
         {
           "nome": "useAuth",
