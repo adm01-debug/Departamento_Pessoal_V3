@@ -6842,6 +6842,10 @@ export type Database = {
           created_at: string
           departamento_pai_id: string | null
           empresa_id: string | null
+          expediente_dias: number[] | null
+          expediente_entrada: string | null
+          expediente_intervalo_minutos: number | null
+          expediente_saida: string | null
           gestor_id: string | null
           id: string
           nome: string
@@ -6857,6 +6861,10 @@ export type Database = {
           created_at?: string
           departamento_pai_id?: string | null
           empresa_id?: string | null
+          expediente_dias?: number[] | null
+          expediente_entrada?: string | null
+          expediente_intervalo_minutos?: number | null
+          expediente_saida?: string | null
           gestor_id?: string | null
           id?: string
           nome: string
@@ -6872,6 +6880,10 @@ export type Database = {
           created_at?: string
           departamento_pai_id?: string | null
           empresa_id?: string | null
+          expediente_dias?: number[] | null
+          expediente_entrada?: string | null
+          expediente_intervalo_minutos?: number | null
+          expediente_saida?: string | null
           gestor_id?: string | null
           id?: string
           nome?: string
