@@ -53,6 +53,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { GestaoRegistrosPonto } from '@/components/ponto/GestaoRegistrosPonto';
 import { PontoStreakCard } from '@/components/ponto/PontoStreakCard';
+import { MeusAjustesCard } from '@/components/ponto/MeusAjustesCard';
 import { PontoCharts } from '@/components/ponto/PontoCharts';
 import { PontoClockRegister } from '@/components/ponto/PontoClockRegister';
 import { PontoTodayCard } from '@/components/ponto/PontoTodayCard';
@@ -646,6 +647,7 @@ export default function PontoPage() {
                   )}
                 </div>
               </div>
+              <MeusAjustesCard colaboradorId={colaboradorId} empresaId={empresaAtual?.id} usaRelogio={usaRelogio} />
               {/* Linha 2 — Situação da Equipe · Pendências de Ponto · Fechamento
                 da competência. Mesmo recorte de dados do mês corrente. */}
               <div className="grid gap-6 lg:grid-cols-3">

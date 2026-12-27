@@ -3,7 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { notificarAjustePonto } from '@/services/notificacoesService';
-import { sha256Hex } from '@/utils/hashSeguro';
 import { validateTablePayload } from '@/schemas/validate';
 
 export interface SolicitacaoAjuste {
@@ -32,7 +31,12 @@ export interface SolicitacaoAjuste {
 export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
   const queryClient = useQueryClient();
 
-  const { data: solicitacoes = [], isLoading } = useQuery({
+  const {
+    data: solicitacoes = [],
+    isLoading,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['solicitacoes-ajuste-ponto', empresaId, colaboradorId],
     // Sem empresa selecionada a query NAO sai. Com `enabled: true` e o
     // `empresaId!` abaixo, a requisicao ia com `empresa_id=eq.undefined` e o
@@ -61,16 +65,11 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
     mutationFn: async (
       payload: Omit<SolicitacaoAjuste, 'id' | 'status' | 'created_at'> & { status?: SolicitacaoAjuste['status'] }
     ) => {
-      // Calcular conformidade básica
+      // Só o que foi medido. Local e conformidade ninguém conferiu no pedido: marcar como válidos enganaria
+      // quem aprova.
       const relatorio_conformidade = {
         timestamp_validacao: new Date().toISOString(),
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        geofencing: true,
-        divergencia_minutos: 0,
-        sha256_integridade: await sha256Hex(
-          `${payload.colaborador_id}|${payload.data_ponto}|${payload.hora_sugerida}|CONFORM_PORTARIA_671`
-        ),
-        portaria_671_conformidade: true,
       };
 
       const { data, error } = await supabase
@@ -96,9 +95,36 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-ajuste-ponto'] });
+      queryClient.invalidateQueries({ queryKey: ['ponto-ajustes-pendentes'] });
       toast.success('Solicitação de ajuste enviada com sucesso.');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao criar solicitação.')),
+  });
+
+  /** A própria pessoa desiste do pedido. O banco só aceita enquanto ele está pendente. */
+  const cancelarSolicitacao = useMutation({
+    mutationFn: async (id: string) => {
+      const { data, error } = await supabase
+        .from('solicitacoes_ajuste_ponto')
+        .update(
+          validateTablePayload(
+            'solicitacoes_ajuste_ponto',
+            { status: 'cancelada', updated_at: new Date().toISOString() },
+            'usePontoMelhorado:cancelar'
+          )
+        )
+        .eq('id', id)
+        .eq('status', 'pendente')
+        .select('id');
+      if (error) throw error;
+      if (!data?.length) throw new Error('Este pedido já foi decidido.');
+    },
+    onSuccess: () => toast.success('Pedido cancelado.'),
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao cancelar o pedido.')),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['solicitacoes-ajuste-ponto'] });
+      queryClient.invalidateQueries({ queryKey: ['ponto-ajustes-pendentes'] });
+    },
   });
 
   const responderSolicitacao = useMutation({
@@ -159,7 +185,10 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
   return {
     solicitacoes,
     isLoading,
+    error,
+    refetch,
     criarSolicitacao,
+    cancelarSolicitacao,
     responderSolicitacao,
   };
 }
