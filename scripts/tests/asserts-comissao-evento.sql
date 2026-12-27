@@ -43,6 +43,18 @@ SELECT pg_temp.espera((SELECT count(*) FROM outbox WHERE tipo='comissao.percentu
 SELECT pg_temp.espera((SELECT count(*)=count(DISTINCT chave_unica) AND count(DISTINCT chave_unica)=count(DISTINCT dados->>'definido_em') FROM outbox WHERE tipo='comissao.percentual.definido'), 'chave e definido_em sem repeticao');
 SELECT pg_temp.espera((SELECT bool_and(ids ? 'dp_colaborador_id' AND dados ?& ARRAY['percentual','vigencia_inicio','origem','definido_em'] AND jsonb_typeof(dados->'percentual')='number'
   AND (SELECT count(*) FROM jsonb_object_keys(dados))=4 AND dados->>'origem' IN ('pessoa','cargo','padrao_empresa','padrao_sistema')) FROM outbox WHERE tipo='comissao.percentual.definido'), 'formato do contrato v1');
+-- acerto de quem saiu, e passado preservado de quem trocou de cargo
+SAVEPOINT p0;
+SET LOCAL session_replication_role=replica; DELETE FROM outbox; DELETE FROM comissao_regras; DELETE FROM comissao_percentual_historico; SET LOCAL session_replication_role=origin;
+SELECT comissao_publicar_todos(:e,'2020-01-01'); SELECT pg_temp.fecha();
+UPDATE colaboradores SET status='desligado', data_desligamento=current_date-5 WHERE id=:c; SELECT pg_temp.fecha();
+SELECT salvar_comissao_regra(:e,'cargo','00000000-0000-4000-8000-0000000000ca',6,current_date-20,'x'); SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.champions(:c,current_date-10)=6, 'desligado recebe a mudanca que vale antes da saida');
+UPDATE colaboradores SET status='ativo', data_desligamento=NULL, cargo='Vendedor' WHERE id=:c; SELECT pg_temp.fecha();
+UPDATE colaboradores SET cargo='Estoquista' WHERE id=:c; SELECT pg_temp.fecha();
+UPDATE colaboradores SET data_admissao=data_admissao+1 WHERE id=:c; UPDATE colaboradores SET status='pendente' WHERE id=:c; UPDATE colaboradores SET status='ativo' WHERE id=:c; SELECT pg_temp.fecha();
+SELECT pg_temp.espera(pg_temp.champions(:c,current_date-10)=6, 'corrigir admissao ou passar por pendente nao muda venda passada');
+ROLLBACK TO p0;
 -- casos da segunda leitura: passado, pendente, admissao, cargo renomeado, script
 CREATE FUNCTION pg_temp.bate_desde(_c uuid, _d date) RETURNS boolean LANGUAGE sql AS $$
   SELECT bool_and(pg_temp.champions(_c, d::date) IS NOT DISTINCT FROM (SELECT percentual FROM comissao_resolver('00000000-0000-4000-8000-0000000000a1', _c, d::date)))
