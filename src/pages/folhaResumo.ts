@@ -1,6 +1,8 @@
 import { aliquotasPatronais, type EncargosEmpresa } from '@/lib/encargosPatronais';
 import { parseAlertaCalculo, type AlertaCalculoFolha } from '@/components/folha/alertaCalculoFolha';
 import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
+import { divisoresUsados } from '@/utils/folha/divisorHora';
+import type { DivisorPorData } from '@/calculators/tabelas';
 
 export interface FolhaItemResumo {
   folha_id: string;
@@ -34,6 +36,8 @@ export interface FolhaResumo {
   alertaCalculo: AlertaCalculoFolha | null;
   /** Tabelas que faltavam no cálculo: enquanto houver alguma, a folha não fecha. */
   tabelasProvisorias: string[];
+  /** Divisor da hora gravado no cálculo, com o início de cada um. Vazio: folha antiga, sem o registro. */
+  divisorHora: DivisorPorData[];
 }
 
 const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
@@ -79,6 +83,7 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
     },
     alertaCalculo: parseAlertaCalculo(folha?.alerta_calculo),
     tabelasProvisorias: [...new Set(items.flatMap((i) => tabelasProvisoriasDe(i.detalhes)))],
+    divisorHora: divisoresUsados(items.map((i) => i.detalhes)),
   };
 }
 

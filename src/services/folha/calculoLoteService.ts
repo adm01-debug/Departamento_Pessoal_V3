@@ -1,7 +1,7 @@
 import { supabase, type QueryBuilderType } from '@/integrations/supabase/client';
 import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
-import { conferirTabelas, divisorDaHora, pesoDaHora, tabelaSalarioFamilia } from '@/calculators/tabelas';
+import { conferirTabelas, divisorDaHora, divisoresDoMes, pesoDaHora, tabelaSalarioFamilia } from '@/calculators/tabelas';
 import { calcularInsalubridade, calcularPericulosidade } from '@/calculators/beneficios';
 import type { GrauInsalubridade } from '@/calculators/beneficios';
 // Etapa 116: mesma pol?tica de arredondamento do motor da folha.
@@ -618,7 +618,10 @@ export const calculoLoteService = {
             inss_mes: res.inss,
             irrf_mes: res.irrf,
             fgts_mes: res.fgts,
-            detalhes: comMarcaProvisoria(res, tabelasProvisorias) as unknown as Json,
+            detalhes: {
+              ...comMarcaProvisoria(res, tabelasProvisorias),
+              divisor_hora: divisoresDoMes(competencia, colab.jornada_horas_mensais, divisores),
+            } as unknown as Json,
           };
 
           const { error: itemUpsertError } = await supabase

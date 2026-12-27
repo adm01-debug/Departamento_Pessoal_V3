@@ -15,7 +15,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
-import { conferirTabelas, divisorDaHora, lerDivisores } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorSemDia, lerDivisores } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
 
@@ -88,10 +88,11 @@ Deno.serve(async (req) => {
 
     // Tenant scope
     let empresaIdFinal = empresa_id;
+    let jornadaDoCadastro: number | string | null = null;
     if (colaborador_id) {
       const { data: colab } = await admin
         .from('colaboradores')
-        .select('empresa_id, status')
+        .select('empresa_id, status, jornada_horas_mensais')
         .eq('id', colaborador_id)
         .maybeSingle();
       if (!colab) return createErrorResponse('Colaborador não encontrado', 404, 'NOT_FOUND');
@@ -107,6 +108,7 @@ Deno.serve(async (req) => {
         );
       }
       empresaIdFinal = colab.empresa_id;
+      jornadaDoCadastro = colab.jornada_horas_mensais;
     }
     if (empresaIdFinal) {
     // Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)
@@ -171,7 +173,7 @@ Deno.serve(async (req) => {
             .eq('tipo', 'divisor_hora')
             .eq('ativo', true);
           if (divisoresErr) throw divisoresErr;
-          const valorHora = salario_base / divisorDaHora(inssRef, null, lerDivisores(divisores));
+          const valorHora = salario_base / divisorSemDia(inssRef, jornadaDoCadastro, lerDivisores(divisores));
           const meses = Math.max(1, Math.ceil(rows.length / 30));
           const soma = rows.reduce(
             (acc, r) =>

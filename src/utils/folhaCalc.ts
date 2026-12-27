@@ -7,7 +7,7 @@ import {
   tabelaIRRF,
 } from '@/calculators/impostos';
 import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
-import { divisorDaHora, type Referencia } from '@/calculators/tabelas';
+import { divisorSemDia, type Referencia } from '@/calculators/tabelas';
 import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
 
 // Configure Decimal for financial precision
@@ -135,7 +135,7 @@ export const folhaCalc = {
       competencia,
       eventos = [],
     } = params;
-    const jornada = params.jornada ?? divisorDaHora(competencia);
+    const jornada = params.jornada ?? divisorSemDia(competencia);
 
     const detalheEventos: EventoCalculoFolha[] = [];
 

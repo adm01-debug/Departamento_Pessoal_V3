@@ -10,6 +10,8 @@ import {
   consultar,
   definirPoliticaParaTeste,
   divisorDaHora,
+  divisoresDoMes,
+  divisorSemDia,
   INSS,
   IRRF,
   lerDivisores,
@@ -126,17 +128,36 @@ describe('chave: competência sem tabela publicada', () => {
 });
 
 describe('divisor da hora, por data', () => {
-  // Como sairia do banco se o contador disser que vale o Decreto 13.173/2026.
+  // Como sai do banco (parametros_fiscais), em qualquer ordem.
   const decreto = lerDivisores([
     { vigencia_inicio: '2024-01-01', valor_fixo: 220 },
     { vigencia_inicio: '2027-12-16', valor_fixo: '200.00' },
     { vigencia_inicio: '2026-12-16', valor_fixo: 210 },
   ]);
 
-  it('sem parâmetro, 220 em qualquer data; jornada menor do cadastro continua valendo', () => {
-    for (const ref of ['2026-12-15', '2026-12-16', '2027-01', '2027-12-16']) expect(divisorDaHora(ref)).toBe(220);
+  it('sem linha no banco vale o Decreto 13.173/2026: 220, 210 em 16/12/2026 e 200 em 16/12/2027', () => {
+    for (const vazio of [null, []]) {
+      const lei = lerDivisores(vazio);
+      expect(['2025-06', '2026-12-15', '2026-12-16', '2027-01', '2027-12-15', '2027-12-16'].map((d) => divisorDaHora(d, null, lei))).toEqual(
+        [220, 220, 210, 210, 210, 200]
+      );
+    }
     expect(divisorDaHora('2027-01', 180)).toBe(180);
-    for (const vazio of [null, undefined, 0, '', 'x']) expect(divisorDaHora('2027-01', vazio)).toBe(220);
+    for (const vazio of [null, undefined, 0, '', 'x']) expect(divisorDaHora('2027-01', vazio)).toBe(210);
+  });
+
+  it('diz os divisores do mês com o início de cada um', () => {
+    const lista = (c: string, jornada?: number) => divisoresDoMes(c, jornada, decreto).map((d) => `${d.de} ${d.horas}`);
+    expect(lista('2026-11')).toEqual(['2024-01-01 220']);
+    expect(lista('2026-12')).toEqual(['2024-01-01 220', '2026-12-16 210']);
+    expect(lista('2027-01')).toEqual(['2026-12-16 210']);
+    expect(lista('2026-12', 180)).toEqual([' 180']);
+    expect(lista('2026-12', 215)).toEqual([' 215', '2026-12-16 210']);
+  });
+
+  it('horas sem o dia: vale o divisor mais favorável do mês', () => {
+    expect(['2026-11', '2026-12', '2027-01'].map((c) => divisorSemDia(c, null, decreto))).toEqual([220, 210, 210]);
+    expect(divisorSemDia('2027-01', 180, decreto)).toBe(180);
   });
 
   it('com parâmetro, muda na data, em qualquer ordem de linhas', () => {
@@ -181,10 +202,18 @@ describe('ninguém copia a tabela', () => {
     });
   }
 
+  const ARQUIVOS = [...arquivos(join(RAIZ, 'src')), ...arquivos(join(RAIZ, 'supabase', 'functions'))].map((c) =>
+    relative(RAIZ, c)
+  );
+
   it('tela e Edge Functions não repetem os números', () => {
-    const copias = [...arquivos(join(RAIZ, 'src')), ...arquivos(join(RAIZ, 'supabase', 'functions'))]
-      .map((c) => relative(RAIZ, c))
-      .filter((c) => c !== FONTE && LITERAIS.test(readFileSync(join(RAIZ, c), 'utf8')));
+    const copias = ARQUIVOS.filter((c) => c !== FONTE && LITERAIS.test(readFileSync(join(RAIZ, c), 'utf8')));
     expect(copias, `Tabela legal copiada; importe de ${FONTE}`).toEqual([]);
+  });
+
+  it('nenhum cálculo de hora traz o divisor escrito no código', () => {
+    const FIXO = /(salari\w*|jornada\w*|divisor\w*|horas\w*)\)?\s*(\/|=|\?\?|\|\||:)\s*(220|210|200)\b/i;
+    const achados = ARQUIVOS.filter((c) => c !== FONTE && FIXO.test(readFileSync(join(RAIZ, c), 'utf8')));
+    expect(achados, `Divisor da hora fixo; use divisorDaHora de ${FONTE}`).toEqual([]);
   });
 });

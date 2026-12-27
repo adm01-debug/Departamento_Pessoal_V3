@@ -182,7 +182,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
-  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias",
+  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora",
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
@@ -220,6 +220,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // dentro; a empresa nao e apagada (prazo legal de guarda do dado
   // trabalhista). Chamada so pela tela /empresas, por admin.
   "qa154_encerrar_empresa",
+  "qa154_reativar_empresa",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
   // Consome a pendencia de desconto disciplinar no holerite da competencia

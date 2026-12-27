@@ -21655,6 +21655,8 @@ export type Database = {
         Row: {
           arquivado_em: string
           arquivado_por: string | null
+          devolvido_em: string | null
+          devolvido_por: string | null
           empresa_id: string
           id: string
           is_default: boolean | null
@@ -21666,6 +21668,8 @@ export type Database = {
         Insert: {
           arquivado_em?: string
           arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
           empresa_id: string
           id?: string
           is_default?: boolean | null
@@ -21677,6 +21681,8 @@ export type Database = {
         Update: {
           arquivado_em?: string
           arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
           empresa_id?: string
           id?: string
           is_default?: boolean | null
@@ -26585,6 +26591,10 @@ export type Database = {
         }[]
       }
       sec_verify_seals_scan: { Args: never; Returns: Json }
+      definir_divisor_hora: {
+        Args: { p_a_partir_de: string; p_horas: number; p_motivo: string }
+        Returns: string
+      }
       solicitar_adiantamento_13_ferias: {
         Args: { p_ferias_id: string }
         Returns: Json

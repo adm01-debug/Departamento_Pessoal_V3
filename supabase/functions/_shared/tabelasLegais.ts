@@ -360,50 +360,74 @@ export const salarioMinimo = (r: Referencia) => consultar(SALARIO_MINIMO, 'salá
 
 /**
  * Divisor da hora: quantas horas do mês dividem o salário para achar o valor da
- * hora. É o único valor daqui que não mora no código: fica em
- * `parametros_fiscais` (tipo 'divisor_hora'), com a data em que passa a valer,
- * para mudar em Configurações sem publicar nada. Sem parâmetro vale 220 (CLT,
- * art. 64, semana de 44 horas).
+ * hora. O cadastro da folha (`parametros_fiscais`, tipo 'divisor_hora') manda e
+ * muda pela tela, com motivo; sem nenhuma linha lá, vale esta tabela.
  *
- * O Decreto nº 13.173/2026, art. 5º, manda usar 210 desde 16/12/2026 e 200 desde
- * 16/12/2027; aguarda a decisão do dono e do contador (27/12/2026).
+ * As liminares das ADIs 8041 e 8042 (STF, 12/11/2026) tratam de como distribuir
+ * as 42 horas, não do divisor. O decreto é contestado na ADI 8051: se cair, basta
+ * cadastrar outro divisor com a data.
  */
-export const DIVISOR_PADRAO = 220;
 export interface DivisorPorData {
-  /** 'AAAA-MM-DD' */
+  /** Primeiro dia de validade, 'AAAA-MM-DD'. Vazio = jornada menor do cadastro da pessoa. */
   de: string;
   horas: number;
 }
 
-/** Linhas de `parametros_fiscais` → parâmetro do cálculo. Valor fora de 1 a 220 é erro, não 220 calado. */
+const DECRETO_13173 = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13173.htm';
+export const DIVISOR_HORA: Array<DivisorPorData & { norma: string; link: string }> = [
+  {
+    de: '1988-10-05',
+    horas: 220,
+    norma: 'Constituição, art. 7º, XIII (44 horas por semana), e CLT, art. 64',
+    link: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm',
+  },
+  {
+    de: '2026-12-16',
+    horas: 210,
+    norma: 'EC 141/2026, art. 6º, I (42 horas), e Decreto nº 13.173/2026, art. 5º, I',
+    link: DECRETO_13173,
+  },
+  {
+    de: '2027-12-16',
+    horas: 200,
+    norma: 'EC 141/2026, art. 6º, II (40 horas), e Decreto nº 13.173/2026, art. 5º, II',
+    link: DECRETO_13173,
+  },
+];
+const DIVISOR_MAXIMO = 220;
+
+/** Linhas de `parametros_fiscais` → parâmetro do cálculo. Valor fora de 1 a 220 é erro. */
 export function lerDivisores(
   linhas: Array<{ vigencia_inicio: string; valor_fixo: number | string | null }> | null
 ): DivisorPorData[] {
-  return (linhas ?? []).map((l) => {
+  if (!linhas?.length) return DIVISOR_HORA;
+  return linhas.map((l) => {
     const horas = Number(l.valor_fixo);
-    if (!(horas > 0 && horas <= DIVISOR_PADRAO)) {
+    if (!(horas > 0 && horas <= DIVISOR_MAXIMO)) {
       throw new Error(`Divisor da hora inválido a partir de ${l.vigencia_inicio}: ${l.valor_fixo}`);
     }
     return { de: l.vigencia_inicio.slice(0, 10), horas };
   });
 }
 
-/**
- * Divisor na data. Jornada menor no cadastro vence; maior que a do parâmetro,
- * não (vale o mais favorável ao empregado: art. 5º, parágrafo único).
- */
+/** Jornada menor no cadastro vence; maior, não: vale o mais favorável ao empregado (art. 5º, parágrafo único). */
+function comCadastro(p: DivisorPorData, jornadaDoCadastro?: number | string | null): DivisorPorData {
+  const cadastro = Number(jornadaDoCadastro);
+  return Number.isFinite(cadastro) && cadastro > 0 && cadastro < p.horas ? { de: '', horas: cadastro } : p;
+}
+
+/** Divisor na data. */
 export function divisorDaHora(
   referencia: Referencia,
   jornadaDoCadastro?: number | string | null,
-  parametros: DivisorPorData[] = []
+  parametros: DivisorPorData[] = DIVISOR_HORA
 ): number {
   const data = dataDaReferencia(referencia);
   const vigente = parametros.reduce<DivisorPorData>(
     (atual, p) => (p.de <= data && p.de >= atual.de ? p : atual),
-    { de: '', horas: DIVISOR_PADRAO }
-  ).horas;
-  const cadastro = Number(jornadaDoCadastro);
-  return Number.isFinite(cadastro) && cadastro > 0 ? Math.min(cadastro, vigente) : vigente;
+    { de: '', horas: DIVISOR_MAXIMO }
+  );
+  return comCadastro(vigente, jornadaDoCadastro).horas;
 }
 
 /**
@@ -418,6 +442,37 @@ export function pesoDaHora(
 ): number {
   const doMes = divisorDaHora(dia.slice(0, 7), jornadaDoCadastro, parametros);
   return doMes / divisorDaHora(dia, jornadaDoCadastro, parametros);
+}
+
+/** Divisores usados no mês, com o início de cada um: a folha grava e a tela mostra. */
+export function divisoresDoMes(
+  competencia: Referencia,
+  jornadaDoCadastro?: number | string | null,
+  parametros: DivisorPorData[] = DIVISOR_HORA
+): DivisorPorData[] {
+  const mes = dataDaReferencia(competencia).slice(0, 7);
+  const usados: DivisorPorData[] = [];
+  [...parametros]
+    .sort((a, b) => a.de.localeCompare(b.de))
+    .forEach((p, i, lista) => {
+      const proximo = lista[i + 1]?.de;
+      if (p.de > `${mes}-31` || (proximo && proximo <= `${mes}-01`)) return;
+      const { de, horas } = comCadastro(p, jornadaDoCadastro);
+      if (!usados.some((u) => u.de === de && u.horas === horas)) usados.push({ de, horas });
+    });
+  return usados;
+}
+
+/**
+ * Horas somadas, sem o dia de cada uma: vale o divisor do fim do mês, o mais
+ * favorável ao empregado quando ele muda no meio (art. 5º, parágrafo único).
+ */
+export function divisorSemDia(
+  competencia: Referencia,
+  jornadaDoCadastro?: number | string | null,
+  parametros: DivisorPorData[] = DIVISOR_HORA
+): number {
+  return Math.min(...divisoresDoMes(competencia, jornadaDoCadastro, parametros).map((d) => d.horas));
 }
 
 const POR_NOME = {

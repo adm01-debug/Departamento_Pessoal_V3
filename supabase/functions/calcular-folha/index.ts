@@ -19,7 +19,7 @@ import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
-import { conferirTabelas, divisorDaHora, lerDivisores, pesoDaHora, tabelaSalarioFamilia } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorDaHora, divisoresDoMes, lerDivisores, pesoDaHora, tabelaSalarioFamilia } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
@@ -248,7 +248,7 @@ export async function handler(req: Request): Promise<Response> {
         : 20;
 
     // Divisor da hora por data, o mesmo lido pela tela (`parametrosFolhaService.divisores`).
-    // Falha de leitura para o cálculo: 220 calado pagaria hora extra a menos.
+    // Falha de leitura para o cálculo: divisor errado calado pagaria a hora a menos.
     const { data: divisoresRows, error: divisoresErr } = await admin
       .from('parametros_fiscais')
       .select('vigencia_inicio, valor_fixo')
@@ -326,6 +326,7 @@ export async function handler(req: Request): Promise<Response> {
     const calculados = new Set<string>();
     const eventosPorColaborador = new Map<string, Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>>();
     const salarioBasePorColaborador = new Map<string, number>();
+    const jornadaPorColaborador = new Map<string, number | string | null>();
     // Dados cadastrais exigidos por `holerites` (NOT NULL no schema canônico).
     const cpfsPorColaborador = new Map<string, string>();
     const departamentosPorColaborador = new Map<string, string>();
@@ -686,6 +687,7 @@ export async function handler(req: Request): Promise<Response> {
         if (irrf > 0) eventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
         eventosPorColaborador.set(c.id, eventos);
         salarioBasePorColaborador.set(c.id, salarioBase);
+        jornadaPorColaborador.set(c.id, c.jornada_horas_mensais);
 
         itens.push({
           colaborador_id: c.id,
@@ -788,6 +790,7 @@ export async function handler(req: Request): Promise<Response> {
           irrf: item.irrf,
           fgts: item.fgts,
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
+          divisor_hora: divisoresDoMes(competencia, jornadaPorColaborador.get(item.colaborador_id), divisores),
           ...(tabelasProvisorias.length > 0 ? { tabelas_provisorias: tabelasProvisorias } : {}),
         },
       }));

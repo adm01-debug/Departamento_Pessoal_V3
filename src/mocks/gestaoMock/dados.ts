@@ -21,6 +21,7 @@
  * NADA aqui toca rede, Supabase, storage ou localStorage.
  */
 import { MOCK_COLABORADORES, MOCK_EMPRESA } from '../colaboradoresMock';
+import { divisorSemDia } from '@/calculators/tabelas';
 import { construirTabelas } from '../layoutMock/dados';
 import type { Row, Tabelas } from '../layoutMock/postgrest';
 import { addDaysLocal, formatDateLocalISO } from '@/utils/dateLocal';
@@ -547,7 +548,7 @@ interface CalculoItem {
 function calcularItens(indiceCompetencia: number): CalculoItem[] {
   return ATIVOS.map((c, i) => {
     const salario = c.salario_base;
-    const extras = (i + indiceCompetencia) % 3 === 0 ? brl((salario / 220) * 10 * 1.5) : 0;
+    const extras = (i + indiceCompetencia) % 3 === 0 ? brl((salario / divisorSemDia(COMPETENCIAS_FOLHA[indiceCompetencia])) * 10 * 1.5) : 0;
     const gratificacao = /Gerente|Supervisor|Coordenador/.test(c.cargo) ? brl(salario * 0.1) : 0;
     const proventos = brl(salario + extras + gratificacao);
     const inss = brl(Math.min(proventos, 8157.41) * 0.14);
@@ -826,7 +827,7 @@ function semearProvisoes(semear: Semear): void {
         rubrica_id: idRubrica('Horas Extras 50%'),
         competencia: competencia(0),
         referencia: 10 + (i % 5) * 2,
-        valor: brl((c.salario_base / 220) * (10 + (i % 5) * 2) * 1.5),
+        valor: brl((c.salario_base / divisorSemDia(competencia(0))) * (10 + (i % 5) * 2) * 1.5),
         origem_ferias_id: null,
         observacao: 'Horas extras apuradas no ponto (demonstração).',
         created_by: RH,
