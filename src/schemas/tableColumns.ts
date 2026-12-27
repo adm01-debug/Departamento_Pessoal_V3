@@ -2243,6 +2243,17 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'total_liquido',
     'total_proventos',
   ],
+  folha_liquido_negativo: [
+    'causas',
+    'colaborador_id',
+    'decidido_em',
+    'decidido_por',
+    'decisao',
+    'empresa_id',
+    'folha_id',
+    'id',
+    'valor_liquido',
+  ],
   folha_lock_conflicts: [
     'competencia',
     'created_at',
