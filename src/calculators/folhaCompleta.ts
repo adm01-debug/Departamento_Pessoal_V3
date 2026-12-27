@@ -29,6 +29,8 @@ export interface ParamsFolhaCompleta {
   domingosEFeriados?: number;
   /** Competência ('AAAA-MM') — seleciona salário mínimo, tabelas de INSS/IRRF e divisor da hora. */
   competencia: Referencia;
+  /** Horas do mês para o valor da hora. Omitido: 220. */
+  divisor?: number;
 }
 
 export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
@@ -50,7 +52,7 @@ export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
     competencia,
   } = params;
 
-  const divisor = divisorDaHora(competencia);
+  const divisor = params.divisor ?? divisorDaHora(competencia);
   const he = calcularHorasExtrasComDsr(
     salarioBase,
     horasExtras50,

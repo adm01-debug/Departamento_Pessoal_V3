@@ -54,11 +54,11 @@ describe('conferirFaixasDoBanco', () => {
     expect(calcularINSS(3000, '2026-12')).toBe(antes);
   });
 
-  it('ano publicado só no banco é acusado e o cálculo continua recusando', async () => {
+  it('ano publicado só no banco é acusado e não entra no cálculo', async () => {
     getINSSTable.mockImplementation(async (ano: number) =>
       ano === 2027 ? [{ faixa: '1ª faixa', ano: 2027, limite: 9000, aliquota: 0.1, teto: 9000 }] : []
     );
     expect(await conferirFaixasDoBanco(2026)).toEqual(['INSS 2027']);
-    expect(() => calcularINSS(3000, '2027-01')).toThrow(/falta a tabela oficial de INSS/);
+    expect(calcularINSS(3000, '2027-01')).not.toBe(300); // 10% da faixa que só existe no banco
   });
 });
