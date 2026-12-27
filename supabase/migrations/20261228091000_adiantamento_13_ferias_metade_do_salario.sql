@@ -1,0 +1,120 @@
+-- 1ª parcela do 13º paga junto com as férias.
+--
+-- 1) Valor. A função multiplicava metade do salário pelos meses decorridos do ano
+--    até as férias: férias em fevereiro, salário de R$ 3.000,00, dava R$ 250,00.
+--    A norma manda pagar metade do salário (R$ 1.500,00); só quem foi admitido no
+--    próprio ano recebe proporcional (Lei 4.749/1965, art. 2º; Decreto
+--    10.854/2021, arts. 78 e 79).
+-- 2) Trilha. A função gravava em `audit_log_unified.actor_id`, coluna que não
+--    existe (o nome é `user_id`): todo pedido falhava e nada era salvo.
+-- 3) FGTS. A 1ª parcela não tem INSS nem IRRF, mas tem FGTS no mês do pagamento
+--    (Lei 8.036/1990, art. 15). A rubrica 1056 estava fora da base.
+--
+-- Não recalcula férias já pedidas nem folha já calculada (0 férias com
+-- adiantamento em 27/12/2026). O resto da função é o texto vivo no banco,
+-- lido em 27/12/2026. Idempotente. Volta:
+-- supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql
+
+CREATE OR REPLACE FUNCTION public.solicitar_adiantamento_13_ferias(p_ferias_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_ferias RECORD;
+  v_ano INT;
+  v_salario NUMERIC;
+  v_meses NUMERIC;
+  v_valor NUMERIC;
+  v_ja_existe BOOLEAN;
+  v_uid UUID := auth.uid();
+BEGIN
+  IF v_uid IS NULL THEN
+    RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT f.*, c.salario_base AS c_salario, c.data_admissao AS c_admissao
+    INTO v_ferias
+  FROM public.ferias f
+  JOIN public.colaboradores c ON c.id = f.colaborador_id
+  WHERE f.id = p_ferias_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Férias não encontrada' USING ERRCODE = 'P0002';
+  END IF;
+
+  -- Autorização: RH/admin da empresa OU o próprio colaborador
+  IF NOT (
+    public.has_role(v_uid, 'admin'::app_role)
+    OR EXISTS (SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_ferias.empresa_id)
+    OR EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = v_ferias.colaborador_id AND c.user_id = v_uid)
+  ) THEN
+    RAISE EXCEPTION 'Sem permissão' USING ERRCODE = '42501';
+  END IF;
+
+  v_ano := EXTRACT(YEAR FROM v_ferias.data_inicio)::INT;
+
+  -- Prazo legal: solicitação até 31/janeiro do ano do gozo
+  IF CURRENT_DATE > make_date(v_ano, 1, 31) AND v_ferias.data_inicio > CURRENT_DATE THEN
+    -- permite se férias já em curso não faz sentido, então bloqueia após jan
+    RAISE EXCEPTION 'Prazo legal expirado (Lei 4.749/65 Art. 2º §2º: solicitar até 31/jan de %)', v_ano
+      USING ERRCODE = 'P0001';
+  END IF;
+
+  -- Impedir duplicidade no ano
+  SELECT EXISTS (
+    SELECT 1 FROM public.ferias
+    WHERE colaborador_id = v_ferias.colaborador_id
+      AND adiantamento_13o = true
+      AND adiantamento_13_ano_exercicio = v_ano
+      AND id <> p_ferias_id
+  ) INTO v_ja_existe;
+
+  IF v_ja_existe THEN
+    RAISE EXCEPTION 'Colaborador já recebeu adiantamento do 13º em %', v_ano
+      USING ERRCODE = 'P0001';
+  END IF;
+
+  -- Lei 4.749/1965, art. 2º; Decreto 10.854/2021, arts. 78 e 79: o adiantamento é
+  -- METADE do salário do mês anterior. Só quem foi admitido no próprio ano recebe
+  -- proporcional: metade de 1/12 por mês de serviço, e 15 dias valem o mês.
+  v_salario := COALESCE(v_ferias.c_salario, 0);
+  IF v_ferias.c_admissao IS NOT NULL AND v_ferias.c_admissao >= make_date(v_ano, 1, 1) THEN
+    SELECT count(*) INTO v_meses
+      FROM generate_series(
+             date_trunc('month', v_ferias.c_admissao)::timestamp,
+             date_trunc('month', v_ferias.data_inicio)::timestamp,
+             interval '1 month') AS m
+     WHERE LEAST((m + interval '1 month')::date, v_ferias.data_inicio)
+           - GREATEST(m::date, v_ferias.c_admissao) >= 15;
+  ELSE
+    v_meses := 12;
+  END IF;
+  v_valor := ROUND((v_salario * v_meses / 12.0) * 0.5, 2);
+
+  UPDATE public.ferias
+     SET adiantamento_13o = true,
+         adiantamento_13 = true,
+         valor_adiantamento_13 = v_valor,
+         adiantamento_13_solicitado_em = now(),
+         adiantamento_13_solicitado_por = v_uid,
+         adiantamento_13_ano_exercicio = v_ano
+   WHERE id = p_ferias_id;
+
+  INSERT INTO public.audit_log_unified (
+    empresa_id, user_id, action, source_table, entity, entity_id, payload
+  ) VALUES (
+    v_ferias.empresa_id, v_uid, 'ferias.adiantamento_13.solicitado', 'ferias',
+    'ferias', p_ferias_id,
+    jsonb_build_object('ano', v_ano, 'valor', v_valor, 'meses_avos', v_meses)
+  );
+
+  RETURN jsonb_build_object('ok', true, 'ano', v_ano, 'valor', v_valor, 'meses_avos', v_meses);
+END;
+$function$;
+
+UPDATE public.rubricas_folha
+   SET incide_fgts = true, updated_at = now()
+ WHERE codigo = '1056' AND incide_fgts IS DISTINCT FROM true;
