@@ -15,6 +15,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type ExameRow = Tables<'exames'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
@@ -54,7 +55,12 @@ export default function ExamesPage() {
   // contagem exata. Antes a tela baixava a lista inteira em blocos de 1000 e
   // filtrava no cliente. `exames` não tem empresa_id — o filtro vai pelo
   // vínculo com o colaborador.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['exames', empresaAtual?.id, page, tipoFilter, resultadoFilter, busca],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -202,6 +208,9 @@ export default function ExamesPage() {
       toast.success('Exame excluído!');
     },
   });
+
+  if (isError)
+    return <EstadoErroConsulta titulo="Não foi possível carregar os exames" onTentarNovamente={() => void refetch()} />;
 
   return (
     <>

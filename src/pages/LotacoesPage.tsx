@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, MapPin, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function LotacoesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -26,7 +27,7 @@ export default function LotacoesPage() {
   const [form, setForm] = useState({ nome: '', codigo: '', endereco: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['lotacoes', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('lotacoes').select('*').order('nome');
@@ -167,6 +168,14 @@ export default function LotacoesPage() {
             {isLoading ? (
               <div className="p-8 flex justify-center">
                 <Spinner />
+              </div>
+            ) : isError ? (
+              <div className="p-4">
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Não foi possível carregar as lotações"
+                  onTentarNovamente={() => void refetch()}
+                />
               </div>
             ) : (
               <Table>

@@ -18,6 +18,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { useAuth } from '@/contexts/AuthContext';
 import { colaboradorService } from '@/services/colaboradorService';
 import { episService } from '@/services/episService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const TIPOS_MOVIMENTO = [
   { value: 'entrega', label: 'Entrega' },
@@ -175,7 +176,12 @@ export default function AdminEpisFichasPage() {
     }
   };
 
-  const { data: fichas = [], isLoading } = useQuery({
+  const {
+    data: fichas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['epis-fichas', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -389,7 +395,14 @@ export default function AdminEpisFichasPage() {
         </CardHeader>
         <CardContent>
           {isLoading && <div className="py-10 text-center text-muted-foreground">Carregando…</div>}
-          {!isLoading && fichas.length === 0 && (
+          {!isLoading && isError && (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as fichas de EPI"
+              onTentarNovamente={() => void refetch()}
+            />
+          )}
+          {!isLoading && !isError && fichas.length === 0 && (
             <div className="py-10 text-center text-muted-foreground">Nenhuma ficha registrada ainda.</div>
           )}
           <div className="space-y-3">

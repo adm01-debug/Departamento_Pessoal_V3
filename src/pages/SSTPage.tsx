@@ -29,6 +29,7 @@ import {
 import { GerarPgrButton } from '@/components/sst/GerarPgrButton';
 import { GerarLtcatOsButton } from '@/components/sst/GerarLtcatOsButton';
 import type { AsoComColaborador } from '@/types/entities';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const RISCO_LEVELS = [
   { label: 'Trivial', value: 1 },
@@ -85,7 +86,12 @@ export default function SSTPage() {
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao registrar incidente.')),
   });
 
-  const { data: asos = [], isLoading: loadAsos } = useQuery({
+  const {
+    data: asos = [],
+    isLoading: loadAsos,
+    isError: erroAsos,
+    refetch: refazerAsos,
+  } = useQuery({
     queryKey: ['sst_asos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -99,7 +105,11 @@ export default function SSTPage() {
     },
   });
 
-  const { data: epis = [] } = useQuery({
+  const {
+    data: epis = [],
+    isError: erroEpis,
+    refetch: refazerEpis,
+  } = useQuery({
     queryKey: ['sst_epis', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -292,10 +302,19 @@ export default function SSTPage() {
               porTipo={stats.porTipo}
               porDepartamento={stats.porDepartamento}
               isLoading={loadAsos}
+              isError={erroAsos}
+              onTentarNovamente={() => void refazerAsos()}
             />
           </TabsContent>
           <TabsContent value="epis">
-            <SSTEPIsTab epis={epis} entregas={entregas} />
+            {erroEpis ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os EPIs"
+                onTentarNovamente={() => void refazerEpis()}
+              />
+            ) : (
+              <SSTEPIsTab epis={epis} entregas={entregas} />
+            )}
           </TabsContent>
           <TabsContent value="programas">
             <SSTProgramasTab />

@@ -159,7 +159,12 @@ export function MedidasKanban() {
   const [rejeitarOpen, setRejeitarOpen] = useState<string | null>(null);
   const [motivo, setMotivo] = useState('');
 
-  const { data: medidas = [], isLoading } = useQuery<Medida[]>({
+  const {
+    data: medidas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<Medida[]>({
     queryKey: ['medidas-kanban', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -276,6 +281,16 @@ export function MedidasKanban() {
       </DndContext>
 
       {isLoading && <p className="mt-2 text-xs text-muted-foreground">Carregando…</p>}
+
+      {isError && !isLoading && (
+        <div className="mt-3">
+          <EstadoErroConsulta
+            variante="compacto"
+            titulo="Não foi possível carregar as medidas disciplinares"
+            onTentarNovamente={() => void refetch()}
+          />
+        </div>
+      )}
 
       <p className="mt-3 text-xs text-muted-foreground">
         Dica: arraste para <strong>Gestor → RH → Jurídico → Aplicada</strong>. Suspensões e casos graves/gravíssimos

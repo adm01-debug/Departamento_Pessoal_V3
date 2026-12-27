@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, CalendarRange, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function EscalasPage() {
   const idCampo1 = useId();
@@ -52,7 +53,7 @@ export default function EscalasPage() {
     intervalo_minutos: d.intervalo_minutos ? Number(d.intervalo_minutos) : null,
   });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['escalas', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('escalas').select('*').order('nome');
@@ -258,6 +259,14 @@ export default function EscalasPage() {
             {isLoading ? (
               <div className="p-8 flex justify-center">
                 <Spinner />
+              </div>
+            ) : isError ? (
+              <div className="p-4">
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Não foi possível carregar as escalas"
+                  onTentarNovamente={() => void refetch()}
+                />
               </div>
             ) : (
               <Table cabecalhoFixo>

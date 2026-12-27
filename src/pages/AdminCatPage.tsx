@@ -20,6 +20,7 @@ import { AlertTriangle, FileText, Plus, Send, ShieldAlert, Clock, Skull, Pencil 
 import { validateTablePayload } from '@/schemas/validate';
 import { catParaForm, opcaoValida, podeEditarCat, prazoLimiteCat, vazioParaNull } from './adminCatEdicao';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const CAT_FORM_COLUMNS =
   'colaborador_id,data_acidente,hora_acidente,tipo_acidente,tipo_cat,cid_principal,parte_corpo_atingida,agente_causador,local_acidente,tipo_local,situacao_geradora,minutos_trabalhados_antes,houve_afastamento,dias_afastamento_estimado,houve_obito,houve_internacao,ultimo_dia_trabalhado,observacoes';
@@ -424,6 +425,12 @@ export default function AdminCatPage() {
         <CardContent>
           {loading ? (
             <p className="text-muted-foreground">Carregando…</p>
+          ) : catsQuery.isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as CATs"
+              onTentarNovamente={() => void catsQuery.refetch()}
+            />
           ) : cats.length === 0 ? (
             <p className="text-muted-foreground text-sm">Nenhuma CAT registrada.</p>
           ) : (

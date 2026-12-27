@@ -44,6 +44,7 @@ import {
   Send,
   Filter,
 } from 'lucide-react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const tipoColors: Record<string, string> = {
   aviso: 'bg-warning/15 text-warning',
@@ -94,7 +95,12 @@ export default function ComunicacaoInternaPage() {
     };
   }, [qc]);
 
-  const { data: comunicados = [], isLoading: loadCom } = useQuery({
+  const {
+    data: comunicados = [],
+    isLoading: loadCom,
+    isError: erroCom,
+    refetch: recarregarCom,
+  } = useQuery({
     queryKey: ['comunicados', empresaAtual?.id],
     queryFn: () => comunicacaoService.listarComunicados(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -113,7 +119,12 @@ export default function ComunicacaoInternaPage() {
     },
   });
 
-  const { data: denuncias = [], isLoading: loadEtica } = useQuery({
+  const {
+    data: denuncias = [],
+    isLoading: loadEtica,
+    isError: erroEtica,
+    refetch: recarregarEtica,
+  } = useQuery({
     queryKey: ['canal_etica', empresaAtual?.id],
     queryFn: () => comunicacaoService.listarDenuncias(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -486,6 +497,11 @@ export default function ComunicacaoInternaPage() {
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
               </div>
+            ) : erroCom ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os comunicados"
+                onTentarNovamente={() => void recarregarCom()}
+              />
             ) : comunicadosFiltrados.length === 0 ? (
               <Card className="border rounded-xl">
                 <CardContent className="py-12 text-center text-muted-foreground">
@@ -568,7 +584,17 @@ export default function ComunicacaoInternaPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {denuncias.length === 0 ? (
+                    {erroEtica ? (
+                      <TableRow>
+                        <TableCell colSpan={5} className="p-4">
+                          <EstadoErroConsulta
+                            variante="compacto"
+                            titulo="Não foi possível carregar os relatos"
+                            onTentarNovamente={() => void recarregarEtica()}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    ) : denuncias.length === 0 ? (
                       <TableRow>
                         <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
                           Nenhum relato registrado

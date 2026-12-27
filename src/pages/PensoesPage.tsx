@@ -25,6 +25,7 @@ import { toast } from 'sonner';
 import { Pencil, Plus, Scale, Trash2 } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const FORM_VAZIO = {
   colaborador_id: '',
@@ -82,7 +83,7 @@ export default function PensoesPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['pensoes', empresaId],
     queryFn: async () => {
       // O banco ao vivo não tem `pensoes.empresa_id` (drift da migration
@@ -303,6 +304,14 @@ export default function PensoesPage() {
             {isLoading ? (
               <div className="p-8 flex justify-center">
                 <Spinner />
+              </div>
+            ) : isError ? (
+              <div className="p-4">
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Não foi possível carregar as pensões"
+                  onTentarNovamente={() => void refetch()}
+                />
               </div>
             ) : (
               <Table>

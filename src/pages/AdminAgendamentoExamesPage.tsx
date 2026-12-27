@@ -18,6 +18,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { datetimeLocalToISO } from '@/utils/dateLocal';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type Agend = {
   id: string;
@@ -83,7 +84,12 @@ export default function AdminAgendamentoExamesPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data: agendamentos, isLoading } = useQuery({
+  const {
+    data: agendamentos,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['exames-agendamentos', empresaId],
     enabled: !!empresaId,
     staleTime: 30_000,
@@ -435,6 +441,12 @@ export default function AdminAgendamentoExamesPage() {
           <CardContent>
             {isLoading ? (
               <p className="text-center py-8 text-muted-foreground">Carregando...</p>
+            ) : isError ? (
+              <EstadoErroConsulta
+                variante="compacto"
+                titulo="Não foi possível carregar os agendamentos"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : (agendamentos?.length ?? 0) === 0 ? (
               <p className="text-center py-8 text-muted-foreground">Nenhum agendamento ainda</p>
             ) : (

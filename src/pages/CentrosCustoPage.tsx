@@ -19,6 +19,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { atualizarCentroCusto } from '@/services/tabelasReferenciaService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function CentrosCustoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -28,7 +29,12 @@ export default function CentrosCustoPage() {
   const [form, setForm] = useState({ nome: '', codigo: '', descricao: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data: centros = [], isLoading } = useQuery({
+  const {
+    data: centros = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['centros-custo', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('centros_custo').select('*').order('nome');
@@ -98,6 +104,13 @@ export default function CentrosCustoPage() {
   };
 
   if (isLoading)
+    return (
+      <PageLayout title="Centros de Custo">
+        <Spinner />
+      </PageLayout>
+    );
+
+  if (isError)
     return (
       <PageLayout title="Centros de Custo">
         <Spinner />

@@ -27,6 +27,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Heart, Shield, Trash2, Users, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // ========== Beneficiários de um Plano ==========
 function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
@@ -207,7 +208,12 @@ export default function PlanosSaudePage() {
     data_vencimento_apolice: '',
   });
 
-  const { data: planos = [], isLoading: l1 } = useQuery({
+  const {
+    data: planos = [],
+    isLoading: l1,
+    isError: erroPlanos,
+    refetch: recarregarPlanos,
+  } = useQuery({
     queryKey: ['planos-saude', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('planos_saude').select('*').order('operadora');
@@ -219,7 +225,12 @@ export default function PlanosSaudePage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: seguros = [], isLoading: l2 } = useQuery({
+  const {
+    data: seguros = [],
+    isLoading: l2,
+    isError: erroSeguros,
+    refetch: recarregarSeguros,
+  } = useQuery({
     queryKey: ['seguros-vida', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('seguros_vida').select('*').order('seguradora');
@@ -367,6 +378,17 @@ export default function PlanosSaudePage() {
       <PageLayout title="Planos e Seguros">
         <Spinner />
       </PageLayout>
+    );
+
+  if (erroPlanos || erroSeguros)
+    return (
+      <EstadoErroConsulta
+        titulo="Não foi possível carregar os planos de saúde"
+        onTentarNovamente={() => {
+          void recarregarPlanos();
+          void recarregarSeguros();
+        }}
+      />
     );
 
   return (

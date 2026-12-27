@@ -79,7 +79,12 @@ export default function AdminAsoWorkflowPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data: asos, isLoading } = useQuery({
+  const {
+    data: asos,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['aso-workflow', empresaId, filtroStatus],
     enabled: !!empresaId,
     queryFn: async () => {
@@ -235,6 +240,12 @@ export default function AdminAsoWorkflowPage() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar os ASOs"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : (
             <Table>
               <TableHeader>

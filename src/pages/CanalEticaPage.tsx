@@ -23,6 +23,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/types';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // 'aberto' é o DEFAULT da coluna; 'em_analise' e 'resolvido' são os estados já exibidos na listagem.
 const STATUS_DENUNCIA = [
@@ -48,7 +49,12 @@ export default function CanalEticaPage() {
 
   // Etapa 250: recorte e contagem no servidor. `id desc` desempata — dois
   // registros no mesmo segundo fariam a paginação repetir/perder linha.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['canal-etica', empresaAtual?.id, page],
     queryFn: async () => {
       const { data, error, count } = await supabase
@@ -206,6 +212,12 @@ export default function CanalEticaPage() {
               <div className="p-8 flex justify-center">
                 <Spinner />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta
+                variante="compacto"
+                titulo="Não foi possível carregar as denúncias"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : (
               <Table>
                 <TableHeader>

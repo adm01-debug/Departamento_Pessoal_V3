@@ -137,6 +137,7 @@ import {
 } from './horasExtrasComum';
 import { AcoesDaLinha } from './AcoesDaLinha';
 import { ConteudoFiltro } from './FiltroSelectConteudo';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /** Tamanho de página inicial — o mesmo do seletor do `AppPagination`. */
 const POR_PAGINA_PADRAO = 10;
@@ -145,6 +146,9 @@ export interface HistoricoSolicitacoesProps {
   /** Solicitações já recortadas pelo período da página. */
   solicitacoes: readonly SolicitacaoHoraExtra[];
   isLoading: boolean;
+  /** Leitura falhou: mostra o aviso com "Tentar novamente" no lugar da tabela (E108). */
+  isError?: boolean;
+  onTentarNovamente?: () => void;
   onVerDetalhes: (s: SolicitacaoHoraExtra) => void;
   onExcluir: (s: SolicitacaoHoraExtra) => void;
   /** Abre o formulário de nova solicitação (vazio sem registros). */
@@ -190,6 +194,8 @@ const CLASSE_LINHA = cn(CLASSE_LINHA_HOVER, 'h-12');
 export function HistoricoSolicitacoes({
   solicitacoes,
   isLoading,
+  isError = false,
+  onTentarNovamente,
   onVerDetalhes,
   onExcluir,
   onNova,
@@ -423,6 +429,12 @@ export function HistoricoSolicitacoes({
 
           {isLoading ? (
             <p className="px-[15px] py-8 text-center text-caption text-muted-foreground">Carregando solicitações…</p>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as solicitações"
+              onTentarNovamente={onTentarNovamente}
+            />
           ) : filtradas.length === 0 ? (
             solicitacoes.length === 0 ? (
               <EmptyList entityName="registro de hora extra" onCreate={onNova} />

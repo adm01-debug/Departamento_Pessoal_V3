@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { UtensilsCrossed, Bus, CreditCard, Plus, RefreshCw, Pencil, Ban } from 'lucide-react';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function ValesPage() {
   const idCampo10 = useId();
@@ -36,7 +37,12 @@ export default function ValesPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
 
-  const { data: va, isLoading: loadVA } = useQuery({
+  const {
+    data: va,
+    isLoading: loadVA,
+    isError: erroVA,
+    refetch: recarregarVA,
+  } = useQuery({
     queryKey: ['vales-alimentacao', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('vales_alimentacao').select('*, colaborador:colaboradores(nome_completo)');
@@ -49,7 +55,12 @@ export default function ValesPage() {
   });
 
   // vales_transporte não tem empresa_id: o escopo de tenant vem do colaborador (join !inner).
-  const { data: vt, isLoading: loadVT } = useQuery({
+  const {
+    data: vt,
+    isLoading: loadVT,
+    isError: erroVT,
+    refetch: recarregarVT,
+  } = useQuery({
     queryKey: ['vales-transporte', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -450,7 +461,18 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {!va?.length && (
+                      {erroVA ? (
+                        <TableRow>
+                          <TableCell colSpan={7} className="p-4">
+                            <EstadoErroConsulta
+                              variante="compacto"
+                              titulo="Não foi possível carregar o VA/VR"
+                              onTentarNovamente={() => void recarregarVA()}
+                            />
+                          </TableCell>
+                        </TableRow>
+                      ) : null}
+                      {!erroVA && !va?.length && (
                         <TableRow>
                           <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
                             Nenhum VA/VR cadastrado
@@ -613,7 +635,18 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {!vt?.length && (
+                      {erroVT ? (
+                        <TableRow>
+                          <TableCell colSpan={7} className="p-4">
+                            <EstadoErroConsulta
+                              variante="compacto"
+                              titulo="Não foi possível carregar o VT"
+                              onTentarNovamente={() => void recarregarVT()}
+                            />
+                          </TableCell>
+                        </TableRow>
+                      ) : null}
+                      {!erroVT && !vt?.length && (
                         <TableRow>
                           <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
                             Nenhum VT cadastrado

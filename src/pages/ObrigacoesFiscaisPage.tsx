@@ -59,7 +59,12 @@ export default function ObrigacoesFiscaisPage() {
   const [gerandoFgtsDigital, setGerandoFgtsDigital] = useState(false);
   const [fgtsDigitalValor, setFgtsDigitalValor] = useState('');
 
-  const { data: dctf = [], isLoading: l1 } = useQuery({
+  const {
+    data: dctf = [],
+    isLoading: l1,
+    isError: erroDctf,
+    refetch: refazerDctf,
+  } = useQuery({
     queryKey: ['dctfweb', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -72,7 +77,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: sefip = [], isLoading: l2 } = useQuery({
+  const {
+    data: sefip = [],
+    isLoading: l2,
+    isError: erroSefip,
+    refetch: refazerSefip,
+  } = useQuery({
     queryKey: ['sefip', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -85,7 +95,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: guiasFgts = [], isLoading: l3 } = useQuery({
+  const {
+    data: guiasFgts = [],
+    isLoading: l3,
+    isError: erroGuiasFgts,
+    refetch: refazerGuiasFgts,
+  } = useQuery({
     queryKey: ['guias-fgts', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -116,7 +131,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: guiasInss = [], isLoading: l4 } = useQuery({
+  const {
+    data: guiasInss = [],
+    isLoading: l4,
+    isError: erroGuiasInss,
+    refetch: refazerGuiasInss,
+  } = useQuery({
     queryKey: ['guias-inss', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -130,7 +150,12 @@ export default function ObrigacoesFiscaisPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: certificados = [], isLoading: l5 } = useQuery({
+  const {
+    data: certificados = [],
+    isLoading: l5,
+    isError: erroCertificados,
+    refetch: refazerCertificados,
+  } = useQuery({
     queryKey: ['certificados', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -142,7 +167,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: simulacoes = [], isLoading: l6 } = useQuery({
+  const {
+    data: simulacoes = [],
+    isLoading: l6,
+    isError: erroSimulacoes,
+    refetch: refazerSimulacoes,
+  } = useQuery({
     queryKey: ['simulacoes-fiscais', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -517,6 +547,18 @@ export default function ObrigacoesFiscaisPage() {
           <div className="flex justify-center p-12">
             <Spinner size="lg" />
           </div>
+        ) : erroDctf && erroSefip && erroGuiasFgts && erroGuiasInss && erroCertificados && erroSimulacoes ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar as obrigações fiscais"
+            onTentarNovamente={() => {
+              void refazerDctf();
+              void refazerSefip();
+              void refazerGuiasFgts();
+              void refazerGuiasInss();
+              void refazerCertificados();
+              void refazerSimulacoes();
+            }}
+          />
         ) : (
           <Tabs defaultValue="fgts">
             <TabsList className="mb-4">

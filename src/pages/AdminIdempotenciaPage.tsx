@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { RefreshCw, ShieldCheck, AlertTriangle, Activity, Hourglass } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface IdempotencyRow {
   endpoint: string;
@@ -22,7 +23,7 @@ interface IdempotencyRow {
 }
 
 export default function AdminIdempotenciaPage() {
-  const { data, isLoading, refetch, isFetching } = useQuery({
+  const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ['idempotency-health'],
     queryFn: async (): Promise<IdempotencyRow[]> => {
       const { data, error } = await supabase.rpc('get_idempotency_health');
@@ -93,6 +94,12 @@ export default function AdminIdempotenciaPage() {
         <CardContent>
           {isLoading ? (
             <Skeleton className="h-64 w-full" />
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as métricas de idempotência"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : !data || data.length === 0 ? (
             <p className="py-8 text-center text-muted-foreground">
               Nenhuma chamada idempotente registrada nas últimas 24h.

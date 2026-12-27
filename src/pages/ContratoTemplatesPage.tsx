@@ -16,6 +16,7 @@ import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
 import { ContratosVencendoPanel } from '@/components/contratos/ContratosVencendoPanel';
 import { ContratosAssinaturaKPICard } from '@/components/contratos/ContratosAssinaturaKPICard';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const PLACEHOLDERS = [
   { key: 'empresa.razao_social', label: 'Razão social' },
@@ -41,7 +42,7 @@ const EMPTY: Partial<ContratoTemplate> = {
 
 export default function ContratoTemplatesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
-  const { templates, isLoading, salvar, duplicar, excluir } = useContratoTemplates();
+  const { templates, isLoading, isError, refetch, salvar, duplicar, excluir } = useContratoTemplates();
   const [openEditor, setOpenEditor] = useState(false);
   const [openPreview, setOpenPreview] = useState<ContratoTemplate | null>(null);
   const [form, setForm] = useState<Partial<ContratoTemplate>>(EMPTY);
@@ -88,6 +89,12 @@ export default function ContratoTemplatesPage() {
         <CardContent>
           {isLoading ? (
             <p className="text-muted-foreground">Carregando…</p>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar os modelos de contrato"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : templates.length === 0 ? (
             <p className="text-muted-foreground">Nenhum modelo cadastrado.</p>
           ) : (
