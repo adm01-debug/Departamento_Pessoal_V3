@@ -29,6 +29,7 @@ import { rubricasFolhaService } from '@/services/tabelas/folhaService';
 import { validarRubricaESocial } from '@/schemas/esocial';
 import { folhaPagamentoService } from '@/services/folhaPagamentoService';
 import { FolhaComposicao } from './FolhaComposicao';
+import { divisorDaHora } from '@/calculators/tabelas';
 import type { CalculoResultado } from '@/utils/folhaCalc';
 import { cnabService } from '@/services/cnabService';
 import { validateTablePayload } from '@/schemas/validate';
@@ -384,6 +385,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                       horasFalta={resultadoCalculo.horasFalta}
                       faixaInss={resultadoCalculo.faixaInss}
                       faixaIrrf={resultadoCalculo.faixaIrrf}
+                      divisor={divisorDaHora(competencia.split('/').reverse().join('-'))}
                     />
                   </div>
                 )}

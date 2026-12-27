@@ -4,7 +4,7 @@ import { folhaCalc } from '../folhaCalc';
 describe('Motor de Cálculo de Folha (folhaCalc)', () => {
   it('deve processar uma folha simples corretamente', () => {
     const salarioBase = 3000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12' });
 
     expect(resultado.proventos).toBe(3000.0);
     expect(resultado.inss).toBeGreaterThan(0);
@@ -15,7 +15,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
   it('deve incluir horas extras e DSR no cálculo', () => {
     const salarioBase = 2000.0;
     const resultado = folhaCalc.processar(salarioBase, {
-      ano: 2026,
+      competencia: '2026-12',
       horasExtras50: 10,
       diasUteis: 26,
       domingosFeriados: 4,
@@ -28,14 +28,14 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular 13º salário quando solicitado', () => {
     const salarioBase = 5000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, meses13: 12, parcela13: 1 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', meses13: 12, parcela13: 1 });
 
     expect(resultado.decimoTerceiro).toBe(2500.0); // 1ª parcela é 50%
   });
 
   it('deve calcular 2ª parcela do 13º salário', () => {
     const salarioBase = 4000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, meses13: 12, parcela13: 2 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', meses13: 12, parcela13: 2 });
 
     // 2ª parcela = 100% - INSS e IRRF incidindo
     expect(resultado.decimoTerceiro).toBe(4000.0);
@@ -43,7 +43,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular 13º salário proporcional (6 meses)', () => {
     const salarioBase = 6000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, meses13: 6, parcela13: 1 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', meses13: 6, parcela13: 1 });
 
     // 6/12 * 6000 * 50% = 1500
     expect(resultado.decimoTerceiro).toBe(1500.0);
@@ -51,7 +51,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular horas extras 100%', () => {
     const salarioBase = 2200.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, horasExtras100: 5, jornada: 220 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', horasExtras100: 5, jornada: 220 });
 
     // HE 100% = (2200/220) * 5 * 2 = 100
     expect(resultado.horasExtras).toBeGreaterThan(0);
@@ -60,7 +60,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular adicional noturno 20% (CLT art. 73)', () => {
     const salarioBase = 2200.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, horasNoturnas: 10, jornada: 220 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', horasNoturnas: 10, jornada: 220 });
 
     // Hora noturna reduzida (52min30s): 10h civis → 10*60/52.5 ≈ 11,43h
     // Noturno = (2200/220) * 11,43 * 0.2 ≈ 22,86
@@ -74,7 +74,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
     // ponto-jorn-0101: o percentual era travado em 20% dentro do motor, então
     // CCT que fixa 30%/40% (empregadas domésticas, vigilância, etc.) pagava a
     // menos e o RH só descobria na reclamação.
-    const params = { ano: 2026, horasNoturnas: 10, jornada: 220 };
+    const params = { competencia: '2026-12', horasNoturnas: 10, jornada: 220 };
     const padrao = folhaCalc.processar(2200, params);
     const cct = folhaCalc.processar(2200, { ...params, percentualNoturno: 30 });
 
@@ -90,7 +90,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
   it('deve calcular horas extras 50% e 100% simultaneamente', () => {
     const salarioBase = 2200.0;
     const resultado = folhaCalc.processar(salarioBase, {
-      ano: 2026,
+      competencia: '2026-12',
       horasExtras50: 5,
       horasExtras100: 5,
       jornada: 220,
@@ -105,7 +105,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular descontos por faltas', () => {
     const salarioBase = 3000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, horasFalta: 8, jornada: 220 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', horasFalta: 8, jornada: 220 });
 
     // Falta de 8h: 3000/220 * 8 ≈ 109.09
     expect(resultado.detalheEventos).toContainEqual(expect.objectContaining({ codigo: '5005', tipo: 'desconto' }));
@@ -114,7 +114,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve aplicar adicionais ao salário', () => {
     const salarioBase = 3000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, adicionais: 500 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', adicionais: 500 });
 
     expect(resultado.proventos).toBe(3500.0);
     expect(resultado.detalheEventos).toContainEqual(expect.objectContaining({ codigo: '1050', valor: 500 }));
@@ -122,7 +122,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve aplicar descontos extras', () => {
     const salarioBase = 3000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, descontosExtras: 200 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', descontosExtras: 200 });
 
     expect(resultado.detalheEventos).toContainEqual(
       expect.objectContaining({ codigo: '5099', valor: 200, tipo: 'desconto' })
@@ -136,7 +136,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
       { codigo: '9001', descricao: 'Bonificação', tipo: 'provento' as const, valor: 300 },
       { codigo: '9100', descricao: 'Desconto Plano', tipo: 'desconto' as const, valor: 150 },
     ];
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026, eventos });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12', eventos });
 
     expect(resultado.detalheEventos).toContainEqual(expect.objectContaining({ codigo: '9001' }));
     expect(resultado.detalheEventos).toContainEqual(expect.objectContaining({ codigo: '9100' }));
@@ -144,13 +144,13 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular FGTS (8% do salário bruto)', () => {
     const salarioBase = 3000.0;
-    const resultado = folhaCalc.processar(salarioBase, { ano: 2026 });
+    const resultado = folhaCalc.processar(salarioBase, { competencia: '2026-12' });
 
     expect(resultado.fgts).toBeCloseTo(240, 1); // 3000 * 8% = 240
   });
 
   it('deve calcular INSS progressivo corretamente para salário de 3000', () => {
-    const resultado = folhaCalc.processar(3000.0, { ano: 2026 });
+    const resultado = folhaCalc.processar(3000.0, { competencia: '2026-12' });
 
     // INSS 2026 progressivo sobre 3000
     // 1518 * 7.5% = 113.85
@@ -163,7 +163,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
   });
 
   it('deve retornar IRRF isento para salário baixo', () => {
-    const resultado = folhaCalc.processar(1518.0, { ano: 2026 });
+    const resultado = folhaCalc.processar(1518.0, { competencia: '2026-12' });
 
     expect(resultado.irrf).toBe(0);
     expect(resultado.faixaIrrf).toBe('Isento');
@@ -171,26 +171,31 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
   it('deve calcular IRRF com dependentes', () => {
     // Lei 15.270/2025: salários até R$7.350 têm redução total/parcial do IRRF em 2026.
-    const semDependente = folhaCalc.processar(10000.0, { ano: 2026, dependentes: 0 });
-    const comDependente = folhaCalc.processar(10000.0, { ano: 2026, dependentes: 1 });
+    const semDependente = folhaCalc.processar(10000.0, { competencia: '2026-12', dependentes: 0 });
+    const comDependente = folhaCalc.processar(10000.0, { competencia: '2026-12', dependentes: 1 });
 
     expect(comDependente.irrf).toBeLessThan(semDependente.irrf);
   });
 
   it('liquidez contábil: liquido = proventos - descontos', () => {
-    const resultado = folhaCalc.processar(4500.0, { ano: 2026, adicionais: 300, descontosExtras: 100, dependentes: 1 });
+    const resultado = folhaCalc.processar(4500.0, {
+      competencia: '2026-12',
+      adicionais: 300,
+      descontosExtras: 100,
+      dependentes: 1,
+    });
 
     expect(resultado.liquido).toBeCloseTo(resultado.proventos - resultado.descontos, 2);
   });
 
   it('deve incluir INSS como evento de desconto na lista', () => {
-    const resultado = folhaCalc.processar(3000.0, { ano: 2026 });
+    const resultado = folhaCalc.processar(3000.0, { competencia: '2026-12' });
 
     expect(resultado.detalheEventos).toContainEqual(expect.objectContaining({ codigo: '5000', tipo: 'desconto' }));
   });
 
   it('deve incluir IRRF como evento de desconto quando positivo', () => {
-    const resultado = folhaCalc.processar(10000.0, { ano: 2026 });
+    const resultado = folhaCalc.processar(10000.0, { competencia: '2026-12' });
 
     expect(resultado.irrf).toBeGreaterThan(0);
     expect(resultado.detalheEventos).toContainEqual(expect.objectContaining({ codigo: '5001', tipo: 'desconto' }));
@@ -216,14 +221,14 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
   });
 
   it('sem DSR quando não há horas extras', () => {
-    const resultado = folhaCalc.processar(3000.0, { ano: 2026, horasExtras50: 0, domingosFeriados: 4 });
+    const resultado = folhaCalc.processar(3000.0, { competencia: '2026-12', horasExtras50: 0, domingosFeriados: 4 });
 
     expect(resultado.dsr).toBe(0);
     expect(resultado.detalheEventos).not.toContainEqual(expect.objectContaining({ codigo: '1003' }));
   });
 
   it('alto salário cai no teto do INSS', () => {
-    const resultado = folhaCalc.processar(20000.0, { ano: 2026 });
+    const resultado = folhaCalc.processar(20000.0, { competencia: '2026-12' });
 
     expect(resultado.faixaInss).toContain('Teto');
     expect(resultado.irrf).toBeGreaterThan(0);
@@ -232,9 +237,9 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
 
 describe('Incidência por rubrica (etapas 129, 130 e 131)', () => {
   it('salário-família não entra na base de INSS, IRRF nem FGTS', () => {
-    const semBeneficio = folhaCalc.processar(3000, { ano: 2026 });
+    const semBeneficio = folhaCalc.processar(3000, { competencia: '2026-12' });
     const comBeneficio = folhaCalc.processar(3000, {
-      ano: 2026,
+      competencia: '2026-12',
       eventos: [
         {
           codigo: '1010',
@@ -261,7 +266,7 @@ describe('Incidência por rubrica (etapas 129, 130 e 131)', () => {
 
   it('rubrica que não incide em FGTS sai só da base do FGTS', () => {
     const resultado = folhaCalc.processar(3000, {
-      ano: 2026,
+      competencia: '2026-12',
       eventos: [{ codigo: '1060', descricao: 'Ajuda de custo', tipo: 'provento', valor: 500, incideFgts: false }],
     });
 
@@ -273,7 +278,7 @@ describe('Incidência por rubrica (etapas 129, 130 e 131)', () => {
 
   it('evento sem rubrica cadastrada continua incidindo nas três bases', () => {
     const resultado = folhaCalc.processar(2000, {
-      ano: 2026,
+      competencia: '2026-12',
       eventos: [{ codigo: '9000', descricao: 'Evento legado', tipo: 'provento', valor: 100 }],
     });
 

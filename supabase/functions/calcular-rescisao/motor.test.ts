@@ -1,5 +1,7 @@
 import { assertEquals, assertAlmostEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { calcularRescisaoMotor, normalizarTipoRescisao, salarioMinimoDe, trunc2 } from './motor.ts';
+import { calcularRescisaoMotor, normalizarTipoRescisao, trunc2 } from './motor.ts';
+import { parcelaSeguroDesemprego } from '../_shared/seguroDesemprego.ts';
+import { comPolitica, TabelaLegalAusenteError } from '../_shared/tabelasLegais.ts';
 
 // Espelho dos cenários novos de src/utils/__tests__/rescisaoCalc.test.ts —
 // mesma entrada nos dois motores deve produzir a mesma saída (motor único).
@@ -210,14 +212,30 @@ Deno.test('seguro-desemprego: piso do salário mínimo é o do ano do desligamen
   assertEquals(r2026.seguroDesemprego.valorParcela, 1621.00);
 });
 
-Deno.test('seguro-desemprego: exercício sem salário mínimo homologado falha fechado', () => {
+// Tabela de 2026 (MTE, vale de 11/01/2026 a 10/01/2027). Antes o motor usava a
+// tabela de 2024 com o rótulo de 2026.
+Deno.test('seguro-desemprego 2026: valores à mão nas três faixas', () => {
+  const parcela = (salarioBase: number, dataDesligamento = '2026-06-30') =>
+    calcularRescisaoMotor({ ...BASE, salarioBase, dataDesligamento, dataAdmissao: '2019-01-01' }).seguroDesemprego.valorParcela;
+  assertEquals(parcela(2222.17), 1777.74); // 2.222,17 × 0,8 = 1.777,736
+  assertEquals(parcela(3000), 2166.66); // 1.777,74 + (3.000 − 2.222,17) × 0,5 = 2.166,655
+  assertEquals(parcela(3703.99), 2518.65); // 1.777,74 + 1.481,82 × 0,5 = 2.518,65
+  assertEquals(parcela(9000), 2518.65); // teto
+  assertEquals(parcela(9000, '2026-01-10'), 2424.11); // até 10/01/2026 vale a de 2025
+});
+
+Deno.test('rescisão em data sem tabela de INSS publicada não é calculada', () => {
   assertThrows(
-    () => salarioMinimoDe('2028-03-22'),
-    Error,
-    'Salário mínimo não homologado para a referência 2028-03-22',
+    () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }),
+    TabelaLegalAusenteError,
+    'falta a tabela oficial de INSS para 01/2027',
   );
-  assertEquals(salarioMinimoDe('2024-12-31'), 1412.00);
-  assertEquals(salarioMinimoDe('2025-01-01'), 1518.00);
-  assertEquals(salarioMinimoDe('2026-05-10'), 1621.00);
-  assertEquals(salarioMinimoDe('2027-01-04'), 1743.00);
+});
+
+Deno.test('rescisão provisória sai marcada, e o seguro fica a confirmar', () => {
+  const r = comPolitica('provisoria', () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }));
+  assertEquals(r.tabelasProvisorias, ['INSS']);
+  assertEquals(comPolitica('provisoria', () => calcularRescisaoMotor(BASE)).tabelasProvisorias, undefined);
+  const recusar = parcelaSeguroDesemprego(3000, '2027-01-15');
+  assertEquals(recusar, null);
 });
