@@ -494,6 +494,23 @@ try {
   process.exit(1);
 }
 
+// ── Migrations que não podem voltar ───────────────────────────────────────
+// Nunca foram aplicadas e estão superadas por versões mais novas e mais restritas. Ficaram de fora em
+// 17/11/2026, entraram em 05/12 junto com um ramo antigo (#965) e saíram em 27/12. Vale para qualquer nome
+// com o número, sem corte de data. O conteúdo está em docs/auditoria/sql-preservado/.
+const VERSOES_RECUSADAS = new Set(['20260820000000', '20260821000000']);
+const recusadas = entries.filter((name) => VERSOES_RECUSADAS.has(name.slice(0, 14))).sort();
+if (recusadas.length > 0) {
+  for (const name of recusadas) {
+    console.error(`❌ audit-migration-style: ${name} não pode voltar para supabase/migrations.`);
+  }
+  console.error(
+    '   Está superada: o banco já tem versão mais nova e mais restrita, e rodar esta a desfaria.\n' +
+      '   Retire o arquivo; o conteúdo está guardado em docs/auditoria/sql-preservado/ (ver README).'
+  );
+  process.exit(1);
+}
+
 const migrationFiles = entries
   .filter((name) => /^\d{14}_.+\.sql$/.test(name))
   .filter((name) => name.split('_')[0] >= CUTOFF_VERSION)

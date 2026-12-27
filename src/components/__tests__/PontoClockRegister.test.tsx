@@ -49,6 +49,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/services/pontoOfflineService', () => ({
   pontoOfflineService: {
     getQueueSize: vi.fn(async () => state.queueSize),
+    getRecusadas: vi.fn(async () => []),
     sync: vi.fn().mockResolvedValue(undefined),
     syncOfflineQueue: vi.fn(async () => ({
       synced: 0,
