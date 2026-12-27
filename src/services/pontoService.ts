@@ -70,8 +70,9 @@ export const pontoService = {
       const tipoNormalizado = tipoMap[tipo] || 'entrada';
 
       const { data: colab, error: colabError } = await supabase
-        .from('colaboradores')
-        .select('id, empresa_id, local_trabalho_id, locais_trabalho(latitude, longitude)')
+        // O gestor registra pela equipe e só lê o diretório; o cadastro completo é do RH.
+        .from('colaboradores_publicos')
+        .select('id, empresa_id')
         .eq('id', colaboradorId)
         .maybeSingle();
 
@@ -84,9 +85,15 @@ export const pontoService = {
       const settingsRes = await this.getSettings(colab.empresa_id);
       const settings = settingsRes ?? null;
 
-      if (settings?.exige_geolocalizacao && colab.locais_trabalho && options?.latitude && options?.longitude) {
-        const workplace = colab.locais_trabalho as Pick<Tables<'locais_trabalho'>, 'latitude' | 'longitude'>;
-        if (workplace.latitude && workplace.longitude) {
+      if (settings?.exige_geolocalizacao && options?.latitude && options?.longitude) {
+        const { data: cadastro } = await supabase
+          .from('colaboradores')
+          .select('locais_trabalho(latitude, longitude)')
+          .eq('id', colaboradorId)
+          .maybeSingle();
+        const workplace = cadastro?.locais_trabalho as
+          Pick<Tables<'locais_trabalho'>, 'latitude' | 'longitude'> | null | undefined;
+        if (workplace?.latitude && workplace.longitude) {
           const distance = getDistance(workplace.latitude, workplace.longitude, options.latitude, options.longitude);
 
           if (distance > (settings.raio_maximo_metros || 200)) {

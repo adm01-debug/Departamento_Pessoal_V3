@@ -36,7 +36,7 @@ export const batidasPontoService = {
 
     let q = supabase
       .from('batidas_ponto')
-      .select('*, colaborador:colaboradores!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
+      .select('*, colaborador:colaboradores_publicos!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
       .eq('data', data)
       .order('ordem');
     q = q.eq('empresa_id', empresaId);
@@ -56,7 +56,7 @@ export const batidasPontoService = {
 
     const { data: result, error } = await supabase
       .from('batidas_ponto')
-      .select('*, colaborador:colaboradores!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
+      .select('*, colaborador:colaboradores_publicos!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
       .eq('empresa_id', empresaId)
       .gte('data', dataInicio)
       .lte('data', dataFim)

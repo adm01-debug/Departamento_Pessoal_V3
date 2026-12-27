@@ -69,7 +69,7 @@ export function useProgramacaoFerias(ano: number, filters: ProgramacaoFilters = 
         .from('ferias_programacao')
         .select(
           `*,
-           colaborador:colaboradores!ferias_programacao_colaborador_id_fkey(id,nome_completo,foto_url,departamento),
+           colaborador:colaboradores_publicos!ferias_programacao_colaborador_id_fkey(id,nome_completo,foto_url,departamento),
            periodo_aquisitivo:periodos_aquisitivos(id,data_inicio,data_fim,data_limite_concessao)`
         )
         .eq('empresa_id', empresaId!)

@@ -117,6 +117,16 @@ describe('BackupHealthSection', () => {
     expect(rpc).toHaveBeenCalledWith('alert_stale_backup');
   });
 
+  it('empresa que nunca teve backup aparece como nunca, não como zero horas', async () => {
+    mockRuns([], null);
+    rpc.mockResolvedValue({
+      data: [{ empresa_id: 'e1', empresa_nome: 'Empresa A', last_backup_at: null, hours_since: null }],
+      error: null,
+    });
+    renderWithClient();
+    expect(await screen.findByText(/Empresa A — nunca houve backup registrado/)).toBeInTheDocument();
+  });
+
   it('exibe falha de leitura sem quebrar o painel', async () => {
     mockRuns(null, { message: 'permission denied' });
     renderWithClient();
