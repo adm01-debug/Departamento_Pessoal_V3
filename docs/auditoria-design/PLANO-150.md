@@ -2044,7 +2044,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'fixed inset-0 z-40 md:hidden' src/components/layout/MainLayout.tsx` sem resultado (hoje 1). A E049 pode já ter trocado o z, então conferir também `rg -c '<SheetContent' src/components/layout/MainLayout.tsx` = 1 (hoje sem resultado). `rg -c '>Close<' src/components/ui/sheet.tsx` sem resultado (hoje 1). npm run verificar:layout e npm run verificar:tipografia passam. A 375: tocar em um item abre a tela e fecha o menu; Esc e toque fora fecham; Tab não sai da gaveta; a gaveta cobre a barra inferior; abrir a busca pelo menu deixa o cursor no campo de busca; girar o celular com o menu aberto não deixa a tela escura. A 1366x768 nada muda no menu fixo.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E001, E048, E049, E124
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E128 — Devolver o foco ao botão que abriu a janela, nas 4 janelas base
 
