@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useCargos } from '@/hooks/useCargos';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import type { Cargo } from '@/types/entities';
 import { parseMoedaBR } from '@/utils/format';
+import { FormSelect } from '@/components/forms/FormSelect';
+import { SubstitutosDoCargo } from '@/components/cargos/SubstitutosDoCargo';
+import { useSubstitutosDoCargo, type Substitutos } from '@/hooks/useSubstitutosDoCargo';
+import { OPCOES_VINCULO, type Vinculo } from '@/constants/vinculos';
+import { safeErrorMessage } from '@/utils/safeError';
 
 interface CargoForm {
   nome: string;
@@ -22,6 +27,7 @@ interface CargoForm {
   descricao: string;
   nivel_hierarquico: string;
   salario_base: string;
+  tipo_contrato_padrao: Vinculo | null;
   ativo: boolean;
 }
 
@@ -31,8 +37,12 @@ const EMPTY_FORM: CargoForm = {
   descricao: '',
   nivel_hierarquico: '',
   salario_base: '',
+  tipo_contrato_padrao: null,
   ativo: true,
 };
+
+const SEM_SUBSTITUTO: Substitutos = { ids: [], juntos: false };
+const mesmos = (a: Substitutos, b: Substitutos) => a.juntos === b.juntos && a.ids.join() === b.ids.join();
 
 function toForm(cargo: Cargo): CargoForm {
   return {
@@ -41,6 +51,7 @@ function toForm(cargo: Cargo): CargoForm {
     descricao: cargo.descricao ?? '',
     nivel_hierarquico: cargo.nivel_hierarquico != null ? String(cargo.nivel_hierarquico) : '',
     salario_base: cargo.salario_base != null ? String(cargo.salario_base) : '',
+    tipo_contrato_padrao: cargo.tipo_contrato_padrao ?? null,
     ativo: cargo.ativo !== false,
   };
 }
@@ -68,16 +79,33 @@ export default function CargosPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Cargo | null>(null);
   const [form, setForm] = useState<CargoForm>(EMPTY_FORM);
+  const [substitutos, setSubstitutos] = useState<Substitutos>(SEM_SUBSTITUTO);
+  const [salvos, setSalvos] = useState<Substitutos>(SEM_SUBSTITUTO);
+  const [salvandoSubstitutos, setSalvandoSubstitutos] = useState(false);
+  const atuais = useSubstitutosDoCargo(dialogOpen ? editing?.id : undefined);
+  // A lista da página é paginada: o substituto pode estar em outra página.
+  const { cargos: todosCargos } = useCargos({ pageSize: 100 });
+
+  useEffect(() => {
+    if (!atuais.data) return;
+    const v = { ids: atuais.data, juntos: editing?.substituicao === 'juntos' };
+    setSubstitutos(v);
+    setSalvos(v);
+  }, [atuais.data, editing]);
 
   const openNovo = useCallback(() => {
     setEditing(null);
     setForm(EMPTY_FORM);
+    setSubstitutos(SEM_SUBSTITUTO);
+    setSalvos(SEM_SUBSTITUTO);
     setDialogOpen(true);
   }, []);
 
   const openEditar = useCallback((cargo: Cargo) => {
     setEditing(cargo);
     setForm(toForm(cargo));
+    setSubstitutos(SEM_SUBSTITUTO);
+    setSalvos(SEM_SUBSTITUTO);
     setDialogOpen(true);
   }, []);
 
@@ -105,6 +133,7 @@ export default function CargosPage() {
       nome,
       descricao: form.descricao.trim() || null,
       nivel_hierarquico: nivel,
+      tipo_contrato_padrao: form.tipo_contrato_padrao,
       ativo: form.ativo,
     };
     // cbo/salario_base: o cargoSchema não aceita null; vazio no cadastro é omitido.
@@ -112,6 +141,19 @@ export default function CargosPage() {
     if (salario !== undefined) payload.salario_base = salario;
     try {
       if (editing) {
+        // Antes do cargo: se a lista for recusada, nada foi gravado e o diálogo fica aberto.
+        if (atuais.isSuccess && !mesmos(substitutos, salvos)) {
+          setSalvandoSubstitutos(true);
+          try {
+            await atuais.salvar(editing.id, substitutos);
+            setSalvos(substitutos);
+          } catch (err) {
+            toast.error(safeErrorMessage(err, 'Não foi possível salvar os substitutos.'));
+            return;
+          } finally {
+            setSalvandoSubstitutos(false);
+          }
+        }
         await atualizar({ id: editing.id, data: payload });
       } else {
         await criar(payload);
@@ -130,7 +172,7 @@ export default function CargosPage() {
     }
   };
 
-  const isSaving = isCreating || isUpdating;
+  const isSaving = isCreating || isUpdating || salvandoSubstitutos;
 
   const handleSearchChange = useCallback(
     (val: string) => {
@@ -255,7 +297,7 @@ export default function CargosPage() {
         )}
       />
       <Dialog open={dialogOpen} onOpenChange={(o) => !isSaving && setDialogOpen(o)}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{editing ? 'Editar Cargo' : 'Novo Cargo'}</DialogTitle>
           </DialogHeader>
@@ -311,6 +353,29 @@ export default function CargosPage() {
                 onChange={(e) => setForm((f) => ({ ...f, salario_base: e.target.value }))}
               />
             </div>
+            <FormSelect
+              label="Vínculo esperado"
+              value={form.tipo_contrato_padrao ?? 'qualquer'}
+              options={[{ value: 'qualquer', label: 'Qualquer um' }, ...OPCOES_VINCULO]}
+              onChange={(v) =>
+                setForm((f) => ({ ...f, tipo_contrato_padrao: v === 'qualquer' ? null : (v as Vinculo) }))
+              }
+              description="Quem ocupar o cargo com outro vínculo aparece nas pendências do RH. Ninguém é trocado sozinho."
+            />
+            {editing &&
+              (atuais.isError ? (
+                <p role="alert" className="text-sm text-destructive">
+                  Não foi possível carregar os substitutos. O restante do cargo pode ser salvo.
+                </p>
+              ) : (
+                atuais.isSuccess && (
+                  <SubstitutosDoCargo
+                    value={substitutos}
+                    onChange={setSubstitutos}
+                    cargos={todosCargos.filter((c) => c.id !== editing.id && c.ativo !== false)}
+                  />
+                )
+              ))}
             <div className="space-y-2">
               <Label htmlFor="cargo-descricao">Descrição</Label>
               <Textarea

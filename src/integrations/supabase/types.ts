@@ -2978,6 +2978,8 @@ export type Database = {
           nome: string
           requisitos: string | null
           salario_base: number | null
+          substituicao: string
+          tipo_contrato_padrao: Database["public"]["Enums"]["tipo_contrato"] | null
           updated_at: string
           version: number | null
         }
@@ -2993,6 +2995,8 @@ export type Database = {
           nome: string
           requisitos?: string | null
           salario_base?: number | null
+          substituicao?: string
+          tipo_contrato_padrao?: Database["public"]["Enums"]["tipo_contrato"] | null
           updated_at?: string
           version?: number | null
         }
@@ -3008,6 +3012,8 @@ export type Database = {
           nome?: string
           requisitos?: string | null
           salario_base?: number | null
+          substituicao?: string
+          tipo_contrato_padrao?: Database["public"]["Enums"]["tipo_contrato"] | null
           updated_at?: string
           version?: number | null
         }
@@ -3024,6 +3030,55 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cargos_substitutos: {
+        Row: {
+          cargo_id: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ordem: number
+          substituto_id: string
+        }
+        Insert: {
+          cargo_id: string
+          created_at?: string
+          empresa_id: string
+          id?: string
+          ordem?: number
+          substituto_id: string
+        }
+        Update: {
+          cargo_id?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ordem?: number
+          substituto_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cargos_substitutos_cargo_id_fkey"
+            columns: ["cargo_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cargos_substitutos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cargos_substitutos_substituto_id_fkey"
+            columns: ["substituto_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
             referencedColumns: ["id"]
           },
         ]
@@ -4025,6 +4080,7 @@ export type Database = {
           email: string | null
           email_corporativo: string | null
           email_pessoal: string | null
+          empregador_id: string | null
           empresa_id: string | null
           escolaridade: Database["public"]["Enums"]["escolaridade"] | null
           estado_civil: Database["public"]["Enums"]["estado_civil"]
@@ -4180,6 +4236,7 @@ export type Database = {
           email?: string | null
           email_corporativo?: string | null
           email_pessoal?: string | null
+          empregador_id?: string | null
           empresa_id?: string | null
           escolaridade?: Database["public"]["Enums"]["escolaridade"] | null
           estado_civil?: Database["public"]["Enums"]["estado_civil"]
@@ -4335,6 +4392,7 @@ export type Database = {
           email?: string | null
           email_corporativo?: string | null
           email_pessoal?: string | null
+          empregador_id?: string | null
           empresa_id?: string | null
           escolaridade?: Database["public"]["Enums"]["escolaridade"] | null
           estado_civil?: Database["public"]["Enums"]["estado_civil"]
@@ -4435,6 +4493,13 @@ export type Database = {
           whatsapp?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "colaboradores_empregador_id_fkey"
+            columns: ["empregador_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "colaboradores_cargo_id_fkey"
             columns: ["cargo_id"]
@@ -4682,6 +4747,41 @@ export type Database = {
           },
           {
             foreignKeyName: "colaboradores_conferencia_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      comissao_destinos: {
+        Row: {
+          definido_por: string | null
+          destino: string
+          empresa_id: string
+          id: string
+          tipo_contrato: string
+          updated_at: string
+        }
+        Insert: {
+          definido_por?: string | null
+          destino: string
+          empresa_id: string
+          id?: string
+          tipo_contrato: string
+          updated_at?: string
+        }
+        Update: {
+          definido_por?: string | null
+          destino?: string
+          empresa_id?: string
+          id?: string
+          tipo_contrato?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_destinos_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "empresas"
@@ -6733,6 +6833,8 @@ export type Database = {
       departamentos: {
         Row: {
           ativo: boolean | null
+          cargo_chefe_id: string | null
+          cidade: string | null
           codigo_centro_custo: string | null
           created_at: string
           departamento_pai_id: string | null
@@ -6741,10 +6843,13 @@ export type Database = {
           id: string
           nome: string
           responsavel_id: string | null
+          uf: string | null
           updated_at: string
         }
         Insert: {
           ativo?: boolean | null
+          cargo_chefe_id?: string | null
+          cidade?: string | null
           codigo_centro_custo?: string | null
           created_at?: string
           departamento_pai_id?: string | null
@@ -6753,10 +6858,13 @@ export type Database = {
           id?: string
           nome: string
           responsavel_id?: string | null
+          uf?: string | null
           updated_at?: string
         }
         Update: {
           ativo?: boolean | null
+          cargo_chefe_id?: string | null
+          cidade?: string | null
           codigo_centro_custo?: string | null
           created_at?: string
           departamento_pai_id?: string | null
@@ -6765,9 +6873,17 @@ export type Database = {
           id?: string
           nome?: string
           responsavel_id?: string | null
+          uf?: string | null
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "departamentos_cargo_chefe_id_fkey"
+            columns: ["cargo_chefe_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "departamentos_departamento_pai_id_fkey"
             columns: ["departamento_pai_id"]
@@ -25570,6 +25686,14 @@ export type Database = {
         }
       }
       cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      definir_substitutos_do_cargo: {
+        Args: {
+          _cargo_id: string
+          _juntos?: boolean
+          _substitutos: string[]
+        }
+        Returns: undefined
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
@@ -27570,6 +27694,7 @@ export type Database = {
         | "temporario"
         | "intermitente"
         | "aprendiz"
+        | "representante"
       tipo_desligamento:
         | "sem_justa_causa"
         | "justa_causa"
@@ -27784,6 +27909,7 @@ export const Constants = {
         "temporario",
         "intermitente",
         "aprendiz",
+        "representante",
       ],
       tipo_desligamento: [
         "sem_justa_causa",

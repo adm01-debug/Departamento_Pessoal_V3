@@ -66,6 +66,7 @@ vi.mock('@/hooks/useVinculos', () => ({
 
 // Etapa 171: a página passou a checar `isAdmin` (só admin apaga cadastro) e a
 // consultar dependências antes de liberar a exclusão.
+vi.mock('@/components/colaboradores/CadastrosPendentesCard', () => ({ CadastrosPendentesCard: () => null }));
 vi.mock('@/hooks/useAuth', () => ({
   useAuth: () => ({ isAdmin: true }),
 }));
