@@ -15,7 +15,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
-import { conferirTabelas, divisorDaHora } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorDaHora, lerDivisores } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
 
@@ -165,7 +165,13 @@ Deno.serve(async (req) => {
           .lte('data', (pa as Record<string, unknown>).data_fim as string);
         const rows = (regs ?? []) as { horas_extras_50: number | null; horas_extras_100: number | null; horas_noturnas: number | null }[];
         if (rows.length > 0) {
-          const valorHora = salario_base / divisorDaHora(inssRef);
+          const { data: divisores, error: divisoresErr } = await admin
+            .from('parametros_fiscais')
+            .select('vigencia_inicio, valor_fixo')
+            .eq('tipo', 'divisor_hora')
+            .eq('ativo', true);
+          if (divisoresErr) throw divisoresErr;
+          const valorHora = salario_base / divisorDaHora(inssRef, null, lerDivisores(divisores));
           const meses = Math.max(1, Math.ceil(rows.length / 30));
           const soma = rows.reduce(
             (acc, r) =>
