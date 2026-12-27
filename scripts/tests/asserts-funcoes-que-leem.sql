@@ -42,15 +42,53 @@ SELECT pg_temp.confere('contrato: quem tem o link le o texto', r='<p>contrato 1<
 SELECT pg_temp.confere('contrato: a previa nao devolve caminho nem endereco', r='html sha256', r) FROM (SELECT pg_temp.pede('anon','SELECT string_agg(k,'' '' ORDER BY k) FROM jsonb_object_keys(public.contrato_preview_url_por_token(''chave-ficticia-numero-1'')) k') r) t;
 SELECT pg_temp.confere('contrato: link '||n||' nao mostra o texto', r ~ e, r) FROM (SELECT n, e, pg_temp.pede('anon','SELECT public.contrato_preview_url_por_token(''chave-ficticia-numero-'||n||''')') r FROM (VALUES (2,'revogado'),(3,'expirado'),(4,'indispon'),(5,'assinado'),(9,'inválido')) v(n,e)) t;
 -- com CPF informado pelo RH, o texto so abre para quem o souber; errar conta tentativa
-UPDATE public.contrato_assinatura_tokens SET cpf_esperado = '111.222.333-44', tentativas = 0 WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
+UPDATE public.contrato_assinatura_tokens SET cpf_esperado = '111.222.333-44', erros_cpf = 0 WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
 CREATE FUNCTION pg_temp.previa(c text) RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.pede('anon', format('SELECT public.contrato_preview_url_por_token(''chave-ficticia-numero-1'', %L)::text', c)) $$;
 SELECT pg_temp.confere('contrato: sem CPF pede o CPF e nao mostra nada', r = '{"requer_cpf": true}', r) FROM (SELECT pg_temp.previa(NULL) r) t;
-SELECT pg_temp.confere('contrato: CPF errado nao mostra nada', r = '{"requer_cpf": true}', r) FROM (SELECT pg_temp.previa('99999999999') r) t;
-SELECT pg_temp.confere('contrato: so o CPF errado conta tentativa', tentativas = 1, tentativas::text) FROM public.contrato_assinatura_tokens WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
+SELECT pg_temp.confere('contrato: CPF errado nao mostra nada', r ~ '"requer_cpf": true' AND r !~ 'html', r) FROM (SELECT pg_temp.previa('99999999999') r) t;
+SELECT pg_temp.confere('contrato: so o CPF errado conta', erros_cpf = 1, erros_cpf::text) FROM public.contrato_assinatura_tokens WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
 SELECT pg_temp.confere('contrato: CPF certo mostra o texto', r ~ 'contrato 1', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
-SELECT count(pg_temp.previa(lpad(n::text, 11, '0'))) > 0 FROM generate_series(1, 25) n;
-SELECT pg_temp.confere('contrato: depois de 20 erros, nem o CPF certo abre', r ~ 'Muitas tentativas', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
-UPDATE public.contrato_assinatura_tokens SET cpf_esperado = NULL, tentativas = 0 WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
+
+-- limite por link: leitura e assinatura somam
+CREATE FUNCTION pg_temp.assina(c text, n text DEFAULT '1') RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.pede('anon', format('SELECT public.contrato_assinar_por_token(''chave-ficticia-numero-%s'', %L, ''Comum Ficticio'')::text', n, c)) $$;
+CREATE FUNCTION pg_temp.vem_de(p_cab text) RETURNS void LANGUAGE sql AS $$ SELECT set_config('request.headers', p_cab, true) $$;
+SELECT pg_temp.vem_de('{"cf-connecting-ip": "203.0.113.1", "x-forwarded-for": "198.51.100.9, 10.0.0.1"}');
+SELECT pg_temp.confere('contrato: CPF errado nao assina', r ~ '"success": false' AND r ~ 'não é o do contrato', r) FROM (SELECT pg_temp.assina('99999999999') r) t;
+SELECT count(pg_temp.assina(lpad(n::text, 11, '0'))) > 0 FROM generate_series(1, 3) n;
+SELECT pg_temp.confere('contrato: cinco erros gravados', erros_cpf = 5 AND usado_em IS NULL, erros_cpf::text) FROM public.contrato_assinatura_tokens WHERE id = '00000000-0000-4000-8000-000000000071';
+SELECT pg_temp.confere('contrato: link bloqueado nao assina nem com o CPF certo', r ~ '"success": false' AND r ~ 'bloqueado', r) FROM (SELECT pg_temp.assina('11122233344') r) t;
+SELECT pg_temp.confere('contrato: link bloqueado nao mostra o texto', r ~ 'bloqueado' AND r !~ 'html', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
+SELECT pg_temp.confere('contrato: bloqueado nao conta mais', erros_cpf = 5, erros_cpf::text) FROM public.contrato_assinatura_tokens WHERE id = '00000000-0000-4000-8000-000000000071';
+SELECT pg_temp.confere('contrato: o erro guarda o endereco de quem errou', count(*) = 4, count(*)::text) FROM public.ciencia_rate_limits WHERE rpc_name = 'contrato_cpf_errado' AND ip_address = '203.0.113.1';
+
+-- limite por endereco: vale para outro link, e so para aquele endereco
+INSERT INTO public.ciencia_rate_limits (ip_address, rpc_name, identifier, success) SELECT '203.0.113.1', 'contrato_cpf_errado', 'outros links', false FROM generate_series(1, 16);
+UPDATE public.contrato_assinatura_tokens SET erros_cpf = 0 WHERE id = '00000000-0000-4000-8000-000000000071';
+SELECT pg_temp.confere('contrato: endereco com 20 erros espera', r ~ 'uma hora', r) FROM (SELECT pg_temp.assina('11122233344') r) t;
+SELECT pg_temp.confere('contrato: endereco que espera nao gasta o link', erros_cpf = 0, erros_cpf::text) FROM public.contrato_assinatura_tokens WHERE id = '00000000-0000-4000-8000-000000000071';
+SELECT pg_temp.vem_de('{"cf-connecting-ip": "203.0.113.2"}');
+SELECT pg_temp.confere('contrato: outro endereco le normalmente', r ~ 'contrato 1', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
+SELECT pg_temp.vem_de('{"cf-connecting-ip": "203.0.113.1", "x-dp-ip": "203.0.113.3"}');
+SELECT pg_temp.confere('contrato: a pagina nao troca o proprio endereco', r ~ 'uma hora', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
+UPDATE public.ciencia_rate_limits SET created_at = now() - interval '61 minutes' WHERE rpc_name = 'contrato_cpf_errado';
+SELECT pg_temp.confere('contrato: depois de uma hora volta', r ~ 'contrato 1', r) FROM (SELECT pg_temp.previa('11122233344') r) t;
+
+-- de onde vem o endereco
+CREATE FUNCTION pg_temp.endereco(papel text, cab text, p inet DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM set_config('request.jwt.claims', jsonb_build_object('role', papel)::text, true), set_config('request.headers', cab, true);
+  RETURN COALESCE(host(public.contrato_endereco_de_quem_chama(p)), 'nenhum');
+END $$;
+SELECT pg_temp.confere('endereco: ' || caso, r = e, r) FROM (SELECT caso, e, pg_temp.endereco(papel, cab, p) r FROM (VALUES
+  ('a ponte informa', 'service_role', '{"x-dp-ip":"203.0.113.7","cf-connecting-ip":"10.9.9.9"}', NULL::inet, '203.0.113.7'),
+  ('servidor sem cabecalho usa o parametro', 'service_role', '{}', '203.0.113.8', '203.0.113.8'),
+  ('pagina nao usa o parametro', 'anon', '{"cf-connecting-ip":"203.0.113.9"}', '203.0.113.8', '203.0.113.9'),
+  ('sem cf, o primeiro da lista', 'anon', '{"x-forwarded-for":"203.0.113.10, 10.0.0.1"}', NULL, '203.0.113.10'),
+  ('IPv6', 'anon', '{"cf-connecting-ip":"2001:db8::1"}', NULL, '2001:db8::1'),
+  ('cabecalho estragado', 'service_role', '{"x-dp-ip":"unknown"}', NULL, 'nenhum'),
+  ('sem cabecalho nenhum', 'anon', '', NULL, 'nenhum')) v(caso, papel, cab, p, e)) t;
+SELECT set_config('request.headers', '', true) IS NOT NULL, set_config('request.jwt.claims', '', true) IS NOT NULL;
+UPDATE public.contrato_assinatura_tokens SET cpf_esperado = NULL, erros_cpf = 0 WHERE token_hash = encode(extensions.digest('chave-ficticia-numero-1', 'sha256'), 'hex');
 SELECT pg_temp.confere('contrato: link cancelado nao abre', r ~ 'revogado', r) FROM (SELECT pg_temp.pede('anon','SELECT public.contrato_consultar_por_token(''chave-ficticia-numero-2'')') r) t;
 SELECT pg_temp.confere('contrato: link cancelado nao assina', r ~ 'revogado', r) FROM (SELECT pg_temp.pede('anon','SELECT public.contrato_assinar_por_token(''chave-ficticia-numero-2'',''22222222222'',''Comum Ficticio'')') r) t;
 SELECT pg_temp.confere('contrato: cancelado continua sem assinatura', status='enviado' AND assinado_em IS NULL, status) FROM public.contratos_gerados WHERE id='00000000-0000-4000-8000-0000000000d2';

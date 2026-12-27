@@ -5757,6 +5757,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           email_destinatario: string | null
+          erros_cpf: number
           empresa_id: string
           expira_em: string
           id: string
@@ -5778,6 +5779,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email_destinatario?: string | null
+          erros_cpf?: number
           empresa_id: string
           expira_em: string
           id?: string
@@ -5799,6 +5801,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email_destinatario?: string | null
+          erros_cpf?: number
           empresa_id?: string
           expira_em?: string
           id?: string
