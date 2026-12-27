@@ -201,6 +201,7 @@ export default function AdminClinicasPartnersPage() {
     <>
       <PageTitle title="Clínicas Credenciadas" description="Rede de clínicas parceiras para exames ocupacionais" />
       <PageLayout
+        backTo="/sst"
         title="Clínicas Credenciadas"
         description="Rede de partners para saúde ocupacional (autoagendamento, ASO digital, SLA)"
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}

@@ -466,6 +466,9 @@ const portalItem: MenuItem = { icon: UserCircle, label: 'Meu Portal', path: '/po
 
 interface AppSidebarProps {
   onSearchOpen?: () => void;
+  /** E124: controlado pelo MainLayout para a coluna e o menu recolherem juntos. */
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
 }
 
 const SidebarMenuItem = memo(function SidebarMenuItem({
@@ -724,8 +727,7 @@ const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: bool
   );
 });
 
-export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
-  const [collapsed, setCollapsed] = useState(false);
+export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed }: AppSidebarProps) {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     menuGroups.forEach((group) => {
@@ -787,7 +789,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
     <TooltipProvider delayDuration={0}>
       <aside
         className={cn(
-          'h-screen bg-sidebar border-r border-sidebar-border flex flex-col transition-all duration-300 ease-in-out',
+          'h-screen bg-sidebar border-r border-sidebar-border flex flex-col transition-[width] duration-base ease-out',
           collapsed ? 'w-16' : 'w-64'
         )}
       >
@@ -808,21 +810,23 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             <div className="flex items-center gap-0.5">
               {!collapsed && <NotificationBell />}
               {!collapsed && <ThemeToggle />}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setCollapsed(!collapsed)}
-                className="h-8 w-8 hover:bg-sidebar-accent"
-                aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
-                aria-expanded={!collapsed}
-                title={collapsed ? 'Expandir menu' : 'Recolher menu'}
-              >
-                {collapsed ? (
-                  <ChevronRight className="h-4 w-4" aria-hidden />
-                ) : (
-                  <ChevronLeft className="h-4 w-4" aria-hidden />
-                )}
-              </Button>
+              {onToggleCollapsed && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={onToggleCollapsed}
+                  className="h-8 w-8 hover:bg-sidebar-accent"
+                  aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
+                  aria-expanded={!collapsed}
+                  title={collapsed ? 'Expandir menu' : 'Recolher menu'}
+                >
+                  {collapsed ? (
+                    <ChevronRight className="h-4 w-4" aria-hidden />
+                  ) : (
+                    <ChevronLeft className="h-4 w-4" aria-hidden />
+                  )}
+                </Button>
+              )}
             </div>
           </div>
           {!collapsed && (

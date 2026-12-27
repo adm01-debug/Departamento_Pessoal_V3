@@ -2002,7 +2002,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -l '<PageLayout' src/pages -g 'Admin*Page.tsx' -g 'AmbientesDrPage.tsx' -g 'BeneficioFormPage.tsx' -g 'EmpresaFormPage.tsx' -g '!AdministracaoPapeisPage.tsx' | xargs rg --files-without-match 'backTo='` sem resultado (hoje 7). A 1366x768 e a 375, clicar no Voltar ao lado do título (aria-label "Voltar à página anterior") em /empresas/editar/:id, /beneficios/:id/editar, /admin/sst/clinicas e /admin/manutencao abre /empresas, /beneficios, /sst e /configuracoes, sem Página não encontrada.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E057, E058, E059
-- **Status:** [ ]
+- **Status:** [x] 2026-12-27 — backTo nas 18 telas: /sst (SST e admin SST), /configuracoes (administração), /ponto, /beneficios, /empresas; `rg -n backTo src/pages` = 19; tsc 0
 
 ### E124 — Liberar os 192px do menu recolhido e lembrar a escolha
 
@@ -2016,7 +2016,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '\[sidebarOpen\] = useState\(true\)' src/components/layout/MainLayout.tsx` sem resultado (hoje 1). `rg -c 'dp-menu-recolhido' src/components/layout/MainLayout.tsx` = 1 ou mais (hoje sem resultado). A 1366x768, recolher o menu faz o main começar em x=64 (hoje 256) e, ao recarregar, ele continua recolhido. A 1920 o mesmo. A 375, com a escolha recolhida gravada, a gaveta abre com os nomes dos itens.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E048
-- **Status:** [ ]
+- **Status:** [x] 2026-12-27 — MainLayout é dono do estado (`dp-menu-recolhido` no localStorage, try/catch) e passa collapsed/onToggleCollapsed; coluna w-16/w-64 acompanha; transition-[width] duration-base ease-out; 29 testes de layout OK
 
 ### E125 — Trocar a chave da transição de tela de location.key para location.pathname
 

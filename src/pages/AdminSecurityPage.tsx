@@ -130,7 +130,7 @@ export default function AdminSecurityPage() {
       title="Central de Segurança"
       description="Alertas de anomalias detectadas automaticamente pelo sistema"
       icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
-      backTo={false}
+      backTo="/configuracoes"
     >
       <div className="grid gap-4 md:grid-cols-3">
         <Card>

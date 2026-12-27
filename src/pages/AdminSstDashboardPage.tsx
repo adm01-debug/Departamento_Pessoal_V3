@@ -50,7 +50,7 @@ export default function AdminSstDashboardPage() {
   const pageProps = {
     title: 'Dashboard SST',
     description: 'SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6',
-    backTo: false as const,
+    backTo: '/sst' as const,
   };
 
   if (loadingEmpresas || isLoading) {
@@ -100,6 +100,7 @@ export default function AdminSstDashboardPage() {
 
   return (
 
+
     <div className="container mx-auto p-6 space-y-6">
       <header>
 
@@ -115,6 +116,7 @@ export default function AdminSstDashboardPage() {
           SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6
         </p>
       </header>
+
 
 
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">

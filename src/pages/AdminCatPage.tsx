@@ -258,6 +258,7 @@ export default function AdminCatPage() {
 
   return (
 
+
     <div className="p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -271,6 +272,7 @@ export default function AdminCatPage() {
             Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal.
           </p>
         </div>
+
 
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>

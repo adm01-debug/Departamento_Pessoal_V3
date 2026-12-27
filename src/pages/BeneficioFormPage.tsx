@@ -109,6 +109,7 @@ export default function BeneficioFormPage() {
         description="Configuração de novo pacote de benefícios"
       />
       <PageLayout
+        backTo="/beneficios"
         title={isEdit ? 'Editar Plano' : 'Novo Plano'}
         icon={<ArrowLeft className="h-5 w-5 cursor-pointer" onClick={() => navigate('/beneficios')} />}
       >

@@ -1,5 +1,5 @@
 // src/components/layout/MainLayout.tsx
-import { useState, type ReactNode, memo, useMemo } from 'react';
+import { useState, type ReactNode, memo, useMemo, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 // Item outros-0451: importar de './index' criava ciclo (index reexporta
 // MainLayout). Aponta direto para o modulo da Sidebar.
@@ -20,7 +20,25 @@ const MemoizedSidebar = memo(Sidebar);
 const MemoizedHeader = memo(Header);
 
 export function MainLayout({ children }: MainLayoutProps) {
-  const [sidebarOpen] = useState(true);
+  const [menuRecolhido, setMenuRecolhido] = useState(() => {
+    try {
+      return localStorage.getItem('dp-menu-recolhido') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const alternarMenu = useCallback(() => {
+    setMenuRecolhido((prev) => {
+      const proximo = !prev;
+      try {
+        localStorage.setItem('dp-menu-recolhido', proximo ? '1' : '0');
+      } catch {
+        // navegador bloqueou a gravação: a escolha vale só nesta sessão
+      }
+      return proximo;
+    });
+  }, []);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const { user } = useAuth();
@@ -47,8 +65,12 @@ export function MainLayout({ children }: MainLayoutProps) {
       {/* Guided Tour (first visit) */}
       <GuidedTour />
 
-      <div className={cn('hidden md:block transition-all duration-500 ease-in-out', sidebarOpen ? 'w-64' : 'w-16')}>
-        <MemoizedSidebar onSearchOpen={() => setCommandPaletteOpen(true)} />
+      <div className={cn('hidden md:block transition-[width] duration-base ease-out', menuRecolhido ? 'w-16' : 'w-64')}>
+        <MemoizedSidebar
+          onSearchOpen={() => setCommandPaletteOpen(true)}
+          collapsed={menuRecolhido}
+          onToggleCollapsed={alternarMenu}
+        />
       </div>
 
       {mobileSidebarOpen && (

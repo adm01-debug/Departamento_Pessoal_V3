@@ -187,7 +187,7 @@ export default function AdminOperacaoPage() {
     <PageLayout
       title="Operação"
       description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
-      backTo={false}
+      backTo="/configuracoes"
       actions={
         <Button onClick={refetchAll} variant="outline" size="sm" className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
