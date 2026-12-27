@@ -504,7 +504,7 @@ export function ESocialEventDetailsDialog({
                   variant="ghost"
                   size="icon"
                   aria-label="Copiar"
-                  className="absolute top-2 right-2  w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2  w-7 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
                   onClick={() => {
                     void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
                     toast.success('JSON copiado');

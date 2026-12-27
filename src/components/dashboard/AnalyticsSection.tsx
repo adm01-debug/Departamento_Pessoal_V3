@@ -367,7 +367,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver relatórios"
               onClick={() => navigate('/relatorios')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -492,7 +492,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver eSocial"
               onClick={() => navigate('/esocial')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -531,7 +531,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver relatórios"
               onClick={() => navigate('/relatorios')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -559,7 +559,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver colaboradores"
               onClick={() => navigate('/colaboradores')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>

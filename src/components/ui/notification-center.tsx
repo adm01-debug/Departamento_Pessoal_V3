@@ -131,7 +131,7 @@ export function NotificationCenter() {
                           e.stopPropagation();
                           excluirNotificacao(notif.id);
                         }}
-                        className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
+                        className="h-6 w-6 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
                         aria-label="Excluir notificação"
                       >
                         <X className="h-3 w-3" />
