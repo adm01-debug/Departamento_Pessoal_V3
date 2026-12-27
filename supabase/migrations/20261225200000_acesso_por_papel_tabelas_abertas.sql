@@ -197,7 +197,6 @@ BEGIN
       ('backup_logs', 'rh', 'rh', 'rh', 'rh'),
       ('beneficio_arquivos', 'rh', 'rh', 'rh', 'rh'),
       ('personnel_budget', 'rh', 'rh', 'rh', 'rh'),
-      ('provisao_auditoria', 'rh', 'rh', 'rh', 'rh'),
       ('afastamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('dependentes', 'proprio_rh', 'rh', 'rh', 'rh'),
       ('exames_agendamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
@@ -272,6 +271,10 @@ BEGIN
   END LOOP;
 END
 $migration$;
+
+-- provisao_auditoria tem uma regra so, e o invariante oficial exige que continue assim: o gestor sai dela.
+ALTER POLICY "Auditoria de provisao para perfis internos" ON public.provisao_auditoria
+  USING (public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id));
 
 -- O papel comum estava com leitura de folha e de admissoes liberada na matriz
 -- que o front consulta.

@@ -6,7 +6,8 @@
 --   1. a policy existe, e RESTRICTIVE e vale so para authenticated;
 --   2. a regra confere o papel do nivel (gestor so entra onde foi previsto);
 --   3. onde a leitura ou a inclusao fica aberta, nao sobrou policy;
---   4. o papel comum nao le folha nem admissoes na matriz.
+--   4. o papel comum nao le folha nem admissoes na matriz;
+--   5. provisao_auditoria tem uma regra so, de leitura, sem o gestor.
 WITH niveis(tabela, leitura, inclusao, alteracao, exclusao) AS (
   VALUES
     ('certificados_digitais', 'rh', 'rh', 'rh', 'rh'),
@@ -162,7 +163,6 @@ WITH niveis(tabela, leitura, inclusao, alteracao, exclusao) AS (
     ('backup_logs', 'rh', 'rh', 'rh', 'rh'),
     ('beneficio_arquivos', 'rh', 'rh', 'rh', 'rh'),
     ('personnel_budget', 'rh', 'rh', 'rh', 'rh'),
-    ('provisao_auditoria', 'rh', 'rh', 'rh', 'rh'),
     ('afastamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
     ('dependentes', 'proprio_rh', 'rh', 'rh', 'rh'),
     ('exames_agendamentos', 'proprio_rh', 'rh', 'rh', 'rh'),
@@ -227,5 +227,9 @@ SELECT CASE WHEN NOT EXISTS (
 AND NOT EXISTS (
   SELECT 1 FROM public.permissions
   WHERE role = 'user' AND action = 'read' AND resource IN ('folha', 'admissoes') AND allowed
+)
+AND (
+  SELECT count(*) = 1 AND bool_and(cmd = 'SELECT' AND qual LIKE '%pode_gerir_rh%' AND qual NOT LIKE '%gestor%')
+    FROM pg_policies WHERE schemaname = 'public' AND tablename = 'provisao_auditoria'
 )
 THEN 'ok' ELSE 'FALHOU: trava por papel ausente, incompleta ou com regra errada' END;

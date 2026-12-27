@@ -60,6 +60,14 @@ CREATE FUNCTION public.sou_o_colaborador(_colaborador_id uuid) RETURNS boolean
 CREATE FUNCTION public.minhas_empresas() RETURNS SETOF uuid
   LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$
   SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() \$\$;
+CREATE FUNCTION public.pode_gerir_rh(_empresa_id uuid) RETURNS boolean
+  LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$
+  SELECT has_role(auth.uid(), 'rh') AND _empresa_id IN (SELECT minhas_empresas()) \$\$;
+CREATE TABLE public.provisao_auditoria (id serial, empresa_id uuid);
+ALTER TABLE public.provisao_auditoria ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Auditoria de provisao para perfis internos" ON public.provisao_auditoria FOR SELECT TO authenticated
+  USING (public.is_admin(auth.uid()) OR ((public.has_role(auth.uid(), 'rh') OR public.has_role(auth.uid(), 'gestor')) AND empresa_id IN (SELECT public.minhas_empresas())));
+INSERT INTO public.provisao_auditoria (empresa_id) VALUES ('$EMPRESA');
 
 DO \$\$
 DECLARE t text;
@@ -104,6 +112,8 @@ incluir() { como "$1" "WITH d AS (INSERT INTO public.$2 (empresa_id, colaborador
 confere 'antes: a policy confere so a empresa (leitura)' 2 "$(ler "$COMUM" certificados_digitais)"
 confere 'antes: a policy confere so a empresa (exclusao)' 2 "$(apagar "$COMUM" pensoes)"
 
+confere 'antes: gestor lia a auditoria de provisao' 1 "$(ler "$GESTOR" provisao_auditoria)"
+
 docker cp "$BASE.sql" "$NAME":/tmp/m.sql
 docker cp "$BASE.verify.sql" "$NAME":/tmp/v.sql
 confere 'sidecar reprova antes da migration' 'FALHOU: trava por papel ausente, incompleta ou com regra errada' "$(run_psql -qAt -f /tmp/v.sql)"
@@ -111,6 +121,7 @@ run_psql -q -1 -f /tmp/m.sql >/dev/null 2>&1
 run_psql -q -1 -f /tmp/m.sql >/dev/null 2>&1 # reaplicar nao pode quebrar
 confere 'sidecar aprova depois (e a migration reaplica)' ok "$(run_psql -qAt -f /tmp/v.sql)"
 
+confere 'auditoria de provisao: RH le, gestor e RH de outra empresa nao' '1 0 0' "$(ler "$RH" provisao_auditoria) $(ler "$GESTOR" provisao_auditoria) $(ler "$RH_OUTRA" provisao_auditoria)"
 confere 'rh: comum nao le certificado' 0 "$(ler "$COMUM" certificados_digitais)"
 confere 'rh: gestor nao le certificado' 0 "$(ler "$GESTOR" certificados_digitais)"
 confere 'rh: RH le certificado' 2 "$(ler "$RH" certificados_digitais)"

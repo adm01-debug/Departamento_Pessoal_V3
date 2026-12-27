@@ -23,7 +23,6 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getOrCreateTraceId } from '../_shared/trace.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
-import { podeGerirRh, type AdminClient } from '../_shared/authz.ts';
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -195,13 +194,8 @@ export async function handler(req: Request): Promise<Response> {
       admin.rpc('is_admin', { _user_id: userId }),
     ]);
     if (!belongs && !isAdm) return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
-<<<<<<< HEAD
-    // Totais da folha só para RH/admin; os demais indicadores são de operação.
-    const veFolha = await podeGerirRh(admin as unknown as AdminClient, userId, empresaId);
-=======
     // O cabeçalho de todos usa a saúde do sistema; quadro, folha e eSocial são do RH.
     const ehRh = await podeGerirRh(admin as unknown as AdminClient, userId, empresaId);
->>>>>>> origin/main
 
     // Rate limit
     const rl = await checkRateLimit(admin, { key: `metricas:${userId}`, limit: 60, windowSec: 60 });
@@ -238,11 +232,7 @@ export async function handler(req: Request): Promise<Response> {
       // Bridge KPIs (P3-054)
       getBridgeKpis(userClient2, empresaId),
       // Folha KPIs via MV (P4-072)
-<<<<<<< HEAD
-      veFolha ? getFolhaKpis(userClient2, empresaId) : Promise.resolve(null),
-=======
       ehRh ? getFolhaKpis(userClient2, empresaId) : null,
->>>>>>> origin/main
     ]);
 
     // ── Processamento dos resultados ───────────────────────────
