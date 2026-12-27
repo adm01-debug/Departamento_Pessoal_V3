@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
+  PENDENTES,
   colunasDoGatilho,
   conferir,
   funcoesDasMigrations,
@@ -88,4 +89,8 @@ test('aceita a coluna que a própria migration cria e a exceção revisada', () 
     }),
     []
   );
+});
+
+test('todo defeito conhecido diz qual PR conserta', () => {
+  for (const [nome, pr] of PENDENTES) assert.match(pr, /^#\d+$/, nome);
 });

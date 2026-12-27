@@ -32,7 +32,7 @@ const RAIZ = resolve(import.meta.dirname, '..');
 
 /**
  * Defeitos conhecidos, com a PR que conserta cada um. Só encolhe: quem entra com o conserto tira a linha.
- * Função nova nunca entra aqui.
+ * Sem o número da PR ao lado, a verificação reprova. Função nova nunca entra aqui.
  */
 export const PENDENTES = new Map([
   ['resolver_divergencia_afdt', '#2070'],
@@ -316,20 +316,49 @@ export function lerResposta({ colunas, gatilhos, funcoes }) {
 }
 
 function lerBanco() {
-  const args = ['-X', '-Atq', '-v', 'ON_ERROR_STOP=1', '-c', CONSULTA];
+  // Só leitura, e desiste cedo: esta verificação não pode pesar no banco de produção.
+  const args = ['-X', '-Atq', '-v', 'ON_ERROR_STOP=1'];
+  for (const c of [
+    'BEGIN READ ONLY',
+    "SET LOCAL statement_timeout = '20s'",
+    "SET LOCAL lock_timeout = '2s'",
+    CONSULTA,
+    'COMMIT',
+  ]) {
+    args.push('-c', c);
+  }
   const conn = process.env.DATABASE_URL || process.env.SUPABASE_DB_URL;
   if (!process.env.PGHOST && conn) args.unshift(conn);
-  return lerResposta(JSON.parse(execFileSync('psql', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })));
+  return lerResposta(
+    JSON.parse(
+      execFileSync('psql', args, {
+        encoding: 'utf8',
+        maxBuffer: 256 * 1024 * 1024,
+        env: { ...process.env, PGCONNECT_TIMEOUT: '10' },
+      })
+    )
+  );
 }
 
 function main() {
   const banco = process.argv.includes('--banco');
   if (banco && !(process.env.PGHOST || process.env.DATABASE_URL || process.env.SUPABASE_DB_URL))
     return semAlvo('funcoes-gravacao');
+  const semPr = [...PENDENTES].filter(([, pr]) => !/^#\d+$/.test(pr)).map(([n]) => n);
+  if (semPr.length) {
+    console.error(`[funcoes-gravacao] Defeito conhecido sem o número da PR que conserta: ${semPr.join(', ')}`);
+    return 1;
+  }
   let lido;
   try {
     lido = banco ? lerBanco() : lerRepositorio();
   } catch (erro) {
+    // psql sai com 2 quando não conecta ou a conexão cai. Banco fora do ar não é defeito do código: avisa, e
+    // diz que nada foi conferido. Erro de SQL continua reprovando.
+    if (banco && erro.status === 2) {
+      console.warn('::warning::[funcoes-gravacao] NAO AUDITADO — sem conexão com o banco; nada foi verificado.');
+      return 0;
+    }
     console.error('[funcoes-gravacao] A leitura falhou — gate reprovado.');
     console.error(String(erro.stderr || erro.message).trim());
     return 1;

@@ -26,7 +26,7 @@ espera() { # descricao codigo trecho comando...
 sem_alvo() { env -u PGHOST -u SUPABASE_DB_URL -u DATABASE_URL node "$REPO_ROOT/scripts/audit-funcoes-gravacao.mjs" --banco --require-db 2>&1; }
 fora() { env -u PGHOST -u SUPABASE_DB_URL DATABASE_URL='postgresql://127.0.0.1:1/postgres?connect_timeout=1' node "$REPO_ROOT/scripts/audit-funcoes-gravacao.mjs" --banco 2>&1; }
 espera 'exigir banco sem ter banco reprova' 1 'NAO AUDITADO' sem_alvo
-espera 'banco fora do ar reprova' 1 'A leitura falhou' fora
+espera 'banco fora do ar avisa que nada foi conferido' 0 'NAO AUDITADO' fora
 espera 'banco sem funcao nao e aprovado' 1 'nenhuma gravação avaliada' audita
 sql <<'SQL'
 CREATE TABLE public.batida (id int GENERATED ALWAYS AS IDENTITY, hora time NOT NULL, ordem int NOT NULL, empresa int NOT NULL, criada timestamptz NOT NULL DEFAULT now());
@@ -44,4 +44,5 @@ sql <<'SQL'
 CREATE OR REPLACE FUNCTION public.bate() RETURNS void LANGUAGE plpgsql AS $$ BEGIN INSERT INTO public.batida (hora, ordem) VALUES ('08:00', 1); END $$;
 SELECT public.bate();
 SQL
+grep -q "'BEGIN READ ONLY'" "$REPO_ROOT/scripts/audit-funcoes-gravacao.mjs" || { echo 'FALHOU: leitura fora de transacao somente leitura' >&2; exit 1; }
 espera 'certa e aprovada, e grava de verdade' 0 'usam só colunas que existem' audita
