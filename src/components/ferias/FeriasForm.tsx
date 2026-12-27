@@ -24,6 +24,7 @@ import {
   validarInicioFerias,
   validarSaldoFerias,
 } from '@/utils/regrasSolicitacaoFerias';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Insertable } from '@/integrations/supabase/database.types';
 
 interface FeriasFormProps {
@@ -179,7 +180,7 @@ function FeriasFormBody({
         diasFerias: base.dias_gozo,
         diasAbono: abono,
         emDobra: periodo.em_dobra === true,
-        ano: new Date().getFullYear(),
+        competencia: currentCompetenciaLocal(),
       });
     } catch (e) {
       // Exercício sem tabela oficial de INSS/IRRF: avisa em vez de falhar calado.

@@ -11,6 +11,8 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import type { Json } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { conferirTabelas } from '@/calculators/tabelas';
+import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
 
 export function useCalculoFolha() {
   const [resultado, setResultado] = useState<CalculoResultado | null>(null);
@@ -30,14 +32,15 @@ export function useCalculoFolha() {
       empresaId: string;
       competencia: string;
       salarioBase: number;
-      params?: Omit<CalculoParams, 'ano'>;
+      params?: Omit<CalculoParams, 'competencia'>;
     }) => {
       setIsCalculando(true);
 
       try {
+        const tabelasProvisorias = conferirTabelas(competencia);
         const res = folhaCalc.processar(salarioBase, {
           ...params,
-          ano: Number(competencia.slice(0, 4)),
+          competencia,
           percentualNoturno: params?.percentualNoturno ?? (await parametrosFolhaService.percentualNoturno()),
         });
         setResultado(res);
@@ -93,7 +96,7 @@ export function useCalculoFolha() {
                 inss_mes: res.inss,
                 irrf_mes: res.irrf,
                 fgts_mes: res.fgts,
-                detalhes: res as unknown as Json,
+                detalhes: comMarcaProvisoria(res, tabelasProvisorias) as unknown as Json,
               },
               'useCalculoFolha:folha_itens'
             ),
