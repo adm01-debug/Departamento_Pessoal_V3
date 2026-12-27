@@ -25,13 +25,21 @@ export const metricasSchema = z.object({
   empresaId: uuidPg('ID da empresa deve ser um UUID válido'),
 });
 
+/**
+ * Webhook de entrada. `v1` é o contrato original (e o padrão de quem não manda
+ * `version`), em descontinuação; `v2` exige `timestamp` do evento. Versão
+ * desconhecida é recusada: antes era processada como v1 em silêncio.
+ */
 export const webhookSchema = z.object({
   event_id: z.string().min(1, 'event_id é obrigatório para idempotência').max(128),
   event: z.string().min(1, 'Evento é obrigatório').max(128),
   data: z.record(z.any()),
   timestamp: z.string().datetime().optional(),
-  version: z.string().optional().default('v1'),
-}).strict();
+  version: z.enum(['v1', 'v2']).optional().default('v1'),
+}).strict().refine((b) => b.version !== 'v2' || b.timestamp !== undefined, {
+  message: 'timestamp é obrigatório na v2',
+  path: ['timestamp'],
+});
 
 export const healthcheckSchema = z.object({}).strict();
 
@@ -53,8 +61,10 @@ export const holeriteSchema = z.object({
   colaboradorId: uuidPg('ID do colaborador deve ser um UUID válido'),
   competencia: z.string()
     .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM')
-    .refine((value) => value.startsWith('2025-') || value.startsWith('2026-'), {
-      message: 'Tabela INSS homologada somente para competências de 2025 e 2026',
+    // Espelha src/schemas/common.ts: o schema valida a FORMA, a homologação da
+    // tabela é decidida pelo motor (_shared/inss.ts, _shared/irrf.ts).
+    .refine((value) => Number(value.slice(0, 4)) >= 2025, {
+      message: 'Competência anterior a 2025 não é suportada',
     }),
 });
 

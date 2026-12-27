@@ -185,19 +185,41 @@ export function createErrorResponse(
   );
 }
 
-export function createValidationErrorResponse(zodError: z.ZodError, req?: Request): Response {
-  const fields = zodError.errors.map((err) => ({
-    field: err.path.join('.'),
-    message: err.message,
-  }));
+/** Teto de campos devolvidos: lote grande e inválido não vira resposta gigante. */
+const MAX_CAMPOS_DE_ERRO = 50;
+
+/**
+ * Formato ÚNICO das falhas de validação (422 `VALIDATION_ERROR`), com ao menos
+ * um item em `fields`. Erro do corpo inteiro sai em `body`; campo desconhecido
+ * de schema `.strict()` sai com o próprio nome.
+ */
+export function createValidationErrorResponse(
+  zodError: { issues: z.ZodIssue[] },
+  req?: Request,
+): Response {
+  const fields = zodError.issues.flatMap((issue) => {
+    const base = issue.path.join('.');
+    if (issue.code === 'unrecognized_keys') {
+      return issue.keys.map((chave) => ({
+        field: base ? `${base}.${chave}` : chave,
+        message: 'Campo não reconhecido',
+      }));
+    }
+    return [{ field: base || 'body', message: issue.message }];
+  });
 
   return createErrorResponse(
     'Erro de validação nos dados fornecidos',
     422,
     'VALIDATION_ERROR',
-    fields,
+    fields.slice(0, MAX_CAMPOS_DE_ERRO),
     req,
   );
+}
+
+/** Mesma falha 422, para regra de campo que depende de algo fora do schema. */
+export function createFieldErrorResponse(field: string, message: string, req?: Request): Response {
+  return createErrorResponse(message, 422, 'VALIDATION_ERROR', [{ field, message }], req);
 }
 
 const DEFAULT_MAX_PAYLOAD_BYTES = 256 * 1024; // 256 KB
@@ -293,7 +315,7 @@ export async function parseJsonBody(
 
 export async function validateRequest<T>(
   req: Request,
-  schema: z.Schema<T>,
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
   maxBytes: number = DEFAULT_MAX_PAYLOAD_BYTES
 ): Promise<{ data?: T; errorResponse?: Response }> {
   const { body, errorResponse } = await parseJsonBody(req, maxBytes);
