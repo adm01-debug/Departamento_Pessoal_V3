@@ -9,14 +9,13 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
-import { dividirHalfUp } from '../_shared/bigint-arredondamento.ts';
 import { avos13DoAno } from './avos.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
-import { calcularINSSCents } from '../_shared/inss.ts';
-import { calcIRRF } from '../_shared/irrf.ts';
+import { calcular13 } from '../_shared/decimoTerceiro.ts';
+import { somaCents } from '../_shared/money.ts';
 import { conferirTabelas } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 
@@ -37,6 +36,9 @@ const BodySchema = z.object({
   data_desligamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   dependentes_irrf: z.number().int().min(0).max(30).optional().default(0),
   pensao_alimenticia: z.number().min(0).max(1_000_000).optional().default(0),
+  // O que foi pago de verdade na 1ª parcela. Sem isto a 2ª desconta metade do valor
+  // de hoje, e quem teve aumento no segundo semestre recebia a menos.
+  primeira_parcela_paga: z.number().min(0).max(1_000_000).optional(),
 });
 
 function json(body: unknown, status = 200): Response {
@@ -49,14 +51,6 @@ function json(body: unknown, status = 200): Response {
 // ---- Cálculos em BigInt centavos ----
 function reaisToCents(v: number): bigint {
   return BigInt(Math.round(v * 100));
-}
-function centsToReais(c: bigint): number {
-  return Number(c) / 100;
-}
-
-// IRRF da tabela vigente na competência (inclui a redução da Lei 15.270/2025), em centavos
-function calcularIRRFCents(brutoCents: bigint, dependentes: number, competencia: string): bigint {
-  return reaisToCents(calcIRRF(centsToReais(brutoCents), dependentes, competencia));
 }
 
 // Etapa 110 do QA: avos do 13º proporcional do ano de admissão. A fração conta
@@ -184,9 +178,9 @@ serve(async (req: Request): Promise<Response> => {
         diasAfastamentoPorMes: afastPorMes,
       }).avos;
     } else {
-      // Sem detalhe mensal: o total de dias vira meses inteiros de 15 dias
-      // (pior caso do trabalhador, nunca aumenta avos).
-      avos = Math.max(0, avos - Math.floor(d.dias_afastamento_ano / 15));
+      // Sem detalhe mensal: cada 30 dias tira um avo. Antes a divisão era por 15 e
+      // um mês de afastamento tirava dois avos.
+      avos = Math.max(0, avos - Math.floor(d.dias_afastamento_ano / 30));
     }
 
     if (avos === 0) {
@@ -198,37 +192,19 @@ serve(async (req: Request): Promise<Response> => {
     if (salarioMedioCents > MAX_SALARIO_CENTS) {
       return json({ success: false, error: 'Salário excede limite operacional', code: 'PAYLOAD_TOO_LARGE' }, 413);
     }
-    // Item folha-paga-0307: bruto e parcelas em half-up (o truncamento nativo
-    // tirava centavos do trabalhador e do total da folha).
-    const brutoIntegralCents = dividirHalfUp(salarioMedioCents * BigInt(avos), 12n);
-
-    // Parcelas
-    let valorParcelaCents = 0n;
-    let inssCents = 0n;
-    let irrfCents = 0n;
-    let adiantamento1Cents = 0n;
-    let dataLimite: string;
-
-    if (d.parcela === '1') {
-      valorParcelaCents = dividirHalfUp(brutoIntegralCents, 2n);
-      dataLimite = `${anoRef}-11-30`;
-    } else if (d.parcela === '2') {
-      adiantamento1Cents = dividirHalfUp(brutoIntegralCents, 2n);
-      inssCents = calcularINSSCents(brutoIntegralCents, d.competencia);
-      irrfCents = calcularIRRFCents(brutoIntegralCents, d.dependentes_irrf, d.competencia);
-      valorParcelaCents = brutoIntegralCents - adiantamento1Cents;
-      dataLimite = `${anoRef}-12-20`;
-    } else {
-      // integral: única tributação (rescisão etc.)
-      inssCents = calcularINSSCents(brutoIntegralCents, d.competencia);
-      irrfCents = calcularIRRFCents(brutoIntegralCents, d.dependentes_irrf, d.competencia);
-      valorParcelaCents = brutoIntegralCents;
-      dataLimite = `${anoRef}-12-20`;
-    }
-
-    const pensaoCents = reaisToCents(d.pensao_alimenticia);
-    const totalDescontosCents = inssCents + irrfCents + pensaoCents;
-    const liquidoCents = valorParcelaCents - totalDescontosCents;
+    // Mesma conta da tela (`_shared/decimoTerceiro.ts`): 1ª parcela sem desconto;
+    // na 2ª, INSS e IRRF sobre o valor cheio, com a pensão abatendo o IRRF.
+    const calculo = calcular13({
+      salarioBase: d.salario_base,
+      mediaVariaveis: d.media_variaveis,
+      avos,
+      parcela: d.parcela,
+      primeiraParcelaPaga: d.primeira_parcela_paga,
+      dependentes: d.dependentes_irrf,
+      pensao: d.pensao_alimenticia,
+      competencia: d.competencia,
+    });
+    const dataLimite = d.parcela === '1' ? `${anoRef}-11-30` : `${anoRef}-12-20`;
 
     // A 1ª parcela não tem desconto: só a quitação depende da tabela de INSS/IRRF.
     const tabelasProvisorias = d.parcela === '1' ? [] : conferirTabelas(d.competencia, ['INSS', 'IRRF']);
@@ -241,17 +217,18 @@ serve(async (req: Request): Promise<Response> => {
       proventos: {
         salario_base: d.salario_base,
         media_variaveis: d.media_variaveis,
-        valor_bruto_integral: centsToReais(brutoIntegralCents),
-        valor_parcela: centsToReais(valorParcelaCents),
+        valor_bruto_integral: calculo.brutoIntegral,
+        valor_parcela: calculo.valorParcela,
       },
       descontos: {
-        inss: centsToReais(inssCents),
-        irrf: centsToReais(irrfCents),
-        pensao_alimenticia: centsToReais(pensaoCents),
-        adiantamento_1_parcela: centsToReais(adiantamento1Cents),
-        total: centsToReais(totalDescontosCents),
+        inss: calculo.inss,
+        irrf: calculo.irrf,
+        pensao_alimenticia: calculo.pensao,
+        adiantamento_1_parcela: calculo.adiantamento,
+        total: somaCents([calculo.inss, calculo.irrf, calculo.pensao]),
       },
-      liquido: centsToReais(liquidoCents),
+      fgts: calculo.fgts,
+      liquido: calculo.liquido,
       data_limite_pagamento: dataLimite,
       calculado_em: new Date().toISOString(),
       ...(tabelasProvisorias.length > 0 ? { tabelas_provisorias: tabelasProvisorias } : {}),

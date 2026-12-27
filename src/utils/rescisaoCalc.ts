@@ -37,6 +37,7 @@ import {
   parcelaSeguroDesemprego,
   SEGURO_SEM_TABELA,
 } from '../../supabase/functions/_shared/seguroDesemprego';
+import { avosDesdeInicio, avosMesCivil } from '../../supabase/functions/_shared/avos';
 import { conferirTabelas } from '@/calculators/tabelas';
 import { signCalculation } from '@/calculators/auditHelper';
 import { roundCents, somaCents, truncCents } from '@/lib/money';
@@ -48,33 +49,8 @@ const round2 = roundCents;
 const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
-/**
- * Calcula a quantidade de meses (avos) proporcionais entre duas datas.
- * Considera a regra da CLT: fração igual ou superior a 15 dias conta como mês integral.
- */
-export function calcularAvos(inicio: Date, fim: Date): number {
-  if (fim < inicio) return 0;
-
-  let meses = (fim.getFullYear() - inicio.getFullYear()) * 12;
-  meses += fim.getMonth() - inicio.getMonth();
-
-  const diaInicio = inicio.getDate();
-  const diaFim = fim.getDate();
-
-  if (diaFim < diaInicio - 1) {
-    meses--;
-  }
-
-  const anoRef = inicio.getFullYear();
-  const mesRef = inicio.getMonth() + meses;
-  // Clamp diaInicio to the last valid day of mesRef (avoids Jan 31 + 1 month = Mar 3 overflow).
-  const ultimoDiaMesRef = new Date(anoRef, mesRef + 1, 0).getDate();
-  const dataReferencia = new Date(anoRef, mesRef, Math.min(inicio.getDate(), ultimoDiaMesRef));
-  const diffTime = fim.getTime() - dataReferencia.getTime();
-  const diasRestantes = Math.floor(diffTime / DIA_MS);
-
-  return diasRestantes >= 15 ? meses + 1 : meses;
-}
+/** Avos de férias, contados da admissão. O 13º usa `avosMesCivil` (mês do calendário). */
+export const calcularAvos = avosDesdeInicio;
 
 /**
  * Anos completos de serviço pela regra do aniversário (Lei 12.506/2011:
@@ -147,11 +123,10 @@ export interface RescisaoResult {
   /**
    * Base × encargo de cada retenção, montado AQUI dentro, onde os números são
    * calculados. A tela não deriva base nenhuma: INSS e IRRF são progressivos e
-   * incidem em duas parcelas separadas (saldo e 13º, cada uma na sua tabela),
-   * o INSS tem teto e o IRRF conta dependentes só no saldo — somar as bases e
-   * dividir pela retenção total daria um percentual que o motor nunca usou. A
-   * multa do FGTS incide sobre `saldo informado + FGTS da rescisão`, não só
-   * sobre o saldo informado.
+   * incidem em duas parcelas separadas (saldo e 13º, cada uma na sua tabela) e
+   * o INSS tem teto — somar as bases e dividir pela retenção total daria um
+   * percentual que o motor nunca usou. A multa do FGTS incide sobre `saldo
+   * informado + FGTS da rescisão`, não só sobre o saldo informado.
    *
    * Opcional porque rescisão já gravada no banco não tem essa memória: a tela
    * omite a tabela nesse caso, em vez de recalcular base a partir do resultado
@@ -302,7 +277,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   // seguinte (ex.: desligamento em 15/nov projetava p/ jan → meses13 = 0).
   const inicioAno = new Date(desligamento.getFullYear(), 0, 1);
   const dataBase13 = admissao > inicioAno ? admissao : inicioAno;
-  const meses13 = Math.min(12, calcularAvos(dataBase13, dataFimProjetada));
+  const meses13 = Math.min(12, avosMesCivil(dataBase13, dataFimProjetada));
 
   let decimoTerceiro = 0;
   if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
@@ -389,7 +364,8 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const inss = somaCents([inssSaldo, inss13]);
 
   const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, dataDesligamento);
-  const irrf13 = calcularIRRF(decimoTerceiro, 0, 0, false, dataDesligamento);
+  // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
+  const irrf13 = calcularIRRF(decimoTerceiro, dependentes, 0, false, dataDesligamento);
   const irrf = somaCents([irrfSaldo, irrf13]);
 
   // Memória de cálculo: cada parcela com a base que ela realmente usou acima.
