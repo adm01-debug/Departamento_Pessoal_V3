@@ -338,6 +338,9 @@ export async function handler(req: Request): Promise<Response> {
       fgts: number;
       total_descontos: number;
       salario_liquido: number;
+      baseInss: number;
+      baseIrrf: number;
+      baseFgts: number;
     }
     const itens: FolhaItemCalculado[] = [];
     // Etapa 241 (ER-22): `itens` é esvaziado a cada chunk de 500 logo depois de
@@ -732,6 +735,7 @@ export async function handler(req: Request): Promise<Response> {
           inss, irrf, fgts,
           total_descontos: descontos,
           salario_liquido: liquido,
+          baseInss, baseIrrf, baseFgts,
         });
         totalItens += 1;
 
@@ -824,6 +828,10 @@ export async function handler(req: Request): Promise<Response> {
           inss: item.inss,
           irrf: item.irrf,
           fgts: item.fgts,
+          // As guias saem daqui: mesma chave que a tela grava (folhaCalc.processar).
+          baseInss: item.baseInss,
+          baseIrrf: item.baseIrrf,
+          baseFgts: item.baseFgts,
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
           divisor_hora: divisoresDoMes(competencia, jornadaPorColaborador.get(item.colaborador_id), divisores),
           ...(feriasPorColaborador.has(item.colaborador_id) && { ferias: marcaFerias(feriasPorColaborador.get(item.colaborador_id)!) }),
