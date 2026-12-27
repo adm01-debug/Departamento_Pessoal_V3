@@ -1031,7 +1031,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-\[13px\]' src/components/layout/AppSidebar.tsx = 0 (hoje 1). Em 1366x768, os itens do menu computam 14px, e a quantidade de nomes cortados (scrollWidth maior que clientWidth) não passa da de hoje; medir antes e depois com todos os grupos abertos. Em 375, a gaveta do menu mostra os mesmos itens sem rolagem lateral. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E063 — Padronizar eixos e legendas dos gráficos em 12 px com uma única constante
 
