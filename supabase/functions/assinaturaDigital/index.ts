@@ -147,7 +147,8 @@ export async function handler(req: Request): Promise<Response> {
 
     const { data: tokens, error } = await supabase
       .from('admissao_tokens')
-      .select('id, token, contrato_assinado, assinado_em, data_expiracao, admissoes(nome, cargo)')
+      // Sem o token: quem tem o token do link assina no lugar do candidato.
+      .select('id, contrato_assinado, assinado_em, data_expiracao, admissoes(nome, cargo)')
       .order('created_at', { ascending: false })
       .limit(100);
     if (error) throw error;
