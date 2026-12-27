@@ -469,8 +469,7 @@ o inventário gerado está defasado. Total de código: **27.819 linhas** de `.ts
 
 Legenda: `RL` = chama `checkRateLimit`; `AAL2` = `requireAal2`; `Idem` = `beginIdempotency`;
 `chamadores` = `src / outras edges / e2e / ci` (de `edges.json`).
-`MEMBERSHIP-ONLY` = confirma só que o usuário pertence à empresa, sem checar papel — o anti-padrão que o
-próprio repo documenta em `_shared/authz.ts:14-19`.
+`ver registro interno` = item de autorização em correção; o detalhe não fica neste repositório.
 
 | #   | Function                       | verify_jwt | Modelo de autorização (evidência em `inv-edge-auth.md` §3)                         | RL      | AAL2    | Idem                    | Chamadores    |
 | --- | ------------------------------ | ---------- | ---------------------------------------------------------------------------------- | ------- | ------- | ----------------------- | ------------- |
@@ -485,7 +484,7 @@ próprio repo documenta em `_shared/authz.ts:14-19`.
 | 9   | `auth-login`                   | **false**  | pré-auth: rate limit IP + e-mail + lockout fail-closed                             | sim     | —       | —                       | 2/0/1/1       |
 | 10  | `backup`                       | true       | `user_roles = admin` lido direto com service_role                                  | sim     | **sim** | —                       | 2/0/1/0       |
 | 11  | `backup-automatico`            | true       | `is_admin` + pertence à empresa                                                    | sim     | —       | —                       | 1/0/0/0       |
-| 12  | `cache`                        | true       | **MEMBERSHIP-ONLY** em `query_cached` (queries com service_role)                   | sim     | —       | —                       | 4/0/0/5       |
+| 12  | `cache`                        | true       | ver registro interno                                                               | sim     | —       | —                       | 4/0/0/5       |
 | 13  | `calcular-13-salario`          | true       | `requireRh`                                                                        | sim     | —       | caseira                 | 3/0/0/0       |
 | 14  | `calcular-ferias`              | true       | `requireRh`                                                                        | sim     | —       | —                       | 1/0/0/0       |
 | 15  | `calcular-folha`               | true       | `requireRh`                                                                        | sim     | —       | **sim**                 | 4/1/0/1       |
@@ -502,7 +501,7 @@ próprio repo documenta em `_shared/authz.ts:14-19`.
 | 26  | `enviar-esocial`               | true       | `requireRh`                                                                        | sim     | **sim** | **sim**                 | 2/0/0/0       |
 | 27  | `enviar-relatorio`             | true       | `REPORT_SCHEDULER_SECRET` **ou** `requireRh`                                       | sim     | —       | **sim**                 | 2/1/0/0       |
 | 28  | `exportacao`                   | true       | `requireRh` + `is_admin` + AAL2                                                    | sim     | **sim** | —                       | 1/0/0/0       |
-| 29  | `external-db-bridge`           | true       | **MEMBERSHIP-ONLY** (`assertTenantScope`) + RLS do JWT no banco externo            | sim     | —       | **sim**                 | 3/0/3/2       |
+| 29  | `external-db-bridge`           | true       | ver registro interno                                                               | sim     | —       | **sim**                 | 3/0/3/2       |
 | 30  | `fechar-folha`                 | true       | `requireRh` + AAL2                                                                 | sim     | **sim** | **sim**                 | 3/0/0/1       |
 | 31  | `fgts-digital`                 | true       | `requireRh`                                                                        | sim     | —       | **sim**                 | 1/0/0/0       |
 | 32  | `folha-metrics`                | true       | `get_user_roles` direto                                                            | sim     | —       | **sim**                 | 1/0/0/0       |
@@ -511,34 +510,34 @@ próprio repo documenta em `_shared/authz.ts:14-19`.
 | 35  | `gerar-contrato-pdf`           | true       | `requireRh`                                                                        | sim     | —       | —                       | 1/0/0/0       |
 | 36  | `gerar-guias`                  | true       | `requireRh`                                                                        | sim     | —       | —                       | 2/0/0/0       |
 | 37  | `gerar-holerite`               | true       | `requireSelfOrRh`                                                                  | sim     | —       | —                       | 1/0/0/0       |
-| 38  | `gerar-ltcat-os`               | true       | **MEMBERSHIP-ONLY** (`user_empresas`)                                              | sim     | —       | —                       | 2/0/0/0       |
+| 38  | `gerar-ltcat-os`               | true       | ver registro interno                                                               | sim     | —       | —                       | 2/0/0/0       |
 | 39  | `gerar-medida-disciplinar-pdf` | true       | `requireRh`                                                                        | sim     | —       | —                       | 2/0/0/0       |
-| 40  | `gerar-pgr`                    | true       | **MEMBERSHIP-ONLY** (`user_empresas`)                                              | sim     | —       | —                       | 1/0/0/0       |
+| 40  | `gerar-pgr`                    | true       | ver registro interno                                                               | sim     | —       | —                       | 1/0/0/0       |
 | 41  | `healthcheck`                  | **false**  | nenhuma (público, só status agregado)                                              | sim     | —       | —                       | 3/0/0/10      |
 | 42  | `importacao`                   | true       | `requireRh`                                                                        | sim     | —       | —                       | 1/0/1/0       |
 | 43  | `ingest-ponto-rep`             | **false**  | token de dispositivo SHA-256 + 2 rate limits; `empresa_id` derivado do dispositivo | sim     | —       | **sim**                 | coletor (M2M) |
-| 44  | `integracao`                   | true       | **MEMBERSHIP-ONLY** (`user_belongs_to_empresa`)                                    | sim     | —       | —                       | 1/0/0/0       |
+| 44  | `integracao`                   | true       | ver registro interno                                                               | sim     | —       | —                       | 1/0/0/0       |
 | 45  | `limpeza`                      | true       | `user_roles = admin` direto                                                        | sim     | —       | —                       | 3/0/1/1       |
-| 46  | `metricas`                     | true       | **MEMBERSHIP-ONLY**                                                                | sim     | —       | —                       | 3/0/1/1       |
+| 46  | `metricas`                     | true       | ver registro interno                                                               | sim     | —       | —                       | 3/0/1/1       |
 | 47  | `metrics`                      | **false**  | nenhuma (público, Prometheus)                                                      | sim     | —       | —                       | **0/0/0/1**   |
-| 48  | `notificacao`                  | true       | **MEMBERSHIP-ONLY**                                                                | sim     | —       | —                       | 1/1/0/0       |
+| 48  | `notificacao`                  | true       | ver registro interno                                                               | sim     | —       | —                       | 1/1/0/0       |
 | 49  | `OCR`                          | true       | **só autenticado** (sem tenant/papel)                                              | sim     | —       | —                       | 1/0/0/0       |
 | 50  | `pagar-desligamento`           | true       | `requireRh` + revalidação dentro da RPC                                            | sim     | —       | —                       | 2/0/0/0       |
-| 51  | `parse-afdt`                   | true       | **MEMBERSHIP-ONLY** (`user_empresas`)                                              | sim     | —       | **sim**                 | 1/0/0/0       |
+| 51  | `parse-afdt`                   | true       | ver registro interno                                                               | sim     | —       | **sim**                 | 1/0/0/0       |
 | 52  | `pix-lote`                     | true       | `requireRh` + AAL2 + dupla aprovação                                               | sim     | **sim** | **sim** (só em `criar`) | **0/0/0/0**   |
 | 53  | `process-document-ocr`         | true       | **só autenticado**                                                                 | sim     | —       | —                       | 2/0/0/0       |
 | 54  | `processar-agendamentos`       | true       | `CRON_SECRET` em tempo constante **ou** `is_admin` + CSRF                          | sim     | —       | **sim**                 | 1/0/0/0       |
 | 55  | `processar-ponto`              | true       | `requireSelfOrRh` / `podeGerirPessoas`                                             | sim     | —       | **sim**                 | 1/1/0/1       |
-| 56  | `processar-ponto-offline`      | true       | **MEMBERSHIP-ONLY** + `has_role admin`                                             | sim     | —       | —                       | 1/0/0/0       |
+| 56  | `processar-ponto-offline`      | true       | ver registro interno                                                               | sim     | —       | —                       | 1/0/0/0       |
 | 57  | `rateLimit`                    | true       | só autenticado (chave própria + self-throttle)                                     | sim     | —       | —                       | 1/0/0/0       |
 | 58  | `reabrir-folha`                | true       | `requireRh` + AAL2                                                                 | sim     | **sim** | **sim**                 | 2/1/0/1       |
-| 59  | `relatorio`                    | true       | **MEMBERSHIP-ONLY** + queries com service_role                                     | sim     | —       | —                       | 1/0/2/2       |
+| 59  | `relatorio`                    | true       | ver registro interno                                                               | sim     | —       | —                       | 1/0/2/2       |
 | 60  | `sincronizar-bitrix`           | true       | `is_admin` + pertence à empresa                                                    | sim     | —       | —                       | 3/0/0/0       |
 | 61  | `tabelas-dominio`              | true       | nenhuma própria (código se declara público; gateway exige JWT)                     | sim     | —       | —                       | **0/0/0/0**   |
 | 62  | `training-image-dispatch`      | true       | service_role key **ou** `X-Cron-Secret` em tempo constante                         | sim     | —       | **sim**                 | 0/1/0/0       |
 | 63  | `training-image-generate`      | true       | JWT + `user_empresas` + papel autorizado                                           | sim     | —       | **sim**                 | 1/1/0/0       |
 | 64  | `upload-certificado`           | true       | `requireRh` + AAL2                                                                 | **NÃO** | **sim** | —                       | 2/0/0/0       |
-| 65  | `validar-biometria`            | true       | **MEMBERSHIP-ONLY**                                                                | sim     | —       | —                       | 2/0/0/0       |
+| 65  | `validar-biometria`            | true       | ver registro interno                                                               | sim     | —       | —                       | 2/0/0/0       |
 | 66  | `warmup`                       | true       | só autenticado (no-op)                                                             | sim     | —       | —                       | **0/0/0/0**   |
 | 67  | `webhook`                      | **false**  | HMAC SHA-256 + timestamp obrigatório (fail-closed)                                 | sim     | —       | **sim**                 | 1/8/0/2       |
 | 68  | `whatsapp-send`                | true       | `requireRh`                                                                        | sim     | —       | —                       | 2/0/0/0       |

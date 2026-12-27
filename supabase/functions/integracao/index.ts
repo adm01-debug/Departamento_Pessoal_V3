@@ -1,16 +1,17 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
+import { isAdmin, requireRh, type AdminClient } from '../_shared/authz.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 
 /**
  * Integrações externas — Edge Function endurecida.
  *
  * Simulação de cenários cobertos:
  *  1. Requisição sem JWT → 401.
- *  2. JWT válido mas user sem vínculo à empresa → 403.
+ *  2. JWT válido mas sem papel de RH/admin na empresa → 403.
  *  3. Payload sem `action` ou com `action` fora do whitelist → 400.
  *  4. Payload sem `empresaId` (uuid inválido) → 400.
  *  5. CSRF ausente/origem inválida em POST → 403.
@@ -44,7 +45,7 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') return json({ success: false, error: 'Method not allowed' }, 405);
 
@@ -77,23 +78,13 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json({ success: false, error: 'Payload inválido', details: parsed.error.flatten() }, 400);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const body = parsed.data;
 
     // 4. Tenant scope — service key para RPCs de autorização
     const admin = createClient(supabaseUrl, serviceKey);
-    const { data: belongs } = await admin.rpc('user_belongs_to_empresa', {
-      _user_id: userId,
-      _empresa_id: body.empresaId,
-    });
-    if (!belongs) {
-      const { data: isAdm } = await admin.rpc('is_admin', { _user_id: userId });
-      if (!isAdm) {
-        return json({ success: false, error: 'Sem acesso a esta empresa' }, 403);
-      }
-    }
+    const authz = await requireRh(admin as unknown as AdminClient, userId, body.empresaId, req);
+    if (authz.denied) return authz.denied;
 
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
     const rl = await checkRateLimit(admin, { key: `integracao:${userId}`, limit: 20, windowSec: 60 });
@@ -108,6 +99,10 @@ serve(async (req: Request): Promise<Response> => {
     }
 
     if (body.action === 'status') {
+      // A tabela integracoes é do sistema inteiro: mesma regra dela, só administrador.
+      if (!(await isAdmin(admin as unknown as AdminClient, userId))) {
+        return createErrorResponse('Ação restrita a administrador', 403, 'FORBIDDEN', undefined, req);
+      }
       const query = admin
         .from('integracoes')
         .select('id, nome, tipo, ativa, ultima_sincronizacao');
@@ -157,4 +152,6 @@ serve(async (req: Request): Promise<Response> => {
     captureException(error, { fn: 'integracao' });
     return createErrorResponse('Erro interno ao processar a integracao', 500, 'INTERNAL_ERROR', undefined, req);
   }
-});
+}
+
+if (import.meta.main) serve(handler);

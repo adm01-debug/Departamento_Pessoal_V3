@@ -22,6 +22,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { dataLocal } from '@/utils/dateLocal';
 
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
@@ -122,8 +123,8 @@ export default function FaltasPage() {
         documento_anexo: d.documento_anexo || null,
       };
       if (d.data_fim && d.data) {
-        const start = new Date(d.data);
-        const end = new Date(d.data_fim);
+        const start = dataLocal(d.data);
+        const end = dataLocal(d.data_fim);
         payload.dias_total = Math.max(1, Math.ceil((end.getTime() - start.getTime()) / 86400000) + 1);
       }
       return faltasService.criar(payload);
@@ -203,8 +204,8 @@ export default function FaltasPage() {
       <PageLayout
         title="Gestão de Faltas"
         description="Controle completo de ausências com workflow de aprovação"
-        icon={<UserX className="h-5 w-5 text-primary-foreground" />}
-        gradient="from-destructive to-destructive/70/70"
+        icon={<UserX className="h-5 w-5 text-destructive-foreground" />}
+        gradient="from-destructive to-destructive/70"
       >
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -249,8 +250,8 @@ export default function FaltasPage() {
           </motion.div>
         </div>
 
-        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
-          <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70/70" />
+        <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
+          <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70" />
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
               <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center">
