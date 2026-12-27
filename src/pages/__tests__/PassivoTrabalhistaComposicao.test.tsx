@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterAll, beforeAll, describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -32,12 +32,12 @@ vi.mock('@/integrations/supabase/client', () => {
   const tabelas: Record<string, unknown[]> = {
     folhas_pagamento: [{ competencia: '2026-05-01' }],
     v_colaboradores_pii_projetada: [
-      // Salário de R$ 18.500 com admissão antiga: período aquisitivo vencido há 30
-      // dias -> férias 18.500,00 + 1/3 6.166,67, 13º de 12/12 18.500,00, FGTS 8%,
+      // Últimas férias terminadas há 12 meses: um período aquisitivo completo
+      // -> férias 18.500,00 + 1/3 6.166,67, 13º de 12/12 18.500,00, FGTS 8%,
       // multa 40% e INSS patronal 20% sobre férias + 13º.
       { id: 'colab-1', nome_completo: 'Colaborador Demonstração', salario_proj: 18500, data_admissao: '2019-01-01' },
     ],
-    ferias: [],
+    ferias: [{ colaborador_id: 'colab-1', data_fim: '2025-12-30', status: 'concluida' }],
     provisoes_mensais: [],
   };
   const construtor = (nome: string) => {
@@ -85,6 +85,14 @@ async function localizarBloco() {
   const bloco = legendas.parentElement as HTMLElement;
   return { card, linha, legendas, bloco, caixaDoGrafico: bloco.firstElementChild as HTMLElement };
 }
+
+// Data fixa: férias e 13º proporcionais mudam a cada mês.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 31, 12) });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 describe('Passivo Trabalhista — card Composição do Passivo (geometria)', () => {
   it('centraliza o bloco rosca + legendas na largura útil do card', async () => {
