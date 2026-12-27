@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6012f20add79abe0d994ef3cf82a09d2f688d665",
+  "sha": "8f84dae321421db676b46a472c724d35a7a8f7b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 09:32 UTC",
+  "generated_at": "2026-12-27 14:19 UTC",
   "files_total": 5601,
   "code_files": 4852,
   "code_lines": 715068
@@ -421982,10 +421982,21 @@
   }
  },
  "git": {
-  "sha": "6012f20add79abe0d994ef3cf82a09d2f688d665",
+  "sha": "8f84dae321421db676b46a472c724d35a7a8f7b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "8f84dae",
+    "date": "2026-12-27",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the docker-base group with 2 updates (#1865)",
+    "files": [
+     "Dockerfile",
+     "Dockerfile.dev",
+     "Dockerfile.prod"
+    ]
+   },
    {
     "sha": "6012f20",
     "date": "2026-12-27",
@@ -423522,17 +423533,6 @@
      "supabase/promo-tarefas/promo_eventos_modelo.sql",
      "supabase/promo-tarefas/promo_tarefas_modelo.sql"
     ]
-   },
-   {
-    "sha": "0cd75b7",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(zapp-sync): le status e data_desligamento do colaborador (#1991)",
-    "files": [
-     "supabase/functions/zapp-sync-identidades/index.ts",
-     "supabase/functions/zapp-sync-identidades/payload.test.ts",
-     "supabase/functions/zapp-sync-identidades/payload.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -423609,11 +423609,11 @@
     3
    ],
    [
-    "supabase/functions/zapp-sync-identidades/index.ts",
+    "src/components/dashboard/SystemStatusCard.tsx",
     3
    ],
    [
-    "src/components/dashboard/SystemStatusCard.tsx",
+    "src/components/settings/SystemHealthTab.tsx",
     3
    ]
   ]

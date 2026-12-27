@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6012f20add79abe0d994ef3cf82a09d2f688d665",
+  "commit": "8f84dae321421db676b46a472c724d35a7a8f7b6",
   "branch": "main",
-  "data_commit": "2026-12-27T09:31:34Z",
+  "data_commit": "2026-12-27T13:31:03Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "8f84dae",
+    "data": "2026-12-27",
+    "assunto": "chore(deps): bump the docker-base group with 2 updates (#1865)"
+   },
    {
     "sha": "6012f20",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "110b2a3",
     "data": "2026-12-25",
     "assunto": "fix(design): bordas com uma unica opacidade (E083) (#1990)"
-   },
-   {
-    "sha": "b665126",
-    "data": "2026-12-25",
-    "assunto": "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)"
    }
   ],
-  "arquivos_mudados_7d": 1031,
+  "arquivos_mudados_7d": 1034,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "github-actions[bot]",
