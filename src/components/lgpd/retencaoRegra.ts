@@ -2,10 +2,8 @@
  * REGRAS DE RETENÇÃO DE LOGS (LGPD art. 16) — apoio da tela.
  *
  * `lgpd_retencao_logs` é a configuração lida por `run_lgpd_purge`
- * (SECURITY DEFINER), chamada pela edge `limpeza`
- * (supabase/functions/limpeza/index.ts:143) quando um admin dispara a limpeza
- * do sistema. Cada linha ativa apaga, em lotes, tudo que passou do prazo —
- * sem volta. O prazo é mostrado em meses/anos porque quem decide retenção não
+ * (SECURITY DEFINER), que hoje recusa apagar e só simula: os registros são
+ * guardados para sempre e o prazo é referência. O prazo é mostrado em meses/anos porque quem decide retenção não
  * pensa em dias.
  */
 export interface RegraRetencaoValores {

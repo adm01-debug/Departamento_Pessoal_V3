@@ -21651,6 +21651,56 @@ export type Database = {
           },
         ]
       }
+      user_empresas_arquivo: {
+        Row: {
+          arquivado_em: string
+          arquivado_por: string | null
+          devolvido_em: string | null
+          devolvido_por: string | null
+          empresa_id: string
+          id: string
+          is_default: boolean | null
+          motivo: string
+          user_id: string
+          vinculo_criado_em: string | null
+          vinculo_id: string
+        }
+        Insert: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
+          empresa_id: string
+          id?: string
+          is_default?: boolean | null
+          motivo: string
+          user_id: string
+          vinculo_criado_em?: string | null
+          vinculo_id: string
+        }
+        Update: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
+          empresa_id?: string
+          id?: string
+          is_default?: boolean | null
+          motivo?: string
+          user_id?: string
+          vinculo_criado_em?: string | null
+          vinculo_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_empresas_arquivo_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_mfa: {
         Row: {
           backup_codes: string[] | null
@@ -24718,6 +24768,30 @@ export type Database = {
       }
     }
     Functions: {
+      arquivar_comissao_regra: {
+        Args: { _regra_id: string }
+        Returns: undefined
+      }
+      comissao_percentual_efetivo: {
+        Args: { _empresa_id: string; _colaborador_id: string; _data?: string | null }
+        Returns: Json
+      }
+      comissao_por_colaborador: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      comissao_regras_listar: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      encerrar_comissao_regra: {
+        Args: { _regra_id: string; _fim: string }
+        Returns: undefined
+      }
+      salvar_comissao_regra: {
+        Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
+        Returns: string
+      }
       dp_telemetria_listar: {
         Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
         Returns: {
