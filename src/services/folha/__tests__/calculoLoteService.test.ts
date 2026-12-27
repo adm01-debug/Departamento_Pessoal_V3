@@ -1,3 +1,4 @@
+import { definirPoliticaParaTeste } from '../../../../supabase/functions/_shared/tabelasLegais';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { deepChain } from '@/test/deepChain';
 
@@ -136,7 +137,7 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
 const EMPRESA_UUID = '11111111-1111-4111-8111-111111111111';
 
 const erroDoLote = async (): Promise<unknown> =>
-  calculoLoteService.processarLote('emp-1', '2024-07').catch((e: unknown) => e);
+  calculoLoteService.processarLote('emp-1', '2026-07').catch((e: unknown) => e);
 
 describe('calculoLoteService.processarLote', () => {
   beforeEach(() => {
@@ -149,14 +150,14 @@ describe('calculoLoteService.processarLote', () => {
       buildSupabaseChain({
         v_colaboradores_pii_projetada: { data: [colaboradoresMock[0]], error: null },
         solicitacoes_hora_extra: {
-          data: [{ colaborador_id: 'c1', data: '2024-07-10', horas_solicitadas: 2 }],
+          data: [{ colaborador_id: 'c1', data: '2026-07-10', horas_solicitadas: 2 }],
           error: null,
         },
         registros_ponto: {
           data: [
             {
               colaborador_id: 'c1',
-              data: '2024-07-10',
+              data: '2026-07-10',
               horas_extras: '00:00',
               horas_extras_50: '00:00',
               horas_extras_100: '00:00',
@@ -170,7 +171,7 @@ describe('calculoLoteService.processarLote', () => {
       })
     );
 
-    await calculoLoteService.processarLote('emp-1', '2024-07');
+    await calculoLoteService.processarLote('emp-1', '2026-07');
 
     expect(mockFrom).toHaveBeenCalledWith('solicitacoes_hora_extra');
     // 2h aprovadas no dia: viram 2h de HE 50% na base do cálculo.
@@ -222,9 +223,9 @@ describe('calculoLoteService.processarLote', () => {
       })
     );
 
-    await calculoLoteService.processarLote('emp-1', '2024-07');
+    await calculoLoteService.processarLote('emp-1', '2026-07');
 
-    expect(mockIn).toHaveBeenCalledWith('competencia', ['2024-07', '2024-07-01']);
+    expect(mockIn).toHaveBeenCalledWith('competencia', ['2026-07', '2026-07-01']);
     expect(folhaCalc.processar).toHaveBeenCalledWith(
       3000,
       expect.objectContaining({
@@ -257,7 +258,7 @@ describe('calculoLoteService.processarLote', () => {
       })
     );
 
-    await calculoLoteService.processarLote('emp-1', '2024-07');
+    await calculoLoteService.processarLote('emp-1', '2026-07');
 
     expect(mockFolhaUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -279,7 +280,7 @@ describe('calculoLoteService.processarLote', () => {
         v_colaboradores_pii_projetada: { data: [], error: null },
       })
     );
-    await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow(
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toThrow(
       'Nenhum colaborador ativo encontrado'
     );
     expect(mockToast.error).toHaveBeenCalled();
@@ -291,7 +292,7 @@ describe('calculoLoteService.processarLote', () => {
         v_colaboradores_pii_projetada: { data: null, error: new Error('DB error') },
       })
     );
-    await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow('DB error');
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toThrow('DB error');
   });
 
   it('filtra pensões pela empresa do colaborador (pensoes não tem empresa_id) e propaga erro', async () => {
@@ -303,7 +304,7 @@ describe('calculoLoteService.processarLote', () => {
     pensoesSelect.mockReturnValue({ eq: pensoesEqEmpresa });
     mockFrom.mockImplementation((table: string) => (table === 'pensoes' ? { select: pensoesSelect } : base(table)));
 
-    await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow('pensoes falhou');
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toThrow('pensoes falhou');
     expect(pensoesSelect).toHaveBeenCalledWith(PENSAO_FOLHA_SELECT);
     expect(PENSAO_FOLHA_SELECT).toContain('colaboradores!pensoes_colaborador_id_fkey!inner(empresa_id)');
     expect(pensoesEqEmpresa).toHaveBeenCalledWith('colaboradores.empresa_id', 'emp-1');
@@ -317,7 +318,7 @@ describe('calculoLoteService.processarLote', () => {
         folha_update: { data: [], error: null },
       })
     );
-    await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow('Conflito');
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toThrow('Conflito');
   });
 
   it('throws when folha is already fechada', async () => {
@@ -377,14 +378,36 @@ describe('calculoLoteService.processarLote', () => {
       }
       return chainAberta(table);
     });
-    const erro = await calculoLoteService.processarLote(EMPRESA_UUID, '2024-07').catch((e: unknown) => e);
+    const erro = await calculoLoteService.processarLote(EMPRESA_UUID, '2026-07').catch((e: unknown) => e);
     expect((erro as Error).message).toContain('alterada durante o cálculo');
     expect(mockItemUpsert).not.toHaveBeenCalled();
   });
 
+  // Folha de competência sem tabela oficial: avisa e não grava nada, nem o cabeçalho.
+  it('01/2027 sem portaria: avisa e não consulta nem grava', async () => {
+    mockFrom.mockImplementation(buildSupabaseChain());
+    await expect(calculoLoteService.processarLote('emp-1', '2027-01')).rejects.toThrow(
+      'falta a tabela oficial de INSS e salário-família para 01/2027'
+    );
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
+
+  it('modo provisório: cada item guarda quais tabelas faltavam; com tabela, não guarda nada', async () => {
+    mockFrom.mockImplementation(buildSupabaseChain());
+    definirPoliticaParaTeste('provisoria');
+    try {
+      await calculoLoteService.processarLote('emp-1', '2027-01');
+      expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes.tabelas_provisorias).toEqual(['INSS', 'salário-família']);
+      await calculoLoteService.processarLote('emp-1', '2026-07');
+      expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes).not.toHaveProperty('tabelas_provisorias');
+    } finally {
+      definirPoliticaParaTeste();
+    }
+  });
+
   it('returns progress with success count', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
-    const progress = await calculoLoteService.processarLote('emp-1', '2024-07');
+    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
     expect(progress).toBeDefined();
     expect(progress?.total).toBe(1);
     expect(progress?.success).toBe(1);
@@ -394,7 +417,7 @@ describe('calculoLoteService.processarLote', () => {
   it('calls onProgress callback with updates', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
     const onProgress = vi.fn();
-    await calculoLoteService.processarLote('emp-1', '2024-07', onProgress);
+    await calculoLoteService.processarLote('emp-1', '2026-07', onProgress);
     expect(onProgress).toHaveBeenCalled();
     const lastCall = onProgress.mock.calls[onProgress.mock.calls.length - 1][0];
     expect(lastCall.success).toBe(1);
@@ -402,7 +425,7 @@ describe('calculoLoteService.processarLote', () => {
 
   it('queries colaboradores from correct empresa', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
-    await calculoLoteService.processarLote('emp-42', '2024-07');
+    await calculoLoteService.processarLote('emp-42', '2026-07');
     expect(mockFrom).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
   });
 
@@ -412,7 +435,7 @@ describe('calculoLoteService.processarLote', () => {
       throw new Error('calc error');
     });
     mockFrom.mockImplementation(buildSupabaseChain());
-    const progress = await calculoLoteService.processarLote('emp-1', '2024-07');
+    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
     expect(progress?.errors).toBe(1);
     expect(progress?.success).toBe(0);
   });
@@ -423,7 +446,7 @@ describe('calculoLoteService.processarLote', () => {
         folha_itens: { data: null, error: new Error('unique constraint missing') },
       })
     );
-    const progress = await calculoLoteService.processarLote('emp-1', '2024-07');
+    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
     expect(progress?.errors).toBe(1);
     expect(progress?.success).toBe(0);
   });
@@ -431,7 +454,7 @@ describe('calculoLoteService.processarLote', () => {
   it('uses the folha/colaborador compound conflict target for batch item writes', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
 
-    await calculoLoteService.processarLote('emp-1', '2024-07');
+    await calculoLoteService.processarLote('emp-1', '2026-07');
 
     expect(mockItemUpsert).toHaveBeenCalledWith(
       expect.objectContaining({ folha_id: 'folha-1', colaborador_id: 'c1' }),
