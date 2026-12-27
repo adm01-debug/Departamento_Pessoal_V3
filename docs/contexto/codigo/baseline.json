@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28b20ef9da57a9308215f51eb24fcaafa263c627",
+  "commit": "9b80d9c62feaf5148fd2a896053ea6e182adcfa2",
   "branch": "main",
-  "data_commit": "2026-12-27T06:19:04Z",
+  "data_commit": "2026-12-27T06:38:38Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9b80d9c",
+    "data": "2026-12-27",
+    "assunto": "fix: contrato e medida disciplinar saem com a data certa (#2086)"
+   },
    {
     "sha": "28b20ef",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "dc1bf01",
     "data": "2026-12-25",
     "assunto": "fix: ponto não mostra \"Ponto Confirmado!\" quando a batida falha (#2018)"
-   },
-   {
-    "sha": "4177b74",
-    "data": "2026-12-25",
-    "assunto": "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)"
    }
   ],
-  "arquivos_mudados_7d": 1028,
+  "arquivos_mudados_7d": 1030,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 138
+    "mudancas": 140
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5581,
-  "arquivos_codigo": 3126,
-  "linhas_codigo": 597927,
+  "arquivos_total": 5583,
+  "arquivos_codigo": 3128,
+  "linhas_codigo": 597950,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 458,
   "migrations": 1640,
   "cron_jobs": 45,
-  "testes": 1239,
+  "testes": 1240,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 379,
-   "linhas": 48604
+   "arquivos": 381,
+   "linhas": 48627
   },
   "supabase/tests": {
    "arquivos": 3,

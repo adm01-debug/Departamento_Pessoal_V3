@@ -44,6 +44,8 @@
   "supabase/functions/_shared/contratos/contratos.test.ts",
   "supabase/functions/_shared/contratos/registro.ts",
   "supabase/functions/_shared/csrf.ts",
+  "supabase/functions/_shared/dataBr.test.ts",
+  "supabase/functions/_shared/dataBr.ts",
   "supabase/functions/_shared/db-write.test.ts",
   "supabase/functions/_shared/db-write.ts",
   "supabase/functions/_shared/documentos.ts",
@@ -1848,7 +1850,7 @@
    "nome": "gerar-contrato-pdf",
    "entrada": "supabase/functions/gerar-contrato-pdf/index.ts",
    "arquivos": 1,
-   "linhas": 234,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1874,6 +1876,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "dataBr.ts",
     "escape.ts",
     "rateLimit.ts",
     "rpc-error-logging.ts",
@@ -2016,7 +2019,7 @@
    "nome": "gerar-medida-disciplinar-pdf",
    "entrada": "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
    "arquivos": 1,
-   "linhas": 240,
+   "linhas": 241,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2040,6 +2043,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "dataBr.ts",
     "escape.ts",
     "rateLimit.ts",
     "sentry.ts"

@@ -10996,6 +10996,7 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/dataBr.ts",
    "supabase/functions/_shared/escape.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/rpc-error-logging.ts",
@@ -11038,6 +11039,7 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/dataBr.ts",
    "supabase/functions/_shared/escape.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"

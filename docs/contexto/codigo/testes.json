@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1239,
+ "total": 1240,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1189
+  "unit": 1190
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 177
+   "arquivos": 178
   },
   {
    "padrao": "e2e/",
@@ -10392,6 +10392,15 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/_shared/dataBr.test.ts",
+   "tipo": "unit",
+   "linhas": 13,
+   "testa": [
+    "supabase/functions/_shared/dataBr.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/db-write.test.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -12538,6 +12547,7 @@
   "supabase/functions/_shared/contratos/arnes.ts": 2,
   "supabase/functions/_shared/contratos/registro.ts": 1,
   "supabase/functions/_shared/csrf.ts": 1,
+  "supabase/functions/_shared/dataBr.ts": 1,
   "supabase/functions/_shared/db-write.ts": 3,
   "supabase/functions/_shared/documentos.ts": 1,
   "supabase/functions/_shared/duplicidade.ts": 1,

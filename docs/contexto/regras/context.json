@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "28b20ef9da57a9308215f51eb24fcaafa263c627",
+  "sha": "9b80d9c62feaf5148fd2a896053ea6e182adcfa2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 06:27 UTC",
-  "files_total": 5599,
-  "code_files": 4850,
-  "code_lines": 715022
+  "generated_at": "2026-12-27 06:43 UTC",
+  "files_total": 5601,
+  "code_files": 4852,
+  "code_lines": 715045
  },
  "version": "1.3.2",
- "facts_hash": "c9af059f79c8707e",
+ "facts_hash": "8abbfd3eaec48e48",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1726,
-   ".ts": 1462,
+   ".ts": 1464,
    ".tsx": 1339,
    ".mjs": 290,
    ".js": 15,
@@ -122400,8 +122400,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 379,
-   "lines": 48604,
+   "files": 381,
+   "lines": 48627,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -122533,6 +122533,7 @@
     "clientIp.ts: getClientIp",
     "contract.ts: StandardErrorResponse, AmbienteCors, ehAmbienteLocal, origensExtrasPermitidas, securityHeaders, getCorsHeaders",
     "csrf.ts: CsrfResult, CSRF_COOKIE_NAME, CSRF_HEADER_NAME, isCsrfEnforced, hasValidServiceSecret, verifyCsrf",
+    "dataBr.ts: dataBr",
     "db-write.ts: WriteResult, mustWrite, tryWrite",
     "documentos.ts: somenteDigitos, validarCNPJ",
     "duplicidade.ts: UNIQUE_VIOLATION, ehViolacaoDeUnicidade",
@@ -122558,8 +122559,7 @@
     "sanitize.ts: sanitizarErro",
     "sentry.ts: SentryContext, captureException, withSentry",
     "ssrf-guard.ts: UnsafeUrlError, assertPublicHttpsUrl",
-    "supabaseFalso.ts: EMPRESA, OUTRA_EMPRESA, PESSOA, Papel, USUARIO, Acesso",
-    "timestamp.ts: TimestampSeparado, separarTimestampDataHora, ehDataISO"
+    "supabaseFalso.ts: EMPRESA, OUTRA_EMPRESA, PESSOA, Papel, USUARIO, Acesso"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -122607,6 +122607,8 @@
     "supabase/functions/_shared/contract.test.ts",
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/csrf.ts",
+    "supabase/functions/_shared/dataBr.test.ts",
+    "supabase/functions/_shared/dataBr.ts",
     "supabase/functions/_shared/db-write.test.ts",
     "supabase/functions/_shared/db-write.ts",
     "supabase/functions/_shared/documentos.ts",
@@ -122658,9 +122660,7 @@
     "supabase/functions/_shared/webPush.ts",
     "supabase/functions/_shared/contratos/arnes.ts",
     "supabase/functions/_shared/contratos/contratos.test.ts",
-    "supabase/functions/_shared/contratos/registro.ts",
-    "supabase/functions/_shared/promo-tarefas/api.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts"
+    "supabase/functions/_shared/contratos/registro.ts"
    ]
   },
   {
@@ -249624,6 +249624,14 @@
    {
     "file": "supabase/functions/_shared/contract.test.ts",
     "name": "validateRequest ecoa a origem permitida também no erro Zod"
+   },
+   {
+    "file": "supabase/functions/_shared/dataBr.test.ts",
+    "name": "dataBr: coluna DATE sai no mesmo dia"
+   },
+   {
+    "file": "supabase/functions/_shared/dataBr.test.ts",
+    "name": "dataBr: timestamp sai no dia de São Paulo"
    },
    {
     "file": "supabase/functions/_shared/db-write.test.ts",
@@ -400628,6 +400636,23 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/dataBr.test.ts": {
+   "path": "supabase/functions/_shared/dataBr.test.ts",
+   "lines": 13,
+   "is_test": true,
+   "tests": [
+    "dataBr: coluna DATE sai no mesmo dia",
+    "dataBr: timestamp sai no dia de São Paulo"
+   ]
+  },
+  "supabase/functions/_shared/dataBr.ts": {
+   "path": "supabase/functions/_shared/dataBr.ts",
+   "lines": 8,
+   "exports": [
+    "function dataBr"
+   ],
+   "doc": "Coluna DATE (\"2027-01-04\") não tem fuso: passar por new Date() vira meia-noite UTC e, em São Paulo, imprime o dia anterior. Só timestamp converte de fuso."
+  },
   "supabase/functions/_shared/db-write.test.ts": {
    "path": "supabase/functions/_shared/db-write.test.ts",
    "lines": 34,
@@ -408779,7 +408804,7 @@
   },
   "supabase/functions/gerar-contrato-pdf/index.ts": {
    "path": "supabase/functions/gerar-contrato-pdf/index.ts",
-   "lines": 234,
+   "lines": 235,
    "tables": [
     {
      "table": "contrato_templates",
@@ -409480,7 +409505,7 @@
   },
   "supabase/functions/gerar-medida-disciplinar-pdf/index.ts": {
    "path": "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
-   "lines": 240,
+   "lines": 241,
    "tables": [
     {
      "table": "medidas_disciplinares",
@@ -421957,10 +421982,22 @@
   }
  },
  "git": {
-  "sha": "28b20ef9da57a9308215f51eb24fcaafa263c627",
+  "sha": "9b80d9c62feaf5148fd2a896053ea6e182adcfa2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9b80d9c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: contrato e medida disciplinar saem com a data certa (#2086)",
+    "files": [
+     "supabase/functions/_shared/dataBr.test.ts",
+     "supabase/functions/_shared/dataBr.ts",
+     "supabase/functions/gerar-contrato-pdf/index.ts",
+     "supabase/functions/gerar-medida-disciplinar-pdf/index.ts"
+    ]
+   },
    {
     "sha": "28b20ef",
     "date": "2026-12-27",
@@ -423485,17 +423522,6 @@
     "files": [
      "scripts/healthcheck.sh"
     ]
-   },
-   {
-    "sha": "9487c84",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(edge): ajusta os limites por minuto ao uso real do app (#1985)",
-    "files": [
-     "docs/agentes/arquitetura.md",
-     "supabase/functions/external-db-bridge/index.ts",
-     "supabase/functions/tabelas-dominio/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -423564,10 +423590,6 @@
     3
    ],
    [
-    "supabase/functions/tabelas-dominio/index.ts",
-    3
-   ],
-   [
     "supabase/functions/zapp-sync-identidades/index.ts",
     3
    ],
@@ -423577,6 +423599,10 @@
    ],
    [
     "src/components/settings/SystemHealthTab.tsx",
+    3
+   ],
+   [
+    "src/App.tsx",
     3
    ]
   ]
