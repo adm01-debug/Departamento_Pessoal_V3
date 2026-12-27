@@ -621,7 +621,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '2xl:flex-row' src/pages/RecrutamentoPage.tsx` = 1 (hoje sem resultado). `rg -c 'relative min-w-0 md:w-80' src/pages/RecrutamentoPage.tsx` sem resultado (hoje 1). Em /recrutamento, aba Pipeline: em 1366x768 o filtro aparece inteiro, com a seta, e o `<main>` tem scrollWidth igual a clientWidth. Busca e filtro têm 36px de altura. Em 1920 a barra continua numa linha só. O teste RecrutamentoTablist passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E034 — Mostrar inteiros os valores da Composição do Passivo
 
