@@ -1,6 +1,7 @@
 // Passivo trabalhista por colaborador — fonte única da página "Passivo
 // Trabalhista" e do cartão do painel inicial (antes cada tela tinha a sua fórmula).
-import { addDays, addMonths, differenceInDays, differenceInMonths } from 'date-fns';
+import { addDays, addMonths, differenceInDays } from 'date-fns';
+import { avosMesCivil } from '../../supabase/functions/_shared/avos';
 import { parseDateLocalISO } from '@/utils/dateLocal';
 import { calcularAvos } from '@/utils/rescisaoCalc';
 
@@ -73,7 +74,7 @@ export function calcularPassivoColaborador(params: {
   const terco = ferias * TERCO;
 
   const inicioAno = new Date(hoje.getFullYear(), 0, 1);
-  const meses13 = Math.min(12, differenceInMonths(hoje, admissao > inicioAno ? admissao : inicioAno) + 1);
+  const meses13 = avosMesCivil(admissao > inicioAno ? admissao : inicioAno, hoje);
   const decimoTerceiro = salario * (meses13 / 12);
 
   const fgtsFerias = (ferias + terco) * ALIQ_FGTS;
