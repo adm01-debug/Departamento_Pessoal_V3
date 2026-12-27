@@ -62,7 +62,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { useState, memo, useCallback, useEffect, useMemo } from 'react';
+import { useState, memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
@@ -762,6 +762,26 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
       .toUpperCase()
       .slice(0, 2);
   const currentPath = location.pathname;
+  const navRef = useRef<HTMLElement>(null);
+
+  const itemAtivo = useMemo(() => {
+    const itens = visibleGroups.flatMap((g) => g.items.map((i) => ({ path: i.path, grupoId: g.id })));
+    return itens
+      .filter((i) => currentPath === i.path || currentPath.startsWith(`${i.path}/`))
+      .sort((a, b) => b.path.length - a.path.length)[0];
+  }, [visibleGroups, currentPath]);
+
+  // E122: rola o menu até o item da tela aberta, sem fechar nem reordenar grupos.
+  useEffect(() => {
+    const alvo = itemAtivo;
+    if (!alvo) return;
+
+    const frame = requestAnimationFrame(() => {
+      const link = navRef.current?.querySelector<HTMLElement>(`a[href="${alvo.path}"]`);
+      link?.scrollIntoView?.({ block: 'nearest' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [currentPath, collapsed, itemAtivo]);
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -841,14 +861,14 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
         <div className="mx-3 h-px bg-sidebar-border" />
 
         {/* Navigation */}
-        <nav className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
+        <nav ref={navRef} className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
           {visibleGroups.map((group) => (
             <SidebarMenuGroup
               key={group.id}
               group={group}
               collapsed={collapsed}
               currentPath={currentPath}
-              isOpen={openGroups[group.id] ?? true}
+              isOpen={(openGroups[group.id] ?? true) || itemAtivo?.grupoId === group.id}
               onToggle={() => toggleGroup(group.id)}
             />
           ))}
