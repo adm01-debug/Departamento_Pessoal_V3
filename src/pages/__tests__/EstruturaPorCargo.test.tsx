@@ -179,7 +179,51 @@ describe('departamento: cargo que chefia e cidade', () => {
     await waitFor(() =>
       expect(e.atualizarDepto).toHaveBeenCalledWith({
         id: 'd1',
-        data: { nome: 'Vendas', ativo: true, cargo_chefe_id: 'dir', cidade: 'Rio Verde', uf: 'GO' },
+        data: {
+          nome: 'Vendas',
+          ativo: true,
+          cargo_chefe_id: 'dir',
+          cidade: 'Rio Verde',
+          uf: 'GO',
+          expediente_dias: null,
+          expediente_entrada: null,
+          expediente_saida: null,
+          expediente_intervalo_minutos: null,
+        },
+      })
+    );
+  });
+});
+
+describe('departamento: horário', () => {
+  it('sem o almoço fica a confirmar; completo, grava em minutos', async () => {
+    abrir(
+      <NovoDepartamentoDialog
+        open
+        onOpenChange={vi.fn()}
+        departamento={{
+          id: 'd1',
+          nome: 'Gravação',
+          expediente_dias: [1, 2, 3, 4],
+          expediente_entrada: '08:00:00',
+          expediente_saida: '18:00:00',
+        }}
+      />
+    );
+    expect(screen.getByText(/A confirmar: enquanto faltar algum campo/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Sex' }));
+    await userEvent.type(screen.getByLabelText('Almoço (min)'), '72');
+    expect(screen.queryByText(/A confirmar/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() =>
+      expect(e.atualizarDepto).toHaveBeenCalledWith({
+        id: 'd1',
+        data: expect.objectContaining({
+          expediente_dias: [1, 2, 3, 4, 5],
+          expediente_entrada: '08:00',
+          expediente_saida: '18:00',
+          expediente_intervalo_minutos: 72,
+        }),
       })
     );
   });
