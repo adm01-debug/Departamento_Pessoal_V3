@@ -19,6 +19,8 @@ import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
+import { conferirTabelas, divisorDaHora, tabelaSalarioFamilia } from '../_shared/tabelasLegais.ts';
+import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 
@@ -26,11 +28,6 @@ const CHUNK_SIZE = 500;
 const MAX_COLABORADORES = 50_000;
 
 const PAYROLL_TYPE = 'mensal';
-
-// Salário-família 2026 (Decreto 3.048/99) — mesmos valores de
-// src/calculators/tabelas.ts.
-const SALARIO_FAMILIA_TETO = 1980.38;
-const SALARIO_FAMILIA_VALOR = 67.54;
 
 // Etapa 116: arredondamento pela politica unica (docs/agentes/arredondamento.md).
 // Verbas de pagamento arredondam half-up; tributos e contribuicoes truncam
@@ -94,6 +91,11 @@ export async function handler(req: Request): Promise<Response> {
     const { data, errorResponse } = await validateRequest(req, calcularFolhaSchema);
     if (errorResponse) return errorResponse;
     const { empresa_id, competencia } = data!;
+    // Antes de reservar idempotência e de gravar o cabeçalho: sem a tabela oficial
+    // da competência a folha não é calculada. Antes, o cabeçalho era gravado como
+    // 'calculada' com total zero e só depois o INSS recusava o ano.
+    const tabelasProvisorias = conferirTabelas(competencia);
+    const salarioFamiliaVigente = tabelaSalarioFamilia(competencia);
     // Intervalo de datas da competência (AAAA-MM) para a apuração de ponto.
     const [anoComp, mesComp] = competencia.split('-').map(Number);
     const dataInicio = `${competencia}-01`;
@@ -522,8 +524,7 @@ export async function handler(req: Request): Promise<Response> {
 
       for (const c of colabs) {
         const salarioBase = Number(c.salario_base) || 0;
-        const jornadaInformada = Number(c.jornada_horas_mensais);
-        const jornada = Number.isFinite(jornadaInformada) && jornadaInformada > 0 ? jornadaInformada : 220;
+        const jornada = divisorDaHora(competencia, c.jornada_horas_mensais);
         const variaveis = variaveisPorColaborador.get(c.id) ?? { he50: 0, he100: 0, noturno: 0, faltas: 0 };
 
         // Mesmas fórmulas do motor do front (trabalhista-base.ts +
@@ -546,7 +547,7 @@ export async function handler(req: Request): Promise<Response> {
         // `periculosidade` e `insalubridade_grau` e a tela anunciava que
         // entravam na folha, mas o motor nunca lia os campos — quem trabalha
         // em área insalubre ou perigosa saía sem o adicional devido.
-        const insalubridadeValor = calcularInsalubridade(c.insalubridade_grau, anoComp);
+        const insalubridadeValor = calcularInsalubridade(c.insalubridade_grau, competencia);
         const periculosidadeValor = c.periculosidade === true ? calcularPericulosidade(salarioBase) : 0;
 
         const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }> = [
@@ -572,8 +573,8 @@ export async function handler(req: Request): Promise<Response> {
         // Salário-família (Decreto 3.048/99): dependentes marcados para o
         // benefício e remuneração até o teto — mesmo cálculo do lote.
         const salFamiliaDeps = salFamiliaDepsPorColaborador.get(c.id as string) ?? 0;
-        const salarioFamilia = salFamiliaDeps > 0 && salarioBase <= SALARIO_FAMILIA_TETO
-          ? round2(SALARIO_FAMILIA_VALOR * salFamiliaDeps)
+        const salarioFamilia = salFamiliaDeps > 0 && salarioBase <= salarioFamiliaVigente.limite
+          ? round2(salarioFamiliaVigente.cota * salFamiliaDeps)
           : 0;
         if (salarioFamilia > 0) {
           // Etapa 131: benefício previdenciário — fora das bases de INSS, IRRF
@@ -774,6 +775,7 @@ export async function handler(req: Request): Promise<Response> {
           irrf: item.irrf,
           fgts: item.fgts,
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
+          ...(tabelasProvisorias.length > 0 ? { tabelas_provisorias: tabelasProvisorias } : {}),
         },
       }));
       const { error: itemUpsertError } = await dbUntyped.rpc('qa198_folha_itens', {

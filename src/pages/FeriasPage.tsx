@@ -124,7 +124,7 @@ export default function FeriasPage() {
         salarioBase: parseFloat(calcForm.salario) || 0,
         diasFerias: parseInt(calcForm.diasFerias) || 30,
         diasAbono: parseInt(calcForm.diasAbono) || 0,
-        ano: new Date().getFullYear(),
+        competencia: currentCompetenciaLocal(),
       });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Não foi possível calcular as férias');

@@ -104,6 +104,7 @@ export function mapearResultadoDeDesligamento(d: {
     meses13: n(dc?.meses13),
     diasAviso: n(dc?.diasAviso),
     diasAvisoNaoCumpridos: n(dc?.diasAvisoNaoCumpridos),
+    tabelasProvisorias: dc?.tabelasProvisorias,
     timestamp: dc?.timestamp ?? '',
     // Preservar a assinatura é obrigatório desde que o TRCT passou a carimbá-la:
     // `calcularRescisao` assina o resultado (rescisaoCalc.ts:476) e
@@ -213,7 +214,9 @@ export async function gerarPDFRescisao(
             [
               'Seguro-desemprego (informativo)',
               `${result.seguroDesemprego.parcelas} parcelas`,
-              fmt(result.seguroDesemprego.valorParcela),
+              result.seguroDesemprego.valorParcela === null
+                ? 'a confirmar'
+                : fmt(result.seguroDesemprego.valorParcela),
             ],
           ]
         : []),
