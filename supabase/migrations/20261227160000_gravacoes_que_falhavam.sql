@@ -4,6 +4,10 @@
 --      pagamento. Mover passa a conferir o papel, como aprovar e rejeitar. Converter cria as ferias com os
 --      valores obrigatorios e diz o que falta quando nao da;
 --   3. promo_colaboradores_publicos: a ponte do Promo Gifts chama e a funcao nao existia.
+--   4. medida disciplinar: contestar, responder a contestacao e dar ciencia pelo link;
+--   5. ajuste de ponto aprovado, que tambem conferia uma situacao que a tabela nao aceita;
+--   6. avisos agendados de contrato (vencimento e assinatura);
+--   7. alertas de tarefa que estourou o tempo e de login com erro.
 -- Nenhum dado existente e alterado. Assinaturas e permissoes de execucao nao mudam. Pode rodar mais de uma vez.
 
 -- 1. PONTO ---------------------------------------------------------------------
@@ -410,3 +414,454 @@ REVOKE ALL ON FUNCTION public.promo_colaboradores_publicos() FROM PUBLIC, anon, 
 GRANT EXECUTE ON FUNCTION public.promo_colaboradores_publicos() TO service_role;
 COMMENT ON FUNCTION public.promo_colaboradores_publicos() IS
   'Quem trabalha na empresa, para o Promo Gifts (dp-colaboradores-bridge). Nao acrescentar dado pessoal.';
+
+-- 4. MEDIDA DISCIPLINAR -------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.medida_contestar(_medida_id uuid, _texto text)
+ RETURNS medidas_disciplinares
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_row public.medidas_disciplinares;
+  v_user uuid := auth.uid();
+  v_colab_user uuid;
+BEGIN
+  IF v_user IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF;
+  IF _texto IS NULL OR length(btrim(_texto)) < 10 THEN
+    RAISE EXCEPTION 'contestacao_texto_minimo_10_chars';
+  END IF;
+
+  SELECT * INTO v_row FROM public.medidas_disciplinares WHERE id = _medida_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'medida_nao_encontrada'; END IF;
+
+  SELECT c.user_id INTO v_colab_user FROM public.colaboradores c WHERE c.id = v_row.colaborador_id;
+  IF v_colab_user IS DISTINCT FROM v_user THEN
+    RAISE EXCEPTION 'apenas_o_colaborador_pode_contestar';
+  END IF;
+
+  IF v_row.status_workflow <> 'aplicada' THEN
+    RAISE EXCEPTION 'medida_nao_esta_aplicada';
+  END IF;
+
+  IF v_row.contestacao_prazo_ate IS NOT NULL AND now() > v_row.contestacao_prazo_ate THEN
+    RAISE EXCEPTION 'prazo_contestacao_expirado';
+  END IF;
+
+  UPDATE public.medidas_disciplinares SET
+    status_workflow = 'contestada',
+    contestacao_texto = _texto,
+    contestacao_data = now()
+  WHERE id = _medida_id
+  RETURNING * INTO v_row;
+
+  INSERT INTO public.medidas_disciplinares_workflow_log(medida_id, empresa_id, ator_id, de_status, para_status, acao, observacao)
+  VALUES (_medida_id, v_row.empresa_id, v_user, 'aplicada', 'contestada', 'contestar', left(_texto, 500));
+
+  RETURN v_row;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.medida_responder_contestacao(_medida_id uuid, _resposta text, _aceita boolean)
+ RETURNS medidas_disciplinares
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_row public.medidas_disciplinares;
+  v_user uuid := auth.uid();
+  v_is_admin boolean;
+BEGIN
+  IF v_user IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF;
+  IF _resposta IS NULL OR length(btrim(_resposta)) < 10 THEN
+    RAISE EXCEPTION 'resposta_minimo_10_chars';
+  END IF;
+
+  SELECT * INTO v_row FROM public.medidas_disciplinares WHERE id = _medida_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'medida_nao_encontrada'; END IF;
+
+  SELECT EXISTS(
+    SELECT 1 FROM public.user_roles ur
+    JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = v_row.empresa_id
+    WHERE ur.user_id = v_user AND ur.role IN ('admin','rh')
+  ) INTO v_is_admin;
+
+  IF NOT v_is_admin THEN
+    RAISE EXCEPTION 'apenas_rh_ou_admin_pode_responder';
+  END IF;
+
+  IF v_row.status_workflow <> 'contestada' THEN
+    RAISE EXCEPTION 'medida_nao_esta_contestada';
+  END IF;
+
+  UPDATE public.medidas_disciplinares SET
+    contestacao_resposta = _resposta,
+    contestacao_respondida_em = now(),
+    contestacao_respondida_por = v_user,
+    contestacao_aceita = _aceita,
+    status_workflow = CASE WHEN _aceita THEN 'arquivada' ELSE 'aplicada' END
+  WHERE id = _medida_id
+  RETURNING * INTO v_row;
+
+  INSERT INTO public.medidas_disciplinares_workflow_log(medida_id, empresa_id, ator_id, de_status, para_status, acao, observacao)
+  VALUES (_medida_id, v_row.empresa_id, v_user, 'contestada', v_row.status_workflow,
+    CASE WHEN _aceita THEN 'contestacao_aceita' ELSE 'contestacao_rejeitada' END,
+    left(_resposta, 500));
+
+  RETURN v_row;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.medida_registrar_ciencia_publica(p_token text, p_acao text, p_motivo_recusa text DEFAULT NULL::text, p_ip text DEFAULT NULL::text, p_user_agent text DEFAULT NULL::text, p_geo jsonb DEFAULT NULL::jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public', 'extensions'
+AS $function$
+DECLARE
+  v_tok RECORD;
+  v_hash TEXT;
+  v_ip INET;
+  v_jwt_role TEXT;
+  v_xff TEXT;
+BEGIN
+  IF p_acao NOT IN ('ciencia','recusa') THEN
+    RAISE EXCEPTION 'Ação inválida';
+  END IF;
+
+  -- IP confiavel: p_ip so para service_role; os demais usam o rightmost XFF
+  -- anexado pelo gateway. Sem cabecalho, fica NULL — evidencia sem IP e melhor
+  -- que evidencia com IP escolhido pelo signatario.
+  BEGIN
+    v_jwt_role := current_setting('request.jwt.claims', true)::jsonb ->> 'role';
+  EXCEPTION WHEN OTHERS THEN
+    v_jwt_role := NULL;
+  END;
+
+  IF current_user = 'service_role' OR v_jwt_role = 'service_role' THEN
+    v_ip := NULLIF(btrim(p_ip), '')::inet;
+  ELSE
+    BEGIN
+      v_xff := current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for';
+    EXCEPTION WHEN OTHERS THEN
+      v_xff := NULL;
+    END;
+    BEGIN
+      v_ip := NULLIF(btrim(split_part(v_xff, ',', -1)), '')::inet;
+    EXCEPTION WHEN OTHERS THEN
+      v_ip := NULL;
+    END;
+  END IF;
+
+  SELECT * INTO v_tok FROM public.medidas_ciencia_tokens
+  WHERE token = p_token AND used_at IS NULL AND expires_at > now()
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Token inválido ou expirado');
+  END IF;
+
+  IF p_acao = 'recusa' AND (p_motivo_recusa IS NULL OR length(trim(p_motivo_recusa)) < 10) THEN
+    RETURN jsonb_build_object('success', false, 'error', 'Motivo de recusa obrigatório (mín. 10 caracteres)');
+  END IF;
+
+  v_hash := encode(digest(
+    v_tok.token || '|' || p_acao || '|' || coalesce(p_motivo_recusa,'') || '|' || now()::text || '|' || coalesce(v_ip::text,''),
+    'sha256'
+  ), 'hex');
+
+  UPDATE public.medidas_ciencia_tokens
+  SET used_at = now(),
+      acao = p_acao,
+      motivo_recusa = p_motivo_recusa,
+      ip_address = v_ip,
+      user_agent = p_user_agent,
+      geolocation = p_geo,
+      assinatura_hash = v_hash
+  WHERE id = v_tok.id;
+
+  UPDATE public.medidas_disciplinares
+  SET colaborador_ciente = (p_acao = 'ciencia'),
+      recusa_assinatura = (p_acao = 'recusa'),
+      motivo_recusa = CASE WHEN p_acao = 'recusa' THEN p_motivo_recusa ELSE motivo_recusa END,
+      data_ciencia = now(),
+      assinado_em = CASE WHEN p_acao = 'ciencia' THEN now() ELSE assinado_em END,
+      updated_at = now()
+  WHERE id = v_tok.medida_id;
+
+  INSERT INTO public.medidas_disciplinares_workflow_log
+    (medida_id, empresa_id, acao, de_status, para_status, observacao)
+  -- A ciencia nao muda a etapa da medida. IP, aparelho e motivo ficam no token, com o mesmo selo.
+  SELECT m.id, v_tok.empresa_id, 'ciencia_' || p_acao, m.status_workflow, m.status_workflow,
+         'Pelo link. Selo ' || v_hash
+    FROM public.medidas_disciplinares m WHERE m.id = v_tok.medida_id;
+
+  INSERT INTO public.notificacoes (user_id, empresa_id, titulo, mensagem, tipo, entidade_tipo, entidade_id)
+  SELECT DISTINCT ue.user_id, v_tok.empresa_id,
+         CASE WHEN p_acao='ciencia' THEN 'Ciência registrada' ELSE 'Recusa de assinatura registrada' END,
+         'Colaborador ' || p_acao || ' via ciência digital.',
+         CASE WHEN p_acao='ciencia' THEN 'info' ELSE 'aviso' END,
+         'medida_disciplinar', v_tok.medida_id
+  FROM public.user_empresas ue
+  JOIN public.user_roles ur ON ur.user_id = ue.user_id
+  WHERE ue.empresa_id = v_tok.empresa_id AND ur.role IN ('admin','rh');
+
+  RETURN jsonb_build_object('success', true, 'acao', p_acao, 'hash', v_hash, 'registrado_em', now());
+END;
+$function$;
+
+-- 5. AJUSTE DE PONTO APROVADO -------------------------------------------------
+CREATE OR REPLACE FUNCTION public.processar_ajuste_aprovado(p_solicitacao_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+DECLARE
+    v_solicitacao RECORD;
+    v_ordem integer;
+BEGIN
+    SELECT * INTO v_solicitacao FROM public.solicitacoes_ajuste_ponto WHERE id = p_solicitacao_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Solicitação não encontrada';
+    END IF;
+
+    IF NOT public.pode_gerir_rh(v_solicitacao.empresa_id) THEN
+        RAISE EXCEPTION 'Sem permissão para processar este ajuste';
+    END IF;
+
+    -- a tabela so aceita 'aprovada'
+    IF v_solicitacao.status IS DISTINCT FROM 'aprovada' THEN
+        RAISE EXCEPTION 'Apenas solicitações aprovadas podem ser processadas';
+    END IF;
+
+    -- mesma trava e mesma conta de registrar_batida_ponto
+    PERFORM pg_advisory_xact_lock(hashtext(v_solicitacao.colaborador_id::text || v_solicitacao.data_ponto::text));
+    SELECT COALESCE(MAX(ordem), 0) + 1 INTO v_ordem FROM public.batidas_ponto
+     WHERE colaborador_id = v_solicitacao.colaborador_id AND data = v_solicitacao.data_ponto;
+
+    INSERT INTO public.batidas_ponto (
+        colaborador_id,
+        empresa_id,
+        data,
+        hora,
+        ordem,
+        tipo,
+        origem,
+        ajustado,
+        ajustado_por,
+        motivo_ajuste,
+        device_metadata
+        -- hash_integridade: o gatilho do banco sela o que foi gravado
+    ) VALUES (
+        v_solicitacao.colaborador_id,
+        v_solicitacao.empresa_id,
+        v_solicitacao.data_ponto,
+        v_solicitacao.hora_sugerida,
+        v_ordem,
+        v_solicitacao.tipo_ponto,
+        'ajuste_manual',
+        true,
+        auth.uid()::text,
+        v_solicitacao.motivo,
+        jsonb_build_object('solicitacao_ajuste_id', v_solicitacao.id)
+    );
+END;
+$function$;
+
+-- 6. AVISOS DE CONTRATO -------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.contratos_alertar_vencimentos()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  r RECORD;
+  v_count INTEGER := 0;
+BEGIN
+  FOR r IN
+    SELECT cg.id, cg.empresa_id, cg.data_fim, (cg.data_fim - CURRENT_DATE) AS dias,
+           ct.tipo_contrato, ct.nome AS tnome
+    FROM public.contratos_gerados cg
+    JOIN public.contrato_templates ct ON ct.id = cg.template_id
+    WHERE cg.data_fim IS NOT NULL
+      AND cg.status IN ('gerado','enviado','assinado')
+      AND (cg.data_fim - CURRENT_DATE) BETWEEN 0 AND 7
+      AND (cg.alerta_vencimento_enviado_em IS NULL
+           OR cg.alerta_vencimento_enviado_em < now() - interval '3 days')
+  LOOP
+    INSERT INTO public.notificacoes(empresa_id, user_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+    SELECT DISTINCT r.empresa_id, ur.user_id, 'contrato_vencendo',
+           'Contrato próximo ao vencimento',
+           format('Contrato "%s" vence em %s dia(s) — %s. Prorrogue ou converta antes do prazo para evitar conversão automática em prazo indeterminado (CLT Art. 451).',
+                  r.tnome, r.dias, to_char(r.data_fim,'DD/MM/YYYY')),
+           'contrato_gerado', r.id
+    FROM public.user_roles ur
+    JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = r.empresa_id
+    WHERE ur.role IN ('admin','rh');
+
+    UPDATE public.contratos_gerados SET alerta_vencimento_enviado_em = now() WHERE id = r.id;
+    v_count := v_count + 1;
+  END LOOP;
+
+  RETURN v_count;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.contratos_enviar_lembretes_assinatura()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_count int := 0;
+  r record;
+BEGIN
+  FOR r IN
+    SELECT t.id, t.empresa_id, t.contrato_id, t.expira_em, t.created_at, t.reminders_enviados,
+           col.nome_completo
+    FROM public.contrato_assinatura_tokens t
+    JOIN public.contratos_gerados c ON c.id = t.contrato_id
+    LEFT JOIN public.colaboradores col ON col.id = c.colaborador_id
+    WHERE t.usado_em IS NULL
+      AND t.expira_em > now()
+      AND (
+        (t.reminders_enviados = 0 AND t.created_at <= now() - interval '2 days')
+        OR (t.reminders_enviados = 1 AND t.created_at <= now() - interval '5 days')
+        OR (t.reminders_enviados <= 2 AND t.expira_em <= now() + interval '1 day')
+      )
+      AND (t.ultimo_reminder_at IS NULL OR t.ultimo_reminder_at <= now() - interval '12 hours')
+  LOOP
+    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, created_at)
+    SELECT DISTINCT
+      ur.user_id,
+      r.empresa_id,
+      'contrato_assinatura_pendente',
+      'Contrato aguardando assinatura',
+      format('O contrato de %s está sem assinatura há %s dias. Expira em %s.',
+             COALESCE(r.nome_completo, 'colaborador'),
+             EXTRACT(DAY FROM (now() - r.created_at))::int,
+             to_char(r.expira_em, 'DD/MM/YYYY HH24:MI')),
+      'contrato_gerado',
+      r.contrato_id,
+      now()
+    FROM public.user_roles ur
+    JOIN public.user_empresas ue ON ue.user_id = ur.user_id
+    WHERE ue.empresa_id = r.empresa_id
+      AND ur.role IN ('admin','rh');
+
+    UPDATE public.contrato_assinatura_tokens
+    SET reminders_enviados = reminders_enviados + 1,
+        ultimo_reminder_at = now()
+    WHERE id = r.id;
+
+    v_count := v_count + 1;
+  END LOOP;
+
+  RETURN v_count;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.contrato_lembretes_pendentes()
+ RETURNS TABLE(processados integer, notificados integer)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_proc int := 0;
+  v_notif int := 0;
+  r RECORD;
+  v_gestor uuid;
+  v_dias_restantes int;
+BEGIN
+  FOR r IN
+    SELECT t.id, t.contrato_id, t.empresa_id, t.email_destinatario, t.expira_em,
+           t.reminders_enviados, cg.colaborador_id
+    FROM public.contrato_assinatura_tokens t
+    JOIN public.contratos_gerados cg ON cg.id = t.contrato_id
+    WHERE t.usado_em IS NULL
+      AND t.revogado_em IS NULL
+      AND t.expira_em > now()
+      AND t.expira_em <= now() + interval '3 days'
+      AND (t.ultimo_reminder_at IS NULL OR t.ultimo_reminder_at < now() - interval '20 hours')
+      AND COALESCE(t.reminders_enviados, 0) < 3
+    LIMIT 200
+  LOOP
+    v_proc := v_proc + 1;
+    v_dias_restantes := GREATEST(0, EXTRACT(DAY FROM r.expira_em - now())::int);
+
+    INSERT INTO public.contrato_token_eventos (empresa_id, token_id, contrato_id, evento, detalhes)
+    VALUES (r.empresa_id, r.id, r.contrato_id, 'lembrete_enviado',
+            jsonb_build_object('dias_restantes', v_dias_restantes,
+                               'destinatario', r.email_destinatario,
+                               'tentativa', COALESCE(r.reminders_enviados, 0) + 1));
+
+    SELECT ur.user_id INTO v_gestor
+    FROM public.user_empresas ue
+    JOIN public.user_roles ur ON ur.user_id = ue.user_id
+    WHERE ue.empresa_id = r.empresa_id
+      AND ur.role IN ('admin','rh','gestor')
+    LIMIT 1;
+
+    IF v_gestor IS NOT NULL THEN
+      INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+      VALUES (v_gestor, r.empresa_id, 'contrato_pendente',
+              'Contrato aguardando assinatura',
+              format('Contrato expira em %s dia(s). Destinatário: %s', v_dias_restantes, COALESCE(r.email_destinatario,'—')),
+              'contrato_gerado', r.contrato_id);
+      v_notif := v_notif + 1;
+    END IF;
+
+    UPDATE public.contrato_assinatura_tokens
+       SET reminders_enviados = COALESCE(reminders_enviados, 0) + 1,
+           ultimo_reminder_at = now()
+     WHERE id = r.id;
+  END LOOP;
+
+  RETURN QUERY SELECT v_proc, v_notif;
+END;
+$function$;
+
+-- 7. ALERTAS DO SISTEMA -------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.check_processamento_timeout()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+BEGIN
+    -- Se o status for alterado para 'failed' e o erro contiver 'timeout'
+    IF NEW.status = 'failed' AND NEW.erro_log ILIKE '%timeout%' THEN
+        INSERT INTO public.security_alerts (
+            type,
+            severity,
+            details
+        ) VALUES (
+            'timeout_fila',
+            'medium',
+            jsonb_build_object('message', 'A tarefa do tipo ' || NEW.tipo_tarefa || ' falhou por timeout.',
+                               'task_id', NEW.id, 'task_type', NEW.tipo_tarefa)
+        );
+    END IF;
+    RETURN NEW;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.record_failed_login()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+BEGIN
+    INSERT INTO public.login_rate_limits AS l (identifier, identifier_type, failed_attempts)
+    VALUES (NEW.ip_address, 'ip', 1)
+    ON CONFLICT (identifier, identifier_type) DO UPDATE
+      SET failed_attempts = l.failed_attempts + 1, last_attempt_at = now(), updated_at = now();
+    RETURN NEW;
+END;
+$function$;

@@ -235,7 +235,9 @@ export function useProgramacaoMutations(ano: number) {
     onSuccess: ({ calculado }) => {
       if (calculado) toast.success('Convertido em solicitação de férias');
       else
-        toast.warning('Férias criadas com o valor bruto. O cálculo de médias, INSS e IRRF falhou: confira os valores antes de aprovar.');
+        toast.warning(
+          'Férias criadas com o valor bruto. O cálculo de médias, INSS e IRRF falhou: confira os valores antes de aprovar.'
+        );
       invalidate();
       qc.invalidateQueries({ queryKey: ['ferias'] });
     },
