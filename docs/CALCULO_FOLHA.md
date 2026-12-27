@@ -10,8 +10,9 @@ Este documento descreve os cálculos utilizados no processamento da folha de pag
 - Proporcional aos dias trabalhados
 
 ### 2. Adicionais
-- **Hora Extra**: Salário/220 × Horas × Percentual (50%, 100%)
-- **Adicional Noturno**: Salário/220 × Horas Noturnas × 20%
+- **Hora Extra**: Salário/divisor × Horas × Percentual (50%, 100%)
+- **Adicional Noturno**: Salário/divisor × Horas Noturnas × 20%
+- **Divisor da hora**: 220 até 15/12/2026, 210 desde 16/12/2026 (ver `docs/agentes/tabelas-legais.md`)
 - **Periculosidade**: Salário Base × 30%
 - **Insalubridade**: Salário Mínimo × (10%, 20%, 40%)
 

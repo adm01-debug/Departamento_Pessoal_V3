@@ -1,6 +1,6 @@
 // Cálculo completo de folha e salário líquido
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
-import { divisorDaHora, type Referencia } from './tabelas';
+import { divisorSemDia, type Referencia } from './tabelas';
 import {
   calcularHorasExtrasComDsr,
   calcularAdicionalNoturno,
@@ -29,7 +29,7 @@ export interface ParamsFolhaCompleta {
   domingosEFeriados?: number;
   /** Competência ('AAAA-MM') — seleciona salário mínimo, tabelas de INSS/IRRF e divisor da hora. */
   competencia: Referencia;
-  /** Horas do mês para o valor da hora. Omitido: 220. */
+  /** Horas do mês para o valor da hora. Omitido: o da competência. */
   divisor?: number;
 }
 
@@ -52,7 +52,7 @@ export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
     competencia,
   } = params;
 
-  const divisor = params.divisor ?? divisorDaHora(competencia);
+  const divisor = params.divisor ?? divisorSemDia(competencia);
   const he = calcularHorasExtrasComDsr(
     salarioBase,
     horasExtras50,

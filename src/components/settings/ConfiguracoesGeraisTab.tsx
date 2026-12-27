@@ -15,7 +15,6 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
-import { DivisorHoraCard } from './DivisorHoraCard';
 import { CHAVE_PERCENTUAL_NOTURNO, normalizarPercentualNoturno } from '@/services/folha/parametrosFolhaService';
 
 export function ConfiguracoesGeraisTab() {
@@ -194,8 +193,6 @@ export function ConfiguracoesGeraisTab() {
           </p>
         </CardContent>
       </Card>
-
-      <DivisorHoraCard />
 
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />

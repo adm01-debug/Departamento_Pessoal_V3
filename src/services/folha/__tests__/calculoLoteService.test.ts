@@ -430,6 +430,61 @@ describe('calculoLoteService.processarLote', () => {
     expect(params?.horasExtras50).toBeCloseTo(10 + (10 * 220) / 210, 6);
   });
 
+  it('quem está de férias continua na folha, e as linhas geradas das férias não entram de novo', async () => {
+    const { folhaCalc } = await import('@/utils/folhaCalc');
+    const ferias = {
+      colaborador_id: 'c1',
+      data_inicio: '2027-01-01',
+      data_fim: '2027-01-30',
+      dias_gozo: 30,
+      status: 'aprovada',
+      valor_ferias: 3000,
+      valor_terco: 1000,
+      descontos_inss: 368.58,
+      pagamento_confirmado_em: null,
+    };
+    const rubrica = { codigo: '1050', descricao: 'Férias', tipo: 'provento' };
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        v_colaboradores_pii_projetada: { data: [colaboradoresMock[0]], error: null },
+        ferias: { data: [ferias], error: null },
+        eventos_variaveis: {
+          data: [{ colaborador_id: 'c1', valor: 3000, origem_ferias_id: 'f1', rubrica }],
+          error: null,
+        },
+      })
+    );
+    await calculoLoteService.processarLote('emp-1', '2027-01');
+    expect(mockIn).toHaveBeenCalledWith('status', ['ativo', 'ferias']);
+    const params = vi.mocked(folhaCalc.processar).mock.calls.at(-1)?.[1];
+    expect(params).toMatchObject({ eventos: [], ferias: { dias: 30, inss: 368.58, semPagamento: true } });
+    expect(mockItemUpsert.mock.calls.at(-1)?.[0].detalhes).toMatchObject({
+      ferias: { dias: 30, semAprovacao: false, semPagamento: true },
+      divisor_hora: [{ de: '2026-12-16', horas: 210 }],
+    });
+  });
+
+  it('férias sem recibo calculado param a folha antes de gravar', async () => {
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        ferias: {
+          data: [
+            {
+              colaborador_id: 'c1',
+              data_inicio: '2027-01-04',
+              data_fim: '2027-01-13',
+              status: 'aprovada',
+              valor_ferias: 0,
+            },
+          ],
+          error: null,
+        },
+      })
+    );
+    await expect(calculoLoteService.processarLote('emp-1', '2027-01')).rejects.toThrow('sem o recibo calculado');
+    expect(mockItemUpsert).not.toHaveBeenCalled();
+  });
+
   it('falha ao ler o divisor para o cálculo em vez de usar 220 calado', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({ parametros_fiscais: { data: null, error: new Error('divisor fora do ar') } })
