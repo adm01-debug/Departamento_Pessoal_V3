@@ -31,6 +31,7 @@ interface Divergencia {
   empresa_id: string;
   colaborador_id: string | null;
   batida_id: string | null;
+  cpf: string | null;
   pis: string | null;
   data_hora_afdt: string | null;
   tipo: TipoDiv;
@@ -123,7 +124,7 @@ export default function AdminPontoDivergenciasPage() {
           if (payload.eventType === 'INSERT') {
             const row = payload.new as Divergencia;
             if (row.tipo === 'sem_colaborador') {
-              toast.warning('Nova divergência crítica AFDT (PIS não cadastrado)');
+              toast.warning('Nova divergência crítica no arquivo do relógio (pessoa não cadastrada)');
             }
           }
         }
@@ -138,7 +139,11 @@ export default function AdminPontoDivergenciasPage() {
     if (!busca.trim()) return divergencias;
     const b = busca.toLowerCase().trim();
     return divergencias.filter(
-      (d) => d.pis?.toLowerCase().includes(b) || d.observacao?.toLowerCase().includes(b) || d.id.includes(b)
+      (d) =>
+        d.cpf?.includes(b) ||
+        d.pis?.toLowerCase().includes(b) ||
+        d.observacao?.toLowerCase().includes(b) ||
+        d.id.includes(b)
     );
   }, [divergencias, busca]);
 
@@ -293,7 +298,7 @@ export default function AdminPontoDivergenciasPage() {
           <div className="relative flex-1 min-w-[240px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Buscar por PIS ou observação..."
+              placeholder="Buscar por CPF, PIS ou observação..."
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               className="pl-9"
@@ -324,7 +329,7 @@ export default function AdminPontoDivergenciasPage() {
                 <TableRow>
                   <TableHead className="w-8"></TableHead>
                   <TableHead>Tipo</TableHead>
-                  <TableHead>PIS</TableHead>
+                  <TableHead>CPF ou PIS</TableHead>
                   <TableHead>Data/Hora AFDT</TableHead>
                   <TableHead>Δ (seg)</TableHead>
                   <TableHead>Status</TableHead>
@@ -348,7 +353,9 @@ export default function AdminPontoDivergenciasPage() {
                     <TableCell>
                       <Badge variant={TIPO_LABEL[d.tipo].variant}>{TIPO_LABEL[d.tipo].label}</Badge>
                     </TableCell>
-                    <TableCell className="font-mono text-xs">{d.pis ? pii.pis(d.pis) : '—'}</TableCell>
+                    <TableCell className="font-mono text-xs">
+                      {d.cpf ? pii.cpf(d.cpf) : d.pis ? pii.pis(d.pis) : '—'}
+                    </TableCell>
                     <TableCell className="tabular-nums text-xs">
                       {d.data_hora_afdt ? formatDateTime(d.data_hora_afdt) : '—'}
                     </TableCell>

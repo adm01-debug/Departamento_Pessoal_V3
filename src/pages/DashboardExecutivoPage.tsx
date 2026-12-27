@@ -252,8 +252,9 @@ export default function DashboardExecutivoPage() {
       estagio: 'Estágio',
       aprendiz: 'Aprendiz',
       temporario: 'Temporário',
+      representante: 'Representante',
     };
-    const regimes = ['CLT', 'PJ', 'Estágio', 'Aprendiz', 'Temporário'];
+    const regimes = ['CLT', 'PJ', 'Estágio', 'Aprendiz', 'Temporário', 'Representante'];
     const contagem = new Map<string, number>(regimes.map((nome) => [nome, 0]));
     for (const colaborador of colaboradores ?? []) {
       if (colaborador.status === 'desligado') continue;
@@ -264,7 +265,7 @@ export default function DashboardExecutivoPage() {
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
       const nome = regimePorChave[chave];
-      // Regime fora dos 5 conhecidos não vira fatia extra: a legenda é fechada.
+      // Regime fora dos conhecidos não vira fatia extra: a legenda é fechada.
       if (!nome) continue;
       contagem.set(nome, (contagem.get(nome) ?? 0) + 1);
     }
