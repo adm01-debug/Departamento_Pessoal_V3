@@ -154,7 +154,9 @@ function renderPagina() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <AdmissoesPage />
+      <MemoryRouter>
+        <AdmissoesPage />
+      </MemoryRouter>
     </QueryClientProvider>
   );
 }
