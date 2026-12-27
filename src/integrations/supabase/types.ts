@@ -6928,6 +6928,48 @@ export type Database = {
           },
         ]
       }
+      departamentos_de_para: {
+        Row: {
+          created_at: string
+          departamento_id: string
+          empresa_id: string
+          id: string
+          nome_origem: string
+          origem: string
+        }
+        Insert: {
+          created_at?: string
+          departamento_id: string
+          empresa_id: string
+          id?: string
+          nome_origem: string
+          origem: string
+        }
+        Update: {
+          created_at?: string
+          departamento_id?: string
+          empresa_id?: string
+          id?: string
+          nome_origem?: string
+          origem?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "departamentos_de_para_departamento_id_fkey"
+            columns: ["departamento_id"]
+            isOneToOne: false
+            referencedRelation: "departamentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "departamentos_de_para_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dependentes: {
         Row: {
           colaborador_id: string
