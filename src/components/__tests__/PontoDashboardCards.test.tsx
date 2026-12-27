@@ -180,6 +180,34 @@ describe('PontoPendenciasCard', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
     expect(onRevisar).toHaveBeenCalledTimes(1);
+    // Há ajustes pendentes: o botão geral abre Ajustes, não a Visão Geral.
+    expect(onRevisar).toHaveBeenCalledWith('ajustes');
+  });
+
+  it('cada linha leva à aba da sua pendência', () => {
+    const onRevisar = vi.fn();
+    render(
+      <PontoPendenciasCard
+        jornadasAbertas={2}
+        ajustesPendentes={1}
+        colaboradoresSemRegistro={3}
+        onRevisar={onRevisar}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Solicitações de ajuste/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Marcações incompletas/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Sem batida hoje/i }));
+
+    expect(onRevisar.mock.calls).toEqual([['ajustes'], ['registros'], ['registros']]);
+  });
+
+  it('sem ajustes pendentes, o botão geral abre Registros', () => {
+    const onRevisar = vi.fn();
+    render(<PontoPendenciasCard jornadasAbertas={1} onRevisar={onRevisar} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
+    expect(onRevisar).toHaveBeenCalledWith('registros');
   });
 });
 

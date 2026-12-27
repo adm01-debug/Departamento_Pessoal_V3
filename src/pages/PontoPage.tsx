@@ -96,6 +96,12 @@ export default function PontoPage() {
   // aba de gestão, onde está a tabela completa.
   const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
   const [abaAtiva, setAbaAtiva] = useState('overview');
+  // O cartao de pendencias leva a lista da pendencia que foi clicada, nao a
+  // Visao Geral. So ele usa este handler; os outros cartoes seguem irParaGestao.
+  const irParaPendencia = useCallback((destino: 'ajustes' | 'registros') => {
+    setAbaAtiva(destino);
+    setAbaPrincipal('gestao');
+  }, []);
 
   const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
@@ -658,7 +664,7 @@ export default function PontoPage() {
                   jornadasAbertas={resumoEquipe.emJornada}
                   ajustesPendentes={ajustesPendentes}
                   colaboradoresSemRegistro={resumoEquipe.semBatida}
-                  onRevisar={irParaGestao}
+                  onRevisar={irParaPendencia}
                 />
                 <PontoFechamentoCard
                   inicio={periodoCompetencia.inicio}
@@ -765,12 +771,14 @@ export default function PontoPage() {
                   <PontoGeofencingPainel empresaId={empresaAtual?.id} />
                 </TabsContent>
 
-                <TabsContent value="registros" className="space-y-4">
-                  <PontoAdjustmentRequests />
+                {/* Rotulo, value e ordem das abas nao mudam: so o conteudo
+                    estava trocado (Registros abria os ajustes e vice-versa). */}
+                <TabsContent value="registros" className="space-y-6">
+                  <GestaoRegistrosPonto />
                 </TabsContent>
 
-                <TabsContent value="ajustes" className="space-y-6">
-                  <GestaoRegistrosPonto />
+                <TabsContent value="ajustes" className="space-y-4">
+                  <PontoAdjustmentRequests />
                 </TabsContent>
 
                 <TabsContent value="auditoria">
