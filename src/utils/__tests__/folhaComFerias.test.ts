@@ -125,6 +125,12 @@ describe('férias na folha do mês', () => {
     expect(feriasDoMes([registro({ pagamento_confirmado_em: null })], '2027-01').get('a')!.semPagamento).toBe(true);
     expect(() => feriasDoMes([registro({ valor_ferias: 0 })], '2027-01')).toThrow(FeriasSemReciboError);
     expect(() => feriasDoMes([registro({ valor_ferias: 0 })], '2027-03')).not.toThrow();
+    // Recibo pela metade: com o bruto e sem o INSS, o líquido sairia em −280,58.
+    for (const vazio of [0, null, undefined]) {
+      expect(() => feriasDoMes([registro({ descontos_inss: vazio })], '2027-01')).toThrow(
+        'Folha não calculada: 1 férias de 01/2027 sem o recibo calculado (valor ou INSS)'
+      );
+    }
   });
 });
 
