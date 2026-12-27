@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { useDevolverFoco } from '@/hooks/useDevolverFoco';
 import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 import {
   CASCADE_SAIDA_PADRAO,
@@ -69,6 +70,8 @@ export interface CascadeDialogFrameProps {
    * comportamento do popup "Pendências" permanece idêntico.
    */
   onCloseAutoFocus?: (event: Event) => void;
+  /** Mesmo hook ao abrir; usado para guardar o elemento de origem do foco. */
+  onOpenAutoFocus?: (event: Event) => void;
   /**
    * Perfil de SAÍDA (ver `PerfilSaidaCascata` em `./cascade-motion`). Opcional:
    * omitido = `CASCADE_SAIDA_PADRAO`, o comportamento histórico (0,12 s entre
@@ -87,10 +90,12 @@ export function CascadeDialogFrame({
   size,
   className,
   contentClassName = 'p-5 space-y-3',
+  onOpenAutoFocus,
   onCloseAutoFocus,
   perfilSaida = CASCADE_SAIDA_PADRAO,
   children,
 }: CascadeDialogFrameProps) {
+  const foco = useDevolverFoco({ onOpenAutoFocus, onCloseAutoFocus });
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -105,10 +110,11 @@ export function CascadeDialogFrame({
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
-            <DialogPrimitive.Content asChild forceMount onCloseAutoFocus={onCloseAutoFocus}>
+            <DialogPrimitive.Content asChild forceMount {...foco}>
               <motion.div
                 className={cn(
-'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background shadow-lg', className
+                  'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background shadow-lg',
+                  className
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={cascadeShellVariants(blocks, perfilSaida)}

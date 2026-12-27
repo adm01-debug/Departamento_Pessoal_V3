@@ -44,10 +44,13 @@ vi.mock('@/integrations/supabase/client', () => ({
       chain.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
         const byTable = (globalThis as { __rowsByTable?: Record<string, unknown[]> }).__rowsByTable;
         const rows = byTable?.[tabela] ?? (tabela === 'guias_fgts_digital' ? [guiaGfd] : []);
+        // A falha pedida pelo teste vale só para guias_fgts_digital: se as 6 leituras
+        // do topo falharem juntas a página mostra o erro geral e esconde as abas.
+        const falha = tabela === 'guias_fgts_digital' ? (globalThis as { __gfdError?: unknown }).__gfdError : null;
         try {
           return resolve({
             data: (globalThis as { __gfdRows?: unknown[] }).__gfdRows ?? rows,
-            error: (globalThis as { __gfdError?: unknown }).__gfdError ?? null,
+            error: falha ?? null,
           });
         } catch (e) {
           if (!reject) throw e;
@@ -114,7 +117,7 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
     const { pendentes } = renderPage();
     await pendentes();
     const user = userEvent.setup();
-    await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
+    await user.click(screen.getByRole('tab', { name: /FGTS Digital/i }));
     await waitFor(() => expect(screen.getByText(/Falha ao carregar as guias FGTS Digital/i)).toBeInTheDocument());
     // A mensagem de "nenhuma guia" mentiria sobre o estado real.
     expect(screen.queryByText(/Nenhuma guia FGTS Digital emitida/i)).not.toBeInTheDocument();
@@ -126,7 +129,8 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
     const { pendentes } = renderPage();
     await pendentes();
     const user = userEvent.setup();
-    await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
+    console.log('ABAS:', screen.queryAllByRole('tab').length, document.body.textContent?.slice(0, 200));
+    await user.click(screen.getByRole('tab', { name: /FGTS Digital/i }));
     await waitFor(() => expect(screen.getByText(/Falha ao carregar as guias FGTS Digital/i)).toBeInTheDocument());
 
     // A leitura volta a funcionar; o botão precisa refazer a query, não só limpar o erro.
