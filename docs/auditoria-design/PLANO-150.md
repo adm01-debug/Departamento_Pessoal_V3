@@ -453,7 +453,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<TabsList className="flex-wrap">' src/pages/PlanoCargosSalariosPage.tsx` retorna 0 linhas (hoje 1). Em 375 as 5 abas ficam em uma linha, dentro da faixa cinza, nenhuma cruza o texto do conteúdo e 'Mercado' é alcançada deslizando a faixa. A página não rola na horizontal. Em 1366 as 5 abas aparecem inteiras, como hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E022 — Fazer as 8 abas da Gestão da Equipe caberem na tela do notebook
 

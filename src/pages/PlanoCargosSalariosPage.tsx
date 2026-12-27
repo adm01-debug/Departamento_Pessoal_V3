@@ -54,7 +54,7 @@ export default function PlanoCargosSalariosPage() {
             />
 
             <Tabs defaultValue="fatores">
-              <TabsList className="flex-wrap">
+              <TabsList>
                 <TabsTrigger value="fatores">Fatores</TabsTrigger>
                 <TabsTrigger value="avaliacao">Avaliação de cargos</TabsTrigger>
                 <TabsTrigger value="grades">Matriz salarial</TabsTrigger>
