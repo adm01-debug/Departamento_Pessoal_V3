@@ -15,8 +15,8 @@ CREATE FUNCTION pg_temp.avisos(_id int) RETURNS bigint LANGUAGE sql AS $$
 SELECT 'exame';
 SELECT pg_temp.exame(1,:c,current_date+5,'validado'), pg_temp.exame(2,:o,current_date-30,'validado'), pg_temp.exame(3,:o,current_date+200,'recebido_rh'),
        pg_temp.exame(4,'00000000-0000-4000-8000-0000000000c3',current_date-3,'cancelado'), pg_temp.exame(5,'00000000-0000-4000-8000-0000000000c3',current_date-3,'arquivado');
-SELECT pg_temp.espera(notificar_asos_vencendo()=2, 'avisa administrador e RH uma vez');
-SELECT pg_temp.espera(pg_temp.avisos(1)=2 AND pg_temp.avisos(2)=0 AND pg_temp.avisos(4)=0 AND pg_temp.avisos(5)=0, 'nao avisa renovado, cancelado nem arquivado');
+SELECT pg_temp.espera(notificar_asos_vencendo()=4, 'avisa administrador e RH uma vez por exame');
+SELECT pg_temp.espera(pg_temp.avisos(1)=2 AND pg_temp.avisos(2)=0 AND pg_temp.avisos(4)=0 AND pg_temp.avisos(5)=2, 'nao avisa renovado nem cancelado; arquivado e exame valido e avisa');
 SELECT pg_temp.espera(notificar_asos_vencendo()=0, 'no dia seguinte nao repete');
 UPDATE asos SET data_exame=data_exame-10, data_validade=current_date-1 WHERE id='00000000-0000-4000-8000-000000000101';
 SELECT pg_temp.espera(notificar_asos_vencendo()=2 AND notificar_asos_vencendo()=0 AND pg_temp.avisos(1)=4, 'vencido e outro prazo: mais um aviso, e so um');

@@ -68,6 +68,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useAuth } from '@/hooks/useAuth';
 import { usePermissions } from '@/hooks/usePermissions';
+import { useVeComissao } from '@/hooks/useVeComissao';
 import { usePWA } from '@/hooks/usePWA';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
@@ -87,6 +88,8 @@ interface MenuItem {
   adminOnly?: boolean;
   /** Item `adminOnly` que o RH também vê (quem tem leitura da folha). */
   tambemRh?: boolean;
+  /** Também para quem o administrador autorizou a ajustar comissão. */
+  tambemComissao?: boolean;
   /** Permissão exigida pela rota (`PermissionRoute`): sem ela o item some do menu. */
   permissao?: string;
 }
@@ -202,7 +205,15 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'folha.read' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
-      { icon: Percent, label: 'Comissões', path: '/comissoes', color: 'text-success', adminOnly: true, tambemRh: true },
+      {
+        icon: Percent,
+        label: 'Comissões',
+        path: '/comissoes',
+        color: 'text-success',
+        adminOnly: true,
+        tambemRh: true,
+        tambemComissao: true,
+      },
       { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
       { icon: Receipt, label: 'Despesas', path: '/despesas', color: 'text-destructive' },
       {
@@ -433,14 +444,16 @@ export const menuGroups: MenuGroup[] = [
 export function filtrarMenu(
   grupos: MenuGroup[],
   isAdmin: boolean,
-  pode: (resource: string, action: string) => boolean
+  pode: (resource: string, action: string) => boolean,
+  veComissao = false
 ): MenuGroup[] {
   if (isAdmin) return grupos;
   return grupos
     .map((group) => ({
       ...group,
       items: group.items.filter((item) => {
-        if (item.adminOnly) return item.tambemRh === true && pode('folha', 'read');
+        if (item.adminOnly)
+          return (item.tambemRh === true && pode('folha', 'read')) || (item.tambemComissao === true && veComissao);
         if (!item.permissao) return true;
         const [resource, action] = item.permissao.split('.');
         return pode(resource, action);
@@ -729,7 +742,8 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
   const navigate = useNavigate();
   const { user, signOut, isAdmin } = useAuth();
   const { pode } = usePermissions();
-  const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode), [isAdmin, pode]);
+  const veComissao = useVeComissao(!!user && !isAdmin && !pode('folha', 'read'));
+  const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode, veComissao), [isAdmin, pode, veComissao]);
   const { isInstallable, installApp } = usePWA();
 
   const handleLogout = async () => {

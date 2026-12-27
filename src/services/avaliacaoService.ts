@@ -181,8 +181,8 @@ export const avaliacaoService = {
         .select(
           `
       *,
-      avaliado:colaboradores!feedbacks_360_avaliado_id_fkey(nome_completo),
-      avaliador:colaboradores!feedbacks_360_avaliador_id_fkey(nome_completo)
+      avaliado:colaboradores_publicos!feedbacks_360_avaliado_id_fkey(nome_completo),
+      avaliador:colaboradores_publicos!feedbacks_360_avaliador_id_fkey(nome_completo)
     `
         )
         .eq('empresa_id', empresaId);

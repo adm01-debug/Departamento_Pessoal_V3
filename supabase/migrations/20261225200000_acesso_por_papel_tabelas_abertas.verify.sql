@@ -172,6 +172,8 @@ WITH niveis(tabela, leitura, inclusao, alteracao, exclusao) AS (
     ('contatos_emergencia', 'proprio_rh', 'proprio_rh', 'proprio_rh', 'proprio_rh'),
     ('audit_logs', 'rh', 'aberto', 'rh', 'rh'),
     ('auditoria', 'rh', 'aberto', 'rh', 'rh'),
+    ('audit_log_unified', 'rh', 'aberto', 'rh', 'rh'),
+    ('audit_log_unified_archive', 'rh', 'aberto', 'rh', 'rh'),
     ('ferias_audit_log', 'rh', 'aberto', 'rh', 'rh'),
     ('ferias_reconciliacao_logs', 'rh', 'aberto', 'rh', 'rh'),
     ('pii_access_logs', 'rh', 'aberto', 'rh', 'rh'),

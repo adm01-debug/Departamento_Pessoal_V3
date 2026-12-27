@@ -1,5 +1,5 @@
 -- Avisos que dizem a verdade e cargos sem repeticao, antes de receber as pessoas.
---   1. exame: um aviso por exame e por prazo; nao avisa cancelado, arquivado, rascunho nem quem ja renovou;
+--   1. exame: um aviso por exame e por prazo; nao avisa cancelado, rascunho nem quem ja renovou;
 --   2. backup: avisa pela ultima copia que deu certo, e tambem quando nunca houve nenhuma;
 --   3. bloqueio de IP deixa trilha;
 --   4. cargo: um por nome em cada empresa, e a pessoa ligada a ele quando o nome bate.
@@ -27,13 +27,14 @@ BEGIN
       JOIN public.colaboradores c ON c.id = a.colaborador_id
      WHERE a.data_validade <= CURRENT_DATE + 7
        AND c.status IS DISTINCT FROM 'desligado'
-       AND COALESCE(a.status, '') NOT IN ('cancelado', 'arquivado', 'rascunho')
+       -- arquivado e a etapa final do exame bom (validado, depois arquivado): continua valendo e vencendo
+       AND COALESCE(a.status, '') NOT IN ('cancelado', 'rascunho')
        -- quem ja tem exame valido com vencimento posterior nao precisa de aviso do antigo
        AND NOT EXISTS (
          SELECT 1 FROM public.asos b
           WHERE b.colaborador_id = a.colaborador_id
             AND b.data_validade IS NOT NULL
-            AND COALESCE(b.status, '') NOT IN ('cancelado', 'arquivado', 'rascunho')
+            AND COALESCE(b.status, '') NOT IN ('cancelado', 'rascunho')
             AND (b.data_validade, b.data_exame, b.id) > (a.data_validade, a.data_exame, a.id))
   LOOP
     IF v_aso.dias < 0 THEN

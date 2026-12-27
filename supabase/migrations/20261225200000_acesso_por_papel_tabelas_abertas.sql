@@ -207,6 +207,8 @@ BEGIN
       -- Trilhas, pesquisa salarial e recrutamento.
       ('audit_logs', 'rh', 'aberto', 'rh', 'rh'),
       ('auditoria', 'rh', 'aberto', 'rh', 'rh'),
+      ('audit_log_unified', 'rh', 'aberto', 'rh', 'rh'),
+      ('audit_log_unified_archive', 'rh', 'aberto', 'rh', 'rh'),
       ('ferias_audit_log', 'rh', 'aberto', 'rh', 'rh'),
       ('ferias_reconciliacao_logs', 'rh', 'aberto', 'rh', 'rh'),
       ('pii_access_logs', 'rh', 'aberto', 'rh', 'rh'),

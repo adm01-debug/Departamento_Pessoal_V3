@@ -79,16 +79,19 @@ CREATE TABLE IF NOT EXISTS public.colaborador_cargos_historico (
   cargo text,
   desde date NOT NULL,
   registrado_por uuid DEFAULT auth.uid(),
-  registrado_em timestamptz NOT NULL DEFAULT clock_timestamp()
+  registrado_em timestamptz NOT NULL DEFAULT clock_timestamp(),
+  promocao_id uuid
 );
 CREATE INDEX IF NOT EXISTS idx_colaborador_cargos_historico
-  ON public.colaborador_cargos_historico (colaborador_id, desde DESC, registrado_em DESC);
+  ON public.colaborador_cargos_historico (colaborador_id, registrado_em DESC);
 CREATE INDEX IF NOT EXISTS idx_colaborador_cargos_historico_cargo
   ON public.colaborador_cargos_historico (cargo_id) WHERE cargo_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_colaborador_cargos_historico_empresa
   ON public.colaborador_cargos_historico (empresa_id);
 COMMENT ON TABLE public.colaborador_cargos_historico IS
-  'Cargo de cada pessoa e desde quando vale. So entra linha, pelo cadastro; vale a mais nova de cada data.';
+  'Cargo de cada pessoa e desde quando vale. So entra linha. Numa data, vale a ultima registrada entre as que ja tinham comecado: ela substitui o que foi registrado antes para dali em diante.';
+COMMENT ON COLUMN public.colaborador_cargos_historico.promocao_id IS
+  'Promocao que deu a data. Sem chave estrangeira: a promocao pode ser excluida e o historico fica.';
 
 ALTER TABLE public.colaborador_cargos_historico ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.colaborador_cargos_historico FORCE ROW LEVEL SECURITY;
@@ -124,25 +127,47 @@ RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, 
 DECLARE
   v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   v_desde date;
+  v_promocao uuid;
 BEGIN
   IF NEW.empresa_id IS NULL THEN
     RETURN NULL;
   ELSIF TG_OP = 'INSERT' THEN
     v_desde := COALESCE(NEW.data_admissao, v_hoje);
   ELSIF (NEW.cargo_id, NEW.cargo, NEW.empresa_id) IS DISTINCT FROM (OLD.cargo_id, OLD.cargo, OLD.empresa_id) THEN
-    -- promocoes.data_vigencia e texto: so conta data de verdade, em AAAA-MM-DD
-    SELECT max(p.data_vigencia)::date INTO v_desde
+    -- promocoes.data_vigencia e texto: so conta data de verdade, em AAAA-MM-DD. So conta a promocao que
+    -- ainda nao virou historico: registrada depois da ultima linha da pessoa, ou corrigida desde entao.
+    SELECT p.id, v.vigencia INTO v_promocao, v_desde
       FROM public.promocoes p
+      CROSS JOIN LATERAL (
+        SELECT GREATEST(CASE WHEN public.carga_valor_aceito('public.colaboradores', 'data_admissao', p.data_vigencia)
+                             THEN p.data_vigencia::date END, NEW.data_admissao) AS vigencia,
+               public.carga_valor_aceito('public.colaboradores', 'data_admissao', p.data_vigencia) AS valida
+      ) v
+      LEFT JOIN LATERAL (
+        SELECT h.cargo_id, h.desde FROM public.colaborador_cargos_historico h
+         WHERE h.promocao_id = p.id ORDER BY h.registrado_em DESC LIMIT 1
+      ) usada ON true
      WHERE p.colaborador_id = NEW.id AND p.cargo_novo_id = NEW.cargo_id
        AND NEW.cargo_id IS DISTINCT FROM OLD.cargo_id
-       AND public.carga_valor_aceito('public.colaboradores', 'data_admissao', p.data_vigencia)
-       AND p.data_vigencia <= v_hoje::text;
-    v_desde := COALESCE(v_desde, v_hoje);
+       AND v.valida AND p.data_vigencia <= to_char(v_hoje, 'YYYY-MM-DD')
+       AND CASE WHEN usada.desde IS NULL
+             THEN p.created_at > COALESCE((SELECT max(h.registrado_em) FROM public.colaborador_cargos_historico h
+                                            WHERE h.colaborador_id = NEW.id), '-infinity')
+             ELSE (usada.cargo_id, usada.desde) IS DISTINCT FROM (p.cargo_novo_id, v.vigencia) END
+     ORDER BY p.data_vigencia DESC, p.created_at DESC
+     LIMIT 1;
+    -- Readmitido ja com outro cargo: vale da nova admissao, e nao do dia em que o RH lancou.
+    IF v_desde IS NULL AND OLD.status = 'desligado' AND NEW.status <> 'desligado'
+       AND NEW.data_admissao > COALESCE(OLD.data_desligamento, OLD.data_admissao) THEN
+      v_desde := LEAST(NEW.data_admissao, v_hoje);
+    END IF;
+    -- Ninguem tem cargo antes de entrar.
+    v_desde := GREATEST(COALESCE(v_desde, v_hoje), NEW.data_admissao);
   ELSE
     RETURN NULL;
   END IF;
-  INSERT INTO public.colaborador_cargos_historico (empresa_id, colaborador_id, cargo_id, cargo, desde)
-  VALUES (NEW.empresa_id, NEW.id, NEW.cargo_id, NEW.cargo, v_desde);
+  INSERT INTO public.colaborador_cargos_historico (empresa_id, colaborador_id, cargo_id, cargo, desde, promocao_id)
+  VALUES (NEW.empresa_id, NEW.id, NEW.cargo_id, NEW.cargo, v_desde, v_promocao);
   RETURN NULL;
 END
 $fn$;
@@ -152,6 +177,53 @@ DROP TRIGGER IF EXISTS trg_colaborador_cargo_historico ON public.colaboradores;
 CREATE TRIGGER trg_colaborador_cargo_historico
   AFTER INSERT OR UPDATE ON public.colaboradores
   FOR EACH ROW EXECUTE FUNCTION public.fn_colaborador_cargo_historico();
+
+-- Promocao ja aplicada e corrigida (data ou cargo): o cargo anterior volta desde a data antiga e o novo vale
+-- da data certa. Se o cargo mudou de novo depois dela, nao mexe. Excluir a promocao nao muda o cadastro,
+-- entao tambem nao muda o historico.
+CREATE OR REPLACE FUNCTION public.fn_promocao_corrige_historico()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_ultima public.colaborador_cargos_historico%ROWTYPE;
+  v_anterior public.colaborador_cargos_historico%ROWTYPE;
+  v_pessoa public.colaboradores%ROWTYPE;
+  v_nova date;
+BEGIN
+  SELECT * INTO v_ultima FROM public.colaborador_cargos_historico h
+   WHERE h.colaborador_id = OLD.colaborador_id ORDER BY h.registrado_em DESC LIMIT 1;
+  IF v_ultima.promocao_id IS DISTINCT FROM OLD.id
+     OR NOT public.carga_valor_aceito('public.colaboradores', 'data_admissao', NEW.data_vigencia) THEN
+    RETURN NULL;
+  END IF;
+  SELECT * INTO v_pessoa FROM public.colaboradores c WHERE c.id = OLD.colaborador_id;
+  v_nova := GREATEST(NEW.data_vigencia::date, v_pessoa.data_admissao);
+  IF (NEW.colaborador_id, NEW.cargo_novo_id, v_nova) IS NOT DISTINCT FROM (OLD.colaborador_id, v_ultima.cargo_id, v_ultima.desde) THEN
+    RETURN NULL;
+  END IF;
+
+  SELECT * INTO v_anterior FROM public.colaborador_cargos_historico h
+   WHERE h.colaborador_id = OLD.colaborador_id AND h.registrado_em < v_ultima.registrado_em
+     AND h.promocao_id IS DISTINCT FROM OLD.id AND h.desde <= v_ultima.desde
+   ORDER BY h.registrado_em DESC LIMIT 1;
+  IF FOUND THEN
+    INSERT INTO public.colaborador_cargos_historico (empresa_id, colaborador_id, cargo_id, cargo, desde, promocao_id)
+    VALUES (v_anterior.empresa_id, v_anterior.colaborador_id, v_anterior.cargo_id, v_anterior.cargo, v_ultima.desde, OLD.id);
+  END IF;
+  -- O cadastro ja tem o cargo da promocao: so a data mudou (ou a tela desfez a edicao). Cargo diferente
+  -- entra quando o cadastro for atualizado.
+  IF NEW.colaborador_id = OLD.colaborador_id AND NEW.cargo_novo_id = v_pessoa.cargo_id THEN
+    INSERT INTO public.colaborador_cargos_historico (empresa_id, colaborador_id, cargo_id, cargo, desde, promocao_id)
+    VALUES (v_ultima.empresa_id, v_pessoa.id, v_pessoa.cargo_id, v_pessoa.cargo, v_nova, OLD.id);
+  END IF;
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_promocao_corrige_historico() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_promocao_corrige_historico ON public.promocoes;
+CREATE TRIGGER trg_promocao_corrige_historico
+  AFTER UPDATE OF colaborador_id, cargo_novo_id, data_vigencia ON public.promocoes
+  FOR EACH ROW EXECUTE FUNCTION public.fn_promocao_corrige_historico();
 
 -- Quem ja esta no cadastro: o cargo de hoje, desde a admissao. Nao muda nenhuma linha de pessoa.
 INSERT INTO public.colaborador_cargos_historico (empresa_id, colaborador_id, cargo_id, cargo, desde)
@@ -166,7 +238,8 @@ CREATE OR REPLACE FUNCTION public.comissao_resolver(_empresa_id uuid, _colaborad
 RETURNS TABLE (percentual numeric, origem text, regra_id uuid, vigencia_inicio date)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
   WITH colab AS (
-    -- Cargo na data; antes do primeiro registro, o mais antigo; sem registro, o do cadastro.
+    -- Cargo na data: a ultima linha registrada entre as que ja tinham comecado; antes da primeira, a mais
+    -- antiga; sem nenhuma, o do cadastro.
     SELECT c.id,
            CASE WHEN h.id IS NULL THEN c.cargo_id ELSE h.cargo_id END AS cargo_id,
            CASE WHEN h.id IS NULL THEN c.cargo ELSE h.cargo END AS cargo
@@ -176,9 +249,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public, pg_te
           FROM public.colaborador_cargos_historico x
          WHERE x.colaborador_id = c.id AND x.empresa_id = _empresa_id
          ORDER BY (x.desde <= _data) DESC,
-                  CASE WHEN x.desde <= _data THEN x.desde END DESC,
                   CASE WHEN x.desde <= _data THEN x.registrado_em END DESC,
-                  x.desde, x.registrado_em
+                  x.desde, x.registrado_em DESC
          LIMIT 1
       ) h ON true
      WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id
@@ -362,6 +434,22 @@ BEGIN
 END
 $fn$;
 REVOKE ALL ON FUNCTION public.fn_comissao_colaborador_publicar() FROM PUBLIC, anon, authenticated;
+
+-- Correcao de promocao nao passa pelo cadastro: avisa pelo historico, no fim da transacao.
+CREATE OR REPLACE FUNCTION public.fn_comissao_historico_publicar()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  PERFORM public.comissao_publicar_percentual(NEW.colaborador_id, NEW.desde);
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_comissao_historico_publicar() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_comissao_historico_publicar ON public.colaborador_cargos_historico;
+CREATE CONSTRAINT TRIGGER trg_comissao_historico_publicar
+  AFTER INSERT ON public.colaborador_cargos_historico DEFERRABLE INITIALLY DEFERRED
+  FOR EACH ROW WHEN (NEW.promocao_id IS NOT NULL)
+  EXECUTE FUNCTION public.fn_comissao_historico_publicar();
 
 -- 4. DATA PASSADA E QUEM FEZ ---------------------------------------------------
 ALTER TABLE public.comissao_regras
