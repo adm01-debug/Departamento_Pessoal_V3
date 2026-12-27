@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Link, Trash2, Plus, Users, Gift, ArrowRight } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function VinculosPromoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -48,7 +49,12 @@ export default function VinculosPromoPage() {
   });
 
   // Fetch links
-  const { data: vinculos = [], isLoading } = useQuery({
+  const {
+    data: vinculos = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['times_brindes'],
     queryFn: async () => {
       const { data, error } = await supabase.from('times_brindes').select(`
@@ -110,6 +116,12 @@ export default function VinculosPromoPage() {
     return (
       <PageLayout title="Vínculos Promo">
         <Spinner />
+      </PageLayout>
+    );
+  if (isError)
+    return (
+      <PageLayout title="Vínculos Promo">
+        <EstadoErroConsulta titulo="Não foi possível carregar os vínculos" onTentarNovamente={() => void refetch()} />
       </PageLayout>
     );
 

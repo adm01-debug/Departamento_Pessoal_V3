@@ -45,6 +45,7 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
@@ -77,19 +78,39 @@ export default function SegurancaPage() {
 
   // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
   // uma empresa com os alertas/IPs tentativas da anterior.
-  const { data: alerts, isLoading: loadAlerts } = useQuery({
+  const {
+    data: alerts,
+    isLoading: loadAlerts,
+    isError: erroAlerts,
+    refetch: recarregarAlerts,
+  } = useQuery({
     queryKey: ['security_alerts', empresaAtualId],
     queryFn: securityService.getSecurityAlerts,
   });
-  const { data: blockedIps, isLoading: loadBlocked } = useQuery({
+  const {
+    data: blockedIps,
+    isLoading: loadBlocked,
+    isError: erroBlocked,
+    refetch: recarregarBlocked,
+  } = useQuery({
     queryKey: ['blocked_ips', empresaAtualId],
     queryFn: securityService.getBlockedIps,
   });
-  const { data: loginAttempts, isLoading: loadLogins } = useQuery({
+  const {
+    data: loginAttempts,
+    isLoading: loadLogins,
+    isError: erroLogins,
+    refetch: recarregarLogins,
+  } = useQuery({
     queryKey: ['login_attempts', empresaAtualId],
     queryFn: securityService.getLoginAttempts,
   });
-  const { data: geoBlocked, isLoading: loadGeo } = useQuery({
+  const {
+    data: geoBlocked,
+    isLoading: loadGeo,
+    isError: erroGeo,
+    refetch: recarregarGeo,
+  } = useQuery({
     queryKey: ['geo_blocked', empresaAtualId],
     queryFn: securityService.getGeoBlockedAttempts,
   });
@@ -218,6 +239,12 @@ export default function SegurancaPage() {
                   <div className="space-y-4">
                     {loadAlerts ? (
                       <Spinner />
+                    ) : erroAlerts ? (
+                      <EstadoErroConsulta
+                        variante="compacto"
+                        titulo="Não foi possível carregar os alertas"
+                        onTentarNovamente={() => void recarregarAlerts()}
+                      />
                     ) : (
                       alerts?.slice(0, 5).map((alert) => (
                         <div
@@ -327,6 +354,12 @@ export default function SegurancaPage() {
                     <div className="h-[300px] flex items-center justify-center">
                       <Spinner />
                     </div>
+                  ) : erroLogins ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar as tentativas de login"
+                      onTentarNovamente={() => void recarregarLogins()}
+                    />
                   ) : tentativasPorDia.length === 0 ? (
                     <div className="h-[300px] w-full flex items-center justify-center bg-muted/10 rounded-xl border border-dashed border-border">
                       <p className="text-sm text-muted-foreground text-center px-8">
@@ -389,6 +422,16 @@ export default function SegurancaPage() {
                     <TableRow>
                       <TableCell colSpan={6}>
                         <Spinner />
+                      </TableCell>
+                    </TableRow>
+                  ) : erroAlerts ? (
+                    <TableRow>
+                      <TableCell colSpan={6} className="p-4">
+                        <EstadoErroConsulta
+                          variante="compacto"
+                          titulo="Não foi possível carregar os alertas"
+                          onTentarNovamente={() => void recarregarAlerts()}
+                        />
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -523,6 +566,12 @@ export default function SegurancaPage() {
                         <Spinner />
                       </TableCell>
                     </TableRow>
+                  ) : erroBlocked ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os IPs bloqueados"
+                      onTentarNovamente={() => void recarregarBlocked()}
+                    />
                   ) : blockedIps?.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={5} className="text-center py-12 text-muted-foreground italic">
@@ -581,6 +630,12 @@ export default function SegurancaPage() {
                         <Spinner />
                       </TableCell>
                     </TableRow>
+                  ) : erroGeo ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os bloqueios geográficos"
+                      onTentarNovamente={() => void recarregarGeo()}
+                    />
                   ) : geoBlocked?.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={4} className="text-center py-12 text-muted-foreground italic">

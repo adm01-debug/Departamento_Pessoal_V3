@@ -23,6 +23,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function FeriadosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -34,7 +35,12 @@ export default function FeriadosPage() {
   const [tipo, setTipo] = useState('nacional');
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data: feriados, isLoading } = useQuery({
+  const {
+    data: feriados,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['feriados', empresaAtual?.id],
     queryFn: () => feriadoService.listar(empresaAtual?.id ?? null),
     enabled: !!empresaAtual?.id,
@@ -171,6 +177,8 @@ export default function FeriadosPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta titulo="Não foi possível carregar os feriados" onTentarNovamente={() => void refetch()} />
         ) : !feriados?.length ? (
           <EmptyList entityName="feriado" onCreate={() => setOpen(true)} />
         ) : (

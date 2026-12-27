@@ -45,6 +45,7 @@ import {
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import type { LooseRow } from '@/types/db';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const statusConfig: Record<string, { color: string; icon: LucideIcon; label: string }> = {
   pendente: { color: 'bg-warning/15 text-warning border-0', icon: Clock, label: 'Pendente' },
   em_andamento: { color: 'bg-info/15 text-info border-0', icon: Play, label: 'Em Andamento' },
@@ -84,7 +85,12 @@ export default function WorkflowsPage() {
   const [form, setForm] = useState({ nome: '', descricao: '', tipo: 'ferias', etapas: ETAPAS_PADRAO.slice(0, 2) });
   const [numEtapas, setNumEtapas] = useState(2);
 
-  const { data: definicoes = [], isLoading: loadDef } = useQuery({
+  const {
+    data: definicoes = [],
+    isLoading: loadDef,
+    isError: erroDef,
+    refetch: recarregarDef,
+  } = useQuery({
     queryKey: ['workflows_def', empresaAtual?.id],
     queryFn: () => workflowService.listarDefinicoes(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -361,6 +367,11 @@ export default function WorkflowsPage() {
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
               </div>
+            ) : erroDef ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os workflows"
+                onTentarNovamente={() => void recarregarDef()}
+              />
             ) : definicoes.length === 0 ? (
               <Card className="rounded-2xl">
                 <CardContent className="py-12 text-center text-muted-foreground">

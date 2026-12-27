@@ -44,6 +44,7 @@ import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
@@ -55,7 +56,12 @@ export default function ProvisoesPage() {
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
 
-  const { data: provisoes, isLoading } = useQuery({
+  const {
+    data: provisoes,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['provisoes', empresaAtual?.id, competencia],
     queryFn: () => provisaoService.list(empresaAtual!.id, `${competencia}-01`),
     enabled: !!empresaAtual?.id,
@@ -359,6 +365,11 @@ export default function ProvisoesPage() {
               <div className="flex justify-center p-12">
                 <Spinner size="lg" />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar as provisões"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : !provisoes?.length ? (
               <EmptyState
                 icon={Wallet}

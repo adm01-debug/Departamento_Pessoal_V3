@@ -35,6 +35,7 @@ import { Plus, Handshake, Trash2, Pencil } from 'lucide-react';
 import { ConsignadosPanel } from '@/components/convenios/ConsignadosPanel';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function ConveniosPage() {
   const idCampo1 = useId();
@@ -65,7 +66,7 @@ export default function ConveniosPage() {
     }
   };
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['convenios', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('convenios').select('*').order('nome');
@@ -314,6 +315,14 @@ export default function ConveniosPage() {
                 {isLoading ? (
                   <div className="p-8 flex justify-center">
                     <Spinner />
+                  </div>
+                ) : isError ? (
+                  <div className="p-4">
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os convênios"
+                      onTentarNovamente={() => void refetch()}
+                    />
                   </div>
                 ) : (
                   <Table>
