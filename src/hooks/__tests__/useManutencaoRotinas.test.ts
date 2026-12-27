@@ -35,16 +35,6 @@ import { ERRO_EXECUTAR_EXIGE_ADMIN } from '@/schemas/manutencaoObservabilidade';
 const ESTADO = {
   rotinas: [
     {
-      id: 'purgar_ferias_reconciliacao_logs_antigos',
-      job_cron: 'purgar_ferias_reconciliacao_logs_diario',
-      cron_ativo: true,
-      cron_schedule: '15 7 * * *',
-      cron_ultima_execucao: '2026-12-09T07:15:00Z',
-      cron_ultimo_status: 'succeeded',
-      cron_ultimo_erro: null,
-      ultima_execucao_manual: { quando: '2026-12-08T18:00:00Z', por: 'admin-1', linhas_afetadas: 7 },
-    },
-    {
       id: 'cleanup_ciencia_rate_limits',
       job_cron: 'cleanup-ciencia-rate-limits',
       cron_ativo: true,
@@ -52,7 +42,7 @@ const ESTADO = {
       cron_ultima_execucao: '2026-12-09T07:00:00Z',
       cron_ultimo_status: 'succeeded',
       cron_ultimo_erro: null,
-      ultima_execucao_manual: null,
+      ultima_execucao_manual: { quando: '2026-12-08T18:00:00Z', por: 'admin-1', linhas_afetadas: null },
     },
   ],
   acesso_bancario_total: 0,
@@ -82,10 +72,10 @@ describe('useManutencaoRotinas — leitura do estado', () => {
     const { result } = renderHook(() => useManutencaoRotinas(), { wrapper });
     await waitFor(() => expect(result.current.rotinas[0].estado).not.toBeNull());
 
-    const purga = result.current.rotinas[0];
-    expect(purga.estado?.cron_ultima_execucao).toBe('2026-12-09T07:15:00Z');
-    expect(purga.estado?.ultima_execucao_manual?.linhas_afetadas).toBe(7);
-    expect(result.current.rotinas[1].estado?.ultima_execucao_manual).toBeNull();
+    expect(result.current.rotinas).toHaveLength(1);
+    const { estado } = result.current.rotinas[0];
+    expect(estado?.cron_ultima_execucao).toBe('2026-12-09T07:00:00Z');
+    expect(estado?.ultima_execucao_manual?.quando).toBe('2026-12-08T18:00:00Z');
   });
 
   it('contagem indisponível fica null, nunca zero', async () => {
@@ -105,7 +95,7 @@ describe('useManutencaoRotinas — executar exige admin', () => {
     expect(result.current.motivoBloqueio).toBe(ERRO_EXECUTAR_EXIGE_ADMIN);
 
     await act(async () => {
-      await result.current.executarRotina('purgar_ferias_reconciliacao_logs_antigos').catch(() => undefined);
+      await result.current.executarRotina('cleanup_ciencia_rate_limits').catch(() => undefined);
     });
 
     expect(executarMock).not.toHaveBeenCalled();
@@ -116,26 +106,6 @@ describe('useManutencaoRotinas — executar exige admin', () => {
 });
 
 describe('useManutencaoRotinas — resultado da execução', () => {
-  it('mostra quantas linhas foram apagadas no expurgo', async () => {
-    executarMock.mockResolvedValue({
-      rotina: 'purgar_ferias_reconciliacao_logs_antigos',
-      devolve_contagem: true,
-      linhas_afetadas: 42,
-      executado_em: '2026-12-09T12:00:00Z',
-    });
-    const { result } = renderHook(() => useManutencaoRotinas(), { wrapper });
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-
-    await act(async () => {
-      await result.current.executarRotina('purgar_ferias_reconciliacao_logs_antigos');
-    });
-
-    expect(executarMock).toHaveBeenCalledWith({ rotina: 'purgar_ferias_reconciliacao_logs_antigos' });
-    expect(result.current.ultimoResultado?.linhasAfetadas).toBe(42);
-    expect(result.current.ultimoResultado?.mensagem).toContain('42 linhas');
-    expect(toastSuccess).toHaveBeenCalledWith(expect.stringContaining('42 linhas'));
-  });
-
   it('rotina void não é apresentada como "0 linhas"', async () => {
     executarMock.mockResolvedValue({
       rotina: 'cleanup_ciencia_rate_limits',
@@ -155,12 +125,12 @@ describe('useManutencaoRotinas — resultado da execução', () => {
   });
 
   it('falha da edge não inventa resultado', async () => {
-    executarMock.mockRejectedValue(new Error('A rotina de expurgo falhou e nada foi apagado'));
+    executarMock.mockRejectedValue(new Error('A rotina de limpeza falhou'));
     const { result } = renderHook(() => useManutencaoRotinas(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     await act(async () => {
-      await result.current.executarRotina('purgar_ferias_reconciliacao_logs_antigos').catch(() => undefined);
+      await result.current.executarRotina('cleanup_ciencia_rate_limits').catch(() => undefined);
     });
 
     expect(result.current.ultimoResultado).toBeNull();

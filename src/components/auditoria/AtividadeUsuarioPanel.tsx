@@ -48,7 +48,7 @@ function Contador({ rotulo, valor }: { rotulo: string; valor: number }) {
   return (
     <div className="rounded-xl border border-border bg-muted/20 p-3">
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</div>
-      <div className="font-display text-xl font-semibold">{valor}</div>
+      <div className="text-data">{valor}</div>
     </div>
   );
 }

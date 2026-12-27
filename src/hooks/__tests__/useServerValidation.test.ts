@@ -154,3 +154,79 @@ describe('useServerValidation — erro de edge function', () => {
     expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/demorou muito/i));
   });
 });
+
+describe('useServerValidation x EdgeFunctionInvokeError', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  /**
+   * Regressão: `handleInvoke` abre o corpo do 422 e entrega `code`/`fields` na
+   * própria instância do erro, não aninhados em `error`. Antes desta correção
+   * esse formato caía no fallback e nenhum campo era destacado.
+   */
+  const erroDaEdge = (fields?: Array<{ field: string; message: string }>) =>
+    Object.assign(new Error('Erro de validação nos dados fornecidos'), {
+      name: 'EdgeFunctionInvokeError',
+      status: 422,
+      code: 'VALIDATION_ERROR',
+      fields,
+    });
+
+  it('destaca os campos do 422 vindo de EdgeFunctionInvokeError', () => {
+    const { result } = renderHook(() => useServerValidation());
+    const setError = vi.fn();
+
+    const handled = result.current.handleServerError(
+      erroDaEdge([
+        { field: 'empresa_id', message: 'empresa_id obrigatório' },
+        { field: 'competencia', message: 'Formato esperado AAAA-MM' },
+      ]),
+      setError
+    );
+
+    expect(handled).toBe(true);
+    expect(setError).toHaveBeenCalledTimes(2);
+    expect(setError).toHaveBeenCalledWith('empresa_id', {
+      type: 'server',
+      message: 'empresa_id obrigatório',
+    });
+    expect(setError).toHaveBeenCalledWith('competencia', {
+      type: 'server',
+      message: 'Formato esperado AAAA-MM',
+    });
+    expect(toast.error).toHaveBeenCalledWith('Verifique os campos destacados no formulário.');
+  });
+
+  it('sem fields, mostra a mensagem do servidor em vez de fingir campo destacado', () => {
+    const { result } = renderHook(() => useServerValidation());
+    const setError = vi.fn();
+
+    const handled = result.current.handleServerError(erroDaEdge(undefined), setError);
+
+    expect(handled).toBe(false);
+    expect(setError).not.toHaveBeenCalled();
+    expect(toast.error).toHaveBeenCalledWith('Erro de validação nos dados fornecidos');
+  });
+
+  it('o corpo aninhado continua tendo precedência sobre os campos da instância', () => {
+    const { result } = renderHook(() => useServerValidation());
+    const setError = vi.fn();
+
+    result.current.handleServerError(
+      {
+        code: 'VALIDATION_ERROR',
+        fields: [{ field: 'da_instancia', message: 'nao deveria vencer' }],
+        data: {
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Campos inválidos',
+            fields: [{ field: 'do_corpo', message: 'este vence' }],
+          },
+        },
+      },
+      setError
+    );
+
+    expect(setError).toHaveBeenCalledTimes(1);
+    expect(setError).toHaveBeenCalledWith('do_corpo', { type: 'server', message: 'este vence' });
+  });
+});

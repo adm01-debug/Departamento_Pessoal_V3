@@ -42,6 +42,41 @@ export function validarPIS(pis: string | null | undefined): boolean {
 }
 
 /**
+ * Valida CNPJ pelos dois dígitos verificadores (módulo 11, pesos 5..2 e 6..2).
+ *
+ * Antes não havia validação de dígito em lugar nenhum: `src/schemas/empresa.ts`
+ * só exigia `min(14)` e o `cnpjSchema` de `_shared/schemas/common.ts` só conferia
+ * o formato. CNPJ com dígito errado entrava no cadastro e só era recusado
+ * meses depois, no eSocial ou na DCTFWeb — o mesmo buraco que a etapa 139
+ * fechou para CPF e PIS.
+ *
+ * Aceita os 14 dígitos numéricos. O CNPJ alfanumérico (Nota Técnica RFB
+ * 2025.001, obrigatório a partir de 07/2026 para inscrições novas) NÃO é
+ * aceito aqui: a base atual é toda numérica e aceitar letras exigiria mudar
+ * junto a coluna, o CNAB e o eSocial. Quando entrar, muda só esta função.
+ */
+export function validarCNPJ(cnpj: string | null | undefined): boolean {
+  const limpo = somenteDigitos(cnpj);
+  if (limpo.length !== 14 || /^(\d)\1{13}$/.test(limpo)) return false;
+
+  const digitoVerificador = (base: string): number => {
+    // Pesos descem de 9 até 2 e recomeçam em 9 — para 12 dígitos dá
+    // 5,4,3,2,9,8,7,6,5,4,3,2; para 13, 6,5,4,3,2,9,8,7,6,5,4,3,2.
+    let soma = 0;
+    let peso = 2;
+    for (let i = base.length - 1; i >= 0; i--) {
+      soma += parseInt(base[i], 10) * peso;
+      peso = peso === 9 ? 2 : peso + 1;
+    }
+    const resto = soma % 11;
+    return resto < 2 ? 0 : 11 - resto;
+  };
+
+  if (digitoVerificador(limpo.slice(0, 12)) !== parseInt(limpo[12], 10)) return false;
+  return digitoVerificador(limpo.slice(0, 13)) === parseInt(limpo[13], 10);
+}
+
+/**
  * Normaliza CPF para 11 dígitos com zero à esquerda (planilhas perdem o zero).
  * Mantém o comportamento do importador, que já usava esta regra em produção.
  */

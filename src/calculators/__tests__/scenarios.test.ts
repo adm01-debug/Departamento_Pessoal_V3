@@ -31,24 +31,24 @@ const isFiniteNum = (n: number) => typeof n === 'number' && Number.isFinite(n);
 
 describe('Simulação — INSS (progressivo 2026, teto R$ 8.475,55)', () => {
   it('zero e negativos retornam 0', () => {
-    expect(calcularINSS(0)).toBe(0);
-    expect(calcularINSS(-1000)).toBe(0);
+    expect(calcularINSS(0, 2026)).toBe(0);
+    expect(calcularINSS(-1000, 2026)).toBe(0);
   });
   it('NaN não propaga (robustez)', () => {
-    expect(isFiniteNum(calcularINSS(NaN))).toBe(true);
+    expect(isFiniteNum(calcularINSS(NaN, 2026))).toBe(true);
   });
   it('piso (salário mínimo 1518) => 113,85', () => {
-    expect(calcularINSS(1518)).toBeCloseTo(113.85, 2);
+    expect(calcularINSS(1518, 2026)).toBeCloseTo(113.85, 2);
   });
   it('teto e acima => contribuição máxima 988,09', () => {
-    expect(calcularINSS(8475.55)).toBeCloseTo(988.09, 2);
-    expect(calcularINSS(20000)).toBeCloseTo(988.09, 2);
-    expect(calcularINSS(1_000_000)).toBeCloseTo(988.09, 2);
+    expect(calcularINSS(8475.55, 2026)).toBeCloseTo(988.09, 2);
+    expect(calcularINSS(20000, 2026)).toBeCloseTo(988.09, 2);
+    expect(calcularINSS(1_000_000, 2026)).toBeCloseTo(988.09, 2);
   });
   it('nunca excede o teto de contribuição e é monotônico não-decrescente', () => {
     let anterior = 0;
     for (let s = 0; s <= 12000; s += 137) {
-      const v = calcularINSS(s);
+      const v = calcularINSS(s, 2026);
       expect(isFiniteNum(v)).toBe(true);
       expect(v).toBeGreaterThanOrEqual(0);
       expect(v).toBeLessThanOrEqual(988.1);
@@ -60,19 +60,19 @@ describe('Simulação — INSS (progressivo 2026, teto R$ 8.475,55)', () => {
 
 describe('Simulação — IRRF (com escolha da base mais benéfica)', () => {
   it('zero/negativo => 0', () => {
-    expect(calcularIRRF(0)).toBe(0);
-    expect(calcularIRRF(-500)).toBe(0);
+    expect(calcularIRRF(0, 0, 0, false, 2026)).toBe(0);
+    expect(calcularIRRF(-500, 0, 0, false, 2026)).toBe(0);
   });
   it('NaN não propaga', () => {
-    expect(isFiniteNum(calcularIRRF(NaN))).toBe(true);
+    expect(isFiniteNum(calcularIRRF(NaN, 0, 0, false, 2026))).toBe(true);
   });
   it('faixa de isenção => 0', () => {
-    expect(calcularIRRF(2000)).toBe(0);
+    expect(calcularIRRF(2000, 0, 0, false, 2026)).toBe(0);
   });
   it('sempre >= 0, finito e monotônico em renda crescente', () => {
     let anterior = -1;
     for (let s = 0; s <= 30000; s += 211) {
-      const v = calcularIRRF(s);
+      const v = calcularIRRF(s, 0, 0, false, 2026);
       expect(isFiniteNum(v)).toBe(true);
       expect(v).toBeGreaterThanOrEqual(0);
       expect(v).toBeGreaterThanOrEqual(anterior - 0.001);
@@ -80,8 +80,8 @@ describe('Simulação — IRRF (com escolha da base mais benéfica)', () => {
     }
   });
   it('dependentes reduzem (ou mantêm) o imposto', () => {
-    const sem = calcularIRRF(6000, 0);
-    const com = calcularIRRF(6000, 3);
+    const sem = calcularIRRF(6000, 0, 0, false, 2026);
+    const com = calcularIRRF(6000, 3, 0, false, 2026);
     expect(com).toBeLessThanOrEqual(sem);
   });
 });
@@ -268,26 +268,26 @@ describe('Simulação — Rescisão (4 tipos × múltiplos tempos de casa)', () 
 
 describe('Simulação — Férias', () => {
   it('30 dias: bruto = férias + 1/3, líquido <= bruto', () => {
-    const r = calcularFerias(3000, 30, 0, 0);
+    const r = calcularFerias(3000, 30, 0, 0, false, 2026);
     expect(r.valorFerias).toBeCloseTo(3000, 2);
     expect(r.tercoConstitucional).toBeCloseTo(1000, 2);
     expect(r.bruto).toBeCloseTo(4000, 2);
     expect(r.liquido).toBeLessThanOrEqual(r.bruto);
   });
   it('abono pecuniário (venda de 10 dias) adiciona valor + 1/3', () => {
-    const r = calcularFerias(3000, 20, 10, 0);
+    const r = calcularFerias(3000, 20, 10, 0, false, 2026);
     expect(r.valorAbono).toBeCloseTo(1000, 2);
     expect(r.tercoAbono).toBeCloseTo(333.33, 1);
   });
   it('salário zero e negativo não geram NaN/negativo', () => {
-    expect(isFiniteNum(calcularFerias(0).bruto)).toBe(true);
-    const neg = calcularFerias(-100);
+    expect(isFiniteNum(calcularFerias(0, 30, 0, 0, false, 2026).bruto)).toBe(true);
+    const neg = calcularFerias(-100, 30, 0, 0, false, 2026);
     expect(isFiniteNum(neg.bruto)).toBe(true);
   });
   it('varredura de salários e dias mantém líquido <= bruto e finitude', () => {
     for (let s = 0; s <= 20000; s += 1000) {
       for (const dias of [10, 15, 20, 30]) {
-        const r = calcularFerias(s, dias);
+        const r = calcularFerias(s, dias, 0, 0, false, 2026);
         expect(isFiniteNum(r.bruto)).toBe(true);
         expect(r.liquido).toBeLessThanOrEqual(r.bruto + 0.01);
       }
@@ -297,25 +297,25 @@ describe('Simulação — Férias', () => {
 
 describe('Simulação — 13º salário (parcelas)', () => {
   it('menos de 1 mês retorna mensagem e zeros', () => {
-    const r = calcularDecimo13({ salarioBase: 2000, mesesTrabalhados: 0, parcela: 1 });
+    const r = calcularDecimo13({ ano: 2026, salarioBase: 2000, mesesTrabalhados: 0, parcela: 1 });
     expect(r.bruto).toBe(0);
     expect(r.mensagem).toBeTruthy();
   });
   it('1ª parcela: sem INSS/IRRF, com FGTS', () => {
-    const r = calcularDecimo13({ salarioBase: 2400, mesesTrabalhados: 12, parcela: 1 });
+    const r = calcularDecimo13({ ano: 2026, salarioBase: 2400, mesesTrabalhados: 12, parcela: 1 });
     expect(r.inss).toBe(0);
     expect(r.irrf).toBe(0);
     expect(r.bruto).toBeCloseTo(1200, 2);
     expect(r.fgts).toBeCloseTo(96, 2);
   });
   it('2ª parcela: aplica INSS/IRRF e desconta a 1ª parcela', () => {
-    const r = calcularDecimo13({ salarioBase: 2400, mesesTrabalhados: 12, parcela: 2 });
+    const r = calcularDecimo13({ ano: 2026, salarioBase: 2400, mesesTrabalhados: 12, parcela: 2 });
     expect(r.inss).toBeGreaterThan(0);
     expect(r.liquido).toBeLessThan(r.bruto + 0.01);
   });
   it('meses acima de 12 são limitados a 12', () => {
-    const r12 = calcularDecimo13({ salarioBase: 3000, mesesTrabalhados: 12, parcela: 2 });
-    const r20 = calcularDecimo13({ salarioBase: 3000, mesesTrabalhados: 20, parcela: 2 });
+    const r12 = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 12, parcela: 2 });
+    const r20 = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 20, parcela: 2 });
     expect(r20.bruto).toBeCloseTo(r12.bruto, 2);
   });
 });
@@ -352,7 +352,7 @@ describe('Simulação — Benefícios e descontos', () => {
     expect(r.desconto).toBeLessThanOrEqual(2000 * 0.2 + 0.01);
   });
   it('insalubridade e periculosidade finitas e positivas', () => {
-    expect(calcularInsalubridade('maximo')).toBeGreaterThan(0);
+    expect(calcularInsalubridade('maximo', 2026)).toBeGreaterThan(0);
     expect(calcularPericulosidade(3000)).toBeCloseTo(900, 2);
   });
 });
@@ -366,7 +366,7 @@ describe('Simulação — Seguro-desemprego, encargos, PLR', () => {
     expect(longo.parcelas).toBe(5);
   });
   it('encargos patronais: custo total > salário base', () => {
-    const e = calcularEncargos(3000);
+    const e = calcularEncargos(3000, 0.03, 0.058, 2026);
     expect(e.custoMensalTotal).toBeGreaterThan(3000);
     expect(e.totalEncargosPatronais).toBeGreaterThan(0);
   });
