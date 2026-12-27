@@ -903,7 +903,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -- '--(success|info|streak)-foreground:' src/index.css | rg -vc '240 20% 6%' não acha nada (hoje 5). Em /admin/sst/cat a 1366x768, o selo 'Transmitida' tem texto escuro sobre verde nos dois temas. Em /banco-horas, o ícone do cabeçalho continua visível. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** E005
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E054 — Tirar a transparência do texto secundário
 
