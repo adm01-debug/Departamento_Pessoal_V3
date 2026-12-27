@@ -20,6 +20,7 @@ import { loggerService } from '@/services/loggerService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 const BUCKET = 'documentos';
 
@@ -265,12 +266,10 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                     {doc.data_validade ? (
                       <span
                         className={
-                          new Date(doc.data_validade) < new Date()
-                            ? 'text-destructive font-bold'
-                            : 'text-success font-bold'
+                          doc.data_validade < todayLocalISO() ? 'text-destructive font-bold' : 'text-success font-bold'
                         }
                       >
-                        {format(new Date(doc.data_validade), 'dd/MM/yyyy', { locale: ptBR })}
+                        {format(dataLocal(doc.data_validade), 'dd/MM/yyyy', { locale: ptBR })}
                       </span>
                     ) : (
                       <span className="text-muted-foreground opacity-50">—</span>
