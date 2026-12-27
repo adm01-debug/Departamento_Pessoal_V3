@@ -40,14 +40,14 @@ function getScoreColor(score: number) {
       ring: 'hsl(var(--success))',
     };
   if (score >= 70)
-    return { label: 'Bom', color: 'text-primary', bg: 'from-primary/20 to-primary/5', ring: 'hsl(var(--primary))' };
+    return { label: 'Bom', color: 'text-primary', bg: 'from-primary/20 to-primary/5', ring: 'hsl(var(--chart-1))' };
   if (score >= 50)
     return { label: 'Atenção', color: 'text-warning', bg: 'from-warning/20 to-warning/5', ring: 'hsl(var(--warning))' };
   return {
     label: 'Crítico',
     color: 'text-destructive',
     bg: 'from-destructive/20 to-destructive/5',
-    ring: 'hsl(var(--destructive))',
+    ring: 'hsl(var(--destructive-vivid))',
   };
 }
 

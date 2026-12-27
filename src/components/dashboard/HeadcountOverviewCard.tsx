@@ -177,8 +177,8 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                   <AreaChart data={serie} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
                     <defs>
                       <linearGradient id="hoc-grad-colaboradores" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.35} />
-                        <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                        <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.35} />
+                        <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="hoc-grad-admissoes" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity={0.3} />
@@ -220,7 +220,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                       type="monotone"
                       dataKey="colaboradores"
                       name="Colaboradores"
-                      stroke="hsl(var(--primary))"
+                      stroke="hsl(var(--chart-1))"
                       strokeWidth={2.5}
                       fill="url(#hoc-grad-colaboradores)"
                       dot={{ r: 3 }}

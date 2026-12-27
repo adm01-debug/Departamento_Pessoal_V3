@@ -47,7 +47,7 @@ import { CartaoSecaoBancoHoras } from './CartaoSecaoBancoHoras';
 /** Paleta das três fatias — tokens do Design System, nunca hex solto. */
 const CORES_SITUACAO = {
   positivos: 'hsl(var(--success))',
-  negativos: 'hsl(var(--destructive))',
+  negativos: 'hsl(var(--destructive-vivid))',
   zerados: 'hsl(var(--muted-foreground))',
 } as const;
 

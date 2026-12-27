@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -48,7 +49,7 @@ import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGra
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { calcularPassivoColaborador } from '@/calculators/passivoTrabalhista';
 
-const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
+const COLORS = CORES_GRAFICO;
 
 /** Raio externo do anel "Composição do Passivo" (px). O lado da caixa é 2× isto. */
 const PASSIVO_DONUT_OUTER_RADIUS = 94;
@@ -440,8 +441,8 @@ export default function PassivoTrabalhistaPage() {
                   <AreaChart data={data?.projection || []}>
                     <defs>
                       <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="hsl(var(--destructive))" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="hsl(var(--destructive))" stopOpacity={0} />
+                        <stop offset="5%" stopColor="hsl(var(--destructive-vivid))" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="hsl(var(--destructive-vivid))" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
@@ -463,7 +464,7 @@ export default function PassivoTrabalhistaPage() {
                     <Area
                       type="monotone"
                       dataKey="valor"
-                      stroke="hsl(var(--destructive))"
+                      stroke="hsl(var(--destructive-vivid))"
                       strokeWidth={3}
                       fillOpacity={1}
                       fill="url(#colorValue)"
