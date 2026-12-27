@@ -495,7 +495,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '\{f\.data\}|\$\{f\.data_fim\}' src/pages/FaltasPage.tsx` retorna 0 linhas (hoje 2). Em 1366 e 375 cada período aparece como '18/12/2026 a 20/12/2026' em uma linha, com o mesmo dia gravado no banco. Falta de um dia só mostra uma data. Em 1366 as 8 colunas cabem sem rolagem horizontal, o nome fica em uma linha e a linha da tabela mede até 62 px.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E025 — Fazer a tabela de Despesas caber em 1366 sem cortar a coluna Ações
 
