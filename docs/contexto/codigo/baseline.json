@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3fea17337e90c2f29a9a52e720efae9c64fc1f0",
+  "commit": "6f809eccca62fd51b46cc42a1f0be4eee4934ddf",
   "branch": "main",
-  "data_commit": "2026-12-27T19:15:14Z",
+  "data_commit": "2026-12-27T22:18:10Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6f809ec",
+    "data": "2026-12-27",
+    "assunto": "fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)"
+   },
    {
     "sha": "b3fea17",
     "data": "2026-12-27",
@@ -126,22 +131,17 @@
     "sha": "5725543",
     "data": "2026-12-25",
     "assunto": "chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)"
-   },
-   {
-    "sha": "7ff0f70",
-    "data": "2026-12-25",
-    "assunto": "fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)"
    }
   ],
-  "arquivos_mudados_7d": 1042,
+  "arquivos_mudados_7d": 1114,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 428
+    "mudancas": 433
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 159
+    "mudancas": 161
    },
    {
     "pasta": "src/components/ui",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "src/components/ponto",
+    "mudancas": 148
+   },
+   {
+    "pasta": "src/services/__tests__",
     "mudancas": 145
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 144
    },
    {
     "pasta": "src/components/avaliacao",
     "mudancas": 143
-   },
-   {
-    "pasta": "src/services/__tests__",
-    "mudancas": 141
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 141
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 91
+    "mudancas": 92
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,23 +203,23 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 17
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 13
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
@@ -227,18 +227,26 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 9
    },
    {
@@ -250,19 +258,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "infra/github/action-pins.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5586,
-  "arquivos_codigo": 3131,
-  "linhas_codigo": 598188,
+  "arquivos_total": 5619,
+  "arquivos_codigo": 3136,
+  "linhas_codigo": 600308,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 102,
   "componentes": 771,
-  "hooks": 158,
+  "hooks": 159,
   "edge_functions": 80,
-  "tabelas": 458,
-  "migrations": 1640,
+  "tabelas": 461,
+  "migrations": 1656,
   "cron_jobs": 45,
-  "testes": 1242,
+  "testes": 1244,
   "workflows": 23,
-  "scripts": 306,
+  "scripts": 307,
   "docs_md": 470
  },
  "por_pasta": {
@@ -1050,6 +1050,10 @@
    "arquivos": 1,
    "linhas": 199
   },
+  "scripts/audit-funcoes-gravacao.mjs": {
+   "arquivos": 1,
+   "linhas": 409
+  },
   "scripts/audit-migration-sidecar.mjs": {
    "arquivos": 1,
    "linhas": 123
@@ -1279,8 +1283,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 29,
-   "linhas": 3392
+   "arquivos": 30,
+   "linhas": 3501
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1316,7 +1320,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 794
+   "linhas": 937
   },
   "src/assets": {
    "arquivos": 1,
@@ -1328,7 +1332,7 @@
   },
   "src/components": {
    "arquivos": 1343,
-   "linhas": 257996
+   "linhas": 258279
   },
   "src/constants": {
    "arquivos": 11,
@@ -1343,12 +1347,12 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 269,
-   "linhas": 33495
+   "arquivos": 270,
+   "linhas": 33604
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28491
+   "linhas": 29298
   },
   "src/lib": {
    "arquivos": 53,
@@ -1364,7 +1368,7 @@
   },
   "src/pages": {
    "arquivos": 195,
-   "linhas": 65988
+   "linhas": 66006
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,11 +1376,11 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10719
+   "linhas": 10763
   },
   "src/services": {
    "arquivos": 251,
-   "linhas": 52580
+   "linhas": 52583
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,8 +1407,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 383,
-   "linhas": 48701
+   "arquivos": 385,
+   "linhas": 48896
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,11 +1442,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26993
+   "linhas": 27800
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4524
+   "linhas": 4568
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1539,7 +1543,7 @@
  ],
  "qualidade": {
   "any": 285,
-  "console_log": 721,
+  "console_log": 723,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,

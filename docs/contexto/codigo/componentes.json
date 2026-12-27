@@ -94,7 +94,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 794,
+   "linhas": 937,
    "dominio": null,
    "hooks_locais": [
     "useEmpresaTabSync",
@@ -117,7 +117,7 @@
     "StaleBackupRow"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 128,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -2861,13 +2861,13 @@
     "ComissaoRegrasCard"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 272,
    "dominio": "components/comissoes",
    "hooks_locais": [
     "useComissaoPorColaborador"
    ],
    "tabelas": [
-    "cargos"
+    "cargos_publicos"
    ],
    "edges": [],
    "usado_por": 1,
@@ -5101,12 +5101,14 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 886,
+   "linhas": 969,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
     "useEmpresas",
-    "usePWA"
+    "usePWA",
+    "usePermissions",
+    "useVeComissao"
    ],
    "tabelas": [
     "v_colaboradores_pii_projetada"
@@ -5243,10 +5245,11 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 89,
    "dominio": "components/layout",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "usePermissions"
    ],
    "tabelas": [],
    "edges": [],
@@ -5259,7 +5262,7 @@
     "MobileQuickActions"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 213,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -5989,7 +5992,7 @@
     "PermissionRouteProps"
    ],
    "export_default": null,
-   "linhas": 59,
+   "linhas": 67,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -6572,7 +6575,7 @@
     "PontoClockRegister"
    ],
    "export_default": null,
-   "linhas": 510,
+   "linhas": 514,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useAuth",
@@ -7309,7 +7312,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 279,
    "dominio": "components",
    "hooks_locais": [
     "useAuth"
@@ -7882,7 +7885,7 @@
     "ComissaoConfigTab"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 300,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAuth",
@@ -7985,7 +7988,7 @@
     "IPBlockingTab"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 289,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [
@@ -11038,7 +11041,7 @@
     "ComissoesPage"
    ],
    "export_default": "ComissoesPage",
-   "linhas": 59,
+   "linhas": 63,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12102,7 +12105,7 @@
     "PontoKioskPage"
    ],
    "export_default": "PontoKioskPage",
-   "linhas": 526,
+   "linhas": 530,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

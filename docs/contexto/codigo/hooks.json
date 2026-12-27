@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 158,
+ "total": 159,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -583,7 +583,7 @@
     "useProgramacaoFerias",
     "useProgramacaoMutations"
    ],
-   "linhas": 230,
+   "linhas": 249,
    "dominio": "hooks/ferias",
    "tabelas": [
     "ferias_programacao"
@@ -2062,7 +2062,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 151,
+   "usado_por": 152,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -3271,10 +3271,12 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/PermissionRoute.tsx",
     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
+    "src/components/layout/AppSidebar.tsx",
+    "src/components/layout/MobileBottomNav.tsx",
     "src/components/layout/MobileQuickActions.tsx",
     "src/components/turnos/TurnosConteudo.tsx"
    ],
@@ -3413,7 +3415,7 @@
    "hooks_exportados": [
     "usePontoMelhorado"
    ],
-   "linhas": 165,
+   "linhas": 166,
    "dominio": "hooks",
    "tabelas": [
     "solicitacoes_ajuste_ponto"
@@ -3439,7 +3441,7 @@
    "hooks_exportados": [
     "usePontoOffline"
    ],
-   "linhas": 126,
+   "linhas": 130,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4109,6 +4111,29 @@
     "src/hooks/index.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useVeComissao.ts",
+   "hooks_exportados": [
+    "useVeComissao"
+   ],
+   "linhas": 22,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "comissao_pode_ver"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresas",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/layout/AppSidebar.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useVinculos.ts",

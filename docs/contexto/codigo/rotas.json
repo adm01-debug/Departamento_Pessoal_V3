@@ -53,7 +53,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -72,7 +73,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -86,6 +88,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -145,7 +148,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 99
   },
   {
    "protegida": true,
@@ -246,7 +249,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -269,7 +273,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "backup_logs",
@@ -286,6 +291,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -347,7 +353,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -395,7 +401,8 @@
     "useSystemHealth",
     "useSystemHealthHistory",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -415,7 +422,8 @@
     "useSystemHealth",
     "useSystemHealthHistory",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -429,6 +437,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_cron_jobs_health",
     "get_my_user_empresas",
     "get_security_alerts_summary",
@@ -489,7 +498,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -574,7 +583,8 @@
     "useSystemHealth",
     "useTheme",
     "useTranslation",
-    "useTrilhaAuditoriaUnificada"
+    "useTrilhaAuditoriaUnificada",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAcessoBancarioAuditoria",
@@ -599,7 +609,8 @@
     "useSystemHealth",
     "useTheme",
     "useTranslation",
-    "useTrilhaAuditoriaUnificada"
+    "useTrilhaAuditoriaUnificada",
+    "useVeComissao"
    ],
    "tabelas": [
     "dp_security_advisors",
@@ -616,6 +627,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -676,7 +688,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -882,7 +894,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -901,7 +914,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -917,6 +931,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "clinicas_proximas",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -976,7 +991,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -1146,7 +1161,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -1165,7 +1181,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "clinicas_partners",
@@ -1182,6 +1199,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -1241,7 +1259,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -1579,7 +1597,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -1601,7 +1620,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "dp_mcp_config_safe",
@@ -1618,6 +1638,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "admin_list_user_roles",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -1680,11 +1701,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -1871,6 +1893,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -2032,6 +2055,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -2066,6 +2090,7 @@
     "cnab_remessas",
     "colaborador_beneficios",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -2220,10 +2245,12 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
     "contrato_estender_expiracao",
     "contrato_gerar_token_assinatura",
     "contrato_revogar_token",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -2323,7 +2350,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 306
+   "arquivos_puxados": 307
   },
   {
    "protegida": true,
@@ -2376,7 +2403,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAfastamentos",
@@ -2401,7 +2429,8 @@
     "useProrrogacoesAfastamento",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -2420,6 +2449,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -2481,7 +2511,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 147
+   "arquivos_puxados": 148
   },
   {
    "protegida": false,
@@ -2592,6 +2622,7 @@
     "cnab_remessas",
     "colaborador_beneficios",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -2721,6 +2752,7 @@
     "contrato_estender_expiracao",
     "contrato_gerar_token_assinatura",
     "contrato_revogar_token",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -2853,7 +2885,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -2872,7 +2905,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -2886,6 +2920,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -2946,7 +2981,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -2995,7 +3030,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -3015,7 +3051,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -3029,6 +3066,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_audit_trail",
     "get_audit_trail_by_user",
     "get_my_user_empresas",
@@ -3093,7 +3131,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -3317,6 +3355,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -3481,6 +3520,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -3512,6 +3552,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -3634,7 +3675,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -3738,7 +3781,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 359
+   "arquivos_puxados": 360
   },
   {
    "protegida": true,
@@ -3856,7 +3899,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -3875,7 +3919,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -3889,6 +3934,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -3949,7 +3995,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -4137,6 +4183,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -4299,6 +4346,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -4330,6 +4378,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -4452,7 +4501,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -4553,7 +4604,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 291
+   "arquivos_puxados": 292
   },
   {
    "protegida": true,
@@ -4599,7 +4650,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -4618,7 +4670,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -4642,6 +4695,7 @@
     "cnab_remessas",
     "colaborador_beneficios",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -4759,6 +4813,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -4848,7 +4904,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 204
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,
@@ -4896,7 +4952,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -4916,7 +4973,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "beneficios_colaborador",
@@ -4931,6 +4989,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -4991,7 +5050,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -5039,7 +5098,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5059,7 +5119,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "beneficios_colaborador",
@@ -5074,6 +5135,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -5134,11 +5196,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -5188,7 +5251,8 @@
     "useSystemHealth",
     "useTabs",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5211,7 +5275,8 @@
     "useSystemHealth",
     "useTabs",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "colaboradores",
@@ -5228,6 +5293,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_audit_trail",
     "get_my_user_empresas",
     "get_security_alerts_summary",
@@ -5292,7 +5358,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
@@ -5476,6 +5542,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -5635,6 +5702,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -5666,6 +5734,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -5788,7 +5857,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -5886,7 +5957,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 252
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -5934,7 +6005,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5954,7 +6026,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "cbo",
@@ -5970,6 +6043,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -6033,7 +6107,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 129
   },
   {
    "protegida": true,
@@ -6085,7 +6159,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -6110,7 +6185,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "cargos",
@@ -6130,6 +6206,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -6193,7 +6270,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -6377,6 +6454,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -6536,6 +6614,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -6567,6 +6646,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -6689,7 +6769,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -6787,7 +6869,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 254
+   "arquivos_puxados": 255
   },
   {
    "protegida": false,
@@ -6883,6 +6965,7 @@
     "useSystemHealth",
     "useTheme",
     "useTranslation",
+    "useVeComissao",
     "useVinculosColaborador",
     "useVinculosResumo"
    ],
@@ -6910,6 +6993,7 @@
     "useSystemHealth",
     "useTheme",
     "useTranslation",
+    "useVeComissao",
     "useVinculosColaborador",
     "useVinculosResumo"
    ],
@@ -6928,6 +7012,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -6990,7 +7075,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 149
+   "arquivos_puxados": 150
   },
   {
    "protegida": true,
@@ -7193,6 +7278,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -7366,6 +7452,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -7401,6 +7488,7 @@
     "colaborador_beneficios",
     "colaborador_lotacoes",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -7556,7 +7644,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -7657,7 +7747,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 397
+   "arquivos_puxados": 398
   },
   {
    "protegida": true,
@@ -7844,6 +7934,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -8004,6 +8095,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -8035,6 +8127,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -8158,7 +8251,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -8258,7 +8353,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 267
+   "arquivos_puxados": 268
   },
   {
    "protegida": true,
@@ -8445,6 +8540,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -8605,6 +8701,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -8636,6 +8733,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -8759,7 +8857,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -8859,7 +8959,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 267
+   "arquivos_puxados": 268
   },
   {
    "protegida": true,
@@ -8907,7 +9007,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -8927,10 +9028,11 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
-    "cargos",
+    "cargos_publicos",
     "comissao_percentual_autorizados",
     "comissao_percentual_historico",
     "empresas",
@@ -8948,6 +9050,7 @@
     "arquivar_comissao_regra",
     "autorizar_comissao_percentual",
     "comissao_pode_ajustar",
+    "comissao_pode_ver",
     "comissao_por_colaborador",
     "comissao_regras_listar",
     "encerrar_comissao_regra",
@@ -9004,19 +9107,17 @@
     "admin",
     "alert",
     "banner",
-    "closer",
     "list",
     "listitem",
     "main",
     "padrao",
     "rh",
-    "sdr",
     "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -9201,6 +9302,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -9360,6 +9462,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -9391,6 +9494,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -9513,7 +9617,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -9612,7 +9718,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 257
+   "arquivos_puxados": 258
   },
   {
    "protegida": true,
@@ -9800,6 +9906,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -9961,6 +10068,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -9993,6 +10101,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "comissao_percentual_autorizados",
     "comissao_percentual_historico",
     "competencias_config",
@@ -10130,7 +10239,9 @@
     "autorizar_comissao_percentual",
     "claim_admission_esocial_event",
     "comissao_pode_ajustar",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -10221,21 +10332,19 @@
     "admin",
     "alert",
     "banner",
-    "closer",
     "coordenador",
     "list",
     "listitem",
     "main",
     "padrao",
     "rh",
-    "sdr",
     "status",
     "supervisor",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 282
+   "arquivos_puxados": 283
   },
   {
    "protegida": true,
@@ -10318,6 +10427,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -10359,7 +10469,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -10378,7 +10489,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -10397,6 +10509,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -10477,6 +10590,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -10566,11 +10681,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 186
+   "arquivos_puxados": 187
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -10750,6 +10866,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -10909,6 +11026,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -10940,6 +11058,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -11065,7 +11184,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -11163,7 +11284,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 257
   },
   {
    "protegida": false,
@@ -11490,6 +11611,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -11649,6 +11771,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -11680,6 +11803,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -11802,7 +11926,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -11901,7 +12027,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 254
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -12087,6 +12213,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -12247,6 +12374,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -12278,6 +12406,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -12403,7 +12532,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -12502,7 +12633,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 262
   },
   {
    "protegida": true,
@@ -12755,7 +12886,8 @@
     "useSystemHealth",
     "useTheme",
     "useToast",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAlertasPreditivos",
@@ -12788,7 +12920,8 @@
     "useSystemHealth",
     "useTheme",
     "useToast",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -12857,6 +12990,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_audit_trail",
     "get_my_user_empresas",
     "get_personnel_cost_projection",
@@ -12925,7 +13059,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -12973,7 +13107,8 @@
     "useSyncedState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -12994,7 +13129,8 @@
     "useSyncedState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -13008,6 +13144,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -13068,7 +13205,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -13253,6 +13390,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -13413,6 +13551,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -13445,6 +13584,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -13568,7 +13708,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -13666,7 +13808,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 266
+   "arquivos_puxados": 267
   },
   {
    "protegida": true,
@@ -13697,6 +13839,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -13745,7 +13888,8 @@
     "useSystemHealth",
     "useTheme",
     "useTransition",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -13767,7 +13911,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "dependentes",
@@ -13786,6 +13931,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "assinar_desligamento",
+    "comissao_pode_ver",
     "get_audit_trail",
     "get_my_user_empresas",
     "get_security_alerts_summary",
@@ -13850,7 +13996,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 178
+   "arquivos_puxados": 179
   },
   {
    "protegida": true,
@@ -14035,6 +14181,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -14194,6 +14341,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -14225,6 +14373,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -14347,7 +14496,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -14445,7 +14596,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 257
+   "arquivos_puxados": 258
   },
   {
    "protegida": true,
@@ -14494,7 +14645,8 @@
     "useSyncedState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -14514,7 +14666,8 @@
     "useSyncedState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -14533,6 +14686,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -14613,6 +14767,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -14702,11 +14858,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 189
+   "arquivos_puxados": 190
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -14749,7 +14906,8 @@
     "useSystemHealth",
     "useTheme",
     "useTodasEmpresas",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -14769,7 +14927,8 @@
     "useSystemHealth",
     "useTheme",
     "useTodasEmpresas",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -14783,6 +14942,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -14845,11 +15005,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -14895,7 +15056,8 @@
     "useSystemHealth",
     "useTheme",
     "useToast",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -14916,7 +15078,8 @@
     "useSystemHealth",
     "useTheme",
     "useToast",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -14935,6 +15098,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -15014,6 +15178,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -15106,11 +15272,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 212
+   "arquivos_puxados": 213
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -15156,7 +15323,8 @@
     "useSystemHealth",
     "useTheme",
     "useToast",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -15177,7 +15345,8 @@
     "useSystemHealth",
     "useTheme",
     "useToast",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -15196,6 +15365,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -15275,6 +15445,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -15367,7 +15539,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 212
+   "arquivos_puxados": 213
   },
   {
    "protegida": true,
@@ -15551,6 +15723,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -15710,6 +15883,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -15741,6 +15915,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -15863,7 +16038,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -15961,7 +16138,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 262
+   "arquivos_puxados": 263
   },
   {
    "protegida": true,
@@ -16146,6 +16323,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -16305,6 +16483,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -16336,6 +16515,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -16459,7 +16639,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -16557,11 +16739,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 254
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -16607,7 +16790,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -16629,7 +16813,8 @@
     "useServerValidation",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -16653,6 +16838,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
     "fail_admission_esocial_event",
     "get_my_user_empresas",
@@ -16717,7 +16903,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 152
+   "arquivos_puxados": 153
   },
   {
    "protegida": true,
@@ -16901,6 +17087,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -17060,6 +17247,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -17091,6 +17279,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -17214,7 +17403,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -17312,7 +17503,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 262
+   "arquivos_puxados": 263
   },
   {
    "protegida": true,
@@ -17496,6 +17687,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -17655,6 +17847,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -17686,6 +17879,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -17808,7 +18002,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -17906,7 +18102,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 257
   },
   {
    "protegida": true,
@@ -17954,7 +18150,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -17973,7 +18170,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -17988,6 +18186,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -18047,7 +18246,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,
@@ -18111,7 +18310,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAlertasCriticosFerias",
@@ -18146,7 +18346,8 @@
     "useSolicitarAdiantamento13",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -18165,6 +18366,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -18252,6 +18454,8 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "assinar_aviso_ferias",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -18345,7 +18549,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 243
   },
   {
    "protegida": true,
@@ -18415,7 +18619,38 @@
     "set_own_default_empresa"
    ],
    "edges": [
+    "OCR",
+    "adiantamento-salarial",
+    "admin-retencao-auditoria",
+    "admin-usuarios",
+    "alertas-dp",
+    "assinaturaDigital",
+    "auditoria",
+    "backup-automatico",
+    "cache",
+    "calcular-ferias",
+    "calcular-folha",
+    "calcular-rescisao",
+    "cnab-remessa",
+    "criptografia",
+    "dctfweb",
+    "emprestimo-consignado",
+    "enviar-relatorio",
+    "exportacao",
+    "external-db-bridge",
+    "fgts-digital",
+    "gerar-guias",
+    "gerar-holerite",
+    "importacao",
+    "limpeza",
+    "manutencao-observabilidade",
+    "metricas",
+    "notificacao",
+    "pix-lote",
+    "processar-agendamentos",
+    "processar-ponto",
     "processar-ponto-offline",
+    "rateLimit",
     "webpush-key"
    ],
    "canais_realtime": [],
@@ -18426,11 +18661,12 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -18473,7 +18709,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -18492,7 +18729,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -18511,6 +18749,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -18590,6 +18829,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -18679,11 +18920,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 184
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -18731,7 +18973,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -18755,7 +18998,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "adiantamentos_salariais",
@@ -18795,6 +19039,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -18857,11 +19102,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -19049,6 +19295,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -19214,6 +19461,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -19246,6 +19494,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -19380,7 +19629,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -19481,11 +19732,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 314
+   "arquivos_puxados": 315
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -19527,7 +19779,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -19546,7 +19799,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -19561,6 +19815,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -19621,7 +19876,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -19668,7 +19923,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -19687,7 +19943,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -19701,6 +19958,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -19761,7 +20019,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -19811,7 +20069,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuditConfig",
@@ -19833,7 +20092,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "dp_audit_config",
@@ -19850,6 +20110,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -19910,7 +20171,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -20096,6 +20357,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -20255,6 +20517,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -20286,6 +20549,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -20409,8 +20673,10 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
     "consumir_pendencias_medida_no_holerite",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -20510,7 +20776,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 259
+   "arquivos_puxados": 260
   },
   {
    "protegida": true,
@@ -20560,7 +20826,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -20582,7 +20849,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -20597,6 +20865,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -20657,11 +20926,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 144
+   "arquivos_puxados": 145
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -20704,7 +20974,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -20724,7 +20995,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "colaboradores",
@@ -20739,6 +21011,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -20798,7 +21071,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -20845,7 +21118,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -20865,7 +21139,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -20879,6 +21154,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_indicadores_pessoal",
     "get_my_user_empresas",
     "get_security_alerts_summary",
@@ -20939,7 +21215,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -20991,7 +21267,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -21015,7 +21292,8 @@
     "useRevogarColetor",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "cnab_configuracoes",
@@ -21040,6 +21318,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "definir_tipo_dia_justificativa_relogio",
     "desvincular_funcionario_relogio",
     "gerar_token_coletor_ponto",
@@ -21110,7 +21389,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -21185,7 +21464,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAtualizarEpi",
@@ -21231,13 +21511,15 @@
     "useSalvarGradeHorarios",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
     "colaboradores",
+    "colaboradores_publicos",
     "configuracoes_ponto",
     "empresas",
     "epis",
@@ -21263,6 +21545,8 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "enfileirar_esocial_medida_disciplinar",
     "get_my_user_empresas",
     "get_security_alerts_summary",
@@ -21333,7 +21617,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -21519,6 +21803,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -21679,6 +21964,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -21710,6 +21996,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -21837,7 +22124,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -21936,7 +22225,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 266
+   "arquivos_puxados": 267
   },
   {
    "protegida": true,
@@ -21984,7 +22273,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -22004,7 +22294,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -22018,6 +22309,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -22078,7 +22370,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": false,
@@ -22315,6 +22607,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -22474,6 +22767,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -22505,6 +22799,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -22628,7 +22923,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -22726,7 +23023,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 254
   },
   {
    "protegida": true,
@@ -22918,6 +23215,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -23081,6 +23379,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -23112,6 +23411,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -23234,7 +23534,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -23334,7 +23636,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 278
+   "arquivos_puxados": 279
   },
   {
    "protegida": true,
@@ -23383,7 +23685,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -23404,7 +23707,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "colaboradores_publicos",
@@ -23420,6 +23724,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -23481,7 +23786,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -23666,6 +23971,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -23825,6 +24131,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -23857,6 +24164,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -23982,7 +24290,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -24080,7 +24390,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 256
   },
   {
    "protegida": true,
@@ -24126,7 +24436,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -24145,7 +24456,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -24160,6 +24472,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -24220,11 +24533,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -24404,6 +24718,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -24563,6 +24878,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -24594,6 +24910,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -24722,7 +25039,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -24820,11 +25139,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 265
+   "arquivos_puxados": 266
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -24875,7 +25195,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAtualizarKit",
@@ -24901,7 +25222,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "admissoes",
@@ -24920,6 +25242,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -24981,7 +25304,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 132
+   "arquivos_puxados": 133
   },
   {
    "protegida": true,
@@ -25029,7 +25352,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -25049,7 +25373,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "departamentos",
@@ -25064,6 +25389,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -25124,11 +25450,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -25170,7 +25497,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -25189,7 +25517,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -25205,6 +25534,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -25265,7 +25595,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -25450,6 +25780,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -25609,6 +25940,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -25640,6 +25972,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -25763,7 +26096,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -25861,7 +26196,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 254
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -25909,7 +26244,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -25929,7 +26265,8 @@
     "useSignedUrl",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -25944,6 +26281,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -26003,7 +26341,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -26188,6 +26526,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -26348,6 +26687,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -26379,6 +26719,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -26501,7 +26842,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -26599,7 +26942,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 270
+   "arquivos_puxados": 271
   },
   {
    "protegida": true,
@@ -26784,6 +27127,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -26943,6 +27287,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -26977,6 +27322,7 @@
     "cnab_remessas",
     "colaborador_beneficios",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -27128,7 +27474,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -27226,7 +27574,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -27421,6 +27769,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -27588,6 +27937,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -27622,6 +27972,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -27751,7 +28102,9 @@
     "assinar_espelho_ponto",
     "claim_admission_esocial_event",
     "colaborador_usa_relogio",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -27864,7 +28217,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 357
+   "arquivos_puxados": 358
   },
   {
    "protegida": true,
@@ -27906,6 +28259,7 @@
    "tabelas": [
     "batidas_ponto",
     "colaboradores",
+    "colaboradores_publicos",
     "configuracoes_ponto",
     "empresas",
     "push_subscriptions",
@@ -27983,7 +28337,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -28004,7 +28359,8 @@
     "usePreferenciasNotificacao",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -28023,6 +28379,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -28108,6 +28465,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -28200,7 +28559,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 205
+   "arquivos_puxados": 206
   },
   {
    "protegida": true,
@@ -28392,6 +28751,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -28555,6 +28915,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -28586,6 +28947,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -28713,7 +29075,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -28817,7 +29181,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 311
+   "arquivos_puxados": 312
   },
   {
    "protegida": true,
@@ -29000,6 +29364,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -29159,6 +29524,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -29190,6 +29556,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -29313,7 +29680,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -29411,7 +29780,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 256
   },
   {
    "protegida": true,
@@ -29458,7 +29827,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -29477,7 +29847,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -29494,6 +29865,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -29553,11 +29925,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -29600,7 +29973,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -29619,7 +29993,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "afastamentos",
@@ -29638,6 +30013,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -29718,6 +30094,8 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "comissao_pode_ver",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -29807,11 +30185,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 184
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -30003,6 +30382,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -30167,6 +30547,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -30200,6 +30581,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -30326,7 +30708,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -30429,7 +30813,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 328
+   "arquivos_puxados": 329
   },
   {
    "protegida": false,
@@ -30510,7 +30894,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -30531,7 +30916,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "admissoes",
@@ -30551,6 +30937,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_audit_trail",
     "get_my_user_empresas",
     "get_security_alerts_summary",
@@ -30613,11 +31000,12 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -30797,6 +31185,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -30956,6 +31345,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -30987,6 +31377,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -31110,7 +31501,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -31208,7 +31601,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 257
   },
   {
    "protegida": true,
@@ -31255,7 +31648,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -31274,7 +31668,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "blocked_ips",
@@ -31295,6 +31690,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -31357,7 +31753,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -31542,6 +31938,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -31701,6 +32098,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -31735,6 +32133,7 @@
     "cnab_remessas",
     "colaborador_beneficios",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -31887,7 +32286,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -31985,7 +32386,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -32170,6 +32571,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -32329,6 +32731,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -32360,6 +32763,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -32483,7 +32887,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -32581,7 +32987,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 254
   },
   {
    "protegida": true,
@@ -32632,7 +33038,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -32654,7 +33061,8 @@
     "useSstRiscos",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "asos",
@@ -32679,6 +33087,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -32742,7 +33151,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 142
   },
   {
    "protegida": true,
@@ -32926,6 +33335,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -33085,6 +33495,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -33116,6 +33527,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -33238,7 +33650,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -33336,7 +33750,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 256
   },
   {
    "protegida": true,
@@ -33523,6 +33937,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -33684,6 +34099,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -33715,6 +34131,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -33839,7 +34256,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -33945,7 +34364,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 328
+   "arquivos_puxados": 329
   },
   {
    "protegida": true,
@@ -34135,6 +34554,7 @@
     "useTurnosEscalas",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -34298,6 +34718,7 @@
     "useTurnosEscalas",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -34329,6 +34750,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -34451,7 +34873,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -34552,7 +34976,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 291
+   "arquivos_puxados": 292
   },
   {
    "protegida": true,
@@ -34599,7 +35023,8 @@
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "hooks_locais": [
     "useAuth",
@@ -34618,7 +35043,8 @@
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
-    "useTranslation"
+    "useTranslation",
+    "useVeComissao"
    ],
    "tabelas": [
     "empresas",
@@ -34633,6 +35059,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "admin_list_profiles",
+    "comissao_pode_ver",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -34693,7 +35120,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -34878,6 +35305,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -35037,6 +35465,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -35068,6 +35497,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -35192,7 +35622,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -35290,7 +35722,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 256
   },
   {
    "protegida": false,
@@ -35615,6 +36047,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -35774,6 +36207,7 @@
     "useTreinamentosColaborador",
     "useValeTransporte",
     "useValoresCamposCustomizados",
+    "useVeComissao",
     "useVincularDependenteBeneficio",
     "useVinculosColaborador",
     "useVinculosResumo",
@@ -35805,6 +36239,7 @@
     "cnab_itens",
     "cnab_remessas",
     "colaboradores",
+    "colaboradores_publicos",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -35927,7 +36362,9 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
+    "comissao_pode_ver",
     "complete_admission_esocial_event",
+    "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -36026,7 +36463,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 264
   }
  ],
  "rotas_http_backend": [

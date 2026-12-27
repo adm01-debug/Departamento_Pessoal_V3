@@ -29,6 +29,8 @@
   "supabase/functions/_shared/arquivoPeriodo.ts",
   "supabase/functions/_shared/authz.test.ts",
   "supabase/functions/_shared/authz.ts",
+  "supabase/functions/_shared/batidaQueConta.test.ts",
+  "supabase/functions/_shared/batidaQueConta.ts",
   "supabase/functions/_shared/bigint-arredondamento.test.ts",
   "supabase/functions/_shared/bigint-arredondamento.ts",
   "supabase/functions/_shared/cache.ts",
@@ -1595,7 +1597,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1730,
+   "linhas": 1734,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1763,7 +1765,7 @@
    "nome": "gerar-aej",
    "entrada": "supabase/functions/gerar-aej/index.ts",
    "arquivos": 1,
-   "linhas": 315,
+   "linhas": 316,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1788,6 +1790,7 @@
     "aal2.ts",
     "arquivoPeriodo.ts",
     "authz.ts",
+    "batidaQueConta.ts",
     "clientIp.ts",
     "contract.ts",
     "csrf.ts",
@@ -2174,7 +2177,7 @@
    "nome": "ingest-ponto-rep",
    "entrada": "supabase/functions/ingest-ponto-rep/index.ts",
    "arquivos": 2,
-   "linhas": 596,
+   "linhas": 622,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2709,7 +2712,7 @@
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
    "arquivos": 6,
-   "linhas": 1264,
+   "linhas": 1268,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2738,6 +2741,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "batidaQueConta.ts",
     "common.ts",
     "contract.ts",
     "csrf.ts",
@@ -2762,7 +2766,7 @@
    "nome": "processar-ponto-offline",
    "entrada": "supabase/functions/processar-ponto-offline/index.ts",
    "arquivos": 4,
-   "linhas": 662,
+   "linhas": 741,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2771,10 +2775,13 @@
    "tabelas": [
     "batidas_ponto",
     "colaboradores",
+    "solicitacoes_ajuste_ponto",
     "user_empresas"
    ],
    "rpcs": [
-    "has_role"
+    "has_role",
+    "pode_decidir_ajuste_ponto",
+    "ponto_rep_colaborador_usa_relogio"
    ],
    "env": [
     "POINT_COLLECTOR_SECRET",
@@ -3118,7 +3125,7 @@
    "nome": "validar-biometria",
    "entrada": "supabase/functions/validar-biometria/index.ts",
    "arquivos": 2,
-   "linhas": 207,
+   "linhas": 219,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

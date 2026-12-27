@@ -16,6 +16,9 @@
   "scripts/audit-embed-hints.mjs": [
    "scripts/lib/audit-alvo.mjs"
   ],
+  "scripts/audit-funcoes-gravacao.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
   "scripts/audit-rls-least-privilege.mjs": [
    "scripts/lib/audit-alvo.mjs"
   ],
@@ -3504,6 +3507,8 @@
    "src/hooks/useAuth.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/usePWA.ts",
+   "src/hooks/usePermissions.ts",
+   "src/hooks/useVeComissao.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
    "src/services/edgeFunctionsService.ts",
@@ -3579,6 +3584,7 @@
   "src/components/layout/MobileBottomNav.tsx": [
    "src/components/layout/MobileQuickActions.tsx",
    "src/hooks/useAuth.ts",
+   "src/hooks/usePermissions.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/MobileQuickActions.tsx": [
@@ -6361,6 +6367,7 @@
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
+   "src/services/edgeFunctionsService.ts",
    "src/utils/safeError.ts"
   ],
   "src/hooks/ferias/useReconciliacaoFolha.ts": [
@@ -7043,6 +7050,10 @@
   ],
   "src/hooks/useValeTransporte.ts": [
    "src/services/calculoBeneficiosService.ts"
+  ],
+  "src/hooks/useVeComissao.ts": [
+   "src/hooks/useEmpresas.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useVinculos.ts": [
    "src/hooks/useEmpresas.ts",
@@ -10975,6 +10986,7 @@
    "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/arquivoPeriodo.ts",
    "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/batidaQueConta.ts",
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
@@ -11207,6 +11219,7 @@
   ],
   "supabase/functions/processar-ponto/index.ts": [
    "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/batidaQueConta.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/db-write.ts",

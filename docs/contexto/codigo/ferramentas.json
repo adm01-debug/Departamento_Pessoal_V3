@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2806)",
-   "SQL (1726)",
+   "TypeScript (2809)",
+   "SQL (1751)",
    "Markdown (470)",
-   "JavaScript (317)",
-   "Shell (73)",
+   "JavaScript (319)",
+   "Shell (76)",
    "JSON (64)",
    "YAML (58)",
    "Python (9)"
@@ -57,6 +57,7 @@
    "audit:edge-syntax": "node scripts/audit-edge-syntax.mjs",
    "audit:edge-tests": "node scripts/ratchet-edge-tests.mjs",
    "audit:embeds": "node scripts/audit-embed-hints.mjs",
+   "audit:gravacoes": "node scripts/audit-funcoes-gravacao.mjs",
    "audit:ledger": "node scripts/audit-migrations-ledger.mjs --since=20261001",
    "audit:pdf": "node scripts/generate-audit-pdf.js",
    "audit:plan50": "node scripts/validate-plan-50.mjs",
@@ -445,6 +446,7 @@
     "scripts/audit-cron-jobs.mjs",
     "scripts/audit-db-search-path.mjs",
     "scripts/audit-embed-hints.mjs",
+    "scripts/audit-funcoes-gravacao.mjs",
     "scripts/audit-migration-style.mjs",
     "scripts/audit-required-checks.mjs",
     "scripts/audit-rls-least-privilege.mjs",
@@ -2532,12 +2534,12 @@
     "ocorrencias": 31
    },
    {
-    "papel": "user",
+    "papel": "gestor",
     "ocorrencias": 21
    },
    {
-    "papel": "gestor",
-    "ocorrencias": 20
+    "papel": "user",
+    "ocorrencias": 21
    },
    {
     "papel": "combobox",
@@ -2640,10 +2642,6 @@
     "ocorrencias": 2
    },
    {
-    "papel": "closer",
-    "ocorrencias": 2
-   },
-   {
     "papel": "grid",
     "ocorrencias": 2
    },
@@ -2669,6 +2667,10 @@
    },
    {
     "papel": "ci_auditor",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "closer",
     "ocorrencias": 1
    },
    {
@@ -2701,10 +2703,6 @@
    },
    {
     "papel": "radiogroup",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sdr",
     "ocorrencias": 1
    },
    {

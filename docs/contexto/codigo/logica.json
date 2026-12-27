@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 303,
+   "usado_por": 304,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -404,7 +404,7 @@
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 36,
+   "coberto_por_testes": 37,
    "orfao": false
   },
   {
@@ -514,7 +514,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26993,
+   "linhas": 27800,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2408,7 +2408,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4524,
+   "linhas": 4568,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2874,15 +2874,19 @@
    "arquivo": "src/services/batidasPontoService.ts",
    "camada": "services",
    "exports": [
+    "LancamentoDeBatida",
     "batidasPontoService"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 135,
    "tabelas": [
     "batidas_ponto",
     "periodos_ponto"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "corrigir_batida_ponto",
+    "registrar_batida_ponto"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -3778,7 +3782,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 877,
+   "linhas": 881,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3821,7 +3825,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
@@ -3832,10 +3836,11 @@
     "components/settings",
     "components/usuarios",
     "hooks",
+    "hooks/ferias",
     "pages",
     "services"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -4246,7 +4251,7 @@
     "folhaPagamentoService"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 394,
    "tabelas": [
     "empresas",
     "folha_itens",
@@ -5061,6 +5066,7 @@
     "RETENCAO_MAX_DIAS",
     "RETENCAO_MAX_TENTATIVAS",
     "TAMANHO_LOTE",
+    "avisoBatidaAguardandoAprovacao",
     "avisoBatidaForaDaJanela",
     "avisoBatidaForaDaJanelaQuiosque",
     "avisoBatidaRetroativa",
@@ -5071,7 +5077,7 @@
     "separarExpirados"
    ],
    "export_default": null,
-   "linhas": 702,
+   "linhas": 718,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -5103,10 +5109,11 @@
     "pontoService"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 185,
    "tabelas": [
     "batidas_ponto",
     "colaboradores",
+    "colaboradores_publicos",
     "configuracoes_ponto",
     "registros_ponto"
    ],
@@ -6411,7 +6418,7 @@
     "turnoService"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 184,
    "tabelas": [
     "escalas_trabalho",
     "turnos",

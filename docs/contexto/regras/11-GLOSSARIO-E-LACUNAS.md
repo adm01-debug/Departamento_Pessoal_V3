@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3fea17337` · branch `main` · 2026-12-27 19:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f809eccca` · branch `main` · 2026-12-27 22:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -65,7 +65,7 @@
 | `backup_logs` |      \|\| quote_literal( | 13 colunas | migration |
 | `banco_horas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `banco_horas_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `batidas_ponto` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
+| `batidas_ponto` | _(sem COMMENT ON TABLE — significado não documentado)_ | 41 colunas | migration |
 | `beneficiarios_plano` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `beneficiarios_seguro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `beneficio_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -108,14 +108,16 @@
 | `cnab_sequencias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `cnae` | Catálogo CNAE. Carga via importação de domínio. | 3 colunas | migration |
 | `colaborador_beneficios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `colaborador_cargos_historico` | Cargo de cada pessoa e desde quando vale. So entra linha. Numa data, vale a ultima registrada entre as que ja tinham comecado: ela substitui o que foi registrado antes para dali em diante. | 9 colunas | migration |
 | `colaborador_lotacoes` | Relacionamento colaborador <-> lotacao (M:N). Uma lotacao pode servir varios colaboradores; um colaborador pode ter mais de uma lotacao, com no maximo uma marcada principal = true (ver indice unico parcial abaixo). UI atual (aba Profissional) so gerencia a lotacao principal. | 7 colunas | migration |
-| `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 151 colunas | migration |
+| `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 153 colunas | migration |
+| `colaboradores_conferencia` | Diferenca de cadastro entre origens: valor de cada uma, o escolhido, quem escolheu e quando. So RH. | 13 colunas | migration |
 | `colaboradores_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `colaboradores_pin` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `colaboradores_pin_origem` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `comissao_percentual_autorizados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `comissao_percentual_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `comissao_regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `comissao_regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `comissoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `competencias_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `competencias_matriz` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -276,6 +278,7 @@
 | `jornadas_horarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `lancamentos_contabeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `lancamentos_folha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `legado_people_hub` | Linhas originais do banco antigo de pessoas e ponto. Historico: nunca entra em batidas_ponto nem em registros_ponto. | 9 colunas | migration |
 | `lgpd_consentimentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `lgpd_fila_limpeza` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `lgpd_politicas_retencao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -304,10 +307,7 @@
 | `motivos_afastamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `mv_refresh_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `nacionalidades` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `ninebox_permissoes_homologacao` | Excecao de homologacao do 9-box: quem, fora da regra padrao, pode aprovar avaliacao de colaborador, com validade por expira_em. Lida apenas por funcoes SECURITY DEFINER (pode_aprovar_colaborador). RLS habilitada sem policies e intencional: zero acesso via API. | 4 colunas | migration |
-| `notificacoes` | Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000). | 12 colunas | migration |
-| `notificacoes_admissao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| … +555 linhas — lista completa em `context.json` | | | |
+| … +558 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -429,7 +429,6 @@
 | rls | `ninebox_permissoes_homologacao`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `pcs_avaliacoes_cargo`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pcs_fatores`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
-| rls | `pcs_grades`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pii_access_alerts`: RLS ligado sem nenhuma política → só service_role acessa | `supabase/migrations/20261217040000_admin_list_pii_alerts.sql` |
 | rls | `ponto_espelhos_papel`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/espelhosPapelService.ts` |
 | rls | `ponto_rep_dias`: RLS ligado sem nenhuma política → só service_role acessa |  |
@@ -647,7 +646,8 @@
 | segurança | função `trg_medida_esocial_on_aplicada` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +36 linhas — lista completa em `context.json` | | |
+| segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +35 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -764,7 +764,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 433/519 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 433/522 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 
