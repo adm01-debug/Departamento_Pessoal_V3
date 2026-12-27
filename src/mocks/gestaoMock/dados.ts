@@ -548,7 +548,10 @@ interface CalculoItem {
 function calcularItens(indiceCompetencia: number): CalculoItem[] {
   return ATIVOS.map((c, i) => {
     const salario = c.salario_base;
-    const extras = (i + indiceCompetencia) % 3 === 0 ? brl((salario / divisorSemDia(COMPETENCIAS_FOLHA[indiceCompetencia])) * 10 * 1.5) : 0;
+    const extras =
+      (i + indiceCompetencia) % 3 === 0
+        ? brl((salario / divisorSemDia(COMPETENCIAS_FOLHA[indiceCompetencia])) * 10 * 1.5)
+        : 0;
     const gratificacao = /Gerente|Supervisor|Coordenador/.test(c.cargo) ? brl(salario * 0.1) : 0;
     const proventos = brl(salario + extras + gratificacao);
     const inss = brl(Math.min(proventos, 8157.41) * 0.14);

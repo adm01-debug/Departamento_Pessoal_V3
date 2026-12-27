@@ -46,12 +46,19 @@ export function impostoPlr(valorNoAno: number, referencia: Referencia): number {
 
 /**
  * Imposto do mês. Vale a base mais favorável ao contribuinte: deduções legais
- * (INSS, dependentes, pensão) ou desconto simplificado.
+ * (INSS, dependentes, pensão) ou desconto simplificado. `inssDescontado`: quando o
+ * INSS deste rendimento não é o da tabela sobre ele (salário em mês de férias).
  */
-export function calcIRRF(bruto: number, dependentes = 0, referencia: Referencia, outrasDeducoes = 0): number {
+export function calcIRRF(
+  bruto: number,
+  dependentes = 0,
+  referencia: Referencia,
+  outrasDeducoes = 0,
+  inssDescontado?: number
+): number {
   if (!Number.isFinite(bruto) || bruto <= 0) return 0;
   const { simplificado, dependente } = tabelaIrrf(referencia);
-  const inss = calcularINSS(bruto, referencia);
+  const inss = inssDescontado ?? calcularINSS(bruto, referencia);
   const baseLegal = bruto - inss - dependentes * dependente - outrasDeducoes;
   return impostoSobreBase(Math.max(0, Math.min(baseLegal, bruto - simplificado)), bruto, referencia);
 }

@@ -38,7 +38,13 @@ export interface FolhaResumo {
   tabelasProvisorias: string[];
   /** Divisor da hora gravado no cálculo, com o início de cada um. Vazio: folha antiga, sem o registro. */
   divisorHora: DivisorPorData[];
+  /** Pessoas com férias pedidas no mês e não aprovadas, e com recibo sem pagamento registrado. */
+  feriasSemAprovacao: number;
+  feriasSemPagamento: number;
 }
+
+const feriasDe = (detalhes: unknown) =>
+  (detalhes as { ferias?: { semAprovacao?: boolean; semPagamento?: boolean } } | null)?.ferias;
 
 const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
   items.reduce((total, item) => {
@@ -84,6 +90,8 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
     alertaCalculo: parseAlertaCalculo(folha?.alerta_calculo),
     tabelasProvisorias: [...new Set(items.flatMap((i) => tabelasProvisoriasDe(i.detalhes)))],
     divisorHora: divisoresUsados(items.map((i) => i.detalhes)),
+    feriasSemAprovacao: items.filter((i) => feriasDe(i.detalhes)?.semAprovacao).length,
+    feriasSemPagamento: items.filter((i) => feriasDe(i.detalhes)?.semPagamento).length,
   };
 }
 

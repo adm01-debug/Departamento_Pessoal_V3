@@ -18,10 +18,11 @@ export function calcularIRRF(
   outrasDeducoes = 0,
   // Pensão alimentícia recebida é isenta de IRRF (Art. 6°, XXXIII, Lei 7.713/88)
   isPensaoAlimenticia = false,
-  referencia: Referencia
+  referencia: Referencia,
+  inssDescontado?: number
 ): number {
   if (isPensaoAlimenticia) return 0; // rendimento isento — sem incidência de IRRF
-  return calcIRRF(salarioBruto, dependentes, referencia, outrasDeducoes);
+  return calcIRRF(salarioBruto, dependentes, referencia, outrasDeducoes, inssDescontado);
 }
 
 export function calcularFGTS(salarioBruto: number): number {

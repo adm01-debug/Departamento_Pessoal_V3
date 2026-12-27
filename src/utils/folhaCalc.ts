@@ -8,7 +8,9 @@ import {
 } from '@/calculators/impostos';
 import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
 import { divisorSemDia, type Referencia } from '@/calculators/tabelas';
+import { salarioFamilia } from '../../supabase/functions/_shared/salarioFamilia';
 import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
+import { diasTrabalhados, salarioSemFerias, type FeriasNoMes } from '../../supabase/functions/_shared/feriasNaFolha';
 
 // Configure Decimal for financial precision
 Decimal.set({ precision: 20, rounding: Decimal.ROUND_HALF_UP });
@@ -60,6 +62,9 @@ export interface CalculoParams {
   deducoesIrrf?: number;
   // Competência ('AAAA-MM') — seleciona a tabela de INSS/IRRF e o divisor da hora.
   competencia: Referencia;
+  // Férias que caem no mês: o salário perde os dias e o recibo já pago é descontado.
+  ferias?: FeriasNoMes;
+  dependentesSalarioFamilia?: number;
   // Etapa 129/130/131 (rubricas_folha.incide_*): a rubrica declara em qual base
   // o provento entra. Ausente = incide (comportamento historico), para que
   // evento sem rubrica cadastrada nao mude de resultado.
@@ -104,9 +109,10 @@ export const folhaCalc = {
     inss: number,
     dependentes = 0,
     outrasDeducoes = 0,
-    competencia: Referencia
+    competencia: Referencia,
+    inssDescontado?: number
   ): { valor: number; faixa: string } => {
-    const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, competencia);
+    const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, competencia, inssDescontado);
     const base = salarioBruto - inss - dependentes * tabelaIRRF(competencia).dependente - outrasDeducoes;
     return { valor, faixa: descreverFaixaIrrf(base, competencia) };
   },
@@ -133,6 +139,8 @@ export const folhaCalc = {
       domingosFeriados = 4,
       deducoesIrrf = 0,
       competencia,
+      ferias,
+      dependentesSalarioFamilia = 0,
       eventos = [],
     } = params;
     const jornada = params.jornada ?? divisorSemDia(competencia);
@@ -140,7 +148,14 @@ export const folhaCalc = {
     const detalheEventos: EventoCalculoFolha[] = [];
 
     // 1. Proventos Fixos
-    detalheEventos.push({ codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase });
+    const diasFerias = ferias?.dias ?? 0;
+    detalheEventos.push({
+      codigo: '1000',
+      descricao: diasFerias > 0 ? `Salário (${diasTrabalhados(String(competencia), diasFerias)} dias)` : 'Salário Base',
+      tipo: 'provento',
+      valor: salarioSemFerias(salarioBase, String(competencia), diasFerias),
+    });
+    ferias?.eventos.forEach((ev) => detalheEventos.push(ev));
 
     // 2. Horas Extras
     const valorHE50 = calcularHorasExtras(salarioBase, jornada, horasExtras50, 0.5);
@@ -213,6 +228,21 @@ export const folhaCalc = {
     // 7. Eventos Customizados
     eventos.forEach((ev) => detalheEventos.push(ev));
 
+    // Salário-família: depois de todos os proventos, porque o limite é a remuneração do mês.
+    // Etapa 131: benefício previdenciário, fora das bases de INSS, IRRF e FGTS
+    // (Decreto 3.048/99, art. 214 §9º, I).
+    const cotaFamilia = salarioFamilia(dependentesSalarioFamilia, salarioBase, detalheEventos, competencia);
+    if (cotaFamilia > 0)
+      detalheEventos.push({
+        codigo: '1010',
+        descricao: 'Salário-Família',
+        tipo: 'provento',
+        valor: cotaFamilia,
+        incideInss: false,
+        incideIrrf: false,
+        incideFgts: false,
+      });
+
     const proventos = detalheEventos
       .filter((e) => e.tipo === 'provento')
       .reduce((acc, curr) => acc.plus(curr.valor), new Decimal(0))
@@ -233,17 +263,22 @@ export const folhaCalc = {
     const baseIrrf = somaBase('incideIrrf');
     const baseFgts = somaBase('incideFgts');
 
-    const { valor: inss, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, competencia);
-    detalheEventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
+    // O INSS é um só no mês; o que o recibo de férias já descontou não se cobra de novo.
+    const inssFerias = ferias?.inss ?? 0;
+    const { valor: inssDoMes, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, competencia);
+    const inssDaFolha = Decimal.max(0, new Decimal(inssDoMes).minus(inssFerias)).toNumber();
+    detalheEventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inssDaFolha });
 
-    const { valor: irrf, faixa: faixaIrrf } = folhaCalc.calcularIRRF(
+    const { valor: irrfDaFolha, faixa: faixaIrrf } = folhaCalc.calcularIRRF(
       baseIrrf,
-      inss,
+      inssDaFolha,
       dependentes,
       descontosExtras + deducoesIrrf,
-      competencia
+      competencia,
+      diasFerias > 0 ? inssDaFolha : undefined
     );
-    if (irrf > 0) detalheEventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
+    if (irrfDaFolha > 0)
+      detalheEventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrfDaFolha });
 
     // 9. FGTS (Encargo)
     const fgts = folhaCalc.calcularFGTS(baseFgts);
@@ -269,8 +304,9 @@ export const folhaCalc = {
       proventos,
       descontos,
       liquido,
-      inss,
-      irrf,
+      // Do mês inteiro, com a parte que o recibo de férias já descontou.
+      inss: new Decimal(inssDaFolha).plus(inssFerias).toNumber(),
+      irrf: new Decimal(irrfDaFolha).plus(ferias?.irrf ?? 0).toNumber(),
       fgts,
       baseInss,
       baseIrrf,

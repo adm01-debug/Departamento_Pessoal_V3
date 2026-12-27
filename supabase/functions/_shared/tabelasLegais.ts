@@ -22,7 +22,7 @@ export type Referencia = string | number;
  *    como provisório e a folha não fecha até ser recalculada.
  */
 export type PoliticaSemTabela = 'recusar' | 'provisoria';
-// 27/12/2026: provisória até o dono responder se prefere parar o cálculo.
+// Decisão do dono em 27/12/2026: provisória, com aviso na tela.
 export const POLITICA_SEM_TABELA: PoliticaSemTabela = 'provisoria';
 
 export interface Vigencia<T> {

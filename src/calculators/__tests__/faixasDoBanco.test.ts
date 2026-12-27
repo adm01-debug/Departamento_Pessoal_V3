@@ -93,7 +93,7 @@ describe('vigências', () => {
 });
 
 describe('chave: competência sem tabela publicada', () => {
-  it('nasce em "provisoria", até o dono responder', () => {
+  it('vale "provisoria" (decisão do dono, 27/12/2026)', () => {
     expect(POLITICA_SEM_TABELA).toBe('provisoria');
     expect(conferirTabelas('2027-01')).toEqual(['INSS', 'salário-família']);
   });
@@ -138,9 +138,11 @@ describe('divisor da hora, por data', () => {
   it('sem linha no banco vale o Decreto 13.173/2026: 220, 210 em 16/12/2026 e 200 em 16/12/2027', () => {
     for (const vazio of [null, []]) {
       const lei = lerDivisores(vazio);
-      expect(['2025-06', '2026-12-15', '2026-12-16', '2027-01', '2027-12-15', '2027-12-16'].map((d) => divisorDaHora(d, null, lei))).toEqual(
-        [220, 220, 210, 210, 210, 200]
-      );
+      expect(
+        ['2025-06', '2026-12-15', '2026-12-16', '2027-01', '2027-12-15', '2027-12-16'].map((d) =>
+          divisorDaHora(d, null, lei)
+        )
+      ).toEqual([220, 220, 210, 210, 210, 200]);
     }
     expect(divisorDaHora('2027-01', 180)).toBe(180);
     for (const vazio of [null, undefined, 0, '', 'x']) expect(divisorDaHora('2027-01', vazio)).toBe(210);
