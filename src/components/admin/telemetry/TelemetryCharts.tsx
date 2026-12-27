@@ -16,6 +16,7 @@ import {
 } from 'recharts';
 import { BarChart3, PieChart as PieChartIcon, TrendingUp, Layers } from 'lucide-react';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface TelemetryRow {
   id: string;
@@ -141,8 +142,8 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={timeSeriesData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
-                <XAxis dataKey="time" tick={{ fontSize: 10 }} className="text-muted-foreground" />
-                <YAxis tick={{ fontSize: 10 }} className="text-muted-foreground" allowDecimals={false} />
+                <XAxis dataKey="time" tick={EIXO_GRAFICO} className="text-muted-foreground" />
+                <YAxis tick={EIXO_GRAFICO} className="text-muted-foreground" allowDecimals={false} />
                 <TooltipGrafico
                   contentStyle={{
                     backgroundColor: 'hsl(var(--popover))',
@@ -151,7 +152,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px' }} />
+                <Legend wrapperStyle={LEGENDA_GRAFICO} />
                 <Bar dataKey="slow" stackId="a" fill={SEVERITY_COLORS.slow} name="Lentas" />
                 <Bar dataKey="very_slow" stackId="a" fill={SEVERITY_COLORS.very_slow} name="Muito Lentas" />
                 <Bar dataKey="error" stackId="a" fill={SEVERITY_COLORS.error} name="Erros" radius={[4, 4, 0, 0]} />
@@ -204,9 +205,9 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={durationData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
-                <XAxis dataKey="time" tick={{ fontSize: 10 }} />
+                <XAxis dataKey="time" tick={EIXO_GRAFICO} />
                 <YAxis
-                  tick={{ fontSize: 10 }}
+                  tick={EIXO_GRAFICO}
                   tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(0)}s` : `${v}ms`)}
                 />
                 <TooltipGrafico
@@ -220,7 +221,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px' }} />
+                <Legend wrapperStyle={LEGENDA_GRAFICO} />
                 <Area
                   type="monotone"
                   dataKey="maxMs"
@@ -253,8 +254,8 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={tableAlertData} layout="vertical" margin={{ left: 60 }}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
-                <XAxis type="number" tick={{ fontSize: 10 }} allowDecimals={false} />
-                <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={55} />
+                <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
+                <YAxis type="category" dataKey="name" tick={EIXO_GRAFICO} width={55} />
                 <TooltipGrafico
                   contentStyle={{
                     backgroundColor: 'hsl(var(--popover))',

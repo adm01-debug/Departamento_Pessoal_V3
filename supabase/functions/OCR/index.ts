@@ -14,7 +14,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
 import { autorizarLeituraDeDocumento, type AdminLike } from './authz.ts';
@@ -104,9 +104,7 @@ serve(async (req: Request): Promise<Response> => {
     if (_pe) return _pe;
     const raw = _pb;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json({ success: false, error: 'Payload inválido', details: parsed.error.flatten() }, 422);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { fileUrl, bucket, filePath, documentType } = parsed.data;
 
     let imageUrl = fileUrl;

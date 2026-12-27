@@ -98,7 +98,7 @@ describe('RetencaoLogsPanel', () => {
     mockIsAdmin.valor = true;
   });
 
-  it('lista as regras com prazo legível e o aviso de exclusão definitiva', async () => {
+  it('lista as regras com prazo legível e avisa que nada é apagado', async () => {
     listar.mockResolvedValue([regra(), regra({ id: 'r-2', tabela: 'login_attempts', dias: 30, ativo: false })]);
     renderPanel();
 
@@ -106,7 +106,7 @@ describe('RetencaoLogsPanel', () => {
     expect(screen.getByTestId('regra-retencao-r-1')).toHaveTextContent('2 anos');
     expect(screen.getByTestId('regra-retencao-r-2')).toHaveTextContent('1 mês');
     expect(screen.getByTestId('resumo-retencao-logs')).toHaveTextContent('1 de 2 regras ligadas');
-    expect(screen.getByTestId('aviso-retencao-logs')).toHaveTextContent(/definitivo/i);
+    expect(screen.getByTestId('aviso-retencao-logs')).toHaveTextContent(/guardados para sempre/i);
   });
 
   it('edita o prazo e manda prazo, situação e observação ao serviço', async () => {

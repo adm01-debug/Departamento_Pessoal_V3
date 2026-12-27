@@ -298,10 +298,9 @@ async function nineboxHomologacao(admin: Admin, req: Request): Promise<Response>
 /**
  * Executa UMA rotina, agora, por pedido explícito de um admin.
  *
- * `purgar_ferias_reconciliacao_logs_antigos` devolve integer (linhas
- * apagadas); `cleanup_ciencia_rate_limits` é void e devolve null — a resposta
- * diz qual é o caso em `devolve_contagem`, para a tela não inventar "0 linhas"
- * onde o banco não contou nada.
+ * `cleanup_ciencia_rate_limits` é void: a resposta diz isso em `devolve_contagem`,
+ * para a tela não inventar "0 linhas" onde o banco não contou nada. O expurgo do
+ * histórico de férias está desligado (guardar tudo) e responde 410.
  */
 async function executarRotina(
   admin: Admin,
@@ -313,14 +312,9 @@ async function executarRotina(
   const executadoEm = new Date().toISOString();
 
   if (rotina === 'purgar_ferias_reconciliacao_logs_antigos') {
-    const { data, error } = await admin.rpc('purgar_ferias_reconciliacao_logs_antigos');
-    if (error) {
-      console.error('[manutencao-observabilidade] purgar falhou:', error.message);
-      return createErrorResponse('A rotina de expurgo falhou e nada foi apagado', 502, 'ROTINA_FALHOU', undefined, req);
-    }
-    const linhas = typeof data === 'number' ? data : null;
-    await registrarExecucao(admin, rotina, chamadorId, ip, linhas);
-    return json({ rotina, devolve_contagem: true, linhas_afetadas: linhas, executado_em: executadoEm });
+    return createErrorResponse(
+      'Expurgo desligado: os registros do sistema são guardados para sempre.', 410, 'DESATIVADA', undefined, req,
+    );
   }
 
   const { error } = await admin.rpc('cleanup_ciencia_rate_limits');
