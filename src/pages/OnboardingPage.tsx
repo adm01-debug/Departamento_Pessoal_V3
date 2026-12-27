@@ -305,7 +305,8 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
 }
 
 export default function OnboardingPage() {
-  const [activeTab, setActiveTab] = useAbaNaUrl('ativos', ['ativos', 'concluidos']);
+  const [abaNaUrl, setAba] = useAbaNaUrl('ativos', ['ativos', 'concluidos']);
+  const activeTab = abaNaUrl;
   const { empresaAtual } = useEmpresas();
   // Deep link `/onboarding?colaborador=<id>` — o atalho contextual de Admissões
   // chega aqui já focado no colaborador certo.

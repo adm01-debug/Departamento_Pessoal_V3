@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ConveniosPage from '@/pages/ConveniosPage';
 
@@ -57,7 +58,9 @@ vi.mock('@/integrations/supabase/client', () => {
 function renderPage(qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   return render(
     <QueryClientProvider client={qc}>
-      <ConveniosPage />
+      <MemoryRouter>
+        <ConveniosPage />
+      </MemoryRouter>
     </QueryClientProvider>
   );
 }

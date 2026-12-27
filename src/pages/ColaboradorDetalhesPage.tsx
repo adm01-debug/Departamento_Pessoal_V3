@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { usePDFExport } from '@/hooks/usePDFExport';
@@ -100,7 +101,18 @@ export default function ColaboradorDetalhesPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { empresaAtual, loadingEmpresas } = useEmpresas();
-  const [activeMainTab, setActiveMainTab] = useState('geral');
+  // E130: a aba principal vai para o endereço; as sub-abas continuam locais.
+  const [activeMainTab, setActiveMainTab] = useAbaNaUrl('geral', [
+    'geral',
+    'pessoal',
+    'profissional',
+    'jornada',
+    'financeiro',
+    'documentos',
+    'beneficios',
+    'historico',
+    'timeline',
+  ]);
   const [activePessoalTab, setActivePessoalTab] = useState('identificacao');
   const [activeProfissionalTab, setActiveProfissionalTab] = useState('trabalho');
   const [activeFinanceiroTab, setActiveFinanceiroTab] = useState('contas');

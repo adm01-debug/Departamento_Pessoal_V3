@@ -9,6 +9,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { ComponentProps, ElementType, ReactNode } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 const { navigateSpy } = vi.hoisted(() => ({ navigateSpy: vi.fn() }));
 

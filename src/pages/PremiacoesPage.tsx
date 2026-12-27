@@ -128,7 +128,8 @@ export default function PremiacoesPage() {
   const podeGerirCampanhas = hasRole('admin') || hasRole('rh');
   const queryClient = useQueryClient();
   const [rascunhoExcluir, setRascunhoExcluir] = React.useState<{ id: string; nome: string } | null>(null);
-  const [activeTab, setActiveTab] = useAbaNaUrl('campanhas', ['campanhas', 'pagamentos', 'simulador', 'auditoria']);
+  const [abaNaUrl, setAba] = useAbaNaUrl('campanhas', ['campanhas', 'pagamentos', 'simulador', 'auditoria']);
+  const activeTab = abaNaUrl;
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
   const [periodoFiltro, setPeriodoFiltro] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
 

@@ -222,7 +222,7 @@ export default function TreinamentosPage() {
   };
 
   const qc = useQueryClient();
-  const [tab, setTab] = useAbaNaUrl('treinamentos', [
+  const [tabNaUrl, setAba] = useAbaNaUrl('treinamentos', [
     'treinamentos',
     'catalogo',
     'trilhas',
@@ -230,6 +230,8 @@ export default function TreinamentosPage() {
     'turmas',
     'certificados',
   ]);
+  const tab = tabNaUrl;
+  const setTab = setAba;
   // O hook de permissões é de outra área da muri e ainda não foi portado para a main.
   const podeCriarTurma = true;
 
