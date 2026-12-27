@@ -10,3 +10,7 @@ ALTER TABLE public.holerites ADD CONSTRAINT chk_holerites_valores_nao_negativos 
     COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0 AND COALESCE(liquido, 0) >= 0
     AND COALESCE(valor_inss, 0) >= 0 AND COALESCE(valor_irrf, 0) >= 0 AND COALESCE(valor_fgts, 0) >= 0
   ) NOT VALID;
+ALTER TABLE public.folhas_pagamento DROP CONSTRAINT IF EXISTS chk_folhas_totais_nao_negativos;
+ALTER TABLE public.folhas_pagamento ADD CONSTRAINT chk_folhas_totais_nao_negativos CHECK (
+    COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0 AND COALESCE(total_liquido, 0) >= 0
+  ) NOT VALID;

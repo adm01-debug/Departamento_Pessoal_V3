@@ -9,7 +9,8 @@
 -- decide de novo. As decisões se acumulam; ninguém altera nem apaga.
 -- O holerite recusava líquido negativo: uma pessoa nessa situação derrubava o cálculo
 -- da folha inteira, sem dizer quem. Agora o cálculo termina, e quem barra é o fechamento.
--- Os outros valores do holerite continuam sem aceitar negativo.
+-- O total da folha tinha a mesma recusa: numa empresa pequena a soma pode ficar negativa.
+-- Proventos, descontos e tributos continuam sem aceitar negativo.
 --
 -- Não altera folha existente (0 itens negativos em 27/12/2026). Idempotente. Volta:
 -- supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql
@@ -18,6 +19,11 @@ ALTER TABLE public.holerites DROP CONSTRAINT IF EXISTS chk_holerites_valores_nao
 ALTER TABLE public.holerites ADD CONSTRAINT chk_holerites_valores_nao_negativos CHECK (
     COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0
     AND COALESCE(valor_inss, 0) >= 0 AND COALESCE(valor_irrf, 0) >= 0 AND COALESCE(valor_fgts, 0) >= 0
+  ) NOT VALID;
+
+ALTER TABLE public.folhas_pagamento DROP CONSTRAINT IF EXISTS chk_folhas_totais_nao_negativos;
+ALTER TABLE public.folhas_pagamento ADD CONSTRAINT chk_folhas_totais_nao_negativos CHECK (
+    COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0
   ) NOT VALID;
 
 CREATE TABLE IF NOT EXISTS public.folha_liquido_negativo (
@@ -37,7 +43,8 @@ COMMENT ON TABLE public.folha_liquido_negativo IS
   'Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.';
 
 ALTER TABLE public.folha_liquido_negativo ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON public.folha_liquido_negativo FROM PUBLIC, anon, authenticated;
+-- service_role ganha tudo em tabela nova por padrão: sem tirar, gravaria decisão direto.
+REVOKE ALL ON public.folha_liquido_negativo FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON public.folha_liquido_negativo TO authenticated, service_role;
 DO $$
 BEGIN
