@@ -114,7 +114,7 @@ vi.mock('@/components/ui/table', () => ({
     icon?: unknown;
     iconeFiltro?: unknown;
   } & Record<string, unknown>) => {
-    const Icone = (filtrado ? iconeFiltro : icon) as never;
+    const Icone = (filtrado ? iconeFiltro : icon) as React.ComponentType | null;
     return (
       <tr {...rest}>
         <td>

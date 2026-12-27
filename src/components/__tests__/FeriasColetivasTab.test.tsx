@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
@@ -83,7 +83,7 @@ vi.mock('@/components/ui/table', () => ({
     icon?: unknown;
     iconeFiltro?: unknown;
   } & Record<string, unknown>) => {
-    const Icone = (filtrado ? iconeFiltro : icon) as never;
+    const Icone = (filtrado ? iconeFiltro : icon) as ComponentType | null;
     return (
       <tr {...rest}>
         <td>
