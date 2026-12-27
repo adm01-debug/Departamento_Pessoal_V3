@@ -42,6 +42,8 @@ async function computeExpectedHash(payload: {
   ).join("");
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -117,9 +119,10 @@ export async function handler(req: Request): Promise<Response> {
     // uma linha com empresa_id NULL fica invisível às policies de RLS.
     const colaboradorIds: string[] = [
       ...new Set(
+        // Só UUID vai ao banco: um id malformado derrubaria a consulta do lote inteiro.
         registros.map((r: any) => r?.colaborador_id).filter((
           v: unknown,
-        ): v is string => typeof v === "string" && v.length > 0),
+        ): v is string => typeof v === "string" && UUID.test(v)),
       ),
     ];
     const datasEnvolvidas: string[] = [
@@ -140,10 +143,12 @@ export async function handler(req: Request): Promise<Response> {
     const empresaPorColaborador = new Map<string, string | null>();
     const ehAPropriaPessoa = new Set<string>();
     if (colaboradorIds.length > 0) {
-      const { data: colabs } = await supabase
+      const { data: colabs, error: erroColabs } = await supabase
         .from("colaboradores")
         .select("id, empresa_id, user_id")
         .in("id", colaboradorIds);
+      // Sem esta leitura não há como decidir: o lote volta inteiro para a fila.
+      if (erroColabs) throw erroColabs;
       for (const c of colabs ?? []) {
         empresaPorColaborador.set(
           c.id as string,
@@ -160,13 +165,14 @@ export async function handler(req: Request): Promise<Response> {
         (v): v is string => typeof v === "string" && v.length > 0,
       )),
     ];
-    const { data: memberships } = derivedEmpresaIds.length > 0
+    const { data: memberships, error: erroVinculos } = derivedEmpresaIds.length > 0
       ? await supabase
         .from("user_empresas")
         .select("empresa_id")
         .eq("user_id", userId)
         .in("empresa_id", derivedEmpresaIds)
-      : { data: [] };
+      : { data: [], error: null };
+    if (erroVinculos) throw erroVinculos;
     const allowedEmpresas = new Set(
       (memberships ?? []).map((m: any) => String(m.empresa_id)),
     );
@@ -174,16 +180,6 @@ export async function handler(req: Request): Promise<Response> {
       _user_id: userId,
       _role: "admin",
     });
-
-    for (const reg of registros) {
-      const derivedEmpresa = empresaPorColaborador.get(reg?.colaborador_id);
-      if (!derivedEmpresa || reg?.empresa_id !== derivedEmpresa) {
-        return createErrorResponse('Tenant do registro divergente', 403, 'TENANT_MISMATCH', undefined, req);
-      }
-      if (!allowedEmpresas.has(derivedEmpresa) && !isGlobalAdmin) {
-        return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN', undefined, req);
-      }
-    }
 
     // Mesma regra da tabela batidas_ponto: a própria pessoa, o RH ou o gestor.
     const gerePessoas = new Set<string>();
@@ -250,16 +246,6 @@ export async function handler(req: Request): Promise<Response> {
 
     for (const reg of registros) {
       try {
-        // Fica em `details`: o app mantém a batida na fila até a pessoa entrar.
-        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gerePessoas.has(reg.empresa_id)) {
-          results.error_count++;
-          results.details.push({
-            id: reg?.id,
-            error: 'Só a própria pessoa, o RH ou o gestor registra este ponto',
-            code: 'FORBIDDEN',
-          });
-          continue;
-        }
         // QA 204: validação do item inteiro. Campo presente com valor errado
         // antes passava e quebrava adiante (TypeError no fatiamento do
         // timestamp), voltando como "Falha ao processar registro" em `details`
@@ -276,6 +262,26 @@ export async function handler(req: Request): Promise<Response> {
             status: 422,
             campo,
           });
+          continue;
+        }
+
+        // Recusa só deste item, nunca do lote. Fica em `details` com o motivo: o app
+        // guarda a batida, visível, até quem pode registrar entrar no aparelho.
+        const empresaDaPessoa = empresaPorColaborador.get(reg.colaborador_id);
+        const recusar = (error: string, code: string) => {
+          results.error_count++;
+          results.details.push({ id: reg.id, error, code });
+        };
+        if (!empresaDaPessoa || reg.empresa_id !== empresaDaPessoa) {
+          recusar('Pessoa não encontrada nesta empresa', 'TENANT_MISMATCH');
+          continue;
+        }
+        if (!allowedEmpresas.has(empresaDaPessoa) && !isGlobalAdmin) {
+          recusar('Quem está neste aparelho não tem acesso a esta empresa', 'FORBIDDEN');
+          continue;
+        }
+        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gerePessoas.has(empresaDaPessoa)) {
+          recusar('Só a própria pessoa, o RH ou o gestor registra este ponto', 'FORBIDDEN');
           continue;
         }
 

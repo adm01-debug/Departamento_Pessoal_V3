@@ -32,7 +32,10 @@ async function comAmbiente<T>(extra: Record<string, string>, fazer: () => Promis
   try {
     return await fazer();
   } finally {
-    for (const [k, v] of antes) v === undefined ? Deno.env.delete(k) : Deno.env.set(k, v);
+    for (const [k, v] of antes) {
+      if (v === undefined) Deno.env.delete(k);
+      else Deno.env.set(k, v);
+    }
   }
 }
 
