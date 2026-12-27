@@ -3,14 +3,16 @@
 // depois o INSS recusava o ano.
 import { assertEquals, assertStringIncludes } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { EMPRESA } from '../_shared/supabaseFalso.ts';
+import { definirPoliticaParaTeste } from '../_shared/tabelasLegais.ts';
 import { handler } from './index.ts';
 
 const parte = (o: unknown) => btoa(JSON.stringify(o)).replace(/=+$/, '');
 const TOKEN = `${parte({ alg: 'HS256' })}.${parte({ sub: 'u', aal: 'aal2' })}.x`;
 
-Deno.test('calcular-folha: 01/2027 sem portaria responde 422 e não toca em tabela nenhuma', async () => {
+Deno.test('calcular-folha, na opção de recusar: 01/2027 sem portaria responde 422 e não toca em tabela nenhuma', async () => {
   const ambiente = { SUPABASE_URL: 'http://supabase.teste', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'p' };
   for (const [k, v] of Object.entries(ambiente)) Deno.env.set(k, v);
+  definirPoliticaParaTeste('recusar');
   const chamadas: string[] = [];
   const original = globalThis.fetch;
   globalThis.fetch = ((entrada: string | URL | Request, init?: RequestInit) => {
@@ -37,6 +39,7 @@ Deno.test('calcular-folha: 01/2027 sem portaria responde 422 e não toca em tabe
     assertStringIncludes(corpo.error.message, 'INSS e salário-família para 01/2027');
     assertEquals(chamadas, []);
   } finally {
+    definirPoliticaParaTeste();
     globalThis.fetch = original;
     for (const k of Object.keys(ambiente)) Deno.env.delete(k);
   }

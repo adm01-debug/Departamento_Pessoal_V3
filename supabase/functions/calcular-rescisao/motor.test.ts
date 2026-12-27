@@ -224,18 +224,21 @@ Deno.test('seguro-desemprego 2026: valores à mão nas três faixas', () => {
   assertEquals(parcela(9000, '2026-01-10'), 2424.11); // até 10/01/2026 vale a de 2025
 });
 
-Deno.test('rescisão em data sem tabela de INSS publicada não é calculada', () => {
-  assertThrows(
-    () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }),
-    TabelaLegalAusenteError,
-    'falta a tabela oficial de INSS para 01/2027',
-  );
+Deno.test('na opção de recusar, rescisão sem tabela de INSS publicada não é calculada', () => {
+  comPolitica('recusar', () =>
+    assertThrows(
+      () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }),
+      TabelaLegalAusenteError,
+      'falta a tabela oficial de INSS para 01/2027',
+    ));
 });
 
 Deno.test('rescisão provisória sai marcada, e o seguro fica a confirmar', () => {
   const r = comPolitica('provisoria', () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }));
   assertEquals(r.tabelasProvisorias, ['INSS']);
   assertEquals(comPolitica('provisoria', () => calcularRescisaoMotor(BASE)).tabelasProvisorias, undefined);
-  const recusar = parcelaSeguroDesemprego(3000, '2027-01-15');
-  assertEquals(recusar, null);
+  // O seguro é informativo: sem tabela fica 'a confirmar' nas duas opções da chave.
+  for (const p of ['recusar', 'provisoria'] as const) {
+    assertEquals(comPolitica(p, () => parcelaSeguroDesemprego(3000, '2027-01-15')), null);
+  }
 });

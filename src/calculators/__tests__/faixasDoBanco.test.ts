@@ -3,16 +3,17 @@
 // cálculo; a conferência dele está em faixasTributariasService.test.ts.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   comPolitica,
   conferirTabelas,
   consultar,
-  DIVISOR_EC_141_LIGADO,
+  definirPoliticaParaTeste,
   divisorDaHora,
-  divisoresDaHora,
   INSS,
   IRRF,
+  lerDivisores,
+  pesoDaHora,
   PLR,
   POLITICA_SEM_TABELA,
   SALARIO_FAMILIA,
@@ -34,8 +35,6 @@ const TODAS: Array<[string, Vigencia<unknown>[]]> = [
   ['IRRF', IRRF],
   ['PLR', PLR],
   ['seguro-desemprego', SEGURO_DESEMPREGO],
-  ['divisor atual', divisoresDaHora(false)],
-  ['divisor da EC 141', divisoresDaHora(true)],
 ];
 
 const diaSeguinte = (d: string) => {
@@ -44,6 +43,9 @@ const diaSeguinte = (d: string) => {
 };
 
 describe('vigências', () => {
+  beforeEach(() => definirPoliticaParaTeste('recusar'));
+  afterEach(() => definirPoliticaParaTeste());
+
   it.each(TODAS)('%s: sem buraco nem sobreposição, com norma e link em cada valor', (_nome, vigencias) => {
     vigencias.forEach((v, i) => {
       expect(v.de <= v.ate).toBe(true);
@@ -89,17 +91,20 @@ describe('vigências', () => {
 });
 
 describe('chave: competência sem tabela publicada', () => {
-  it('nasce em "recusar"', () => {
-    expect(POLITICA_SEM_TABELA).toBe('recusar');
+  it('nasce em "provisoria", até o dono responder', () => {
+    expect(POLITICA_SEM_TABELA).toBe('provisoria');
+    expect(conferirTabelas('2027-01')).toEqual(['INSS', 'salário-família']);
   });
 
   it('(a) recusar: avisa quais faltam, quando saem, e não calcula', () => {
-    expect(() => conferirTabelas('2027-01')).toThrow(
-      'Cálculo não feito: falta a tabela oficial de INSS e salário-família para 01/2027. ' +
-        'A portaria costuma sair entre 9 e 13 de janeiro.'
-    );
-    expect(() => calcularINSS(3000, '2027-01')).toThrow(TabelaLegalAusenteError);
-    expect(conferirTabelas('2026-12')).toEqual([]);
+    comPolitica('recusar', () => {
+      expect(() => conferirTabelas('2027-01')).toThrow(
+        'Cálculo não feito: falta a tabela oficial de INSS e salário-família para 01/2027. ' +
+          'A portaria costuma sair entre 9 e 13 de janeiro.'
+      );
+      expect(() => calcularINSS(3000, '2027-01')).toThrow(TabelaLegalAusenteError);
+      expect(conferirTabelas('2026-12')).toEqual([]);
+    });
   });
 
   it('(b) provisória: calcula com a última publicada e diz quais são provisórias', () => {
@@ -110,7 +115,6 @@ describe('chave: competência sem tabela publicada', () => {
       expect(salarioMinimo('2027-01')).toBe(1743);
       expect(conferirTabelas('2026-12')).toEqual([]);
     });
-    expect(() => conferirTabelas('2027-01')).toThrow(TabelaLegalAusenteError);
   });
 
   it('(b) não estica para ano que ninguém conferiu', () => {
@@ -121,22 +125,44 @@ describe('chave: competência sem tabela publicada', () => {
   });
 });
 
-describe('divisor da hora', () => {
-  it('fica em 220 em qualquer competência até a decisão', () => {
-    expect(DIVISOR_EC_141_LIGADO).toBe(false);
+describe('divisor da hora, por data', () => {
+  // Como sairia do banco se o contador disser que vale o Decreto 13.173/2026.
+  const decreto = lerDivisores([
+    { vigencia_inicio: '2024-01-01', valor_fixo: 220 },
+    { vigencia_inicio: '2027-12-16', valor_fixo: '200.00' },
+    { vigencia_inicio: '2026-12-16', valor_fixo: 210 },
+  ]);
+
+  it('sem parâmetro, 220 em qualquer data; jornada menor do cadastro continua valendo', () => {
     for (const ref of ['2026-12-15', '2026-12-16', '2027-01', '2027-12-16']) expect(divisorDaHora(ref)).toBe(220);
     expect(divisorDaHora('2027-01', 180)).toBe(180);
     for (const vazio of [null, undefined, 0, '', 'x']) expect(divisorDaHora('2027-01', vazio)).toBe(220);
   });
 
-  it('com a chave ligada segue o Decreto 13.173/2026: 210 em 16/12/2026 e 200 em 16/12/2027', () => {
-    expect(divisorDaHora('2026-12-15', null, true)).toBe(220);
-    expect(divisorDaHora('2026-12-16', null, true)).toBe(210);
-    expect(divisorDaHora('2027-12-15', null, true)).toBe(210);
-    expect(divisorDaHora('2027-12-16', null, true)).toBe(200);
-    // Vale o mais favorável ao empregado.
-    expect(divisorDaHora('2027-01', 220, true)).toBe(210);
-    expect(divisorDaHora('2027-01', 180, true)).toBe(180);
+  it('com parâmetro, muda na data, em qualquer ordem de linhas', () => {
+    expect(divisorDaHora('2026-12-15', null, decreto)).toBe(220);
+    expect(divisorDaHora('2026-12-16', null, decreto)).toBe(210);
+    expect(divisorDaHora('2027-01', null, decreto)).toBe(210);
+    expect(divisorDaHora('2027-12-15', null, decreto)).toBe(210);
+    expect(divisorDaHora('2027-12-16', null, decreto)).toBe(200);
+    expect(divisorDaHora('2027-01', 220, decreto)).toBe(210); // vale o mais favorável ao empregado
+    expect(divisorDaHora('2027-01', 180, decreto)).toBe(180);
+  });
+
+  it('mudança no meio do mês: a hora de cada dia vale o divisor do dia', () => {
+    expect(pesoDaHora('2026-12-10', null, decreto)).toBe(1);
+    // R$ 3.000, 10 h a 50% no dia 20/12: 3.000 ÷ 210 × 1,5 × 10 = 214,29.
+    expect((3000 / 220) * 1.5 * 10 * pesoDaHora('2026-12-20', null, decreto)).toBeCloseTo(214.29, 2);
+    expect(pesoDaHora('2027-01-20', null, decreto)).toBe(1); // o mês inteiro já é 210
+    expect(pesoDaHora('2026-12-20', 180, decreto)).toBe(1); // jornada menor não muda
+  });
+
+  it('valor inválido no banco é erro, não 220 calado', () => {
+    for (const ruim of [null, 0, -1, 221, 'x']) {
+      expect(() => lerDivisores([{ vigencia_inicio: '2026-12-16', valor_fixo: ruim }])).toThrow(
+        /Divisor da hora inválido/
+      );
+    }
   });
 });
 
