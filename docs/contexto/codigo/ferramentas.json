@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2785)",
-   "SQL (1724)",
+   "TypeScript (2800)",
+   "SQL (1726)",
    "Markdown (470)",
    "JavaScript (317)",
    "Shell (73)",
@@ -2081,7 +2081,7 @@
   "hosts_externos": [
    {
     "host": "departamento-pessoal-v3.vercel.app",
-    "arquivos": 14
+    "arquivos": 15
    },
    {
     "host": "example.test",
@@ -2165,6 +2165,10 @@
    },
    {
     "host": "sso.acesso.gov.br",
+    "arquivos": 2
+   },
+   {
+    "host": "supabase.teste",
     "arquivos": 2
    },
    {
@@ -2340,6 +2344,10 @@
     "arquivos": 1
    },
    {
+    "host": "paineis.teste",
+    "arquivos": 1
+   },
+   {
     "host": "production.invalid",
     "arquivos": 1
    },
@@ -2400,10 +2408,6 @@
     "arquivos": 1
    },
    {
-    "host": "supabase.teste",
-    "arquivos": 1
-   },
-   {
     "host": "teste.example",
     "arquivos": 1
    },
@@ -2433,6 +2437,10 @@
    },
    {
     "host": "zapp.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "zapp.teste",
     "arquivos": 1
    }
   ],
@@ -2504,7 +2512,7 @@
    },
    {
     "papel": "rh",
-    "ocorrencias": 39
+    "ocorrencias": 46
    },
    {
     "papel": "alert",
@@ -2520,7 +2528,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 27
+    "ocorrencias": 30
    },
    {
     "papel": "user",
@@ -2576,6 +2584,10 @@
    },
    {
     "papel": "auditoria",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "comum",
     "ocorrencias": 4
    },
    {

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1638,
+ "migrations": 1640,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "258 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "260 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -1460,13 +1460,6 @@
    "evento": "insert or update or delete",
    "tabela": "colaboradores",
    "funcao": "colaboradores_publicar_evento"
-  },
-  {
-   "nome": "trigger_lgpd_limpeza_desligamento",
-   "quando": "after",
-   "evento": "update",
-   "tabela": "colaboradores",
-   "funcao": "agendar_limpeza_pos_desligamento"
   },
   {
    "nome": "update_colaboradores_updated_at",
@@ -16170,6 +16163,7 @@
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
     "healthcheck",
+    "importacao",
     "ingest-ponto-rep",
     "metricas",
     "metrics",
@@ -16190,7 +16184,6 @@
     "trg_colaborador_conclui_cadastro",
     "trg_colaborador_sync_cargo_texto",
     "trg_colaboradores_publicar_evento",
-    "trigger_lgpd_limpeza_desligamento",
     "update_colaboradores_updated_at"
    ],
    "sem_rls": false,
@@ -64353,11 +64346,119 @@
     "notificacao",
     "processar-agendamentos",
     "processar-ponto-offline",
+    "tabelas-dominio",
     "training-image-generate"
    ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "user_empresas_arquivo": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "arquivado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_default": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vinculo_criado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vinculo_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "user_empresas_arquivo_admin_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_user_empresas_arquivo_empresa",
+     "colunas": "empresa_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261227130000_guardar_tudo_expurgos_recusam.sql",
+   "colunas_types": {
+    "arquivado_em": "string",
+    "arquivado_por": "string | null",
+    "empresa_id": "string",
+    "id": "string",
+    "is_default": "boolean | null",
+    "motivo": "string",
+    "user_id": "string",
+    "vinculo_criado_em": "string | null",
+    "vinculo_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "user_mfa": {
    "colunas": {
@@ -67824,11 +67925,6 @@
    "usada_em": 1
   },
   {
-   "nome": "dp_telemetria_purgar",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "drenar_fila_limpeza_lgpd",
    "definida": false,
    "usada_em": 1
@@ -68011,7 +68107,7 @@
   {
    "nome": "is_admin",
    "definida": true,
-   "usada_em": 10
+   "usada_em": 7
   },
   {
    "nome": "listar_auditoria",
@@ -68165,11 +68261,6 @@
   },
   {
    "nome": "programacao_ferias_rejeitar",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "purgar_ferias_reconciliacao_logs_antigos",
    "definida": true,
    "usada_em": 1
   },
@@ -68386,7 +68477,7 @@
   {
    "nome": "user_belongs_to_empresa",
    "definida": true,
-   "usada_em": 7
+   "usada_em": 4
   },
   {
    "nome": "validar_potencial_avaliacao",

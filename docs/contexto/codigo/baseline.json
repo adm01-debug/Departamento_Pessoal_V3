@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "22b0645fe9852396db8dee4178c7b0aa94e8f761",
+  "commit": "1830b460715a4ca8a1c143a5e4c73b2ce60cbacb",
   "branch": "main",
-  "data_commit": "2026-12-27T04:34:12Z",
+  "data_commit": "2026-12-27T04:51:43Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1830b46",
+    "data": "2026-12-27",
+    "assunto": "fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)"
+   },
    {
     "sha": "22b0645",
     "data": "2026-12-27",
@@ -126,22 +131,17 @@
     "sha": "673df48",
     "data": "2026-12-24",
     "assunto": "fix(design): E093 — Banco de Horas com um \\u00fanico prim\\u00e1rio e tabela leg\\u00edvel (#2009)"
-   },
-   {
-    "sha": "9b2a547",
-    "data": "2026-12-25",
-    "assunto": "chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)"
    }
   ],
-  "arquivos_mudados_7d": 994,
+  "arquivos_mudados_7d": 1026,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 425
+    "mudancas": 427
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "mudancas": 159
    },
    {
     "pasta": "src/components/ui",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 141
+    "mudancas": 143
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 138
+    "mudancas": 140
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 136
+    "mudancas": 138
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 88
+    "mudancas": 91
    },
    {
     "pasta": "src/components/dashboard",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 60
+    "mudancas": 61
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "package.json",
@@ -226,6 +226,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 9
    },
@@ -238,20 +242,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
@@ -262,7 +262,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/tabelas-dominio/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/decisoes-e-gaps.md",
     "mudancas": 6
    },
    {
@@ -282,19 +290,11 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/AfastamentosPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/ColaboradorFormPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/ContabilidadePage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/FaltasPage.tsx",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5563,
-  "arquivos_codigo": 3110,
-  "linhas_codigo": 597095,
+  "arquivos_total": 5580,
+  "arquivos_codigo": 3125,
+  "linhas_codigo": 597868,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 102,
-  "componentes": 770,
+  "componentes": 771,
   "hooks": 158,
   "edge_functions": 79,
-  "tabelas": 457,
-  "migrations": 1638,
+  "tabelas": 458,
+  "migrations": 1640,
   "cron_jobs": 45,
-  "testes": 1225,
+  "testes": 1238,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1280,7 +1280,7 @@
   },
   "scripts/tests": {
    "arquivos": 29,
-   "linhas": 3365
+   "linhas": 3384
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1327,8 +1327,8 @@
    "linhas": 3378
   },
   "src/components": {
-   "arquivos": 1340,
-   "linhas": 257805
+   "arquivos": 1342,
+   "linhas": 257895
   },
   "src/constants": {
    "arquivos": 11,
@@ -1344,11 +1344,11 @@
   },
   "src/hooks": {
    "arquivos": 269,
-   "linhas": 33522
+   "linhas": 33491
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28441
+   "linhas": 28485
   },
   "src/lib": {
    "arquivos": 53,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 195,
-   "linhas": 66007
+   "linhas": 65988
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,11 +1372,11 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10723
+   "linhas": 10717
   },
   "src/services": {
-   "arquivos": 250,
-   "linhas": 52437
+   "arquivos": 251,
+   "linhas": 52566
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 366,
-   "linhas": 47998
+   "arquivos": 378,
+   "linhas": 48545
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,11 +1438,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26943
+   "linhas": 26987
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4511
+   "linhas": 4522
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1538,7 +1538,7 @@
   }
  ],
  "qualidade": {
-  "any": 285,
+  "any": 286,
   "console_log": 721,
   "ts_ignore": 1,
   "eslint_disable": 4,

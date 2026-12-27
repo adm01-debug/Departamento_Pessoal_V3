@@ -111,6 +111,7 @@
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/ssrf-guard.test.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
+  "supabase/functions/_shared/supabaseFalso.ts",
   "supabase/functions/_shared/timestamp.test.ts",
   "supabase/functions/_shared/timestamp.ts",
   "supabase/functions/_shared/trace.ts",
@@ -432,7 +433,7 @@
    "nome": "assinaturaDigital",
    "entrada": "supabase/functions/assinaturaDigital/index.ts",
    "arquivos": 1,
-   "linhas": 163,
+   "linhas": 164,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -457,6 +458,7 @@
     "clientIp.ts",
     "contract.ts",
     "csrf.ts",
+    "integrityHash.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -466,7 +468,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "assistente-ia",
@@ -701,16 +703,13 @@
    "nome": "cache",
    "entrada": "supabase/functions/cache/index.ts",
    "arquivos": 1,
-   "linhas": 250,
+   "linhas": 263,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [],
-   "rpcs": [
-    "is_admin",
-    "user_belongs_to_empresa"
-   ],
+   "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -720,6 +719,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -731,7 +731,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "calcular-13-salario",
@@ -2131,14 +2131,15 @@
    "nome": "importacao",
    "entrada": "supabase/functions/importacao/index.ts",
    "arquivos": 2,
-   "linhas": 398,
+   "linhas": 411,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
-    "audit_log"
+    "audit_log",
+    "colaboradores"
    ],
    "rpcs": [],
    "env": [
@@ -2163,7 +2164,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 9
+   "testes": 10
   },
   {
    "nome": "ingest-ponto-rep",
@@ -2212,7 +2213,7 @@
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
    "arquivos": 3,
-   "linhas": 207,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2223,10 +2224,7 @@
     "integracao_logs",
     "integracoes"
    ],
-   "rpcs": [
-    "is_admin",
-    "user_belongs_to_empresa"
-   ],
+   "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -2236,6 +2234,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -2245,7 +2244,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "limpeza",
@@ -2295,7 +2294,7 @@
    "nome": "manutencao-observabilidade",
    "entrada": "supabase/functions/manutencao-observabilidade/index.ts",
    "arquivos": 2,
-   "linhas": 424,
+   "linhas": 418,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2307,8 +2306,7 @@
    ],
    "rpcs": [
     "cleanup_ciencia_rate_limits",
-    "get_cron_jobs_health",
-    "purgar_ferias_reconciliacao_logs_antigos"
+    "get_cron_jobs_health"
    ],
    "env": [
     "SUPABASE_ANON_KEY",
@@ -2333,23 +2331,20 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "metabase-embed",
    "entrada": "supabase/functions/metabase-embed/index.ts",
    "arquivos": 3,
-   "linhas": 193,
+   "linhas": 191,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [],
-   "rpcs": [
-    "is_admin",
-    "user_belongs_to_empresa"
-   ],
+   "rpcs": [],
    "env": [
     "METABASE_SECRET_KEY",
     "METABASE_SITE_URL",
@@ -2363,6 +2358,7 @@
     "mb.exemplo.com"
    ],
    "usa_shared": [
+    "authz.ts",
     "common.ts",
     "contract.ts",
     "rateLimit.ts"
@@ -2371,13 +2367,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "metricas",
    "entrada": "supabase/functions/metricas/index.ts",
    "arquivos": 2,
-   "linhas": 366,
+   "linhas": 371,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2403,6 +2399,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "common.ts",
     "contract.ts",
     "csrf.ts",
@@ -2417,7 +2414,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "metrics",
@@ -2458,7 +2455,7 @@
    "nome": "notificacao",
    "entrada": "supabase/functions/notificacao/index.ts",
    "arquivos": 3,
-   "linhas": 258,
+   "linhas": 262,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2483,6 +2480,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "common.ts",
     "contract.ts",
     "csrf.ts",
@@ -2495,7 +2493,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "pagar-desligamento",
@@ -2760,7 +2758,7 @@
    "nome": "processar-ponto-offline",
    "entrada": "supabase/functions/processar-ponto-offline/index.ts",
    "arquivos": 4,
-   "linhas": 635,
+   "linhas": 662,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2787,6 +2785,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "integrityHash.ts",
@@ -2801,7 +2800,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "rateLimit",
@@ -2949,12 +2948,14 @@
    "nome": "tabelas-dominio",
    "entrada": "supabase/functions/tabelas-dominio/index.ts",
    "arquivos": 2,
-   "linhas": 238,
+   "linhas": 263,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "user_empresas"
+   ],
    "rpcs": [],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -2975,7 +2976,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "training-image-dispatch",
@@ -3293,7 +3294,7 @@
    "nome": "zapp-sync-identidades",
    "entrada": "supabase/functions/zapp-sync-identidades/index.ts",
    "arquivos": 2,
-   "linhas": 351,
+   "linhas": 359,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3328,7 +3329,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   }
  ],
  "chamadas_sem_pasta": []

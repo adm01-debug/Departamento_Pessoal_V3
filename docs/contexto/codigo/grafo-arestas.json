@@ -4042,6 +4042,10 @@
    "src/services/auditoriaService.ts",
    "src/services/exportService.ts"
   ],
+  "src/components/ponto/BatidasRecusadas.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/services/pontoOfflineService.ts"
+  ],
   "src/components/ponto/CentralAjustesBuscaFiltros.tsx": [
    "src/components/ponto/centralAjustes.ts",
    "src/components/ui/badge.tsx",
@@ -4293,6 +4297,7 @@
    "src/utils/dateLocal.ts"
   ],
   "src/components/ponto/PontoClockRegister.tsx": [
+   "src/components/ponto/BatidasRecusadas.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8947,6 +8952,7 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/PontoKioskPage.tsx": [
+   "src/components/ponto/BatidasRecusadas.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10630,6 +10636,7 @@
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -10686,6 +10693,7 @@
    "supabase/functions/_shared/contract.ts"
   ],
   "supabase/functions/cache/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -11066,6 +11074,7 @@
    "supabase/functions/ingest-ponto-rep/logica.ts"
   ],
   "supabase/functions/integracao/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -11096,12 +11105,14 @@
    "supabase/functions/metabase-embed/index.ts"
   ],
   "supabase/functions/metabase-embed/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/metabase-embed/dashboardAccess.ts"
   ],
   "supabase/functions/metricas/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -11117,6 +11128,7 @@
    "supabase/functions/metrics/metricsMath.ts"
   ],
   "supabase/functions/notificacao/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -11176,6 +11188,7 @@
    "supabase/functions/processar-agendamentos/tentativasEntrega.ts"
   ],
   "supabase/functions/processar-ponto-offline/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/integrityHash.ts",

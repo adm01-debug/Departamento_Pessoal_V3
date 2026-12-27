@@ -404,7 +404,7 @@
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 35,
+   "coberto_por_testes": 36,
    "orfao": false
   },
   {
@@ -514,7 +514,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26943,
+   "linhas": 26987,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2226,7 +2226,7 @@
     "tiposDeEvento"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 252,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2408,7 +2408,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4511,
+   "linhas": 4522,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3778,7 +3778,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 875,
+   "linhas": 877,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -5071,7 +5071,7 @@
     "separarExpirados"
    ],
    "export_default": null,
-   "linhas": 647,
+   "linhas": 702,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -5084,7 +5084,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/ponto",
     "hooks",
@@ -5092,7 +5092,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 10,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {
@@ -6012,17 +6012,15 @@
    "camada": "services",
    "exports": [
     "FiltroTelemetria",
-    "HORAS_MINIMAS_PURGA",
     "LinhaTelemetria",
     "TETO_LINHAS_TELEMETRIA",
     "telemetriaService"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [
-    "dp_telemetria_listar",
-    "dp_telemetria_purgar"
+    "dp_telemetria_listar"
    ],
    "edges": [],
    "env": [],

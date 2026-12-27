@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "22b0645fe9852396db8dee4178c7b0aa94e8f761",
+  "sha": "1830b460715a4ca8a1c143a5e4c73b2ce60cbacb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 04:37 UTC",
-  "files_total": 5581,
-  "code_files": 4832,
-  "code_lines": 713833
+  "generated_at": "2026-12-27 04:59 UTC",
+  "files_total": 5598,
+  "code_files": 4849,
+  "code_lines": 714963
  },
  "version": "1.3.2",
- "facts_hash": "275547e992ae159a",
+ "facts_hash": "c2a83d593b109be8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -412,9 +412,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1724,
-   ".ts": 1448,
-   ".tsx": 1337,
+   ".sql": 1726,
+   ".ts": 1461,
+   ".tsx": 1339,
    ".mjs": 290,
    ".js": 15,
    ".cjs": 12,
@@ -43383,6 +43383,77 @@
     "comment": "",
     "origin": "migration"
    },
+   "user_empresas_arquivo": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "vinculo_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id) ON DELETE RESTRICT",
+      "fk": "empresas.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "is_default",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "vinculo_criado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "arquivado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+    "comment": "Vínculos de acesso retirados de user_empresas. Só entra linha; nenhuma tela altera ou apaga.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -55264,6 +55335,16 @@
     "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
     "check": "",
     "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "user_empresas_arquivo_admin_le",
+    "table": "user_empresas_arquivo",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -68223,14 +68304,16 @@
     ]
    },
    "purge_old_records": {
-    "args": "p_tabela TEXT, p_dias INTEGER DEFAULT NULL, p_batch_size INTEGER DEFAULT NULL, p_dry_run BOOLEAN DEFAULT false",
-    "returns": "TABLE(deleted_count BIGINT, batch_count INTEGER, cutoff_date TIMESTAMPTZ, dry_run BOOLEAN)",
+    "args": "p_tabela text, p_dias integer DEFAULT NULL::integer, p_batch_size integer DEFAULT NULL::integer, p_dry_run boolean DEFAULT false",
+    "returns": "TABLE(deleted_count bigint, batch_count integer, cutoff_date timestamp with time zone, dry_run boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dias INTEGER; v_batch INTEGER; v_cutoff TIMESTAMPTZ; v_total BIGINT := 0; v_batches INTEGER := 0; v_deleted INTEGER; v_cfg_dias INTEGER; v_cfg_batch INTEGER; BEGIN SELECT dias, batch_size INTO v_cfg_dias, v_cfg_batch FROM public.config_retencao WHERE tabela = p_tabela AND ativo = true AND legal_hold = false; IF NOT FOUND THEN RAISE NOTICE 'Tabela % sem retencao ativa ou em hold legal.', p_tabela; RETURN QUERY SELECT BIGINT '0', 0, NULL::TIMESTAMPTZ, p_dry_run; RETURN; END IF; v_dias := COALESCE(p_dias, v_cfg_dias); v_batch := COALESCE(p_batch_size, v_cfg_batch, 10000); v_cutoff := NOW() - (v_dias || ' days')::INTERVAL; RAISE NOTICE 'Purge: % | dias=% | batch=% | cutoff=% | dry_run= …",
-    "raises": [],
+    "body": "DECLARE v_dias INTEGER; v_batch INTEGER; v_cutoff TIMESTAMPTZ; v_total BIGINT := 0; v_batches INTEGER := 0; v_deleted INTEGER; v_cfg_dias INTEGER; v_cfg_batch INTEGER; BEGIN IF p_dry_run IS NOT TRUE THEN RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000'; END IF; SELECT dias, batch_size INTO v_cfg_dias, v_cfg_batch FROM public.config_retencao WHERE tabela = p_tabela AND ativo = true AND legal_hold = false; IF NOT FOUND THEN RAISE NOTICE 'Tabela % sem retencao ativa ou em hold legal.', p_tabela; RETURN QUERY SELECT BIGINT '0', 0, NULL::TIMESTAMPTZ, p_dry_run; RETURN; END IF; v_dias := COALESCE(p_dias, v_cfg_dias); v_batch := COALESC …",
+    "raises": [
+     "Expurgo desligado: os registros do sistema são guardados para sempre."
+    ],
     "tables": [
      "config_retencao",
      "v_cfg_dias",
@@ -69521,11 +69604,13 @@
     "args": "p_dry_run boolean DEFAULT false",
     "returns": "TABLE(tabela text, deleted integer, batches integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE p record; v_batch constant integer := 5000; v_max_batch constant integer := 40; v_deleted integer; v_total integer; v_batches integer; BEGIN IF NOT p_dry_run THEN PERFORM set_config('app.audit_log_purge', 'on', true); END IF; FOR p IN SELECT r.tabela AS t, r.coluna_data AS c, r.dias AS d FROM public.lgpd_retencao_logs r WHERE r.ativo ORDER BY r.tabela LOOP CONTINUE WHEN to_regclass('public.' || quote_ident(p.t)) IS NULL; CONTINUE WHEN NOT EXISTS ( SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = p.t AND column_name = p.c ); v_total := 0; v_batches := 0; BEGIN IF p.t = 'audit_log' AND NOT p_dry_run AND to_regprocedure('public._purge_audit_log_int …",
-    "raises": [],
+    "body": "DECLARE p record; v_batch constant integer := 5000; v_max_batch constant integer := 40; v_deleted integer; v_total integer; v_batches integer; BEGIN IF p_dry_run IS NOT TRUE THEN RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000'; END IF; IF NOT p_dry_run THEN PERFORM set_config('app.audit_log_purge', 'on', true); END IF; FOR p IN SELECT r.tabela AS t, r.coluna_data AS c, r.dias AS d FROM public.lgpd_retencao_logs r WHERE r.ativo ORDER BY r.tabela LOOP CONTINUE WHEN to_regclass('public.' || quote_ident(p.t)) IS NULL; CONTINUE WHEN NOT EXISTS ( SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = p …",
+    "raises": [
+     "Expurgo desligado: os registros do sistema são guardados para sempre."
+    ],
     "tables": [
      "information_schema",
      "lgpd_retencao_logs",
@@ -70784,14 +70869,15 @@
     ]
    },
    "dp_telemetria_purgar": {
-    "args": "_antes timestamptz",
+    "args": "_antes timestamp with time zone",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_removidas integer; BEGIN IF auth.uid() IS NULL OR NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'telemetria: somente admin' USING ERRCODE = '42501'; END IF; IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN RAISE EXCEPTION 'telemetria: o corte da purga precisa ser anterior a 24h' USING ERRCODE = '22023'; END IF; DELETE FROM public.query_telemetry t WHERE t.created_at < _antes AND (t.empresa_id IS NULL OR public.pertence_a_empresa(t.empresa_id)); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END",
+    "body": "DECLARE v_removidas integer; BEGIN RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000'; IF auth.uid() IS NULL OR NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'telemetria: somente admin' USING ERRCODE = '42501'; END IF; IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN RAISE EXCEPTION 'telemetria: o corte da purga precisa ser anterior a 24h' USING ERRCODE = '22023'; END IF; DELETE FROM public.query_telemetry t WHERE t.created_at < _antes AND (t.empresa_id IS NULL OR public.pertence_a_empresa(t.empresa_id)); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END",
     "raises": [
+     "Expurgo desligado: os registros do sistema são guardados para sempre.",
      "telemetria: somente admin",
      "telemetria: o corte da purga precisa ser anterior a 24h"
     ],
@@ -71275,10 +71361,10 @@
     ]
    },
    "qa154_encerrar_empresa": {
-    "args": "p_empresa_id uuid, p_motivo text, p_user_id uuid DEFAULT NULL",
+    "args": "p_empresa_id uuid, p_motivo text, p_user_id uuid DEFAULT NULL::uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _uid uuid := COALESCE(p_user_id, auth.uid()); _razao text; _ja_encerrada timestamptz; _ativas int; _revogados int; _agora timestamptz := now(); BEGIN IF _uid IS NOT NULL AND NOT public.is_admin(_uid) THEN RAISE EXCEPTION 'QA-154: apenas administradores podem encerrar empresas' USING ERRCODE = '42501'; END IF; SELECT razao_social, encerrada_em INTO _razao, _ja_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002'; END IF; IF _ja_encerrada IS NOT NULL THEN RAISE EXCEPTION 'QA-154: empresa % ja encerrada em %', p_empresa_id, _ja_encerrada USING ERRCODE = 'P0001'; END I …",
@@ -71293,7 +71379,8 @@
      "_razao",
      "audit_log",
      "empresas",
-     "user_empresas"
+     "user_empresas",
+     "user_empresas_arquivo"
     ]
    },
    "qa154_status_empresa": {
@@ -80118,6 +80205,14 @@
     "src": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql"
    },
    {
+    "name": "idx_user_empresas_arquivo_empresa",
+    "table": "user_empresas_arquivo",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -82815,6 +82910,8 @@
    "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql",
+   "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+   "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -83326,6 +83423,7 @@
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
    "comissao_regras": "forced",
+   "user_empresas_arquivo": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -98310,6 +98408,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -101422,16 +101536,6 @@
     "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
    },
    {
-    "function": "dp_telemetria_purgar",
-    "msg": "telemetria: somente admin",
-    "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
-   },
-   {
-    "function": "dp_telemetria_purgar",
-    "msg": "telemetria: o corte da purga precisa ser anterior a 24h",
-    "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
-   },
-   {
     "function": "ferias_exigir_vinculo_ativo",
     "msg": "Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas",
     "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
@@ -101617,26 +101721,6 @@
     "src": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql"
    },
    {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: apenas administradores podem encerrar empresas",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: empresa % nao encontrada",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: empresa % ja encerrada em %",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
     "function": "comissao_regras_protege",
     "msg": "regras de comissao nao se apagam: encerre ou arquive",
     "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
@@ -101730,6 +101814,51 @@
     "function": "comissao_regras_listar",
     "msg": "sem permissao para ler a comissao",
     "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "run_lgpd_purge",
+    "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "purge_old_records",
+    "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "dp_telemetria_purgar",
+    "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "dp_telemetria_purgar",
+    "msg": "telemetria: somente admin",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "dp_telemetria_purgar",
+    "msg": "telemetria: o corte da purga precisa ser anterior a 24h",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: apenas administradores podem encerrar empresas",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: empresa % nao encontrada",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: empresa % ja encerrada em %",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
    },
    {
     "function": "acesso_pode",
@@ -103966,6 +104095,7 @@
    "column:empresas.encerrada_em": "QA-154: carimbo do encerramento. Preenchido por public.qa154_encerrar_empresa; a empresa passa a ativa=false na mesma transacao.",
    "column:empresas.encerrada_motivo": "QA-154: motivo informado pelo administrador no encerramento.",
    "column:empresas.encerrada_por": "QA-154: usuario administrador que executou o encerramento.",
+   "table:user_empresas_arquivo": "Vínculos de acesso retirados de user_empresas. Só entra linha; nenhuma tela altera ou apaga.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -104284,8 +104414,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "dp_telemetria_listar",
-     "dp_telemetria_purgar"
+     "dp_telemetria_listar"
     ],
     "deps_count": 31
    },
@@ -112114,7 +112243,7 @@
      "registrar_batida_ponto",
      "set_own_default_empresa"
     ],
-    "deps_count": 45
+    "deps_count": 47
    },
    {
     "path": "",
@@ -112319,7 +112448,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 342
+    "deps_count": 343
    },
    {
     "path": "",
@@ -116275,6 +116404,7 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_log",
+     "colaboradores",
      "idempotency_keys"
     ],
     "env": [
@@ -116806,7 +116936,9 @@
      "POST"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "user_empresas"
+    ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -118336,11 +118468,6 @@
    },
    {
     "kind": "cron (código)",
-    "detail": "15 7 * * *",
-    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts"
-   },
-   {
-    "kind": "cron (código)",
     "detail": "0 7 * * *",
     "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts"
    },
@@ -118420,7 +118547,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1340,
+  "components_count": 1342,
   "hooks": [
    {
     "name": "useContacts",
@@ -120005,7 +120132,7 @@
   {
    "module": "scripts",
    "files": 338,
-   "lines": 59047,
+   "lines": 59066,
    "tables": [
     "a",
     "anexos",
@@ -120349,8 +120476,8 @@
   },
   {
    "module": "src/components",
-   "files": 1340,
-   "lines": 257805,
+   "files": 1342,
+   "lines": 257895,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -120560,6 +120687,7 @@
     "src/components/__tests__/BancoHorasExtrato.test.tsx",
     "src/components/__tests__/BarChartWidget.test.tsx",
     "src/components/__tests__/BarrasProgressoRegua.test.ts",
+    "src/components/__tests__/BatidasRecusadas.test.tsx",
     "src/components/__tests__/BeneficioHistorico.test.tsx",
     "src/components/__tests__/BeneficiosDashboard.test.tsx",
     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
@@ -120586,8 +120714,7 @@
     "src/components/__tests__/ColaboradorFilters.test.tsx",
     "src/components/__tests__/ColaboradorHistory.test.tsx",
     "src/components/__tests__/ColaboradorKpiCards.test.tsx",
-    "src/components/__tests__/ColaboradorSeloPassagem.test.tsx",
-    "src/components/__tests__/ColaboradorTable.test.tsx"
+    "src/components/__tests__/ColaboradorSeloPassagem.test.tsx"
    ]
   },
   {
@@ -120705,7 +120832,7 @@
   {
    "module": "src/hooks",
    "files": 269,
-   "lines": 33522,
+   "lines": 33491,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -121161,7 +121288,7 @@
   {
    "module": "src/pages",
    "files": 195,
-   "lines": 66007,
+   "lines": 65988,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -121454,7 +121581,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10723,
+   "lines": 10717,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -121557,8 +121684,8 @@
   },
   {
    "module": "src/services",
-   "files": 250,
-   "lines": 52437,
+   "files": 251,
+   "lines": 52566,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -122273,8 +122400,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 366,
-   "lines": 47998,
+   "files": 378,
+   "lines": 48545,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -122431,8 +122558,8 @@
     "sanitize.ts: sanitizarErro",
     "sentry.ts: SentryContext, captureException, withSentry",
     "ssrf-guard.ts: UnsafeUrlError, assertPublicHttpsUrl",
-    "timestamp.ts: TimestampSeparado, separarTimestampDataHora, ehDataISO",
-    "trace.ts: TraceContext, getOrCreateTraceId, getTraceContext"
+    "supabaseFalso.ts: EMPRESA, OUTRA_EMPRESA, PESSOA, Papel, USUARIO, Acesso",
+    "timestamp.ts: TimestampSeparado, separarTimestampDataHora, ehDataISO"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -122523,6 +122650,7 @@
     "supabase/functions/_shared/sentry.ts",
     "supabase/functions/_shared/ssrf-guard.test.ts",
     "supabase/functions/_shared/ssrf-guard.ts",
+    "supabase/functions/_shared/supabaseFalso.ts",
     "supabase/functions/_shared/timestamp.test.ts",
     "supabase/functions/_shared/timestamp.ts",
     "supabase/functions/_shared/trace.ts",
@@ -122532,14 +122660,13 @@
     "supabase/functions/_shared/contratos/contratos.test.ts",
     "supabase/functions/_shared/contratos/registro.ts",
     "supabase/functions/_shared/promo-tarefas/api.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1638,
-   "lines": 124583,
+   "files": 1640,
+   "lines": 124984,
    "tables": [
     "colaboradores",
     "documentos",
@@ -123438,6 +123565,7 @@
      "supabase/functions/gerar-holerite/index.ts",
      "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
      "supabase/functions/healthcheck/index.ts",
+     "supabase/functions/importacao/index.ts",
      "supabase/functions/ingest-ponto-rep/index.ts",
      "supabase/functions/metricas/index.ts",
      "supabase/functions/metrics/index.ts",
@@ -126120,6 +126248,7 @@
      "supabase/functions/notificacao/index.ts",
      "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
      "supabase/functions/processar-ponto-offline/index.ts",
+     "supabase/functions/tabelas-dominio/index.ts",
      "supabase/functions/training-image-generate/index.ts"
     ],
     "upsert": [
@@ -129781,9 +129910,6 @@
    "dp_telemetria_listar": [
     "src/services/telemetriaService.ts"
    ],
-   "dp_telemetria_purgar": [
-    "src/services/telemetriaService.ts"
-   ],
    "drenar_fila_limpeza_lgpd": [
     "supabase/functions/limpeza/rotina-desligada.ts"
    ],
@@ -129929,11 +130055,8 @@
     "src/integrations/supabase/__tests__/clientBridge.test.ts",
     "supabase/functions/assinaturaDigital/index.ts",
     "supabase/functions/backup-automatico/index.ts",
-    "supabase/functions/cache/index.ts",
     "supabase/functions/exportacao/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
-    "supabase/functions/integracao/index.ts",
-    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
     "supabase/functions/processar-agendamentos/index.ts"
@@ -130041,9 +130164,6 @@
    ],
    "programacao_ferias_rejeitar": [
     "src/hooks/ferias/useProgramacaoFerias.ts"
-   ],
-   "purgar_ferias_reconciliacao_logs_antigos": [
-    "supabase/functions/manutencao-observabilidade/index.ts"
    ],
    "qa145_criar_consignado_com_margem": [
     "supabase/functions/emprestimo-consignado/index.ts"
@@ -130195,10 +130315,7 @@
    ],
    "user_belongs_to_empresa": [
     "supabase/functions/backup-automatico/index.ts",
-    "supabase/functions/cache/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
-    "supabase/functions/integracao/index.ts",
-    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts"
    ],
@@ -131341,6 +131458,7 @@
    "treinamentos_certificados",
    "triagem_notas",
    "trilha_auditoria_ponto",
+   "user_empresas_arquivo",
    "users",
    "vaga_entrevistas",
    "vaga_etapas",
@@ -132142,7 +132260,7 @@
     "file": "supabase/functions/assinaturaDigital/index.ts",
     "name": "BodySchema",
     "kind": "discriminatedUnion",
-    "body": "'action', [ z.object({ action: z.literal('verificar'), tokenId: z.string().uuid() }), z.object({ action: z.literal('assinar'), tokenId: z.string().uuid(), assinaturaBase64: z.string().min(50).max(5_000_000), ipAddress: z.string().max(64).optional(), }), z.object({ action: z.literal('listar') }), ]",
+    "body": "'action', [ z.object({ action: z.literal('verificar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512) }), z.object({ action: z.literal('assinar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512), assinaturaBase64: z.string().min(50).max(5_000_000), ipAddress: z.string().max(64).optional(), }), z.object({ action: z.literal('listar') }), ]",
     "refines": [],
     "chain": []
    },
@@ -134851,11 +134969,6 @@
     "values": "'colaborador', 'candidato', 'dependente', 'terceiro'"
    },
    {
-    "file": "src/schemas/manutencaoObservabilidade.ts",
-    "name": "IdRotinaManutencao",
-    "values": "purgar_ferias_reconciliacao_logs_antigos | cleanup_ciencia_rate_limits"
-   },
-   {
     "file": "src/schemas/papeisAcesso.ts",
     "name": "PAPEIS_DP",
     "values": "'colaborador', 'gestor', 'rh', 'auditoria', 'admin', 'dpo',"
@@ -135079,6 +135192,11 @@
     "file": "supabase/functions/_shared/ocr.ts",
     "name": "OCR_DOC_TYPES",
     "values": "'cpf', 'rg', 'cnh', 'identidade', 'comprovante_residencia', 'generic'"
+   },
+   {
+    "file": "supabase/functions/_shared/supabaseFalso.ts",
+    "name": "Papel",
+    "values": "comum | gestor | rh | admin"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -136396,6 +136514,10 @@
     "msg": "Divergência detectada: hash não bate"
    },
    {
+    "file": "src/components/ponto/BatidasRecusadas.tsx",
+    "msg": ";\nimport { pontoOfflineService, type OfflineRegistro } from "
+   },
+   {
     "file": "src/components/ponto/CentralAuditoriaDetalhes.tsx",
     "msg": "O navegador bloqueou a cópia. Selecione o texto manualmente."
    },
@@ -137250,10 +137372,6 @@
    {
     "file": "src/pages/AdminTelemetriaPage.tsx",
     "msg": "Erro ao gerar PDF"
-   },
-   {
-    "file": "src/pages/AdminTelemetriaPage.tsx",
-    "msg": "Erro ao limpar dados antigos: ${motivo}"
    },
    {
     "file": "src/pages/AdminTelemetriaPage.tsx",
@@ -142936,20 +143054,8 @@
     "text": "Performance: usa apenas `transform` + `opacity` (GPU-accelerated)"
    },
    {
-    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
-    "text": "conseguia ver quais tabelas seriam apagadas, nem esticar um prazo exigido por"
-   },
-   {
-    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
-    "text": "lei, nem desligar uma regra antes de clicar. Escrita é de admin pela policy"
-   },
-   {
     "file": "src/components/lgpd/retencaoRegra.ts",
-    "text": "do sistema. Cada linha ativa apaga, em lotes, tudo que passou do prazo —"
-   },
-   {
-    "file": "src/components/lgpd/retencaoRegra.ts",
-    "text": "sem volta. O prazo é mostrado em meses/anos porque quem decide retenção não"
+    "text": "guardados para sempre e o prazo é referência. O prazo é mostrado em meses/anos porque quem decide retenção não"
    },
    {
     "file": "src/components/lgpd/retencaoRegra.ts",
@@ -143054,6 +143160,10 @@
    {
     "file": "src/components/ponto/AuditoriaPonto.tsx",
     "text": "* Teto de linhas por consulta — o mesmo espírito do limite anterior (100). */"
+   },
+   {
+    "file": "src/components/ponto/BatidasRecusadas.tsx",
+    "text": "* Batidas que o servidor recusou por permissão. Ficam à vista até quem pode"
    },
    {
     "file": "src/components/ponto/CentralAjustesKpis.tsx",
@@ -144917,6 +145027,10 @@
    },
    {
     "file": "src/pages/PontoKioskPage.tsx",
+    "text": "Quem entrou agora pode ter permissão para o que foi recusado antes: tenta uma vez."
+   },
+   {
+    "file": "src/pages/PontoKioskPage.tsx",
     "text": "do PontoPage). Fallback para o ponto fixo apenas se o GPS estiver"
    },
    {
@@ -145641,6 +145755,18 @@
    },
    {
     "file": "src/services/pontoOfflineService.ts",
+    "text": "* Batida recusada por permissão não vence: fica guardada, com o motivo, até quem"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "text": "pode registrar entrar no aparelho. Passado o prazo, sai só a foto e a localização"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "text": "dela (`semAnexo`), que é o que não pode acumular no aparelho."
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
     "text": "* Item ponto-jorn-0278: teto de registros na fila local. Sem limite, um aparelho"
    },
    {
@@ -145657,6 +145783,10 @@
    },
    {
     "file": "src/services/pontoOfflineService.ts",
+    "text": "* O servidor recusou por permissão: motivo mostrado na tela até alguém tratar. */"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
     "text": "Sequencial e nunca Promise.all: a edge tem rate limit de 30 req/min e"
    },
    {
@@ -145666,18 +145796,6 @@
    {
     "file": "src/services/pontoOfflineService.ts",
     "text": "Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido."
-   },
-   {
-    "file": "src/services/pontoOfflineService.ts",
-    "text": "Limpar fotos do IndexedDB apenas dos itens enviados"
-   },
-   {
-    "file": "src/services/pontoOfflineService.ts",
-    "text": "Limpar fotos apenas dos itens sincronizados"
-   },
-   {
-    "file": "src/services/pontoOfflineService.ts",
-    "text": "Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)"
    },
    {
     "file": "src/services/premiacoesService.ts",
@@ -146420,6 +146538,10 @@
     "text": "falha engolida de propósito (telemetria não pode derrubar a função)."
    },
    {
+    "file": "supabase/functions/_shared/supabaseFalso.ts",
+    "text": "por papel, e anota cada tabela lida ou gravada. Quem é recusado não pode chegar a nenhuma."
+   },
+   {
     "file": "supabase/functions/_shared/webPush.ts",
     "text": "* A chave privada vive SOMENTE em variavel de ambiente do runtime das Edge"
    },
@@ -146729,7 +146851,7 @@
    },
    {
     "file": "supabase/functions/cache/index.ts",
-    "text": "select whitelist simples — apenas identificadores/wildcards/vírgulas"
+    "text": "Somente RH/admin da empresa."
    },
    {
     "file": "supabase/functions/calcular-13-salario/avos.ts",
@@ -147384,6 +147506,10 @@
     "text": "3. Zod validation"
    },
    {
+    "file": "supabase/functions/integracao/index.ts",
+    "text": "A tabela integracoes é do sistema inteiro: mesma regra dela, só administrador."
+   },
+   {
     "file": "supabase/functions/integracao/sync_093_test.ts",
     "text": "Etapa 093 do QA: a acao `sync` nao pode mais responder queued:true para uma"
    },
@@ -147438,6 +147564,10 @@
    {
     "file": "supabase/functions/notificacao/index.ts",
     "text": "3) Validação Zod strict (discriminated union bloqueia campos extras)"
+   },
+   {
+    "file": "supabase/functions/notificacao/index.ts",
+    "text": "Aviso em nome do sistema: somente RH/admin da empresa."
    },
    {
     "file": "supabase/functions/notificacao/index.ts",
@@ -147634,6 +147764,10 @@
    {
     "file": "supabase/functions/processar-ponto-offline/index.ts",
     "text": "cliente é obrigatório apenas como vínculo de integridade e deve casar."
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/index.ts",
+    "text": "Mesma regra da tabela batidas_ponto: a própria pessoa, o RH ou o gestor."
    },
    {
     "file": "supabase/functions/processar-ponto-offline/index.ts",
@@ -172316,6 +172450,36 @@
     "rule": "CONSTRAINT comissao_regras_vigencia_chk CHECK (vigencia_fim IS NULL OR vigencia_fim >= vigencia_inicio)"
    },
    {
+    "table": "user_empresas_arquivo",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "user_empresas_arquivo",
+    "column": "vinculo_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "user_empresas_arquivo",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "user_empresas_arquivo",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "user_empresas_arquivo",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "user_empresas_arquivo",
+    "column": "arquivado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -176178,11 +176342,6 @@
     "value": "2000"
    },
    {
-    "file": "src/services/telemetriaService.ts",
-    "name": "HORAS_MINIMAS_PURGA",
-    "value": "24"
-   },
-   {
     "file": "src/services/turnoService.ts",
     "name": "PAGINA",
     "value": "1000"
@@ -176511,6 +176670,26 @@
     "file": "supabase/functions/_shared/safe-fetch.ts",
     "name": "MAX_REDIRECTS",
     "value": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/supabaseFalso.ts",
+    "name": "BASE",
+    "value": "\"http://supabase.teste\""
+   },
+   {
+    "file": "supabase/functions/_shared/supabaseFalso.ts",
+    "name": "EMPRESA",
+    "value": "\"11111111-1111-4111-8111-111111111111\""
+   },
+   {
+    "file": "supabase/functions/_shared/supabaseFalso.ts",
+    "name": "OUTRA_EMPRESA",
+    "value": "\"22222222-2222-4222-8222-222222222222\""
+   },
+   {
+    "file": "supabase/functions/_shared/supabaseFalso.ts",
+    "name": "PESSOA",
+    "value": "\"33333333-3333-4333-8333-333333333333\""
    },
    {
     "file": "supabase/functions/_shared/webPush.ts",
@@ -197033,6 +197212,14 @@
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
+    "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+    "line": "IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+    "line": "WHERE executado_em < now() - interval '90 days';"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -200079,6 +200266,10 @@
    {
     "file": "scripts/tests/healthcheck-papel.test.mjs",
     "name": "login recusado é a única falha: o papel nem é conferido"
+   },
+   {
+    "file": "scripts/tests/healthcheck-papel.test.mjs",
+    "name": "função ainda na versão anterior logo após o merge: espera e aprova quando a nova chega"
    },
    {
     "file": "scripts/tests/inventario-banco.test.mjs",
@@ -204007,6 +204198,18 @@
    {
     "file": "src/components/__tests__/BarrasProgressoRegua.test.ts",
     "name": "prefers-reduced-motion zera o preenchimento das barras CSS"
+   },
+   {
+    "file": "src/components/__tests__/BatidasRecusadas.test.tsx",
+    "name": "BatidasRecusadas"
+   },
+   {
+    "file": "src/components/__tests__/BatidasRecusadas.test.tsx",
+    "name": "sem recusa não ocupa a tela"
+   },
+   {
+    "file": "src/components/__tests__/BatidasRecusadas.test.tsx",
+    "name": "mostra o motivo e some quando a fila é enviada"
    },
    {
     "file": "src/components/__tests__/BeneficioHistorico.test.tsx",
@@ -220846,7 +221049,7 @@
    },
    {
     "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
-    "name": "lista as regras com prazo legível e o aviso de exclusão definitiva"
+    "name": "lista as regras com prazo legível e avisa que nada é apagado"
    },
    {
     "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
@@ -227882,10 +228085,6 @@
    },
    {
     "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
-    "name": "mostra quantas linhas foram apagadas no expurgo"
-   },
-   {
-    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
     "name": "rotina void não é apresentada como "
    },
    {
@@ -232402,11 +232601,7 @@
    },
    {
     "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
-    "name": "Limpar +7d chama a purga do servidor e informa quantas linhas saíram"
-   },
-   {
-    "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
-    "name": "mostra o motivo quando a purga é recusada pelo servidor"
+    "name": "não oferece apagar telemetria"
    },
    {
     "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
@@ -234294,11 +234489,7 @@
    },
    {
     "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
-    "name": "cobre exatamente as duas rotinas sem porta de entrada"
-   },
-   {
-    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
-    "name": "marca como expurgo só a rotina que apaga linha"
+    "name": "não oferece rotina que apaga histórico"
    },
    {
     "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
@@ -234318,7 +234509,7 @@
    },
    {
     "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
-    "name": "informa o número de linhas do expurgo"
+    "name": "informa o número de linhas quando a rotina conta"
    },
    {
     "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
@@ -242357,6 +242548,26 @@
     "name": "esvazia a fila quando nada novo chegou"
    },
    {
+    "file": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+    "name": "batida recusada por permissão"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+    "name": "%s: fica na fila, visível e com o motivo"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+    "name": "não vence em 7 dias: passado o prazo sai só a foto e a localização"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+    "name": "quem pode registrar entra e envia: a batida sai da fila"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+    "name": "fila cheia tira primeiro as que não foram recusadas"
+   },
+   {
     "file": "src/services/__tests__/pontoOfflineService.test.ts",
     "name": "pontoOfflineService.generateIntegrityHash"
    },
@@ -243835,22 +244046,6 @@
    {
     "file": "src/services/__tests__/telemetriaService.test.ts",
     "name": "trata data nula como lista vazia"
-   },
-   {
-    "file": "src/services/__tests__/telemetriaService.test.ts",
-    "name": "telemetriaService.purgar"
-   },
-   {
-    "file": "src/services/__tests__/telemetriaService.test.ts",
-    "name": "chama dp_telemetria_purgar com o corte e devolve o número removido"
-   },
-   {
-    "file": "src/services/__tests__/telemetriaService.test.ts",
-    "name": "propaga a recusa do servidor (corte recente ou não-admin)"
-   },
-   {
-    "file": "src/services/__tests__/telemetriaService.test.ts",
-    "name": "devolve 0 quando o servidor não manda número"
    },
    {
     "file": "src/services/__tests__/timelineService.test.ts",
@@ -250701,6 +250896,14 @@
     "name": "alertas não recebem sucesso HTTP sem entrega externa confirmada"
    },
    {
+    "file": "supabase/functions/assinaturaDigital/papel.test.ts",
+    "name": "assinaturaDigital: só o id não basta, tem de vir o token do link"
+   },
+   {
+    "file": "supabase/functions/assinaturaDigital/papel.test.ts",
+    "name": "assinaturaDigital: com o token do link confere e assina"
+   },
+   {
     "file": "supabase/functions/assistente-ia/schema.test.ts",
     "name": "QA-045: injecao por role=system no historico e recusada"
    },
@@ -250831,6 +251034,26 @@
    {
     "file": "supabase/functions/backup-automatico/backupSnapshot.test.ts",
     "name": "fetchAllRowsPaginated aborta acima do teto de segurança em vez de crescer sem limite"
+   },
+   {
+    "file": "supabase/functions/cache/papel.test.ts",
+    "name": "cache ${tabela}: consulta só para RH e administrador"
+   },
+   {
+    "file": "supabase/functions/cache/papel.test.ts",
+    "name": "cache: RH de uma empresa não consulta outra"
+   },
+   {
+    "file": "supabase/functions/cache/papel.test.ts",
+    "name": "cache: guardar e ler o próprio valor continua para todos"
+   },
+   {
+    "file": "supabase/functions/cache/papel.test.ts",
+    "name": "cache: só coluna da própria tabela; tabela ligada e coluna fora da lista são recusadas"
+   },
+   {
+    "file": "supabase/functions/cache/papel.test.ts",
+    "name": "cache: sem pedir coluna, sai a lista fechada e sempre da empresa conferida"
    },
    {
     "file": "supabase/functions/calcular-13-salario/avos.test.ts",
@@ -251573,6 +251796,18 @@
     "name": "holerite keeps referencia null when no dias com marcacao is supplied"
    },
    {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao ${tabela}: exige empresa e papel de RH"
+   },
+   {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao ${tabela}: RH grava para pessoa da empresa e não para a de fora"
+   },
+   {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao: dependente sem a pessoa informada é recusado"
+   },
+   {
     "file": "supabase/functions/importacao/parserTeto.test.ts",
     "name": "aborta ao passar de 5000 linhas (teto padrão)"
    },
@@ -251681,6 +251916,14 @@
     "name": "lote nao regrava vinculo que outra execucao acabou de atribuir"
    },
    {
+    "file": "supabase/functions/integracao/papel.test.ts",
+    "name": "integracao: comum e gestor não consultam nem registram"
+   },
+   {
+    "file": "supabase/functions/integracao/papel.test.ts",
+    "name": "integracao: RH registra o pedido; a lista do sistema inteiro é do administrador"
+   },
+   {
     "file": "supabase/functions/limpeza/index.test.ts",
     "name": "limpeza: sem sessão, com sessão e com GET respondem 410"
    },
@@ -251705,8 +251948,28 @@
     "name": "a função usa o acumulador e responde 500 quando há falha"
    },
    {
+    "file": "supabase/functions/manutencao-observabilidade/papel.test.ts",
+    "name": "manutencao: o expurgo do histórico de férias recusa até o administrador"
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/papel.test.ts",
+    "name": "manutencao: a limpeza técnica continua só para administrador"
+   },
+   {
     "file": "supabase/functions/metabase-embed/dashboardAccess.test.ts",
     "name": "isConfiguredDashboard aceita só os dashboards configurados"
+   },
+   {
+    "file": "supabase/functions/metabase-embed/papel.test.ts",
+    "name": "metabase-embed: link do painel só para RH e administrador"
+   },
+   {
+    "file": "supabase/functions/metricas/papel.test.ts",
+    "name": "metricas: saúde do sistema para todos; quadro, folha e eSocial só para RH"
+   },
+   {
+    "file": "supabase/functions/metricas/papel.test.ts",
+    "name": "metricas: outra empresa é recusada"
    },
    {
     "file": "supabase/functions/metrics/metricsMath.test.ts",
@@ -251731,6 +251994,14 @@
    {
     "file": "supabase/functions/metrics/metricsMath.test.ts",
     "name": "falha fechada no HTTP quando saúde ou coleta de telemetria está degradada"
+   },
+   {
+    "file": "supabase/functions/notificacao/papel.test.ts",
+    "name": "notificacao: só RH e administrador enviam em nome do sistema"
+   },
+   {
+    "file": "supabase/functions/notificacao/papel.test.ts",
+    "name": "notificacao: cada um continua lendo só as próprias"
    },
    {
     "file": "supabase/functions/notificacao/plainText.test.ts",
@@ -252109,6 +252380,22 @@
     "name": "precisaConferencia marca só o atraso acima da janela retroativa"
    },
    {
+    "file": "supabase/functions/processar-ponto-offline/papel.test.ts",
+    "name": "ponto offline: a pessoa registra o próprio ponto"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/papel.test.ts",
+    "name": "ponto offline: colega não registra e a batida continua na fila do aparelho"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/papel.test.ts",
+    "name": "ponto offline: RH, gestor e administrador registram pela pessoa"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/papel.test.ts",
+    "name": "ponto offline: recusa é só do item; o resto do lote entra"
+   },
+   {
     "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
     "name": "aceita o payload que o app enfileira"
    },
@@ -252205,6 +252492,14 @@
     "name": "tipos sem exercicio por linha ignoram o ano"
    },
    {
+    "file": "supabase/functions/tabelas-dominio/papel.test.ts",
+    "name": "tabelas-dominio: feriados e rubricas saem só as gerais e as da empresa de quem pede"
+   },
+   {
+    "file": "supabase/functions/tabelas-dominio/papel.test.ts",
+    "name": "tabelas-dominio: tabelas oficiais continuam sem sessão"
+   },
+   {
     "file": "supabase/functions/upload-certificado/certParser.test.ts",
     "name": "extrairDadosCertificado: lê emissor e validade de um .pfx real, não o que o chamador afirma"
    },
@@ -252287,6 +252582,10 @@
    {
     "file": "supabase/functions/webhook/index.test.ts",
     "name": "fail-closed: com secret e assinatura válida retorna 200"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/papel.test.ts",
+    "name": "zapp-sync sem empresa: só envia quem é RH em todas as suas empresas"
    },
    {
     "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
@@ -262055,6 +262354,16 @@
     "using": "public.pode_gerir_rh(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador_id))) OR public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(COALESCE(empresa_id, (SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = banco_horas.colaborador …",
     "check": "",
     "src": "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql"
+   },
+   {
+    "name": "user_empresas_arquivo_admin_le",
+    "table": "user_empresas_arquivo",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -275014,14 +275323,16 @@
     ]
    },
    "purge_old_records": {
-    "args": "p_tabela TEXT, p_dias INTEGER DEFAULT NULL, p_batch_size INTEGER DEFAULT NULL, p_dry_run BOOLEAN DEFAULT false",
-    "returns": "TABLE(deleted_count BIGINT, batch_count INTEGER, cutoff_date TIMESTAMPTZ, dry_run BOOLEAN)",
+    "args": "p_tabela text, p_dias integer DEFAULT NULL::integer, p_batch_size integer DEFAULT NULL::integer, p_dry_run boolean DEFAULT false",
+    "returns": "TABLE(deleted_count bigint, batch_count integer, cutoff_date timestamp with time zone, dry_run boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dias INTEGER; v_batch INTEGER; v_cutoff TIMESTAMPTZ; v_total BIGINT := 0; v_batches INTEGER := 0; v_deleted INTEGER; v_cfg_dias INTEGER; v_cfg_batch INTEGER; BEGIN SELECT dias, batch_size INTO v_cfg_dias, v_cfg_batch FROM public.config_retencao WHERE tabela = p_tabela AND ativo = true AND legal_hold = false; IF NOT FOUND THEN RAISE NOTICE 'Tabela % sem retencao ativa ou em hold legal.', p_tabela; RETURN QUERY SELECT BIGINT '0', 0, NULL::TIMESTAMPTZ, p_dry_run; RETURN; END IF; v_dias := COALESCE(p_dias, v_cfg_dias); v_batch := COALESCE(p_batch_size, v_cfg_batch, 10000); v_cutoff := NOW() - (v_dias || ' days')::INTERVAL; RAISE NOTICE 'Purge: % | dias=% | batch=% | cutoff=% | dry_run= …",
-    "raises": [],
+    "body": "DECLARE v_dias INTEGER; v_batch INTEGER; v_cutoff TIMESTAMPTZ; v_total BIGINT := 0; v_batches INTEGER := 0; v_deleted INTEGER; v_cfg_dias INTEGER; v_cfg_batch INTEGER; BEGIN IF p_dry_run IS NOT TRUE THEN RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000'; END IF; SELECT dias, batch_size INTO v_cfg_dias, v_cfg_batch FROM public.config_retencao WHERE tabela = p_tabela AND ativo = true AND legal_hold = false; IF NOT FOUND THEN RAISE NOTICE 'Tabela % sem retencao ativa ou em hold legal.', p_tabela; RETURN QUERY SELECT BIGINT '0', 0, NULL::TIMESTAMPTZ, p_dry_run; RETURN; END IF; v_dias := COALESCE(p_dias, v_cfg_dias); v_batch := COALESC …",
+    "raises": [
+     "Expurgo desligado: os registros do sistema são guardados para sempre."
+    ],
     "tables": [
      "config_retencao",
      "v_cfg_dias",
@@ -276312,11 +276623,13 @@
     "args": "p_dry_run boolean DEFAULT false",
     "returns": "TABLE(tabela text, deleted integer, batches integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE p record; v_batch constant integer := 5000; v_max_batch constant integer := 40; v_deleted integer; v_total integer; v_batches integer; BEGIN IF NOT p_dry_run THEN PERFORM set_config('app.audit_log_purge', 'on', true); END IF; FOR p IN SELECT r.tabela AS t, r.coluna_data AS c, r.dias AS d FROM public.lgpd_retencao_logs r WHERE r.ativo ORDER BY r.tabela LOOP CONTINUE WHEN to_regclass('public.' || quote_ident(p.t)) IS NULL; CONTINUE WHEN NOT EXISTS ( SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = p.t AND column_name = p.c ); v_total := 0; v_batches := 0; BEGIN IF p.t = 'audit_log' AND NOT p_dry_run AND to_regprocedure('public._purge_audit_log_int …",
-    "raises": [],
+    "body": "DECLARE p record; v_batch constant integer := 5000; v_max_batch constant integer := 40; v_deleted integer; v_total integer; v_batches integer; BEGIN IF p_dry_run IS NOT TRUE THEN RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000'; END IF; IF NOT p_dry_run THEN PERFORM set_config('app.audit_log_purge', 'on', true); END IF; FOR p IN SELECT r.tabela AS t, r.coluna_data AS c, r.dias AS d FROM public.lgpd_retencao_logs r WHERE r.ativo ORDER BY r.tabela LOOP CONTINUE WHEN to_regclass('public.' || quote_ident(p.t)) IS NULL; CONTINUE WHEN NOT EXISTS ( SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = p …",
+    "raises": [
+     "Expurgo desligado: os registros do sistema são guardados para sempre."
+    ],
     "tables": [
      "information_schema",
      "lgpd_retencao_logs",
@@ -277575,14 +277888,15 @@
     ]
    },
    "dp_telemetria_purgar": {
-    "args": "_antes timestamptz",
+    "args": "_antes timestamp with time zone",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_removidas integer; BEGIN IF auth.uid() IS NULL OR NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'telemetria: somente admin' USING ERRCODE = '42501'; END IF; IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN RAISE EXCEPTION 'telemetria: o corte da purga precisa ser anterior a 24h' USING ERRCODE = '22023'; END IF; DELETE FROM public.query_telemetry t WHERE t.created_at < _antes AND (t.empresa_id IS NULL OR public.pertence_a_empresa(t.empresa_id)); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END",
+    "body": "DECLARE v_removidas integer; BEGIN RAISE EXCEPTION 'Expurgo desligado: os registros do sistema são guardados para sempre.' USING ERRCODE = '0A000'; IF auth.uid() IS NULL OR NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'telemetria: somente admin' USING ERRCODE = '42501'; END IF; IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN RAISE EXCEPTION 'telemetria: o corte da purga precisa ser anterior a 24h' USING ERRCODE = '22023'; END IF; DELETE FROM public.query_telemetry t WHERE t.created_at < _antes AND (t.empresa_id IS NULL OR public.pertence_a_empresa(t.empresa_id)); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END",
     "raises": [
+     "Expurgo desligado: os registros do sistema são guardados para sempre.",
      "telemetria: somente admin",
      "telemetria: o corte da purga precisa ser anterior a 24h"
     ],
@@ -278066,10 +278380,10 @@
     ]
    },
    "qa154_encerrar_empresa": {
-    "args": "p_empresa_id uuid, p_motivo text, p_user_id uuid DEFAULT NULL",
+    "args": "p_empresa_id uuid, p_motivo text, p_user_id uuid DEFAULT NULL::uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _uid uuid := COALESCE(p_user_id, auth.uid()); _razao text; _ja_encerrada timestamptz; _ativas int; _revogados int; _agora timestamptz := now(); BEGIN IF _uid IS NOT NULL AND NOT public.is_admin(_uid) THEN RAISE EXCEPTION 'QA-154: apenas administradores podem encerrar empresas' USING ERRCODE = '42501'; END IF; SELECT razao_social, encerrada_em INTO _razao, _ja_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002'; END IF; IF _ja_encerrada IS NOT NULL THEN RAISE EXCEPTION 'QA-154: empresa % ja encerrada em %', p_empresa_id, _ja_encerrada USING ERRCODE = 'P0001'; END I …",
@@ -278084,7 +278398,8 @@
      "_razao",
      "audit_log",
      "empresas",
-     "user_empresas"
+     "user_empresas",
+     "user_empresas_arquivo"
     ]
    },
    "qa154_status_empresa": {
@@ -281005,16 +281320,6 @@
     "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
    },
    {
-    "function": "dp_telemetria_purgar",
-    "msg": "telemetria: somente admin",
-    "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
-   },
-   {
-    "function": "dp_telemetria_purgar",
-    "msg": "telemetria: o corte da purga precisa ser anterior a 24h",
-    "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
-   },
-   {
     "function": "ferias_exigir_vinculo_ativo",
     "msg": "Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas",
     "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
@@ -281200,26 +281505,6 @@
     "src": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql"
    },
    {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: apenas administradores podem encerrar empresas",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: empresa % nao encontrada",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: empresa % ja encerrada em %",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
-    "function": "qa154_encerrar_empresa",
-    "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
-    "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
-   },
-   {
     "function": "comissao_regras_protege",
     "msg": "regras de comissao nao se apagam: encerre ou arquive",
     "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
@@ -281313,6 +281598,51 @@
     "function": "comissao_regras_listar",
     "msg": "sem permissao para ler a comissao",
     "src": "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql"
+   },
+   {
+    "function": "run_lgpd_purge",
+    "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "purge_old_records",
+    "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "dp_telemetria_purgar",
+    "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "dp_telemetria_purgar",
+    "msg": "telemetria: somente admin",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "dp_telemetria_purgar",
+    "msg": "telemetria: o corte da purga precisa ser anterior a 24h",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: apenas administradores podem encerrar empresas",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: empresa % nao encontrada",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: empresa % ja encerrada em %",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "function": "qa154_encerrar_empresa",
+    "msg": "QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
    },
    {
     "function": "acesso_pode",
@@ -295909,6 +296239,15 @@
      "public: \"public\".\"is_admin\"(\"auth\".\"uid\"())"
     ]
    },
+   "user_empresas_arquivo": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_admin(auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "user_mfa": {
     "rls": "enabled",
     "SELECT": [
@@ -296557,6 +296896,7 @@
    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
+   "supabase/functions/_shared/supabaseFalso.ts",
    "supabase/functions/adiantamento-salarial/index.ts",
    "supabase/functions/admin-retencao-auditoria/index.ts",
    "supabase/functions/admin-usuarios/index.ts",
@@ -312429,6 +312769,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_empresas_arquivo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -315183,6 +315539,7 @@
    "comissao_percentual_historico",
    "comissao_percentual_autorizados",
    "comissao_regras",
+   "user_empresas_arquivo",
    "feedbacks_360_aprovacoes_gestor",
    "feedbacks_360_consolidacoes"
   ],
@@ -317154,6 +317511,7 @@
     "criado_em",
     "criado_por"
    ],
+   "user_empresas_arquivo": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -320992,7 +321350,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "433/518 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "433/519 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
   ]
  },
  "manual": [],
@@ -328324,7 +328682,7 @@
   },
   "scripts/tests/healthcheck-papel.test.mjs": {
    "path": "scripts/tests/healthcheck-papel.test.mjs",
-   "lines": 79,
+   "lines": 98,
    "is_test": true,
    "env": [
     "PATH"
@@ -328339,7 +328697,8 @@
     "usuário comum recusado pelo relatório e limpeza desligada: aprova",
     "função que atende o usuário comum reprova, sem mostrar resposta nem token",
     "sem empresa para conferir, não se declara aprovado",
-    "login recusado é a única falha: o papel nem é conferido"
+    "login recusado é a única falha: o papel nem é conferido",
+    "função ainda na versão anterior logo após o merge: espera e aprova quando a nova chega"
    ]
   },
   "scripts/tests/inventario-banco.test.mjs": {
@@ -332061,6 +332420,16 @@
     "nenhuma barra ficou com as durações antigas",
     "as constantes em JS são as mesmas do token CSS (1200ms, ease-out)",
     "prefers-reduced-motion zera o preenchimento das barras CSS"
+   ]
+  },
+  "src/components/__tests__/BatidasRecusadas.test.tsx": {
+   "path": "src/components/__tests__/BatidasRecusadas.test.tsx",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "BatidasRecusadas",
+    "sem recusa não ocupa a tela",
+    "mostra o motivo e some quando a fila é enviada"
    ]
   },
   "src/components/__tests__/BeneficioHistorico.test.tsx": {
@@ -337033,7 +337402,7 @@
   },
   "src/components/__tests__/PontoClockRegister.test.tsx": {
    "path": "src/components/__tests__/PontoClockRegister.test.tsx",
-   "lines": 308,
+   "lines": 309,
    "is_test": true,
    "rule_comments": [
     "QA-043: a tela nao pode afirmar identidade confirmada — a foto vai"
@@ -351228,7 +351597,7 @@
   },
   "src/components/lgpd/RetencaoLogsPanel.tsx": {
    "path": "src/components/lgpd/RetencaoLogsPanel.tsx",
-   "lines": 278,
+   "lines": 275,
    "exports": [
     "function RetencaoLogsPanel"
    ],
@@ -351244,10 +351613,6 @@
      "field": "regra-observacao",
      "rules": "max"
     }
-   ],
-   "rule_comments": [
-    "conseguia ver quais tabelas seriam apagadas, nem esticar um prazo exigido por",
-    "lei, nem desligar uma regra antes de clicar. Escrita é de admin pela policy"
    ]
   },
   "src/components/lgpd/TrilhaAcessoPiiTab.tsx": {
@@ -351278,7 +351643,7 @@
   },
   "src/components/lgpd/retencaoRegra.ts": {
    "path": "src/components/lgpd/retencaoRegra.ts",
-   "lines": 40,
+   "lines": 38,
    "exports": [
     "interface RegraRetencaoValores",
     "const DIAS_MAXIMO",
@@ -351292,12 +351657,11 @@
     }
    ],
    "rule_comments": [
-    "do sistema. Cada linha ativa apaga, em lotes, tudo que passou do prazo —",
-    "sem volta. O prazo é mostrado em meses/anos porque quem decide retenção não",
+    "guardados para sempre e o prazo é referência. O prazo é mostrado em meses/anos porque quem decide retenção não",
     "* Teto de 10 anos: acima disso a regra deixa de ser retenção e vira \"nunca apaga\". */",
     "* Prazo em linguagem de negócio: 730 → \"2 anos\"; 180 → \"6 meses\"; 45 → \"45 dias\". */"
    ],
-   "doc": "REGRAS DE RETENÇÃO DE LOGS (LGPD art. 16) — apoio da tela. `lgpd_retencao_logs` é a configuração lida por `run_lgpd_purge` (SECURITY DEFINER), chamada pela edge `limpeza` (supabase/functions/limpeza/index.ts:143) quando um admin dispara a limpeza do sistema. Cada linha ativa apaga, em lotes, tudo qu …",
+   "doc": "REGRAS DE RETENÇÃO DE LOGS (LGPD art. 16) — apoio da tela. `lgpd_retencao_logs` é a configuração lida por `run_lgpd_purge` (SECURITY DEFINER), que hoje recusa apagar e só simula: os registros são guardados para sempre e o prazo é referência. O prazo é mostrado em meses/anos porque quem decide retenç …",
    "calc_fns": [
     {
      "name": "validarRegraRetencao",
@@ -351364,7 +351728,7 @@
     "recusa observação longa demais",
     "aceita o caso comum",
     "RetencaoLogsPanel",
-    "lista as regras com prazo legível e o aviso de exclusão definitiva",
+    "lista as regras com prazo legível e avisa que nada é apagado",
     "edita o prazo e manda prazo, situação e observação ao serviço",
     "não envia prazo inválido e diz o motivo",
     "desliga a regra pelo interruptor preservando o prazo configurado",
@@ -351734,7 +352098,7 @@
   },
   "src/components/metabase/MetabaseEmbed.tsx": {
    "path": "src/components/metabase/MetabaseEmbed.tsx",
-   "lines": 485,
+   "lines": 487,
    "exports": [
     "interface DadosFallback",
     "function MetabaseEmbed"
@@ -352765,6 +353129,19 @@
     "{/* ── DUAS COLUNAS (~69% / ~31% a partir de `xl`) ───────────────────"
    ]
   },
+  "src/components/ponto/BatidasRecusadas.tsx": {
+   "path": "src/components/ponto/BatidasRecusadas.tsx",
+   "lines": 53,
+   "exports": [
+    "function BatidasRecusadas"
+   ],
+   "errors": [
+    ";\nimport { pontoOfflineService, type OfflineRegistro } from "
+   ],
+   "rule_comments": [
+    "* Batidas que o servidor recusou por permissão. Ficam à vista até quem pode"
+   ]
+  },
   "src/components/ponto/CentralAjustesBuscaFiltros.tsx": {
    "path": "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
    "lines": 183,
@@ -353323,7 +353700,7 @@
   },
   "src/components/ponto/PontoClockRegister.tsx": {
    "path": "src/components/ponto/PontoClockRegister.tsx",
-   "lines": 508,
+   "lines": 510,
    "exports": [
     "function PontoClockRegister"
    ],
@@ -365709,7 +366086,7 @@
   },
   "src/hooks/useManutencaoRotinas.ts": {
    "path": "src/hooks/useManutencaoRotinas.ts",
-   "lines": 120,
+   "lines": 119,
    "exports": [
     "const CHAVE_ESTADO_MANUTENCAO",
     "interface RotinaComEstado",
@@ -369014,13 +369391,12 @@
   },
   "src/hooks/__tests__/useManutencaoRotinas.test.ts": {
    "path": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
-   "lines": 171,
+   "lines": 141,
    "is_test": true,
    "rule_comments": [
     "* As regras provadas aqui são de negócio, não de encanamento:"
    ],
    "cron": [
-    "15 7 * * *",
     "0 7 * * *"
    ],
    "tests": [
@@ -369031,7 +369407,6 @@
     "useManutencaoRotinas — executar exige admin",
     "sem papel admin o botão é bloqueado e a edge não é chamada",
     "useManutencaoRotinas — resultado da execução",
-    "mostra quantas linhas foram apagadas no expurgo",
     "rotina void não é apresentada como ",
     "falha da edge não inventa resultado"
    ]
@@ -375933,13 +376308,12 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 278,
+   "lines": 256,
    "exports": [
     "function AdminTelemetriaPage"
    ],
    "errors": [
     "Erro ao gerar PDF",
-    "Erro ao limpar dados antigos: ${motivo}",
     "Nenhum dado para exportar"
    ]
   },
@@ -379590,7 +379964,7 @@
   },
   "src/pages/PontoKioskPage.tsx": {
    "path": "src/pages/PontoKioskPage.tsx",
-   "lines": 520,
+   "lines": 526,
    "exports": [
     "function PontoKioskPage"
    ],
@@ -379652,6 +380026,7 @@
    ],
    "rule_comments": [
     "E-035/E50-33: ponto geográfico fixo de fallback (usado somente quando o",
+    "Quem entrou agora pode ter permissão para o que foi recusado antes: tenta uma vez.",
     "do PontoPage). Fallback para o ponto fixo apenas se o GPS estiver",
     "indisponível ou a permissão for negada — origem sempre registrada."
    ],
@@ -381183,7 +381558,7 @@
   },
   "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx": {
    "path": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
-   "lines": 394,
+   "lines": 404,
    "is_test": true,
    "rule_comments": [
     "* Regras de negócio provadas pela TELA:",
@@ -381228,14 +381603,13 @@
   },
   "src/pages/__tests__/AdminTelemetriaPage.test.tsx": {
    "path": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
-   "lines": 101,
+   "lines": 87,
    "is_test": true,
    "tests": [
     "AdminTelemetriaPage",
     "lista pela RPC do servidor e entrega as linhas à tabela",
     "sem linhas, a tabela recebe a lista vazia e o CSV avisa que não há dado",
-    "Limpar +7d chama a purga do servidor e informa quantas linhas saíram",
-    "mostra o motivo quando a purga é recusada pelo servidor"
+    "não oferece apagar telemetria"
    ]
   },
   "src/pages/__tests__/AdministracaoPapeisPage.test.tsx": {
@@ -381942,7 +382316,7 @@
   },
   "src/pages/__tests__/PontoKioskPage.test.tsx": {
    "path": "src/pages/__tests__/PontoKioskPage.test.tsx",
-   "lines": 98,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "PontoKioskPage — colaborador do relógio",
@@ -382978,7 +383352,7 @@
   },
   "src/schemas/manutencaoObservabilidade.ts": {
    "path": "src/schemas/manutencaoObservabilidade.ts",
-   "lines": 263,
+   "lines": 252,
    "exports": [
     "type IdRotinaManutencao",
     "interface DefinicaoRotina",
@@ -383005,12 +383379,6 @@
     "function tiposDeEvento",
     "function atoresDaTrilha",
     "function filtrarTrilha"
-   ],
-   "enums": [
-    {
-     "name": "IdRotinaManutencao",
-     "values": "purgar_ferias_reconciliacao_logs_antigos | cleanup_ciencia_rate_limits"
-    }
    ],
    "params": [
     {
@@ -383368,7 +383736,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4511,
+   "lines": 4522,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -383518,17 +383886,16 @@
   },
   "src/schemas/__tests__/manutencaoObservabilidade.test.ts": {
    "path": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
-   "lines": 210,
+   "lines": 204,
    "is_test": true,
    "tests": [
     "catálogo de rotinas de manutenção",
-    "cobre exatamente as duas rotinas sem porta de entrada",
-    "marca como expurgo só a rotina que apaga linha",
+    "não oferece rotina que apaga histórico",
     "toda rotina traz o texto de confirmação dizendo o que vai acontecer",
     "não reconhece rotina fora do catálogo",
     "a mensagem de admin é a mesma usada pelo hook",
     "descreverResultado — quantas linhas foram afetadas",
-    "informa o número de linhas do expurgo",
+    "informa o número de linhas quando a rotina conta",
     "usa singular com uma linha",
     "diz que nada se encaixava em vez de ",
     "rotina void nunca inventa contagem",
@@ -387390,7 +387757,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 875,
+   "lines": 877,
    "exports": [
     "interface EdgeFunctionErrorField",
     "class EdgeFunctionInvokeError",
@@ -389172,7 +389539,7 @@
   },
   "src/services/pontoOfflineService.ts": {
    "path": "src/services/pontoOfflineService.ts",
-   "lines": 647,
+   "lines": 702,
    "exports": [
     "const TAMANHO_LOTE",
     "const RETENCAO_MAX_DIAS",
@@ -389233,16 +389600,17 @@
     "de leitura do sistema — existe apenas para a virada. Toda fila legivel com",
     "nunca sincroniza não pode acumular foto de rosto e GPS para sempre.",
     "fila — o limite continua conservador.",
+    "* Batida recusada por permissão não vence: fica guardada, com o motivo, até quem",
+    "pode registrar entrar no aparelho. Passado o prazo, sai só a foto e a localização",
+    "dela (`semAnexo`), que é o que não pode acumular no aparelho.",
     "* Item ponto-jorn-0278: teto de registros na fila local. Sem limite, um aparelho",
     "CPF e foto (LGPD). Mantém no máximo `QUARENTENA_MAX` blobs para não estourar o",
     "expira, senão uma aba fechada no meio travaria o sync para sempre.",
     "* Remove da fila atual apenas os registros enviados nesta sincronização. */",
+    "* O servidor recusou por permissão: motivo mostrado na tela até alguém tratar. */",
     "Sequencial e nunca Promise.all: a edge tem rate limit de 30 req/min e",
     "Mantém na fila apenas os registros desta fatia que falharam de verdade.",
-    "Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.",
-    "Limpar fotos do IndexedDB apenas dos itens enviados",
-    "Limpar fotos apenas dos itens sincronizados",
-    "Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)"
+    "Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido."
    ],
    "temporal": [
     "const limiteMs = RETENCAO_MAX_DIAS * 24 * 60 * 60 * 1000;"
@@ -390190,26 +390558,20 @@
   },
   "src/services/telemetriaService.ts": {
    "path": "src/services/telemetriaService.ts",
-   "lines": 69,
+   "lines": 55,
    "exports": [
     "const TETO_LINHAS_TELEMETRIA",
-    "const HORAS_MINIMAS_PURGA",
     "interface LinhaTelemetria",
     "interface FiltroTelemetria",
     "const telemetriaService"
    ],
    "rpc": [
-    "dp_telemetria_listar",
-    "dp_telemetria_purgar"
+    "dp_telemetria_listar"
    ],
    "params": [
     {
      "name": "TETO_LINHAS_TELEMETRIA",
      "value": "2000"
-    },
-    {
-     "name": "HORAS_MINIMAS_PURGA",
-     "value": "24"
     }
    ]
   },
@@ -393252,6 +393614,24 @@
     "esvazia a fila quando nada novo chegou"
    ]
   },
+  "src/services/__tests__/pontoOfflineService.recusa.test.ts": {
+   "path": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "params": [
+    {
+     "name": "MOTIVO",
+     "value": "'Só a própria pessoa, o RH ou o gestor registra este ponto'"
+    }
+   ],
+   "tests": [
+    "batida recusada por permissão",
+    "%s: fica na fila, visível e com o motivo",
+    "não vence em 7 dias: passado o prazo sai só a foto e a localização",
+    "quem pode registrar entra e envia: a batida sai da fila",
+    "fila cheia tira primeiro as que não foram recusadas"
+   ]
+  },
   "src/services/__tests__/pontoOfflineService.test.ts": {
    "path": "src/services/__tests__/pontoOfflineService.test.ts",
    "lines": 355,
@@ -393760,7 +394140,7 @@
   },
   "src/services/__tests__/telemetriaService.test.ts": {
    "path": "src/services/__tests__/telemetriaService.test.ts",
-   "lines": 100,
+   "lines": 70,
    "is_test": true,
    "params": [
     {
@@ -393775,11 +394155,7 @@
     "nunca pede mais linhas que o teto que o servidor aplica",
     "devolve as linhas da RPC",
     "propaga o erro da RPC em vez de devolver lista vazia",
-    "trata data nula como lista vazia",
-    "telemetriaService.purgar",
-    "chama dp_telemetria_purgar com o corte e devolve o número removido",
-    "propaga a recusa do servidor (corte recente ou não-admin)",
-    "devolve 0 quando o servidor não manda número"
+    "trata data nula como lista vazia"
    ]
   },
   "src/services/__tests__/timelineService.test.ts": {
@@ -401333,6 +401709,49 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/supabaseFalso.ts": {
+   "path": "supabase/functions/_shared/supabaseFalso.ts",
+   "lines": 109,
+   "exports": [
+    "const EMPRESA",
+    "const OUTRA_EMPRESA",
+    "const PESSOA",
+    "type Papel",
+    "const USUARIO",
+    "interface Acesso",
+    "function carregar",
+    "function chamar"
+   ],
+   "enums": [
+    {
+     "name": "Papel",
+     "values": "comum | gestor | rh | admin"
+    }
+   ],
+   "params": [
+    {
+     "name": "BASE",
+     "value": "\"http://supabase.teste\""
+    },
+    {
+     "name": "EMPRESA",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "OUTRA_EMPRESA",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    },
+    {
+     "name": "PESSOA",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    }
+   ],
+   "rule_comments": [
+    "por papel, e anota cada tabela lida ou gravada. Quem é recusado não pode chegar a nenhuma."
+   ],
+   "doc": "Apoio de teste: roda o handler real de uma função contra um Supabase de mentira, por papel, e anota cada tabela lida ou gravada. Quem é recusado não pode chegar a nenhuma.",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/timestamp.test.ts": {
    "path": "supabase/functions/_shared/timestamp.test.ts",
    "lines": 52,
@@ -403705,7 +404124,10 @@
   },
   "supabase/functions/assinaturaDigital/index.ts": {
    "path": "supabase/functions/assinaturaDigital/index.ts",
-   "lines": 163,
+   "lines": 164,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "admissao_tokens",
@@ -403734,7 +404156,8 @@
      "contrato_assinado",
      "data_expiracao",
      "id",
-     "token"
+     "token",
+     "token_hash"
     ]
    },
    "rpc": [
@@ -403749,7 +404172,7 @@
     {
      "name": "BodySchema",
      "kind": "discriminatedUnion",
-     "body": "'action', [ z.object({ action: z.literal('verificar'), tokenId: z.string().uuid() }), z.object({ action: z.literal('assinar'), tokenId: z.string().uuid(), assinaturaBase64: z.string().min(50).max(5_000_000), ipAddress: z.string().max(64).optional(), }), z.object({ action: z.literal('listar') }), ]",
+     "body": "'action', [ z.object({ action: z.literal('verificar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512) }), z.object({ action: z.literal('assinar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512), assinaturaBase64: z.string().min(50).max(5_000_000), ipAddress: z.string().max(64).optional(), }), z.object({ action: z.literal('listar') }), ]",
      "refines": [],
      "chain": []
     }
@@ -403765,6 +404188,15 @@
     "100"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/assinaturaDigital/papel.test.ts": {
+   "path": "supabase/functions/assinaturaDigital/papel.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "assinaturaDigital: só o id não basta, tem de vir o token do link",
+    "assinaturaDigital: com o token do link confere e assina"
+   ]
   },
   "supabase/functions/assistente-ia/index.ts": {
    "path": "supabase/functions/assistente-ia/index.ts",
@@ -404473,12 +404905,11 @@
   },
   "supabase/functions/cache/index.ts": {
    "path": "supabase/functions/cache/index.ts",
-   "lines": 250,
-   "dyn_from": 1,
-   "rpc": [
-    "is_admin",
-    "user_belongs_to_empresa"
+   "lines": 263,
+   "exports": [
+    "function handler"
    ],
+   "dyn_from": 1,
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -404505,9 +404936,21 @@
    ],
    "rule_comments": [
     "- TTL clamp [5s, 15min] e limite de payload",
-    "select whitelist simples — apenas identificadores/wildcards/vírgulas"
+    "Somente RH/admin da empresa."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/cache/papel.test.ts": {
+   "path": "supabase/functions/cache/papel.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "cache ${tabela}: consulta só para RH e administrador",
+    "cache: RH de uma empresa não consulta outra",
+    "cache: guardar e ler o próprio valor continua para todos",
+    "cache: só coluna da própria tabela; tabela ligada e coluna fora da lista são recusadas",
+    "cache: sem pedir coluna, sai a lista fechada e sempre da empresa conferida"
+   ]
   },
   "supabase/functions/calcular-13-salario/avos.test.ts": {
    "path": "supabase/functions/calcular-13-salario/avos.test.ts",
@@ -409274,16 +409717,27 @@
   },
   "supabase/functions/importacao/index.ts": {
    "path": "supabase/functions/importacao/index.ts",
-   "lines": 327,
+   "lines": 340,
    "exports": [
-    "function parseCSVStrict"
+    "function parseCSVStrict",
+    "function handler"
    ],
    "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
     {
      "table": "audit_log",
      "op": "insert"
     }
    ],
+   "table_cols": {
+    "colaboradores": [
+     "empresa_id",
+     "id"
+    ]
+   },
    "dyn_from": 1,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -409327,6 +409781,22 @@
    ],
    "doc": "Onda 24 — Hardening avançado: CSRF + CSV parser RFC-4180 + anti-injection + caps por linha + empresa_id obrigatório para tabelas multi-tenant.",
    "uses_service_role": true
+  },
+  "supabase/functions/importacao/papel.test.ts": {
+   "path": "supabase/functions/importacao/papel.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DE_FORA",
+     "value": "\"44444444-4444-4444-8444-444444444444\""
+    }
+   ],
+   "tests": [
+    "importacao ${tabela}: exige empresa e papel de RH",
+    "importacao ${tabela}: RH grava para pessoa da empresa e não para a de fora",
+    "importacao: dependente sem a pessoa informada é recusado"
+   ]
   },
   "supabase/functions/importacao/parserTeto.test.ts": {
    "path": "supabase/functions/importacao/parserTeto.test.ts",
@@ -409729,7 +410199,10 @@
   },
   "supabase/functions/integracao/index.ts": {
    "path": "supabase/functions/integracao/index.ts",
-   "lines": 159,
+   "lines": 158,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "integracoes",
@@ -409753,10 +410226,6 @@
      "ultima_sincronizacao"
     ]
    },
-   "rpc": [
-    "is_admin",
-    "user_belongs_to_empresa"
-   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -409780,7 +410249,8 @@
    ],
    "rule_comments": [
     "7. Ação `ping` funciona apenas para telemetria (não toca dados).",
-    "3. Zod validation"
+    "3. Zod validation",
+    "A tabela integracoes é do sistema inteiro: mesma regra dela, só administrador."
    ],
    "webhook_events": [
     "ping",
@@ -409790,6 +410260,15 @@
     "50"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/integracao/papel.test.ts": {
+   "path": "supabase/functions/integracao/papel.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "integracao: comum e gestor não consultam nem registram",
+    "integracao: RH registra o pedido; a lista do sistema inteiro é do administrador"
+   ]
   },
   "supabase/functions/integracao/sync_093_test.ts": {
    "path": "supabase/functions/integracao/sync_093_test.ts",
@@ -409963,7 +410442,7 @@
   },
   "supabase/functions/manutencao-observabilidade/index.ts": {
    "path": "supabase/functions/manutencao-observabilidade/index.ts",
-   "lines": 361,
+   "lines": 355,
    "exports": [
     "function handler"
    ],
@@ -410024,8 +410503,7 @@
    },
    "rpc": [
     "cleanup_ciencia_rate_limits",
-    "get_cron_jobs_health",
-    "purgar_ferias_reconciliacao_logs_antigos"
+    "get_cron_jobs_health"
    ],
    "env": [
     "SUPABASE_ANON_KEY",
@@ -410063,6 +410541,15 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/manutencao-observabilidade/papel.test.ts": {
+   "path": "supabase/functions/manutencao-observabilidade/papel.test.ts",
+   "lines": 17,
+   "is_test": true,
+   "tests": [
+    "manutencao: o expurgo do histórico de férias recusa até o administrador",
+    "manutencao: a limpeza técnica continua só para administrador"
+   ]
+  },
   "supabase/functions/metabase-embed/contract_test.ts": {
    "path": "supabase/functions/metabase-embed/contract_test.ts",
    "lines": 35
@@ -410084,14 +410571,10 @@
   },
   "supabase/functions/metabase-embed/index.ts": {
    "path": "supabase/functions/metabase-embed/index.ts",
-   "lines": 151,
+   "lines": 149,
    "exports": [
     "function assinarDashboard",
     "function handler"
-   ],
-   "rpc": [
-    "is_admin",
-    "user_belongs_to_empresa"
    ],
    "env": [
     "METABASE_SECRET_KEY",
@@ -410125,6 +410608,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/metabase-embed/papel.test.ts": {
+   "path": "supabase/functions/metabase-embed/papel.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "metabase-embed: link do painel só para RH e administrador"
+   ]
+  },
   "supabase/functions/metricas/contract_test.ts": {
    "path": "supabase/functions/metricas/contract_test.ts",
    "lines": 69,
@@ -410134,7 +410625,10 @@
   },
   "supabase/functions/metricas/index.ts": {
    "path": "supabase/functions/metricas/index.ts",
-   "lines": 297,
+   "lines": 302,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "mv_telemetry_dashboard",
@@ -410286,6 +410780,15 @@
     "200"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/metricas/papel.test.ts": {
+   "path": "supabase/functions/metricas/papel.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "metricas: saúde do sistema para todos; quadro, folha e eSocial só para RH",
+    "metricas: outra empresa é recusada"
+   ]
   },
   "supabase/functions/metrics/index.ts": {
    "path": "supabase/functions/metrics/index.ts",
@@ -410455,7 +410958,10 @@
   },
   "supabase/functions/notificacao/index.ts": {
    "path": "supabase/functions/notificacao/index.ts",
-   "lines": 220,
+   "lines": 224,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "user_empresas",
@@ -410511,6 +411017,7 @@
     "- JWT via getUser() (validação server-side da sessão)",
     "2) JWT (getUser — validação server-side da sessão)",
     "3) Validação Zod strict (discriminated union bloqueia campos extras)",
+    "Aviso em nome do sistema: somente RH/admin da empresa.",
     "Tenant scope por destinatário: cada user_id deve pertencer à empresa."
    ],
    "doc": "notificacao — Onda 37: hardening completo - CSRF fail-closed - JWT via getUser() (validação server-side da sessão) - Zod strict com discriminated union por action (rejeita campos extras) - Tenant scope obrigatório: empresaId sempre validado, e cada destinatário é verificado como pertencente à mesma …",
@@ -410518,6 +411025,15 @@
     "50"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/notificacao/papel.test.ts": {
+   "path": "supabase/functions/notificacao/papel.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "notificacao: só RH e administrador enviam em nome do sistema",
+    "notificacao: cada um continua lendo só as próprias"
+   ]
   },
   "supabase/functions/notificacao/plainText.test.ts": {
    "path": "supabase/functions/notificacao/plainText.test.ts",
@@ -412037,7 +412553,10 @@
   },
   "supabase/functions/processar-ponto-offline/index.ts": {
    "path": "supabase/functions/processar-ponto-offline/index.ts",
-   "lines": 519,
+   "lines": 546,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "colaboradores",
@@ -412067,7 +412586,8 @@
    "table_cols": {
     "colaboradores": [
      "empresa_id",
-     "id"
+     "id",
+     "user_id"
     ],
     "user_empresas": [
      "empresa_id",
@@ -412122,6 +412642,7 @@
    ],
    "rule_comments": [
     "cliente é obrigatório apenas como vínculo de integridade e deve casar.",
+    "Mesma regra da tabela batidas_ponto: a própria pessoa, o RH ou o gestor.",
     "porque não é erro: o app deve tirar o item da fila.",
     "QA 204: validação do item inteiro. Campo presente com valor errado"
    ],
@@ -412182,6 +412703,23 @@
     "horário. Os números são decisão de negócio do dono — trocar só as constantes,"
    ],
    "doc": "Janela de retroatividade da batida offline (etapa 313). Módulo puro de propósito: `index.ts` sobe o `serve()` do Deno ao ser importado, o que o `deno test` da CI recusa (NotCapable: net access) e faria o teste precisar de listener aberto. Aqui a lógica de faixas pode ser testada sem tocar na rede. O …"
+  },
+  "supabase/functions/processar-ponto-offline/papel.test.ts": {
+   "path": "supabase/functions/processar-ponto-offline/papel.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "params": [
+    {
+     "name": "OUTRA",
+     "value": "\"44444444-4444-4444-8444-444444444444\""
+    }
+   ],
+   "tests": [
+    "ponto offline: a pessoa registra o próprio ponto",
+    "ponto offline: colega não registra e a batida continua na fila do aparelho",
+    "ponto offline: RH, gestor e administrador registram pela pessoa",
+    "ponto offline: recusa é só do item; o resto do lote entra"
+   ]
   },
   "supabase/functions/processar-ponto-offline/schemaBatida.test.ts": {
    "path": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
@@ -412634,7 +413172,22 @@
   },
   "supabase/functions/tabelas-dominio/index.ts": {
    "path": "supabase/functions/tabelas-dominio/index.ts",
-   "lines": 186,
+   "lines": 211,
+   "exports": [
+    "function handler"
+   ],
+   "tables": [
+    {
+     "table": "user_empresas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_empresas": [
+     "empresa_id",
+     "user_id"
+    ]
+   },
    "dyn_from": 1,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -412687,6 +413240,15 @@
     "teste derruba o runner (Deno.getEnv sem permissão). Separando, o contrato de"
    ],
    "doc": "Mapas de acesso às tabelas de domínio (tipo → tabela, colunas, ordenação). Ficam fora do `index.ts` porque ele chama `serve()` no topo: importá-lo num teste derruba o runner (Deno.getEnv sem permissão). Separando, o contrato de nomes de coluna vira testável."
+  },
+  "supabase/functions/tabelas-dominio/papel.test.ts": {
+   "path": "supabase/functions/tabelas-dominio/papel.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "tabelas-dominio: feriados e rubricas saem só as gerais e as da empresa de quem pede",
+    "tabelas-dominio: tabelas oficiais continuam sem sessão"
+   ]
   },
   "supabase/functions/training-image-dispatch/index.ts": {
    "path": "supabase/functions/training-image-dispatch/index.ts",
@@ -413361,7 +413923,10 @@
   },
   "supabase/functions/zapp-sync-identidades/index.ts": {
    "path": "supabase/functions/zapp-sync-identidades/index.ts",
-   "lines": 187,
+   "lines": 195,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "colaboradores",
@@ -413404,6 +413969,14 @@
    ],
    "doc": "Edge `zapp-sync-identidades`: DP -> Zapp Web V2 (`external-send-message`). Por que existe: o Zapp resolve colaborador por e-mail/`collaborator_id` e grupo por `group_key` cadastrada em `external_groups`. Sem esse cadastro o envio responde `nenhum destinatario resolvido` e o RH nao tem como saber dis …",
    "uses_service_role": true
+  },
+  "supabase/functions/zapp-sync-identidades/papel.test.ts": {
+   "path": "supabase/functions/zapp-sync-identidades/papel.test.ts",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "zapp-sync sem empresa: só envia quem é RH em todas as suas empresas"
+   ]
   },
   "supabase/functions/zapp-sync-identidades/payload.test.ts": {
    "path": "supabase/functions/zapp-sync-identidades/payload.test.ts",
@@ -420882,6 +421455,18 @@
    "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql",
    "lines": 20
   },
+  "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql": {
+   "path": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+   "lines": 365,
+   "temporal": [
+    "IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN",
+    "WHERE executado_em < now() - interval '90 days';"
+   ]
+  },
+  "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql": {
+   "path": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql",
+   "lines": 36
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -421337,10 +421922,81 @@
   }
  },
  "git": {
-  "sha": "22b0645fe9852396db8dee4178c7b0aa94e8f761",
+  "sha": "1830b460715a4ca8a1c143a5e4c73b2ce60cbacb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1830b46",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     ".gitleaksignore",
+     "docs/agentes/decisoes-e-gaps.md",
+     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
+     "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md",
+     "docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md",
+     "docs/auditoria/anexos-tecnica-2026-12-25/D-cicd-documentacao-operacao-testes-processos.md",
+     "docs/auditoria/anexos-tecnica-2026-12-25/E-banco-infra-logging-observabilidade.md",
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/qa/05-PROGRESSO.md",
+     "inventario/estado/rotas.json",
+     "scripts/healthcheck.sh",
+     "scripts/tests/healthcheck-papel.test.mjs",
+     "src/components/__tests__/BatidasRecusadas.test.tsx",
+     "src/components/__tests__/PontoClockRegister.test.tsx",
+     "src/components/lgpd/RetencaoLogsPanel.tsx",
+     "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+     "src/components/lgpd/retencaoRegra.ts",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/components/ponto/BatidasRecusadas.tsx",
+     "src/components/ponto/PontoClockRegister.tsx",
+     "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+     "src/hooks/useManutencaoRotinas.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/PontoKioskPage.tsx",
+     "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+     "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+     "src/pages/__tests__/PontoKioskPage.test.tsx",
+     "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+     "src/schemas/manutencaoObservabilidade.ts",
+     "src/schemas/tableColumns.ts",
+     "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+     "src/services/__tests__/telemetriaService.test.ts",
+     "src/services/edgeFunctionsService.ts",
+     "src/services/pontoOfflineService.ts",
+     "src/services/telemetriaService.ts",
+     "supabase/functions/_shared/contratos/registro.ts",
+     "supabase/functions/_shared/supabaseFalso.ts",
+     "supabase/functions/assinaturaDigital/index.ts",
+     "supabase/functions/assinaturaDigital/papel.test.ts",
+     "supabase/functions/cache/index.ts",
+     "supabase/functions/cache/papel.test.ts",
+     "supabase/functions/importacao/index.ts",
+     "supabase/functions/importacao/papel.test.ts",
+     "supabase/functions/integracao/index.ts",
+     "supabase/functions/integracao/papel.test.ts",
+     "supabase/functions/manutencao-observabilidade/index.ts",
+     "supabase/functions/manutencao-observabilidade/papel.test.ts",
+     "supabase/functions/metabase-embed/index.ts",
+     "supabase/functions/metabase-embed/papel.test.ts",
+     "supabase/functions/metricas/index.ts",
+     "supabase/functions/metricas/papel.test.ts",
+     "supabase/functions/notificacao/index.ts",
+     "supabase/functions/notificacao/papel.test.ts",
+     "supabase/functions/processar-ponto-offline/index.ts",
+     "supabase/functions/processar-ponto-offline/papel.test.ts",
+     "supabase/functions/tabelas-dominio/index.ts",
+     "supabase/functions/tabelas-dominio/papel.test.ts",
+     "supabase/functions/zapp-sync-identidades/index.ts",
+     "supabase/functions/zapp-sync-identidades/papel.test.ts",
+     "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
+     "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql"
+    ]
+   },
    {
     "sha": "22b0645",
     "date": "2026-12-27",
@@ -422803,24 +423459,24 @@
      "docs/auditoria-design/PLANO-150.md",
      "src/index.css"
     ]
-   },
-   {
-    "sha": "a39081d",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(auth): trava de login por IP volta a contar (#1896)",
-    "files": [
-     "supabase/functions/_shared/clientIp.test.ts",
-     "supabase/functions/_shared/clientIp.ts",
-     "supabase/functions/assinaturaDigital/index.ts",
-     "supabase/functions/external-db-bridge/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
     6
+   ],
+   [
+    "src/components/ponto/PontoClockRegister.tsx",
+    5
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    4
+   ],
+   [
+    "src/components/metabase/MetabaseEmbed.tsx",
+    4
    ],
    [
     "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -422851,8 +423507,32 @@
     4
    ],
    [
-    "src/components/ponto/PontoClockRegister.tsx",
-    4
+    "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
+    3
+   ],
+   [
+    "inventario/estado/rotas.json",
+    3
+   ],
+   [
+    "scripts/healthcheck.sh",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "src/services/edgeFunctionsService.ts",
+    3
+   ],
+   [
+    "supabase/functions/tabelas-dominio/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/zapp-sync-identidades/index.ts",
+    3
    ],
    [
     "src/components/dashboard/SystemStatusCard.tsx",
@@ -422860,42 +423540,6 @@
    ],
    [
     "src/components/settings/SystemHealthTab.tsx",
-    3
-   ],
-   [
-    "src/App.tsx",
-    3
-   ],
-   [
-    "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
-    3
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    3
-   ],
-   [
-    "src/components/colaborador-detalhes/BeneficiosTab.tsx",
-    3
-   ],
-   [
-    "src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
-    3
-   ],
-   [
-    "src/components/desligamentos/DesligamentoKPIs.tsx",
-    3
-   ],
-   [
-    "src/components/epis/EpiEntregasTable.tsx",
-    3
-   ],
-   [
-    "src/components/ferias/FeriasDashboard.tsx",
-    3
-   ],
-   [
-    "src/components/ferias/FeriasInsights.tsx",
     3
    ]
   ]

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 770,
+ "total": 771,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5350,7 +5350,7 @@
     "RetencaoLogsPanel"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 275,
    "dominio": "components/lgpd",
    "hooks_locais": [
     "useAuth"
@@ -5579,7 +5579,7 @@
     "MetabaseEmbed"
    ],
    "export_default": null,
-   "linhas": 485,
+   "linhas": 487,
    "dominio": "components/metabase",
    "hooks_locais": [],
    "tabelas": [],
@@ -6141,6 +6141,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ponto/BatidasRecusadas.tsx",
+   "exports": [
+    "BatidasRecusadas"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "dominio": "components/ponto",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
    "exports": [
     "CentralAjustesBuscaFiltros"
@@ -6557,7 +6571,7 @@
     "PontoClockRegister"
    ],
    "export_default": null,
-   "linhas": 508,
+   "linhas": 510,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useAuth",
@@ -9162,7 +9176,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -10614,7 +10628,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 278,
+   "linhas": 256,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -12087,7 +12101,7 @@
     "PontoKioskPage"
    ],
    "export_default": "PontoKioskPage",
-   "linhas": 520,
+   "linhas": 526,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

@@ -2746,7 +2746,7 @@
    "hooks_exportados": [
     "useManutencaoRotinas"
    ],
-   "linhas": 120,
+   "linhas": 119,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

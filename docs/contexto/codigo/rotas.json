@@ -1520,7 +1520,6 @@
    "tabelas": [],
    "rpcs": [
     "dp_telemetria_listar",
-    "dp_telemetria_purgar",
     "log_frontend_error"
    ],
    "edges": [
@@ -27826,7 +27825,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 356
+   "arquivos_puxados": 357
   },
   {
    "protegida": true,
@@ -27892,10 +27891,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "status",
     "user"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,

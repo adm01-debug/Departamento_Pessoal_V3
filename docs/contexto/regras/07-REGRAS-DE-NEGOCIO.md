@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `22b0645fe9` · branch `main` · 2026-12-27 04:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1830b46071` · branch `main` · 2026-12-27 04:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `provisoes_mensais` | Usuários podem ver provisões da sua empresa | SELECT | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
 | `provisoes_mensais` | Usuários podem inserir provisões na sua empresa | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |
 | `provisoes_mensais` | Usuários podem atualizar provisões da sua empresa | UPDATE | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
-| … +961 linhas — lista completa em `context.json` | | | | | | |
+| … +962 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4788 linhas — lista completa em `context.json` | | |
+| … +4794 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1129,8 +1129,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dp_mcp_config_recusa_segredo_claro` | dp_mcp_config.% recusada: o valor embute uma sequencia alfanumerica de 32+ | `supabase/migrations/20261209230000_dp_mcp_config_segredo_no_vault.sql` |
 | `dp_telemetria_listar` | telemetria: somente admin | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
 | `dp_telemetria_listar` | telemetria: intervalo invalido | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
-| `dp_telemetria_purgar` | telemetria: somente admin | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
-| `dp_telemetria_purgar` | telemetria: o corte da purga precisa ser anterior a 24h | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
 | `ferias_exigir_vinculo_ativo` | Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas | `supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql` |
 | `rpc_colaboradores_rh` | SEM_SESSAO | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
 | `rpc_colaboradores_rh` | SEM_ACESSO_AO_RH | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
@@ -1168,10 +1166,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `qa198_folha_itens` | qa198: lote de itens invalido | `supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql` |
 | `qa198_folha_consolidar` | qa198: argumentos invalidos na consolidacao | `supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql` |
 | `qa198_folha_consolidar` | qa198: folha % nao encontrada na consolidacao | `supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql` |
-| `qa154_encerrar_empresa` | QA-154: apenas administradores podem encerrar empresas | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
-| `qa154_encerrar_empresa` | QA-154: empresa % nao encontrada | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
-| `qa154_encerrar_empresa` | QA-154: empresa % ja encerrada em % | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
-| `qa154_encerrar_empresa` | QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel | `supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql` |
 | `comissao_regras_protege` | regras de comissao nao se apagam: encerre ou arquive | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `comissao_regras_protege` | regra de comissao e imutavel: crie uma nova | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `comissao_regras_protege` | regra arquivada nao muda | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
@@ -1191,6 +1185,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `comissao_percentual_efetivo` | sem permissao para ler esta comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `comissao_por_colaborador` | sem permissao para ler a comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `comissao_regras_listar` | sem permissao para ler a comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `run_lgpd_purge` | Expurgo desligado: os registros do sistema são guardados para sempre. | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `purge_old_records` | Expurgo desligado: os registros do sistema são guardados para sempre. | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `dp_telemetria_purgar` | Expurgo desligado: os registros do sistema são guardados para sempre. | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `dp_telemetria_purgar` | telemetria: somente admin | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `dp_telemetria_purgar` | telemetria: o corte da purga precisa ser anterior a 24h | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `qa154_encerrar_empresa` | QA-154: apenas administradores podem encerrar empresas | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `qa154_encerrar_empresa` | QA-154: empresa % nao encontrada | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `qa154_encerrar_empresa` | QA-154: empresa % ja encerrada em % | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `qa154_encerrar_empresa` | QA-154: % e a unica empresa ativa — encerrar deixaria o sistema sem empresa utilizavel | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -1226,10 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_conferir_fechamento` | motivo "%" não está na lista do quadro | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_fechamento` | tarefa % só conclui com o resultado escrito | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_coluna` | coluna % nao pertence ao quadro % ou tem status diferente de % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_coluna` | coluna % (%) cheia: % de % cartoes | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_coluna` | responsavel % ja tem % de % cartoes em andamento no quadro % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_varrer_atrasos` | varrer_atrasos_sem_data | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| … +337 linhas — lista completa em `context.json` | | |
+| … +340 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2005,7 +2005,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SENSIBILIDADES_PII | 'publico', 'interno', 'confidencial', 'sensivel', 'critico' | `src/schemas/governancaDados.ts` |
 | BASES_LEGAIS_LGPD | 'consentimento', 'cumprimento_obrigacao_legal', 'execucao_contrato', 'exercicio_direitos', 'protecao_vida', 'tutela_saude', 'legitimo_interesse', 'protecao_credito', | `src/schemas/governancaDados.ts` |
 | TITULARES_DADOS | 'colaborador', 'candidato', 'dependente', 'terceiro' | `src/schemas/governancaDados.ts` |
-| IdRotinaManutencao | purgar_ferias_reconciliacao_logs_antigos \| cleanup_ciencia_rate_limits | `src/schemas/manutencaoObservabilidade.ts` |
 | PAPEIS_DP | 'colaborador', 'gestor', 'rh', 'auditoria', 'admin', 'dpo', | `src/schemas/papeisAcesso.ts` |
 | TABELAS_TRILHA_ADMISSAO | 'admissoes', 'onboarding_colaborador', 'onboarding_tarefas' | `src/services/auditoriaAdmissoesService.ts` |
 | ThreadStatus | aberto \| respondido \| resolvido \| arquivado | `src/services/canalContabilidadeService.ts` |
@@ -2040,6 +2039,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DocFileKind | pdf \| image \| word \| excel \| archive \| unknown | `src/utils/documentFileType.ts` |
 | SignedFileType | application/pdf \| image/jpeg \| image/png \| image/webp \| image/heic \| application/x-pkcs12 | `src/utils/fileSignature.ts` |
 | PeriodoGeo | hoje \| 7d \| 30d \| personalizado | `src/utils/pontoGeofencing.ts` |
+| OrigemCalculoRescisao | local \| servidor | `src/utils/rescisaoPDF.ts` |
 | … +36 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
@@ -2424,7 +2424,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/assinaturaDigital/index.ts`, z.discriminatedUnion):
   ```ts
-  'action', [ z.object({ action: z.literal('verificar'), tokenId: z.string().uuid() }), z.object({ action: z.literal('assinar'), tokenId: z.string().uuid(), assinaturaBase64: z.string().min(50).max(5_000_000), ipAddress: z.string().max(64).optional(), }), z.object({ action: z.literal('listar') }), ]
+  'action', [ z.object({ action: z.literal('verificar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512) }), z.object({ action: z.literal('assinar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512), assinaturaBase64: z.string().min(50).max(5_000_000), ipAddress: z.string().max(64).optional(), }), z.object({ action: z.literal('listar') }), ]
   ```
 - **HistoricoItem** (`supabase/functions/assistente-ia/schema.ts`, z.object):
   ```ts
@@ -5539,7 +5539,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ENTRADA_SIMULADOR_PASSO` | `0.06` | `src/components/premiacoes/simuladorEntrada.ts` |
 | `VAGAS_VISIVEIS` | `4` | `src/components/recrutamento/AnalyticsVagas.tsx` |
 | `BLOCOS_CASCATA` | `5` | `src/components/recrutamento/CandidatoDetalhesDialog.tsx` |
-| … +498 linhas — lista completa em `context.json` | | |
+| … +501 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5803,6 +5803,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `where created_at >= now() - interval '3 years')` | `supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261224200000_promo_eventos_kit_0201.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261224200000_promo_eventos_kit_0201.sql` |
+| `IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN` | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
+| `WHERE executado_em < now() - interval '90 days';` | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -6234,9 +6236,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Responda pelo menos uma pergunta. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
 | ; import { Badge } from  | `src/components/ponto/AssinarEspelhoDialog.tsx` |
 | Divergência detectada: hash não bate | `src/components/ponto/AssinarEspelhoDialog.tsx` |
+| ; import { pontoOfflineService, type OfflineRegistro } from  | `src/components/ponto/BatidasRecusadas.tsx` |
 | O navegador bloqueou a cópia. Selecione o texto manualmente. | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
 | PIN deve ter de 4 a 6 dígitos | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
-| PINs não conferem | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
 | … +942 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -6325,7 +6327,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13322 testes em 1175 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13350 testes em 1188 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6394,11 +6396,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/centralAjustes.test.ts` | 31 | statusAjuste · traduz os nomes gravados no banco para os três estados da tela · trata valores sem decisão como pendente · riscoDoAjuste … |
 | `src/lib/cursor.test.ts` | 31 | encodeCursor · encode/decodes string values correctly · encode/decodes numeric values correctly · encode/decodes null values correctly … |
 | `src/lib/sentryPrivacidade.test.ts` | 31 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
-| `src/schemas/__tests__/manutencaoObservabilidade.test.ts` | 31 | catálogo de rotinas de manutenção · cobre exatamente as duas rotinas sem porta de entrada · marca como expurgo só a rotina que apaga linha · toda rotina traz o texto de confirmação dizendo o que vai acontecer … |
 | `src/services/__tests__/auditoriaService.test.ts` | 31 | auditoriaService.listarTrilha · usa a RPC unificada com tenant e filtros explícitos · aceita escopo global apenas como pedido explícito para a RPC autoritativa · rejeita limites fora do contrato antes de consultar o banco … |
 | `src/services/__tests__/edgeFunctionsService.test.ts` | 31 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
 | `src/components/__tests__/forms.test.tsx` | 30 | FormField · renders label when provided · renders input · renders error message … |
 | `src/components/treinamentos/__tests__/treinamentosDerivacoes.test.ts` | 30 | texto, datas e horas · normaliza acentos e caixa · formata YYYY-MM-DD sem recuo de fuso · devolve — para data ausente ou inválida … |
+| `src/schemas/__tests__/manutencaoObservabilidade.test.ts` | 30 | catálogo de rotinas de manutenção · não oferece rotina que apaga histórico · toda rotina traz o texto de confirmação dizendo o que vai acontecer · não reconhece rotina fora do catálogo … |
 | `src/services/__tests__/comunicacaoService.test.ts` | 30 | comunicacaoService.listarComunicados · returns all comunicados without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/utils/__tests__/folhaCalc.test.ts` | 30 | Motor de Cálculo de Folha (folhaCalc) · deve processar uma folha simples corretamente · deve incluir horas extras e DSR no cálculo · deve calcular 13º salário quando solicitado … |
 | `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
@@ -6629,7 +6631,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
-| … +875 linhas — lista completa em `context.json` | | |
+| … +888 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7004,4 +7006,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1560 linhas — lista completa em `context.json` | |
+| … +1564 linhas — lista completa em `context.json` | |

@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1225,
+ "total": 1238,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1175
+  "unit": 1188
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 992
+   "arquivos": 994
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 165
+   "arquivos": 176
   },
   {
    "padrao": "e2e/",
@@ -638,9 +638,9 @@
   {
    "arquivo": "scripts/tests/healthcheck-papel.test.mjs",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 98,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",
@@ -1375,6 +1375,15 @@
     "src/components/ui/progressMotion.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/__tests__/BatidasRecusadas.test.tsx",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/components/ponto/BatidasRecusadas.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/__tests__/BeneficioHistorico.test.tsx",
@@ -3926,7 +3935,7 @@
   {
    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
    "tipo": "unit",
-   "linhas": 308,
+   "linhas": 309,
    "testa": [
     "src/components/ponto/PontoClockRegister.tsx",
     "src/integrations/supabase/types.ts",
@@ -6849,12 +6858,12 @@
   {
    "arquivo": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
    "tipo": "unit",
-   "linhas": 171,
+   "linhas": 141,
    "testa": [
     "src/hooks/useManutencaoRotinas.ts",
     "src/schemas/manutencaoObservabilidade.ts"
    ],
-   "casos": 7
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useMcpConfig.test.ts",
@@ -7744,7 +7753,7 @@
   {
    "arquivo": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
    "tipo": "unit",
-   "linhas": 394,
+   "linhas": 404,
    "testa": [
     "src/pages/AdminManutencaoObservabilidadePage.tsx",
     "src/schemas/manutencaoObservabilidade.ts"
@@ -7770,11 +7779,11 @@
   {
    "arquivo": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 87,
    "testa": [
     "src/pages/AdminTelemetriaPage.tsx"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
@@ -8198,7 +8207,7 @@
   {
    "arquivo": "src/pages/__tests__/PontoKioskPage.test.tsx",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 99,
    "testa": [
     "src/pages/PontoKioskPage.tsx"
    ],
@@ -8405,11 +8414,11 @@
   {
    "arquivo": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
    "tipo": "unit",
-   "linhas": 210,
+   "linhas": 204,
    "testa": [
     "src/schemas/manutencaoObservabilidade.ts"
    ],
-   "casos": 24
+   "casos": 23
   },
   {
    "arquivo": "src/schemas/__tests__/periodoExperiencia.test.ts",
@@ -9322,6 +9331,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/services/__tests__/pontoOfflineService.recusa.test.ts",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/pontoOfflineService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/services/__tests__/pontoOfflineService.test.ts",
    "tipo": "unit",
    "linhas": 355,
@@ -9470,11 +9489,11 @@
   {
    "arquivo": "src/services/__tests__/telemetriaService.test.ts",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 70,
    "testa": [
     "src/services/telemetriaService.ts"
    ],
-   "casos": 9
+   "casos": 6
   },
   {
    "arquivo": "src/services/__tests__/timelineService.test.ts",
@@ -10674,6 +10693,17 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/assinaturaDigital/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "supabase/functions/_shared/integrityHash.ts",
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/assinaturaDigital/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/assistente-ia/schema.test.ts",
    "tipo": "unit",
    "linhas": 45,
@@ -10728,6 +10758,16 @@
     "supabase/functions/backup-automatico/backupSnapshot.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/cache/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/cache/index.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/calcular-13-salario/avos.test.ts",
@@ -11048,6 +11088,16 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/importacao/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/importacao/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/importacao/parserTeto.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -11075,6 +11125,16 @@
    "casos": 18
   },
   {
+   "arquivo": "supabase/functions/integracao/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/integracao/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/limpeza/index.test.ts",
    "tipo": "unit",
    "linhas": 22,
@@ -11093,6 +11153,16 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/manutencao-observabilidade/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 17,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/manutencao-observabilidade/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/metabase-embed/dashboardAccess.test.ts",
    "tipo": "unit",
    "linhas": 13,
@@ -11102,6 +11172,26 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/metabase-embed/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/metabase-embed/index.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/metricas/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/metricas/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/metrics/metricsMath.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -11109,6 +11199,16 @@
     "supabase/functions/metrics/metricsMath.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/notificacao/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/notificacao/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/notificacao/plainText.test.ts",
@@ -11208,6 +11308,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/processar-ponto-offline/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/processar-ponto-offline/index.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
    "tipo": "unit",
    "linhas": 54,
@@ -11303,6 +11413,16 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/tabelas-dominio/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/tabelas-dominio/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/upload-certificado/certParser.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -11344,6 +11464,16 @@
    "linhas": 90,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/zapp-sync-identidades/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/zapp-sync-identidades/index.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "supabase/functions/zapp-sync-identidades/payload.test.ts",
@@ -11784,6 +11914,7 @@
   "src/components/ponto/ArquivosFiscaisPanel.tsx": 1,
   "src/components/ponto/AssinarEspelhoDialog.tsx": 1,
   "src/components/ponto/AuditoriaPonto.tsx": 1,
+  "src/components/ponto/BatidasRecusadas.tsx": 1,
   "src/components/ponto/CentralAjustesFiltros.tsx": 1,
   "src/components/ponto/CentralAjustesPainel.tsx": 1,
   "src/components/ponto/CentralAjustesTabela.tsx": 1,
@@ -12111,7 +12242,7 @@
   "src/hooks/useWebhooksAvancados.ts": 2,
   "src/hooks/validators.ts": 1,
   "src/integrations/lovable/index.ts": 1,
-  "src/integrations/supabase/client.ts": 35,
+  "src/integrations/supabase/client.ts": 36,
   "src/integrations/supabase/database.types.ts": 13,
   "src/integrations/supabase/previewAuthStorage.ts": 1,
   "src/integrations/supabase/types.ts": 13,
@@ -12302,7 +12433,7 @@
   "src/services/pontoAbertoService.ts": 1,
   "src/services/pontoAuditService.ts": 1,
   "src/services/pontoMonitorService.ts": 1,
-  "src/services/pontoOfflineService.ts": 10,
+  "src/services/pontoOfflineService.ts": 11,
   "src/services/pontoService.ts": 1,
   "src/services/pontosService.ts": 1,
   "src/services/premiacoesService.ts": 5,
@@ -12404,7 +12535,7 @@
   "supabase/functions/_shared/escape.ts": 1,
   "supabase/functions/_shared/idempotency.ts": 1,
   "supabase/functions/_shared/inss.ts": 2,
-  "supabase/functions/_shared/integrityHash.ts": 2,
+  "supabase/functions/_shared/integrityHash.ts": 3,
   "supabase/functions/_shared/irrf.ts": 2,
   "supabase/functions/_shared/janelaPontoOffline.ts": 1,
   "supabase/functions/_shared/money.ts": 1,
@@ -12427,6 +12558,7 @@
   "supabase/functions/_shared/resendDelivery.ts": 1,
   "supabase/functions/_shared/sanitize.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
+  "supabase/functions/_shared/supabaseFalso.ts": 11,
   "supabase/functions/_shared/timestamp.ts": 1,
   "supabase/functions/_shared/trainingImages/allowlist.ts": 1,
   "supabase/functions/_shared/trainingImages/briefing.ts": 1,
@@ -12439,6 +12571,7 @@
   "supabase/functions/_shared/webPush.ts": 1,
   "supabase/functions/adiantamento-salarial/limite.ts": 1,
   "supabase/functions/alertas-dp/deliveryStatus.ts": 1,
+  "supabase/functions/assinaturaDigital/index.ts": 1,
   "supabase/functions/assistente-ia/schema.ts": 1,
   "supabase/functions/auth-gov-br/govbrIdentity.ts": 1,
   "supabase/functions/auth-gov-br/idToken.ts": 1,
@@ -12446,6 +12579,7 @@
   "supabase/functions/backup-automatico/backupAudit.ts": 1,
   "supabase/functions/backup-automatico/backupParts.ts": 1,
   "supabase/functions/backup-automatico/backupSnapshot.ts": 1,
+  "supabase/functions/cache/index.ts": 1,
   "supabase/functions/calcular-13-salario/avos.ts": 1,
   "supabase/functions/calcular-folha/index.ts": 1,
   "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
@@ -12476,13 +12610,18 @@
   "supabase/functions/gerar-holerite/diasTrabalhados.ts": 1,
   "supabase/functions/gerar-holerite/inss.ts": 1,
   "supabase/functions/gerar-holerite/montar.ts": 1,
-  "supabase/functions/importacao/index.ts": 1,
+  "supabase/functions/importacao/index.ts": 2,
   "supabase/functions/importacao/resultado.ts": 1,
   "supabase/functions/ingest-ponto-rep/logica.ts": 1,
+  "supabase/functions/integracao/index.ts": 1,
   "supabase/functions/limpeza/index.ts": 1,
   "supabase/functions/limpeza/triagem.ts": 1,
+  "supabase/functions/manutencao-observabilidade/index.ts": 1,
   "supabase/functions/metabase-embed/dashboardAccess.ts": 1,
+  "supabase/functions/metabase-embed/index.ts": 1,
+  "supabase/functions/metricas/index.ts": 1,
   "supabase/functions/metrics/metricsMath.ts": 1,
+  "supabase/functions/notificacao/index.ts": 1,
   "supabase/functions/notificacao/plainText.ts": 1,
   "supabase/functions/pagar-desligamento/rpcErrors.ts": 1,
   "supabase/functions/parse-afdt/offsetHorario.ts": 1,
@@ -12491,6 +12630,7 @@
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
   "supabase/functions/processar-agendamentos/tentativasEntrega.ts": 1,
   "supabase/functions/processar-ponto-offline/conflitoBatida.ts": 1,
+  "supabase/functions/processar-ponto-offline/index.ts": 1,
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": 1,
   "supabase/functions/processar-ponto-offline/schemaBatida.ts": 1,
   "supabase/functions/processar-ponto/banco-horas.ts": 1,
@@ -12499,12 +12639,14 @@
   "supabase/functions/processar-ponto/tetoBancoHoras.ts": 1,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
   "supabase/functions/relatorio/index.ts": 1,
+  "supabase/functions/tabelas-dominio/index.ts": 1,
   "supabase/functions/tabelas-dominio/mapas.ts": 1,
   "supabase/functions/upload-certificado/certParser.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,
   "supabase/functions/upload-certificado/duplicata.ts": 1,
   "supabase/functions/validar-biometria/decisaoBiometria.ts": 1,
   "supabase/functions/webhook/versionamento.ts": 1,
+  "supabase/functions/zapp-sync-identidades/index.ts": 1,
   "supabase/functions/zapp-sync-identidades/payload.ts": 1
  },
  "sem_teste": {
@@ -12598,9 +12740,7 @@
    "admin-usuarios",
    "admissao-publica",
    "alertas-preditivos",
-   "assinaturaDigital",
    "backup",
-   "cache",
    "cnab-remessa",
    "consultarCEP",
    "consultarCNPJ",
@@ -12617,9 +12757,6 @@
    "gerar-medida-disciplinar-pdf",
    "gerar-pgr",
    "healthcheck",
-   "integracao",
-   "manutencao-observabilidade",
-   "metricas",
    "pix-lote",
    "process-document-ocr",
    "sincronizar-bitrix",
