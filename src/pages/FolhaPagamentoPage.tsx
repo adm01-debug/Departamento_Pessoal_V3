@@ -52,7 +52,9 @@ import {
   FolhaAuditTimeline,
   FolhaDashboard,
   FolhaESocialSync,
+  RecalculoProvisorioCard,
 } from '@/components/folha';
+import { divisorDaHora } from '@/calculators/tabelas';
 import {
   buildFolhaResumo,
   podeEncerrarFolha,
@@ -104,7 +106,8 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
             total_descontos,
             inss_mes,
             irrf_mes,
-            fgts_mes
+            fgts_mes,
+            detalhes
           )
         `
         )
@@ -295,7 +298,11 @@ export default function FolhaPagamentoPage() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
+                disabled={
+                  encerrarFolha.isPending ||
+                  !podeEncerrarFolha(resumo?.status?.fechamento) ||
+                  (resumo?.tabelasProvisorias.length ?? 0) > 0
+                }
                 className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
               >
                 {encerrarFolha.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
@@ -332,6 +339,8 @@ export default function FolhaPagamentoPage() {
           <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
+            <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
+
             {!isLoading && resumo && (
               <FolhaValidationAlerts
                 resumo={resumo}
@@ -349,6 +358,7 @@ export default function FolhaPagamentoPage() {
                 totalDescontos={resumo.totalDescontos}
                 faixaInss="Progressiva"
                 faixaIrrf="Progressiva"
+                divisor={divisorDaHora(competenciaDB)}
               />
             )}
           </div>

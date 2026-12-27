@@ -955,6 +955,9 @@ export async function handler(req: Request): Promise<Response> {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
+    // A conferência das tabelas roda antes da reserva de idempotência: nada a liberar.
+    const semTabela = respostaTabelaAusente(error, req);
+    if (semTabela) return semTabela;
     try { captureException(error, { fn: 'calcular-folha' }); } catch { /* noop */ }
     if (admin && idempotencyId) {
       try { await failIdempotency(admin, idempotencyId); } catch { /* noop */ }

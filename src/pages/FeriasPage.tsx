@@ -53,6 +53,7 @@ import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView, type CalculoFeriasResult } from '@/utils/calculoFerias';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { UiRecord } from '@/types/uiRecord';
 const statusOptions = [
   { value: 'pendente', label: 'Pendente' },

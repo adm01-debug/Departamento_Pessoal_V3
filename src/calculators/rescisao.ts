@@ -92,7 +92,12 @@ export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo
   return { valorParcela: parcelaSeguroDesemprego(media, data), parcelas: ref >= 24 ? 5 : ref >= 12 ? 4 : 3 };
 }
 
-export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058, competencia: Referencia) {
+export function calcularEncargos(
+  salarioBase: number,
+  percentualRAT = 0.03,
+  percentualTerceiros = 0.058,
+  competencia: Referencia
+) {
   const inssEmpregado = calcularINSS(salarioBase, competencia);
   const irrfEmpregado = calcularIRRF(salarioBase, 0, 0, false, competencia);
   const fgts = calcularFGTS(salarioBase);

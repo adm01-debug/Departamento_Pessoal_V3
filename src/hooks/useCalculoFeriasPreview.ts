@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { calculoFerias, type CalculoFeriasResult } from '@/utils/calculoFerias';
 
 interface Params {

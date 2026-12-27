@@ -1,7 +1,6 @@
 // Parcela do seguro-desemprego (Lei nº 7.998/1990, art. 5º; Resolução CODEFAT
 // nº 957/2022). Valor informativo da rescisão: quem paga é o governo. Tela e
 // Edge usam esta função.
-import { roundCents } from './money.ts';
 import {
   consultar,
   type Referencia,
@@ -17,11 +16,16 @@ import {
 export function parcelaSeguroDesemprego(salarioMedio: number, data: Referencia): number | null {
   try {
     const t = consultar(SEGURO_DESEMPREGO, 'seguro-desemprego', data).valor;
-    let valor: number;
-    if (salarioMedio <= t.faixa1Limite) valor = salarioMedio * t.faixa1Mult;
-    else if (salarioMedio <= t.faixa2Limite) valor = t.faixa2Base + (salarioMedio - t.faixa1Limite) * t.faixa2Mult;
-    else valor = t.teto;
-    return Math.max(salarioMinimo(data), roundCents(Math.min(valor, t.teto)));
+    // Contas em milésimos de centavo: em float, 2.166,655 virava 2.166,65.
+    const cents = (v: number) => Math.round(v * 100);
+    const media = cents(salarioMedio);
+    let milesimos: number;
+    if (media <= cents(t.faixa1Limite)) milesimos = media * (t.faixa1Mult * 1000);
+    else if (media <= cents(t.faixa2Limite)) {
+      milesimos = cents(t.faixa2Base) * 1000 + (media - cents(t.faixa1Limite)) * (t.faixa2Mult * 1000);
+    } else milesimos = cents(t.teto) * 1000;
+    const parcela = Math.min(Math.floor((milesimos + 500) / 1000), cents(t.teto)) / 100;
+    return Math.max(salarioMinimo(data), parcela);
   } catch (e) {
     if (e instanceof TabelaLegalAusenteError) return null;
     throw e;

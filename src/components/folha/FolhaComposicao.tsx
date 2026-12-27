@@ -21,6 +21,8 @@ interface FolhaComposicaoProps {
   horasFalta?: number;
   faixaInss: string;
   faixaIrrf: string;
+  /** Horas do mês usadas no valor da hora (`divisorDaHora` da competência). */
+  divisor: number;
 }
 
 export function FolhaComposicao({
@@ -35,8 +37,9 @@ export function FolhaComposicao({
   horasFalta = 0,
   faixaInss,
   faixaIrrf,
+  divisor,
 }: FolhaComposicaoProps) {
-  const valorFaltas = (totalProventos / 220) * (horasFalta || 0);
+  const valorFaltas = (totalProventos / divisor) * (horasFalta || 0);
 
   const items = [
     {

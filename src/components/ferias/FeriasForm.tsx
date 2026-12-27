@@ -24,6 +24,7 @@ import {
   validarInicioFerias,
   validarSaldoFerias,
 } from '@/utils/regrasSolicitacaoFerias';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Insertable } from '@/integrations/supabase/database.types';
 
 interface FeriasFormProps {

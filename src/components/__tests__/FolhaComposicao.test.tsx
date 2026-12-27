@@ -22,6 +22,7 @@ const PROPS = {
   horasFalta: 0,
   faixaInss: '12%',
   faixaIrrf: '7.5%',
+  divisor: 220,
 };
 
 describe('FolhaComposicao', () => {
