@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cafc94060ec599db202d50694690885df1807c4e",
+  "commit": "dbad9b3183c9a5ca098e0604d1874cea5ad56731",
   "branch": "main",
-  "data_commit": "2026-12-27T15:27:04Z",
+  "data_commit": "2026-12-27T16:50:32Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbad9b3",
+    "data": "2026-12-27",
+    "assunto": "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)"
+   },
    {
     "sha": "cafc940",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "f5fe582",
     "data": "2026-12-25",
     "assunto": "chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)"
-   },
-   {
-    "sha": "171b09e",
-    "data": "2026-12-25",
-    "assunto": "fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)"
    }
   ],
-  "arquivos_mudados_7d": 1041,
+  "arquivos_mudados_7d": 1044,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "package.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5587,
+  "arquivos_total": 5585,
   "arquivos_codigo": 3130,
-  "linhas_codigo": 598073,
+  "linhas_codigo": 598098,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 158,
   "edge_functions": 80,
   "tabelas": 458,
-  "migrations": 1642,
+  "migrations": 1640,
   "cron_jobs": 45,
   "testes": 1241,
   "workflows": 23,
@@ -1060,7 +1060,7 @@
   },
   "scripts/audit-migration-style.mjs": {
    "arquivos": 1,
-   "linhas": 707
+   "linhas": 724
   },
   "scripts/audit-migrations-ledger.mjs": {
    "arquivos": 1,
@@ -1280,7 +1280,7 @@
   },
   "scripts/tests": {
    "arquivos": 29,
-   "linhas": 3384
+   "linhas": 3392
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,

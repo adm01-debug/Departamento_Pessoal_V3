@@ -545,7 +545,7 @@
   {
    "arquivo": "scripts/tests/audit-migration-style.test.mjs",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 55,
    "testa": [],
    "casos": 0
   },

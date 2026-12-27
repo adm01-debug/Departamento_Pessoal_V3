@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2805)",
-   "SQL (1728)",
+   "SQL (1726)",
    "Markdown (470)",
    "JavaScript (317)",
    "Shell (73)",
@@ -458,6 +458,7 @@
     "scripts/ratchet-any.mjs",
     "scripts/smoke-hash-triggers.mjs",
     "scripts/tests/audit-edge-audit-log-contract.test.mjs",
+    "scripts/tests/audit-migration-style.test.mjs",
     "scripts/tests/lockfile-parity.test.sh",
     "scripts/tests/lockfile-single.test.sh",
     "scripts/tests/rebaseline-artifact.test.mjs",

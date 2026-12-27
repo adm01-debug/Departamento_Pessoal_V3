@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1642,
+ "migrations": 1640,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -6543,7 +6543,7 @@
    "colunas": {
     "acao": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -6556,10 +6556,10 @@
      "ref": null
     },
     "created_at": {
-     "tipo": "timestamptz",
+     "tipo": "timestamp with time zone",
      "nn": true,
      "pk": false,
-     "default": "now()",
+     "default": "NOW()",
      "ref": null
     },
     "dados_anteriores": {
@@ -6611,15 +6611,8 @@
      "default": null,
      "ref": null
     },
-    "payload": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "registro_id": {
-     "tipo": "text",
+     "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
@@ -6641,7 +6634,7 @@
     },
     "tabela": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -6802,8 +6795,7 @@
     "so_na_migration": [
      "usuario_id",
      "dados_antigos",
-     "timestamp",
-     "payload"
+     "timestamp"
     ],
     "so_no_types": []
    },

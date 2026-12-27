@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)",
    "fix(empresas): reativar devolve os acessos e o arquivo de vínculos não se apaga (#2080)",
    "chore(deps): bump the docker-base group with 2 updates (#1865)",
    "fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)",
-   "fix: contrato e medida disciplinar saem com a data certa (#2086)",
-   "fix: importação de AFDT aceita arquivos de até 3 MB (#2087)"
+   "fix: contrato e medida disciplinar saem com a data certa (#2086)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
