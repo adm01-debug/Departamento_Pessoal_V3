@@ -44,6 +44,7 @@ import {
   Send,
   Filter,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const tipoColors: Record<string, string> = {
@@ -504,9 +505,13 @@ export default function ComunicacaoInternaPage() {
               />
             ) : comunicadosFiltrados.length === 0 ? (
               <Card className="border rounded-xl">
-                <CardContent className="py-12 text-center text-muted-foreground">
-                  <Megaphone className="mx-auto h-12 w-12 mb-4 opacity-30" />
-                  <p className="font-body">Nenhum comunicado encontrado</p>
+                <CardContent>
+                  <EmptyState
+                    className="py-12"
+                    icon={Megaphone}
+                    title="Nenhum comunicado encontrado"
+                    description="Os comunicados publicados para os colaboradores aparecem aqui."
+                  />
                 </CardContent>
               </Card>
             ) : (

@@ -9,11 +9,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { CalendarClock, CheckCircle2, MapPin, Navigation, Plus, Stethoscope, Loader2, XCircle } from 'lucide-react';
+import { CalendarCheck, CalendarClock, CheckCircle2, Loader2, MapPin, Navigation, Plus, Stethoscope, XCircle } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
@@ -440,7 +442,11 @@ export default function AdminAgendamentoExamesPage() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <p className="text-center py-8 text-muted-foreground">Carregando...</p>
+              <div className="space-y-2 py-4">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+              </div>
             ) : isError ? (
               <EstadoErroConsulta
                 variante="compacto"
@@ -448,7 +454,12 @@ export default function AdminAgendamentoExamesPage() {
                 onTentarNovamente={() => void refetch()}
               />
             ) : (agendamentos?.length ?? 0) === 0 ? (
-              <p className="text-center py-8 text-muted-foreground">Nenhum agendamento ainda</p>
+              <EmptyState
+                className="py-12"
+                icon={CalendarCheck}
+                title="Nenhum agendamento ainda"
+                description="Os agendamentos de exame aparecem aqui depois de confirmados."
+              />
             ) : (
               <Table>
                 <TableHeader>

@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Download, ShieldCheck, Loader2, FileSearch } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
@@ -218,10 +219,11 @@ export default function FolhaCompliancePage() {
               onTentarNovamente={() => void refetch()}
             />
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
-              <FileSearch className="h-8 w-8 opacity-60" />
-              <p>Nenhum evento encontrado para os filtros atuais.</p>
-            </div>
+            <EmptyState
+              className="py-12"
+              icon={FileSearch}
+              title="Nenhum evento encontrado para os filtros atuais"
+            />
           ) : (
             <div className="space-y-2">
               {filtered.map((r) => {
