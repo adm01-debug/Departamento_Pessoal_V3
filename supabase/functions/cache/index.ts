@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
@@ -40,13 +41,25 @@ const BodySchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('invalidate_table'), table: z.string().min(1).max(64) }),
 ]);
 
-const ALLOWED_TABLES = new Set([
-  'colaboradores', 'departamentos', 'cargos', 'folhas_pagamento',
-  'holerites', 'ferias', 'afastamentos', 'beneficios',
-  // P4-067: tabelas de domínio para cache de dados estáticos
-  'rubricas_folha', 'parametros_fiscais', 'feriados',
-  'cbo', 'cnae', 'faixas_inss', 'faixas_irrf',
-]);
+// Colunas que cada consulta pode pedir. Só nome de coluna da própria tabela: tabela
+// ligada, documento, conta e salário não entram. Todas têm empresa_id.
+const COLUNAS: Record<string, readonly string[]> = {
+  colaboradores: [
+    'id', 'empresa_id', 'nome_completo', 'nome_social', 'matricula', 'status', 'cargo', 'cargo_id',
+    'departamento', 'data_admissao', 'data_desligamento', 'supervisor_id', 'time_id', 'unidade', 'updated_at',
+  ],
+  departamentos: ['id', 'empresa_id', 'nome', 'ativo', 'departamento_pai_id', 'responsavel_id', 'gestor_id', 'updated_at'],
+  cargos: ['id', 'empresa_id', 'nome', 'departamento_id', 'cbo', 'nivel_hierarquico', 'ativo', 'updated_at'],
+  folhas_pagamento: [
+    'id', 'empresa_id', 'competencia', 'tipo', 'status', 'data_calculo', 'data_fechamento', 'data_pagamento',
+    'total_colaboradores', 'updated_at',
+  ],
+  ferias: ['id', 'empresa_id', 'colaborador_id', 'data_inicio', 'data_fim', 'dias_gozo', 'dias_abono', 'status', 'updated_at'],
+  afastamentos: ['id', 'empresa_id', 'colaborador_id', 'tipo', 'data_inicio', 'data_fim_prevista', 'data_fim_real', 'status', 'updated_at'],
+  beneficios: ['id', 'empresa_id', 'nome', 'tipo', 'categoria', 'ativo', 'status', 'data_inicio', 'data_fim', 'updated_at'],
+  rubricas_folha: ['id', 'empresa_id', 'codigo', 'descricao', 'tipo', 'natureza_rubrica', 'ativo', 'updated_at'],
+  feriados: ['id', 'empresa_id', 'data', 'descricao', 'tipo', 'uf', 'cidade'],
+};
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -79,7 +92,7 @@ function evictLRUIfNeeded() {
   }
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
@@ -158,17 +171,21 @@ serve(async (req: Request): Promise<Response> => {
       }
 
       case 'query_cached': {
-        if (!ALLOWED_TABLES.has(body.table)) {
+        const permitidas = Object.hasOwn(COLUNAS, body.table) ? COLUNAS[body.table] : null;
+        if (!permitidas) {
           return createErrorResponse('Tabela não permitida em cache', 403, 'FORBIDDEN_TABLE');
         }
-        // Tenant scope obrigatório
-        const { data: belongs } = await admin.rpc('user_belongs_to_empresa', {
-          _user_id: userId,
-          _empresa_id: body.empresaId,
-        });
-        if (!belongs) {
-          const { data: isAdmin } = await admin.rpc('is_admin', { _user_id: userId });
-          if (!isAdmin) return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
+        // Somente RH/admin da empresa.
+        const authz = await requireRh(admin as unknown as AdminClient, userId, body.empresaId, req);
+        if (authz.denied) return authz.denied;
+
+        const pedidas = (body.query?.select ?? '*').trim() === '*'
+          ? permitidas
+          : body.query!.select!.split(',').map((coluna) => coluna.trim());
+        const ordem = body.query?.orderBy;
+        const fora = [...pedidas, ...(ordem ? [ordem] : [])].filter((coluna) => !permitidas.includes(coluna));
+        if (fora.length > 0) {
+          return createErrorResponse('Coluna não permitida em cache', 422, 'FORBIDDEN_COLUMN');
         }
 
         const cacheKey = ns(
@@ -180,15 +197,9 @@ serve(async (req: Request): Promise<Response> => {
           return json({ success: true, hit: true, data: entry.data, source: 'cache' });
         }
 
-        // select whitelist simples — apenas identificadores/wildcards/vírgulas
-        const rawSel = body.query?.select ?? '*';
-        const safeSel = /^[a-zA-Z0-9_,\s*()]+$/.test(rawSel) ? rawSel : '*';
-
-        let q = admin.from(body.table).select(safeSel).eq('empresa_id', body.empresaId);
+        let q = admin.from(body.table).select(pedidas.join(',')).eq('empresa_id', body.empresaId);
         q = q.limit(body.query?.limit ?? 100);
-        if (body.query?.orderBy && /^[a-zA-Z0-9_]+$/.test(body.query.orderBy)) {
-          q = q.order(body.query.orderBy, { ascending: body.query.ascending ?? true });
-        }
+        if (ordem) q = q.order(ordem, { ascending: body.query?.ascending ?? true });
 
         const { data, error } = await q;
         if (error) {
@@ -239,7 +250,9 @@ serve(async (req: Request): Promise<Response> => {
     await captureException(err, { function: 'cache' });
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);
 
 function json(body: unknown): Response {
   return new Response(JSON.stringify(body), {

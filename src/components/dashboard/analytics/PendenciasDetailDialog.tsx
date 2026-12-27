@@ -44,7 +44,8 @@ import {
   ShieldCheck,
   Briefcase,
 } from 'lucide-react';
-import { exportPortaria671PDF, exportPontoCSV, type Portaria671Solicitacao } from '@/services/exportService';
+import { toast } from 'sonner';
+import type { Portaria671Solicitacao } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Pendencia } from '@/hooks/usePendencias';
@@ -443,7 +444,9 @@ export function PendenciasDetailDialog({
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
                                 });
-                                exportPortaria671PDF(item.raw!);
+                                void import('@/services/exportService')
+                                  .then(({ exportPortaria671PDF }) => exportPortaria671PDF(item.raw!))
+                                  .catch(() => toast.error('Não foi possível gerar o PDF. Tente de novo.'));
                               }}
                             >
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
@@ -457,10 +460,14 @@ export function PendenciasDetailDialog({
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
                                 });
-                                exportPontoCSV(
-                                  [item.raw as unknown as Record<string, unknown>],
-                                  `conformidade-${item.id.slice(0, 8)}.csv`
-                                );
+                                void import('@/services/exportService')
+                                  .then(({ exportPontoCSV }) =>
+                                    exportPontoCSV(
+                                      [item.raw as unknown as Record<string, unknown>],
+                                      `conformidade-${item.id.slice(0, 8)}.csv`
+                                    )
+                                  )
+                                  .catch(() => toast.error('Não foi possível gerar o CSV. Tente de novo.'));
                               }}
                             >
                               <FileJson className="h-3 w-3" /> Exportar CSV
