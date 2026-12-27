@@ -5148,7 +5148,7 @@
     "EmpresaSelector"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 174,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -10229,7 +10229,7 @@
     "UserProfileMenu"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 167,
    "dominio": "components/ui",
    "hooks_locais": [
     "useAuth"

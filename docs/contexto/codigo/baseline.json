@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b80d9c62feaf5148fd2a896053ea6e182adcfa2",
+  "commit": "6012f20add79abe0d994ef3cf82a09d2f688d665",
   "branch": "main",
-  "data_commit": "2026-12-27T06:38:38Z",
+  "data_commit": "2026-12-27T09:31:34Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6012f20",
+    "data": "2026-12-27",
+    "assunto": "fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)"
+   },
    {
     "sha": "9b80d9c",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "b665126",
     "data": "2026-12-25",
     "assunto": "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)"
-   },
-   {
-    "sha": "dc1bf01",
-    "data": "2026-12-25",
-    "assunto": "fix: ponto não mostra \"Ponto Confirmado!\" quando a batida falha (#2018)"
    }
   ],
-  "arquivos_mudados_7d": 1030,
+  "arquivos_mudados_7d": 1031,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 147
+    "mudancas": 148
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 144
+    "mudancas": 145
    },
    {
     "pasta": "src/components/avaliacao",
@@ -168,12 +168,12 @@
     "mudancas": 133
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 113
+    "pasta": "src/components/treinamentos",
+    "mudancas": 114
    },
    {
-    "pasta": "src/components/treinamentos",
-    "mudancas": 111
+    "pasta": "src/components/recrutamento",
+    "mudancas": 113
    },
    {
     "pasta": "src/pages/__tests__",
@@ -223,7 +223,11 @@
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 10
+    "mudancas": 11
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,16 +246,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 8
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
@@ -290,10 +294,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/AfastamentosPage.tsx",
     "mudancas": 6
    }
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5583,
   "arquivos_codigo": 3128,
-  "linhas_codigo": 597950,
+  "linhas_codigo": 597973,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1342,
-   "linhas": 257895
+   "linhas": 257906
   },
   "src/constants": {
    "arquivos": 11,
@@ -1412,7 +1412,7 @@
   },
   "tailwind.config.js": {
    "arquivos": 1,
-   "linhas": 143
+   "linhas": 155
   },
   "tools/coletor-ponto-atecsoft": {
    "arquivos": 4,

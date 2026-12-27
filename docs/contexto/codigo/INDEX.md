@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b80d9c62feaf5148fd2a896053ea6e182adcfa2` (2026-12-27T06:38:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6012f20add79abe0d994ef3cf82a09d2f688d665` (2026-12-27T09:31:34Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5583 |
 | arquivos_codigo | 3128 |
-| linhas_codigo | 597950 |
+| linhas_codigo | 597973 |
 | rotas | 126 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -434,7 +434,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39376 nós · 87507 arestas · 3520 comunidades · grafo do commit `9b80d9c6`
+- 39376 nós · 87507 arestas · 3520 comunidades · grafo do commit `6012f20a`
 - comunidades maiores: lucide-react (719), @tanstack/react-query (645), button.tsx (591), canonical_schema.sql (502), cn (498), 20260831_corrected_public.sql (492), vitest (425), ref_node_fs (383), client.ts (375), createErrorResponse (312), react (272), App.tsx (215)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), todayLocalISO() (src/utils/dateLocal.ts), formatDateLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -446,15 +446,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (13)
 - scripts/automation.config.json (13)
 - .github/workflows/ci.yml (11)
-- docs/auditoria-design/PLANO-150.md (10)
+- docs/auditoria-design/PLANO-150.md (11)
+- inventario/estado/rotas.json (9)
 - src/integrations/supabase/types.ts (9)
 - supabase/functions/external-db-bridge/validation.ts (9)
 - .github/workflows/security.yml (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
-- inventario/estado/rotas.json (8)
 - src/schemas/tableColumns.ts (8)
 - src/services/edgeFunctionsService.ts (8)
-- supabase/functions/external-db-bridge/tableCatalog.ts (7)
+- src/components/ponto/PontoClockRegister.tsx (7)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -717,6 +717,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-27 `6012f20` fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)
 - 2026-12-27 `9b80d9c` fix: contrato e medida disciplinar saem com a data certa (#2086)
 - 2026-12-27 `28b20ef` fix: importação de AFDT aceita arquivos de até 3 MB (#2087)
 - 2026-12-27 `1830b46` fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)
@@ -731,7 +732,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `2fc9e8e` fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)
 - 2026-12-26 `a159bac` feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)
 - 2026-12-25 `890bda7` fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)
-- 2026-12-25 `4ef18ef` fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

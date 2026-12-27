@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9b80d9c62feaf5148fd2a896053ea6e182adcfa2",
+  "sha": "6012f20add79abe0d994ef3cf82a09d2f688d665",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 06:43 UTC",
+  "generated_at": "2026-12-27 09:32 UTC",
   "files_total": 5601,
   "code_files": 4852,
-  "code_lines": 715045
+  "code_lines": 715068
  },
  "version": "1.3.2",
- "facts_hash": "8abbfd3eaec48e48",
+ "facts_hash": "69d60ed0fe1abe83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -119974,7 +119974,7 @@
   {
    "module": "(raiz)",
    "files": 13,
-   "lines": 954,
+   "lines": 966,
    "tables": [],
    "exports": [
     "capacitor.config.ts: capacitorConfig",
@@ -120477,7 +120477,7 @@
   {
    "module": "src/components",
    "files": 1342,
-   "lines": 257895,
+   "lines": 257906,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -321515,7 +321515,7 @@
   },
   "tailwind.config.js": {
    "path": "tailwind.config.js",
-   "lines": 143,
+   "lines": 155,
    "doc": "@type {import('tailwindcss').Config}"
   },
   "vite.analyze.config.ts": {
@@ -351378,7 +351378,7 @@
   },
   "src/components/layout/EmpresaSelector.tsx": {
    "path": "src/components/layout/EmpresaSelector.tsx",
-   "lines": 173,
+   "lines": 174,
    "exports": [
     "function EmpresaSelector"
    ]
@@ -362624,7 +362624,7 @@
   },
   "src/components/ui/user-profile-menu.tsx": {
    "path": "src/components/ui/user-profile-menu.tsx",
-   "lines": 157,
+   "lines": 167,
    "exports": [
     "function UserProfileMenu"
    ],
@@ -421982,10 +421982,30 @@
   }
  },
  "git": {
-  "sha": "9b80d9c62feaf5148fd2a896053ea6e182adcfa2",
+  "sha": "6012f20add79abe0d994ef3cf82a09d2f688d665",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "6012f20",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "inventario/estado/rotas.json",
+     "src/components/layout/EmpresaSelector.tsx",
+     "src/components/layout/Header.tsx",
+     "src/components/ponto/PontoClockRegister.tsx",
+     "src/components/treinamentos/TrainingCover.tsx",
+     "src/components/treinamentos/TrilhaBanner.tsx",
+     "src/components/treinamentos/TurmaCard.tsx",
+     "src/components/ui/user-profile-menu.tsx",
+     "src/index.css",
+     "src/pages/LoginPage.tsx",
+     "tailwind.config.js"
+    ]
+   },
    {
     "sha": "9b80d9c",
     "date": "2026-12-27",
@@ -423513,25 +423533,24 @@
      "supabase/functions/zapp-sync-identidades/payload.test.ts",
      "supabase/functions/zapp-sync-identidades/payload.ts"
     ]
-   },
-   {
-    "sha": "cb5cc51",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)",
-    "files": [
-     "scripts/healthcheck.sh"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/ponto/PontoClockRegister.tsx",
-    5
+    "docs/auditoria-design/PLANO-150.md",
+    6
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    5
+    "src/components/ponto/PontoClockRegister.tsx",
+    6
+   ],
+   [
+    "inventario/estado/rotas.json",
+    4
+   ],
+   [
+    "src/pages/LoginPage.tsx",
+    4
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -423570,15 +423589,15 @@
     4
    ],
    [
+    "src/components/treinamentos/TurmaCard.tsx",
+    3
+   ],
+   [
+    "src/index.css",
+    3
+   ],
+   [
     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
-    3
-   ],
-   [
-    "inventario/estado/rotas.json",
-    3
-   ],
-   [
-    "scripts/healthcheck.sh",
     3
    ],
    [
@@ -423595,14 +423614,6 @@
    ],
    [
     "src/components/dashboard/SystemStatusCard.tsx",
-    3
-   ],
-   [
-    "src/components/settings/SystemHealthTab.tsx",
-    3
-   ],
-   [
-    "src/App.tsx",
     3
    ]
   ]

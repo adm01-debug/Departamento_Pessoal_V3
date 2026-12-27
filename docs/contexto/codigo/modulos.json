@@ -4284,7 +4284,7 @@
    "modulo": "components/layout",
    "arquivos": 15,
    "testes": 4,
-   "linhas": 2651,
+   "linhas": 2652,
    "itens_menu": [],
    "telas": [
     "/"
@@ -8370,7 +8370,7 @@
    "modulo": "components/ui",
    "arquivos": 79,
    "testes": 11,
-   "linhas": 8367,
+   "linhas": 8377,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
