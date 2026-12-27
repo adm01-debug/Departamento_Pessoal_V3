@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
@@ -573,11 +573,7 @@ export default function SegurancaPage() {
                       onTentarNovamente={() => void recarregarBlocked()}
                     />
                   ) : blockedIps?.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center py-12 text-muted-foreground italic">
-                        Nenhum IP bloqueado no momento
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty colSpan={5} titulo="Nenhum IP bloqueado no momento" />
                   ) : (
                     blockedIps?.map((ip) => (
                       <TableRow key={ip.id}>
@@ -637,11 +633,7 @@ export default function SegurancaPage() {
                       onTentarNovamente={() => void recarregarGeo()}
                     />
                   ) : geoBlocked?.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={4} className="text-center py-12 text-muted-foreground italic">
-                        Nenhuma tentativa de acesso de países bloqueados
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty colSpan={4} titulo="Nenhuma tentativa de acesso de países bloqueados" />
                   ) : (
                     geoBlocked?.map((geo) => (
                       <TableRow key={geo.id}>

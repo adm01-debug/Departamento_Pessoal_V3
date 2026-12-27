@@ -4,7 +4,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
@@ -454,11 +454,11 @@ export default function ProvisoesPage() {
                   </TableHeader>
                   <TableBody>
                     {!auditLogs?.length ? (
-                      <TableRow>
-                        <TableCell colSpan={4} className="text-center py-8 text-xs text-muted-foreground">
-                          Nenhum log disponível
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty
+                        colSpan={4}
+                        titulo="Nenhum log disponível"
+                        descricao="O log registra cada recálculo de provisão."
+                      />
                     ) : (
                       auditLogs.map((log) => (
                         <TableRow

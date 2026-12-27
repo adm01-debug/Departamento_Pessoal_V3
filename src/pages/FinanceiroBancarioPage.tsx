@@ -13,7 +13,7 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { loggerService } from '@/services/loggerService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -522,11 +522,7 @@ export default function FinanceiroBancarioPage() {
                       </TableHeader>
                       <TableBody>
                         {remessas.length === 0 ? (
-                          <TableRow>
-                            <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                              Nenhuma remessa gerada
-                            </TableCell>
-                          </TableRow>
+                          <TableEmpty colSpan={6} titulo="Nenhuma remessa gerada" />
                         ) : (
                           remessas.map((r) => (
                             <TableRow key={r.id}>
@@ -567,11 +563,7 @@ export default function FinanceiroBancarioPage() {
                       </TableHeader>
                       <TableBody>
                         {pixLotes.length === 0 ? (
-                          <TableRow>
-                            <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
-                              Nenhum lote PIX gerado
-                            </TableCell>
-                          </TableRow>
+                          <TableEmpty colSpan={4} titulo="Nenhum lote PIX gerado" />
                         ) : (
                           pixLotes.map((l) => (
                             <TableRow key={l.id}>

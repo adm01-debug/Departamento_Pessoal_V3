@@ -26,7 +26,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/contexts';
@@ -377,13 +377,7 @@ export default function ConveniosPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {!data?.length && (
-                        <TableRow>
-                          <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                            Nenhum convênio cadastrado
-                          </TableCell>
-                        </TableRow>
-                      )}
+                      {!data?.length && <TableEmpty colSpan={5} titulo="Nenhum convênio cadastrado" />}
                     </TableBody>
                   </Table>
                 )}
@@ -508,11 +502,7 @@ export default function ConveniosPage() {
                         </TableRow>
                       ))}
                       {vinculos.length === 0 && (
-                        <TableRow>
-                          <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                            Nenhum colaborador vinculado a convênios
-                          </TableCell>
-                        </TableRow>
+                        <TableEmpty colSpan={6} titulo="Nenhum colaborador vinculado a convênios" />
                       )}
                     </TableBody>
                   </Table>

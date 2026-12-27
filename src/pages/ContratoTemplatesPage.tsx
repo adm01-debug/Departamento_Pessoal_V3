@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { FileText, Plus, Copy, Trash2, Eye, Pencil } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useContratoTemplates } from '@/hooks/useContratoTemplates';
 import { TIPO_CONTRATO_LABELS, type ContratoTemplate, type TipoContrato } from '@/services/contratoTemplateService';
 import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
@@ -96,7 +97,12 @@ export default function ContratoTemplatesPage() {
               onTentarNovamente={() => void refetch()}
             />
           ) : templates.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum modelo cadastrado.</p>
+            <EmptyState
+              className="py-12"
+              icon={FileText}
+              title="Nenhum modelo cadastrado"
+              description="Crie um modelo para gerar contratos a partir de uma lista de campos."
+            />
           ) : (
             <div className="space-y-2">
               {templates.map((t) => (

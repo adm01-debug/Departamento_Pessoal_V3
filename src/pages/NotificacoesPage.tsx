@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 import { EmptyList } from '@/components/ui/empty-state';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
@@ -473,11 +473,15 @@ export default function NotificacoesPage() {
                         </TableRow>
                       ))}
                       {historicoAlertas.length === 0 && (
-                        <TableRow>
-                          <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                            Nenhum alerta no histórico
-                          </TableCell>
-                        </TableRow>
+                        <TableEmpty
+                          colSpan={6}
+                          titulo="Nenhum alerta no histórico"
+                          filtrado={filtroTipo !== 'todos' || filtroStatus !== 'todas'}
+                          onLimpar={() => {
+                            setFiltroTipo('todos');
+                            setFiltroStatus('todas');
+                          }}
+                        />
                       )}
                     </TableBody>
                   </Table>
