@@ -1426,6 +1426,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'uf',
     'updated_at',
   ],
+  departamentos_de_para: ['created_at', 'departamento_id', 'empresa_id', 'id', 'nome_origem', 'origem'],
   dependentes: [
     'colaborador_id',
     'cpf',
