@@ -133,7 +133,7 @@ describe('useCalculoFolha', () => {
     expect(mockProcessar).toHaveBeenCalledWith(3000, {
       horasNoturnas: 10,
       percentualNoturno: 40,
-      competencia: '2026-12',
+      competencia: '2026-01',
     });
   });
 
@@ -150,7 +150,7 @@ describe('useCalculoFolha', () => {
     });
 
     // Sem params, o hook injeta o piso legal em vez de deixar o motor decidir.
-    expect(mockProcessar).toHaveBeenCalledWith(3000, { percentualNoturno: 20, competencia: '2026-12' });
+    expect(mockProcessar).toHaveBeenCalledWith(3000, { percentualNoturno: 20, competencia: '2026-01' });
   });
 
   it('sets resultado after successful calculation', async () => {
