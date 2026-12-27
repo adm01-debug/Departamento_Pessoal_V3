@@ -17,6 +17,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { formatDate } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function SindicatosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -26,7 +27,12 @@ export default function SindicatosPage() {
   const [form, setForm] = useState({ nome: '', cnpj: '', telefone: '', email: '', data_base: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data: sindicatos = [], isLoading } = useQuery({
+  const {
+    data: sindicatos = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['sindicatos', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase.from('sindicatos').select('*').order('nome');
@@ -98,6 +104,13 @@ export default function SindicatosPage() {
   };
 
   if (isLoading)
+    return (
+      <PageLayout title="Sindicatos">
+        <Spinner />
+      </PageLayout>
+    );
+
+  if (isError)
     return (
       <PageLayout title="Sindicatos">
         <Spinner />
