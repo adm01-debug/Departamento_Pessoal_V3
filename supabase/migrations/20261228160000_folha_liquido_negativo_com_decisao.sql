@@ -38,7 +38,7 @@ COMMENT ON TABLE public.folha_liquido_negativo IS
 
 ALTER TABLE public.folha_liquido_negativo ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.folha_liquido_negativo FROM PUBLIC, anon, authenticated;
-GRANT SELECT ON public.folha_liquido_negativo TO authenticated;
+GRANT SELECT ON public.folha_liquido_negativo TO authenticated, service_role;
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
