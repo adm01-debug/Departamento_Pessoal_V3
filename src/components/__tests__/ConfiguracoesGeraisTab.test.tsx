@@ -42,6 +42,9 @@ vi.mock('@/components/ui/spinner', () => ({
   Spinner: ({ size }: { size?: string }) => <div data-testid="spinner" data-size={size} />,
 }));
 
+// Tem teste próprio (settings/__tests__/DivisorHoraCard.test.tsx).
+vi.mock('@/components/settings/DivisorHoraCard', () => ({ DivisorHoraCard: () => null }));
+
 import { useQuery } from '@tanstack/react-query';
 import { ConfiguracoesGeraisTab } from '../settings/ConfiguracoesGeraisTab';
 
