@@ -66,6 +66,11 @@ diz nada sobre a migration estar ou não no repositório. Apontado na revisão d
 | `20260820000000_p0_fix_auditoria_rpc`             | ausente                           | **NÃO APLICAR — é regressão**                    |
 | `20260821000000_p0_rls_dashboard_audit`           | ausente                           | **NÃO APLICAR** — desfaria duas remediações      |
 
+> **27/12/2026:** `20260820000000` e `20260821000000` tinham voltado para `supabase/migrations/` na
+> #965 (05/12) e saíram de novo, com cópia idêntica aqui (`sha256` `c96c82c2…994b` e `8b5fb67c…6b4f`).
+> Nunca devem rodar: o banco já tem versões mais novas e mais restritas das mesmas regras. Nenhuma das
+> duas consta no histórico do banco.
+
 O `ciclos` foi **medido**, não inferido: o diff dos blocos equivalentes (linhas 14-71 do arquivo
 preservado contra `supabase/migrations/20261027090000_ninebox_reconciliacao_incremental.sql`
 linhas 590-657) mostra policies, `revoke` e trigger idênticos, e a `main` acrescentando uma
