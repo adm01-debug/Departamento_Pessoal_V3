@@ -115,13 +115,8 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                     <div className="flex-1 text-center md:text-right">
                       <p className="text-caption text-muted-foreground font-bold mb-1">Novo Período</p>
                       <div className="flex items-center justify-center md:justify-end gap-2">
-<<<<<<< ours
-                        <span className="text-base font-bold text-orange-700">
-                          Até {prorr.data_fim_nova ? format(dataLocal(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
-=======
                         <span className="text-base font-bold text-foreground">
-                          Até {prorr.data_fim_nova ? format(new Date(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
->>>>>>> theirs
+                          Até {prorr.data_fim_nova ? format(dataLocal(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
                         </span>
                         <Badge className="border-transparent bg-warning text-warning-foreground">Estendido</Badge>
                       </div>
@@ -201,13 +196,8 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   </div>
                   <div className="space-y-3">
                     <div>
-<<<<<<< ours
-                      <p className="text-sm font-bold text-blue-900">
-                        {format(dataLocal(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
-=======
                       <p className="text-sm font-bold text-foreground">
-                        {format(new Date(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
->>>>>>> theirs
+                        {format(dataLocal(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
                       </p>
                       <div className="flex flex-wrap gap-2 mt-1.5">
                         <Badge variant="outline" className="border-transparent bg-info/15">
