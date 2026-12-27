@@ -3,8 +3,9 @@
 --      continua guardado, sem contar. Vale tambem quando o relogio corrige a hora para uma ja lancada;
 --   2. pessoa em duas sedes, com lancamento no dia: as batidas das duas entram;
 --   3. batida criada pela conferencia do arquivo do relogio nao ocupa posicao do relogio;
---   4. horario repetido avisa em portugues, e a correcao traz de volta uma batida so.
--- So CREATE OR REPLACE e um gatilho. Nenhum dado existente muda. Pode rodar mais de uma vez.
+--   4. horario repetido avisa em portugues, e a correcao traz de volta uma batida so;
+--   5. numero de fabricacao do relogio, que o arquivo fiscal (AEJ) exige, e o codigo de acesso so para o servidor.
+-- Nenhum dado existente muda. Pode rodar mais de uma vez.
 
 -- 1. A DO RELOGIO E A ORIGINAL ---------------------------------------------------
 CREATE OR REPLACE FUNCTION public.fn_relogio_confirma_lancamento()
@@ -348,3 +349,40 @@ BEGIN
   RETURN NULL;
 END
 $fn$;
+
+-- 5. NUMERO DE FABRICACAO DO RELOGIO ---------------------------------------------
+ALTER TABLE public.ponto_rep_dispositivos
+  ADD COLUMN IF NOT EXISTS numero_rep text,
+  ADD COLUMN IF NOT EXISTS tipo_rep smallint NOT NULL DEFAULT 1,
+  DROP CONSTRAINT IF EXISTS ponto_rep_dispositivos_numero_rep_chk,
+  ADD CONSTRAINT ponto_rep_dispositivos_numero_rep_chk CHECK (numero_rep ~ '^[0-9]{17}$'),
+  DROP CONSTRAINT IF EXISTS ponto_rep_dispositivos_tipo_rep_chk,
+  ADD CONSTRAINT ponto_rep_dispositivos_tipo_rep_chk CHECK (tipo_rep IN (1, 2, 3));
+COMMENT ON COLUMN public.ponto_rep_dispositivos.numero_rep IS 'Numero de fabricacao, 17 digitos. O AEJ da Portaria 671 exige quando ha marcacao original do relogio.';
+COMMENT ON COLUMN public.ponto_rep_dispositivos.tipo_rep IS '1 REP-C (relogio de parede), 2 REP-A, 3 REP-P.';
+
+-- O navegador le o relogio, menos o codigo de acesso.
+REVOKE SELECT ON public.ponto_rep_dispositivos FROM authenticated;
+GRANT SELECT (id, empresa_id, nome, unidade, token_prefixo, ativo, revogado_em, ultimo_contato_em, ultima_marcacao_em, versao_coletor,
+  created_at, updated_at, numero_rep, tipo_rep) ON public.ponto_rep_dispositivos TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.definir_numero_relogio(_dispositivo_id uuid, _numero text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v public.ponto_rep_dispositivos;
+  v_numero text := regexp_replace(COALESCE(_numero, ''), '\D', '', 'g');
+BEGIN
+  SELECT * INTO v FROM public.ponto_rep_dispositivos d WHERE d.id = _dispositivo_id FOR UPDATE;
+  IF NOT FOUND OR NOT COALESCE(public.pode_gerir_rh(v.empresa_id), false) THEN
+    RAISE EXCEPTION 'Só o RH ou o administrador da empresa informa o número do relógio.' USING ERRCODE = '42501';
+  END IF;
+  IF v_numero !~ '^[0-9]{17}$' THEN
+    RAISE EXCEPTION 'O número de fabricação tem 17 dígitos.' USING ERRCODE = '22023';
+  END IF;
+  UPDATE public.ponto_rep_dispositivos SET numero_rep = v_numero, updated_at = now() WHERE id = v.id;
+  INSERT INTO public.audit_log (tabela, registro_id, acao, user_id, empresa_id, dados_anteriores, dados_novos)
+  VALUES ('ponto_rep_dispositivos', v.id, 'UPDATE', auth.uid(), v.empresa_id, jsonb_build_object('numero_rep', v.numero_rep), jsonb_build_object('numero_rep', v_numero));
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.definir_numero_relogio(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.definir_numero_relogio(uuid, text) TO authenticated, service_role;

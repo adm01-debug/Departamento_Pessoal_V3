@@ -90,3 +90,13 @@ SELECT pg_temp.espera((SELECT ordem=13 FROM batidas_ponto WHERE data='2026-12-09
 SELECT pg_temp.espera(pg_temp.rh('SELECT public.criar_batida_da_divergencia_afdt(''00000000-0000-4000-8000-000000000072'',''saida'')') ~ 'Já existe batida', 'conferencia nao repete horario');
 SELECT pg_temp.grava(1,5,'2026-12-09',pg_temp.marca('E1=08:00','S1=12:00')); SELECT pg_temp.processa();
 SELECT pg_temp.espera(pg_temp.vale('2026-12-09')='e08:00r s12:00r', 'e o relogio que chega depois entra inteiro: '||pg_temp.vale('2026-12-09'));
+
+-- numero de fabricacao e codigo de acesso
+CREATE FUNCTION pg_temp.como(n text, cmd text) RETURNS text LANGUAGE plpgsql AS $$ DECLARE r text; BEGIN
+  PERFORM set_config('request.jwt.claims',json_build_object('sub','00000000-0000-4000-8000-00000000000'||n,'role','authenticated')::text,true); SET LOCAL ROLE authenticated;
+  EXECUTE cmd INTO r; RESET ROLE; RETURN coalesce(r,'feito'); EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN 'erro: '||SQLERRM; END $$;
+SELECT pg_temp.espera(pg_temp.como(n,'SELECT public.definir_numero_relogio(''00000000-0000-4000-8000-0000000000f1'',''00012.34567-8901234 5'')::text') ~ e, 'numero do relogio: usuario '||n) FROM (VALUES ('4','Só o RH'),('3','Só o RH'),('5','Só o RH'),('2','17 dígitos')) x(n,e);
+SELECT pg_temp.espera(pg_temp.como('2','SELECT public.definir_numero_relogio(''00000000-0000-4000-8000-0000000000f1'',''00012.34567.890123-4'')::text') !~ 'erro', 'numero do relogio: RH informa');
+SELECT pg_temp.espera((SELECT numero_rep='00012345678901234' FROM ponto_rep_dispositivos WHERE id='00000000-0000-4000-8000-0000000000f1') AND (SELECT count(*)=1 FROM audit_log WHERE tabela='ponto_rep_dispositivos' AND dados_novos ? 'numero_rep'), 'numero do relogio: gravado e na trilha');
+SELECT pg_temp.espera(pg_temp.como('2','SELECT token_hash FROM public.ponto_rep_dispositivos LIMIT 1') ~ 'permission denied', 'codigo de acesso nao sai para o navegador');
+SELECT pg_temp.espera(pg_temp.como('2','SELECT count(numero_rep) FROM public.ponto_rep_dispositivos')='1', 'o RH le o numero');

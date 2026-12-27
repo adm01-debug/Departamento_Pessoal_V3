@@ -18,3 +18,9 @@ SELECT CASE WHEN has_function_privilege('authenticated', 'public.ponto_rep_junta
               OR has_function_privilege('authenticated', 'public.fn_batida_de_correcao(uuid,uuid,date,time,text,text,jsonb)', 'EXECUTE')
               OR has_function_privilege('anon', 'public.registrar_batida_ponto(uuid,uuid,date,time,text,text,numeric,numeric,integer,text,boolean,text,text,text,jsonb)', 'EXECUTE')
             THEN 'FALHOU: funcao interna do ponto exposta' ELSE 'ok' END;
+
+SELECT CASE WHEN has_column_privilege('authenticated', 'public.ponto_rep_dispositivos', 'token_hash', 'SELECT') THEN 'FALHOU: codigo de acesso do relogio legivel'
+            WHEN NOT has_column_privilege('authenticated', 'public.ponto_rep_dispositivos', 'numero_rep', 'SELECT')
+              OR NOT has_column_privilege('service_role', 'public.ponto_rep_dispositivos', 'token_hash', 'SELECT') THEN 'FALHOU: leitura do relogio' ELSE 'ok' END;
+
+SELECT CASE WHEN has_function_privilege('anon', 'public.definir_numero_relogio(uuid,text)', 'EXECUTE') THEN 'FALHOU: anon altera o relogio' ELSE 'ok' END;
