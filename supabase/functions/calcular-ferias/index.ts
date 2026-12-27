@@ -15,7 +15,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
-import { conferirTabelas, divisorSemDia, lerDivisores } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorSemDia, dobraForaDoInss, lerDivisores } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
 import { COLUNAS_HORAS, type DiaDoPonto } from '../_shared/horasDoPonto.ts';
@@ -227,8 +227,9 @@ export async function handler(req: Request): Promise<Response> {
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
     // Com a dobra, a base tributável é o valor dobrado.
     const baseTributavel = round2(vf + tc + dobraFerias + dobraTerco);
-    const inss = calcularINSS(baseTributavel, inssRef);
-    const irrf = calcIRRF(baseTributavel, dependentes_irrf, inssRef);
+    const semDobra = dobraForaDoInss() && emDobra;
+    const inss = calcularINSS(semDobra ? round2(vf + tc) : baseTributavel, inssRef);
+    const irrf = calcIRRF(baseTributavel, dependentes_irrf, inssRef, 0, semDobra ? inss : undefined);
     const liquido = round2(bruto - inss - irrf);
 
     // Persistência: quando ferias_id vem, o cálculo fica gravado na

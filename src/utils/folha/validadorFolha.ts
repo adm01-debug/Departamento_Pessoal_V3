@@ -1,5 +1,6 @@
 import { SALARIO_MINIMO_POR_ANO } from '@/calculators/tabelas';
 import { supabase } from '@/integrations/supabase/client';
+import { liquidoNegativoService } from '@/services/folha/liquidoNegativoService';
 
 export interface AlertaConsistencia {
   colaboradorId: string;
@@ -45,6 +46,16 @@ export const validadorFolha = {
     // Competência sem mínimo homologado não gera alerta com o valor do ano errado.
     const minimoNacional = SALARIO_MINIMO_POR_ANO[String(itens[0]?.folha?.competencia ?? '').slice(0, 4)];
 
+    // Líquido negativo com a decisão do RH registrada para aquele valor não trava mais.
+    // Falha ao ler as decisões mantém a trava.
+    const decididos = itens.some((i) => Number(i.total_liquido) < 0)
+      ? new Set(
+          (await liquidoNegativoService.listar(folhaId).catch(() => []))
+            .filter((n) => n.decisao)
+            .map((n) => n.colaborador_id)
+        )
+      : new Set<string>();
+
     // 2. Regras de validação
     for (const item of itens) {
       const colab = item.colaborador;
@@ -62,7 +73,7 @@ export const validadorFolha = {
         .reduce((soma, ev) => soma + Number(ev.valor ?? 0), 0);
 
       // Regra 1: Líquido negativo ou zero
-      if (totalLiquido < 0 || (totalLiquido === 0 && jaPago === 0)) {
+      if ((totalLiquido < 0 && !decididos.has(item.colaborador_id)) || (totalLiquido === 0 && jaPago === 0)) {
         alertas.push({
           colaboradorId: item.colaborador_id,
           nome: colab.nome_completo,

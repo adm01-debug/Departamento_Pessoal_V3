@@ -114,6 +114,17 @@ interface FolhaItemRecord {
   colaborador?: { id: string; nome_completo: string; cpf: string };
 }
 
+/**
+ * Só quem tem o que receber vai para o banco. Líquido zero (mês inteiro de férias, já
+ * pago no recibo) e negativo (com a decisão do RH registrada) são normais: antes iam
+ * no CNAB 240 com esse valor e derrubavam o CNAB 400 de todo mundo.
+ */
+function comLiquidoAPagar(itens: FolhaItemRecord[]): FolhaItemRecord[] {
+  const aPagar = itens.filter((i) => Number(i.total_liquido) > 0);
+  if (aPagar.length === 0) throw new Error('Nenhum colaborador desta folha tem valor a receber.');
+  return aPagar;
+}
+
 type DataRecord = Record<string, unknown>;
 
 // Uma remessa por folha é garantida por índice único parcial. O bridge troca o
@@ -424,7 +435,7 @@ export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: s
   );
   if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
-  const typedItens = itens as FolhaItemRecord[];
+  const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
   // Contas em lotes de ids: `.in()` com 1000+ valores estoura a URL do
   // PostgREST e volta truncado/sem erro (etapa 247/TR-20).
   const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
@@ -517,7 +528,7 @@ export async function montarItensPix(folhaId: string): Promise<FavorecidoPix[]> 
   );
   if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
 
-  const typedItens = itens as FolhaItemRecord[];
+  const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
   const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
 
   const favorecidos: FavorecidoPix[] = [];
@@ -667,7 +678,7 @@ export const cnabService = {
 
     if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
-    const typedItens = itens as FolhaItemRecord[];
+    const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
     const typedContas = await lerContasPorColaborador(colaboradorIds);
 
@@ -1389,7 +1400,7 @@ export const cnabService = {
     if (hError) throw hError;
     if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
 
-    const typedItens = itens as FolhaItemRecord[];
+    const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
     const typedContas = await lerContasPorColaborador(colaboradorIds);
 
@@ -1523,7 +1534,7 @@ export const cnabService = {
 
     if (!itens.length) throw new Error('Nenhum pagamento encontrado.');
 
-    const typedItens = itens as FolhaItemRecord[];
+    const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
 
     const typedContas = await lerContasPorColaborador(colaboradorIds);

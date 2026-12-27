@@ -6,7 +6,7 @@
 // `useMargemConsignavel` + `MARGEM_CONSIGNAVEL_TELA` (NewLoanDialog).
 // Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
 // importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
-import { salarioMinimo, VA_VR_MAX_DESCONTO_PAT, type Referencia } from './tabelas';
+import { dobraForaDoInss, salarioMinimo, VA_VR_MAX_DESCONTO_PAT, type Referencia } from './tabelas';
 import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
 import { calcularINSS, calcularIRRF } from './impostos';
 import { roundCents, somaCents } from '@/lib/money';
@@ -81,8 +81,9 @@ export function calcularFerias(
 
   // Férias têm tributação separada (exclusiva na fonte); o abono não incide
   const baseTributavel = somaCents([valorFerias, tercoConstitucional, dobraFerias, dobraTerco]);
-  const inss = calcularINSS(baseTributavel, competencia);
-  const irrf = calcularIRRF(baseTributavel, dependentes, 0, false, competencia);
+  const semDobra = dobraForaDoInss() && emDobra;
+  const inss = calcularINSS(semDobra ? somaCents([valorFerias, tercoConstitucional]) : baseTributavel, competencia);
+  const irrf = calcularIRRF(baseTributavel, dependentes, 0, false, competencia, semDobra ? inss : undefined);
 
   const liquido = roundCents(bruto - inss - irrf);
 

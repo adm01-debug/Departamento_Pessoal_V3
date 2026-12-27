@@ -60,8 +60,16 @@ vi.mock('@/utils/auditLogger', () => ({
   auditLogger: { log: vi.fn() },
 }));
 
+const { mockCalcularFerias, mockToastWarning } = vi.hoisted(() => ({
+  mockCalcularFerias: vi.fn().mockResolvedValue({}),
+  mockToastWarning: vi.fn(),
+}));
+vi.mock('@/services/edgeFunctionsService', () => ({
+  edgeFunctionsService: { calcularFerias: mockCalcularFerias },
+}));
+
 vi.mock('sonner', () => ({
-  toast: { success: mockToastSuccess, error: mockToastError },
+  toast: { success: mockToastSuccess, error: mockToastError, warning: mockToastWarning },
 }));
 
 import { useFerias } from '../useFerias';

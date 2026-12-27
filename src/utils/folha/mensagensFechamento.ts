@@ -14,7 +14,8 @@ export type CodigoFechamento =
   | 'INTEGRITY_MISMATCH_HEADER'
   | 'INTEGRITY_MISMATCH_CROSS'
   | 'PAYROLL_ITEM_PAID'
-  | 'FOLHA_PROVISORIA';
+  | 'FOLHA_PROVISORIA'
+  | 'FOLHA_LIQUIDO_NEGATIVO';
 
 interface OrientacaoFechamento {
   mensagem: string;
@@ -49,6 +50,11 @@ const ORIENTACOES: Record<CodigoFechamento, OrientacaoFechamento> = {
     mensagem:
       'Esta folha é provisória: foi calculada antes de sair a tabela oficial. Recalcule com a tabela publicada e feche de novo.',
     recalcular: true,
+  },
+  FOLHA_LIQUIDO_NEGATIVO: {
+    mensagem:
+      'Há pessoas com líquido negativo sem decisão. Veja a lista na tela da folha, registre o que foi decidido e feche de novo.',
+    recalcular: false,
   },
 };
 
