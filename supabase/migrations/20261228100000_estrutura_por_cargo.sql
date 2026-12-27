@@ -1,5 +1,5 @@
 -- Estrutura por cargo: a pessoa muda, o cargo fica.
---   1. vinculo "representante", fora do ponto e das ferias da CLT;
+--   1. vinculo "representante", fora do ponto, das ferias e da folha da CLT;
 --   2. cada cargo diz o vinculo esperado e quem o substitui: um por vez, ou dois assinando juntos;
 --   3. como a comissao de cada vinculo e paga (folha ou conta a pagar), sem valor padrao;
 --   4. cada departamento diz onde fica e o cargo que o chefia, e a pessoa responsavel sai dai;
@@ -21,7 +21,7 @@ CREATE OR REPLACE FUNCTION public.fn_representante_fora_da_clt()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
 BEGIN
   IF EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = NEW.colaborador_id AND c.tipo_contrato::text = 'representante') THEN
-    RAISE EXCEPTION 'Representante comercial não tem ponto nem férias da CLT.' USING ERRCODE = '23514';
+    RAISE EXCEPTION 'Representante comercial não tem ponto, férias nem lançamento na folha.' USING ERRCODE = '23514';
   END IF;
   RETURN NEW;
 END
@@ -30,7 +30,7 @@ REVOKE ALL ON FUNCTION public.fn_representante_fora_da_clt() FROM PUBLIC, anon, 
 DO $gatilhos$
 DECLARE t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['batidas_ponto', 'solicitacoes_ajuste_ponto', 'ferias', 'ferias_programacao', 'ferias_solicitacoes'] LOOP
+  FOREACH t IN ARRAY ARRAY['batidas_ponto', 'solicitacoes_ajuste_ponto', 'ferias', 'ferias_programacao', 'ferias_solicitacoes', 'eventos_variaveis'] LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS trg_representante_fora_da_clt ON public.%I', t);
     EXECUTE format('CREATE TRIGGER trg_representante_fora_da_clt BEFORE INSERT ON public.%I FOR EACH ROW EXECUTE FUNCTION public.fn_representante_fora_da_clt()', t);
   END LOOP;
@@ -350,7 +350,8 @@ END $agenda$;
 -- 7. CARGA DA ESTRUTURA OFICIAL ----------------------------------------------------
 -- p_dados: { "cargos": [{"nome", "vinculo", "substituicao": "um|juntos", "substitutos": ["nome do cargo", ...]}],
 --            "departamentos": [{"nome", "pai", "uf", "cidade", "chefe": "nome do cargo"}],
---            "de_para": [{"origem", "nome", "departamento"}] }
+--            "de_para": [{"origem", "nome", "departamento"}],
+--            "comissao_destinos": {"vinculo": "folha|conta_a_pagar"} }
 -- p_gravar = false (padrao): faz tudo, conta e desfaz. O que nao esta na lista e nao tem ninguem fica inativo; nada se apaga.
 CREATE OR REPLACE FUNCTION public.estrutura_carregar(p_empresa uuid, p_dados jsonb, p_gravar boolean DEFAULT false)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
@@ -358,6 +359,7 @@ DECLARE
   v_cargos jsonb := COALESCE(p_dados -> 'cargos', '[]'::jsonb);
   v_deptos jsonb := COALESCE(p_dados -> 'departamentos', '[]'::jsonb);
   v_para jsonb := COALESCE(p_dados -> 'de_para', '[]'::jsonb);
+  v_destinos jsonb := COALESCE(p_dados -> 'comissao_destinos', '{}'::jsonb);
   v_nomes_cargo text[];
   v_nomes_depto text[];
   v_prob jsonb;
@@ -387,6 +389,8 @@ BEGIN
     UNION ALL SELECT 'substituto_fora_da_lista', concat_ws(' -> ', x ->> 'nome', s)
         FROM jsonb_array_elements(v_cargos) x, jsonb_array_elements_text(COALESCE(x -> 'substitutos', '[]'::jsonb)) s
         WHERE lower(btrim(s)) = lower(btrim(x ->> 'nome')) OR lower(btrim(s)) <> ALL (v_nomes_cargo)
+    UNION ALL SELECT 'destino_desconhecido', x.key FROM jsonb_each_text(v_destinos) x WHERE x.value NOT IN ('folha', 'conta_a_pagar')
+        OR x.key NOT IN ('clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz', 'representante')
     UNION ALL SELECT 'uf_invalida', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'uf' !~ '^[A-Z]{2}$'
     UNION ALL SELECT 'pai_fora_da_lista', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'pai' IS NOT NULL
         AND (lower(btrim(x ->> 'pai')) = lower(btrim(x ->> 'nome')) OR lower(btrim(x ->> 'pai')) <> ALL (v_nomes_depto))
@@ -465,6 +469,11 @@ BEGIN
     ON CONFLICT (empresa_id, lower(origem), lower(btrim(nome_origem))) DO UPDATE SET departamento_id = EXCLUDED.departamento_id;
     GET DIAGNOSTICS v_n = ROW_COUNT;
     v_res := v_res || jsonb_build_object('de_para', v_n);
+
+    INSERT INTO public.comissao_destinos (empresa_id, tipo_contrato, destino) SELECT p_empresa, x.key, x.value FROM jsonb_each_text(v_destinos) x
+    ON CONFLICT (empresa_id, tipo_contrato) DO UPDATE SET destino = EXCLUDED.destino WHERE comissao_destinos.destino IS DISTINCT FROM EXCLUDED.destino;
+    GET DIAGNOSTICS v_n = ROW_COUNT;
+    v_res := v_res || jsonb_build_object('destinos_novos_ou_mudados', v_n);
 
     IF NOT COALESCE(p_gravar, false) THEN
       RAISE EXCEPTION USING ERRCODE = 'P0E01', MESSAGE = 'ensaio';

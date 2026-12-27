@@ -37,6 +37,7 @@ SELECT pg_temp.confere('carga: ' || t, r ~ t, r) FROM (VALUES
   ('chefe_fora_da_lista', '{"cargos":[{"nome":"A"}],"departamentos":[{"nome":"D","chefe":"Z"}]}'), ('juntos_pede_dois', '{"cargos":[{"nome":"A","substituicao":"juntos","substitutos":["B"]},{"nome":"B"}],"departamentos":[{"nome":"D"}]}'),
   ('substituto_fora_da_lista', '{"cargos":[{"nome":"A","substitutos":["A"]}],"departamentos":[{"nome":"D"}]}'), ('vinculo_desconhecido', '{"cargos":[{"nome":"A","vinculo":"x"}],"departamentos":[{"nome":"D"}]}'),
   ('departamento_repetido', '{"cargos":[{"nome":"A"}],"departamentos":[{"nome":"D"},{"nome":"d "}]}'), ('pai_fora_da_lista', '{"cargos":[{"nome":"A"}],"departamentos":[{"nome":"D","pai":"D"}]}'),
+  ('destino_desconhecido', '{"cargos":[{"nome":"A"}],"departamentos":[{"nome":"D"}],"comissao_destinos":{"clt":"banco"}}'),
   ('uf_invalida', '{"cargos":[{"nome":"A"}],"departamentos":[{"nome":"D","uf":"Goias"}]}'), ('lista_vazia', '{}'),
   ('de_para_fora_da_lista', '{"cargos":[{"nome":"A"}],"departamentos":[{"nome":"D"}],"de_para":[{"origem":"x","nome":"y"}]}')) x(t, j),
   LATERAL (SELECT pg_temp.tenta('2', format('SELECT public.estrutura_carregar(''00000000-0000-4000-8000-0000000000a1'', %L::jsonb, true)', j)) r) y;
@@ -83,6 +84,7 @@ SELECT pg_temp.confere('representante: cadastro completo sem salario, CNPJ ou PI
 SELECT pg_temp.confere('representante: ' || t, r ~ 'Representante comercial', r) FROM (VALUES
   ('nao bate ponto', '4', 'SELECT 1 FROM public.registrar_batida_ponto(''00000000-0000-4000-8000-0000000000c4'', ''00000000-0000-4000-8000-0000000000a1'', current_date, ''08:00'', ''entrada'')'),
   ('nao pede ajuste', '4', 'INSERT INTO public.solicitacoes_ajuste_ponto(colaborador_id, empresa_id, data_ponto, hora_sugerida, tipo_ponto, motivo) VALUES (''00000000-0000-4000-8000-0000000000c4'', ''00000000-0000-4000-8000-0000000000a1'', current_date, ''08:00'', ''entrada'', ''x'') RETURNING 1'),
+  ('nao tem lancamento na folha', '2', 'INSERT INTO public.eventos_variaveis(empresa_id, colaborador_id, competencia, rubrica_id, referencia, valor) VALUES (''00000000-0000-4000-8000-0000000000a1'', ''00000000-0000-4000-8000-0000000000c4'', ''2027-01'', gen_random_uuid(), 0, 10) RETURNING 1'),
   ('nao entra na programacao de ferias', '2', 'INSERT INTO public.ferias_programacao(empresa_id, colaborador_id, ano, mes_previsto, dias_previstos) VALUES (''00000000-0000-4000-8000-0000000000a1'', ''00000000-0000-4000-8000-0000000000c4'', 2027, 5, 30) RETURNING 1')) x(t, n, c), LATERAL (SELECT pg_temp.tenta(n, c) r) y;
 
 -- destino da comissao: sem padrao, so RH e administrador
@@ -92,3 +94,5 @@ SELECT pg_temp.confere('destino: ' || t, r ~ e, r) FROM (VALUES ('comum nao defi
 SELECT pg_temp.confere('destino: guarda quem definiu, nao quem a tela diz', right(definido_por::text, 1) = '2', definido_por::text) FROM public.comissao_destinos;
 SELECT pg_temp.confere('destino: gestor nao le', r = '0', r) FROM (SELECT pg_temp.tenta('3', 'SELECT count(*) FROM public.comissao_destinos') r) t;
 SELECT pg_temp.confere('trilha: substitutos e destino ficam registrados', count(DISTINCT tabela) = 2, string_agg(DISTINCT tabela, ',')) FROM public.audit_log WHERE tabela IN ('cargos_substitutos', 'comissao_destinos');
+SELECT pg_temp.confere('destino: a carga grava o que o dono decidiu, e repetir nao mexe', a::jsonb @> '{"destinos_novos_ou_mudados": 1}' AND b::jsonb @> '{"destinos_novos_ou_mudados": 0}', a || b) FROM (
+  SELECT pg_temp.tenta('2', c) a, pg_temp.tenta('2', c) b FROM (SELECT 'SELECT public.estrutura_carregar(''00000000-0000-4000-8000-0000000000a1'', (SELECT j FROM lista) || ''{"comissao_destinos": {"representante": "conta_a_pagar", "clt": "folha"}}'', true)' c) x) t;
