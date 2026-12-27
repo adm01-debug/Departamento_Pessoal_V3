@@ -1,6 +1,7 @@
 -- Caminho para um colaborador de TESTE, usado nos testes entre sistemas. Esta migration nao cria ninguem.
 -- A marca fica em metadata.teste. O banco garante o resto: nome com TESTE, vinculo de representante (a folha e as guias
 -- so calculam empregado), sem documento, sem login, sem salario e sem codigo do Bitrix (a carga nao o encontra), e nunca apagado.
+-- O e-mail traz "teste" antes do @ e nao ha outro contato: os avisos dele nunca apontam para uma pessoa de verdade.
 SET lock_timeout = '10s';
 
 CREATE OR REPLACE FUNCTION public.fn_colaborador_teste_protege()
@@ -26,8 +27,10 @@ BEGIN
   END IF;
   IF NOT COALESCE(NEW.nome_completo LIKE 'TESTE %' AND NEW.tipo_contrato::text = 'representante' AND NEW.salario_base = 0
          AND NEW.cadastro_incompleto AND NEW.status::text IN ('pendente', 'desligado') AND NEW.metadata ? 'arquivado'
+         AND split_part(lower(NEW.email_corporativo), '@', 1) ~ '(^|[._+-])teste([._+-]|$)'
+         AND num_nonnulls(NEW.email, NEW.email_pessoal, NEW.telefone, NEW.celular, NEW.whatsapp) = 0
          AND num_nonnulls(NEW.cpf, NEW.pis_pasep, NEW.rg, NEW.bitrix_id, NEW.user_id) = 0, false) THEN
-    RAISE EXCEPTION 'Colaborador de teste fica com TESTE no nome, como representante, sem documento, sem login e sem salário.' USING ERRCODE = '23514';
+    RAISE EXCEPTION 'Colaborador de teste fica com TESTE no nome, "teste" antes do @ do e-mail, como representante, sem outro contato, sem documento, sem login e sem salário.' USING ERRCODE = '23514';
   END IF;
   RETURN NEW;
 END

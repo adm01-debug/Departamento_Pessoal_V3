@@ -1,4 +1,4 @@
--- Provas da 20261228170000, com pessoas ficticias (ensaio-semente.sql). Roda em BEGIN..ROLLBACK.
+-- Provas da 20261228172000, com pessoas ficticias (ensaio-semente.sql). Roda em BEGIN..ROLLBACK.
 CREATE FUNCTION pg_temp.confere(nome text, passou boolean, detalhe text DEFAULT NULL) RETURNS text LANGUAGE sql AS
 $$ SELECT CASE WHEN passou IS TRUE THEN 'ok: ' || nome ELSE 'FALHOU: ' || nome || ' -> ' || coalesce(detalhe, 'nulo') END $$;
 CREATE FUNCTION pg_temp.poe(usa boolean, corp text, geral text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN

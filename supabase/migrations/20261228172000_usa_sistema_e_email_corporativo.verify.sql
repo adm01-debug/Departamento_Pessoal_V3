@@ -1,5 +1,5 @@
 -- audit-migration-style: ephemeral-test
--- Sidecar de verificacao da 20261228170000_usa_sistema_e_email_corporativo.
+-- Sidecar de verificacao da 20261228172000_usa_sistema_e_email_corporativo.
 
 SELECT CASE WHEN count(*) <> 1 THEN 'FALHOU: colaboradores sem usa_sistema' ELSE 'ok' END
   FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'colaboradores' AND column_name = 'usa_sistema' AND data_type = 'boolean';

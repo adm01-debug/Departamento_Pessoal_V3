@@ -25,6 +25,9 @@ SELECT pg_temp.confere('fora das pendencias do RH', count(*) = 0) FROM public.vw
 SELECT pg_temp.confere('nao muda: ' || caso, r ~ '^erro: Colaborador de teste fica', r) FROM (SELECT caso, pg_temp.tenta(format('UPDATE public.colaboradores SET %s WHERE id = %L', troca, current_setting('dp.t'))) r FROM (VALUES
   ('vira CLT', 'tipo_contrato = ''clt'''), ('ganha CPF', 'cpf = ''52998224725'''), ('ganha salario', 'salario_base = 2000'), ('perde o TESTE do nome', 'nome_completo = ''Fulano de Tal'''),
   ('fica ativo', 'status = ''ativo'''), ('vira completo', 'cadastro_incompleto = false'), ('ganha codigo do Bitrix', 'bitrix_id = ''999'''),
+  ('e-mail de outra pessoa', 'email_corporativo = ''gerente@exemplo.com'''), ('sem e-mail', 'email_corporativo = NULL'), ('teste so depois do @', 'email_corporativo = ''gerente@teste.com'''),
+  ('teste dentro de outra palavra', 'email_corporativo = ''contestes@exemplo.com'''), ('e-mail comum', 'email = ''gerente@exemplo.com'''), ('e-mail pessoal', 'email_pessoal = ''gerente@exemplo.com'''),
+  ('telefone', 'telefone = ''6400000000'''), ('celular', 'celular = ''64900000000'''), ('WhatsApp', 'whatsapp = ''64900000000'''),
   ('ganha login', 'user_id = ''00000000-0000-4000-8000-000000000001'''), ('volta para as pendencias', 'metadata = metadata - ''arquivado''')) v(caso, troca)) z;
 SELECT pg_temp.confere('a marca nao sai', r ~ 'marca de teste', r) FROM (SELECT pg_temp.tenta(format('UPDATE public.colaboradores SET metadata = ''{}'' WHERE id = %L', current_setting('dp.t'))) r) z;
 SELECT pg_temp.confere('a marca nao entra em pessoa de verdade', r ~ 'marca de teste', r) FROM (SELECT pg_temp.tenta('UPDATE public.colaboradores SET metadata = ''{"teste":true}'' WHERE id = ''00000000-0000-4000-8000-0000000000c4''') r) z;
@@ -39,6 +42,7 @@ SELECT pg_temp.confere('segundo desligamento no mesmo dia sai', count(*) = 2, co
 SELECT pg_temp.confere('pessoa de verdade nao muda por aqui', r ~ 'Não é um colaborador de teste', r) FROM (SELECT pg_temp.tenta('SELECT public.colaborador_teste_situacao(''00000000-0000-4000-8000-0000000000c4'', false)') r) z;
 SELECT pg_temp.confere('e-mail de pessoa cadastrada e recusado', r ~ 'pessoa cadastrada', r) FROM (SELECT set_config('dp.x', (SELECT 'x') , true), pg_temp.tenta('WITH u AS (UPDATE public.colaboradores SET email_corporativo = ''gente@exemplo.com'' WHERE id = ''00000000-0000-4000-8000-0000000000c4'' RETURNING 1) SELECT count(*) FROM u') a) q,
   LATERAL (SELECT pg_temp.tenta('SELECT public.colaborador_teste_criar(''00000000-0000-4000-8000-0000000000a1'', ''Gente@exemplo.com'', ''Vendedor'', ''Comercial'')') r WHERE q.a IS NOT NULL) z;
+SELECT pg_temp.confere('e-mail sem a palavra teste nao cria', r ~ '^erro: Colaborador de teste fica', r) FROM (SELECT pg_temp.tenta('SELECT public.colaborador_teste_criar(''00000000-0000-4000-8000-0000000000a1'', ''administrador@exemplo.com'', ''Vendedor'', ''Comercial'')') r) z;
 SELECT pg_temp.confere('falta dado: ' || caso, r ~ '^erro: Informe', r) FROM (SELECT caso, pg_temp.tenta(format('SELECT public.colaborador_teste_criar(''00000000-0000-4000-8000-0000000000a1'', %L, %L, %L)', e, c, d)) r
   FROM (VALUES ('e-mail', ' ', 'Vendedor', 'Comercial'), ('cargo', 'a@exemplo.com', NULL, 'Comercial'), ('departamento', 'a@exemplo.com', 'Vendedor', '')) v(caso, e, c, d)) z;
 
