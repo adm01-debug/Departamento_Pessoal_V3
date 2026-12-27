@@ -28,3 +28,9 @@ Deno.test("assinaturaDigital: com o token do link confere e assina", async () =>
   assertEquals(r.status, 200);
   assertEquals(Object.keys(r.acessos.find((a) => a.metodo === "PATCH")!.corpo as object), COLUNAS);
 });
+
+Deno.test("assinaturaDigital: a lista é do administrador e não leva o token do link", async () => {
+  assertEquals((await chamar(handler, { papel: "rh", corpo: { action: "listar" }, linhas })).status, 403);
+  const r = await chamar(handler, { papel: "admin", corpo: { action: "listar" }, linhas });
+  assertEquals([r.status, /token/.test(r.acessos[0].filtros.get("select")!)], [200, false]);
+});

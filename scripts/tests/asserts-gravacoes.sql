@@ -51,7 +51,7 @@ SELECT pg_temp.confere('pagamento: trilha gravada', pg_temp.trilha('FERIAS_PAGAM
 
 -- rubricas para a folha
 SET LOCAL session_replication_role=replica;
-INSERT INTO public.rubricas_folha SELECT * FROM jsonb_populate_recordset(NULL::public.rubricas_folha,'[{"id":"00000000-0000-4000-8000-0000000000f1","codigo":"1050","descricao":"Ferias","tipo":"provento"},{"id":"00000000-0000-4000-8000-0000000000f2","codigo":"1051","descricao":"Terco","tipo":"provento"}]') r;
+INSERT INTO public.rubricas_folha(id,codigo,descricao,tipo) VALUES ('00000000-0000-4000-8000-0000000000f1','1050','Ferias','provento'),('00000000-0000-4000-8000-0000000000f2','1051','Terco','provento');
 SET LOCAL session_replication_role=origin;
 SELECT pg_temp.confere('rubricas: '||papel, r LIKE e, r) FROM (VALUES ('3','gestor nao gera','Sem permiss%'),('2','RH gera','feito'),('2','gerar de novo nao duplica','feito')) x(n,papel,e), LATERAL (SELECT pg_temp.tenta(n,format('SELECT public.gerar_rubricas_ferias(%L)',(SELECT ferias_id FROM public.ferias_programacao WHERE id='00000000-0000-4000-8000-0000000000e1'))) r) y;
 SELECT pg_temp.confere('rubricas: competencia, dias e valores certos', count(*)=2 AND bool_and(competencia='2027-04' AND referencia=30) AND sum(e.valor)=(SELECT valor_total FROM public.ferias WHERE id=min(e.origem_ferias_id::text)::uuid), count(*)::text) FROM public.eventos_variaveis e;
@@ -95,7 +95,9 @@ SELECT pg_temp.confere('ciencia pelo link: o mesmo link nao vale duas vezes', r 
 SELECT pg_temp.confere('ciencia pelo link: trilha e um aviso por pessoa do RH', (SELECT count(*)=1 AND bool_and(de_status='aplicada' AND para_status='aplicada' AND ator_id IS NULL AND observacao LIKE 'Pelo link. Selo %') FROM public.medidas_disciplinares_workflow_log WHERE medida_id='00000000-0000-4000-8000-0000000000d2' AND acao='ciencia_recusa')
   AND (SELECT count(*)=2 AND count(DISTINCT user_id)=2 FROM public.notificacoes WHERE entidade_tipo='medida_disciplinar' AND entidade_id='00000000-0000-4000-8000-0000000000d2' AND titulo='Recusa de assinatura registrada'), NULL);
 
--- aplicar suspensao e justa causa
+-- registrar e aplicar suspensao e justa causa
+SELECT pg_temp.confere('medida: RH registra suspensao', r='feito', r) FROM (SELECT pg_temp.tenta('2','INSERT INTO public.medidas_disciplinares(id,empresa_id,colaborador_id,tipo,data_ocorrencia,descricao,status_workflow,dias_suspensao) VALUES (''00000000-0000-4000-8000-0000000000d5'',''00000000-0000-4000-8000-0000000000a1'',''00000000-0000-4000-8000-0000000000c4'',''suspensao'',current_date-8,''x'',''rascunho'',2)') r) t;
+SELECT pg_temp.confere('medida: alerta so para o RH e o administrador da empresa', count(*)=2 AND count(DISTINCT user_id)=2 AND bool_and(empresa_id='00000000-0000-4000-8000-0000000000a1' AND right(user_id::text,1) IN ('1','2')), count(*)::text) FROM public.notificacoes WHERE entidade_id='00000000-0000-4000-8000-0000000000d5' AND tipo='alerta';
 SET LOCAL session_replication_role=replica;
 INSERT INTO public.medidas_disciplinares(id,empresa_id,colaborador_id,tipo,data_ocorrencia,descricao,status_workflow,dias_suspensao) VALUES
  ('00000000-0000-4000-8000-0000000000d3','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','suspensao',current_date-5,'x','aguardando_juridico',3),
@@ -106,13 +108,16 @@ SELECT pg_temp.confere('medida: eSocial em rascunho, com o nome', (SELECT string
 SELECT pg_temp.confere('medida: afastamento e desligamento criados, sem erro de integracao', count(*) FILTER (WHERE tipo_integracao IN ('afastamento','desligamento') AND status='aplicado')=2 AND count(*) FILTER (WHERE status='erro')=0, string_agg(tipo_integracao||' '||status||' '||coalesce(detalhes->>'erro',''),'; ')) FROM public.medidas_disciplinares_integracao;
 
 -- pedido de ajuste de ponto: criar, decidir e virar batida na mesma transacao
-CREATE FUNCTION pg_temp.pede(n text, id text, pessoa text, h text, tipo text, situacao text DEFAULT 'pendente') RETURNS text LANGUAGE sql AS $$
-  SELECT pg_temp.tenta(n, format('INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_sugerida,tipo_ponto,motivo,status) VALUES (%L,%L,''00000000-0000-4000-8000-0000000000a1'',''2026-12-15'',%L,%L,''esqueci'',%L)','00000000-0000-4000-8000-0000000000'||id,'00000000-0000-4000-8000-0000000000'||pessoa,h,tipo,situacao)) $$;
-CREATE FUNCTION pg_temp.decide(n text, id text, situacao text) RETURNS text LANGUAGE plpgsql AS $$
+SET LOCAL session_replication_role=replica;
+INSERT INTO public.profiles(id,user_id) VALUES ('00000000-0000-4000-8000-000000000093','00000000-0000-4000-8000-000000000003');
+SET LOCAL session_replication_role=origin;
+CREATE FUNCTION pg_temp.pede(n text, pedido text, pessoa text, h text, tipo text, situacao text DEFAULT 'pendente') RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.tenta(n, format('INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_sugerida,tipo_ponto,motivo,status) VALUES (%L,%L,''00000000-0000-4000-8000-0000000000a1'',''2026-12-15'',%L,%L,''esqueci'',%L)','00000000-0000-4000-8000-0000000000'||pedido,'00000000-0000-4000-8000-0000000000'||pessoa,h,tipo,situacao)) $$;
+CREATE FUNCTION pg_temp.decide(n text, pedido text, situacao text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE k int; r text; BEGIN PERFORM pg_temp.eu(n); SET LOCAL ROLE authenticated;
-  UPDATE public.solicitacoes_ajuste_ponto SET status=situacao WHERE id=('00000000-0000-4000-8000-0000000000'||id)::uuid; GET DIAGNOSTICS k=ROW_COUNT; RESET ROLE; RETURN k||' linha';
+  UPDATE public.solicitacoes_ajuste_ponto s SET status=situacao WHERE s.id=('00000000-0000-4000-8000-0000000000'||pedido)::uuid; GET DIAGNOSTICS k=ROW_COUNT; RESET ROLE; RETURN k||' linha';
 EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
-CREATE FUNCTION pg_temp.batidas_de(id text) RETURNS bigint LANGUAGE sql AS $$ SELECT count(*) FROM public.batidas_ponto WHERE device_metadata->>'solicitacao_ajuste_id'='00000000-0000-4000-8000-0000000000'||id $$;
+CREATE FUNCTION pg_temp.batidas_de(pedido text) RETURNS bigint LANGUAGE sql AS $$ SELECT count(*) FROM public.batidas_ponto WHERE device_metadata->>'solicitacao_ajuste_id'='00000000-0000-4000-8000-0000000000'||pedido $$;
 SELECT pg_temp.confere('ajuste: a pessoa pede o proprio', r='feito', r) FROM (SELECT pg_temp.pede('4','a7','c4','12:05','saida') r) t;
 SELECT pg_temp.confere('ajuste: a pessoa nao pede pelo colega', r LIKE '%row-level security%', r) FROM (SELECT pg_temp.pede('4','a9','c9','12:05','saida') r) t;
 SELECT pg_temp.confere('ajuste: o pedido nao nasce aprovado', r LIKE '%row-level security%', r) FROM (SELECT pg_temp.pede('4','a9','c4','12:06','saida','aprovada') r) t;
@@ -122,11 +127,11 @@ SELECT pg_temp.confere('ajuste: RH de outra empresa nao decide', r='0 linha', r)
 SELECT pg_temp.confere('ajuste: gestor aprova e a batida nasce junto', r='1 linha', r) FROM (SELECT pg_temp.decide('3','a7','aprovada') r) t;
 SELECT pg_temp.confere('ajuste: batida com quem aprovou, selo e o dia como estava', count(*)=1 AND bool_and(origem='ajuste_manual' AND ordem=2 AND ajustado AND right(ajustado_por,1)='3' AND motivo_ajuste='esqueci' AND length(hash_integridade)=64 AND device_metadata->'batidas_antes'='["08:00 entrada"]'), count(*)::text)
   FROM public.batidas_ponto WHERE device_metadata->>'solicitacao_ajuste_id'='00000000-0000-4000-8000-0000000000a7';
-SELECT pg_temp.confere('ajuste: o pedido guarda quem e quando, e a trilha a mudanca', (SELECT right(aprovado_por::text,1)='3' AND right(analisado_por::text,1)='3' AND data_analise IS NOT NULL FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a7')
+SELECT pg_temp.confere('ajuste: o pedido guarda quem e quando, e a trilha a mudanca', (SELECT right(aprovado_por::text,2)='93' AND right(analisado_por::text,1)='3' AND data_analise IS NOT NULL FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a7')
   AND EXISTS (SELECT 1 FROM public.audit_log WHERE tabela='solicitacoes_ajuste_ponto' AND registro_id::text='00000000-0000-4000-8000-0000000000a7' AND dados_anteriores->>'status'='pendente' AND dados_novos->>'status'='aprovada' AND right(user_id::text,1)='3'), NULL);
 SELECT pg_temp.confere('ajuste: aprovar duas vezes nao cria outra batida', pg_temp.batidas_de('a7')=1, r) FROM (SELECT pg_temp.decide('3','a7','aprovada') r) t;
 SELECT pg_temp.confere('ajuste: a tela chamar de novo nao duplica nem falha', r='feito' AND pg_temp.batidas_de('a7')=1, r) FROM (SELECT pg_temp.tenta('3','SELECT public.processar_ajuste_aprovado(''00000000-0000-4000-8000-0000000000a7'')') r) t;
-SELECT pg_temp.confere('ajuste: gestor pede o proprio, mas nao decide', p='feito' AND r='0 linha', p||' / '||r) FROM (SELECT pg_temp.pede('3','a8','c3','08:10','entrada') p) x, LATERAL (SELECT pg_temp.decide('3','a8','rejeitada') r WHERE p IS NOT NULL) t;
+SELECT pg_temp.confere('ajuste: gestor pede o proprio, mas nao decide', p='feito' AND r ~ 'row-level security' AND pg_temp.batidas_de('a8')=0, p||' / '||r) FROM (SELECT pg_temp.pede('3','a8','c3','08:10','entrada') p) x, LATERAL (SELECT pg_temp.decide('3','a8','rejeitada') r WHERE p IS NOT NULL) t;
 SELECT pg_temp.confere('ajuste: RH decide o do gestor', r='1 linha' AND pg_temp.batidas_de('a8')=1, r) FROM (SELECT pg_temp.decide('2','a8','aprovada') r) t;
 SELECT pg_temp.pede('4','a5','c4','12:05','saida') IS NOT NULL;
 SELECT pg_temp.confere('ajuste: batida repetida desfaz a aprovacao', r ~ 'duplicate key' AND (SELECT status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a5'), r) FROM (SELECT pg_temp.decide('2','a5','aprovada') r) t;
