@@ -14,7 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { despesaService, type DespesaStatus, type DespesaTipo } from '@/services/despesaService';
 import { colaboradorService, folhaService } from '@/services';
 import { EnviarParaFolhaDialog, type DespesaParaFolha } from '@/components/despesas/EnviarParaFolhaDialog';
@@ -379,11 +379,7 @@ export default function DespesasPage() {
               </TableHeader>
               <TableBody>
                 {despesas.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
-                      Nenhuma despesa registrada
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty colSpan={8} titulo="Nenhuma despesa registrada" />
                 ) : (
                   despesas.map((d) => (
                     <TableRow key={d.id}>

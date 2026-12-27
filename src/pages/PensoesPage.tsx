@@ -15,7 +15,7 @@ import { CPFInput } from '@/components/ui/cpf-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
@@ -367,13 +367,7 @@ export default function PensoesPage() {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {!data?.length && (
-                    <TableRow>
-                      <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
-                        Nenhuma pensão cadastrada
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {!data?.length && <TableEmpty colSpan={7} titulo="Nenhuma pensão cadastrada" />}
                 </TableBody>
               </Table>
             )}

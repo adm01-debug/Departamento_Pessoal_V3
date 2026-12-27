@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -226,13 +226,7 @@ export default function LotacoesPage() {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {!data?.length && (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                        Nenhuma lotação cadastrada
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {!data?.length && <TableEmpty colSpan={5} titulo="Nenhuma lotação cadastrada" />}
                 </TableBody>
               </Table>
             )}

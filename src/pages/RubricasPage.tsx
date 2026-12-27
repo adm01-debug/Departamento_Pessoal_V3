@@ -21,6 +21,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Plus, Edit2, Trash2, Hash, TrendingUp, TrendingDown, Info, CheckCircle, XCircle } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import type { LucideIcon } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
@@ -431,9 +432,8 @@ export default function RubricasPage() {
           <EstadoErroConsulta titulo="Não foi possível carregar as rubricas" onTentarNovamente={() => void refetch()} />
         ) : total === 0 ? (
           <Card className="rounded-2xl">
-            <CardContent className="py-12 text-center text-muted-foreground font-body">
-              <Hash className="mx-auto h-12 w-12 mb-4 opacity-30" />
-              <p>Nenhuma rubrica cadastrada</p>
+            <CardContent>
+              <EmptyState className="py-12" icon={Hash} title="Nenhuma rubrica cadastrada" />
             </CardContent>
           </Card>
         ) : (

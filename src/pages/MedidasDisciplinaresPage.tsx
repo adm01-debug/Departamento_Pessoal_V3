@@ -298,6 +298,7 @@ export default function MedidasDisciplinaresPage() {
                 onGerarLinkCiencia={isRHOrAdmin ? (m) => setLinkMedida(m) : undefined}
                 onAbrirIntegracoes={(m) => setIntegracoesMedida(m)}
                 onEditar={(m) => setEditarMedida(m)}
+                onCriar={() => setOpen(true)}
                 gerandoPDFId={gerarPDF.isPending ? (gerarPDF.variables as string) : null}
               />
             )}

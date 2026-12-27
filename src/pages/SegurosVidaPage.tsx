@@ -26,7 +26,7 @@ import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
@@ -632,13 +632,7 @@ export default function SegurosVidaPage() {
                         )}
                       </>
                     ))}
-                    {!data?.length && (
-                      <TableRow>
-                        <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
-                          Nenhum seguro cadastrado
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {!data?.length && <TableEmpty colSpan={7} titulo="Nenhum seguro cadastrado" />}
                   </TableBody>
                 </Table>
               )}
@@ -748,13 +742,7 @@ export default function SegurosVidaPage() {
                         </TableCell>
                       </TableRow>
                     ))}
-                    {vinculados.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={3} className="text-center text-muted-foreground py-8">
-                          Nenhum colaborador vinculado
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {vinculados.length === 0 && <TableEmpty colSpan={3} titulo="Nenhum colaborador vinculado" />}
                   </TableBody>
                 </Table>
               )}
@@ -889,13 +877,7 @@ export default function SegurosVidaPage() {
                         </TableCell>
                       </TableRow>
                     ))}
-                    {sinistros.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                          Nenhum sinistro
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {sinistros.length === 0 && <TableEmpty colSpan={5} titulo="Nenhum sinistro" />}
                   </TableBody>
                 </Table>
               )}

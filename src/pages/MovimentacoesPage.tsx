@@ -11,7 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { colaboradorService } from '@/services';
@@ -651,13 +651,7 @@ export default function MovimentacoesPage() {
                         </TableCell>
                       </TableRow>
                     ))}
-                    {transferencias.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground">
-                          Nenhuma transferência
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {transferencias.length === 0 && <TableEmpty colSpan={5} titulo="Nenhuma transferência" />}
                   </TableBody>
                 </Table>
               </CardContent>
@@ -834,13 +828,7 @@ export default function MovimentacoesPage() {
                         </TableCell>
                       </TableRow>
                     ))}
-                    {promocoes.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground">
-                          Nenhuma promoção
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {promocoes.length === 0 && <TableEmpty colSpan={6} titulo="Nenhuma promoção" />}
                   </TableBody>
                 </Table>
               </CardContent>

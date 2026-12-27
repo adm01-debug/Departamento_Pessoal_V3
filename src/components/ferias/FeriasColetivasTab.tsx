@@ -17,7 +17,8 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { FileSignature, Download, Loader2, ShieldCheck } from 'lucide-react';
+import { CalendarDays, FileSignature, Download, Loader2, ShieldCheck } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useGerarComunicadoColetivas, baixarComunicadoColetivas } from '@/hooks/ferias/useGerarComunicadoColetivas';
@@ -122,9 +123,11 @@ export function FeriasColetivasTab() {
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : !coletivas?.length ? (
-          <p className="text-sm text-muted-foreground py-6 text-center">
-            Nenhuma férias coletiva cadastrada para esta empresa.
-          </p>
+          <EmptyState
+            className="py-12"
+            icon={CalendarDays}
+            title="Nenhuma férias coletiva cadastrada para esta empresa"
+          />
         ) : (
           <Table>
             <TableHeader>

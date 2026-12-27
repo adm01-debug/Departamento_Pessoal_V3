@@ -3,12 +3,14 @@ import { useState, useId } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Plus, Fingerprint, Trash2, Loader2 } from 'lucide-react';
+import { Fingerprint, HardHat, Loader2, Plus, Trash2 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
@@ -394,7 +396,13 @@ export default function AdminEpisFichasPage() {
           </Dialog>
         </CardHeader>
         <CardContent>
-          {isLoading && <div className="py-10 text-center text-muted-foreground">Carregando…</div>}
+          {isLoading && (
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
+          )}
           {!isLoading && isError && (
             <EstadoErroConsulta
               variante="compacto"
@@ -403,7 +411,7 @@ export default function AdminEpisFichasPage() {
             />
           )}
           {!isLoading && !isError && fichas.length === 0 && (
-            <div className="py-10 text-center text-muted-foreground">Nenhuma ficha registrada ainda.</div>
+            <EmptyState className="py-12" icon={HardHat} title="Nenhuma ficha registrada ainda" />
           )}
           <div className="space-y-3">
             {fichas.map((f) => (

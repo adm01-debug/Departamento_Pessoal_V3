@@ -25,16 +25,18 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
 import {
-  MessageSquare,
-  Plus,
-  Send,
-  Paperclip,
-  CheckCircle2,
   Archive,
-  UserPlus,
+  CheckCircle2,
   ExternalLink,
   Inbox,
+  MessageSquare,
+  Paperclip,
+  Plus,
+  Send,
+  UserPlus,
+  Users,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { formatDateTime } from '@/utils/format';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
@@ -323,10 +325,7 @@ export default function CanalContabilidadePage() {
                       />
                     </div>
                   ) : threads.length === 0 ? (
-                    <div className="p-6 text-center text-sm text-muted-foreground">
-                      <Inbox className="h-8 w-8 mx-auto mb-2 opacity-40" />
-                      Nenhuma conversa
-                    </div>
+                    <EmptyState className="py-12" icon={Inbox} title="Nenhuma conversa" />
                   ) : (
                     threads.map((t) => (
                       <button
@@ -529,7 +528,9 @@ export default function CanalContabilidadePage() {
                 </Card>
               ))}
               {contatos.length === 0 && (
-                <p className="col-span-full text-center text-muted-foreground py-8">Nenhum contato cadastrado</p>
+                <div className="col-span-full">
+                  <EmptyState className="py-12" icon={Users} title="Nenhum contato cadastrado" />
+                </div>
               )}
             </div>
           </TabsContent>
