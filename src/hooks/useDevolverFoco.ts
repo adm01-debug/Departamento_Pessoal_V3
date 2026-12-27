@@ -1,7 +1,5 @@
 import { useCallback, useRef } from 'react';
 
-type FocoEvento = { preventDefault: () => void };
-
 interface UseDevolverFocoArgs {
   onOpenAutoFocus?: (event: Event) => void;
   onCloseAutoFocus?: (event: Event) => void;
@@ -15,7 +13,7 @@ export function useDevolverFoco({ onOpenAutoFocus, onCloseAutoFocus }: UseDevolv
   const origem = useRef<HTMLElement | null>(null);
 
   const aoAbrir = useCallback(
-    (event: FocoEvento) => {
+    (event: Event) => {
       const ativo = document.activeElement;
       origem.current = ativo instanceof HTMLElement && ativo !== document.body ? ativo : null;
       onOpenAutoFocus?.(event);
@@ -24,7 +22,7 @@ export function useDevolverFoco({ onOpenAutoFocus, onCloseAutoFocus }: UseDevolv
   );
 
   const aoFechar = useCallback(
-    (event: FocoEvento) => {
+    (event: Event) => {
       if (onCloseAutoFocus) {
         onCloseAutoFocus(event);
         return;
