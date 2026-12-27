@@ -1002,6 +1002,15 @@
       "redireciona": null
     },
     {
+      "caminho": "/registros-excluidos",
+      "componente": "RegistrosExcluidosPage",
+      "arquivo": "src/pages/RegistrosExcluidosPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
       "caminho": "/relatorios",
       "componente": "RelatoriosPage",
       "arquivo": "src/pages/RelatoriosPage.tsx",
@@ -1460,6 +1469,12 @@
       "grupo": "Documentos & Compliance",
       "rotulo": "Auditoria",
       "caminho": "/auditoria"
+    },
+    {
+      "grupo": "Documentos & Compliance",
+      "rotulo": "Registros Excluídos",
+      "caminho": "/registros-excluidos",
+      "so_admin": true
     },
     {
       "grupo": "Documentos & Compliance",
@@ -19434,6 +19449,99 @@
       "imports_quebrados": []
     },
     {
+      "arquivo": "src/pages/RegistrosExcluidosPage.tsx",
+      "componente": "RegistrosExcluidosPage",
+      "urls": [
+        "/registros-excluidos"
+      ],
+      "menu": [
+        {
+          "grupo": "Documentos & Compliance",
+          "rotulo": "Registros Excluídos"
+        }
+      ],
+      "arquivos_lidos": 26,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "listar_registros_excluidos",
+        "log_frontend_error",
+        "restaurar_registro_excluido",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "arquivo": "src/pages/RelatoriosPage.tsx",
       "componente": "RelatoriosPage",
       "urls": [
@@ -22733,6 +22841,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -22824,6 +22933,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -23358,6 +23468,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -23687,6 +23798,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -24004,6 +24116,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -24116,6 +24229,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -24656,6 +24770,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",

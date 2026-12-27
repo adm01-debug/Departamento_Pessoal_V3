@@ -948,8 +948,8 @@ export default function RecrutamentoPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir o candidato "{candidatoParaExcluir?.nome}"?</AlertDialogTitle>
               <AlertDialogDescription>
-                As candidaturas e os currículos deste candidato também serão apagados. Esta ação não pode ser desfeita —
-                use para atender pedido de exclusão de dados (LGPD).
+                As candidaturas e os currículos deste candidato também saem da lista. O RH pode restaurar em Registros
+                excluídos. Pedido de exclusão feito pelo titular (LGPD) é registrado na tela LGPD para decisão.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -978,7 +978,8 @@ export default function RecrutamentoPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir a vaga "{vagaParaExcluir?.titulo}"?</AlertDialogTitle>
               <AlertDialogDescription>
-                As candidaturas vinculadas a esta vaga também serão excluídas. Esta ação não pode ser desfeita.
+                As candidaturas vinculadas a esta vaga também serão excluídas. O RH pode restaurar em Registros
+                excluídos.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

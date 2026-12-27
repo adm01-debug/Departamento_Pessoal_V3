@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  ArchiveRestore,
   Database,
   Repeat,
   ServerCog,
@@ -288,6 +289,13 @@ export const menuGroups: MenuGroup[] = [
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
+      {
+        icon: ArchiveRestore,
+        label: 'Registros Excluídos',
+        path: '/registros-excluidos',
+        color: 'text-primary',
+        adminOnly: true,
+      },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,

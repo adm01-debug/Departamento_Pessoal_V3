@@ -79,13 +79,7 @@ export default function NotificacoesPage() {
   const [filtroTipo, setFiltroTipo] = useState('todos');
   const [filtroStatus, setFiltroStatus] = useState('todas');
   const [busca, setBusca] = useState('');
-  const {
-    notificacoes: notificacoesHook,
-    naoLidas,
-    gerarNotificacoesAutomaticas,
-    isGerando,
-    limparAntigas,
-  } = useNotificacoes();
+  const { notificacoes: notificacoesHook, naoLidas, gerarNotificacoesAutomaticas, isGerando } = useNotificacoes();
 
   // Realtime subscription for instant notifications
   useEffect(() => {
@@ -214,10 +208,6 @@ export default function NotificacoesPage() {
             >
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">
-              <Trash2 className="h-4 w-4 mr-1" />
-              Limpar Antigas
             </Button>
             {naoLidas > 0 && (
               <Button
