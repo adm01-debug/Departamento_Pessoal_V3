@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -8,10 +8,12 @@ import { podeCancelarAdiantamento } from './adiantamentoEdicao';
 
 export function AdiantamentosTable({
   adiantamentos,
+  onCriar,
   fmt,
   onUpdateStatus,
   cn,
 }: {
+  onCriar?: () => void;
   adiantamentos: AdiantamentoItem[];
   fmt: (v: number | null) => string;
   onUpdateStatus: (v: { id: string; status: AdiantamentoStatus }) => void;
@@ -92,11 +94,12 @@ export function AdiantamentosTable({
           </TableRow>
         ))}
         {adiantamentos.length === 0 && (
-          <TableRow>
-            <TableCell colSpan={6} className="text-center py-12 text-muted-foreground italic">
-              Nenhuma solicitação de adiantamento.
-            </TableCell>
-          </TableRow>
+          <TableEmpty
+            colSpan={6}
+            titulo="Nenhuma solicitação de adiantamento"
+            descricao={onCriar ? undefined : 'As solicitações de adiantamento aparecem aqui depois de enviadas.'}
+            acao={onCriar ? { label: 'Novo adiantamento', onClick: onCriar, icon: null } : undefined}
+          />
         )}
       </TableBody>
     </Table>

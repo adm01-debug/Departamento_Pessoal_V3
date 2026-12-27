@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -39,6 +40,7 @@ import {
   Pencil,
   Archive,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateTablePayload } from '@/schemas/validate';
 import { StatusBadge } from '@/components/ui/status-badge';
@@ -490,8 +492,10 @@ const AdminRegimentoInternoPage = () => {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
             </div>
           ) : regimentoQuery.isError ? (
             <EstadoErroConsulta
@@ -500,7 +504,7 @@ const AdminRegimentoInternoPage = () => {
               onTentarNovamente={() => void regimentoQuery.refetch()}
             />
           ) : documentos.length === 0 ? (
-            <div className="text-muted-foreground text-sm">Nenhum documento criado ainda.</div>
+            <EmptyState className="py-12" icon={FileText} title="Nenhum documento criado ainda" />
           ) : (
             <div className="space-y-2">
               {documentos.map((d) => (

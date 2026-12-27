@@ -1,5 +1,8 @@
 import * as React from 'react';
+import type { LucideIcon } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { EmptyState, type EmptyAction } from './empty-state';
 type TableProps = React.HTMLAttributes<HTMLTableElement> & { cabecalhoFixo?: boolean };
 const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, cabecalhoFixo = false, ...props }, ref) => (
   <div className={cn('relative w-full overflow-auto', cabecalhoFixo && 'md:max-h-[75vh]')}>
@@ -54,4 +57,58 @@ const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<
   )
 );
 TableCell.displayName = 'TableCell';
+/**
+ * Vazio de tabela (E121). Uma `TableRow` sem hover com um único `TableCell`
+ * `colSpan` — dentro, `EmptyState` com ícone, título, descrição e ação. O
+ * `sticky left-4` + `max-w-[calc(100vw-6rem)]` mantém o vazio centralizado na
+ * parte visível quando a tabela rola para o lado (celular).
+ *
+ * `filtrado`: há busca ou filtro ativo e o resultado veio vazio — troca a mensagem
+ * de "nada cadastrado" por "nenhum resultado com este filtro" e mostra
+ * "Limpar filtro" ligado a `onLimpar`.
+ */
+export function TableEmpty({
+  colSpan,
+  icon,
+  titulo,
+  descricao,
+  acao,
+  filtrado = false,
+  onLimpar,
+  iconeFiltro,
+  tituloFiltrado = 'Nenhum resultado com este filtro',
+  descricaoFiltrado = 'Tente outro termo ou limpe o filtro para ver tudo.',
+}: {
+  colSpan: number;
+  icon?: LucideIcon;
+  titulo: string;
+  descricao?: string;
+  acao?: EmptyAction;
+  filtrado?: boolean;
+  onLimpar?: () => void;
+  iconeFiltro?: LucideIcon;
+  tituloFiltrado?: string;
+  descricaoFiltrado?: string;
+}) {
+  return (
+    <TableRow className="hover:bg-transparent">
+      <TableCell colSpan={colSpan} className="p-0">
+        <div className="sticky left-4 max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-6rem)]">
+          {filtrado ? (
+            <EmptyState
+              icon={iconeFiltro ?? Search}
+              title={tituloFiltrado}
+              description={descricaoFiltrado}
+              action={onLimpar ? { label: 'Limpar filtro', onClick: onLimpar, icon: null } : undefined}
+              className="py-12"
+            />
+          ) : (
+            <EmptyState icon={icon} title={titulo} description={descricao} secondaryAction={acao} className="py-12" />
+          )}
+        </div>
+      </TableCell>
+    </TableRow>
+  );
+}
+
 export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell };

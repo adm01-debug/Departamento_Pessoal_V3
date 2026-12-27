@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,6 +24,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { AlertCircle, Flame, ShieldCheck, Timer, Plus, ClipboardCheck, QrCode, Pencil, Trash2 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
@@ -455,7 +457,11 @@ export default function AdminExtintoresPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-muted-foreground">Carregando...</p>
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
           ) : extintoresQuery.isError ? (
             <EstadoErroConsulta
               variante="compacto"
@@ -463,7 +469,7 @@ export default function AdminExtintoresPage() {
               onTentarNovamente={() => void extintoresQuery.refetch()}
             />
           ) : extintores.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum extintor cadastrado.</p>
+            <EmptyState className="py-12" icon={Flame} title="Nenhum extintor cadastrado" />
           ) : (
             <Table>
               <TableHeader>
