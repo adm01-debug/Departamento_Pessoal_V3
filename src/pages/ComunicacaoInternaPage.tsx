@@ -46,6 +46,7 @@ import {
 } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const tipoColors: Record<string, string> = {
   aviso: 'bg-warning/15 text-warning',
@@ -67,6 +68,7 @@ const statusEticaColors: Record<string, NonNullable<React.ComponentProps<typeof 
 };
 
 export default function ComunicacaoInternaPage() {
+  const [aba, setAba] = useAbaNaUrl('comunicados', ['comunicados', 'etica']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { user, isAdmin, hasRole } = useAuth();
@@ -364,7 +366,7 @@ export default function ComunicacaoInternaPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="comunicados">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList className="mb-4">
             <TabsTrigger value="comunicados">
               <Megaphone className="mr-1 h-4 w-4" />

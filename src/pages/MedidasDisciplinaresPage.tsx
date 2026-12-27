@@ -35,10 +35,12 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
 import { Plus, AlertTriangle } from 'lucide-react';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
 
 export default function MedidasDisciplinaresPage() {
+  const [aba, setAba] = useAbaNaUrl('lista', ['lista', 'kanban']);
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -272,7 +274,7 @@ export default function MedidasDisciplinaresPage() {
           </Dialog>
         </div>
 
-        <Tabs defaultValue="lista" className="mt-4">
+        <Tabs value={aba} onValueChange={setAba} className="mt-4">
           <TabsList>
             <TabsTrigger value="lista">Lista</TabsTrigger>
             <TabsTrigger value="kanban">Workflow (Kanban)</TabsTrigger>

@@ -27,6 +27,7 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useFormGuard } from '@/hooks/useFormGuard';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useServerValidation } from '@/hooks/useServerValidation';
 import { SearchX } from 'lucide-react';
 
@@ -37,7 +38,7 @@ export default function EmpresaFormPage() {
   const qc = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<EmpresaSchemaInput>();
-  const [activeTab, setActiveTab] = useState('geral');
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral']);
   const isEditing = !!id;
 
   const {

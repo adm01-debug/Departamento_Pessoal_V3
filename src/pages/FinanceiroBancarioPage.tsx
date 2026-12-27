@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Landmark, FileDown, History, Settings, CheckCircle, Loader2, Download, Plus, Upload } from 'lucide-react';
 import { useCallback, useEffect, useId, useState } from 'react';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import type { CNABConfig } from '@/services';
 import { cnabService, folhaService } from '@/services';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -25,6 +26,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
 
 export default function FinanceiroBancarioPage() {
+  const [aba, setAba] = useAbaNaUrl('remessas', ['remessas', 'pix']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -496,7 +498,7 @@ export default function FinanceiroBancarioPage() {
               </Card>
             </div>
 
-            <Tabs defaultValue="remessas" className="w-full">
+            <Tabs value={aba} onValueChange={setAba} className="w-full">
               <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-4">
                 <TabsTrigger value="remessas">Remessas CNAB</TabsTrigger>
                 <TabsTrigger value="pix">Lotes PIX</TabsTrigger>

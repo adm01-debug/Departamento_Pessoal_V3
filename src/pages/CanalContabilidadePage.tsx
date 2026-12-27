@@ -39,6 +39,7 @@ import {
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatDateTime } from '@/utils/format';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const categoriaLabels: Record<ThreadCategoria, string> = {
   folha: 'Folha',
@@ -63,6 +64,7 @@ const statusLabels: Record<ThreadStatus, string> = {
 };
 
 export default function CanalContabilidadePage() {
+  const [aba, setAba] = useAbaNaUrl('mensagens', ['mensagens', 'contatos']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -180,7 +182,7 @@ export default function CanalContabilidadePage() {
         title="Canal Contabilidade"
         description="Envie solicitações, arquivos e acompanhe respostas da contabilidade em um só lugar."
       >
-        <Tabs defaultValue="mensagens">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList>
             <TabsTrigger value="mensagens">
               <MessageSquare className="h-4 w-4 mr-2" />

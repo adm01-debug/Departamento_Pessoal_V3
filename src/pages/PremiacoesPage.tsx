@@ -44,6 +44,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { premiacoesService, PERIODO_SEM_DATA } from '@/services/premiacoesService';
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/hooks/useAuth';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RewardsSimulator } from '@/components/premiacoes/RewardsSimulator';
 import { CampaignWizard } from '@/components/premiacoes/CampaignWizard';
@@ -127,7 +128,7 @@ export default function PremiacoesPage() {
   const podeGerirCampanhas = hasRole('admin') || hasRole('rh');
   const queryClient = useQueryClient();
   const [rascunhoExcluir, setRascunhoExcluir] = React.useState<{ id: string; nome: string } | null>(null);
-  const [activeTab, setActiveTab] = React.useState('campanhas');
+  const [activeTab, setActiveTab] = useAbaNaUrl('campanhas', ['campanhas', 'pagamentos', 'simulador', 'auditoria']);
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
   const [periodoFiltro, setPeriodoFiltro] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
 
@@ -150,7 +151,7 @@ export default function PremiacoesPage() {
         /* sessionStorage indisponível: a contagem segue pelo guard de mount */
       }
     }
-    setActiveTab(valor);
+    setAba(valor);
   };
 
   const {

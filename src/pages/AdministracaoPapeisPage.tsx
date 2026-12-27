@@ -38,6 +38,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { KeyRound, Lock, Plug, Plus, RotateCcw, ShieldAlert, ShieldCheck, UserCog } from 'lucide-react';
 import { useDpUserRoles, type AtribuicaoComEstado, type UsuarioComPapeis } from '@/hooks/useDpUserRoles';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useMcpConfig } from '@/hooks/useMcpConfig';
 import {
   PAPEIS_DP,
@@ -90,6 +91,7 @@ function identificacao(usuario: UsuarioComPapeis): string {
 }
 
 export default function AdministracaoPapeisPage() {
+  const [aba, setAba] = useAbaNaUrl('papeis', ['papeis', 'gateway']);
   const idUsuario = useId();
   const idPapel = useId();
   const idVencimento = useId();
@@ -171,7 +173,7 @@ export default function AdministracaoPapeisPage() {
           </Card>
         )}
 
-        <Tabs defaultValue="papeis" className="space-y-4">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
           <TabsList className="p-1">
             <TabsTrigger value="papeis">Papéis de acesso</TabsTrigger>
             <TabsTrigger value="gateway">Gateway MCP</TabsTrigger>
