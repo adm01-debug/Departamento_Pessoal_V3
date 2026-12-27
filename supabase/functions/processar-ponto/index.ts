@@ -1,3 +1,4 @@
+import { type FeriadoCadastrado, feriadoValeEm, type Local, lugarPorDepartamento } from '../_shared/feriadoDoLocal.ts';
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
@@ -346,11 +347,16 @@ serve(async (req) => {
       : 10;
 
     // Feriados da empresa (ou globais) dentro do período processado.
-    const { data: feriadosRows } = await supabase
-      .from('feriados')
-      .select('data')
-      .or(`empresa_id.eq.${empresaId},empresa_id.is.null`);
-    const feriados = new Set((feriadosRows ?? []).map((f: any) => f.data));
+    // Cada pessoa segue os feriados de onde trabalha. Falha de leitura para tudo:
+    // sem a lista, hora de feriado sairia a 50% em silêncio.
+    const [feriadosRes, departamentosRes, empresaRes] = await Promise.all([
+      supabase.from('feriados').select('data, uf, cidade').or(`empresa_id.eq.${empresaId},empresa_id.is.null`),
+      supabase.from('departamentos').select('nome, uf, cidade').eq('empresa_id', empresaId).eq('ativo', true),
+      supabase.from('empresas').select('uf, cidade').eq('id', empresaId).maybeSingle(),
+    ]);
+    for (const r of [feriadosRes, departamentosRes, empresaRes]) if (r.error) throw r.error;
+    const feriados = (feriadosRes.data ?? []) as FeriadoCadastrado[];
+    const lugarDe = lugarPorDepartamento((departamentosRes.data ?? []) as any[], empresaRes.data as Local | null);
 
     // 'Hoje' no calendário das batidas (America/Sao_Paulo) — entre 21h e
     // meia-noite em BRT o dia UTC já virou e uma jornada aberta receberia
@@ -446,7 +452,9 @@ serve(async (req) => {
         toleranciaEmpresa
       );
       // DSR = domingo, feriado ou folga marcada na grade (dia_util=false).
-      const ehDsr = diaSemana === 0 || feriados.has(dataRef) || jornada.folga === true;
+      const lugar = lugarDe(colab?.departamento);
+      const ehFeriado = feriados.some((f) => f.data === dataRef && feriadoValeEm(f, lugar));
+      const ehDsr = diaSemana === 0 || ehFeriado || jornada.folga === true;
       const r = apurarDia(batidas, dataRef, jornada, ehDsr, dataRef === hojeISO);
 
       // ponto-jorn-0219: violações de jornada que a apuração de horas não

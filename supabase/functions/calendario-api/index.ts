@@ -17,6 +17,8 @@
  *   { "acao": "dia_util",          "empresa_id", "data": "AAAA-MM-DD" }
  *   { "acao": "somar_horas_uteis", "empresa_id", "inicio": "<ISO com fuso>", "horas": 8 }
  *   { "acao": "horas_uteis_entre", "empresa_id", "inicio": "<ISO com fuso>", "fim": "<ISO com fuso>" }
+ * Todas aceitam "uf" e "cidade" (mesma grafia do cadastro de feriados): aí só contam os feriados
+ * daquele lugar. Sem eles, contam os de todas as unidades.
  * Toda resposta traz o expediente usado, para quem calcula localmente contar
  * igual ao DP. A lista de feriados traz `versao` (muda quando a lista muda).
  */
@@ -82,12 +84,19 @@ serve(async (req: Request): Promise<Response> => {
       p_expediente_fim: EXPEDIENTE.fim,
       p_fuso: EXPEDIENTE.fuso,
     };
-    const base = { acao: pedido.acao, empresa_id: pedido.empresa_id, expediente: EXPEDIENTE };
+    const lugar = { ...(pedido.uf ? { p_uf: pedido.uf } : {}), ...(pedido.cidade ? { p_cidade: pedido.cidade } : {}) };
+    const base = {
+      acao: pedido.acao,
+      empresa_id: pedido.empresa_id,
+      uf: pedido.uf ?? null,
+      cidade: pedido.cidade ?? null,
+      expediente: EXPEDIENTE,
+    };
 
     switch (pedido.acao) {
       case 'feriados': {
         const { data, error } = await admin.rpc('calendario_feriados', {
-          p_empresa_id: pedido.empresa_id, p_de: pedido.de, p_ate: pedido.ate,
+          p_empresa_id: pedido.empresa_id, p_de: pedido.de, p_ate: pedido.ate, ...lugar,
         });
         if (error) throw new Error(`calendario_feriados: ${error.code ?? 'erro'}`);
         const feriados = (data ?? []) as unknown[];
@@ -95,21 +104,21 @@ serve(async (req: Request): Promise<Response> => {
       }
       case 'dia_util': {
         const { data, error } = await admin.rpc('calendario_eh_dia_util', {
-          p_empresa_id: pedido.empresa_id, p_data: pedido.data,
+          p_empresa_id: pedido.empresa_id, p_data: pedido.data, ...lugar,
         });
         if (error) throw new Error(`calendario_eh_dia_util: ${error.code ?? 'erro'}`);
         return json({ ...base, data: pedido.data, dia_util: data === true });
       }
       case 'somar_horas_uteis': {
         const { data, error } = await admin.rpc('calendario_somar_horas_uteis', {
-          p_empresa_id: pedido.empresa_id, p_inicio: pedido.inicio, p_horas: pedido.horas, ...expediente,
+          p_empresa_id: pedido.empresa_id, p_inicio: pedido.inicio, p_horas: pedido.horas, ...expediente, ...lugar,
         });
         if (error) throw new Error(`calendario_somar_horas_uteis: ${error.code ?? 'erro'}`);
         return json({ ...base, inicio: pedido.inicio, horas: pedido.horas, prazo: data });
       }
       case 'horas_uteis_entre': {
         const { data, error } = await admin.rpc('calendario_horas_uteis_entre', {
-          p_empresa_id: pedido.empresa_id, p_inicio: pedido.inicio, p_fim: pedido.fim, ...expediente,
+          p_empresa_id: pedido.empresa_id, p_inicio: pedido.inicio, p_fim: pedido.fim, ...expediente, ...lugar,
         });
         if (error) throw new Error(`calendario_horas_uteis_entre: ${error.code ?? 'erro'}`);
         return json({ ...base, inicio: pedido.inicio, fim: pedido.fim, horas_uteis: Number(data) });
