@@ -57,7 +57,7 @@ describe('AssinarContratoPage', () => {
 
   it('com CPF informado pelo RH, só lê depois de digitar o CPF', async () => {
     abrir(
-      { data: { requer_cpf: true }, error: null },
+      { data: { requer_cpf: true, message: 'Este CPF não é o do contrato.' }, error: null },
       { data: { contrato_id: 'c1', status: 'enviado', requer_cpf: true }, error: null }
     );
     const ler = await screen.findByRole('button', { name: 'Ler contrato completo' });
@@ -71,6 +71,25 @@ describe('AssinarContratoPage', () => {
     await vi.waitFor(() => expect(erro).toHaveBeenCalledWith(expect.stringContaining('Este CPF não é o do contrato')));
     expect(screen.queryByTitle('Texto do contrato')).toBeNull();
   });
+
+  it.each(['Este CPF não é o do contrato.', 'Este link foi bloqueado por excesso de tentativas.'])(
+    'recusa na assinatura mostra o motivo e não dá o contrato por assinado: %s',
+    async (message) => {
+      abrir(null);
+      const consulta = rpc.getMockImplementation()!;
+      rpc.mockImplementation((nome: string) =>
+        nome === 'contrato_assinar_por_token'
+          ? Promise.resolve({ data: { success: false, message }, error: null })
+          : consulta(nome)
+      );
+      await userEvent.type(await screen.findByLabelText('CPF'), '11122233344');
+      await userEvent.type(screen.getByLabelText(/nome completo/i), 'Pessoa Ficticia');
+      await userEvent.click(screen.getByRole('checkbox'));
+      await userEvent.click(screen.getByRole('button', { name: /assinar/i }));
+      await vi.waitFor(() => expect(erro).toHaveBeenCalledWith(message));
+      expect(screen.queryByText(/assinado com sucesso/i)).toBeNull();
+    }
+  );
 
   it('link cancelado pelo RH explica o que fazer', async () => {
     abrir(null, { data: null, error: new Error('Token revogado') });

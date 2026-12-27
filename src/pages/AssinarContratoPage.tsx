@@ -57,8 +57,8 @@ export default function AssinarContratoPage() {
         p_cpf: cpf.replace(/\D/g, '') || undefined,
       });
       if (error) throw error;
-      const res = data as unknown as { html?: string; requer_cpf?: boolean } | null;
-      if (res?.requer_cpf) throw new Error('Este CPF não é o do contrato. Confira o número ou fale com o RH.');
+      const res = data as unknown as { html?: string; requer_cpf?: boolean; message?: string } | null;
+      if (res?.requer_cpf) throw new Error(res.message ?? 'Digite o CPF para ler o contrato.');
       if (!res?.html) throw new Error('O texto do contrato não está disponível. Fale com o RH.');
       setTextoContrato(res.html);
     } catch (e) {
