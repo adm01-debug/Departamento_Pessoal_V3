@@ -215,7 +215,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '^\s*color-scheme:' src/index.css` = 2 linhas (hoje 0). No tema escuro, `getComputedStyle` do campo de mês de /provisoes dá color-scheme `dark` (hoje `normal`), e o relógio de Nova Escala (/escalas) e o calendário de /provisoes e /holerites aparecem claros. No tema claro continuam escuros. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E009 — Tornar legível a linha do tempo de Afastamentos no tema escuro
 
