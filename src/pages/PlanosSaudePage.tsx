@@ -536,6 +536,7 @@ export default function PlanosSaudePage() {
                           <Button
                             variant="ghost"
                             size="sm"
+                            aria-expanded={expandedPlano === p.id}
                             onClick={(e) => {
                               e.stopPropagation();
                               setExpandedPlano(expandedPlano === p.id ? null : p.id);

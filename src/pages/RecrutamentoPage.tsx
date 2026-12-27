@@ -853,7 +853,7 @@ export default function RecrutamentoPage() {
                                         setVagaDaCandidatura('');
                                         setCandidatoParaVaga(cand);
                                       }}
-                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
                                     >
                                       <Plus className="h-4 w-4" />
                                     </Button>
@@ -866,7 +866,7 @@ export default function RecrutamentoPage() {
                                         setCandidatoEditando(cand);
                                         setFormCandidatoAberto(true);
                                       }}
-                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
                                     >
                                       <Pencil className="h-4 w-4" />
                                     </Button>
@@ -876,7 +876,7 @@ export default function RecrutamentoPage() {
                                       aria-label={`Excluir ${cand.nome}`}
                                       data-testid={`excluir-candidato-${cand.id}`}
                                       onClick={() => setCandidatoParaExcluir(cand)}
-                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-0 group-hover:opacity-100 transition-all"
+                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
                                     >
                                       <Trash2 className="h-4 w-4" />
                                     </Button>

@@ -549,7 +549,7 @@ export function AlertasKpiTab() {
                               variant="ghost"
                               size="icon"
                               aria-label="Excluir"
-                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

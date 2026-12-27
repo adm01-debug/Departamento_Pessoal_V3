@@ -2138,7 +2138,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '[" ]opacity-0 (transition-opacity )?group-hover(/json)?:opacity-100' src/pages src/components -g '*.tsx' -g '!**/__tests__/**' -g '!AvaliacaoPage.tsx' -g '!**/avaliacao/**' | wc -l` = 7, só os decorativos (hoje 36). A 375 com toque emulado, os botões de /notificacoes e dos cartões de /colaboradores aparecem sem passar o mouse; em /locais-trabalho e /auditoria, aparecem ao rolar a tabela para o lado. A 1366x768, os botões de linha estão sempre visíveis e, com Tab, os botões dos cartões do /dashboard e a foto do /perfil aparecem ao receber foco.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E133 — Tornar os 10 cartões clicáveis do dashboard acessíveis por teclado
 
@@ -2152,7 +2152,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -UPo '<MotionCard[^>]*onClick=\{' src/components/dashboard/AnalyticsSection.tsx | rg -c onClick` sem resultado (hoje 5). `rg -UPo '<motion\.div[^>]*onClick=\{' src/components/dashboard/analytics/widgets.tsx | rg -c onClick` sem resultado (hoje 3). `rg -c 'window\.location\.assign' src/components/dashboard/MetricCard.tsx` sem resultado (hoje 2). npx vitest run src/components/**tests**/AnalyticsSection.test.tsx src/components/**tests**/MetricCard.test.tsx src/components/**tests**/DashboardEntrada.test.ts passa. A 1366x768, em /dashboard, Tab chega a cada cartão com destino, o anel de foco aparece inteiro em volta do cartão e Enter abre a tela. Clicar em qualquer parte do cartão continua abrindo, e o ícone de informação ainda mostra a explicação. A 375 e a 1920 o tamanho dos cartões não muda.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E051, E084, E132
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E134 — Abrir o detalhe de provisões e de execuções de workflow pelo teclado
 
@@ -2167,7 +2167,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'Ver detalhes da execução' src/pages/ProvisoesPage.tsx src/pages/WorkflowsPage.tsx` = 2 linhas (hoje 0). `rg -n 'aria-expanded=' src/pages/PlanosSaudePage.tsx src/pages/SegurosVidaPage.tsx` = 2 linhas (hoje 0). `rg -c '>SLA</TableHead>' src/pages/WorkflowsPage.tsx` = 1 (hoje 2). Em /provisoes (Logs e Auditoria) e /workflows (Execuções), só com Tab e Enter, o detalhe abre e fecha pelo botão e pelo Esc. Em /workflows há 7 cabeçalhos para 7 colunas. Em 1366 px o botão de olho aparece inteiro. Os 2 testes passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E075, E117, E119
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E135 — Ligar os rótulos soltos aos campos de cadastro e consulta
 
