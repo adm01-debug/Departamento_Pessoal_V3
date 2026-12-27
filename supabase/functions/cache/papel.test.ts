@@ -48,7 +48,9 @@ Deno.test("cache: só coluna da própria tabela; tabela ligada e coluna fora da 
 Deno.test("cache: sem pedir coluna, sai a lista fechada e sempre da empresa conferida", async () => {
   const r = await chamar(handler, { papel: "rh", corpo: { ...consulta("colaboradores"), query: { limit: 7 } } });
   const pedido = r.acessos[0].filtros;
-  assertEquals(/cpf|salario|conta|pix|rg|\*|\(/.test(pedido.get("select")!), false);
+  const colunas = pedido.get("select")!.split(",");
+  const sigilosas = ["*", "cpf", "rg", "pis_pasep", "salario_base", "agencia", "conta", "pix_chave", "email", "celular"];
+  assertEquals(colunas.filter((c) => sigilosas.includes(c) || !/^[a-z_]+$/.test(c)), []);
   assertEquals(pedido.get("empresa_id"), `eq.${EMPRESA}`);
   const ok = await chamar(handler, { papel: "rh", corpo: comColunas({ select: "id, nome", orderBy: "nome" }) });
   assertEquals([ok.status, ok.acessos[0].filtros.get("select"), ok.acessos[0].filtros.get("order")], [200, "id,nome", "nome.asc"]);
