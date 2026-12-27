@@ -20,8 +20,15 @@ async function rodar({ relatorio = 403, limpeza = 410, login = 200, empresas = [
     if (caminho === '/rest/v1/user_empresas') return responder(200, empresas);
     const funcao = caminho.replace('/functions/v1/', '');
     if (!['relatorio', 'limpeza'].includes(funcao)) return responder(200, {});
-    recebidos.push({ funcao, corpo: JSON.parse(corpo), autorizacao: req.headers.authorization, origem: req.headers.origin });
-    return responder(funcao === 'relatorio' ? relatorio : limpeza, { data: [{ dado: 'conteudo-que-nao-pode-aparecer' }] });
+    recebidos.push({
+      funcao,
+      corpo: JSON.parse(corpo),
+      autorizacao: req.headers.authorization,
+      origem: req.headers.origin,
+    });
+    return responder(funcao === 'relatorio' ? relatorio : limpeza, {
+      data: [{ dado: 'conteudo-que-nao-pode-aparecer' }],
+    });
   });
   await new Promise((pronto) => servidor.listen(0, '127.0.0.1', pronto));
   const filho = spawn('bash', [SCRIPT], {

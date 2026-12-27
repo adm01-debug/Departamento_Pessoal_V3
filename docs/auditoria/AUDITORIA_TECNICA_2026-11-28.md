@@ -472,7 +472,7 @@ Logo abaixo do corte: backup externo com restauração testada, staging, motor �
 
 O sistema evoluiu em um mês: fechou as duas falhas mais graves de permissão de 28/11, unificou o imposto, eliminou o acesso anônimo e tem um CI melhor
 que o de muita empresa grande. A maturidade é de um produto em fim de construção, não de um sistema pronto para pagar gente sem conferência: o cálculo da
-folha no servidor não grava, o do navegador pode gravar incompleto, um colaborador consegue ver a folha e aprovar a própria hora extra, e quando algo
+folha no servidor não grava, o do navegador pode gravar incompleto, há itens de autorização em correção, e quando algo
 falha ninguém é avisado. Quase tudo isso se resolve com mudanças pequenas. Com os quick wins e o sprint 1 a nota projetada fica perto de 7 (estimativa);
 passar de 8 exige staging, motor único no servidor, restauração de backup ensaiada e uma segunda pessoa revisando a lógica de dinheiro.
 
