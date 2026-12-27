@@ -18,15 +18,18 @@ export {
   conferirTabelas,
   divisorDaHora,
   divisoresDoMes,
+  dobraForaDoInss,
   divisorSemDia,
+  jornadaPadrao,
   lerDivisores,
+  lerJornadas,
   pesoDaHora,
   salarioMinimo,
   tabelaPlr,
   tabelaSalarioFamilia,
   TabelaLegalAusenteError,
 } from '../../supabase/functions/_shared/tabelasLegais';
-export type { DivisorPorData, Referencia } from '../../supabase/functions/_shared/tabelasLegais';
+export type { DivisorPorData, JornadaPorData, Referencia } from '../../supabase/functions/_shared/tabelasLegais';
 
 /** Mínimo por ano, para quem precisa do último conhecido (piso do cadastro). */
 export const SALARIO_MINIMO_POR_ANO: Record<string, number> = Object.fromEntries(

@@ -147,6 +147,31 @@ serve(async (req: Request): Promise<Response> => {
       );
     }
 
+    // 5c) Líquido negativo só fecha com a decisão do RH para aquele valor. O gatilho
+    // trg_folha_negativa_nao_fecha é a trava; aqui a recusa sai com o motivo.
+    const { data: negativos, error: negErr } = await admin
+      .from('folha_itens')
+      .select('colaborador_id, total_liquido')
+      .eq('folha_id', folhaId)
+      .lt('total_liquido', 0);
+    if (negErr) return createErrorResponse('Erro ao conferir a folha', 500, 'FOLHA_LOAD_ERROR');
+    if (negativos?.length) {
+      const { data: decisoes, error: decErr } = await admin
+        .from('folha_liquido_negativo')
+        .select('colaborador_id, valor_liquido')
+        .eq('folha_id', folhaId);
+      if (decErr) return createErrorResponse('Erro ao conferir a folha', 500, 'FOLHA_LOAD_ERROR');
+      const chave = (c: unknown, v: unknown) => `${c}|${Number(v).toFixed(2)}`;
+      const decididos = new Set((decisoes ?? []).map((d) => chave(d.colaborador_id, d.valor_liquido)));
+      const semDecisao = negativos.filter((n) => !decididos.has(chave(n.colaborador_id, n.total_liquido))).length;
+      if (semDecisao > 0) {
+        return createErrorResponse(
+          `Folha não encerrada: ${semDecisao} pessoa(s) com líquido negativo sem decisão do RH.`,
+          422, 'FOLHA_LIQUIDO_NEGATIVO',
+        );
+      }
+    }
+
     // 6) Integridade financeira: holerites + folha_itens (cruzamento duplo)
     const integrity = await verifyFolhaIntegrity(admin, folhaId, folha);
     if (!integrity.ok) {

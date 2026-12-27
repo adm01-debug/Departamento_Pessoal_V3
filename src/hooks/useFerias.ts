@@ -3,8 +3,31 @@ import { feriasService } from '@/services';
 import { useEmpresas } from './useEmpresas';
 import { auditLogger } from '@/utils/auditLogger';
 import { toast } from 'sonner';
-import type { Insertable, Updatable } from '@/integrations/supabase/database.types';
+import type { Insertable, Tables, Updatable } from '@/integrations/supabase/database.types';
 import { safeErrorMessage } from '@/utils/safeError';
+import { edgeFunctionsService } from '@/services/edgeFunctionsService';
+
+/**
+ * A tela grava o recibo pelo salário-base; o servidor refaz com a média de horas
+ * extras do período aquisitivo e os dependentes do cadastro. Só RH e administrador
+ * podem: pedido feito por gestor fica com o valor do salário até o RH conferir.
+ */
+async function gravarRecibo(ferias: Tables<'ferias'>): Promise<boolean> {
+  try {
+    await edgeFunctionsService.calcularFerias({
+      ferias_id: ferias.id,
+      colaborador_id: ferias.colaborador_id,
+      periodo_aquisitivo_id: ferias.periodo_aquisitivo_id ?? undefined,
+      salario_base: Number(ferias.salario_base),
+      dias_ferias: ferias.dias_gozo,
+      dias_abono: ferias.dias_abono ?? 0,
+      competencia: ferias.data_inicio.slice(0, 7),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function useFerias(params?: { page?: number; limit?: number; search?: string; status?: string }) {
   const { empresaAtual } = useEmpresas();
@@ -22,9 +45,10 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
 
   const createMutation = useMutation({
     mutationFn: async (data: Insertable<'ferias'>) => {
-      return await feriasService.criar({ ...data, empresa_id: empresaId });
+      const ferias = await feriasService.criar({ ...data, empresa_id: empresaId });
+      return { ferias, calculado: await gravarRecibo(ferias) };
     },
-    onSuccess: (data) => {
+    onSuccess: ({ ferias: data, calculado }) => {
       qc.invalidateQueries({ queryKey: ['ferias', empresaId] });
       qc.invalidateQueries({ queryKey: ['ferias-resumo-colaborador'] });
       qc.invalidateQueries({ queryKey: ['periodos-aquisitivos'] });
@@ -35,7 +59,11 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
         empresa_id: empresaId,
         dados_novos: data,
       });
-      toast.success('Solicitação de férias criada com sucesso');
+      if (calculado) toast.success('Solicitação de férias criada com sucesso');
+      else
+        toast.warning(
+          'Férias criadas com o valor do salário-base. Falta o RH conferir a média de horas extras e os dependentes antes de aprovar.'
+        );
     },
     onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao criar solicitação de férias.')),
   });

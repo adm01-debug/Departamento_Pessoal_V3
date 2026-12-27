@@ -2,7 +2,8 @@
 // O recibo já pagou férias, 1/3 e 1ª parcela do 13º: a folha paga só os dias trabalhados.
 // INSS de 01/2027 com a tabela de 2026 (provisória): 7,5% até 1.621,00; 9% até 2.902,84;
 // 12% até 4.354,27, com os centavos cortados em cada faixa.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { calcularFerias } from '@/calculators/beneficios';
 import { folhaCalc } from '../folhaCalc';
 import {
   feriasDoMes,
@@ -10,6 +11,7 @@ import {
   salarioSemFerias,
   type FeriasRegistro,
 } from '../../../supabase/functions/_shared/feriasNaFolha';
+import { DOBRA_FORA_DO_INSS, definirDobraParaTeste } from '../../../supabase/functions/_shared/tabelasLegais';
 
 const registro = (r: Partial<FeriasRegistro>): FeriasRegistro => ({
   colaborador_id: 'a',
@@ -131,6 +133,39 @@ describe('férias na folha do mês', () => {
         'Folha não calculada: 1 férias de 01/2027 sem o recibo calculado (valor ou INSS)'
       );
     }
+  });
+});
+
+describe('férias em dobra (CLT, art. 137): a chave que espera o contador', () => {
+  // R$ 3.000,00, 30 dias em abril/2027, período vencido: recibo de 6.000,00 + 2.000,00.
+  const recibo = (inss: number) => [
+    registro({
+      data_inicio: '2027-04-01',
+      data_fim: '2027-04-30',
+      valor_ferias: 6000,
+      valor_terco: 2000,
+      descontos_inss: inss,
+      periodo: { em_dobra: true },
+    }),
+  ];
+  afterEach(() => definirDobraParaTeste());
+
+  it('desligada, como hoje: a dobra entra no INSS e no FGTS', () => {
+    expect(DOBRA_FORA_DO_INSS).toBe(false);
+    expect(calcularFerias(3000, 30, 0, 0, true, '2027-04').inss).toBe(921.5); // sobre 8.000,00
+    const r = folha(3000, '2027-04', recibo(921.5));
+    expect([r.inss, r.fgts, r.liquido]).toEqual([921.5, 640, 0]);
+    expect(linhas(r)[1057]).toBeUndefined();
+  });
+
+  it('ligada: recibo e folha tiram a dobra juntos', () => {
+    definirDobraParaTeste(true);
+    expect(calcularFerias(3000, 30, 0, 0, true, '2027-04').inss).toBe(368.58); // sobre 4.000,00
+    const r = folha(3000, '2027-04', recibo(368.58));
+    expect(linhas(r)).toMatchObject({ 1050: 3000, 1051: 1000, 1057: 4000 });
+    expect([r.inss, r.fgts, r.liquido]).toEqual([368.58, 320, 0]);
+    // Quem não está em dobra não muda.
+    expect(calcularFerias(3000, 30, 0, 0, false, '2027-04').inss).toBe(368.58);
   });
 });
 
