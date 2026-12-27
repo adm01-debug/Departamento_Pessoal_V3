@@ -31,18 +31,20 @@ GRANT EXECUTE ON FUNCTION public.comissao_pode_ver(uuid) TO authenticated, servi
 COMMENT ON FUNCTION public.comissao_pode_ver(uuid) IS
   'Le a comissao da empresa: administrador, autorizado e RH. Ajustar e outra permissao: comissao_pode_ajustar.';
 
--- audit-migration-style: allow-silent-drop as policies de leitura sao recriadas aqui, agora por comissao_pode_ver
+-- Nas policies a regra de comissao_pode_ver vai por extenso: a auditoria de tabelas por empresa
+-- reconhece estas duas funcoes.
+-- audit-migration-style: allow-silent-drop as policies de leitura sao recriadas aqui, agora tambem para o RH
 DROP POLICY IF EXISTS comissao_regras_select ON public.comissao_regras;
 CREATE POLICY comissao_regras_select ON public.comissao_regras
-  FOR SELECT TO authenticated USING (public.comissao_pode_ver(empresa_id));
+  FOR SELECT TO authenticated USING (public.comissao_pode_ajustar(empresa_id) OR public.pode_gerir_rh(empresa_id));
 -- audit-migration-style: allow-silent-drop recriada logo abaixo nesta migration
 DROP POLICY IF EXISTS comissao_percentual_hist_select ON public.comissao_percentual_historico;
 CREATE POLICY comissao_percentual_hist_select ON public.comissao_percentual_historico
-  FOR SELECT TO authenticated USING (public.comissao_pode_ver(empresa_id));
+  FOR SELECT TO authenticated USING (public.comissao_pode_ajustar(empresa_id) OR public.pode_gerir_rh(empresa_id));
 -- audit-migration-style: allow-silent-drop recriada logo abaixo nesta migration
 DROP POLICY IF EXISTS comissao_percentual_autz_select ON public.comissao_percentual_autorizados;
 CREATE POLICY comissao_percentual_autz_select ON public.comissao_percentual_autorizados
-  FOR SELECT TO authenticated USING (public.comissao_pode_ver(empresa_id));
+  FOR SELECT TO authenticated USING (public.comissao_pode_ajustar(empresa_id) OR public.pode_gerir_rh(empresa_id));
 -- audit-migration-style: allow-silent-drop recriada logo abaixo nesta migration, com nome que diz a regra
 DROP POLICY IF EXISTS comissao_padrao_so_quem_ajusta ON public.parametros_sistema;
 -- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
