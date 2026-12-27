@@ -52,7 +52,7 @@ export function AcessoRestrito() {
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-12 text-center">
       <ShieldAlert className="h-16 w-16 text-destructive/60" />
-      <h2 className="text-h2 font-display text-foreground">Acesso Restrito</h2>
+      <h2 className="text-h3 font-display text-foreground">Acesso Restrito</h2>
       <p className="text-body text-muted-foreground max-w-md">
         Você não possui permissão para acessar esta página. Contate o administrador do sistema.
       </p>
@@ -78,7 +78,7 @@ export function ErroVerificacaoPermissao({ permission, detalhe }: { permission: 
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-12 text-center">
       <ShieldAlert className="h-16 w-16 text-warning/70" />
-      <h2 className="text-h2 font-display text-foreground">Não foi possível verificar seu acesso</h2>
+      <h2 className="text-h3 font-display text-foreground">Não foi possível verificar seu acesso</h2>
       <p className="text-body text-muted-foreground max-w-md">
         Isto não significa que você perdeu a permissão: a verificação em si falhou. Recarregue a página; se persistir,
         avise o administrador.
@@ -192,7 +192,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
           <ShieldCheck className="h-10 w-10 text-primary" />
         </div>
         <div className="space-y-2 max-w-sm">
-          <h2 className="text-h2 font-display text-foreground">Verificação em Dois Fatores</h2>
+          <h2 className="text-h3 font-display text-foreground">Verificação em Dois Fatores</h2>
           <p className="text-body text-muted-foreground">
             Esta área requer confirmação do seu autenticador. Informe o código de 6 dígitos do seu app TOTP.
           </p>
@@ -236,7 +236,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
           <ShieldCheck className="h-10 w-10 text-warning" />
         </div>
         <div className="space-y-2 max-w-md">
-          <h2 className="text-h2 font-display text-foreground">Autenticação de Dois Fatores Obrigatória</h2>
+          <h2 className="text-h3 font-display text-foreground">Autenticação de Dois Fatores Obrigatória</h2>
           <p className="text-body text-muted-foreground">
             Esta área privilegiada requer MFA habilitado. Configure o autenticador de dois fatores antes de prosseguir.
           </p>

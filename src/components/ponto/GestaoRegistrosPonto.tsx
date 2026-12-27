@@ -453,7 +453,7 @@ export function GestaoRegistrosPonto() {
                                 {r.entrada_esperada ? `${r.entrada_esperada} - ${r.saida_esperada}` : 'Não def.'}
                               </TableCell>
                               <TableCell
-                                className={`font-mono text-sm ${temAtraso ? 'text-destructive font-bold' : ''}`}
+                                className={`text-numeric text-sm ${temAtraso ? 'text-destructive font-bold' : ''}`}
                               >
                                 {formatTime(r.entrada_1)}
                               </TableCell>
