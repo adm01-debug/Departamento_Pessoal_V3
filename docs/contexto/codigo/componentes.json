@@ -9550,7 +9550,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 89,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

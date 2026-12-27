@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
+  "commit": "b3fea17337e90c2f29a9a52e720efae9c64fc1f0",
   "branch": "main",
-  "data_commit": "2026-12-27T15:24:31-03:00",
+  "data_commit": "2026-12-27T19:15:14Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b3fea17",
+    "data": "2026-12-27",
+    "assunto": "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)"
+   },
    {
     "sha": "25ac9dc",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "7ff0f70",
     "data": "2026-12-25",
     "assunto": "fix(design): botoes passam a medir 32/36/40 px (E075) (#1975)"
-   },
-   {
-    "sha": "c95db01",
-    "data": "2026-12-25",
-    "assunto": "chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)"
    }
   ],
-  "arquivos_mudados_7d": 1041,
+  "arquivos_mudados_7d": 1042,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 148
+    "mudancas": 150
    },
    {
     "pasta": "src/components/ponto",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 60
+    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5585,
-  "arquivos_codigo": 3130,
-  "linhas_codigo": 598136,
+  "arquivos_total": 5586,
+  "arquivos_codigo": 3131,
+  "linhas_codigo": 598188,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 458,
   "migrations": 1640,
   "cron_jobs": 45,
-  "testes": 1241,
+  "testes": 1242,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1327,8 +1327,8 @@
    "linhas": 3378
   },
   "src/components": {
-   "arquivos": 1342,
-   "linhas": 257944
+   "arquivos": 1343,
+   "linhas": 257996
   },
   "src/constants": {
    "arquivos": 11,

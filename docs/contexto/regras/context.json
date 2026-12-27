@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
+  "sha": "b3fea17337e90c2f29a9a52e720efae9c64fc1f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 18:34 UTC",
-  "files_total": 5603,
-  "code_files": 4854,
-  "code_lines": 715145
+  "generated_at": "2026-12-27 19:17 UTC",
+  "files_total": 5604,
+  "code_files": 4855,
+  "code_lines": 715197
  },
  "version": "1.3.2",
- "facts_hash": "6de3f48697350961",
+ "facts_hash": "e6c2494657d9ac32",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -414,7 +414,7 @@
   "languages": {
    ".sql": 1726,
    ".ts": 1466,
-   ".tsx": 1339,
+   ".tsx": 1340,
    ".mjs": 290,
    ".js": 15,
    ".cjs": 12,
@@ -118852,7 +118852,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1342,
+  "components_count": 1343,
   "hooks": [
    {
     "name": "useContacts",
@@ -120781,8 +120781,8 @@
   },
   {
    "module": "src/components",
-   "files": 1342,
-   "lines": 257944,
+   "files": 1343,
+   "lines": 257996,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -224855,6 +224855,26 @@
    {
     "file": "src/components/ui/__tests__/data-table-toolbar.test.tsx",
     "name": "abre uma gaveta com os filtros principais ao tocar no botão"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.test.tsx",
+    "name": "DialogContent — a janela nunca passa da viewport"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.test.tsx",
+    "name": "traz teto de altura e scroll interno por padrão"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.test.tsx",
+    "name": "quem passa o próprio max-h continua mandando (48 telas dependem disso)"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.test.tsx",
+    "name": "quem passa só max-h, sem overflow, ganha o scroll do primitivo"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.test.tsx",
+    "name": "largura e centragem seguem intactas"
    },
    {
     "file": "src/components/ui/__tests__/dropdown-menu.test.tsx",
@@ -362582,7 +362602,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 83
+   "lines": 89
   },
   "src/components/ui/dropdown-menu.tsx": {
    "path": "src/components/ui/dropdown-menu.tsx",
@@ -363252,6 +363272,18 @@
     "DataTableToolbar — filtros no mobile",
     "não mostra o botão de filtros quando não há filtros",
     "abre uma gaveta com os filtros principais ao tocar no botão"
+   ]
+  },
+  "src/components/ui/__tests__/dialog.test.tsx": {
+   "path": "src/components/ui/__tests__/dialog.test.tsx",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "DialogContent — a janela nunca passa da viewport",
+    "traz teto de altura e scroll interno por padrão",
+    "quem passa o próprio max-h continua mandando (48 telas dependem disso)",
+    "quem passa só max-h, sem overflow, ganha o scroll do primitivo",
+    "largura e centragem seguem intactas"
    ]
   },
   "src/components/ui/__tests__/dropdown-menu.test.tsx": {
@@ -422574,10 +422606,20 @@
   }
  },
  "git": {
-  "sha": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
+  "sha": "b3fea17337e90c2f29a9a52e720efae9c64fc1f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b3fea17",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)",
+    "files": [
+     "src/components/ui/__tests__/dialog.test.tsx",
+     "src/components/ui/dialog.tsx"
+    ]
+   },
    {
     "sha": "25ac9dc",
     "date": "2026-12-27",
@@ -424103,22 +424145,12 @@
      "src/pages/LoginPage.tsx",
      "src/pages/PesquisasClimaPage.tsx"
     ]
-   },
-   {
-    "sha": "dc1bf01",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: ponto não mostra \"Ponto Confirmado!\" quando a batida falha (#2018)",
-    "files": [
-     "src/components/__tests__/PontoClockRegister.test.tsx",
-     "src/components/ponto/PontoClockRegister.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/components/ponto/PontoClockRegister.tsx",
-    6
+    5
    ],
    [
     ".github/workflows/canonical-migrations.yml",

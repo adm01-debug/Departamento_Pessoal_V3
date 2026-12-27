@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1241,
+ "total": 1242,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1191
+  "unit": 1192
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 994
+   "arquivos": 995
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6004,6 +6004,15 @@
     "src/components/ui/data-table-toolbar.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/dialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/ui/dialog.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/ui/__tests__/dropdown-menu.test.tsx",
@@ -12109,6 +12118,7 @@
   "src/components/ui/crescimentoBarras.ts": 1,
   "src/components/ui/currency-input.tsx": 1,
   "src/components/ui/data-table-toolbar.tsx": 1,
+  "src/components/ui/dialog.tsx": 1,
   "src/components/ui/dropdown-menu.tsx": 1,
   "src/components/ui/entradaGlobal.ts": 5,
   "src/components/ui/estado-erro-consulta.tsx": 1,
