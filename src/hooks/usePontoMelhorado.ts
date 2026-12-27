@@ -80,7 +80,8 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
             'solicitacoes_ajuste_ponto',
             {
               ...payload,
-              status: payload.status || 'enviado',
+              // A tabela só aceita nascer 'pendente'; rascunho é a coluna ao lado.
+              status: 'pendente',
               rascunho: payload.status === 'rascunho',
               relatorio_conformidade,
             },
