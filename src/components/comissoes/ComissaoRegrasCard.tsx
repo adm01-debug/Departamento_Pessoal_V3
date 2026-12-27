@@ -31,7 +31,8 @@ export function ComissaoRegrasCard({ empresaId, podeAjustar }: { empresaId?: str
     queryKey: ['comissao-cargos', empresaId],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('cargos')
+        // Quem é autorizado a ajustar pode não ser do RH: a lista vem sem o salário do cargo.
+        .from('cargos_publicos')
         .select('id, nome')
         .eq('empresa_id', empresaId!)
         .eq('ativo', true)

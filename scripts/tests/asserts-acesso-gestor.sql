@@ -37,6 +37,10 @@ SELECT pg_temp.semeia('parametros_sistema','{"empresa_id":"00000000-0000-4000-80
 CREATE FUNCTION pg_temp.recusa(cmd text, msg text) RETURNS text LANGUAGE plpgsql AS
   $$ BEGIN EXECUTE cmd; RAISE EXCEPTION 'nao recusou'; EXCEPTION WHEN OTHERS THEN
        IF SQLERRM = 'nao recusou' THEN RAISE EXCEPTION 'FALHOU: %', msg; END IF; RETURN 'ok: ' || msg; END $$;
+-- o gestor tem auditoria.read, que abre outras telas dele; a trilha com valores continua so do RH
+INSERT INTO permissions(role,resource,action,allowed) SELECT r,'auditoria','read',true FROM unnest(ARRAY['gestor','rh']::app_role[]) r ON CONFLICT DO NOTHING;
+INSERT INTO audit_log_unified(source_table,empresa_id,action,payload) VALUES ('app','00000000-0000-4000-8000-0000000000a1','UPDATE','{"campo":"ficticio"}');
+INSERT INTO audit_log_unified_archive SELECT * FROM audit_log_unified;
 SET LOCAL session_replication_role=origin;
 
 SET LOCAL ROLE authenticated;
@@ -61,11 +65,13 @@ SELECT pg_temp.espera((SELECT count(*)=0 FROM pcs_grades_mercado('00000000-0000-
 SELECT pg_temp.espera(get_indicadores_pessoal('00000000-0000-4000-8000-0000000000a1') IS NOT NULL, 've indicadores da equipe');
 SAVEPOINT g; WITH d AS (DELETE FROM registros_ponto RETURNING 1) SELECT pg_temp.espera((SELECT count(*)=0 FROM d), 'nao apaga registro de ponto'); ROLLBACK TO g;
 SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores_publicos), 'diretorio');
+SELECT pg_temp.espera(tem_permissao(auth.uid(),'auditoria','read') AND (SELECT count(*)=0 FROM audit_log_unified) AND (SELECT count(*)=0 FROM audit_log_unified_archive), 'trilha com valores: nao ve, mesmo com auditoria.read');
 
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 SELECT 'papel: RH';
 SELECT pg_temp.espera((SELECT count(*)=3 FROM colaboradores) AND (SELECT cpf_proj='33333333333' AND salario_proj=3000 AND conta='3' FROM v_colaboradores_pii_projetada WHERE id='00000000-0000-4000-8000-0000000000c9'), 've CPF, salario e conta');
 SELECT pg_temp.espera((SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=1 FROM cargos) AND (SELECT count(*)=5 FROM storage.objects) AND (SELECT count(*)=2 FROM registros_ponto), 've atestado, cargo, arquivos e ponto');
+SELECT pg_temp.espera((SELECT count(*)>=1 FROM audit_log_unified) AND (SELECT count(*)>=1 FROM audit_log_unified_archive), 'le a trilha');
 SELECT pg_temp.espera((SELECT count(*)=3 FROM rpc_colaboradores_rh('00000000-0000-4000-8000-0000000000a1')), 'funcao do RH');
 SELECT pg_temp.espera(medida_arquivar('00000000-0000-4000-8000-0000000000b8','x') @> '{"ok":true}' AND (aprovar_despesa('00000000-0000-4000-8000-0000000000b5')).status='aprovado', 'arquiva medida e aprova despesa');
 SELECT pg_temp.espera(pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0) IS NOT NULL AND (SELECT count(*)=1 FROM notificacoes), 'simula o plano de cargos e le os proprios avisos');

@@ -156,6 +156,11 @@ BEGIN
              ELSE (usada.cargo_id, usada.desde) IS DISTINCT FROM (p.cargo_novo_id, v.vigencia) END
      ORDER BY p.data_vigencia DESC, p.created_at DESC
      LIMIT 1;
+    -- Readmitido ja com outro cargo: vale da nova admissao, e nao do dia em que o RH lancou.
+    IF v_desde IS NULL AND OLD.status = 'desligado' AND NEW.status <> 'desligado'
+       AND NEW.data_admissao > COALESCE(OLD.data_desligamento, OLD.data_admissao) THEN
+      v_desde := LEAST(NEW.data_admissao, v_hoje);
+    END IF;
     -- Ninguem tem cargo antes de entrar.
     v_desde := GREATEST(COALESCE(v_desde, v_hoje), NEW.data_admissao);
   ELSE

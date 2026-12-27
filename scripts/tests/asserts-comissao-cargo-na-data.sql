@@ -65,8 +65,10 @@ SELECT pg_temp.espera(pg_temp.erro(c) LIKE 'historico de cargo nao muda%','histo
 SELECT 'historico de cargo: casos da conferencia';
 -- Regras de cargo desde sempre, para a conta nao depender do dia do mes. Vendedor 5, Closer 8, SDR 3.
 SAVEPOINT casos;
+SET LOCAL session_replication_role=replica;  -- a regra e imutavel; aqui so para a data nao depender do dia do teste
 UPDATE comissao_regras SET vigencia_inicio='2020-01-01' WHERE cargo_id IS NOT NULL;
 INSERT INTO comissao_regras(empresa_id,escopo,cargo_id,percentual,vigencia_inicio,criado_por) VALUES (:e,'cargo','00000000-0000-4000-8000-0000000000e3',3,'2020-01-01','00000000-0000-4000-8000-000000000001');
+SET LOCAL session_replication_role=origin;
 SELECT pg_temp.quem(2);
 -- 1. admissao futura e troca antes de comecar
 INSERT INTO colaboradores(id,empresa_id,nome_completo,cpf,nome_mae,data_admissao,cargo,departamento,salario_base,status) VALUES ('00000000-0000-4000-8000-0000000000ca',:e,'Futura','55555555555','Mae',current_date+20,'SDR','x',1,'ativo');
@@ -106,6 +108,14 @@ SELECT pg_temp.espera(pg_temp.pct(:o,current_date-15)=3 AND pg_temp.pct(:o,curre
 INSERT INTO promocoes(colaborador_id,cargo_novo_id,data_vigencia,created_at) VALUES (:o,'00000000-0000-4000-8000-0000000000e2','0001-01-01',clock_timestamp());
 UPDATE colaboradores SET cargo='Closer' WHERE id=:o;
 SELECT pg_temp.espera((SELECT desde=(SELECT data_admissao FROM colaboradores WHERE id=:o) FROM colaborador_cargos_historico WHERE colaborador_id=:o ORDER BY registrado_em DESC LIMIT 1), 'ninguem tem cargo antes da admissao');
+-- 8. readmissao: com cargo novo vale da nova admissao; com a admissao antiga mantida, vale de hoje
+UPDATE colaboradores SET status='desligado', data_desligamento=current_date-40 WHERE id=:c;
+SAVEPOINT readmissao;
+UPDATE colaboradores SET status='ativo', data_desligamento=NULL, data_admissao=current_date-5, cargo='SDR' WHERE id=:c;
+SELECT pg_temp.espera(pg_temp.pct(:c,current_date-5)=3 AND pg_temp.pct(:c,current_date)=3 AND pg_temp.pct(:c,current_date-41)<>3, 'readmitido com cargo novo vale da nova admissao, e a venda antiga nao muda');
+ROLLBACK TO readmissao;
+UPDATE colaboradores SET status='ativo', data_desligamento=NULL, cargo='SDR' WHERE id=:c;
+SELECT pg_temp.espera(pg_temp.pct(:c,current_date-41)<>3 AND pg_temp.pct(:c,current_date)=3, 'reativado sem admissao nova: o cargo novo vale de hoje');
 -- cadastro e calculo dizem o mesmo cargo hoje, para todos que ja comecaram
 SELECT pg_temp.espera((SELECT bool_and(k.percentual IS NOT DISTINCT FROM r.percentual) FROM colaboradores c CROSS JOIN LATERAL comissao_resolver(c.empresa_id,c.id,current_date) r LEFT JOIN comissao_regras k ON k.cargo_id=c.cargo_id AND k.arquivado_em IS NULL WHERE c.empresa_id=:e AND c.data_admissao<=current_date AND k.id IS NOT NULL), 'hoje, cadastro e calculo usam o mesmo cargo');
 SELECT count(*) AS avisos FROM outbox WHERE tipo='comissao.percentual.definido' \gset

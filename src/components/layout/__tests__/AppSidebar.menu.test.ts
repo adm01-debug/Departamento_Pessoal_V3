@@ -50,8 +50,8 @@ describe('AppSidebar — config do menu', () => {
 });
 
 describe('AppSidebar — menu por papel', () => {
-  const caminhos = (isAdmin: boolean, permitidas: string[]) =>
-    filtrarMenu(menuGroups, isAdmin, (r, a) => permitidas.includes(`${r}.${a}`)).flatMap((g) =>
+  const caminhos = (isAdmin: boolean, permitidas: string[], veComissao = false) =>
+    filtrarMenu(menuGroups, isAdmin, (r, a) => permitidas.includes(`${r}.${a}`), veComissao).flatMap((g) =>
       g.items.map((i) => i.path)
     );
 
@@ -78,6 +78,12 @@ describe('AppSidebar — menu por papel', () => {
       expect(vistos).not.toContain(p);
     }
     expect(vistos).toContain('/ponto');
+  });
+
+  it('quem foi autorizado a ajustar comissão vê só esse item a mais', () => {
+    const antes = caminhos(false, []);
+    const depois = caminhos(false, [], true);
+    expect(depois.filter((p) => !antes.includes(p))).toEqual(['/comissoes']);
   });
 
   it('todo item com permissao aponta para rota com a mesma guarda no App.tsx', () => {
