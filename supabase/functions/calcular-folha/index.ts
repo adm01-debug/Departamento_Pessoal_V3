@@ -20,6 +20,7 @@ import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
 import { conferirTabelas, divisorDaHora, divisoresDoMes, lerDivisores, pesoDaHora } from '../_shared/tabelasLegais.ts';
+import { CONTRATOS_NA_FOLHA } from '../_shared/contratosNaFolha.ts';
 import { salarioFamilia } from '../_shared/salarioFamilia.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import {
@@ -241,7 +242,8 @@ export async function handler(req: Request): Promise<Response> {
       .from('colaboradores')
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresa_id)
-      .in('status', ['ativo', 'ferias']); // quem está de férias continua na folha
+      .in('status', ['ativo', 'ferias']) // quem está de férias continua na folha
+      .in('tipo_contrato', CONTRATOS_NA_FOLHA);
 
     if (!totalColabs) {
       await failIdempotency(admin, idempotencyId);
@@ -364,6 +366,7 @@ export async function handler(req: Request): Promise<Response> {
         .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais, periculosidade, insalubridade_grau')
         .eq('empresa_id', empresa_id)
         .in('status', ['ativo', 'ferias'])
+        .in('tipo_contrato', CONTRATOS_NA_FOLHA)
         .range(offset, offset + CHUNK_SIZE - 1);
       if (e) throw e;
       if (!colabs?.length) break;

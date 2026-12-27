@@ -18,6 +18,7 @@ import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { feriadoService } from '@/services/feriadoService';
 import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
 import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
+import { CONTRATOS_NA_FOLHA } from '../../../supabase/functions/_shared/contratosNaFolha';
 import {
   FERIAS_FOLHA_SELECT,
   feriasDoMes,
@@ -163,7 +164,8 @@ export const calculoLoteService = {
       )
         .select(COLABORADOR_FOLHA_SELECT)
         .eq('empresa_id', empresaId)
-        .in('status', ['ativo', 'ferias']);
+        .in('status', ['ativo', 'ferias'])
+        .in('tipo_contrato', CONTRATOS_NA_FOLHA);
 
       if (colabError) throw colabError;
       const colaboradores = (colaboradoresData ?? []) as unknown as ColaboradorFolha[];

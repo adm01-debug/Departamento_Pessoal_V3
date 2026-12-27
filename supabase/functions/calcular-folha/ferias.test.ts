@@ -57,6 +57,9 @@ Deno.test('calcular-folha: mês de férias paga só o dia trabalhado e grava os 
   assertEquals(detalhes.divisor_hora, [{ de: '2026-12-16', horas: 210 }]);
   const lidos = acessos.filter((a) => a.tabela === 'colaboradores').map((a) => a.filtros.get('status'));
   assertEquals([...new Set(lidos)], ['in.(ativo,ferias)']);
+  // Só empregado: PJ, representante, estagiário e cadastro sem tipo não entram.
+  const tipos = acessos.filter((a) => a.tabela === 'colaboradores').map((a) => a.filtros.get('tipo_contrato'));
+  assertEquals([...new Set(tipos)], ['in.(clt,temporario,intermitente,aprendiz)']);
 });
 
 Deno.test('calcular-folha: férias sem recibo calculado responde 422 e não grava nada', async () => {
