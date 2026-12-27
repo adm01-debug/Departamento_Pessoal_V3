@@ -248,7 +248,8 @@ export const RUBRICAS_PADRAO: RubricaPadrao[] = [
     tipo: 'provento',
     incide_inss: false,
     incide_irrf: false,
-    incide_fgts: false,
+    // A 1ª parcela não tem INSS nem IRRF, mas tem FGTS (Lei 8.036/90, art. 15).
+    incide_fgts: true,
   },
 
   {
