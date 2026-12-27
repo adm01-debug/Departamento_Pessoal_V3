@@ -2072,7 +2072,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -l 'useDevolverFoco' src/components/ui | wc -l` = 4 (hoje 0). npm run verificar:layout e npm run verificar:tipografia passam. A 1366x768, em /cargos, /times (terceira linha) e /exames: abrir a janela pelo teclado, apertar Esc, esperar a animação de saída e conferir que document.activeElement é o botão que abriu. Fechar com Cancelar dá o mesmo resultado. A 375, fechar o menu com Esc devolve o foco ao botão Abrir menu. Em /treinamentos o comportamento atual continua.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E073, E127
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E129 — Fazer a busca global achar as 97 telas do menu, com ou sem acento
 
