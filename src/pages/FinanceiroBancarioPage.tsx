@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { competenciaTexto, formatDate } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 /** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
 const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
 
@@ -72,6 +73,7 @@ export default function FinanceiroBancarioPage() {
   const [remessas, setRemessas] = useState<Remessa[]>([]);
   const [pixLotes, setPixLotes] = useState<PixLote[]>([]);
   const [folhas, setFolhas] = useState<FolhaResumo[]>([]);
+  const [erroCarregando, setErroCarregando] = useState(false);
   const [, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [processingRetorno, setProcessingRetorno] = useState(false);
@@ -84,6 +86,7 @@ export default function FinanceiroBancarioPage() {
     if (!empresaAtual?.id) return;
     try {
       setLoading(true);
+      setErroCarregando(false);
       const [conf, rem, pix, fls] = await Promise.all([
         cnabService.getConfig(empresaAtual.id),
         cnabService.listRemessas(empresaAtual.id),
@@ -100,6 +103,7 @@ export default function FinanceiroBancarioPage() {
         { empresaId: empresaAtual?.id },
         error instanceof Error ? error : new Error(String(error))
       );
+      setErroCarregando(true);
       toast.error('Erro ao carregar dados bancários');
     } finally {
       setLoading(false);
@@ -583,6 +587,7 @@ export default function FinanceiroBancarioPage() {
             </TabsContent>
           </Tabs>
         </div>
+        )}
       </PageLayout>
     </>
   );

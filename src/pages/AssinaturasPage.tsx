@@ -27,6 +27,7 @@ import { useAssinaturas } from '@/hooks/useAssinaturas';
 import { useAdmissoes } from '@/hooks/useAdmissoes';
 import type { Tables } from '@/integrations/supabase/types';
 import { DetalhesAdmissaoDialog } from '@/components/admissoes/DetalhesAdmissaoDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'Pendente', color: 'bg-warning/10 text-warning border-warning/30', icon: Clock },
@@ -38,7 +39,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 export default function AssinaturasPage(): React.ReactElement {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<string>('todos');
-  const { documentos, stats, isLoading, refetch } = useAssinaturas();
+  const { documentos, stats, isLoading, isError, refetch } = useAssinaturas();
   const navigate = useNavigate();
   // Admissões da empresa atual (tenant-scoped): o token de assinatura pertence a
   // uma admissão, e o detalhe dela (dados, contrato, link de assinatura) já
@@ -205,7 +206,13 @@ export default function AssinaturasPage(): React.ReactElement {
           </div>
         )}
 
-        {!isLoading && filtered.length === 0 && (
+        {!isLoading && isError && (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os documentos de assinatura"
+            onTentarNovamente={() => void refetch()}
+          />
+        )}
+        {!isLoading && !isError && filtered.length === 0 && (
           <div className="text-center py-12 text-muted-foreground">
             <PenTool className="w-12 h-12 mx-auto mb-3 opacity-30" />
             <p>Nenhum documento encontrado</p>

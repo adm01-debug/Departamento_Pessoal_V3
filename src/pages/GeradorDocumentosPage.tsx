@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import jsPDF from 'jspdf';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const TEMPLATES = [
   {
@@ -256,7 +257,12 @@ export default function GeradorDocumentosPage() {
   const [selectedColaborador, setSelectedColaborador] = useState<string>('');
   const [generating, setGenerating] = useState(false);
 
-  const { data: colaboradores = [], isLoading } = useQuery({
+  const {
+    data: colaboradores = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['colaboradores_ativos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -393,6 +399,12 @@ export default function GeradorDocumentosPage() {
                 </Label>
                 {isLoading ? (
                   <Spinner />
+                ) : isError ? (
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os colaboradores"
+                    onTentarNovamente={() => void refetch()}
+                  />
                 ) : (
                   <Select value={selectedColaborador} onValueChange={setSelectedColaborador}>
                     <SelectTrigger className="rounded-xl" id={`colaborador-${uid}`}>

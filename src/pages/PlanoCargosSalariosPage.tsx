@@ -12,13 +12,14 @@ import { PcsGradesTab } from '@/components/pcs/PcsGradesTab';
 import { PcsEquidadeTab } from '@/components/pcs/PcsEquidadeTab';
 import { PcsBenchmarkTab } from '@/components/pcs/PcsBenchmarkTab';
 import type { PcsStatus } from '@/types/pcs';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /**
  * Plano de Cargos e Salários — avaliação por pontos, matriz salarial,
  * equidade interna, benchmark de mercado e simulação de impacto na folha.
  */
 export default function PlanoCargosSalariosPage() {
-  const { planos, isLoading, criar, atualizar } = usePcsPlanos();
+  const { planos, isLoading, isError, refetch, criar, atualizar } = usePcsPlanos();
   const [selecionado, setSelecionado] = useState<string | null>(null);
 
   // Estado derivado: sem plano escolhido, assume o mais recente.
@@ -42,6 +43,11 @@ export default function PlanoCargosSalariosPage() {
           <div className="flex justify-center p-12">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os planos de cargos e salários"
+            onTentarNovamente={() => void refetch()}
+          />
         ) : (
           <div className="space-y-6">
             <PcsPlanoHeader

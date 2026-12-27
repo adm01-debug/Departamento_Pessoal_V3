@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const CHART_COLORS = [
   'hsl(var(--success))',
@@ -22,6 +23,8 @@ interface SSTExamesTabProps {
   porTipo: { name: string; value: number }[];
   porDepartamento: { name: string; value: number }[];
   isLoading: boolean;
+  isError?: boolean;
+  onTentarNovamente?: () => void;
 }
 
 /**
@@ -36,7 +39,14 @@ function dataLocal(data: string | null | undefined): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTExamesTabProps) {
+export function SSTExamesTab({
+  asos,
+  porTipo,
+  porDepartamento,
+  isLoading,
+  isError = false,
+  onTentarNovamente,
+}: SSTExamesTabProps) {
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
   const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
@@ -47,6 +57,8 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
         <div className="flex justify-center p-8">
           <Spinner size="lg" />
         </div>
+      ) : isError ? (
+        <EstadoErroConsulta titulo="Não foi possível carregar os exames (ASO)" onTentarNovamente={onTentarNovamente} />
       ) : (
         <Card className="rounded-2xl overflow-hidden">
           <Table>

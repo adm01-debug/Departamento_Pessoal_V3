@@ -16,6 +16,7 @@ import { KanbanMes } from '@/components/ferias/programacao/KanbanMes';
 import { NovaProgramacaoDialog } from '@/components/ferias/programacao/NovaProgramacaoDialog';
 import { RejeitarDialog } from '@/components/ferias/programacao/RejeitarDialog';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const ANOS = [new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1];
 const STATUS_OPTIONS: Array<{ value: ProgramacaoStatus | 'all'; label: string }> = [
@@ -39,7 +40,7 @@ export default function FeriasProgramacaoPage() {
   const [rejeitarAlvo, setRejeitarAlvo] = useState<ProgramacaoFerias | null>(null);
 
   const { colaboradores } = useColaboradores();
-  const { data, isLoading } = useProgramacaoFerias(ano, { status, search });
+  const { data, isLoading, isError, refetch } = useProgramacaoFerias(ano, { status, search });
   const { mover, aprovarGestor, aprovarRH, rejeitar, converter } = useProgramacaoMutations(ano);
 
   const kpis = useMemo(() => {
@@ -107,6 +108,11 @@ export default function FeriasProgramacaoPage() {
         <div className="rounded-xl border bg-muted/20 p-10 text-center text-muted-foreground">
           Carregando programação...
         </div>
+      ) : isError ? (
+        <EstadoErroConsulta
+          titulo="Não foi possível carregar a programação de férias"
+          onTentarNovamente={() => void refetch()}
+        />
       ) : (
         <KanbanMes
           programacoes={data}
