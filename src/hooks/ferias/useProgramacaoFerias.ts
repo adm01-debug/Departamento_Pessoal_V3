@@ -4,6 +4,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 
 export type ProgramacaoStatus =
   'rascunho' | 'sugerido_gestor' | 'aprovado_gestor' | 'aprovado_rh' | 'convertido' | 'rejeitado' | 'cancelado';
@@ -215,10 +216,28 @@ export function useProgramacaoMutations(ano: number) {
     mutationFn: async (id: string) => {
       const { data, error } = await supabase.rpc('programacao_ferias_converter', { _id: id });
       if (error) throw error;
-      return data;
+      // O banco cria as férias com o valor bruto; médias, INSS e IRRF saem do mesmo cálculo da tela de férias.
+      let calculado = true;
+      try {
+        await edgeFunctionsService.calcularFerias({
+          ferias_id: data.id,
+          colaborador_id: data.colaborador_id,
+          periodo_aquisitivo_id: data.periodo_aquisitivo_id,
+          salario_base: Number(data.salario_base),
+          dias_ferias: data.dias_gozo,
+          competencia: data.data_inicio.slice(0, 7),
+        });
+      } catch {
+        calculado = false;
+      }
+      return { ferias: data, calculado };
     },
-    onSuccess: () => {
-      toast.success('Convertido em solicitação de férias');
+    onSuccess: ({ calculado }) => {
+      if (calculado) toast.success('Convertido em solicitação de férias');
+      else
+        toast.warning(
+          'Férias criadas com o valor bruto. O cálculo de médias, INSS e IRRF falhou: confira os valores antes de aprovar.'
+        );
       invalidate();
       qc.invalidateQueries({ queryKey: ['ferias'] });
     },
