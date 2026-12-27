@@ -360,7 +360,7 @@ Deno.test("listas: sanidade e disjunção", () => {
   // (20261225110000: listar por colaborador e regras, salvar, encerrar e
   // arquivar; todas checam comissao_pode_ajustar() por dentro). 148 -> 149:
   // colaborador_conferencia_resolver (20261227090000), so RH, checado por dentro.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 149, "rpc allowlist com tamanho esperado");
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 150, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

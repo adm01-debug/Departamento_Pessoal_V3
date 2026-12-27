@@ -15,13 +15,17 @@ import { ComissaoPorColaboradorCard } from '@/components/comissoes/ComissaoPorCo
 function ComissoesConteudo() {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
-  // Quem decide é o banco (admin, RH da empresa ou autorizado). Mesma chave do ComissaoConfigTab.
+  // Quem decide é o banco: admin, autorizado e RH veem; o RH não ajusta.
   const acesso = useQuery({
-    queryKey: ['comissao-pode-ajustar', empresaId],
+    queryKey: ['comissao-pode-ver', empresaId],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! });
-      if (error) throw error;
-      return data === true;
+      const [ver, ajustar] = await Promise.all([
+        supabase.rpc('comissao_pode_ver', { _empresa_id: empresaId! }),
+        supabase.rpc('comissao_pode_ajustar', { _empresa_id: empresaId! }),
+      ]);
+      if (ver.error) throw ver.error;
+      if (ajustar.error) throw ajustar.error;
+      return { ver: ver.data === true, ajustar: ajustar.data === true };
     },
     enabled: !!empresaId,
   });
@@ -31,12 +35,12 @@ function ComissoesConteudo() {
   if (acesso.isError)
     return <SyncErrorState error={acesso.error} onRetry={() => void acesso.refetch()} entityName="a permissão" />;
   if (acesso.data === undefined) return <Spinner />;
-  if (!acesso.data) return <AcessoRestrito />;
+  if (!acesso.data.ver) return <AcessoRestrito />;
 
   return (
     <div className="space-y-6">
       <ComissaoConfigTab />
-      <ComissaoRegrasCard key={empresaId} empresaId={empresaId} />
+      <ComissaoRegrasCard key={empresaId} empresaId={empresaId} podeAjustar={acesso.data.ajustar} />
       <ComissaoPorColaboradorCard empresaId={empresaId} />
     </div>
   );

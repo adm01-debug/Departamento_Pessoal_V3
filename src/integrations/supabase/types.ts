@@ -3821,6 +3821,61 @@ export type Database = {
           },
         ]
       }
+      colaborador_cargos_historico: {
+        Row: {
+          cargo: string | null
+          cargo_id: string | null
+          colaborador_id: string
+          desde: string
+          empresa_id: string
+          id: string
+          registrado_em: string
+          registrado_por: string | null
+        }
+        Insert: {
+          cargo?: string | null
+          cargo_id?: string | null
+          colaborador_id: string
+          desde: string
+          empresa_id: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Update: {
+          cargo?: string | null
+          cargo_id?: string | null
+          colaborador_id?: string
+          desde?: string
+          empresa_id?: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaborador_cargos_historico_cargo_id_fkey"
+            columns: ["cargo_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaborador_cargos_historico_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaborador_cargos_historico_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       colaborador_lotacoes: {
         Row: {
           colaborador_id: string
@@ -4618,6 +4673,7 @@ export type Database = {
       comissao_regras: {
         Row: {
           arquivado_em: string | null
+          arquivado_por: string | null
           arquivado_por_email: string | null
           cargo_id: string | null
           colaborador_id: string | null
@@ -4627,6 +4683,7 @@ export type Database = {
           empresa_id: string
           encerrada_por_regra_id: string | null
           encerrado_em: string | null
+          encerrado_por: string | null
           encerrado_por_email: string | null
           escopo: string
           id: string
@@ -4637,6 +4694,7 @@ export type Database = {
         }
         Insert: {
           arquivado_em?: string | null
+          arquivado_por?: string | null
           arquivado_por_email?: string | null
           cargo_id?: string | null
           colaborador_id?: string | null
@@ -4646,6 +4704,7 @@ export type Database = {
           empresa_id: string
           encerrada_por_regra_id?: string | null
           encerrado_em?: string | null
+          encerrado_por?: string | null
           encerrado_por_email?: string | null
           escopo: string
           id?: string
@@ -4656,6 +4715,7 @@ export type Database = {
         }
         Update: {
           arquivado_em?: string | null
+          arquivado_por?: string | null
           arquivado_por_email?: string | null
           cargo_id?: string | null
           colaborador_id?: string | null
@@ -4665,6 +4725,7 @@ export type Database = {
           empresa_id?: string
           encerrada_por_regra_id?: string | null
           encerrado_em?: string | null
+          encerrado_por?: string | null
           encerrado_por_email?: string | null
           escopo?: string
           id?: string
