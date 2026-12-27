@@ -20,6 +20,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import {
   avisoBatidaForaDaJanela,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativa,
   avisoRecusaRelogio,
   pontoOfflineService,
@@ -101,6 +102,9 @@ export function PontoClockRegister({
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativa(result.retroativas));

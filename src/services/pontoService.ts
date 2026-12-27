@@ -147,9 +147,10 @@ export const pontoService = {
       .select('*')
       .eq('colaborador_id', colaboradorId)
       .eq('data', today)
-      .order('ordem', { ascending: true });
+      .order('hora', { ascending: true });
     if (error) throw error;
-    return data || [];
+    // A batida corrigida continua guardada e não conta no dia.
+    return (data || []).filter((b) => !b.desconsiderada_em);
   },
 
   async buscarRegistrosSemana(colaboradorId: string): Promise<Tables<'registros_ponto'>[]> {

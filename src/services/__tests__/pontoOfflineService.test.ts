@@ -27,6 +27,7 @@ vi.mock('@/services/pontoMonitorService', () => ({
 }));
 
 import {
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaForaDaJanela,
   avisoBatidaRetroativa,
   avisoRecusaRelogio,
@@ -280,6 +281,18 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 1 });
     expect(await pontoOfflineService.getQueueSize()).toBe(0);
     expect(avisoBatidaRetroativa(1)).toContain('conferência do RH');
+  });
+
+  it('batida da própria pessoa vira pedido: sai da fila e não conta como registrada', async () => {
+    const a = await pontoOfflineService.queueRegistro(baseReg);
+    (await mockInvoke()).mockResolvedValueOnce({
+      data: { success: true, success_count: 1, error_count: 0, details: [], aguardando_aprovacao: [{ id: a.id }] },
+      error: null,
+    });
+    const r = await pontoOfflineService.syncOfflineQueue();
+    expect(r).toMatchObject({ synced: 0, errors: 0, aguardandoAprovacao: 1 });
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
+    expect(avisoBatidaAguardandoAprovacao(1)).toContain('aprovação');
   });
 
   it('recusa definitiva preserva a batida que outra aba enfileirou durante o envio', async () => {

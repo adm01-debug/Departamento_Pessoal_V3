@@ -119,10 +119,10 @@ describe('pontoService.buscarRegistroHoje', () => {
     expect(eqFn).toHaveBeenCalledWith('colaborador_id', 'colab-42');
   });
 
-  it('orders by ordem ascending', async () => {
+  it('orders by hora ascending', async () => {
     const { orderFn } = setupBatidaChain([]);
     await pontoService.buscarRegistroHoje('c1');
-    expect(orderFn).toHaveBeenCalledWith('ordem', { ascending: true });
+    expect(orderFn).toHaveBeenCalledWith('hora', { ascending: true });
   });
 
   it('throws on DB error', async () => {
