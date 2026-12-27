@@ -19,6 +19,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type StatusAso = 'rascunho' | 'emitido_clinica' | 'recebido_rh' | 'validado' | 'arquivado' | 'cancelado';
 
@@ -79,7 +80,12 @@ export default function AdminAsoWorkflowPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data: asos, isLoading } = useQuery({
+  const {
+    data: asos,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['aso-workflow', empresaId, filtroStatus],
     enabled: !!empresaId,
     queryFn: async () => {
@@ -235,6 +241,12 @@ export default function AdminAsoWorkflowPage() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar os ASOs"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : (
             <Table>
               <TableHeader>

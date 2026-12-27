@@ -52,6 +52,7 @@ import { DocumentoTimeline } from '@/components/documents/DocumentoTimeline';
 import { DocumentoPreview } from '@/components/documents/DocumentoPreview';
 import { useSearchParams } from 'react-router-dom';
 import type { DocumentoListItem } from '@/services/documentoService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const BUCKET = 'documentos';
 const TIPOS_DOCUMENTO = [
   'Contrato',
@@ -100,7 +101,12 @@ export default function DocumentosPage() {
   const pii = usePiiMask();
   const queryClient = useQueryClient();
 
-  const { data: documentos, isLoading } = useQuery({
+  const {
+    data: documentos,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['documentos', empresaId, colaboradorFilter],
     queryFn: () =>
       documentoService.listarDocumentos(empresaId!, colaboradorFilter === 'todos' ? undefined : colaboradorFilter),
@@ -371,6 +377,11 @@ export default function DocumentosPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os documentos"
+            onTentarNovamente={() => void refetch()}
+          />
         ) : !filtered?.length ? (
           <EmptyList entityName="documento" />
         ) : (

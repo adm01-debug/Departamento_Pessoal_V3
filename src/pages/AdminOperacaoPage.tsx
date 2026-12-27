@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { UnifiedAuditSection } from '@/components/admin/UnifiedAuditSection';
 import { BackupHealthSection } from '@/components/admin/BackupHealthSection';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface DlqRow {
   tipo_tarefa: string;
@@ -242,6 +243,12 @@ export default function AdminOperacaoPage() {
       >
         {dlq.isLoading ? (
           <Skeleton className="h-24" />
+        ) : dlq.isError ? (
+          <EstadoErroConsulta
+            variante="compacto"
+            titulo="Não foi possível carregar a fila de falhas"
+            onTentarNovamente={() => void dlq.refetch()}
+          />
         ) : !dlq.data?.length ? (
           <EmptyState msg="Sem worker de fila: fila_processamento não é alimentada nem consumida por nenhum processo — este painel não indica saúde" />
         ) : (

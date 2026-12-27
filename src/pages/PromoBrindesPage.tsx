@@ -21,6 +21,7 @@ import { Plus, Gift, Trash2, Edit2, Search, Package } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
 import { useDebounce } from '@/hooks';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const PAGE_SIZE = 25;
 
 export default function PromoBrindesPage() {
@@ -40,7 +41,12 @@ export default function PromoBrindesPage() {
 
   // Etapa 250: catálogo global (sem empresa_id) com recorte e contagem no
   // servidor; a busca deixou de varrer a lista inteira no cliente.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['promo_brindes', page, busca],
     queryFn: async () => {
       let consulta = supabase
@@ -120,6 +126,13 @@ export default function PromoBrindesPage() {
   };
 
   if (isLoading)
+    return (
+      <PageLayout title="Promo Brindes">
+        <Spinner />
+      </PageLayout>
+    );
+
+  if (isError)
     return (
       <PageLayout title="Promo Brindes">
         <Spinner />

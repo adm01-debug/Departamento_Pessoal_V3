@@ -23,6 +23,7 @@ import { cn } from '@/lib/utils';
 import { Plus, Edit2, Trash2, Hash, TrendingUp, TrendingDown, Info, CheckCircle, XCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type TipoEvento = 'provento' | 'desconto' | 'informativo';
 
@@ -82,7 +83,12 @@ export default function RubricasPage() {
   // multiempresa vendo (e escolhendo em lançamento) rubrica de outra empresa.
   // Etapa 249: recorte e contagem no servidor — a tela deixou de baixar a
   // tabela inteira em blocos de 1000 para depois filtrar no cliente.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['rubricas_folha', empresaAtual?.id, page, tipoServidor],
     queryFn: async () => {
       let consulta = supabase
@@ -419,6 +425,8 @@ export default function RubricasPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta titulo="Não foi possível carregar as rubricas" onTentarNovamente={() => void refetch()} />
         ) : total === 0 ? (
           <Card className="rounded-2xl">
             <CardContent className="py-12 text-center text-muted-foreground font-body">

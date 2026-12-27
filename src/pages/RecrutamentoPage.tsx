@@ -62,6 +62,7 @@ import { OPCOES_TIPO_CONTRATO, type TipoContratoVaga } from '@/components/recrut
 import { NovaVagaDialog } from '@/components/recrutamento/NovaVagaDialog';
 import { montarPayloadVaga, type RascunhoVaga } from '@/components/recrutamento/novaVagaRascunho';
 import type { CandidaturaComRelacoes, VagaRow, CandidatoRow } from '@/types/recrutamento';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const VAGA_FORM_VAZIO = {
   titulo: '',
@@ -420,6 +421,11 @@ export default function RecrutamentoPage() {
   };
 
   const isLoading = loadVagas || loadCandidaturas || loadCandidatos || loadCandidaturasTodas;
+  const erroListas = erroVagas || erroCandidaturasTodas;
+  const recarregarListas = () => {
+    void recarregarVagas();
+    void recarregarCandidaturasTodas();
+  };
 
   /**
    * Analytics multiplica a MESMA base em funil, conversão, tempo de contratação
@@ -706,6 +712,12 @@ export default function RecrutamentoPage() {
               <div className="flex justify-center py-20">
                 <Spinner size="lg" />
               </div>
+            ) : erroListas ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar o recrutamento"
+                descricao="As vagas e candidaturas não responderam."
+                onTentarNovamente={recarregarListas}
+              />
             ) : (
               <>
                 {/* PIPELINE KANBAN */}

@@ -80,6 +80,7 @@ import { useEmpresas } from '@/hooks';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
 // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
 import { bloquearEscritaPesquisas, getMockPesquisas, isPesquisasMockEnabled } from '@/mocks/pesquisasClimaMock';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /* ─── Coreografia das janelas (a MESMA do popup “Pendências”) ───────────────── */
 
@@ -185,7 +186,12 @@ export default function PesquisasClimaPage() {
   /* ─── Dados ──────────────────────────────────────────────────────────────── */
   // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
   const mockAtivo = isPesquisasMockEnabled();
-  const { data: pesquisas = [], isLoading } = useQuery({
+  const {
+    data: pesquisas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['pesquisas', empresaAtual?.id],
     queryFn: async (): Promise<PesquisaListada[]> => {
       const mock = getMockPesquisas() as PesquisaListada[] | undefined;
@@ -601,6 +607,11 @@ export default function PesquisasClimaPage() {
             <div className="flex items-center justify-center py-16">
               <Spinner />
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              titulo="Não foi possível carregar as pesquisas de clima"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : (
             <>
               {pesquisasFiltradas.length === 0 && (

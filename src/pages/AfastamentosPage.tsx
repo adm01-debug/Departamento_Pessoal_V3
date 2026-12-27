@@ -49,9 +49,10 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function AfastamentosPage() {
-  const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
+  const { afastamentos, isLoading, isError, refetch, filtros, setFiltros } = useAfastamentos();
   const { empresaAtual } = useEmpresas();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
@@ -300,6 +301,11 @@ export default function AfastamentosPage() {
                 <div className="flex justify-center p-12">
                   <Spinner size="lg" />
                 </div>
+              ) : isError ? (
+                <EstadoErroConsulta
+                  titulo="Não foi possível carregar os afastamentos"
+                  onTentarNovamente={() => void refetch()}
+                />
               ) : filteredAfastamentos.length === 0 ? (
                 <EmptyList entityName="afastamento" />
               ) : (

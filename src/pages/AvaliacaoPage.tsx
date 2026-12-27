@@ -82,6 +82,7 @@ import {
   getMockPdis,
   isDesempenhoMockEnabled,
 } from '@/mocks/desempenhoMock';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /**
  * Navegação da área — mesma ordem, rótulos e ícones de antes (nada de conteúdo
@@ -268,6 +269,7 @@ export default function AvaliacaoPage() {
     data: ciclos = [],
     isLoading: loadCiclos,
     isError: erroCiclos,
+    refetch: recarregarCiclos,
   } = useQuery({
     queryKey: ['ciclos_avaliacao', empresaAtual?.id],
     queryFn: async (): Promise<any[]> =>
@@ -1229,7 +1231,13 @@ export default function AvaliacaoPage() {
                     </div>
                   </SelectTrigger>
                   <SelectContent onKeyDownCapture={focarLixeiraNoTab}>
-                    {ciclos.length === 0 ? (
+                    {erroCiclos && ciclos.length === 0 ? (
+                      <EstadoErroConsulta
+                        variante="compacto"
+                        titulo="Não foi possível carregar os ciclos de avaliação"
+                        onTentarNovamente={() => void recarregarCiclos()}
+                      />
+                    ) : ciclos.length === 0 ? (
                       <SelectItem value="__vazio" disabled>
                         Nenhum ciclo cadastrado
                       </SelectItem>

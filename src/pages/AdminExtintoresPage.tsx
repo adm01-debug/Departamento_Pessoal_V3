@@ -29,6 +29,7 @@ import { loggerService } from '@/services/loggerService';
 import { z } from 'zod';
 import { validateTablePayload } from '@/schemas/validate';
 import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface Dashboard {
   total: number;
@@ -455,6 +456,12 @@ export default function AdminExtintoresPage() {
         <CardContent>
           {loading ? (
             <p className="text-muted-foreground">Carregando...</p>
+          ) : extintoresQuery.isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar os extintores"
+              onTentarNovamente={() => void extintoresQuery.refetch()}
+            />
           ) : extintores.length === 0 ? (
             <p className="text-muted-foreground">Nenhum extintor cadastrado.</p>
           ) : (

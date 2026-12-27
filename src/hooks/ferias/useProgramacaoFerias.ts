@@ -94,6 +94,7 @@ export function useProgramacaoFerias(ano: number, filters: ProgramacaoFilters = 
   return {
     data: query.data ?? [],
     isLoading: query.isLoading,
+    isError: query.isError,
     refetch: query.refetch,
     empresaId,
   };

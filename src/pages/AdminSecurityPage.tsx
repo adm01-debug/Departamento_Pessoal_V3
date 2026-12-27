@@ -14,6 +14,7 @@ import { AlertTriangle, CheckCircle2, RefreshCw, ShieldAlert } from 'lucide-reac
 import { RegressoesRlsPanel } from '@/components/seguranca/RegressoesRlsPanel';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface SecurityAlert {
   id: string;
@@ -105,6 +106,7 @@ export default function AdminSecurityPage() {
   const {
     data: alerts = [],
     isLoading,
+    isError,
     refetch,
     isRefetching,
   } = useQuery<SecurityAlert[]>({
@@ -165,6 +167,11 @@ export default function AdminSecurityPage() {
 
       {isLoading ? (
         <p className="text-muted-foreground">Carregando alertas...</p>
+      ) : isError ? (
+        <EstadoErroConsulta
+          titulo="Não foi possível carregar os alertas de segurança"
+          onTentarNovamente={() => void refetch()}
+        />
       ) : alerts.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-12 text-center">

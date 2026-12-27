@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { competenciaTexto, formatDate } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 /** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
 const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
 
@@ -72,6 +73,7 @@ export default function FinanceiroBancarioPage() {
   const [remessas, setRemessas] = useState<Remessa[]>([]);
   const [pixLotes, setPixLotes] = useState<PixLote[]>([]);
   const [folhas, setFolhas] = useState<FolhaResumo[]>([]);
+  const [erroCarregando, setErroCarregando] = useState(false);
   const [, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [processingRetorno, setProcessingRetorno] = useState(false);
@@ -84,6 +86,7 @@ export default function FinanceiroBancarioPage() {
     if (!empresaAtual?.id) return;
     try {
       setLoading(true);
+      setErroCarregando(false);
       const [conf, rem, pix, fls] = await Promise.all([
         cnabService.getConfig(empresaAtual.id),
         cnabService.listRemessas(empresaAtual.id),
@@ -100,6 +103,7 @@ export default function FinanceiroBancarioPage() {
         { empresaId: empresaAtual?.id },
         error instanceof Error ? error : new Error(String(error))
       );
+      setErroCarregando(true);
       toast.error('Erro ao carregar dados bancários');
     } finally {
       setLoading(false);
@@ -275,314 +279,321 @@ export default function FinanceiroBancarioPage() {
         icon={<Landmark className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <div className="grid grid-cols-1 gap-6">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div className="space-y-1">
-              <h3 className="text-lg font-display font-semibold">Nova Operação</h3>
-              <p className="text-sm text-muted-foreground">Selecione uma folha para gerar os arquivos de pagamento</p>
-            </div>
-            <div className="flex items-end gap-3">
+        {erroCarregando ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os dados bancários"
+            onTentarNovamente={() => void loadData()}
+          />
+        ) : (
+          <div className="grid grid-cols-1 gap-6">
+            <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <div className="space-y-1">
-                <Label htmlFor={idFolha} className="text-label text-muted-foreground">
-                  Competência
-                </Label>
-                <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                  <SelectTrigger id={idFolha} className="w-[250px] rounded-xl border-border">
-                    <SelectValue placeholder="Selecione a competência" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {folhas.map((f) => (
-                      <SelectItem key={f.id} value={f.id}>
-                        {competenciaTexto(f.competencia)} - {f.tipo}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <h3 className="text-lg font-display font-semibold">Nova Operação</h3>
+                <p className="text-sm text-muted-foreground">Selecione uma folha para gerar os arquivos de pagamento</p>
               </div>
-              <Dialog open={configDialogOpen} onOpenChange={setConfigDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button variant="outline" className="rounded-xl gap-2 font-body border-border">
-                    <Settings className="h-4 w-4" /> Configurar Banco
-                  </Button>
-                </DialogTrigger>
-                <DialogContent size="md">
-                  <DialogHeader>
-                    <DialogTitle>Configuração Bancária</DialogTitle>
-                    <CardDescription>Informe os dados para geração do arquivo CNAB 240</CardDescription>
-                  </DialogHeader>
-                  <form onSubmit={handleSaveConfig} className="space-y-4 pt-4">
-                    <div className="grid grid-cols-2 gap-4">
+              <div className="flex items-end gap-3">
+                <div className="space-y-1">
+                  <Label htmlFor={idFolha} className="text-label text-muted-foreground">
+                    Competência
+                  </Label>
+                  <Select value={selectedFolha} onValueChange={setSelectedFolha}>
+                    <SelectTrigger id={idFolha} className="w-[250px] rounded-xl border-border">
+                      <SelectValue placeholder="Selecione a competência" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {folhas.map((f) => (
+                        <SelectItem key={f.id} value={f.id}>
+                          {competenciaTexto(f.competencia)} - {f.tipo}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Dialog open={configDialogOpen} onOpenChange={setConfigDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="rounded-xl gap-2 font-body border-border">
+                      <Settings className="h-4 w-4" /> Configurar Banco
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent size="md">
+                    <DialogHeader>
+                      <DialogTitle>Configuração Bancária</DialogTitle>
+                      <CardDescription>Informe os dados para geração do arquivo CNAB 240</CardDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleSaveConfig} className="space-y-4 pt-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor={idCampo1}>Código do Banco (ex: 001)</Label>
+                          <Input
+                            name="banco_codigo"
+                            defaultValue={config?.banco_codigo}
+                            placeholder="001"
+                            required
+                            id={idCampo1}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor={idCampo2}>Código Convênio</Label>
+                          <Input
+                            name="convenio"
+                            defaultValue={config?.convenio}
+                            placeholder="123456"
+                            required
+                            id={idCampo2}
+                          />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor={idCampo3}>Agência</Label>
+                          <Input
+                            name="agencia"
+                            defaultValue={config?.agencia}
+                            placeholder="0001"
+                            required
+                            id={idCampo3}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor={idCampo4}>DV</Label>
+                          <Input
+                            name="agencia_digito"
+                            defaultValue={config?.agencia_digito}
+                            placeholder="0"
+                            id={idCampo4}
+                          />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="space-y-2 col-span-2">
+                          <Label htmlFor={idCampo5}>Conta Corrente</Label>
+                          <Input name="conta" defaultValue={config?.conta} placeholder="12345" required id={idCampo5} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor={idCampo6}>DV</Label>
+                          <Input
+                            name="conta_digito"
+                            defaultValue={config?.conta_digito}
+                            placeholder="0"
+                            required
+                            id={idCampo6}
+                          />
+                        </div>
+                      </div>
                       <div className="space-y-2">
-                        <Label htmlFor={idCampo1}>Código do Banco (ex: 001)</Label>
+                        <Label htmlFor={idCampo7}>Nome da Empresa (no Banco)</Label>
                         <Input
-                          name="banco_codigo"
-                          defaultValue={config?.banco_codigo}
-                          placeholder="001"
+                          name="nome_empresa"
+                          defaultValue={config?.nome_empresa}
+                          placeholder="EMPRESA LTDA"
                           required
-                          id={idCampo1}
+                          id={idCampo7}
                         />
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor={idCampo2}>Código Convênio</Label>
-                        <Input
-                          name="convenio"
-                          defaultValue={config?.convenio}
-                          placeholder="123456"
-                          required
-                          id={idCampo2}
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor={idCampo3}>Agência</Label>
-                        <Input
-                          name="agencia"
-                          defaultValue={config?.agencia}
-                          placeholder="0001"
-                          required
-                          id={idCampo3}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor={idCampo4}>DV</Label>
-                        <Input
-                          name="agencia_digito"
-                          defaultValue={config?.agencia_digito}
-                          placeholder="0"
-                          id={idCampo4}
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="space-y-2 col-span-2">
-                        <Label htmlFor={idCampo5}>Conta Corrente</Label>
-                        <Input name="conta" defaultValue={config?.conta} placeholder="12345" required id={idCampo5} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor={idCampo6}>DV</Label>
-                        <Input
-                          name="conta_digito"
-                          defaultValue={config?.conta_digito}
-                          placeholder="0"
-                          required
-                          id={idCampo6}
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor={idCampo7}>Nome da Empresa (no Banco)</Label>
-                      <Input
-                        name="nome_empresa"
-                        defaultValue={config?.nome_empresa}
-                        placeholder="EMPRESA LTDA"
-                        required
-                        id={idCampo7}
-                      />
-                    </div>
-                    <DialogFooter>
-                      <Button
-                        type="submit"
-                        className="w-full"
-                        disabled={salvandoConfig}
-                        aria-busy={salvandoConfig || undefined}
-                      >
-                        {salvandoConfig ? 'Salvando…' : 'Salvar Configurações'}
-                      </Button>
-                    </DialogFooter>
-                  </form>
-                </DialogContent>
-              </Dialog>
+                      <DialogFooter>
+                        <Button
+                          type="submit"
+                          className="w-full"
+                          disabled={salvandoConfig}
+                          aria-busy={salvandoConfig || undefined}
+                        >
+                          {salvandoConfig ? 'Salvando…' : 'Salvar Configurações'}
+                        </Button>
+                      </DialogFooter>
+                    </form>
+                  </DialogContent>
+                </Dialog>
+              </div>
             </div>
-          </div>
 
-          <div className="grid md:grid-cols-3 gap-4">
-            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
-              <div className="h-[2px] bg-gradient-to-r from-info to-primary" />
-              <CardHeader className="p-4">
-                <CardTitle className="flex items-center gap-2">
-                  <div className="p-2 rounded-lg bg-info/10 text-info">
-                    <FileDown className="h-5 w-5" />
-                  </div>
-                  Remessa CNAB
-                </CardTitle>
-                <CardDescription>Gerar arquivo para pagamento de salários</CardDescription>
-              </CardHeader>
-              <CardContent className="p-4 pt-0">
-                <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
-                  {generating ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : (
-                    <>
-                      <Download className="h-4 w-4 mr-2" /> Gerar Arquivo
-                    </>
-                  )}
-                </Button>
-                {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
-              </CardContent>
-            </Card>
-
-            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
-              <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
-              <CardHeader className="p-4">
-                <CardTitle className="flex items-center gap-2">
-                  <div className="p-2 rounded-lg bg-success/10 text-success">
-                    <CheckCircle className="h-5 w-5" />
-                  </div>
-                  PIX em Lote
-                </CardTitle>
-                <CardDescription>Gere CSV para pagamento instantâneo</CardDescription>
-              </CardHeader>
-              <CardContent className="p-4 pt-0">
-                <Button
-                  onClick={generatePix}
-                  variant="outline"
-                  disabled={generating || !selectedFolha}
-                  className="w-full h-11 sm:h-9"
-                >
-                  {generating ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : (
-                    <>
-                      <Plus className="h-4 w-4 mr-2" /> Gerar CSV PIX
-                    </>
-                  )}
-                </Button>
-                {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
-              </CardContent>
-            </Card>
-
-            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
-              <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
-              <CardHeader className="p-4">
-                <CardTitle className="flex items-center gap-2">
-                  <div className="p-2 rounded-lg bg-warning/10 text-warning">
-                    <Upload className="h-5 w-5" />
-                  </div>
-                  Retorno CNAB
-                </CardTitle>
-                <CardDescription>Importe o arquivo de retorno do banco</CardDescription>
-              </CardHeader>
-              <CardContent className="p-4 pt-0">
-                <div className="relative">
-                  <Input
-                    type="file"
-                    accept=".ret,.txt"
-                    onChange={handleImportRetorno}
-                    className="absolute inset-0 opacity-0 cursor-pointer z-10"
-                    disabled={processingRetorno}
-                  />
-                  <Button variant="outline" className="w-full h-11 sm:h-9 pointer-events-none">
-                    {processingRetorno ? (
+            <div className="grid md:grid-cols-3 gap-4">
+              <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+                <div className="h-[2px] bg-gradient-to-r from-info to-primary" />
+                <CardHeader className="p-4">
+                  <CardTitle className="flex items-center gap-2">
+                    <div className="p-2 rounded-lg bg-info/10 text-info">
+                      <FileDown className="h-5 w-5" />
+                    </div>
+                    Remessa CNAB
+                  </CardTitle>
+                  <CardDescription>Gerar arquivo para pagamento de salários</CardDescription>
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                  <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
+                    {generating ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
                     ) : (
                       <>
-                        <Upload className="h-4 w-4 mr-2" /> Importar Retorno
+                        <Download className="h-4 w-4 mr-2" /> Gerar Arquivo
                       </>
                     )}
                   </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
+                </CardContent>
+              </Card>
 
-          <Tabs defaultValue="remessas" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-4">
-              <TabsTrigger value="remessas">Remessas CNAB</TabsTrigger>
-              <TabsTrigger value="pix">Lotes PIX</TabsTrigger>
-            </TabsList>
-            <TabsContent value="remessas">
-              <Card className="border rounded-2xl overflow-hidden">
-                <CardHeader>
-                  <CardTitle className="text-heading font-display flex items-center gap-2">
-                    <History className="h-4 w-4 text-muted-foreground" /> Histórico de Remessas
+              <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+                <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
+                <CardHeader className="p-4">
+                  <CardTitle className="flex items-center gap-2">
+                    <div className="p-2 rounded-lg bg-success/10 text-success">
+                      <CheckCircle className="h-5 w-5" />
+                    </div>
+                    PIX em Lote
                   </CardTitle>
+                  <CardDescription>Gere CSV para pagamento instantâneo</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Data</TableHead>
-                        <TableHead>Banco</TableHead>
-                        <TableHead className="text-right tabular-nums">Seq.</TableHead>
-                        <TableHead className="text-right tabular-nums">Pagamentos</TableHead>
-                        <TableHead className="text-right">Total</TableHead>
-                        <TableHead>Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {remessas.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                            Nenhuma remessa gerada
-                          </TableCell>
-                        </TableRow>
-                      ) : (
-                        remessas.map((r) => (
-                          <TableRow key={r.id}>
-                            <TableCell>{formatDate(r.created_at)}</TableCell>
-                            <TableCell>{r.banco_codigo}</TableCell>
-                            <TableCell className="text-right tabular-nums">{r.sequencial_arquivo}</TableCell>
-                            <TableCell className="text-right tabular-nums">{r.total_pagamentos}</TableCell>
-                            <TableCell className="text-right font-medium">
-                              {formatCurrency(r.valor_total ?? 0)}
-                            </TableCell>
-                            <TableCell>
-                              <StatusBadge status={r.status ?? 'desconhecido'} />
-                            </TableCell>
-                          </TableRow>
-                        ))
-                      )}
-                    </TableBody>
-                  </Table>
+                <CardContent className="p-4 pt-0">
+                  <Button
+                    onClick={generatePix}
+                    variant="outline"
+                    disabled={generating || !selectedFolha}
+                    className="w-full h-11 sm:h-9"
+                  >
+                    {generating ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : (
+                      <>
+                        <Plus className="h-4 w-4 mr-2" /> Gerar CSV PIX
+                      </>
+                    )}
+                  </Button>
+                  {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
                 </CardContent>
               </Card>
-            </TabsContent>
-            <TabsContent value="pix">
-              <Card className="border rounded-2xl overflow-hidden">
-                <CardHeader>
-                  <CardTitle className="text-heading font-display flex items-center gap-2">
-                    <History className="h-4 w-4 text-muted-foreground" /> Histórico de Lotes PIX
+
+              <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+                <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
+                <CardHeader className="p-4">
+                  <CardTitle className="flex items-center gap-2">
+                    <div className="p-2 rounded-lg bg-warning/10 text-warning">
+                      <Upload className="h-5 w-5" />
+                    </div>
+                    Retorno CNAB
                   </CardTitle>
+                  <CardDescription>Importe o arquivo de retorno do banco</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Data</TableHead>
-                        <TableHead>Qtd. Pagamentos</TableHead>
-                        <TableHead className="text-right">Valor Total</TableHead>
-                        <TableHead>Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {pixLotes.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
-                            Nenhum lote PIX gerado
-                          </TableCell>
-                        </TableRow>
+                <CardContent className="p-4 pt-0">
+                  <div className="relative">
+                    <Input
+                      type="file"
+                      accept=".ret,.txt"
+                      onChange={handleImportRetorno}
+                      className="absolute inset-0 opacity-0 cursor-pointer z-10"
+                      disabled={processingRetorno}
+                    />
+                    <Button variant="outline" className="w-full h-11 sm:h-9 pointer-events-none">
+                      {processingRetorno ? (
+                        <Loader2 className="h-5 w-5 animate-spin" />
                       ) : (
-                        pixLotes.map((l) => (
-                          <TableRow key={l.id}>
-                            <TableCell>{formatDate(l.created_at)}</TableCell>
-                            <TableCell>{l.quantidade_pagamentos}</TableCell>
-                            <TableCell className="text-right font-medium">
-                              {formatCurrency(l.valor_total ?? 0)}
-                            </TableCell>
-                            <TableCell>
-                              <StatusBadge status={l.status ?? 'desconhecido'} />
-                            </TableCell>
-                          </TableRow>
-                        ))
+                        <>
+                          <Upload className="h-4 w-4 mr-2" /> Importar Retorno
+                        </>
                       )}
-                    </TableBody>
-                  </Table>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
-            </TabsContent>
-          </Tabs>
-        </div>
+            </div>
+
+            <Tabs defaultValue="remessas" className="w-full">
+              <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-4">
+                <TabsTrigger value="remessas">Remessas CNAB</TabsTrigger>
+                <TabsTrigger value="pix">Lotes PIX</TabsTrigger>
+              </TabsList>
+              <TabsContent value="remessas">
+                <Card className="border rounded-2xl overflow-hidden">
+                  <CardHeader>
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
+                      <History className="h-4 w-4 text-muted-foreground" /> Histórico de Remessas
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Data</TableHead>
+                          <TableHead>Banco</TableHead>
+                          <TableHead className="text-right tabular-nums">Seq.</TableHead>
+                          <TableHead className="text-right tabular-nums">Pagamentos</TableHead>
+                          <TableHead className="text-right">Total</TableHead>
+                          <TableHead>Status</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {remessas.length === 0 ? (
+                          <TableRow>
+                            <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                              Nenhuma remessa gerada
+                            </TableCell>
+                          </TableRow>
+                        ) : (
+                          remessas.map((r) => (
+                            <TableRow key={r.id}>
+                              <TableCell>{formatDate(r.created_at)}</TableCell>
+                              <TableCell>{r.banco_codigo}</TableCell>
+                              <TableCell className="text-right tabular-nums">{r.sequencial_arquivo}</TableCell>
+                              <TableCell className="text-right tabular-nums">{r.total_pagamentos}</TableCell>
+                              <TableCell className="text-right font-medium">
+                                {formatCurrency(r.valor_total ?? 0)}
+                              </TableCell>
+                              <TableCell>
+                                <StatusBadge status={r.status ?? 'desconhecido'} />
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              <TabsContent value="pix">
+                <Card className="border rounded-2xl overflow-hidden">
+                  <CardHeader>
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
+                      <History className="h-4 w-4 text-muted-foreground" /> Histórico de Lotes PIX
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Data</TableHead>
+                          <TableHead>Qtd. Pagamentos</TableHead>
+                          <TableHead className="text-right">Valor Total</TableHead>
+                          <TableHead>Status</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {pixLotes.length === 0 ? (
+                          <TableRow>
+                            <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
+                              Nenhum lote PIX gerado
+                            </TableCell>
+                          </TableRow>
+                        ) : (
+                          pixLotes.map((l) => (
+                            <TableRow key={l.id}>
+                              <TableCell>{formatDate(l.created_at)}</TableCell>
+                              <TableCell>{l.quantidade_pagamentos}</TableCell>
+                              <TableCell className="text-right font-medium">
+                                {formatCurrency(l.valor_total ?? 0)}
+                              </TableCell>
+                              <TableCell>
+                                <StatusBadge status={l.status ?? 'desconhecido'} />
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+        )}
       </PageLayout>
     </>
   );

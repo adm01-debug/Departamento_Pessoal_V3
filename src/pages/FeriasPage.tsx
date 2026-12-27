@@ -59,6 +59,7 @@ import type { UiRecord } from '@/types/uiRecord';
 import type { Ferias } from '@/types/entities';
 import { format } from 'date-fns';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const statusOptions = [
   { value: 'pendente', label: 'Pendente' },
   { value: 'aprovada', label: 'Aprovada' },
@@ -87,7 +88,7 @@ export default function FeriasPage() {
   const [openSolicitarManual, setOpenSolicitar] = useState(false);
   // Derivado da URL (não só no mount): o atalho "Solicitar Férias" abre o diálogo mesmo já estando em /ferias.
   const openSolicitar = podeSolicitar && (openSolicitarManual || searchParams.get('solicitar') === '1');
-  const { ferias, totalCount, isLoading, isFetching, error, refetch, create, isCreating } = useFerias({
+  const { ferias, totalCount, isLoading, isFetching, isError, refetch, create, isCreating } = useFerias({
     page,
     limit,
     search: search.length >= 3 ? search : undefined,
@@ -403,16 +404,13 @@ export default function FeriasPage() {
 
             {isLoading ? (
               <TableSkeleton rows={6} columns={7} />
-            ) : error ? (
-              <div
-                role="alert"
-                className="flex flex-col items-center gap-3 rounded-2xl border border-destructive/20 p-8 text-center"
-              >
-                <AlertTriangle className="h-6 w-6 text-destructive" />
-                <p className="text-sm text-muted-foreground">Falha ao carregar as solicitações de férias.</p>
-                <Button variant="outline" size="sm" onClick={() => void refetch()}>
-                  Tentar novamente
-                </Button>
+            ) : isError ? (
+              <div>
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Falha ao carregar as solicitações de férias"
+                  onTentarNovamente={() => void refetch()}
+                />
               </div>
             ) : !ferias?.length ? (
               <EmptyList entityName="solicitação de férias" />

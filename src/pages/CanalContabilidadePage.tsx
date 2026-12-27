@@ -36,6 +36,7 @@ import {
   Inbox,
 } from 'lucide-react';
 import { formatDateTime } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const categoriaLabels: Record<ThreadCategoria, string> = {
   folha: 'Folha',
@@ -87,7 +88,12 @@ export default function CanalContabilidadePage() {
   });
   const [contatoForm, setContatoForm] = useState({ nome: '', email: '', telefone: '', escritorio: '' });
 
-  const { data: threads = [], isLoading: loadingThreads } = useQuery({
+  const {
+    data: threads = [],
+    isLoading: loadingThreads,
+    isError: erroThreads,
+    refetch: recarregarThreads,
+  } = useQuery({
     queryKey: ['contab-threads', empresaAtual?.id, filtroStatus],
     queryFn: () =>
       canalContabilidadeService.listThreads(empresaAtual!.id, filtroStatus === 'todos' ? undefined : filtroStatus),
@@ -307,6 +313,14 @@ export default function CanalContabilidadePage() {
                   {loadingThreads ? (
                     <div className="p-4">
                       <Spinner />
+                    </div>
+                  ) : erroThreads ? (
+                    <div className="p-4">
+                      <EstadoErroConsulta
+                        variante="compacto"
+                        titulo="Não foi possível carregar as conversas"
+                        onTentarNovamente={() => void recarregarThreads()}
+                      />
                     </div>
                   ) : threads.length === 0 ? (
                     <div className="p-6 text-center text-sm text-muted-foreground">
