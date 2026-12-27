@@ -636,6 +636,7 @@ export const pontoOfflineService = {
     recusadasRelogio: number;
     foraDaJanela: number;
     retroativas: number;
+    aguardandoAprovacao?: number;
     ignorado?: boolean;
     filaIlegivel?: boolean;
   }> => {
