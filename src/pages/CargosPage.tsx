@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useCargos } from '@/hooks/useCargos';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import type { Cargo } from '@/types/entities';
 import { parseMoedaBR } from '@/utils/format';
 import { FormSelect } from '@/components/forms/FormSelect';
 import { SubstitutosDoCargo } from '@/components/cargos/SubstitutosDoCargo';
+import { useSyncedState } from '@/hooks/useSyncedState';
 import { useSubstitutosDoCargo, type Substitutos } from '@/hooks/useSubstitutosDoCargo';
 import { OPCOES_VINCULO, type Vinculo } from '@/constants/vinculos';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -79,33 +80,22 @@ export default function CargosPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Cargo | null>(null);
   const [form, setForm] = useState<CargoForm>(EMPTY_FORM);
-  const [substitutos, setSubstitutos] = useState<Substitutos>(SEM_SUBSTITUTO);
-  const [salvos, setSalvos] = useState<Substitutos>(SEM_SUBSTITUTO);
   const [salvandoSubstitutos, setSalvandoSubstitutos] = useState(false);
   const atuais = useSubstitutosDoCargo(dialogOpen ? editing?.id : undefined);
+  const salvos = atuais.data ?? SEM_SUBSTITUTO;
+  const [substitutos, setSubstitutos] = useSyncedState(salvos, (s) => s, dialogOpen);
   // A lista da página é paginada: o substituto pode estar em outra página.
   const { cargos: todosCargos } = useCargos({ pageSize: 100 });
-
-  useEffect(() => {
-    if (!atuais.data) return;
-    const v = { ids: atuais.data, juntos: editing?.substituicao === 'juntos' };
-    setSubstitutos(v);
-    setSalvos(v);
-  }, [atuais.data, editing]);
 
   const openNovo = useCallback(() => {
     setEditing(null);
     setForm(EMPTY_FORM);
-    setSubstitutos(SEM_SUBSTITUTO);
-    setSalvos(SEM_SUBSTITUTO);
     setDialogOpen(true);
   }, []);
 
   const openEditar = useCallback((cargo: Cargo) => {
     setEditing(cargo);
     setForm(toForm(cargo));
-    setSubstitutos(SEM_SUBSTITUTO);
-    setSalvos(SEM_SUBSTITUTO);
     setDialogOpen(true);
   }, []);
 
@@ -146,7 +136,6 @@ export default function CargosPage() {
           setSalvandoSubstitutos(true);
           try {
             await atuais.salvar(editing.id, substitutos);
-            setSalvos(substitutos);
           } catch (err) {
             toast.error(safeErrorMessage(err, 'Não foi possível salvar os substitutos.'));
             return;

@@ -22,6 +22,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         select: () => q,
         eq: () => q,
         order: () => q,
+        maybeSingle: () => q,
         upsert: (...a: unknown[]) => e.upsert(...a),
         then: (ok: (v: unknown) => unknown, falha: (v: unknown) => unknown) => resposta().then(ok, falha),
       };
@@ -105,6 +106,7 @@ const abrir = (tela: ReactNode) =>
 beforeEach(() => {
   vi.clearAllMocks();
   e.tabelas = {
+    cargos: { data: { substituicao: 'juntos' }, error: null },
     cargos_substitutos: {
       data: [
         { substituto_id: 'ana', ordem: 1 },

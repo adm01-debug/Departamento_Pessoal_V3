@@ -12,14 +12,14 @@ export function useSubstitutosDoCargo(cargoId?: string) {
   const queryKey = ['cargo-substitutos', cargoId];
   const consulta = useQuery({
     queryKey,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('cargos_substitutos')
-        .select('substituto_id, ordem')
-        .eq('cargo_id', cargoId!)
-        .order('ordem');
-      if (error) throw error;
-      return (data ?? []).map((s) => s.substituto_id);
+    queryFn: async (): Promise<Substitutos> => {
+      const [lista, cargo] = await Promise.all([
+        supabase.from('cargos_substitutos').select('substituto_id, ordem').eq('cargo_id', cargoId!).order('ordem'),
+        supabase.from('cargos').select('substituicao').eq('id', cargoId!).maybeSingle(),
+      ]);
+      if (lista.error) throw lista.error;
+      if (cargo.error) throw cargo.error;
+      return { ids: (lista.data ?? []).map((s) => s.substituto_id), juntos: cargo.data?.substituicao === 'juntos' };
     },
     enabled: !!cargoId,
   });
