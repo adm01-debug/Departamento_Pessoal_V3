@@ -11,6 +11,8 @@ import { usePontoMelhorado } from '@/hooks/usePontoMelhorado';
 import { STATUS_AJUSTE, dataBR, horaAjuste, statusAjuste } from './centralAjustes';
 import { PedirAjusteDialog } from './PedirAjusteDialog';
 
+const RECENTES = 10;
+
 interface MeusAjustesCardProps {
   colaboradorId?: string | null;
   empresaId?: string;
@@ -21,6 +23,7 @@ interface MeusAjustesCardProps {
 /** Pedidos de ajuste da própria pessoa: pedir, acompanhar e cancelar enquanto ninguém decidiu. */
 export function MeusAjustesCard({ colaboradorId, empresaId, usaRelogio }: MeusAjustesCardProps) {
   const [aberta, setAberta] = useState(false);
+  const [todos, setTodos] = useState(false);
   const [cancelar, setCancelar] = useState<string | null>(null);
   const { solicitacoes, isLoading, error, refetch, criarSolicitacao, cancelarSolicitacao } = usePontoMelhorado(
     colaboradorId ? empresaId : undefined,
@@ -54,7 +57,7 @@ export function MeusAjustesCard({ colaboradorId, empresaId, usaRelogio }: MeusAj
           <EmptyState title="Nenhum pedido" description="Faltou uma batida? Peça o ajuste e acompanhe aqui." />
         ) : (
           <ul className="divide-y">
-            {solicitacoes.slice(0, 10).map((s) => {
+            {(todos ? solicitacoes : solicitacoes.slice(0, RECENTES)).map((s) => {
               const cancelada = s.status === 'cancelada';
               const situacao = STATUS_AJUSTE[statusAjuste(s.status)];
               return (
@@ -78,6 +81,11 @@ export function MeusAjustesCard({ colaboradorId, empresaId, usaRelogio }: MeusAj
               );
             })}
           </ul>
+        )}
+        {!error && !isLoading && !todos && solicitacoes.length > RECENTES && (
+          <Button size="sm" variant="ghost" className="mt-2" onClick={() => setTodos(true)}>
+            Ver todos ({solicitacoes.length})
+          </Button>
         )}
       </CardContent>
       <PedirAjusteDialog
