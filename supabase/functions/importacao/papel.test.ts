@@ -42,3 +42,28 @@ Deno.test("importacao: dependente sem a pessoa informada é recusado", async () 
   const r = await chamar(handler, { papel: "rh", corpo, linhas });
   assertEquals([r.status, r.tabelas], [422, []]);
 });
+
+Deno.test("importacao: pessoa vazia não derruba; identificador inválido é recusado com o motivo", async () => {
+  const importar = (tabela: string, linha: Record<string, unknown>) =>
+    chamar(handler, { papel: "rh", linhas, corpo: { action: "importar", tabela, empresaId: EMPRESA, dados: [{ nome: "L", ...linha }] } });
+  for (const vazio of [null, "", "   "]) {
+    const doc = await importar("documentos", { colaborador_id: vazio });
+    assertEquals([vazio, doc.status], [vazio, 200]);
+    const gravado = doc.acessos.find((a) => a.metodo === "POST" && a.tabela === "documentos")!.corpo as Record<string, unknown>[];
+    assertEquals("colaborador_id" in gravado[0], false);
+    assertEquals([vazio, (await importar("dependentes", { colaborador_id: vazio })).status], [vazio, 422]);
+  }
+  for (const invalido of ["abc", 7, { id: 1 }]) {
+    const r = await importar("documentos", { colaborador_id: invalido });
+    assertEquals([r.status, r.tabelas], [422, []]);
+  }
+});
+
+Deno.test("importacao: responsável e gestor também têm de ser da empresa", async () => {
+  for (const [tabela, coluna] of [["departamentos", "responsavel_id"], ["departamentos", "gestor_id"], ["colaboradores", "supervisor_id"]]) {
+    const corpo = (id: string) => ({ action: "importar", tabela, empresaId: EMPRESA, dados: [{ nome: "L", [coluna]: id }] });
+    const fora = await chamar(handler, { papel: "rh", corpo: corpo(DE_FORA), linhas });
+    assertEquals([coluna, fora.status, fora.tabelas.includes(`POST ${tabela}`)], [coluna, 403, false]);
+    assertEquals([coluna, (await chamar(handler, { papel: "rh", corpo: corpo(PESSOA), linhas })).status], [coluna, 200]);
+  }
+});
