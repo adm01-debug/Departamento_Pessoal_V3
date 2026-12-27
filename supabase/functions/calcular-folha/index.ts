@@ -177,13 +177,15 @@ export async function handler(req: Request): Promise<Response> {
     // Estes estados representam consolidação contábil ou envio externo — qualquer recálculo
     // exigiria reabrir a folha via fluxo auditado (`reabrir-folha`).
     const BLOCKED_STATUSES = new Set(['fechada', 'aprovada', 'transmitida', 'homologada']);
-    const { data: folhaExistente } = await admin
+    const { data: folhaExistente, error: folhaErr } = await admin
       .from('folhas_pagamento')
       .select('id, status, version, esocial_status')
       .eq('empresa_id', empresa_id)
       .eq('competencia', competencia)
       .eq('tipo', PAYROLL_TYPE)
       .maybeSingle();
+    // Sem saber o estado, uma folha fechada seria recalculada.
+    if (folhaErr) throw folhaErr;
 
     if (folhaExistente && BLOCKED_STATUSES.has(String(folhaExistente.status))) {
       // Auditoria bloqueante (best-effort) — registra tentativa negada de recálculo.
@@ -221,12 +223,13 @@ export async function handler(req: Request): Promise<Response> {
 
 
     // Contagem prévia p/ hard-cap
-    const { count: totalColabs } = await admin
+    const { count: totalColabs, error: totalErr } = await admin
       .from('colaboradores')
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresa_id)
       .in('status', ['ativo', 'ferias']) // quem está de férias continua na folha
       .in('tipo_contrato', CONTRATOS_NA_FOLHA);
+    if (totalErr) throw totalErr;
 
     if (!totalColabs) {
       await failIdempotency(admin, idempotencyId);
@@ -240,11 +243,12 @@ export async function handler(req: Request): Promise<Response> {
     // Percentual do adicional noturno negociado na CCT (piso legal: 20%) —
     // mesma chave lida pelo front em `parametrosFolhaService`, senão o mesmo
     // colaborador fecha com valor diferente no lote do front e na edge.
-    const { data: cfgNoturno } = await admin
+    const { data: cfgNoturno, error: noturnoErr } = await admin
       .from('configuracoes')
       .select('valor')
       .eq('chave', CHAVE_NOTURNO)
       .maybeSingle();
+    if (noturnoErr) throw noturnoErr;
     const percentualNoturno = percentualNoturnoDe(cfgNoturno?.valor);
 
     // Divisor da hora por data, o mesmo lido pela tela (`parametrosFolhaService.divisores`).

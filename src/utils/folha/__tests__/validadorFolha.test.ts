@@ -65,10 +65,9 @@ describe('validadorFolha.validarFolha', () => {
     expect(result).toEqual([]);
   });
 
-  it('returns empty array on DB error', async () => {
+  it('falha de leitura não vira folha sem alerta', async () => {
     setupMocks(null as never, [], { message: 'error' });
-    const result = await validadorFolha.validarFolha('folha-1');
-    expect(result).toEqual([]);
+    await expect(validadorFolha.validarFolha('folha-1')).rejects.toMatchObject({ message: 'error' });
   });
 
   it('returns no alerts for a healthy payroll item', async () => {

@@ -646,11 +646,15 @@ export const cnabService = {
     // Idempotency guard (C46/C47): reject if a remessa already exists in 'enviado'
     // status for this folha to prevent double-payment. Allow recovery if 'pendente'
     // (previous attempt failed before sending).
-    const { data: existingRemessa } = await (supabase.from('cnab_remessas') as unknown as QueryBuilderType)
+    const { data: existingRemessa, error: remessaErr } = await (
+      supabase.from('cnab_remessas') as unknown as QueryBuilderType
+    )
       .select('id, status, arquivo_remessa')
       .eq('empresa_id', empresaId)
       .eq('folha_id', folhaId)
       .maybeSingle();
+    // Sem saber se a remessa já existe, o pagamento sairia em dobro.
+    if (remessaErr) throw remessaErr;
 
     if (existingRemessa) {
       const rec = existingRemessa as CnabRemessaRecord;
@@ -1362,11 +1366,12 @@ export const cnabService = {
     // Idempotência (BUG-2.5): o CSV PIX pagável fica registrado em pix_lotes
     // igual ao CNAB240 — um lote por (empresa, folha). Remessa finalizada é
     // reutilizada; uma segunda geração nunca cria arquivo paralelo.
-    const { data: existingLote } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
+    const { data: existingLote, error: loteErr } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
       .select('id, status, arquivo_lote')
       .eq('empresa_id', empresaId)
       .eq('folha_id', folhaId)
       .maybeSingle();
+    if (loteErr) throw loteErr;
 
     if (existingLote) {
       const rec = existingLote as { id: string; status: string; arquivo_lote?: string | null };
@@ -1508,12 +1513,16 @@ export const cnabService = {
     if (!config) throw new Error('Configuração CNAB não encontrada.');
 
     // ── 2. Idempotency: se já enviado, retorna arquivo existente ───────
-    const { data: existingRemessa } = await (supabase.from('cnab_remessas') as unknown as QueryBuilderType)
+    const { data: existingRemessa, error: remessaErr } = await (
+      supabase.from('cnab_remessas') as unknown as QueryBuilderType
+    )
       .select('id, status, arquivo_remessa')
       .eq('empresa_id', empresaId)
       .eq('folha_id', folhaId)
       .eq('banco_codigo', config.banco_codigo)
       .maybeSingle();
+    // Sem saber se a remessa já existe, o pagamento sairia em dobro.
+    if (remessaErr) throw remessaErr;
 
     if (existingRemessa) {
       const rec = existingRemessa as CnabRemessaRecord;

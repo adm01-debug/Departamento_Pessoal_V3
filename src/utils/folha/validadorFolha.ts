@@ -35,13 +35,16 @@ export const validadorFolha = {
       )
       .eq('folha_id', folhaId);
 
-    if (error || !itens) return [];
+    // Falha de leitura não é "nenhum alerta": a folha fecharia sem conferência.
+    if (error) throw error;
+    if (!itens) return [];
 
     // Busca rubricas da empresa para validação de eSocial
-    const { data: rubricas } = await supabase
+    const { data: rubricas, error: rubricasErro } = await supabase
       .from('rubricas_folha')
       .select('*')
       .eq('empresa_id', itens[0]?.colaborador?.empresa_id ?? '');
+    if (rubricasErro) throw rubricasErro;
 
     // Competência sem mínimo homologado não gera alerta com o valor do ano errado.
     const minimoNacional = SALARIO_MINIMO_POR_ANO[String(itens[0]?.folha?.competencia ?? '').slice(0, 4)];

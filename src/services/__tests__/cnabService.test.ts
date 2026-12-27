@@ -579,6 +579,18 @@ describe('cnabService.generateCNAB240', () => {
     );
   });
 
+  it('sem conseguir ler se a remessa já existe, não gera outra', async () => {
+    const novaRemessa = makeChain({ data: REMESSA, error: null });
+    mockTables({
+      config: CONFIG,
+      itens: ITENS,
+      contas: CONTAS,
+      remessasSeq: [makeChain({ data: null, error: { message: 'fora do ar' } }), novaRemessa],
+    });
+    await expect(cnabService.generateCNAB240(EMP, FOLHA)).rejects.toMatchObject({ message: 'fora do ar' });
+    expect(novaRemessa.insert).not.toHaveBeenCalled();
+  });
+
   it('aborta sem marcar enviado quando o insert de cnab_itens falha', async () => {
     const updRemessa = makeChain({ data: null, error: null });
     mockTables({

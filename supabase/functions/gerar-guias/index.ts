@@ -207,7 +207,7 @@ export async function handler(req: Request): Promise<Response> {
     for (const t of tiposAlvo) {
       const tabela = tabelaDaGuia(t);
       if (tabela) {
-        const { data: existente } = await supabase
+        const { data: existente, error: existenteErr } = await supabase
           .from(tabela)
           .select('id')
           .eq('empresa_id', empresa_id)
@@ -215,6 +215,8 @@ export async function handler(req: Request): Promise<Response> {
           .eq('tipo', t)
           .in('status', ['gerada', 'pendente', 'emitida', 'ativa', 'paga'])
           .limit(1);
+        // Sem saber se já existe, a guia sairia em dobro.
+        if (existenteErr) throw existenteErr;
         // Os status reais gravados hoje sao `gerada` (tela e auto) e `paga`.
         // O filtro antigo nao incluia nenhum dos dois, entao o proprio "Auto"
         // reemitia por cima da guia que acabara de criar — e, com `paga` na

@@ -275,6 +275,29 @@ describe('calculoLoteService.processarLote', () => {
     expect(eqId.mock.results[0].value.eq).toHaveBeenCalledWith('status', 'aberta');
   });
 
+  // Lista vazia por falha pagaria sem hora extra ou sem descontar o consignado.
+  it.each(['registros_ponto', 'solicitacoes_hora_extra', 'emprestimos_consignados', 'adiantamentos_salariais'])(
+    'falha ao ler %s para o cálculo, sem gravar item',
+    async (tabela) => {
+      mockItemUpsert.mockClear();
+      mockFrom.mockImplementation(buildSupabaseChain({ [tabela]: { data: null, error: { message: 'fora do ar' } } }));
+      await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toMatchObject({
+        message: 'fora do ar',
+      });
+      expect(mockItemUpsert).not.toHaveBeenCalled();
+    }
+  );
+
+  it('falha ao ler benefícios deixa a pessoa como erro, sem gravar item', async () => {
+    mockItemUpsert.mockClear();
+    mockFrom.mockImplementation(
+      buildSupabaseChain({ beneficios_colaborador: { data: null, error: { message: 'fora do ar' } } })
+    );
+    const progresso = await calculoLoteService.processarLote('emp-1', '2026-07');
+    expect([progresso.success, progresso.errors]).toEqual([0, 1]);
+    expect(mockItemUpsert).not.toHaveBeenCalled();
+  });
+
   it('throws when no colaboradores found', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({
