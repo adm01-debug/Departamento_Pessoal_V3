@@ -63,6 +63,7 @@ describe('ComissoesPage', () => {
   beforeEach(() => {
     estado.rpc.mockClear();
     estado.respostas = {
+      comissao_pode_ver: { data: true, error: null },
       comissao_pode_ajustar: { data: true, error: null },
       comissao_por_colaborador: {
         data: [{ colaborador_id: 'c1', nome: 'Pessoa A', cargo: 'Vendedor', percentual: 8, origem: 'pessoa' }],
@@ -73,10 +74,19 @@ describe('ComissoesPage', () => {
   });
 
   it('nega quem o banco não autoriza e não pede os dados', async () => {
-    estado.respostas.comissao_pode_ajustar = { data: false, error: null };
+    estado.respostas.comissao_pode_ver = { data: false, error: null };
     abrir();
     expect(await screen.findByText('Acesso Restrito')).toBeInTheDocument();
     expect(estado.rpc).not.toHaveBeenCalledWith('comissao_por_colaborador', expect.anything());
+  });
+
+  it('RH vê taxas e regras, sem formulário nem ação', async () => {
+    estado.respostas.comissao_pode_ajustar = { data: false, error: null };
+    abrir();
+    expect(await screen.findByText('Pessoa A')).toBeInTheDocument();
+    expect(await screen.findByText('6%')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Salvar regra' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Encerrar' })).not.toBeInTheDocument();
   });
 
   it('mostra a taxa de cada pessoa com a origem', async () => {

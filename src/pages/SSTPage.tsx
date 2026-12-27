@@ -115,7 +115,7 @@ export default function SSTPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('epis_entregas')
-        .select('*, colaborador:colaboradores(nome_completo), epi:epis(nome, ca)')
+        .select('*, colaborador:colaboradores_publicos(nome_completo), epi:epis(nome, ca)')
         .order('data_entrega', { ascending: false })
         .limit(50);
       if (error) throw error;

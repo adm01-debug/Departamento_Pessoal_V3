@@ -116,14 +116,29 @@ export interface ColaboradorChave {
   cpf: string | null;
   pis_pasep: string | null;
   matricula: string | null;
+  nome_completo?: string | null;
+  data_admissao?: string | null;
 }
 
 export type Vinculo = { colaborador_id: string; metodo: 'cpf' | 'pis' | 'matricula' } | null;
 
+const nomeSimples = (nome: string | null | undefined): string =>
+  (nome ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+/** Os dois lados têm o documento e ele é diferente: são pessoas diferentes. */
+function documentoDiferente(a: string | null | undefined, b: string | null | undefined): boolean {
+  const [x, y] = [soDigitos(a).padStart(11, '0'), soDigitos(b).padStart(11, '0')];
+  return !/^0*$/.test(x) && !/^0*$/.test(y) && x !== y;
+}
+
 /**
  * Liga um funcionário do AtecSoft a um colaborador do DP: CPF, depois PIS,
- * depois matrícula. Nunca por nome. Só vincula quando a chave aponta para UM
+ * depois matrícula. Nunca só por nome. Só vincula quando a chave aponta para UM
  * colaborador; chave que casa com dois fica pendente para decisão humana.
+ *
+ * O mesmo número de matrícula pode ser de pessoas diferentes em cada sede: CPF ou
+ * PIS ou nome diferente recusa, e a matrícula ainda pede uma segunda prova (mesma
+ * data de admissão ou mesmo nome). Sem ela, o RH decide na tela de vínculos.
  */
 export function vincular(func: FuncionarioEnvio, colaboradores: ColaboradorChave[]): Vinculo {
   const tentativas: Array<['cpf' | 'pis' | 'matricula', string, (c: ColaboradorChave) => string]> = [
@@ -135,7 +150,18 @@ export function vincular(func: FuncionarioEnvio, colaboradores: ColaboradorChave
     // Chave vazia ou só zeros não identifica ninguém.
     if (!chave || /^0*$/.test(chave)) continue;
     const achados = colaboradores.filter((c) => de(c) === chave);
-    if (achados.length === 1) return { colaborador_id: achados[0].id, metodo };
+    if (achados.length === 1) {
+      const [c] = achados;
+      if (metodo !== 'cpf' && documentoDiferente(func.cpf, c.cpf)) return null;
+      if (metodo === 'matricula') {
+        if (documentoDiferente(func.pis, c.pis_pasep)) return null;
+        const [nomeRelogio, nomeDp] = [nomeSimples(func.nome), nomeSimples(c.nome_completo)];
+        if (nomeRelogio && nomeDp && nomeRelogio !== nomeDp) return null;
+        const mesmaAdmissao = !!func.data_admissao && func.data_admissao === c.data_admissao;
+        if (!mesmaAdmissao && !(nomeRelogio && nomeRelogio === nomeDp)) return null;
+      }
+      return { colaborador_id: c.id, metodo };
+    }
     if (achados.length > 1) return null;
   }
   return null;
