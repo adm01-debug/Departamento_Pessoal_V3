@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (994)",
-   "co-localizado (*.test) (176)",
+   "co-localizado (*.test) (177)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: importação de AFDT aceita arquivos de até 3 MB (#2087)",
    "fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)",
    "feat(scripts): teste pós-publicação confere o usuário comum (#2079)",
    "fix(relatorio): relatório confere o papel de quem pede (#2077)",
-   "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)",
-   "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)"
+   "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

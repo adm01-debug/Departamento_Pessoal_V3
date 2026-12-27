@@ -2538,7 +2538,7 @@
    "nome": "parse-afdt",
    "entrada": "supabase/functions/parse-afdt/index.ts",
    "arquivos": 2,
-   "linhas": 256,
+   "linhas": 264,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2569,7 +2569,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "pix-lote",

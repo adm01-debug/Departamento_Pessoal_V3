@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1830b460715a4ca8a1c143a5e4c73b2ce60cbacb` (2026-12-27T04:51:43Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `28b20ef9da57a9308215f51eb24fcaafa263c627` (2026-12-27T06:19:04Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2800), SQL (1726), Markdown (470), JavaScript (317), Shell (73), JSON (64), YAML (58), Python (9)
+- linguagens: TypeScript (2801), SQL (1726), Markdown (470), JavaScript (317), Shell (73), JSON (64), YAML (58), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5580 |
-| arquivos_codigo | 3125 |
-| linhas_codigo | 597868 |
+| arquivos_total | 5581 |
+| arquivos_codigo | 3126 |
+| linhas_codigo | 597927 |
 | rotas | 126 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 458 |
 | migrations | 1640 |
 | cron_jobs | 45 |
-| testes | 1238 |
+| testes | 1239 |
 | workflows | 23 |
 | scripts | 306 |
 | docs_md | 470 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (644), src/pages (119), src/contexts (3)
 - hooks: src/hooks (136), src/components (11), src/contexts (4)
 - servicos_logica: src/services (119), src/utils (47), src/lib (30)
-- testes: co-localizado (__tests__) (994), co-localizado (*.test) (176), e2e/ (38)
+- testes: co-localizado (__tests__) (994), co-localizado (*.test) (177), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hello-v3.vercel.app, hooks.test, tile.openstreetmap.org, api.deepseek.com, app.zappweb.app.br, brasilapi.com.br
+- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, contrato-teste.supabase.co, example.invalid, hello-v3.vercel.app, hooks.test, tile.openstreetmap.org, api.deepseek.com, app.zappweb.app.br
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, calendario-api, colaboradores-api, disparo-webhooks, eventos-despachante, eventos-inbox, healthcheck, ingest-ponto-rep, metrics, webhook, webpush-key
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET, WEBHOOK_V1_SUNSET, ZAPP_MENSAGENS_SECRET
 
@@ -434,14 +434,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39367 nós · 87497 arestas · 3605 comunidades · grafo do commit `1830b460`
-- comunidades maiores: lucide-react (659), useEmpresas (549), utils.ts (549), ref_node_fs (513), canonical_schema.sql (502), 20260831_corrected_public.sql (492), client.ts (468), vitest (374), createErrorResponse (332), react (292), TreinamentosPage.tsx (255), bancoHorasComum.ts (233)
+- 39373 nós · 87497 arestas · 3527 comunidades · grafo do commit `28b20ef9`
+- comunidades maiores: @tanstack/react-query (714), lucide-react (654), cn (552), ref_node_fs (519), canonical_schema.sql (502), 20260831_corrected_public.sql (492), client.ts (458), vitest (436), createErrorResponse (290), DashboardExecutivoPage.tsx (269), react (248), date-fns (244)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), todayLocalISO() (src/utils/dateLocal.ts), formatDateLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (61)
-- docs/qa/05-PROGRESSO.md (31)
+- docs/qa/05-PROGRESSO.md (30)
 - package.json (16)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
@@ -717,6 +717,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-27 `28b20ef` fix: importação de AFDT aceita arquivos de até 3 MB (#2087)
 - 2026-12-27 `1830b46` fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)
 - 2026-12-27 `22b0645` feat(scripts): teste pós-publicação confere o usuário comum (#2079)
 - 2026-12-27 `75d9db0` fix(relatorio): relatório confere o papel de quem pede (#2077)
@@ -731,7 +732,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `890bda7` fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)
 - 2026-12-25 `4ef18ef` fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)
 - 2026-12-25 `8831240` fix(banco): cron de ASO e de backup parado volta a rodar (#1892)
-- 2026-12-25 `c178747` feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

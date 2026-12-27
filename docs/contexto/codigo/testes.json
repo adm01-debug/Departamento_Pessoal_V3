@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1238,
+ "total": 1239,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1188
+  "unit": 1189
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 176
+   "arquivos": 177
   },
   {
    "padrao": "e2e/",
@@ -11238,6 +11238,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/parse-afdt/limite.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "supabase/functions/_shared/contratos/arnes.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/parse-afdt/offsetHorario.test.ts",
    "tipo": "unit",
    "linhas": 23,
@@ -12526,7 +12535,7 @@
   "supabase/functions/_shared/circuitBreaker.ts": 2,
   "supabase/functions/_shared/clientIp.ts": 1,
   "supabase/functions/_shared/contract.ts": 2,
-  "supabase/functions/_shared/contratos/arnes.ts": 1,
+  "supabase/functions/_shared/contratos/arnes.ts": 2,
   "supabase/functions/_shared/contratos/registro.ts": 1,
   "supabase/functions/_shared/csrf.ts": 1,
   "supabase/functions/_shared/db-write.ts": 3,

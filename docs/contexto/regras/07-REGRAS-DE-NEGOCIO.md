@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1830b46071` · branch `main` · 2026-12-27 04:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28b20ef9da` · branch `main` · 2026-12-27 06:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5539,7 +5539,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ENTRADA_SIMULADOR_PASSO` | `0.06` | `src/components/premiacoes/simuladorEntrada.ts` |
 | `VAGAS_VISIVEIS` | `4` | `src/components/recrutamento/AnalyticsVagas.tsx` |
 | `BLOCOS_CASCATA` | `5` | `src/components/recrutamento/CandidatoDetalhesDialog.tsx` |
-| … +501 linhas — lista completa em `context.json` | | |
+| … +503 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

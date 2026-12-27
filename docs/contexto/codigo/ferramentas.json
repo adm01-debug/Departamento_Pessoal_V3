@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2800)",
+   "TypeScript (2801)",
    "SQL (1726)",
    "Markdown (470)",
    "JavaScript (317)",
@@ -2112,6 +2112,10 @@
     "arquivos": 3
    },
    {
+    "host": "contrato-teste.supabase.co",
+    "arquivos": 3
+   },
+   {
     "host": "example.invalid",
     "arquivos": 3
    },
@@ -2137,10 +2141,6 @@
    },
    {
     "host": "brasilapi.com.br",
-    "arquivos": 2
-   },
-   {
-    "host": "contrato-teste.supabase.co",
     "arquivos": 2
    },
    {

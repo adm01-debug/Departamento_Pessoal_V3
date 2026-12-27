@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1830b460715a4ca8a1c143a5e4c73b2ce60cbacb",
+  "commit": "28b20ef9da57a9308215f51eb24fcaafa263c627",
   "branch": "main",
-  "data_commit": "2026-12-27T04:51:43Z",
+  "data_commit": "2026-12-27T06:19:04Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "28b20ef",
+    "data": "2026-12-27",
+    "assunto": "fix: importação de AFDT aceita arquivos de até 3 MB (#2087)"
+   },
    {
     "sha": "1830b46",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "4177b74",
     "data": "2026-12-25",
     "assunto": "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)"
-   },
-   {
-    "sha": "673df48",
-    "data": "2026-12-24",
-    "assunto": "fix(design): E093 — Banco de Horas com um \\u00fanico prim\\u00e1rio e tabela leg\\u00edvel (#2009)"
    }
   ],
-  "arquivos_mudados_7d": 1026,
+  "arquivos_mudados_7d": 1028,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -148,11 +148,11 @@
     "mudancas": 147
    },
    {
-    "pasta": "src/components/avaliacao",
-    "mudancas": 143
+    "pasta": "src/components/ponto",
+    "mudancas": 144
    },
    {
-    "pasta": "src/components/ponto",
+    "pasta": "src/components/avaliacao",
     "mudancas": 143
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5580,
-  "arquivos_codigo": 3125,
-  "linhas_codigo": 597868,
+  "arquivos_total": 5581,
+  "arquivos_codigo": 3126,
+  "linhas_codigo": 597927,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 458,
   "migrations": 1640,
   "cron_jobs": 45,
-  "testes": 1238,
+  "testes": 1239,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 470
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 378,
-   "linhas": 48545
+   "arquivos": 379,
+   "linhas": 48604
   },
   "supabase/tests": {
    "arquivos": 3,
