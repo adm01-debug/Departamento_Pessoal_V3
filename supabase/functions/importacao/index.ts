@@ -22,10 +22,8 @@ const ALLOWED_TABLES = [
   'dependentes', 'contatos_emergencia', 'documentos',
 ] as const;
 
-// Tabelas onde empresa_id é OBRIGATÓRIO (fail-closed contra vazamento cross-tenant)
-const TENANT_SCOPED_TABLES = new Set<string>([
-  'colaboradores', 'departamentos', 'cargos', 'beneficios', 'documentos',
-]);
+// Ligadas à empresa só pela pessoa: não têm a coluna empresa_id.
+const TABELAS_POR_PESSOA = new Set<string>(['dependentes', 'contatos_emergencia']);
 
 const BodySchema = z.object({
   action: z.enum(['validar', 'importar', 'template']),
@@ -117,7 +115,7 @@ export function parseCSVStrict(text: string, maxRows = MAX_ROWS): Record<string,
 let idemId: string | null = null;
 let clienteAdmin: SupabaseClient | null = null;
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   idemId = null;
   clienteAdmin = null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
@@ -167,13 +165,11 @@ serve(async (req: Request): Promise<Response> => {
     }
 
 
-    // 4) Tenant scope — obrigatório para tabelas multi-tenant
-    if (TENANT_SCOPED_TABLES.has(tabela) && !empresaId && action !== 'template') {
-      return createFieldErrorResponse('empresaId', 'empresaId é obrigatório para esta tabela', req);
-    }
-    if (empresaId) {
-      // Importar grava em massa em tabelas de colaboradores, folha e
-      // cadastros. Exige RH/admin — o gate anterior aceitava o vínculo.
+    // 4) Empresa obrigatória e RH/admin nela; só o modelo em branco dispensa.
+    if (action !== 'template') {
+      if (!empresaId) {
+        return createFieldErrorResponse('empresaId', 'empresaId é obrigatório', req);
+      }
       const authz = await requireRh(admin, userId, empresaId, req);
       if (authz.denied) return authz.denied;
     }
@@ -242,6 +238,21 @@ serve(async (req: Request): Promise<Response> => {
       });
     }
 
+    // Toda pessoa citada na planilha tem de ser da empresa conferida acima.
+    const citadas = [...new Set(rows.map((r) => r.colaborador_id).filter((v) => v !== undefined && v !== ''))];
+    if (TABELAS_POR_PESSOA.has(tabela) && rows.some((r) => !r.colaborador_id)) {
+      return createFieldErrorResponse('dados', 'colaborador_id é obrigatório em cada linha desta tabela', req);
+    }
+    for (let i = 0; i < citadas.length; i += 200) {
+      const bloco = citadas.slice(i, i + 200);
+      const { data: daEmpresa, error: erroPessoas } = await admin
+        .from('colaboradores').select('id').eq('empresa_id', empresaId).in('id', bloco);
+      if (erroPessoas) return createErrorResponse('Falha ao conferir as pessoas da planilha', 500, 'QUERY_FAILED');
+      if ((daEmpresa ?? []).length !== bloco.length) {
+        return createErrorResponse('A planilha cita pessoa que não é desta empresa', 403, 'FORBIDDEN');
+      }
+    }
+
     // Etapa 144 (ER-05): reenviar a MESMA planilha devolve o resultado anterior
     // em vez de inserir de novo — cargos, benefícios, dependentes, contatos e
     // documentos não têm unique no banco e duplicavam a cada reenvio.
@@ -264,7 +275,7 @@ serve(async (req: Request): Promise<Response> => {
       rows = rows.map((r) => {
         const clean = { ...r };
         delete (clean as Record<string, unknown>).empresa_id;
-        return { ...clean, empresa_id: empresaId };
+        return TABELAS_POR_PESSOA.has(tabela) ? clean : { ...clean, empresa_id: empresaId };
       });
     }
 
@@ -316,7 +327,9 @@ serve(async (req: Request): Promise<Response> => {
     }
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) serve(handler);
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {

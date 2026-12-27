@@ -1,16 +1,18 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
+import { sha256Hex } from '../_shared/integrityHash.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { getCorsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { captureException } from '../_shared/sentry.ts';
 
 const BodySchema = z.discriminatedUnion('action', [
-  z.object({ action: z.literal('verificar'), tokenId: z.string().uuid() }),
+  z.object({ action: z.literal('verificar'), tokenId: z.string().uuid(), token: z.string().min(16).max(512) }),
   z.object({
     action: z.literal('assinar'),
     tokenId: z.string().uuid(),
+    token: z.string().min(16).max(512),
     assinaturaBase64: z.string().min(50).max(5_000_000),
     ipAddress: z.string().max(64).optional(),
   }),
@@ -26,7 +28,7 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   _corsHeaders = { ...getCorsHeaders(req), 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
   if (req.method === 'OPTIONS') return new Response('ok', { headers: _corsHeaders });
   if (req.method !== 'POST') return json({ success: false, error: 'Method not allowed' }, 405);
@@ -55,7 +57,7 @@ serve(async (req: Request): Promise<Response> => {
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
 
-    // 'assinar' é público — protegido pelo token de admissão (UUID + expiração + one-shot).
+    // 'assinar' é público — protegido pelo token do link (conferido pelo hash) + expiração + one-shot.
     // 'verificar' também é público (o candidato precisa checar o estado antes de assinar).
     // 'listar' é operação administrativa: exige auth + admin.
     if (body.action === 'verificar') {
@@ -63,7 +65,8 @@ serve(async (req: Request): Promise<Response> => {
         .from('admissao_tokens')
         .select('id, contrato_assinado, data_expiracao, admissoes(nome, cargo, departamento)')
         .eq('id', body.tokenId)
-        .single();
+        .eq('token_hash', await sha256Hex(body.token))
+        .maybeSingle();
       if (error || !token) return json({ success: false, error: 'Token não encontrado' }, 404);
 
       const expirado = new Date(token.data_expiracao) < new Date();
@@ -80,14 +83,15 @@ serve(async (req: Request): Promise<Response> => {
 
     if (body.action === 'assinar') {
       // CSRF fail-closed em state-changing público
-      const csrf = await verifyCsrf(req.clone());
+      const csrf = await verifyCsrf(req); // só lê cabeçalho; o corpo já foi consumido
       if (!csrf.ok) return csrf.response!;
 
       const { data: token, error: fetchErr } = await supabase
         .from('admissao_tokens')
-        .select('id, token, contrato_assinado, data_expiracao')
+        .select('id, contrato_assinado, data_expiracao')
         .eq('id', body.tokenId)
-        .single();
+        .eq('token_hash', await sha256Hex(body.token))
+        .maybeSingle();
       if (fetchErr || !token) return json({ success: false, error: 'Token não encontrado' }, 404);
 
       if (token.contrato_assinado) return json({ success: false, error: 'Contrato já assinado' }, 409);
@@ -95,11 +99,7 @@ serve(async (req: Request): Promise<Response> => {
 
       // Hash SHA-256 para prova de integridade
       const nowIso = new Date().toISOString();
-      const encoder = new TextEncoder();
-      const data = encoder.encode(body.assinaturaBase64 + token.token + nowIso);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      const hashHex = Array.from(new Uint8Array(hashBuffer))
-        .map((b) => b.toString(16).padStart(2, '0')).join('');
+      const hashHex = await sha256Hex(body.assinaturaBase64 + body.token + nowIso);
 
       // IP real do cliente (ver _shared/clientIp.ts).
       // body.ipAddress é auto-reportado e forjável — nunca entra como evidência.
@@ -112,7 +112,6 @@ serve(async (req: Request): Promise<Response> => {
           assinado_em: nowIso,
           assinatura_base64: body.assinaturaBase64,
           ip_assinatura: clientIp,
-          hash_assinatura: hashHex,
         })
         .eq('id', body.tokenId)
         .eq('contrato_assinado', false) // proteção contra race condition (double-sign)
@@ -159,4 +158,6 @@ serve(async (req: Request): Promise<Response> => {
     // Erro genérico — assinatura envolve dados sensíveis, nunca vazar detalhes
     return json({ success: false, error: 'Erro interno na assinatura digital', code: 'INTERNAL_SERVER_ERROR' }, 500);
   }
-});
+}
+
+if (import.meta.main) serve(handler);

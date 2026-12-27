@@ -5,6 +5,7 @@ import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
+import { podeGerirPessoas, type AdminClient } from '../_shared/authz.ts';
 import { classificarConflitoInsert } from './conflitoBatida.ts';
 import { schemaBatidaOffline, schemaLoteOffline } from './schemaBatida.ts';
 import {
@@ -48,7 +49,7 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
@@ -137,16 +138,18 @@ serve(async (req: Request): Promise<Response> => {
     ];
 
     const empresaPorColaborador = new Map<string, string | null>();
+    const ehAPropriaPessoa = new Set<string>();
     if (colaboradorIds.length > 0) {
       const { data: colabs } = await supabase
         .from("colaboradores")
-        .select("id, empresa_id")
+        .select("id, empresa_id, user_id")
         .in("id", colaboradorIds);
       for (const c of colabs ?? []) {
         empresaPorColaborador.set(
           c.id as string,
           (c as any).empresa_id ?? null,
         );
+        if ((c as any).user_id === userId) ehAPropriaPessoa.add(c.id as string);
       }
     }
 
@@ -180,6 +183,12 @@ serve(async (req: Request): Promise<Response> => {
       if (!allowedEmpresas.has(derivedEmpresa) && !isGlobalAdmin) {
         return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN', undefined, req);
       }
+    }
+
+    // Mesma regra da tabela batidas_ponto: a própria pessoa, o RH ou o gestor.
+    const gerePessoas = new Set<string>();
+    for (const empresa of derivedEmpresaIds) {
+      if (await podeGerirPessoas(supabase as unknown as AdminClient, userId, empresa)) gerePessoas.add(empresa);
     }
 
     // Semente do contador de ordem = MAX(ordem) já existente por (colaborador_id, data)
@@ -241,6 +250,16 @@ serve(async (req: Request): Promise<Response> => {
 
     for (const reg of registros) {
       try {
+        // Fica em `details`: o app mantém a batida na fila até a pessoa entrar.
+        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gerePessoas.has(reg.empresa_id)) {
+          results.error_count++;
+          results.details.push({
+            id: reg?.id,
+            error: 'Só a própria pessoa, o RH ou o gestor registra este ponto',
+            code: 'FORBIDDEN',
+          });
+          continue;
+        }
         // QA 204: validação do item inteiro. Campo presente com valor errado
         // antes passava e quebrava adiante (TypeError no fatiamento do
         // timestamp), voltando como "Falha ao processar registro" em `details`
@@ -515,4 +534,6 @@ serve(async (req: Request): Promise<Response> => {
     try { captureException(error, { function: 'processar-ponto-offline' }); } catch { /* noop */ }
     return createErrorResponse('Erro interno no processamento offline', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
-});
+}
+
+if (import.meta.main) serve(handler);
