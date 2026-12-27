@@ -151,7 +151,7 @@
     --radius: 0.75rem;
 
     /* ─── SPACING TOKENS ─── */
-    --space-page: 1.5rem;
+    --space-page: 1rem;
     --space-section: 1.5rem;
     --space-card: 1.25rem;
     --space-element: 0.75rem;
@@ -239,6 +239,12 @@
 
     /* Tinta do valor numerico em destaque (.text-data). */
     --data-foreground: 240 20% 10%;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --space-page: 1.5rem;
+    }
   }
 
   .dark {
