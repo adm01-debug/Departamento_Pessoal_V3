@@ -37,35 +37,22 @@ CREATE TRIGGER trg_user_empresas_arquivo_protege_truncate
   FOR EACH STATEMENT EXECUTE FUNCTION public.fn_user_empresas_arquivo_protege();
 
 -- 2. REATIVAR ------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.qa154_reativar_empresa(p_empresa_id uuid)
-RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+-- Devolve os vinculos de um encerramento. Fica no arquivo, sem voltar: conta que nao existe mais ou
+-- esta bloqueada, e quem hoje esta desligado desta empresa (o acesso dele nao volta pela empresa).
+CREATE OR REPLACE FUNCTION public.fn_devolver_vinculos_empresa(p_empresa_id uuid, p_arquivado_em timestamptz)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
 DECLARE
-  v_uid uuid := auth.uid();
-  v_encerrada timestamptz;
   v_devolvidos integer;
 BEGIN
-  IF NOT coalesce(public.is_admin(v_uid), false) THEN
-    RAISE EXCEPTION 'QA-154: apenas administradores podem reativar empresas' USING ERRCODE = '42501';
-  END IF;
-
-  SELECT encerrada_em INTO v_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE;
-  IF NOT FOUND THEN
-    RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002';
-  END IF;
-  IF v_encerrada IS NULL THEN
-    RAISE EXCEPTION 'QA-154: empresa % nao esta encerrada', p_empresa_id USING ERRCODE = 'P0001';
-  END IF;
-
-  UPDATE public.empresas
-     SET ativa = true, encerrada_em = NULL, encerrada_motivo = NULL, encerrada_por = NULL, updated_at = now()
-   WHERE id = p_empresa_id;
-
-  -- Volta o vinculo com o mesmo id e a mesma data, so de conta que ainda existe. A empresa so volta a
-  -- ser a principal de quem ficou sem nenhuma: cada pessoa tem no maximo uma.
+  -- Volta com o mesmo id e a mesma data. A empresa so volta a ser a principal de quem ficou sem
+  -- nenhuma: cada pessoa tem no maximo uma.
   WITH pendentes AS (
     SELECT a.* FROM public.user_empresas_arquivo a
       JOIN auth.users u ON u.id = a.user_id
-     WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = v_encerrada AND a.devolvido_em IS NULL
+     WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = p_arquivado_em AND a.devolvido_em IS NULL
+       AND (u.banned_until IS NULL OR u.banned_until <= now())
+       AND NOT EXISTS (SELECT 1 FROM public.colaboradores c
+                        WHERE c.user_id = a.user_id AND c.empresa_id = a.empresa_id AND c.status = 'desligado')
   ), voltaram AS (
     INSERT INTO public.user_empresas (id, user_id, empresa_id, is_default, created_at)
     SELECT p.vinculo_id, p.user_id, p.empresa_id,
@@ -77,16 +64,76 @@ BEGIN
     RETURNING id
   )
   UPDATE public.user_empresas_arquivo a
-     SET devolvido_em = now(), devolvido_por = v_uid
+     SET devolvido_em = now(), devolvido_por = auth.uid()
     FROM voltaram v
-   WHERE a.vinculo_id = v.id AND a.empresa_id = p_empresa_id AND a.arquivado_em = v_encerrada;
+   WHERE a.vinculo_id = v.id AND a.empresa_id = p_empresa_id AND a.arquivado_em = p_arquivado_em;
   GET DIAGNOSTICS v_devolvidos = ROW_COUNT;
+  RETURN v_devolvidos;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_devolver_vinculos_empresa(uuid, timestamptz) FROM PUBLIC, anon, authenticated, service_role;
+
+-- Vale para qualquer caminho: a aba antiga do site muda a tabela direto.
+CREATE OR REPLACE FUNCTION public.fn_empresa_reativada_devolve_vinculos()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+BEGIN
+  PERFORM public.fn_devolver_vinculos_empresa(NEW.id, OLD.encerrada_em);
+  RETURN NULL;
+END
+$fn$;
+REVOKE ALL ON FUNCTION public.fn_empresa_reativada_devolve_vinculos() FROM PUBLIC, anon, authenticated;
+-- audit-migration-style: allow-silent-drop gatilho criado nesta migration; o drop so permite reaplicar
+DROP TRIGGER IF EXISTS trg_empresa_reativada_devolve_vinculos ON public.empresas;
+CREATE TRIGGER trg_empresa_reativada_devolve_vinculos
+  AFTER UPDATE ON public.empresas
+  FOR EACH ROW WHEN (OLD.encerrada_em IS NOT NULL AND NEW.encerrada_em IS NULL)
+  EXECUTE FUNCTION public.fn_empresa_reativada_devolve_vinculos();
+
+-- Com a empresa ja ativa, devolve o que ficou pendente do ultimo encerramento (quem foi readmitido ou
+-- desbloqueado depois).
+CREATE OR REPLACE FUNCTION public.qa154_reativar_empresa(p_empresa_id uuid)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_encerrada timestamptz;
+  v_arquivado timestamptz;
+  v_antes integer;
+  v_pendentes integer;
+BEGIN
+  IF NOT coalesce(public.is_admin(v_uid), false) THEN
+    RAISE EXCEPTION 'QA-154: apenas administradores podem reativar empresas' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT encerrada_em INTO v_encerrada FROM public.empresas WHERE id = p_empresa_id FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'QA-154: empresa % nao encontrada', p_empresa_id USING ERRCODE = 'P0002';
+  END IF;
+
+  v_arquivado := coalesce(v_encerrada,
+    (SELECT max(a.arquivado_em) FROM public.user_empresas_arquivo a WHERE a.empresa_id = p_empresa_id));
+  SELECT count(*) INTO v_antes FROM public.user_empresas_arquivo a
+   WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = v_arquivado AND a.devolvido_em IS NULL;
+
+  IF v_encerrada IS NOT NULL THEN
+    -- o gatilho acima devolve os vinculos
+    UPDATE public.empresas
+       SET ativa = true, encerrada_em = NULL, encerrada_motivo = NULL, encerrada_por = NULL, updated_at = now()
+     WHERE id = p_empresa_id;
+  ELSIF v_antes = 0 THEN
+    RAISE EXCEPTION 'QA-154: empresa % nao esta encerrada', p_empresa_id USING ERRCODE = 'P0001';
+  ELSE
+    PERFORM public.fn_devolver_vinculos_empresa(p_empresa_id, v_arquivado);
+  END IF;
+
+  SELECT count(*) INTO v_pendentes FROM public.user_empresas_arquivo a
+   WHERE a.empresa_id = p_empresa_id AND a.arquivado_em = v_arquivado AND a.devolvido_em IS NULL;
 
   INSERT INTO public.audit_log (tabela, registro_id, acao, user_id, empresa_id, dados_novos)
   VALUES ('empresas', p_empresa_id, 'STATUS_CHANGE', v_uid, p_empresa_id, jsonb_build_object(
-    'evento', 'EMPRESA_REATIVADA', 'encerrada_em', v_encerrada, 'vinculos_devolvidos', v_devolvidos));
+    'evento', 'EMPRESA_REATIVADA', 'encerrada_em', v_arquivado,
+    'vinculos_devolvidos', v_antes - v_pendentes, 'vinculos_no_arquivo', v_pendentes));
 
-  RETURN jsonb_build_object('ok', true, 'vinculos_devolvidos', v_devolvidos);
+  RETURN jsonb_build_object('ok', true, 'vinculos_devolvidos', v_antes - v_pendentes, 'vinculos_no_arquivo', v_pendentes);
 END
 $fn$;
 REVOKE ALL ON FUNCTION public.qa154_reativar_empresa(uuid) FROM PUBLIC, anon;

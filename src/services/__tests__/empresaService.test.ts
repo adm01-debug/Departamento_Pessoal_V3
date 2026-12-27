@@ -115,8 +115,12 @@ describe('empresaService.reativar', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('reativa pelo banco, que devolve os acessos arquivados; nunca muda a tabela direto', async () => {
-    mockRpc.mockResolvedValue({ data: { ok: true, vinculos_devolvidos: 3 }, error: null });
-    await expect(empresaService.reativar('e1')).resolves.toEqual({ ok: true, vinculos_devolvidos: 3 });
+    mockRpc.mockResolvedValue({ data: { ok: true, vinculos_devolvidos: 3, vinculos_no_arquivo: 1 }, error: null });
+    await expect(empresaService.reativar('e1')).resolves.toEqual({
+      ok: true,
+      vinculos_devolvidos: 3,
+      vinculos_no_arquivo: 1,
+    });
     expect(mockRpc).toHaveBeenCalledWith('qa154_reativar_empresa', { p_empresa_id: 'e1' });
     expect(mockFrom).not.toHaveBeenCalled();
   });

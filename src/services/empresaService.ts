@@ -4,6 +4,13 @@ import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import type { Empresa } from '@/types/entities';
 import { supabase } from '@/integrations/supabase/client';
 
+export interface EmpresaReativada {
+  ok: boolean;
+  vinculos_devolvidos: number;
+  /** Não voltaram: conta inexistente ou bloqueada, ou pessoa desligada. */
+  vinculos_no_arquivo: number;
+}
+
 class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Record<string, unknown>, false> {
   constructor() {
     super('empresas', {
@@ -51,10 +58,10 @@ class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Recor
   }
 
   /** QA-154: desfaz o encerramento e devolve os acessos que ele arquivou. */
-  async reativar(id: string): Promise<{ ok: boolean; vinculos_devolvidos: number }> {
+  async reativar(id: string): Promise<EmpresaReativada> {
     const { data, error } = await supabase.rpc('qa154_reativar_empresa', { p_empresa_id: id });
     if (error) throw error;
-    return data as { ok: boolean; vinculos_devolvidos: number };
+    return data as unknown as EmpresaReativada;
   }
 }
 
