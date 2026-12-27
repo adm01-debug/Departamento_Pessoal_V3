@@ -382,7 +382,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'sticky -bottom-5' src/components/admissoes/NovaAdmissaoDialog.tsx` = 1 (hoje sem resultado). Em /admissoes, ao abrir Nova Admissão a 1366x768 e a 375x812, Cancelar e Criar Admissão aparecem inteiros sem rolar. Rolando até o fim, o campo Observações fica todo visível acima do rodapé, e o rodapé continua colado na borda de baixo. Durante a rolagem nenhum campo aparece por cima dos botões. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E017 — Conter os cartões da jornada de integração na largura do celular
 
