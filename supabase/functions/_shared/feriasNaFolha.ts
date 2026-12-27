@@ -55,13 +55,13 @@ export interface FeriasNoMes {
   semPagamento: boolean;
 }
 
-/** Férias concedidas sem o recibo calculado: a folha não tem o que descontar. */
+/** Férias concedidas sem o recibo calculado por inteiro: a folha não sabe o que descontar. */
 export class FeriasSemReciboError extends Error {
   readonly code = 'FERIAS_SEM_RECIBO';
   constructor(quantas: number, competencia: string) {
     super(
       `Folha não calculada: ${quantas} férias de ${competencia.slice(5, 7)}/${competencia.slice(0, 4)} ` +
-        'sem o recibo calculado. Calcule o recibo em Férias e repita.'
+        'sem o recibo calculado (valor ou INSS). Calcule o recibo em Férias e repita.'
     );
     this.name = 'FeriasSemReciboError';
   }
@@ -154,7 +154,8 @@ export function feriasDoMes(registros: FeriasRegistro[], competencia: string): M
       r.semAprovacao = true;
       continue;
     }
-    if (num(f.valor_ferias) <= 0) {
+    // Férias sempre têm INSS: sem ele o recibo ficou pela metade, e o líquido sairia negativo.
+    if (num(f.valor_ferias) <= 0 || num(f.descontos_inss) <= 0) {
       semRecibo += 1;
       continue;
     }
