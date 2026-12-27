@@ -411,7 +411,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "hidden 2xl:table-cell" src/components/desligamentos/GestaoDesligamentos.tsx` retorna 2 (hoje não retorna nada). Em 1366x768 a tabela não rola na horizontal, o menu de ações aparece inteiro, nome e cargo ficam em uma linha cada, e a linha tem até 80 px mesmo com nome de 80 letras. Em 1536 e 1920 a coluna Motivo aparece e a tabela não rola. Clicar na linha em 1366 mostra o motivo no detalhe, no bloco Observações.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E019 — Mostrar inteiro o Valor Total Rescisões no indicador de Desligamentos
 
