@@ -31,7 +31,8 @@ SELECT CASE
     OR has_table_privilege('service_role', 'public.colaborador_cargos_historico', 'INSERT,UPDATE,DELETE')
     THEN 'FALHOU: historico de cargo com permissao a mais'
   WHEN (SELECT count(*) FROM pg_trigger WHERE tgenabled = 'O' AND tgname IN (
-         'trg_colaborador_cargo_historico', 'trg_colaborador_cargos_historico_protege', 'trg_colaborador_cargos_historico_protege_truncate')) <> 3
+         'trg_colaborador_cargo_historico', 'trg_colaborador_cargos_historico_protege', 'trg_colaborador_cargos_historico_protege_truncate',
+         'trg_promocao_corrige_historico', 'trg_comissao_historico_publicar')) <> 5
     THEN 'FALHOU: gatilho do historico de cargo ausente'
   ELSE 'ok' END;
 

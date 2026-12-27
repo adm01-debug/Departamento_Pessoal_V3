@@ -3829,6 +3829,7 @@ export type Database = {
           desde: string
           empresa_id: string
           id: string
+          promocao_id: string | null
           registrado_em: string
           registrado_por: string | null
         }
@@ -3839,6 +3840,7 @@ export type Database = {
           desde: string
           empresa_id: string
           id?: string
+          promocao_id?: string | null
           registrado_em?: string
           registrado_por?: string | null
         }
@@ -3849,6 +3851,7 @@ export type Database = {
           desde?: string
           empresa_id?: string
           id?: string
+          promocao_id?: string | null
           registrado_em?: string
           registrado_por?: string | null
         }

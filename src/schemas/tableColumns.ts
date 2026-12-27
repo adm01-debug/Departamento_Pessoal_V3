@@ -853,6 +853,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'desde',
     'empresa_id',
     'id',
+    'promocao_id',
     'registrado_em',
     'registrado_por',
   ],
