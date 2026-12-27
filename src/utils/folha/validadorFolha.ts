@@ -1,3 +1,4 @@
+import { SALARIO_MINIMO_POR_ANO } from '@/calculators/tabelas';
 import { supabase } from '@/integrations/supabase/client';
 
 export interface AlertaConsistencia {
@@ -21,6 +22,7 @@ export const validadorFolha = {
       .select(
         `
         *, 
+        folha:folhas_pagamento(competencia),
         colaborador:colaboradores(
           id, 
           nome_completo, 
@@ -39,6 +41,9 @@ export const validadorFolha = {
       .from('rubricas_folha')
       .select('*')
       .eq('empresa_id', itens[0]?.colaborador?.empresa_id ?? '');
+
+    // Competência sem mínimo homologado não gera alerta com o valor do ano errado.
+    const minimoNacional = SALARIO_MINIMO_POR_ANO[String(itens[0]?.folha?.competencia ?? '').slice(0, 4)];
 
     // 2. Regras de validação
     for (const item of itens) {
@@ -102,14 +107,13 @@ export const validadorFolha = {
         }
       }
 
-      // Regra 5: Validação de Salário Mínimo (2026)
-      const { SALARIO_MINIMO_2026 } = await import('@/calculators/tabelas');
-      if (totalProventos < SALARIO_MINIMO_2026 && colab.status === 'ativo') {
+      // Regra 5: Validação de Salário Mínimo (do ano da competência)
+      if (minimoNacional && totalProventos < minimoNacional && colab.status === 'ativo') {
         alertas.push({
           colaboradorId: item.colaborador_id,
           nome: colab.nome_completo,
           tipo: 'falta_informacao',
-          mensagem: `Total bruto abaixo do salário mínimo nacional (R$ ${SALARIO_MINIMO_2026}).`,
+          mensagem: `Total bruto abaixo do salário mínimo nacional (R$ ${minimoNacional}).`,
           gravidade: 'alta',
         });
       }

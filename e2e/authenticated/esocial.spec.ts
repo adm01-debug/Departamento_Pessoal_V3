@@ -18,13 +18,9 @@ test.describe('Módulo eSocial', () => {
 
   test('renderiza dashboard esocial com contadores de status', async ({ page }) => {
     // O rótulo "Enviados" (<p>) é estático — visível já durante o loading.
-    // O valor do contador só existe quando o Skeleton resolve (.text-3xl) —
+    // O valor do contador só existe quando o Skeleton resolve (data-testid) —
     // assim verificamos a contagem de fato, não o placeholder.
-    const sentCounter = page
-      .locator('p', { hasText: /^Enviados$/i })
-      .locator('..')
-      .locator('.text-3xl')
-      .first();
+    const sentCounter = page.getByTestId('esocial-enviados');
     await expect(sentCounter).toBeVisible({ timeout: 8_000 });
     await expect(sentCounter).toHaveText(/^\d+$/);
   });

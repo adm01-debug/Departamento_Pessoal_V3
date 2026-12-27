@@ -4,13 +4,14 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
-import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handlePreflight, createValidationErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import { escapeHtml } from '../_shared/escape.ts';
+import { dataBr } from '../_shared/dataBr.ts';
 
 const BodySchema = z.object({
   admissao_id: z.string().uuid(),
@@ -33,7 +34,7 @@ function formatValue(v: unknown): string {
   if (v === null || v === undefined) return '—';
   if (typeof v === 'number') return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) {
-    try { return new Date(v).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }); } catch { return v; }
+    try { return dataBr(v); } catch { return v; }
   }
   return String(v);
 }
@@ -111,7 +112,7 @@ serve(async (req: Request): Promise<Response> => {
   const { body, errorResponse } = await parseJsonBody(req);
   if (errorResponse) return errorResponse;
   const parsed = BodySchema.safeParse(body ?? {});
-  if (!parsed.success) return createErrorResponse('Parâmetros inválidos', 400, 'VALIDATION_ERROR');
+  if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
   const { admissao_id, template_id } = parsed.data;
 
   try {
