@@ -1,6 +1,7 @@
 import { toast } from 'sonner';
 import type { RescisaoResult } from './rescisaoCalc';
 import { fmt } from './rescisaoCalc';
+import { avisoProvisorio } from '@/calculators/tabelas';
 import { auditoriaService, type TrilhaAuditoriaRegistro } from '@/services/auditoriaService';
 import { dataLocal } from '@/utils/dateLocal';
 
@@ -104,6 +105,7 @@ export function mapearResultadoDeDesligamento(d: {
     meses13: n(dc?.meses13),
     diasAviso: n(dc?.diasAviso),
     diasAvisoNaoCumpridos: n(dc?.diasAvisoNaoCumpridos),
+    tabelasProvisorias: dc?.tabelasProvisorias,
     timestamp: dc?.timestamp ?? '',
     // Preservar a assinatura é obrigatório desde que o TRCT passou a carimbá-la:
     // `calcularRescisao` assina o resultado (rescisaoCalc.ts:476) e
@@ -147,6 +149,12 @@ export async function gerarPDFRescisao(
   const doc = new jsPDF();
   const pw = doc.internal.pageSize.getWidth();
   let y = 20;
+  if (result.tabelasProvisorias?.length) {
+    doc.setFontSize(9);
+    doc.setTextColor(133, 77, 14);
+    doc.text(doc.splitTextToSize(avisoProvisorio(result.tabelasProvisorias), pw - 30), pw / 2, 10, { align: 'center' });
+    doc.setTextColor(0, 0, 0);
+  }
 
   // Header com selo de auditoria se disponível
   if (auditoria) {
@@ -213,7 +221,7 @@ export async function gerarPDFRescisao(
             [
               'Seguro-desemprego (informativo)',
               `${result.seguroDesemprego.parcelas} parcelas`,
-              fmt(result.seguroDesemprego.valorParcela),
+              result.seguroDesemprego.valorParcela === null ? 'a confirmar' : fmt(result.seguroDesemprego.valorParcela),
             ],
           ]
         : []),

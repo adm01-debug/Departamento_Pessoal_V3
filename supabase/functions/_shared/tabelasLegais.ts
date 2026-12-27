@@ -1,0 +1,436 @@
+/**
+ * FONTE ÚNICA das tabelas legais da folha, por vigência.
+ *
+ * Tela (`src/calculators`) e Edge Functions leem daqui. Nenhum outro arquivo
+ * repete estes números: `src/calculators/__tests__/fonte-unica-tabelas.test.ts`
+ * reprova a cópia. Mora em `_shared/` porque a Edge não importa de `src/`, e
+ * mudar aqui já republica as funções e a tela no mesmo merge.
+ *
+ * Regra de uso: o cálculo pede a tabela da COMPETÊNCIA da folha, nunca a de
+ * hoje. Recalcular 12/2026 em janeiro usa 2026.
+ *
+ * Quando sair a portaria de 2027: ver `docs/agentes/tabelas-legais.md`.
+ */
+
+/** 'AAAA-MM' (competência) ou 'AAAA-MM-DD' (data). Número = ano inteiro: vale a tabela de dezembro. */
+export type Referencia = string | number;
+
+/**
+ * CHAVE 1: o que fazer com competência cuja tabela ainda não foi publicada.
+ *  - 'recusar': avisa e não calcula.
+ *  - 'provisoria': calcula com a última tabela publicada, marca o resultado
+ *    como provisório e a folha não fecha até ser recalculada.
+ */
+export type PoliticaSemTabela = 'recusar' | 'provisoria';
+export const POLITICA_SEM_TABELA: PoliticaSemTabela = 'recusar';
+
+/**
+ * CHAVE 2: divisor da hora da EC 141/2026 (210 desde 16/12/2026 e 200 desde
+ * 16/12/2027; Decreto 13.173/2026, art. 5º). Desligada até a decisão do dono e
+ * do contador: enquanto `false`, vale 220 em qualquer competência.
+ */
+export const DIVISOR_EC_141_LIGADO: boolean = false;
+
+export interface Vigencia<T> {
+  /** Primeiro dia de validade, 'AAAA-MM-DD'. */
+  de: string;
+  /** Último dia de validade (ou até onde a norma foi conferida). */
+  ate: string;
+  /** `null` = a norma deste período ainda não foi publicada. */
+  valor: T | null;
+  norma: string;
+  link: string;
+  /** Só quando `valor` é nulo: quando a norma costuma sair. */
+  previsao?: string;
+}
+
+export interface Faixa {
+  limite: number;
+  aliquota: number;
+}
+export interface FaixaComDeducao extends Faixa {
+  deducao: number;
+}
+export interface TabelaInss {
+  faixas: Faixa[];
+  teto: number;
+}
+export interface ReducaoIrrf {
+  isentoAte: number;
+  reduzAte: number;
+  maximo: number;
+  a: number;
+  b: number;
+}
+export interface TabelaIrrf {
+  faixas: FaixaComDeducao[];
+  simplificado: number;
+  dependente: number;
+  /** Lei 15.270/2025; nulo antes de 2026. */
+  reducao: ReducaoIrrf | null;
+}
+export interface TabelaSalarioFamilia {
+  cota: number;
+  limite: number;
+}
+export interface TabelaSeguroDesemprego {
+  faixa1Limite: number;
+  faixa1Mult: number;
+  faixa2Limite: number;
+  faixa2Base: number;
+  faixa2Mult: number;
+  teto: number;
+}
+
+const PLANALTO = 'https://www.planalto.gov.br/ccivil_03/';
+const RECEITA = 'https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/';
+const SEM_PORTARIA = {
+  norma: 'Portaria Interministerial MPS/MF de 2027, ainda não publicada',
+  link: 'https://www.gov.br/previdencia/pt-br',
+  // 2025: assinada em 10/01 e publicada em 13/01. 2026: 09/01 e 12/01.
+  previsao: 'A portaria costuma sair entre 9 e 13 de janeiro',
+};
+
+export const SALARIO_MINIMO: Vigencia<number>[] = [
+  {
+    de: '2024-01-01',
+    ate: '2024-12-31',
+    valor: 1412.0,
+    norma: 'Decreto nº 11.864, de 27/12/2023',
+    link: `${PLANALTO}_ato2023-2026/2023/decreto/D11864.htm`,
+  },
+  {
+    de: '2025-01-01',
+    ate: '2025-12-31',
+    valor: 1518.0,
+    norma: 'Decreto nº 12.342, de 30/12/2024',
+    link: `${PLANALTO}_ato2023-2026/2024/decreto/D12342.htm`,
+  },
+  {
+    de: '2026-01-01',
+    ate: '2026-12-31',
+    valor: 1621.0,
+    norma: 'Decreto nº 12.797, de 23/12/2025',
+    link: `${PLANALTO}_ato2023-2026/2025/decreto/d12797.htm`,
+  },
+  {
+    de: '2027-01-01',
+    ate: '2027-12-31',
+    valor: 1743.0,
+    norma: 'Decreto nº 13.219, de 23/12/2026',
+    link: `${PLANALTO}_ato2023-2026/2026/decreto/D13219.htm`,
+  },
+];
+
+const PORTARIA_2025 = {
+  norma: 'Portaria Interministerial MPS/MF nº 6, de 10/01/2025',
+  link: 'https://www.gov.br/previdencia/pt-br/assuntos/rpps/legislacao-dos-rpps/2025/PortariaInterministerialMPSMFn6de10jan2025Revogada.pdf',
+};
+const PORTARIA_2026 = {
+  norma: 'Portaria Interministerial MPS/MF nº 13, de 09/01/2026',
+  link: 'https://www.normaslegais.com.br/legislacao/portaria-interministerial-mps-mf-13-2026.htm',
+};
+
+export const INSS: Vigencia<TabelaInss>[] = [
+  {
+    de: '2025-01-01',
+    ate: '2025-12-31',
+    valor: {
+      faixas: [
+        { limite: 1518.0, aliquota: 0.075 },
+        { limite: 2793.88, aliquota: 0.09 },
+        { limite: 4190.83, aliquota: 0.12 },
+        { limite: 8157.41, aliquota: 0.14 },
+      ],
+      teto: 8157.41,
+    },
+    ...PORTARIA_2025,
+  },
+  {
+    de: '2026-01-01',
+    ate: '2026-12-31',
+    valor: {
+      faixas: [
+        { limite: 1621.0, aliquota: 0.075 },
+        { limite: 2902.84, aliquota: 0.09 },
+        { limite: 4354.27, aliquota: 0.12 },
+        { limite: 8475.55, aliquota: 0.14 },
+      ],
+      teto: 8475.55,
+    },
+    ...PORTARIA_2026,
+  },
+  { de: '2027-01-01', ate: '2027-12-31', valor: null, ...SEM_PORTARIA },
+];
+
+export const SALARIO_FAMILIA: Vigencia<TabelaSalarioFamilia>[] = [
+  { de: '2025-01-01', ate: '2025-12-31', valor: { cota: 65.0, limite: 1906.04 }, ...PORTARIA_2025 },
+  { de: '2026-01-01', ate: '2026-12-31', valor: { cota: 67.54, limite: 1980.38 }, ...PORTARIA_2026 },
+  { de: '2027-01-01', ate: '2027-12-31', valor: null, ...SEM_PORTARIA },
+];
+
+const FAIXAS_IRRF_MAI_2025: FaixaComDeducao[] = [
+  { limite: 2428.8, aliquota: 0, deducao: 0 },
+  { limite: 2826.65, aliquota: 0.075, deducao: 182.16 },
+  { limite: 3751.05, aliquota: 0.15, deducao: 394.16 },
+  { limite: 4664.68, aliquota: 0.225, deducao: 675.49 },
+  { limite: Infinity, aliquota: 0.275, deducao: 908.73 },
+];
+
+/** O IRRF não tem reajuste anual: só muda por lei. `ate` é até onde a lei foi conferida (27/12/2026). */
+export const IRRF: Vigencia<TabelaIrrf>[] = [
+  {
+    de: '2025-01-01',
+    ate: '2025-04-30',
+    valor: {
+      faixas: [
+        { limite: 2259.2, aliquota: 0, deducao: 0 },
+        { limite: 2826.65, aliquota: 0.075, deducao: 169.44 },
+        { limite: 3751.05, aliquota: 0.15, deducao: 381.44 },
+        { limite: 4664.68, aliquota: 0.225, deducao: 662.77 },
+        { limite: Infinity, aliquota: 0.275, deducao: 896.0 },
+      ],
+      simplificado: 564.8,
+      dependente: 189.59,
+      reducao: null,
+    },
+    norma: 'Lei nº 14.848, de 01/05/2024',
+    link: `${RECEITA}2025`,
+  },
+  {
+    de: '2025-05-01',
+    ate: '2025-12-31',
+    valor: { faixas: FAIXAS_IRRF_MAI_2025, simplificado: 607.2, dependente: 189.59, reducao: null },
+    norma: 'Lei nº 15.191, de 11/08/2025',
+    link: `${RECEITA}2025`,
+  },
+  {
+    de: '2026-01-01',
+    ate: '2027-12-31',
+    valor: {
+      faixas: FAIXAS_IRRF_MAI_2025,
+      simplificado: 607.2,
+      dependente: 189.59,
+      reducao: { isentoAte: 5000, reduzAte: 7350, maximo: 312.89, a: 978.62, b: 0.133145 },
+    },
+    norma: 'Lei nº 15.191/2025 (faixas) e Lei nº 15.270, de 26/11/2025 (redução)',
+    link: `${RECEITA}2026`,
+  },
+];
+
+/** PLR: tabela anual, tributação exclusiva na fonte (Lei nº 10.101/2000, art. 3º, §5º). */
+export const PLR: Vigencia<FaixaComDeducao[]>[] = [
+  {
+    de: '2025-01-01',
+    ate: '2025-04-30',
+    valor: [
+      { limite: 7640.8, aliquota: 0, deducao: 0 },
+      { limite: 9922.28, aliquota: 0.075, deducao: 573.06 },
+      { limite: 13167.0, aliquota: 0.15, deducao: 1317.23 },
+      { limite: 16380.38, aliquota: 0.225, deducao: 2304.76 },
+      { limite: Infinity, aliquota: 0.275, deducao: 3123.78 },
+    ],
+    norma: 'Receita Federal, Tributação de 2025 (PLR, janeiro a abril)',
+    link: `${RECEITA}2025`,
+  },
+  {
+    de: '2025-05-01',
+    ate: '2027-12-31',
+    valor: [
+      { limite: 8214.4, aliquota: 0, deducao: 0 },
+      { limite: 9922.28, aliquota: 0.075, deducao: 616.08 },
+      { limite: 13167.0, aliquota: 0.15, deducao: 1360.25 },
+      { limite: 16380.38, aliquota: 0.225, deducao: 2347.78 },
+      { limite: Infinity, aliquota: 0.275, deducao: 3166.8 },
+    ],
+    norma: 'Receita Federal, Tributação de 2026 (PLR, a partir de maio de 2025)',
+    link: `${RECEITA}2026`,
+  },
+];
+
+/** Vira no dia 11 de janeiro (Resolução CODEFAT nº 957/2022), não no dia 1º. */
+export const SEGURO_DESEMPREGO: Vigencia<TabelaSeguroDesemprego>[] = [
+  {
+    de: '2025-01-11',
+    ate: '2026-01-10',
+    valor: {
+      faixa1Limite: 2138.76,
+      faixa1Mult: 0.8,
+      faixa2Limite: 3564.96,
+      faixa2Base: 1711.01,
+      faixa2Mult: 0.5,
+      teto: 2424.11,
+    },
+    norma: 'Lei nº 7.998/1990 e Resolução CODEFAT nº 957/2022, valores de 2025 (MTE)',
+    link: 'https://agenciagov.ebc.com.br/noticias/202501/seguro-desemprego-2025-atualizacao-das-faixas-e-valores-do-beneficio',
+  },
+  {
+    de: '2026-01-11',
+    ate: '2027-01-10',
+    valor: {
+      faixa1Limite: 2222.17,
+      faixa1Mult: 0.8,
+      faixa2Limite: 3703.99,
+      faixa2Base: 1777.74,
+      faixa2Mult: 0.5,
+      teto: 2518.65,
+    },
+    norma: 'Lei nº 7.998/1990 e Resolução CODEFAT nº 957/2022, valores de 2026 (MTE)',
+    link: 'https://agenciagov.ebc.com.br/noticias/202601/mte-reajusta-valores-do-beneficio-seguro-desemprego',
+  },
+  {
+    de: '2027-01-11',
+    ate: '2028-01-10',
+    valor: null,
+    norma: 'Comunicado do MTE para 2027, ainda não publicado',
+    link: 'https://www.gov.br/trabalho-e-emprego/pt-br',
+    previsao: 'Os valores costumam sair por volta de 11 de janeiro',
+  },
+];
+
+const DIVISOR_44H: Vigencia<number> = {
+  de: '2024-01-01',
+  ate: '2028-12-31',
+  valor: 220,
+  norma: 'CLT, art. 64, com a semana de 44 horas',
+  link: `${PLANALTO}decreto-lei/del5452.htm`,
+};
+const DECRETO_13173 = {
+  norma: 'EC nº 141/2026, art. 6º, e Decreto nº 13.173/2026, art. 5º',
+  link: `${PLANALTO}_ato2023-2026/2026/decreto/D13173.htm`,
+};
+/** Horas do mês usadas para achar o valor da hora. Ver `DIVISOR_EC_141_LIGADO`. */
+export function divisoresDaHora(ecLigada: boolean = DIVISOR_EC_141_LIGADO): Vigencia<number>[] {
+  if (!ecLigada) return [DIVISOR_44H];
+  return [
+    { ...DIVISOR_44H, ate: '2026-12-15' },
+    { de: '2026-12-16', ate: '2027-12-15', valor: 210, ...DECRETO_13173 },
+    { de: '2027-12-16', ate: '2028-12-31', valor: 200, ...DECRETO_13173 },
+  ];
+}
+
+// ───────────────────────────── Consulta ─────────────────────────────
+
+/** Falta a tabela oficial da competência: o cálculo para aqui, nunca usa outra em silêncio. */
+export class TabelaLegalAusenteError extends Error {
+  readonly code = 'TABELA_LEGAL_AUSENTE';
+  constructor(
+    readonly tabelas: string[],
+    readonly referencia: string,
+    previsao?: string
+  ) {
+    super(
+      `Cálculo não feito: falta a tabela oficial de ${tabelas.join(' e de ')} para ${mesAno(referencia)}.` +
+        (previsao ? ` ${previsao}.` : '')
+    );
+    this.name = 'TabelaLegalAusenteError';
+  }
+}
+
+/** Data de busca na vigência. Referência malformada é erro, nunca um ano padrão. */
+export function dataDaReferencia(referencia: Referencia): string {
+  const texto = typeof referencia === 'number' ? `${referencia}-12-31` : referencia;
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(texto);
+  const mes = Number(m?.[2]);
+  if (!m || !(mes >= 1 && mes <= 12)) throw new Error(`Competência inválida: ${texto}`);
+  return `${m[1]}-${m[2]}-${m[3] ?? '01'}`;
+}
+
+function mesAno(data: string): string {
+  return `${data.slice(5, 7)}/${data.slice(0, 4)}`;
+}
+
+let politica: PoliticaSemTabela = POLITICA_SEM_TABELA;
+
+/** Só para teste: roda `fn` com a outra opção da chave e volta. */
+export function comPolitica<T>(outra: PoliticaSemTabela, fn: () => T): T {
+  const antes = politica;
+  politica = outra;
+  try {
+    return fn();
+  } finally {
+    politica = antes;
+  }
+}
+
+export interface Consulta<T> {
+  valor: T;
+  /** `true` = tabela do período ainda não publicada; veio a última que existe. */
+  provisoria: boolean;
+  norma: string;
+}
+
+export function consultar<T>(vigencias: Vigencia<T>[], nome: string, referencia: Referencia): Consulta<T> {
+  const data = dataDaReferencia(referencia);
+  const i = vigencias.findIndex((v) => v.de <= data && data <= v.ate);
+  const achada = vigencias[i];
+  if (achada && achada.valor !== null) return { valor: achada.valor, provisoria: false, norma: achada.norma };
+  const anterior = vigencias[i - 1];
+  if (achada && politica === 'provisoria' && anterior && anterior.valor !== null) {
+    return { valor: anterior.valor, provisoria: true, norma: anterior.norma };
+  }
+  throw new TabelaLegalAusenteError([nome], data, achada?.previsao);
+}
+
+export const tabelaInss = (r: Referencia) => consultar(INSS, 'INSS', r).valor;
+export const tabelaIrrf = (r: Referencia) => consultar(IRRF, 'IRRF', r).valor;
+export const tabelaPlr = (r: Referencia) => consultar(PLR, 'PLR', r).valor;
+export const tabelaSalarioFamilia = (r: Referencia) => consultar(SALARIO_FAMILIA, 'salário-família', r).valor;
+export const salarioMinimo = (r: Referencia) => consultar(SALARIO_MINIMO, 'salário mínimo', r).valor;
+
+/**
+ * Divisor da hora de quem trabalha a jornada cheia, ou o do cadastro. Com a
+ * EC 141 ligada, cadastro acima do limite legal cai para o limite (vale o mais
+ * favorável ao empregado: Decreto 13.173/2026, art. 5º, parágrafo único).
+ */
+export function divisorDaHora(
+  referencia: Referencia,
+  jornadaDoCadastro?: number | string | null,
+  ecLigada: boolean = DIVISOR_EC_141_LIGADO
+): number {
+  const legal = consultar(divisoresDaHora(ecLigada), 'divisor da hora', referencia).valor;
+  const cadastro = Number(jornadaDoCadastro);
+  if (!Number.isFinite(cadastro) || cadastro <= 0) return legal;
+  return ecLigada ? Math.min(cadastro, legal) : cadastro;
+}
+
+const POR_NOME = {
+  'salário mínimo': SALARIO_MINIMO as Vigencia<unknown>[],
+  INSS: INSS as Vigencia<unknown>[],
+  'salário-família': SALARIO_FAMILIA as Vigencia<unknown>[],
+  IRRF: IRRF as Vigencia<unknown>[],
+};
+export type NomeTabela = keyof typeof POR_NOME;
+const DA_FOLHA: NomeTabela[] = ['salário mínimo', 'INSS', 'salário-família', 'IRRF'];
+
+/**
+ * Confere, ANTES de gravar qualquer coisa, se a competência pode ser calculada.
+ * Lança `TabelaLegalAusenteError` com todas as que faltam; na política
+ * provisória devolve os nomes das que estão valendo provisoriamente.
+ */
+export function conferirTabelas(referencia: Referencia, nomes: NomeTabela[] = DA_FOLHA): string[] {
+  const provisorias: string[] = [];
+  const faltam: string[] = [];
+  const data = dataDaReferencia(referencia);
+  for (const nome of nomes) {
+    try {
+      if (consultar(POR_NOME[nome], nome, data).provisoria) provisorias.push(nome);
+    } catch (e) {
+      if (!(e instanceof TabelaLegalAusenteError)) throw e;
+      faltam.push(nome);
+    }
+  }
+  if (faltam.length > 0) {
+    const aguardada = POR_NOME[faltam[0] as NomeTabela].find((v) => v.valor === null && v.de <= data && data <= v.ate);
+    throw new TabelaLegalAusenteError(faltam, data, aguardada?.previsao);
+  }
+  return provisorias;
+}
+
+/** Frase única do aviso de "provisório" na tela, no holerite e na recusa de fechamento. */
+export function avisoProvisorio(tabelas: string[]): string {
+  return (
+    `PROVISÓRIO: calculado com a última tabela publicada de ${tabelas.join(' e de ')}. ` +
+    'Será recalculado quando sair a tabela oficial.'
+  );
+}
