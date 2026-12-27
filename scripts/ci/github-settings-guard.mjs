@@ -279,6 +279,41 @@ async function checarSelectedActions() {
   return divergencias;
 }
 
+/**
+ * Regras que precisam existir pelo nome, ligadas, no ramo certo e com a verificacao dentro.
+ * Contar so a quantidade nao acusaria alguem desligar a regra sem apaga-la.
+ */
+async function conferirRulesetsObrigatorios(rulesets) {
+  const divergencias = [];
+  for (const exigida of baseline.rulesets_obrigatorios ?? []) {
+    const campo = `rulesets["${exigida.nome}"]`;
+    const resumo = rulesets.find((r) => r?.name === exigida.nome);
+    if (!resumo) {
+      divergencias.push({ campo, esperado: 'existe', encontrado: '(ausente)', restauravel: false });
+      continue;
+    }
+    // A lista da API nao traz ramos nem verificacoes: so o detalhe traz.
+    const caminho = `/repos/${OWNER}/${REPO_NAME}/rulesets/${resumo.id}`;
+    const regra = await ghAdmin('GET', caminho);
+    if (!regra || typeof regra !== 'object' || !regra.enforcement) {
+      throw new NaoVerificavel(caminho, 200, 'resposta sem o detalhe da regra');
+    }
+    const ramos = regra.conditions?.ref_name?.include ?? [];
+    const verificacoes = (regra.rules ?? [])
+      .flatMap((r) => r.parameters?.required_status_checks ?? [])
+      .map((v) => v.context);
+    if (regra.enforcement !== exigida.situacao) {
+      divergencias.push({ campo: `${campo}.situacao`, esperado: exigida.situacao, encontrado: regra.enforcement, restauravel: false });
+    }
+    for (const [nome, esperados, lidos] of [['ramos', exigida.ramos, ramos], ['verificacoes', exigida.verificacoes, verificacoes]]) {
+      if (!esperados.every((e) => lidos.includes(e))) {
+        divergencias.push({ campo: `${campo}.${nome}`, esperado: esperados.join(', '), encontrado: lidos.join(', ') || '(nenhum)', restauravel: false });
+      }
+    }
+  }
+  return divergencias;
+}
+
 async function checarRulesets() {
   const rulesets = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets`);
   const divergencias = [];
@@ -287,7 +322,7 @@ async function checarRulesets() {
   if (encontrado !== esperado) {
     divergencias.push({ campo: 'rulesets.count', esperado, encontrado, restauravel: false });
   }
-  return divergencias;
+  return [...divergencias, ...(await conferirRulesetsObrigatorios(rulesets))];
 }
 
 async function checarEnvironments() {
