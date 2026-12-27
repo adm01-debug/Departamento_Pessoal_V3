@@ -15,7 +15,7 @@ const tipoLabels: Record<string, string> = {
 const tipoColors: Record<string, string> = {
   admissional: 'bg-primary',
   periodico: 'bg-primary/70',
-  retorno_trabalho: 'bg-accent',
+  retorno_trabalho: 'bg-info',
   mudanca_funcao: 'bg-warning/70',
   demissional: 'bg-destructive/60',
 };
@@ -43,7 +43,7 @@ export function ExameTipoChart({ data }: ExameTipoChartProps) {
       </CardHeader>
       <CardContent>
         <TooltipProvider>
-          <div className="space-y-2.5">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
             {distribution.map((cat, i) => {
               const pct = Math.round((cat.count / total) * 100);
               return (
@@ -77,7 +77,7 @@ export function ExameTipoChart({ data }: ExameTipoChartProps) {
               );
             })}
             {distribution.length === 0 && (
-              <p className="text-xs text-muted-foreground text-center py-4">Nenhum exame registrado</p>
+              <p className="col-span-full text-xs text-muted-foreground text-center py-4">Nenhum exame registrado</p>
             )}
           </div>
         </TooltipProvider>
