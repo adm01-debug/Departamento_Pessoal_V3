@@ -90,6 +90,7 @@ export function LiquidoNegativoCard({ folhaId, quantos }: { folhaId?: string; qu
       <AlertDescription>
         <p className="mb-2">
           Os descontos passaram do que a pessoa tem a receber. Registre o que foi decidido para poder fechar a folha.
+          Quem está negativo não vai para o banco, então a soma da remessa fica maior que o total líquido da folha.
         </p>
         <ul className="space-y-2">
           {data.map((p) => (

@@ -10,7 +10,7 @@ const EMPRESA_ID = 'test-empresa-id';
 
 const { mockFrom, mockGetUser } = vi.hoisted(() => ({ mockFrom: vi.fn(), mockGetUser: vi.fn() }));
 
-const { mockRecibo } = vi.hoisted(() => ({ mockRecibo: vi.fn().mockResolvedValue(undefined) }));
+const { mockRecibo } = vi.hoisted(() => ({ mockRecibo: vi.fn().mockResolvedValue({}) }));
 vi.mock('../reciboFeriasService', () => ({ gravarReciboFerias: mockRecibo }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -325,7 +325,8 @@ describe('feriasService.aprovarRH', () => {
   it('refaz o recibo antes de aprovar; se não der para calcular, não aprova', async () => {
     const atual = { aprovado_gestor: true, colaborador_id: 'c1', salario_base: 3000, dias_gozo: 14 };
     const { updateFn } = setupLeituraEUpdate(atual);
-    await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1');
+    mockRecibo.mockResolvedValueOnce({ pontoDesde: '2026-07-14' });
+    expect(await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1')).toEqual({ pontoDesde: '2026-07-14' });
     expect(mockRecibo).toHaveBeenCalledWith('ferias-1', atual);
     expect(updateFn).toHaveBeenCalledTimes(1);
 

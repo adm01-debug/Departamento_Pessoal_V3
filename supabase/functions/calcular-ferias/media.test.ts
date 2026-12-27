@@ -24,22 +24,53 @@ Deno.test('média: período ainda aberto divide pelos meses decorridos; banco de
 
 const handler = await carregar(() => import('./index.ts'));
 
-Deno.test('calcular-ferias: grava o recibo com a média e com os dependentes do cadastro', async () => {
-  const { status, json, acessos } = await chamar(handler, {
+const PERIODO = { dias_direito: 30, faltas_periodo: 0, data_inicio: '2025-01-10', data_fim: '2026-01-09', em_dobra: false };
+const calcular = (p: { periodo?: unknown; primeiroPonto?: string; falhaEm?: string } = {}) =>
+  chamar(handler, {
     papel: 'rh',
     corpo: { salario_base: 3000, dias_ferias: 30, colaborador_id: PESSOA, ferias_id: PESSOA, competencia: '2026-12' },
+    falhaEm: p.falhaEm,
     linhas: (a: Acesso) => {
       if (a.tabela === 'colaboradores') return [{ empresa_id: EMPRESA, status: 'ativo', jornada_horas_mensais: null }];
-      if (a.tabela === 'periodos_aquisitivos') return [{ dias_direito: 30, faltas_periodo: 0, data_inicio: '2025-01-10', data_fim: '2026-01-09', em_dobra: false }];
+      if (a.tabela === 'periodos_aquisitivos') return p.periodo === null ? [] : [{ ...PERIODO, ...(p.periodo as object) }];
+      if (a.tabela === 'registros_ponto' && a.filtros.get('select') === 'data') return [{ data: p.primeiroPonto ?? '2025-01-10' }];
       if (a.tabela === 'registros_ponto') return Array(60).fill({ horas_extras_50: '02:00:00', horas_extras_100: '00:00:00', he_banco_horas: '00:00:00' });
       return [];
     },
   });
+const gravou = (acessos: Acesso[]) => acessos.find((a) => a.metodo === 'PATCH' && a.tabela === 'ferias')?.corpo as Record<string, number> | undefined;
+
+Deno.test('calcular-ferias: grava o recibo com a média e com os dependentes do cadastro', async () => {
+  const { status, json, acessos } = await calcular();
   // Férias 3.214,29 + 1/3 de 1.071,43 = 4.285,72.
   assertEquals([status, json.media_variaveis, json.valor_ferias, json.terco_constitucional, json.bruto], [200, 214.29, 3214.29, 1071.43, 4285.72]);
-  const gravado = acessos.find((a) => a.metodo === 'PATCH' && a.tabela === 'ferias')!.corpo as Record<string, number>;
-  assertEquals([gravado.valor_ferias, gravado.valor_terco], [3214.29, 1071.43]);
+  assertEquals([gravou(acessos)?.valor_ferias, gravou(acessos)?.valor_terco], [3214.29, 1071.43]);
+  assertEquals('ponto_incompleto_desde' in json, false);
   const ponto = acessos.find((a) => a.tabela === 'registros_ponto')!;
   assertEquals(ponto.filtros.get('aprovado'), 'eq.true');
   assertEquals(acessos.some((a) => a.tabela === 'dependentes' && a.filtros.get('para_irrf') === 'eq.true'), true);
+});
+
+// Em dobra e com hora extra, o certo é 8.571,44. Com a leitura do período falhando
+// calada, gravava 4.000,00 e respondia que deu certo.
+for (const falhaEm of ['periodos_aquisitivos', 'registros_ponto', 'parametros_fiscais', 'configuracoes', 'dependentes']) {
+  Deno.test(`calcular-ferias: falha ao ler ${falhaEm} não grava recibo`, async () => {
+    const { status, acessos } = await calcular({ periodo: { em_dobra: true }, falhaEm });
+    assertEquals([status, gravou(acessos)], [500, undefined]);
+  });
+}
+
+Deno.test('calcular-ferias: em dobra, com tudo lido, grava 8.571,44', async () => {
+  const { acessos } = await calcular({ periodo: { em_dobra: true } });
+  assertEquals(gravou(acessos)?.valor_total, 8571.44);
+});
+
+Deno.test('calcular-ferias: sem período aquisitivo não grava recibo', async () => {
+  const { status, json, acessos } = await calcular({ periodo: null });
+  assertEquals([status, json.error?.code, gravou(acessos)], [422, 'PERIODO_NAO_ENCONTRADO', undefined]);
+});
+
+Deno.test('calcular-ferias: diz desde quando há ponto, se ele não cobre o período', async () => {
+  const { json } = await calcular({ primeiroPonto: '2025-07-14' });
+  assertEquals(json.ponto_incompleto_desde, '2025-07-14');
 });

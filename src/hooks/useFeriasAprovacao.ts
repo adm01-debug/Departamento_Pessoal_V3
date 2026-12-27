@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts';
 import { useEmpresas } from './useEmpresas';
 import { toast } from 'sonner';
 import { useNotificacoes } from './useNotificacoes';
+import { avisoPontoIncompleto } from '@/services/reciboFeriasService';
 import { safeErrorMessage } from '@/utils/safeError';
 
 export function useFeriasAprovacao() {
@@ -47,8 +48,10 @@ export function useFeriasAprovacao() {
       const ctx = exigirContexto();
       return feriasService.aprovarRH(id, ctx.empresaId, ctx.userId);
     },
-    onSuccess: (_, id) => {
+    onSuccess: (recibo, id) => {
       invalidate();
+      const aviso = avisoPontoIncompleto(recibo ?? {});
+      if (aviso) toast.warning(aviso, { duration: 15000 });
       criarNotificacao({
         tipo: 'ferias_aprovada',
         titulo: 'Férias Confirmadas!',

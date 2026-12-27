@@ -138,6 +138,8 @@ export async function handler(req: Request): Promise<Response> {
     let diasDireito: number | null = null;
     let faltasPeriodo = 0;
     let mediaVariaveis = 0;
+    /** Só quando o ponto não cobre o período inteiro; `data` nula = pessoa sem ponto nenhum. */
+    let pontoDesde: { data: string | null } | null = null;
     // Etapa 128 do QA (RN-22): a dobra do art. 137 é decidida pelo banco em
     // `periodos_aquisitivos.em_dobra` — aqui só se lê a flag, nunca se recalcula a data.
     let emDobra = false;
@@ -149,7 +151,7 @@ export async function handler(req: Request): Promise<Response> {
       const periodoQuery = admin
         .from('periodos_aquisitivos')
         .select('dias_direito, faltas_periodo, data_inicio, data_fim, em_dobra');
-      const { data: pa } = periodo_aquisitivo_id
+      const { data: pa, error: paErr } = periodo_aquisitivo_id
         ? await periodoQuery
             .eq('id', periodo_aquisitivo_id)
             .eq('colaborador_id', colaborador_id)
@@ -159,6 +161,17 @@ export async function handler(req: Request): Promise<Response> {
             .order('data_inicio', { ascending: false })
             .limit(1)
             .maybeSingle();
+      // Calado, o recibo sairia sem a dobra e sem a média, e a aprovação seguiria.
+      if (paErr) throw paErr;
+      if (!pa && ferias_id) {
+        return createErrorResponse(
+          'Recibo não calculado: período aquisitivo não encontrado para este colaborador.',
+          422,
+          'PERIODO_NAO_ENCONTRADO',
+          undefined,
+          req,
+        );
+      }
       if (pa) {
         diasDireito = Number((pa as Record<string, unknown>).dias_direito) || null;
         faltasPeriodo = Number((pa as Record<string, unknown>).faltas_periodo) || 0;
@@ -175,6 +188,17 @@ export async function handler(req: Request): Promise<Response> {
           .gte('data', inicio)
           .lte('data', fim);
         if (regsErr) throw regsErr;
+        // Ponto que começa depois do período: a hora extra anterior não está no sistema.
+        const { data: primeiro, error: primeiroErr } = await admin
+          .from('registros_ponto')
+          .select('data')
+          .eq('colaborador_id', colaborador_id)
+          .order('data', { ascending: true })
+          .limit(1)
+          .maybeSingle();
+        if (primeiroErr) throw primeiroErr;
+        const desde = (primeiro as { data?: string } | null)?.data ?? null;
+        pontoDesde = desde === null || desde > inicio ? { data: desde } : null;
         const dias = (regs ?? []) as DiaDoPonto[];
         if (dias.length > 0) {
           const { data: divisores, error: divisoresErr } = await admin
@@ -183,11 +207,12 @@ export async function handler(req: Request): Promise<Response> {
             .eq('tipo', 'divisor_hora')
             .eq('ativo', true);
           if (divisoresErr) throw divisoresErr;
-          const { data: cfgNoturno } = await admin
+          const { data: cfgNoturno, error: noturnoErr } = await admin
             .from('configuracoes')
             .select('valor')
             .eq('chave', CHAVE_NOTURNO)
             .maybeSingle();
+          if (noturnoErr) throw noturnoErr;
           mediaVariaveis = mediaHorasFerias({
             dias,
             valorHora: salario_base / divisorSemDia(inssRef, jornadaDoCadastro, lerDivisores(divisores)),
@@ -286,6 +311,7 @@ export async function handler(req: Request): Promise<Response> {
         base_tributavel: baseTributavel,
         inss, irrf, liquido,
         media_variaveis: mediaVariaveis,
+        ...(pontoDesde ? { ponto_incompleto_desde: (pontoDesde as { data: string | null }).data } : {}),
         dias_direito: diasDireito,
         faltas_periodo: faltasPeriodo,
         em_dobra: emDobra,

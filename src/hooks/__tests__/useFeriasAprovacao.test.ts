@@ -135,6 +135,19 @@ describe('useFeriasAprovacao', () => {
     expect(mockAprovarRH).toHaveBeenCalledWith('f1', 'emp-1', 'user-1');
   });
 
+  it('aprovarRH avisa quando o ponto não cobre o período da média', async () => {
+    mockAprovarRH.mockResolvedValue({ pontoDesde: '2026-07-14' });
+    const { result } = renderHook(() => useFeriasAprovacao(), { wrapper });
+    await act(async () => {
+      await result.current.aprovarRH('f1');
+    });
+    await waitFor(() =>
+      expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('começa em 14/07/2026'), {
+        duration: 15000,
+      })
+    );
+  });
+
   it('aprovarRH creates notification', async () => {
     mockAprovarRH.mockResolvedValue({ id: 'f1' });
     const { result } = renderHook(() => useFeriasAprovacao(), { wrapper });

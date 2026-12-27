@@ -21,6 +21,8 @@ interface Pedido {
   ambiente?: Record<string, string>;
   /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. */
   linhas?: (acesso: Acesso) => unknown;
+  /** Tabela cuja leitura falha, para provar que o erro não passa calado. */
+  falhaEm?: string;
 }
 
 const AMBIENTE = { SUPABASE_URL: BASE, SUPABASE_SERVICE_ROLE_KEY: "servico", SUPABASE_ANON_KEY: "publica" };
@@ -72,6 +74,7 @@ export async function chamar(handler: Handler, p: Pedido) {
     }
     const acesso = { metodo: req.method, tabela: url.pathname.replace("/rest/v1/", ""), filtros: url.searchParams, corpo };
     acessos.push(acesso);
+    if (p.falhaEm === acesso.tabela) return Response.json({ code: "XX000", message: "falha simulada" }, { status: 500 });
     const dado = p.linhas?.(acesso) ?? [];
     const umaLinha = (req.headers.get("accept") ?? "").includes("vnd.pgrst.object");
     if (umaLinha && Array.isArray(dado)) {

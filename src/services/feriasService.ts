@@ -8,7 +8,7 @@ import { feriasSchema } from '@/schemas/ferias';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { loggerService } from './loggerService';
 import { workflowService } from './workflowService';
-import { gravarReciboFerias } from './reciboFeriasService';
+import { gravarReciboFerias, type ReciboFerias } from './reciboFeriasService';
 
 type PeriodoAquisitivo = Tables<'periodos_aquisitivos'>;
 type PeriodoAquisitivoInsert = Insertable<'periodos_aquisitivos'>;
@@ -254,7 +254,7 @@ class FeriasService extends BaseService<Ferias> {
     if (error) throw error;
   }
 
-  async aprovarRH(id: string, empresaId: string, userId?: string): Promise<void> {
+  async aprovarRH(id: string, empresaId: string, userId?: string): Promise<ReciboFerias> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     // Etapa 315: a cadeia é gestor → RH. Sem esta leitura, o RH conclui a
     // solicitação pulando o gestor, e o registro fica aprovado sem rastro de
@@ -292,9 +292,10 @@ class FeriasService extends BaseService<Ferias> {
     await this.exigirVinculoAtivo(atual.colaborador_id, empresaId);
     // O recibo pode ter nascido só com o salário-base (pedido do gestor ou antigo). Sem
     // calcular aqui, a pessoa receberia sem a média de horas extras.
+    let recibo: ReciboFerias = {};
     if (!atual.pagamento_confirmado_em) {
       try {
-        await gravarReciboFerias(id, atual);
+        recibo = await gravarReciboFerias(id, atual);
       } catch (e) {
         void loggerService.error('Recibo de férias não calculado na aprovação', { ferias_id: id }, e as Error);
         throw new Error('Férias não aprovadas: o recibo não pôde ser calculado. Tente de novo em instantes.', {
@@ -313,6 +314,7 @@ class FeriasService extends BaseService<Ferias> {
       .eq('id', id)
       .eq('empresa_id', empresaId);
     if (error) throw error;
+    return recibo;
   }
 
   async listPeriodosAquisitivos(colaboradorId: string, empresaId: string): Promise<PeriodoAquisitivo[]> {
