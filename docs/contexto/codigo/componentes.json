@@ -363,10 +363,11 @@
     "DetalhesAdmissaoDialog"
    ],
    "export_default": null,
-   "linhas": 1448,
+   "linhas": 1453,
    "dominio": "components/admissoes",
    "hooks_locais": [
     "useAdmissaoWorkflow",
+    "useAuth",
     "useContratacaoDigital",
     "useEmpresas"
    ],

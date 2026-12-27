@@ -2020,12 +2020,12 @@
   {
    "arquivo": "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 229,
+   "linhas": 262,
    "testa": [
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
     "src/integrations/supabase/types.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "src/components/__tests__/DistribuirHoleritesButton.test.tsx",

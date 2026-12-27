@@ -1160,12 +1160,13 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
     "src/components/PermissionRoute.tsx",
     "src/components/ProtectedRoute.tsx",
+    "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
     "src/components/avaliacao/FeedbackAcoesRodape.tsx",
     "src/components/dashboard/analytics/AlertasPreditivosWidget.tsx",
     "src/components/layout/AppSidebar.tsx",
@@ -1190,8 +1191,7 @@
     "src/hooks/usePcs.ts",
     "src/hooks/usePermissions.ts",
     "src/hooks/useSavedFilters.ts",
-    "src/hooks/useTrilhaAuditoriaUnificada.ts",
-    "src/pages/AdminAsoWorkflowPage.tsx"
+    "src/hooks/useTrilhaAuditoriaUnificada.ts"
    ],
    "coberto_por_testes": 2
   },

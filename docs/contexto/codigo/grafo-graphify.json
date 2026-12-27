@@ -4,20 +4,20 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: npm run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "dbad9b3183c9a5ca098e0604d1874cea5ad56731",
+ "commit_do_grafo": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
  "grafo_atual": true,
  "nos": 39398,
- "arestas": 87537,
+ "arestas": 87540,
  "comunidades_total": 3622,
  "relacoes": {
-  "calls": 8696,
+  "calls": 8697,
   "cites": 17,
   "contains": 30612,
   "defines": 200,
   "dynamic_import": 229,
   "extends": 7,
-  "imports": 18962,
-  "imports_from": 16219,
+  "imports": 18963,
+  "imports_from": 16220,
   "indexes": 2492,
   "indirect_call": 535,
   "inherits": 62,
@@ -29,7 +29,7 @@
   "triggers": 1078
  },
  "origem": {
-  "EXTRACTED": 84245,
+  "EXTRACTED": 84248,
   "INFERRED": 3292
  },
  "comunidades": [
@@ -1547,7 +1547,7 @@
    "id": "src_contexts_authcontext_useauth",
    "rotulo": "useAuth()",
    "arquivo": "src/contexts/AuthContext.tsx",
-   "grau": 176,
+   "grau": 178,
    "comunidade": "useAuth"
   },
   {
@@ -1703,7 +1703,7 @@
   },
   {
    "simbolo": "useAuth() (src/contexts/AuthContext.tsx)",
-   "chamadas": 83
+   "chamadas": 84
   },
   {
    "simbolo": "entradaCard() (src/components/ui/entrada-cards.tsx)",

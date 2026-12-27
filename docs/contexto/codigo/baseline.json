@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbad9b3183c9a5ca098e0604d1874cea5ad56731",
+  "commit": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
   "branch": "main",
-  "data_commit": "2026-12-27T16:50:32Z",
+  "data_commit": "2026-12-27T15:24:31-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "25ac9dc",
+    "data": "2026-12-27",
+    "assunto": "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)"
+   },
    {
     "sha": "dbad9b3",
     "data": "2026-12-27",
@@ -126,18 +131,13 @@
     "sha": "c95db01",
     "data": "2026-12-25",
     "assunto": "chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)"
-   },
-   {
-    "sha": "f5fe582",
-    "data": "2026-12-25",
-    "assunto": "chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)"
    }
   ],
-  "arquivos_mudados_7d": 1044,
+  "arquivos_mudados_7d": 1041,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 427
+    "mudancas": 428
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 61
+    "mudancas": 60
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5585,
   "arquivos_codigo": 3130,
-  "linhas_codigo": 598098,
+  "linhas_codigo": 598136,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1342,
-   "linhas": 257906
+   "linhas": 257944
   },
   "src/constants": {
    "arquivos": 11,
@@ -1482,7 +1482,7 @@
   },
   {
    "arquivo": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
-   "linhas": 1448
+   "linhas": 1453
   },
   {
    "arquivo": "src/components/premiacoes/RewardsSimulator.tsx",

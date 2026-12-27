@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbad9b3183` · branch `main` · 2026-12-27 17:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25ac9dc080` · branch `main` · 2026-12-27 18:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6327,7 +6327,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13359 testes em 1190 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13361 testes em 1190 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6559,6 +6559,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/passwordPolicy.test.ts` | 16 | validatePassword · returns valid for a strong password · rejects passwords shorter than 8 chars · rejects passwords longer than 128 chars … |
 | `scripts/tests/audit-rls-tenant-open.test.mjs` | 15 | claim app_metadata.empresa_id correlaciona com o solicitante · forma literal do template JWT tambem correla · claim user_metadata continua reprovada (editavel pelo usuario) · predicados que nao isolam continuam reprovados … |
 | `src/components/__tests__/BancoHorasCards.test.tsx` | 15 | BancoHorasKpis · mostra o protagonista e os quatro secundários com número e leitura auxiliar · diz  · avisa quando não existe base no período anterior … |
+| `src/components/__tests__/DetalhesAdmissaoDialog.test.tsx` | 15 | DetalhesAdmissaoDialog · returns null when admissao is null · renders colaborador name in dialog title · renders etapa badge … |
 | `src/components/__tests__/ESocialEventComponents.test.tsx` | 15 | S2200Admissao (NaoPeriodicos) · renders trabalhador name · renders CPF · renders admissao date … |
 | `src/components/__tests__/EstruturaCards.cicloDeVida.test.tsx` | 15 | MapaEstruturaCard — ciclo de vida (entrada do card → conteúdo) · registra o fim da entrada (onAnimationComplete) e não monta o conteúdo antes · concluída a entrada, monta as 5 estatísticas do zero (montagem = gatilho) · entrada concluída + isLoading: NADA animado (sem animação vazia) … |
 | `src/components/__tests__/LoginPageAjustesVisuais.test.ts` | 15 | Login — campos começam vazios e usam placeholder · estado inicial do e-mail e da senha é string vazia · nenhum valor estático é passado para os inputs · o exemplo virou placeholder real nos dois campos … |
@@ -6613,7 +6614,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/ColaboradorTable.test.tsx` | 13 | ColaboradorTable — máscara de PII · sem permissão de ver PII, não imprime o e-mail real · sem permissão de ver PII, não imprime o CPF real · com permissão, mostra e-mail e CPF completos … |
 | `src/components/__tests__/DeclaracoesTable.test.tsx` | 13 | DctfTable · renders table headers · shows empty state when no data · renders competencias … |
 | `src/components/__tests__/DesligamentoBadges.test.tsx` | 13 | StatusBadge · renders Pendente for pendente status · renders Em Andamento for em_andamento · renders Concluído for concluido … |
-| `src/components/__tests__/DetalhesAdmissaoDialog.test.tsx` | 13 | DetalhesAdmissaoDialog · returns null when admissao is null · renders colaborador name in dialog title · renders etapa badge … |
 | `src/components/__tests__/ESocialPeriodicos.test.tsx` | 13 | S1200Remuneracao · renders Trabalhador label · renders Período Apuração label · renders perApur value … |
 | `src/components/__tests__/ESocialSSTandTSVTermino.test.tsx` | 13 | S2210SST · renders CPF do trabalhador · renders nome do trabalhador · renders data do acidente … |
 | `src/components/__tests__/ESocialTSVComponents.test.tsx` | 13 | S2300TSVInicio · renders trabalhador name · renders CPF · renders data de início … |
@@ -6777,7 +6777,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | glow. O destaque deve vir do CONTEÚDO, não do fundo. | `src/components/admissoes/DetalhesAdmissaoDialog.tsx` |
 | • documentos / validacao / pendente — coleta, conferência e destrave do | `src/components/admissoes/DetalhesAdmissaoDialog.tsx` |
 | O timer do destaque não pode sobreviver ao modal (ele desmonta ao fechar). | `src/components/admissoes/DetalhesAdmissaoDialog.tsx` |
-| ao checklist, e é isso que habilita a validação do documento enviado. A ação | `src/components/admissoes/DetalhesAdmissaoDialog.tsx` |
+| ao checklist, e é isso que habilita a validação do documento enviado. Ao | `src/components/admissoes/DetalhesAdmissaoDialog.tsx` |
 | * REGRA DE IDENTIDADE: só permanecem fiéis ao sistema as CORES (tokens de | `src/components/admissoes/GestaoCandidatos.tsx` |
 | * Toda a matemática (prazo, progresso, iniciais) vem de `admissoesDerivacoes.ts` | `src/components/admissoes/GestaoCandidatos.tsx` |
 | quebrava no espaço ("Docs Pendentes", "Em Validação", "Aguardando Exame", | `src/components/admissoes/GestaoCandidatos.tsx` |

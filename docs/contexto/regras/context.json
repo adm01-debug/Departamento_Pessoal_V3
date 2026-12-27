@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dbad9b3183c9a5ca098e0604d1874cea5ad56731",
+  "sha": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-27 17:13 UTC",
+  "generated_at": "2026-12-27 18:34 UTC",
   "files_total": 5603,
   "code_files": 4854,
-  "code_lines": 715107
+  "code_lines": 715145
  },
  "version": "1.3.2",
- "facts_hash": "673d0edcca9cc948",
+ "facts_hash": "6de3f48697350961",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -120782,7 +120782,7 @@
   {
    "module": "src/components",
    "files": 1342,
-   "lines": 257906,
+   "lines": 257944,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -141214,7 +141214,7 @@
    },
    {
     "file": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
-    "text": "ao checklist, e é isso que habilita a validação do documento enviado. A ação"
+    "text": "ao checklist, e é isso que habilita a validação do documento enviado. Ao"
    },
    {
     "file": "src/components/admissoes/GestaoCandidatos.tsx",
@@ -206915,6 +206915,14 @@
    {
     "file": "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
     "name": "afirma histórico vazio só quando a consulta terminou sem erro"
+   },
+   {
+    "file": "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
+    "name": "lê o papel do usuário do useAuth em vez de presumir administrador"
+   },
+   {
+    "file": "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
+    "name": "não mostra ação de aprovar documento para quem não é administrador"
    },
    {
     "file": "src/components/__tests__/DistribuirHoleritesButton.test.tsx",
@@ -334089,7 +334097,7 @@
   },
   "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx": {
    "path": "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
-   "lines": 229,
+   "lines": 262,
    "is_test": true,
    "tests": [
     "DetalhesAdmissaoDialog",
@@ -334104,7 +334112,9 @@
     "desabilita o link do portal em admissão encerrada e não gera token",
     "não afirma histórico vazio enquanto a consulta do workflow carrega",
     "não afirma histórico vazio quando a consulta do workflow falha",
-    "afirma histórico vazio só quando a consulta terminou sem erro"
+    "afirma histórico vazio só quando a consulta terminou sem erro",
+    "lê o papel do usuário do useAuth em vez de presumir administrador",
+    "não mostra ação de aprovar documento para quem não é administrador"
    ]
   },
   "src/components/__tests__/DistribuirHoleritesButton.test.tsx": {
@@ -340196,7 +340206,7 @@
   },
   "src/components/admissoes/DetalhesAdmissaoDialog.tsx": {
    "path": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
-   "lines": 1448,
+   "lines": 1453,
    "exports": [
     "function DetalhesAdmissaoDialog"
    ],
@@ -340322,7 +340332,7 @@
     "glow. O destaque deve vir do CONTEÚDO, não do fundo.",
     "• documentos / validacao / pendente — coleta, conferência e destrave do",
     "O timer do destaque não pode sobreviver ao modal (ele desmonta ao fechar).",
-    "ao checklist, e é isso que habilita a validação do documento enviado. A ação"
+    "ao checklist, e é isso que habilita a validação do documento enviado. Ao"
    ],
    "percents": [
     "// concluído = (nós concluídos − 1). Em 0% → 0 (nenhum trecho verde)."
@@ -422564,10 +422574,20 @@
   }
  },
  "git": {
-  "sha": "dbad9b3183c9a5ca098e0604d1874cea5ad56731",
+  "sha": "25ac9dc0804cd7ad5816925ebfd04e61faee0c1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "25ac9dc",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)",
+    "files": [
+     "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
+     "src/components/admissoes/DetalhesAdmissaoDialog.tsx"
+    ]
+   },
    {
     "sha": "dbad9b3",
     "date": "2026-12-27",
@@ -424093,19 +424113,6 @@
      "src/components/__tests__/PontoClockRegister.test.tsx",
      "src/components/ponto/PontoClockRegister.tsx"
     ]
-   },
-   {
-    "sha": "4177b74",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/afastamentos/AfastamentoForm.tsx",
-     "src/components/afastamentos/AfastamentoStats.tsx",
-     "src/components/afastamentos/AfastamentoTable.tsx",
-     "src/pages/AfastamentosPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -424114,15 +424121,15 @@
     6
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    5
-   ],
-   [
     ".github/workflows/canonical-migrations.yml",
     4
    ],
    [
     "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
     4
    ],
    [
@@ -424139,14 +424146,6 @@
    ],
    [
     "src/components/admissoes/AdmissoesDashboard.tsx",
-    4
-   ],
-   [
-    "src/components/afastamentos/AfastamentoTable.tsx",
-    4
-   ],
-   [
-    "src/pages/AfastamentosPage.tsx",
     4
    ],
    [
@@ -424187,6 +424186,14 @@
    ],
    [
     "src/index.css",
+    3
+   ],
+   [
+    "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
+    3
+   ],
+   [
+    "src/services/edgeFunctionsService.ts",
     3
    ]
   ]

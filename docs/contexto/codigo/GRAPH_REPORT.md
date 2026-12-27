@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-27)
 
 ## Corpus Check
-- 5469 files · ~6,517,036 words
+- 5469 files · ~6,517,299 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 49 file(s) not represented in the graph (top: (none) 17, .csv 9, .toml 6)
 
 ## Summary
-- 39398 nodes · 87537 edges · 3622 communities (1765 shown, 1857 thin omitted)
+- 39398 nodes · 87540 edges · 3622 communities (1765 shown, 1857 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3292 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dbad9b31`
+- Built from commit: `25ac9dc0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3213,7 +3213,7 @@ Nodes (46): 9.6 Acessibilidade (45), aces-10 · Transformar o menu lateral do ce
 
 ### Community 167 - "PontoLeaderboard.test.tsx"
 Cohesion: 0.06
-Nodes (32): 12.1 Mapa do port (`296a01873`) contra a `main` (`1d76c0224`), 3. Regra de resgate: o Muri **não** é mais novo em tudo, COLAB, registrarAcessoPII, calcularRankingAssiduidade(), LinhaRanking, MOCK_DEPENDENTES, { maybeSingleMock, enviarLinkMock, toastMock, workflowMock } (+24 more)
+Nodes (32): 12.1 Mapa do port (`296a01873`) contra a `main` (`1d76c0224`), 3. Regra de resgate: o Muri **não** é mais novo em tudo, COLAB, registrarAcessoPII, calcularRankingAssiduidade(), LinhaRanking, MOCK_DEPENDENTES, { maybeSingleMock, enviarLinkMock, toastMock, workflowMock, useAuthMock } (+24 more)
 
 ### Community 168 - "📋 Auditoria Completa do Sistema — Departamento Pessoal"
 Cohesion: 0.04
