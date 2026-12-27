@@ -100,3 +100,17 @@ SELECT pg_temp.espera(pg_temp.como('2','SELECT public.definir_numero_relogio(''0
 SELECT pg_temp.espera((SELECT numero_rep='00012345678901234' FROM ponto_rep_dispositivos WHERE id='00000000-0000-4000-8000-0000000000f1') AND (SELECT count(*)=1 FROM audit_log WHERE tabela='ponto_rep_dispositivos' AND dados_novos ? 'numero_rep'), 'numero do relogio: gravado e na trilha');
 SELECT pg_temp.espera(pg_temp.como('2','SELECT token_hash FROM public.ponto_rep_dispositivos LIMIT 1') ~ 'permission denied', 'codigo de acesso nao sai para o navegador');
 SELECT pg_temp.espera(pg_temp.como('2','SELECT count(numero_rep) FROM public.ponto_rep_dispositivos')='1', 'o RH le o numero');
+
+-- conferencia do AFD: por CPF, na hora de Brasilia, sem mexer no que ja foi resolvido
+SET LOCAL session_replication_role=replica;
+UPDATE colaboradores SET cpf='111.222.333-44', pis_pasep='123.45678.90-1', data_admissao='2020-01-01' WHERE id='00000000-0000-4000-8000-0000000000c4';
+INSERT INTO afdt_importacoes(id, empresa_id, tipo, nome_arquivo) VALUES ('00000000-0000-4000-8000-00000000af10','00000000-0000-4000-8000-0000000000a1','AFD','relogio.txt');
+INSERT INTO afdt_registros_raw(importacao_id,empresa_id,nsr,tipo_registro,data_hora_marcacao,cpf,pis) SELECT '00000000-0000-4000-8000-00000000af10','00000000-0000-4000-8000-0000000000a1',n,t,h::timestamptz,c,p FROM (VALUES
+  (1,'3','2026-12-09T08:00:00-0300','11122233344',NULL),(2,'3','2026-12-09T12:00:00-0300',NULL,'12345678901'),(3,'7','2026-12-09T15:00:00-0300','11122233344',NULL),(4,'3','2026-12-09T08:00:00-0300','99999999999',NULL),(5,'5','2026-12-09T08:00:00-0300','11122233344',NULL)) x(n,t,h,c,p);
+SET LOCAL session_replication_role=origin;
+SELECT pg_temp.espera(pg_temp.como(n,'SELECT public.reconciliar_afdt(''00000000-0000-4000-8000-00000000af10'')::text') ~ 'Sem permissão', 'conferir o AFD: usuario '||n||' nao confere') FROM unnest(ARRAY['3','4','5']) n;
+SELECT pg_temp.espera(r='(4,2,1,1)', 'AFD conferido por CPF e por PIS, na hora certa: '||r) FROM (SELECT pg_temp.como('2','SELECT public.reconciliar_afdt(''00000000-0000-4000-8000-00000000af10'')::text') r) t;
+SELECT pg_temp.espera((SELECT count(*)=2 FROM afdt_divergencias WHERE importacao_id='00000000-0000-4000-8000-00000000af10' AND tipo='ok' AND delta_segundos=0), 'sem diferenca de fuso');
+SELECT pg_temp.como('2','SELECT public.resolver_divergencia_afdt(id,''crachá de teste'')::text FROM public.afdt_divergencias WHERE cpf=''99999999999''') !~ 'erro';
+SELECT pg_temp.espera(r='(4,3,0,1)', 'conferir de novo mantem o que o RH resolveu: '||r) FROM (SELECT pg_temp.como('2','SELECT public.reconciliar_afdt(''00000000-0000-4000-8000-00000000af10'')::text') r) t;
+SELECT pg_temp.espera((SELECT count(*)=1 FROM afdt_divergencias WHERE cpf='99999999999' AND resolvido AND observacao ~ 'crachá'), 'com a observacao dele');

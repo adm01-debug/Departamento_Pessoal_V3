@@ -138,6 +138,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'batida_id',
     'colaborador_id',
     'created_at',
+    'cpf',
     'data_hora_afdt',
     'delta_segundos',
     'empresa_id',

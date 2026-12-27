@@ -24,3 +24,9 @@ SELECT CASE WHEN has_column_privilege('authenticated', 'public.ponto_rep_disposi
               OR NOT has_column_privilege('service_role', 'public.ponto_rep_dispositivos', 'token_hash', 'SELECT') THEN 'FALHOU: leitura do relogio' ELSE 'ok' END;
 
 SELECT CASE WHEN has_function_privilege('anon', 'public.definir_numero_relogio(uuid,text)', 'EXECUTE') THEN 'FALHOU: anon altera o relogio' ELSE 'ok' END;
+
+SELECT CASE WHEN has_function_privilege('anon', 'public.reconciliar_afdt(uuid,integer)', 'EXECUTE') THEN 'FALHOU: anon confere arquivo do relogio'
+            WHEN pg_get_functiondef('public.reconciliar_afdt(uuid,integer)'::regprocedure) !~ 'America/Sao_Paulo' THEN 'FALHOU: conferencia fora da hora de Brasilia' ELSE 'ok' END;
+
+SELECT CASE WHEN pg_get_constraintdef(oid) !~ '''AFD''' THEN 'FALHOU: AFD nao entra na importacao' ELSE 'ok' END
+  FROM pg_constraint WHERE conrelid = 'public.afdt_importacoes'::regclass AND conname = 'afdt_importacoes_tipo_check';

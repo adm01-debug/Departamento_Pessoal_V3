@@ -539,6 +539,7 @@ export type Database = {
           batida_id: string | null
           colaborador_id: string | null
           created_at: string
+          cpf: string | null
           data_hora_afdt: string | null
           delta_segundos: number | null
           empresa_id: string
@@ -554,6 +555,7 @@ export type Database = {
           batida_id?: string | null
           colaborador_id?: string | null
           created_at?: string
+          cpf?: string | null
           data_hora_afdt?: string | null
           delta_segundos?: number | null
           empresa_id: string
@@ -569,6 +571,7 @@ export type Database = {
           batida_id?: string | null
           colaborador_id?: string | null
           created_at?: string
+          cpf?: string | null
           data_hora_afdt?: string | null
           delta_segundos?: number | null
           empresa_id?: string

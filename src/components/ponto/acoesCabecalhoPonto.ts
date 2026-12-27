@@ -100,7 +100,7 @@ const TOM_ESPELHO_671 = cn(
 );
 
 /**
- * 2. IMPORTAR AFDT/ACJEF — neutro.
+ * 2. IMPORTAR AFD/AFDT — neutro.
  *
  * Texto/ícone neutros (herdam o `foreground` do tema), borda discreta igual à
  * do repouso e `glow-neutral` no hover: luz difusa SEM cor, do jeito que uma
@@ -152,7 +152,7 @@ const TOM_MAIS_ACOES = cn(
 /** Espelho 671 (azul-ciano) — primeiro controle da faixa. */
 export const ACAO_ESPELHO_671 = cn(BASE_ACAO_CABECALHO, TOM_ESPELHO_671);
 
-/** Importar AFDT/ACJEF (neutro) — trigger do `ImportarAFDTDialog`. */
+/** Importar AFD/AFDT (neutro) — trigger do `ImportarAFDTDialog`. */
 export const ACAO_IMPORTAR_AFDT = cn(BASE_ACAO_CABECALHO, TOM_IMPORTAR);
 
 /** Gerar AEJ (verde-lime) — trigger do `GerarAEJDialog`. */
