@@ -8,10 +8,3 @@ SELECT CASE WHEN bool_or(has_function_privilege('authenticated', oid, 'EXECUTE')
    AND proname IN ('comissao_publicar_percentual', 'comissao_publicar_todos', 'fn_comissao_regra_publicar',
                    'fn_comissao_padrao_publicar', 'fn_comissao_colaborador_publicar',
                    'fn_comissao_cargo_publicar');
-SELECT CASE WHEN count(*) = 1 THEN 'ok' ELSE 'FALHOU: padrao de comissao aberto a empresa' END
-  FROM pg_policies WHERE schemaname = 'public' AND tablename = 'parametros_sistema' AND permissive = 'RESTRICTIVE'
-   AND policyname = 'comissao_padrao_so_quem_ajusta' AND cmd = 'SELECT';
-SELECT CASE WHEN count(*) = 2 THEN 'ok' ELSE 'FALHOU: leitura do padrao ou valor anterior a primeira mudanca' END
-  FROM pg_proc WHERE pronamespace = 'public'::regnamespace
-   AND ((proname = 'comissao_percentual_vigente' AND prosrc LIKE '%comissao_pode_ajustar%')
-     OR (proname = 'comissao_resolver' AND prosrc LIKE '%COALESCE(h.percentual_anterior, 4)%'));

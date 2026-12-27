@@ -10,5 +10,9 @@ insert into public.colaboradores(id,empresa_id,user_id,nome_completo,cpf,nome_ma
  ('00000000-0000-4000-8000-0000000000c4','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000004','Comum Ficticio','22222222222','Mae','2020-01-01','Vendedor','Vendas',2000,'22222222222','222','2','2','b','ativo'),
  ('00000000-0000-4000-8000-0000000000c9','00000000-0000-4000-8000-0000000000a1',null,'Outro Ficticio','33333333333','Mae','2020-01-01','Vendedor','Vendas',3000,'33333333333','333','3','3','c','ativo') on conflict do nothing;
 set session_replication_role=origin;
+-- a semente entra com os gatilhos desligados: o historico de cargo e feito aqui
+do $$ begin if to_regclass('public.colaborador_cargos_historico') is not null then
+  insert into public.colaborador_cargos_historico(empresa_id,colaborador_id,cargo_id,cargo,desde) select empresa_id,id,cargo_id,cargo,data_admissao from public.colaboradores;
+end if; end $$;
 select vault.create_secret(repeat('chave-ficticia-',4),'dados_bancarios_key');
 refresh materialized view public.mv_turnover_rate; refresh materialized view public.mv_headcount_daily; refresh materialized view public.mv_afastamento_summary; refresh materialized view public.mv_ferias_balance;
