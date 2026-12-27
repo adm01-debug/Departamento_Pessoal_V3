@@ -30,7 +30,7 @@ REVOKE ALL ON FUNCTION public.fn_representante_fora_da_clt() FROM PUBLIC, anon, 
 DO $gatilhos$
 DECLARE t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['batidas_ponto', 'solicitacoes_ajuste_ponto', 'ferias', 'ferias_programacao', 'ferias_solicitacoes', 'eventos_variaveis'] LOOP
+  FOREACH t IN ARRAY ARRAY['batidas_ponto', 'solicitacoes_ajuste_ponto', 'ferias', 'ferias_programacao', 'ferias_solicitacoes', 'eventos_variaveis', 'banco_horas'] LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS trg_representante_fora_da_clt ON public.%I', t);
     EXECUTE format('CREATE TRIGGER trg_representante_fora_da_clt BEFORE INSERT ON public.%I FOR EACH ROW EXECUTE FUNCTION public.fn_representante_fora_da_clt()', t);
   END LOOP;
@@ -143,7 +143,8 @@ BEGIN
   SELECT k.id, k.nome, c.id, s.ordem, titular.substituicao = 'juntos',
          c.id IS NOT NULL
          AND NOT EXISTS (SELECT 1 FROM public.ferias f WHERE f.colaborador_id = c.id AND NOT COALESCE(f.cancelado, false)
-                            AND f.status NOT IN ('solicitada', 'rejeitada', 'cancelada') AND v_data BETWEEN f.data_inicio AND f.data_fim)
+                            -- pedido ainda em analise nao tira ninguem do posto
+                            AND f.status IN ('aprovada', 'agendada', 'em_gozo', 'concluida') AND v_data BETWEEN f.data_inicio AND f.data_fim)
          AND NOT EXISTS (SELECT 1 FROM public.afastamentos a WHERE a.colaborador_id = c.id AND a.status IN ('ativo', 'prorrogado')
                             AND v_data BETWEEN a.data_inicio AND COALESCE(a.data_fim_real, a.data_fim_prevista))
     FROM public.cargos titular
@@ -442,7 +443,17 @@ BEGIN
     UNION ALL SELECT 'uf_invalida', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'uf' !~ '^[A-Z]{2}$'
     UNION ALL SELECT 'expediente_invalido', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ? 'expediente' AND NOT (
         COALESCE(x #>> '{expediente,entrada}', '00:00') ~ '^([01]\d|2[0-3]):[0-5]\d$' AND COALESCE(x #>> '{expediente,saida}', '00:00') ~ '^([01]\d|2[0-3]):[0-5]\d$'
-        AND COALESCE(x #>> '{expediente,intervalo}', '0') ~ '^\d{1,3}$' AND COALESCE(x #>> '{expediente,dias}', '[1]') ~ '^\[[0-6](, [0-6])*\]$')
+        AND COALESCE(x #>> '{expediente,intervalo}', '0') ~ '^(\d{1,2}|1\d\d|2[0-3]\d|240)$' AND COALESCE(x #>> '{expediente,dias}', '[1]') ~ '^\[[0-6](, [0-6]){0,6}\]$'
+        AND NOT COALESCE(x #>> '{expediente,dias}', '') ~ '([0-6]).*\1')
+    UNION ALL SELECT 'departamento_em_circulo', c.nome FROM (
+        WITH RECURSIVE sobe AS (
+          SELECT x ->> 'nome' AS nome, lower(btrim(x ->> 'nome')) AS inicio, lower(btrim(x ->> 'pai')) AS atual, 1 AS n FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'pai' IS NOT NULL
+          UNION ALL
+          SELECT s.nome, s.inicio, lower(btrim(x ->> 'pai')), s.n + 1 FROM sobe s JOIN jsonb_array_elements(v_deptos) x ON lower(btrim(x ->> 'nome')) = s.atual
+           WHERE x ->> 'pai' IS NOT NULL AND s.atual <> s.inicio AND s.n < 50)
+        SELECT DISTINCT nome FROM sobe WHERE atual = inicio AND n > 1) c
+    UNION ALL SELECT 'de_para_repetido', min(x ->> 'nome') FROM jsonb_array_elements(v_para) x
+        GROUP BY lower(btrim(x ->> 'origem')), lower(btrim(x ->> 'nome')) HAVING count(*) > 1
     UNION ALL SELECT 'pai_fora_da_lista', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'pai' IS NOT NULL
         AND (lower(btrim(x ->> 'pai')) = lower(btrim(x ->> 'nome')) OR lower(btrim(x ->> 'pai')) <> ALL (v_nomes_depto))
     UNION ALL SELECT 'chefe_fora_da_lista', x ->> 'nome' FROM jsonb_array_elements(v_deptos) x WHERE x ->> 'chefe' IS NOT NULL
