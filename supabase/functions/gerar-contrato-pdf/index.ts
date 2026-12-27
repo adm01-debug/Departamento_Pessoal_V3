@@ -11,6 +11,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import { escapeHtml } from '../_shared/escape.ts';
+import { dataBr } from '../_shared/dataBr.ts';
 
 const BodySchema = z.object({
   admissao_id: z.string().uuid(),
@@ -33,7 +34,7 @@ function formatValue(v: unknown): string {
   if (v === null || v === undefined) return '—';
   if (typeof v === 'number') return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) {
-    try { return new Date(v).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }); } catch { return v; }
+    try { return dataBr(v); } catch { return v; }
   }
   return String(v);
 }
