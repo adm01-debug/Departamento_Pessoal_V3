@@ -162,6 +162,16 @@ describe('divisor da hora, por data', () => {
     expect(divisorSemDia('2027-01', 180, decreto)).toBe(180);
   });
 
+  it('cadastro vazio ou que começa depois do mês nunca deixa a folha sem divisor', () => {
+    const soFuturo = lerDivisores([{ vigencia_inicio: '2027-06-01', valor_fixo: 200 }]);
+    for (const p of [[], soFuturo]) {
+      expect(['2026-11', '2026-12', '2027-01'].map((c) => divisorSemDia(c, null, p))).toEqual([220, 210, 210]);
+      expect(divisorDaHora('2026-12-10', null, p)).toBe(220);
+    }
+    expect(divisorDaHora('2027-06-01', null, soFuturo)).toBe(200);
+    expect(divisorDaHora('2028-01', null, soFuturo)).toBe(200); // depois do cadastro, só o cadastro muda
+  });
+
   it('com parâmetro, muda na data, em qualquer ordem de linhas', () => {
     expect(divisorDaHora('2026-12-15', null, decreto)).toBe(220);
     expect(divisorDaHora('2026-12-16', null, decreto)).toBe(210);
