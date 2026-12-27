@@ -107,7 +107,7 @@ describe('useFerias', () => {
   });
 
   it('create injects empresa_id into payload', async () => {
-    mockCriar.mockResolvedValue({ id: 'f1' });
+    mockCriar.mockResolvedValue({ ...feriasPayload, id: 'f1', dias_abono: 0 });
     const { result } = renderHook(() => useFerias(), { wrapper });
 
     await act(async () => {
@@ -118,7 +118,7 @@ describe('useFerias', () => {
   });
 
   it('create shows success toast', async () => {
-    mockCriar.mockResolvedValue({ id: 'f1' });
+    mockCriar.mockResolvedValue({ ...feriasPayload, id: 'f1', dias_abono: 0 });
     const { result } = renderHook(() => useFerias(), { wrapper });
 
     await act(async () => {
@@ -126,6 +126,31 @@ describe('useFerias', () => {
     });
 
     await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Solicitação de férias criada com sucesso'));
+  });
+
+  it('o servidor refaz o recibo com a média de horas extras; se falhar, avisa', async () => {
+    mockCriar.mockResolvedValue({ ...feriasPayload, id: 'f1', dias_abono: 0 });
+    const { result } = renderHook(() => useFerias(), { wrapper });
+    await act(async () => {
+      await result.current.create(feriasPayload);
+    });
+    expect(mockCalcularFerias).toHaveBeenCalledWith({
+      ferias_id: 'f1',
+      colaborador_id: 'col-1',
+      periodo_aquisitivo_id: 'pa-1',
+      salario_base: 3000,
+      dias_ferias: 30,
+      dias_abono: 0,
+      competencia: '2026-11',
+    });
+
+    mockCalcularFerias.mockRejectedValueOnce(new Error('sem permissão'));
+    await act(async () => {
+      await result.current.create(feriasPayload);
+    });
+    await waitFor(() =>
+      expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('entram na aprovação do RH'))
+    );
   });
 
   it('update calls feriasService.atualizar with id and data', async () => {

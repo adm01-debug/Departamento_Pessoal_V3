@@ -37,11 +37,7 @@ export function JornadaPadraoCard() {
   });
 
   const horas = Number(form.horas.replace(',', '.'));
-  const valido =
-    /^\d{4}-\d{2}-\d{2}$/.test(form.data) &&
-    horas >= 20 &&
-    horas <= 44 &&
-    form.motivo.trim().length >= 10;
+  const valido = /^\d{4}-\d{2}-\d{2}$/.test(form.data) && horas >= 20 && horas <= 44 && form.motivo.trim().length >= 10;
 
   const salvar = useMutation({
     mutationFn: () => parametrosFolhaService.definirJornada(form.data, horas, form.motivo.trim()),
