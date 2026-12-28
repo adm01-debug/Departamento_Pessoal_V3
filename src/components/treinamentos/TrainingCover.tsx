@@ -230,8 +230,7 @@ export function TrainingCover({
       data-training-cover={tipo}
       data-training-cover-formato={formato}
       data-training-cover-estado={exibirImagem ? 'imagem' : 'fallback'}
-      className={cn('relative isolate h-full w-full overflow-hidden bg-[hsl(216_48%_9%)] dark', className)}
-    >
+      className={cn('relative isolate h-full w-full overflow-hidden bg-[hsl(216_48%_9%)] dark', className)}    >
       {exibirImagem ? (
         <>
           <img

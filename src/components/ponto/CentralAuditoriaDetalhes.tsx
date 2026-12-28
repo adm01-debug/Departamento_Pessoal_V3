@@ -255,7 +255,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
             <Button
               variant="ghost"
               size="sm"
-              className="gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+              className="h-6 gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
               onClick={copiar}
             >
               {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
@@ -314,8 +314,7 @@ function LinhaMetadado({ icone: Icone, rotulo, valor, mono = false }: LinhaMetad
       <dt className="shrink-0 text-caption text-muted-foreground">{rotulo}</dt>
       <dd
         className={cn(
-          'ml-auto min-w-0 text-right text-[11px] break-words text-foreground/90',
-          mono && 'rounded border border-border bg-muted/30 px-1.5 font-mono text-[10px]'
+'ml-auto min-w-0 text-right text-[11px] break-words text-foreground/90', mono &&'rounded border border-border bg-muted/30 px-1.5 font-mono text-[10px]'
         )}
         title={valor}
       >

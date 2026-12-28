@@ -61,8 +61,7 @@ export default function PlanoCargosSalariosPage() {
               isCriando={criar.isPending}
             />
 
-            <Tabs value={aba} onValueChange={setAba}>
-              <TabsList>
+            <Tabs value={aba} onValueChange={setAba}>              <TabsList>
                 <TabsTrigger value="fatores">Fatores</TabsTrigger>
                 <TabsTrigger value="avaliacao">Avaliação de cargos</TabsTrigger>
                 <TabsTrigger value="grades">Matriz salarial</TabsTrigger>

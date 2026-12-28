@@ -1,8 +1,7 @@
 import { currentCompetenciaLocal, todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { rotulo } from '@/constants/rotulos';
-import { formatCurrency } from '@/utils/format';
-import { PageTitle } from '@/components/PageTitle';
+import { formatCurrency } from '@/utils/format';import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';

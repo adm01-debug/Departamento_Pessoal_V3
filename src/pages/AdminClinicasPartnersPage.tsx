@@ -534,8 +534,7 @@ export default function AdminClinicasPartnersPage() {
                         {c.sla_medio_min ? `${c.sla_medio_min} min` : '—'}
                       </TableCell>
                       <TableCell className="py-2">
-                        <StatusBadge status={c.status} />
-                      </TableCell>
+                        <StatusBadge status={c.status} />                      </TableCell>
                       <TableCell className="text-right py-2">
                         <div className="flex justify-end gap-1">
                           <Button

@@ -354,8 +354,7 @@ export default function FeriasPage() {
       >
         <FeriasKPIs stats={stats} />
 
-        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
-          <TabsList className="p-1">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">          <TabsList className="p-1">
             <TabsTrigger value="dashboard" className="gap-2 font-display">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
@@ -376,8 +375,7 @@ export default function FeriasPage() {
           <TabsContent value="dashboard" className="space-y-6">
             <FeriasAlertasCriticosCard />
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <FeriasAlertasPagamentoCard nomesColaboradores={nomesColaboradores} />
-              <FeriasReconciliacaoCard />
+              <FeriasAlertasPagamentoCard nomesColaboradores={nomesColaboradores} />              <FeriasReconciliacaoCard />
             </div>
             <FeriasReconciliacaoHistoricoCard />
             <FeriasSaldoReport />

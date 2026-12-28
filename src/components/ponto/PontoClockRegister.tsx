@@ -333,8 +333,7 @@ export function PontoClockRegister({
         </CardHeader>
         <CardContent>
           <BatidasRecusadas />
-          <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-            {time.toLocaleTimeString('pt-BR')}
+          <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">            {time.toLocaleTimeString('pt-BR')}
           </div>
           <p className="text-center text-sm text-muted-foreground font-body mb-4">
             {time.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
@@ -474,8 +473,7 @@ export function PontoClockRegister({
                   stroke="currentColor"
                   strokeWidth="8"
                   fill="transparent"
-                  className="text-primary-glow/20"
-                />
+                  className="text-primary-glow/20"                />
                 <circle
                   cx="128"
                   cy="128"

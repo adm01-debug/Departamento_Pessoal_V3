@@ -186,8 +186,7 @@ export default function SegurosVidaPage() {
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
-  const [tab, setTab] = useAbaNaUrl('seguros', ['seguros', 'colaboradores', 'sinistros']);
-  /** Vínculo escolhido para desvincular: o diálogo só abre com clique explícito. */
+  const [tab, setTab] = useAbaNaUrl('seguros', ['seguros', 'colaboradores', 'sinistros']);  /** Vínculo escolhido para desvincular: o diálogo só abre com clique explícito. */
   const [vinculoParaRemover, setVinculoParaRemover] = useState<{
     id: string;
     seguro_vida_id: string | null;

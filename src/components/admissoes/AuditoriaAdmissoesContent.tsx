@@ -258,8 +258,7 @@ function DetalheEventoDialog({
               <motion.div
                 className={cn(
                   'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]',
-                  'grid gap-4'
-                )}
+                  'grid gap-4'                )}
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -1208,7 +1207,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

@@ -110,7 +110,7 @@ export function CentralAuditoriaCabecalho({
               <Select value={periodo} onValueChange={trocarPeriodo}>
                 <SelectTrigger
                   aria-label="Período da trilha de auditoria"
-                  className="w-full gap-2 rounded-lg border-border bg-background/70 px-2.5 text-[11.5px] font-medium sm:w-[176px]"
+                  className="h-9 w-full gap-2 rounded-lg border-border bg-background/70 px-2.5 text-[11.5px] font-medium sm:w-[176px]"
                 >
                   {/* O `div` é necessário: o trigger aplica `[&>span]:line-clamp-1`
                       nos filhos diretos, e `line-clamp` grava `display:-webkit-box`
@@ -195,7 +195,7 @@ export function CentralAuditoriaCabecalho({
           variant="outline"
           size="sm"
           onClick={onExportar}
-          className="gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
+          className="h-9 gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Exportar Trilha

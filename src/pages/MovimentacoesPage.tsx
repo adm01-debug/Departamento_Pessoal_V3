@@ -1,5 +1,4 @@
-import { formatCurrency, formatDate } from '@/utils/format';
-import { PageTitle } from '@/components/PageTitle';
+import { formatCurrency, formatDate } from '@/utils/format';import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -626,9 +625,28 @@ export default function MovimentacoesPage() {
                         <TableCell className="py-2">{t.colaborador?.nome_completo || '—'}</TableCell>
                         <TableCell className="py-2">{t.departamento_anterior?.nome || '—'}</TableCell>
                         <TableCell className="py-2">{t.departamento_novo?.nome || '—'}</TableCell>
-                        <TableCell className="py-2 whitespace-nowrap tabular-nums">
-                          {formatDate(t.data_vigencia)}
-                        </TableCell>
+                        <TableCell className="py-2">{t.data_vigencia}</TableCell>
+                        <TableCell className="text-right py-2">
+                          <div className="flex justify-end gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Editar transferência"
+                              onClick={() => editarTransf(t)}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Excluir transferência"
+                              onClick={() => setExcluirAlvo({ tabela: 'transferencias', id: t.id })}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </div>                        </TableCell>
                         <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
                             <Button

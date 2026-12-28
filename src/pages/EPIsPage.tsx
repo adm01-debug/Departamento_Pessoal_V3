@@ -250,8 +250,7 @@ export default function EPIsPage() {
       >
         <EpiKPIs stats={stats} />
 
-        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
-          <TabsList>
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">          <TabsList>
             <TabsTrigger value="epis" className="gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})
             </TabsTrigger>

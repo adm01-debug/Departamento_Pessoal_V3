@@ -62,7 +62,7 @@ export function TreinamentosFiltros({
             onChange={(event) => onBusca(event.target.value)}
             placeholder="Buscar treinamentos por nome, descrição ou categoria..."
             aria-label="Buscar treinamentos"
-            className="rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
+            className="h-9 h-11 rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
           />
           {busca && (
             <button
@@ -104,8 +104,7 @@ export function TreinamentosFiltros({
                   onClick={onLimpar}
                   aria-label="Limpar filtros"
                   className={cn(
-                    'h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors sm:w-auto',
-                    filtroAtivo
+'h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors sm:w-auto',                     filtroAtivo
                       ? 'border-primary/60 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
                       : 'border-border bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                   )}

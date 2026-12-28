@@ -173,8 +173,7 @@ export default function AdministracaoPapeisPage() {
           </Card>
         )}
 
-        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
-          <TabsList className="p-1">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">          <TabsList className="p-1">
             <TabsTrigger value="papeis">Papéis de acesso</TabsTrigger>
             <TabsTrigger value="gateway">Gateway MCP</TabsTrigger>
           </TabsList>

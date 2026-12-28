@@ -109,8 +109,7 @@ export default function BeneficiosPage() {
           </div>
         }
       >
-        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
-          <TabsList className="p-1">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">          <TabsList className="p-1">
             <TabsTrigger value="dashboard" className="gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>

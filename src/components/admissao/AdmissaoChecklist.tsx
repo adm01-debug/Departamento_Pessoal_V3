@@ -121,7 +121,6 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
 
                 <div className="flex items-center gap-3">
                   <StatusBadge status={doc.status ?? 'pendente'} />
-
                   {doc.observacao && (
                     <span className="text-caption text-muted-foreground flex items-center gap-1 italic">
                       <AlertCircle className="w-3 h-3" /> {doc.observacao}

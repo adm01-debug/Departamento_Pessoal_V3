@@ -381,8 +381,7 @@ export default function GovernancaDadosPage() {
         </Card>
       )}
 
-      <Tabs value={aba} onValueChange={setAba} className="space-y-4">
-        <TabsList className="p-1">
+      <Tabs value={aba} onValueChange={setAba} className="space-y-4">        <TabsList className="p-1">
           <TabsTrigger value="catalogo">Catálogo de dados pessoais</TabsTrigger>
           <TabsTrigger value="auditoria">Política de auditoria</TabsTrigger>
         </TabsList>

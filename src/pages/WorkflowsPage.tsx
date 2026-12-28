@@ -224,8 +224,7 @@ export default function WorkflowsPage() {
           ))}
         </div>
 
-        <Tabs value={aba} onValueChange={setAba}>
-          <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
+        <Tabs value={aba} onValueChange={setAba}>          <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
                 Workflows
@@ -568,8 +567,7 @@ export default function WorkflowsPage() {
                                     </Button>
                                   </>
                                 )}
-                              </div>
-                            </TableCell>
+                              </div>                            </TableCell>
                           </TableRow>
                         );
                       })

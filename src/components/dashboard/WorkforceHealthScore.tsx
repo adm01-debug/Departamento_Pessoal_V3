@@ -129,8 +129,7 @@ export function WorkforceHealthScore({
 
   // Arc drawing — anel compacto num tamanho confortável de leitura, não mais
   // o mínimo forçado pela antiga altura travada à viewport.
-  const size = isCompact ? 140 : 120;
-  const strokeWidth = isCompact ? 11 : 12;
+  const size = isCompact ? 140 : 120;  const strokeWidth = isCompact ? 11 : 12;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const arcLength = (compositeScore / 100) * circumference * 0.75; // 270 degree arc
@@ -207,8 +206,7 @@ export function WorkforceHealthScore({
             colunas cortava rótulos como "Absenteísmo" em "A..." tanto na coluna
             de detalhes quanto no card padrão a 1366 px. O `title` cobre a
             largura estreita de 1024 px. */}
-        <div className="grid grid-cols-1 gap-1">
-          {metrics.map((m, i) => (
+        <div className="grid grid-cols-1 gap-1">          {metrics.map((m, i) => (
             <motion.button
               key={m.label}
               initial={{ opacity: 0, y: 5 }}
@@ -216,8 +214,7 @@ export function WorkforceHealthScore({
               transition={{ delay: 0.8 + i * 0.1 }}
               onClick={() => navigate(m.route)}
               title={m.label}
-              className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-accent/50 transition-colors text-left group"
-            >
+              className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-accent/50 transition-colors text-left group"            >
               <span className={cn('text-[10px] font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
                 {m.label === 'Cadastros'
                   ? `${m.value.toFixed(0)}%`
@@ -230,6 +227,7 @@ export function WorkforceHealthScore({
                       : `${m.value.toFixed(1)}%`}
               </span>
               <span className="text-caption text-muted-foreground font-body flex-1 truncate">{m.label}</span>
+              <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.button>
           ))}
         </div>

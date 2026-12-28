@@ -332,8 +332,7 @@ export default function AdminExtintoresPage() {
       description="Inventário, inspeções periódicas e vencimentos."
       icon={<Flame className="h-5 w-5 text-primary-foreground" />}
       backTo="/sst"
-      actions={
-        <Dialog open={openNovo} onOpenChange={fecharDialogExtintor}>
+      actions={        <Dialog open={openNovo} onOpenChange={fecharDialogExtintor}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="h-4 w-4 mr-2" />

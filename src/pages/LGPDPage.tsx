@@ -384,8 +384,7 @@ export default function LGPDPage() {
           ))}
         </div>
 
-        <Tabs value={aba} onValueChange={setAba}>
-          <TabsList className="mb-4">
+        <Tabs value={aba} onValueChange={setAba}>          <TabsList className="mb-4">
             <TabsTrigger value="consentimentos" className="font-body">
               <Lock className="mr-1 h-4 w-4" />
               Consentimentos

@@ -241,8 +241,7 @@ export default function NotificacoesPage() {
                 } catch {
                   /* erro já sinalizado pelo toast da mutation */
                 }
-              }}
-              pendente={limpandoAntigas}
+              }}              pendente={limpandoAntigas}
             />
             {naoLidas > 0 && (
               <MutationButton

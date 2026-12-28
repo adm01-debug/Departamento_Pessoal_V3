@@ -13,6 +13,7 @@
  * lista (um bloco por conflito).
  * ============================================================================
  */
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -51,8 +52,7 @@ export function DialogoConflitos({
   // Um clique em "Excluir" na lista nao apaga nada: a linha vira a confirmacao
   // e so o segundo clique chama `onExcluir`. Fechar a janela zera o pedido.
   const fechar = (aberto: boolean) => {
-    if (!aberto) onOpenChange(aberto);
-  };
+    if (!aberto) onOpenChange(aberto);  };
 
   return (
     <CascadeDialogFrame
@@ -105,7 +105,7 @@ export function DialogoConflitos({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
+                          className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
                           onClick={() => onExcluir(escala.id)}
                           disabled={excluindo}
                         >

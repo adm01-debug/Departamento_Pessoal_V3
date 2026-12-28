@@ -233,8 +233,7 @@ export function CentralAuditoriaTimeline({
                 aria-current={numero === paginaAtual ? 'page' : undefined}
                 aria-label={`Página ${numero}`}
                 className={cn(
-                  'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',
-                  numero === paginaAtual
+'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',                   numero === paginaAtual
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                 )}
@@ -382,7 +381,7 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
       <p className="text-xs font-medium">{titulo}</p>
       <p className="max-w-[300px] text-caption leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="mt-1  text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="h-7 mt-1  text-[11px]" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}

@@ -130,7 +130,7 @@ function LinhaTarefa({
         <Button
           size="sm"
           variant="ghost"
-          className="shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
+          className="h-7 shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
           disabled={concluindo}
           onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
@@ -394,10 +394,7 @@ export function OnboardingDetalheDialog({
                     variants={cascadeItemVariants}
                     className="min-h-0 flex-1 space-y-2 overflow-y-auto px-5 py-4"
                   >
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Tarefas de integração
-                    </p>
-                    {tarefas.length === 0 ? (
+                    <p className="text-overline text-muted-foreground/70">Tarefas de integração</p>                    {tarefas.length === 0 ? (
                       <p className="py-6 text-center text-xs text-muted-foreground">
                         Esta admissão não tem tarefas de onboarding.
                       </p>

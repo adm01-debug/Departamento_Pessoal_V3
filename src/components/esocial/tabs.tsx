@@ -253,16 +253,14 @@ export function ESocialConfigTab({
                           variant="ghost"
                           size="icon"
                           aria-label={`Remover certificado ${c.subject ?? ''}`}
-                          className="w-7 rounded-lg text-muted-foreground hover:text-destructive"
-                          disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
+                          className="w-7 rounded-lg text-muted-foreground hover:text-destructive"                          disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       }
                       titulo={`Remover certificado ${c.subject ?? ''}?`}
                       descricao={`O certificado é apagado. Será preciso subir o arquivo novamente.`}
-                      textoConfirmar="Remover"
-                      onConfirm={() => excluirCertificado({ id: c.id })}
+                      textoConfirmar="Remover"                      onConfirm={() => excluirCertificado({ id: c.id })}
                     />
                   )}
                 </div>

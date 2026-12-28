@@ -64,6 +64,7 @@ export function PageLayout({
     >
       {(title || actions) && (
         <div className="space-y-2">
+          <Breadcrumbs className="mb-2" />
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3 sm:flex-1 sm:basis-72">
               {showBack && (

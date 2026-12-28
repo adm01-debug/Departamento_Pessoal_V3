@@ -238,8 +238,7 @@ export default function ESocialPage() {
     <>
       <PageTitle title="eSocial" description="Gestão de eventos eSocial" />
       <PageLayout
-        title="eSocial"
-        description="Valide e acompanhe eventos. Transmitir exige integração e homologação."
+        title="eSocial"        description="Valide e acompanhe eventos. Transmitir exige integração e homologação."
         icon={<FileCheck className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
@@ -586,8 +585,7 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',
-                                e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
+'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
                               <div className="flex items-center gap-4">

@@ -44,8 +44,7 @@ function FolhaKPI({
             <div className={cn('p-1.5 rounded-lg bg-gradient-to-br', gradient)}>
               <Icon className="h-3.5 w-3.5 text-primary-foreground" />
             </div>
-            {tooltip && <InfoTooltip content={tooltip} className="text-muted-foreground" />}
-          </div>
+            {tooltip && <InfoTooltip content={tooltip} className="text-muted-foreground" />}          </div>
           <p className="order-3 font-display font-bold text-h3 tabular-nums whitespace-nowrap">
             <AnimatedNumber value={value} format={format} />
           </p>
