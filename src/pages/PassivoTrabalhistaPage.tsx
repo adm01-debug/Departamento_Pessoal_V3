@@ -37,7 +37,7 @@ import {
   AreaChart,
   Area,
 } from 'recharts';
-import { format, addMonths, differenceInDays, parseISO, differenceInMonths } from 'date-fns';
+import { format, addMonths, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { ChartSkeleton, KPICardSkeleton } from '@/components/ui/module-skeleton';
@@ -46,14 +46,9 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { calcularPassivoColaborador } from '@/calculators/passivoTrabalhista';
 
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
-
-const DIAS_POR_ANO = 30;
-const TERCO = 1 / 3;
-const ALIQ_FGTS = 0.08;
-const MULTA_FGTS = 0.4;
-const ALIQ_INSS = 0.2;
 
 /** Raio externo do anel "Composição do Passivo" (px). O lado da caixa é 2× isto. */
 const PASSIVO_DONUT_OUTER_RADIUS = 94;
@@ -75,26 +70,6 @@ interface RiskEmp {
   totalProvisionado: number;
   periodoAquisitivo: string;
   dataVencimento: string;
-}
-
-function calcFerias(salario: number, admissao: string, ultimaFim: string | null, hoje: Date) {
-  const admiss = new Date(admissao);
-  const ultFim = ultimaFim ? new Date(ultimaFim) : null;
-  const periodoInicio = ultFim ? new Date(ultFim.getTime() + 86400000) : admiss;
-  const vencimento = addMonths(periodoInicio, 12);
-  const diasDecorridos = differenceInDays(vencimento, hoje);
-  const vencidas = Math.max(0, -diasDecorridos);
-  const direito = Math.min(vencidas, 30);
-  const vf = (salario / 30) * direito;
-  const tc = vf * TERCO;
-  return { dias: vencidas, vf, tc, vencimento };
-}
-
-function calc13(salario: number, admissao: string, hoje: Date) {
-  const iniAno = new Date(hoje.getFullYear(), 0, 1);
-  const ini = new Date(admissao) > iniAno ? new Date(admissao) : iniAno;
-  const meses = Math.min(12, Math.max(1, differenceInMonths(hoje, ini) + 1));
-  return salario * (meses / 12);
 }
 
 export default function PassivoTrabalhistaPage() {
@@ -157,18 +132,27 @@ export default function PassivoTrabalhistaPage() {
       for (const c of colabs) {
         const sal = Number(c.salario_proj || 0);
         if (!sal) continue;
-        const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
-        const ultFim = ferC.length
-          ? String(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0))
-          : null;
-        const { dias, vf, tc, vencimento } = calcFerias(sal, c.data_admissao, ultFim, hoje);
-        const v13 = calc13(sal, c.data_admissao, hoje);
-        const fgtsF = (vf + tc) * ALIQ_FGTS;
-        const fgts13 = v13 * ALIQ_FGTS;
+        const passivo = calcularPassivoColaborador({
+          salario: sal,
+          dataAdmissao: c.data_admissao,
+          ferias: (fer ?? []).filter((f) => f.colaborador_id === c.id),
+          hoje,
+        });
+        if (!passivo) continue;
+        const {
+          diasVencidos: dias,
+          ferias: vf,
+          terco: tc,
+          decimoTerceiro: v13,
+          fgtsFerias: fgtsF,
+          fgts13,
+          multaFgts: multa,
+          inssPatronal: inss,
+          total,
+          inicioPeriodo,
+          vencimento,
+        } = passivo;
         const fgtsTotal = fgtsF + fgts13;
-        const multa = fgtsTotal * 12 * MULTA_FGTS;
-        const inss = (vf + tc + v13) * ALIQ_INSS;
-        const total = vf + tc + v13 + fgtsTotal + multa + inss;
         tVac += vf + tc;
         t13 += v13;
         tFgts += fgtsTotal;
@@ -189,9 +173,7 @@ export default function PassivoTrabalhistaPage() {
             fgts13,
             multa,
             totalProvisionado: total,
-            periodoAquisitivo: ultFim
-              ? `${format(addMonths(new Date(ultFim), 1), 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`
-              : `${format(new Date(c.data_admissao), 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`,
+            periodoAquisitivo: `${format(inicioPeriodo, 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`,
             dataVencimento: format(vencimento, 'yyyy-MM-dd'),
           });
         }

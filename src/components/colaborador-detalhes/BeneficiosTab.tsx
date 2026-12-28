@@ -1,4 +1,4 @@
-import { todayLocalISO } from '@/utils/dateLocal';
+import { todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { Card, CardContent } from '@/components/ui/card';
 import { useBeneficiosColaborador } from '@/hooks/useBeneficiosColaborador';
 import { useQuery } from '@tanstack/react-query';
@@ -178,7 +178,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                     <TableCell className="font-body text-[10px] text-center">
                       <div className="flex items-center justify-center gap-1 text-muted-foreground">
                         <Calendar className="h-3 w-3" />
-                        {b.data_inicio ? new Date(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
+                        {b.data_inicio ? dataLocal(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
                       </div>
                     </TableCell>
                     <TableCell>
