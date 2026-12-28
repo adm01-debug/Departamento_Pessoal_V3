@@ -12,6 +12,7 @@ import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { escapeHtml } from '../_shared/escape.ts';
+import { dataBr } from '../_shared/dataBr.ts';
 
 const BodySchema = z.object({
   medida_id: z.string().uuid(),
@@ -47,7 +48,7 @@ async function sha256(text: string): Promise<string> {
 function renderHTML(m: Record<string, unknown>, colaborador: Record<string, unknown>, empresa: Record<string, unknown>): string {
   const tipoLabel = TIPO_LABELS[m.tipo as string] ?? 'MEDIDA DISCIPLINAR';
   const artigoLabel = m.artigo_clt ? (ARTIGOS_CLT[m.artigo_clt as string] ?? m.artigo_clt) : '';
-  const dataOcorrencia = new Date(m.data_ocorrencia as string).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const dataOcorrencia = dataBr(m.data_ocorrencia as string);
   const dataEmissao = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
   return `<!DOCTYPE html>
