@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, Download, Eye, FileDown, Fingerprint, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
@@ -66,6 +66,9 @@ function baixarCsv(conteudo: string, nome: string) {
  * ANPD ou a um titular.
  */
 export function TrilhaAcessoPiiTab() {
+  const idAcao = useId();
+  const idTabelaFiltro = useId();
+  const idOperador = useId();
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
 
@@ -253,12 +256,14 @@ export function TrilhaAcessoPiiTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Ação</Label>
+              <Label htmlFor={idAcao} className="text-xs">
+                Ação
+              </Label>
               <Select
                 value={filtro.acao ?? TODOS}
                 onValueChange={(v) => setFiltro((f) => ({ ...f, acao: v === TODOS ? undefined : v }))}
               >
-                <SelectTrigger aria-label="Ação">
+                <SelectTrigger id={idAcao} aria-label="Ação">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -272,12 +277,14 @@ export function TrilhaAcessoPiiTab() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Tabela</Label>
+              <Label htmlFor={idTabelaFiltro} className="text-xs">
+                Tabela
+              </Label>
               <Select
                 value={filtro.tabela ?? TODOS}
                 onValueChange={(v) => setFiltro((f) => ({ ...f, tabela: v === TODOS ? undefined : v }))}
               >
-                <SelectTrigger aria-label="Tabela">
+                <SelectTrigger id={idTabelaFiltro} aria-label="Tabela">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -291,12 +298,14 @@ export function TrilhaAcessoPiiTab() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Operador</Label>
+              <Label htmlFor={idOperador} className="text-xs">
+                Operador
+              </Label>
               <Select
                 value={filtro.userId ?? TODOS}
                 onValueChange={(v) => setFiltro((f) => ({ ...f, userId: v === TODOS ? undefined : v }))}
               >
-                <SelectTrigger aria-label="Operador">
+                <SelectTrigger id={idOperador} aria-label="Operador">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

@@ -189,6 +189,9 @@ export const GuidedTour = memo(function GuidedTour() {
                     {tourSteps.map((_, i) => (
                       <button
                         key={i}
+                        type="button"
+                        aria-label={`Passo ${i + 1} de ${tourSteps.length}`}
+                        aria-current={i === currentStep ? 'step' : undefined}
                         onClick={() => setCurrentStep(i)}
                         className={cn(
                           'h-2 rounded-full transition-all duration-300',

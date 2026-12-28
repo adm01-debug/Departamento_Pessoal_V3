@@ -1,7 +1,7 @@
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { FileText, Info } from 'lucide-react';
+import { InfoTooltip } from '@/components/ui/info-tooltip';
+import { FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -103,16 +103,10 @@ export function FolhaComposicao({
             <FileText className="h-4 w-4 text-primary-foreground" />
           </div>
           Composição da Folha
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger>
-                <Info className="h-3.5 w-3.5 text-muted-foreground ml-1" />
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[250px] text-xs">
-                Detalhamento dos componentes que formam o total da folha de pagamento
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <InfoTooltip
+            content="Detalhamento dos componentes que formam o total da folha de pagamento"
+            className="ml-1 text-muted-foreground"
+          />
         </CardTitle>
       </CardHeader>
       <CardContent>

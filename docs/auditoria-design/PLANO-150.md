@@ -2181,7 +2181,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '<label className' src/pages/ColaboradorFormPage.tsx src/components/ponto/ImportarAFDTDialog.tsx = 0 (hoje 7). rg -n '<Label className="text-xs[^"]*">(Ação|Tabela|Operador|Sensibilidade|Base legal)</Label>' src/components/lgpd/TrilhaAcessoPiiTab.tsx src/pages/GovernancaDadosPage.tsx = 0 (hoje 6). Em 1366x768 e 375, clicar em CPF, Salário Base e CEP em /colaboradores/novo põe o cursor no campo. Em /jornadas, cada horário tem nome próprio na árvore de acessibilidade.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E089
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E136 — Dar nome aos botões de ícone e aos controles de linha sem nome
 
@@ -2195,7 +2195,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '<TooltipTrigger>' src/components/folha/FolhaKPIs.tsx src/components/folha/FolhaComposicao.tsx = 0 (hoje 2). rg -c 'Mostrar senha' src/pages/LoginPage.tsx = 1 (hoje 0). Em 1366x768, a lista de button, checkbox, switch e radiogroup sem nome acessível fica vazia em /login, /dashboard, /perfil, /folha/calcular, /esocial, /rubricas e /portal. Nenhuma diferença visual nessas telas em 1366 e 375, fora o balão de ajuda da folha, que passa a ser o padrão do sistema.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E012, E072
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E137 — Dar ao anel de foco uma cor visível dentro do botão primário e do destrutivo
 

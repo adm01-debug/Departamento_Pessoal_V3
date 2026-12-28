@@ -307,6 +307,7 @@ export function CamposCustomizadosTab() {
                       <Switch
                         checked={c.ativo !== false}
                         onCheckedChange={(v) => toggleAtivo.mutate({ id: c.id, ativo: v })}
+                        aria-label={`Campo ${c.nome} ativo`}
                         disabled={toggleAtivo.isPending && toggleAtivo.variables?.id === c.id}
                       />
                     </TableCell>
