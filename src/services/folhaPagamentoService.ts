@@ -107,9 +107,10 @@ export const folhaPagamentoService = {
         faixaIrrf: detalhes?.faixaIrrf || '',
         detalheEventos: detalhes?.detalheEventos || [],
         colaboradorNome: colab.nome_completo,
-        cpf: colab.cpf,
+        // Só cadastro completo entra na folha; o vazio cobre o tipo, que aceita incompleto.
+        cpf: colab.cpf ?? '',
         cargo: colab.cargo || 'Não informado',
-        dataAdmissao: colab.data_admissao,
+        dataAdmissao: colab.data_admissao ?? '',
         competencia: folhaHeader.competencia,
         empresaNome: emp?.razao_social || 'N/A',
         cnpj: emp?.cnpj || 'N/A',

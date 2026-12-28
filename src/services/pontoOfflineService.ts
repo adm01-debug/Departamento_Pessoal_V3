@@ -272,6 +272,8 @@ interface OfflineSyncResponse {
   rejected_fora_da_janela?: { id?: string; code?: string }[];
   /** QA 204: payload fora do schema (campo errado, UUID malformado, tipo desconhecido) — recusa definitiva, não volta à fila. */
   rejected_invalid_payload?: { id?: string; code?: string; campo?: string }[];
+  /** Viraram pedido de ajuste: saem da fila e esperam o RH ou o gestor. */
+  aguardando_aprovacao?: { id?: string }[];
   /** Batidas antigas gravadas, mas marcadas para o RH conferir. */
   marcadas_para_conferencia?: { id?: string; atraso_horas?: number }[];
 }
@@ -304,6 +306,11 @@ export function avisoBatidaForaDaJanelaQuiosque(qtd: number): string {
   return `${qtd} batida(s) offline não foram aceitas por estarem fora da janela de horário permitida.`;
 }
 
+/** Batida da própria pessoa feita sem internet: o horário é do aparelho, então alguém confere antes de valer. */
+export function avisoBatidaAguardandoAprovacao(qtd: number): string {
+  return `${qtd} batida(s) feita(s) sem internet foram enviadas para aprovação. Entram no ponto quando o RH ou o gestor aprovar.`;
+}
+
 /** Variante para o quiosque do aviso de batida retroativa. */
 export function avisoBatidaRetroativaQuiosque(qtd: number): string {
   return `${qtd} batida(s) offline foram registradas com atraso e ficaram marcadas para conferência do RH.`;
@@ -324,6 +331,7 @@ async function executarSync(): Promise<{
   recusadasRelogio: number;
   foraDaJanela: number;
   retroativas: number;
+  aguardandoAprovacao?: number;
   filaIlegivel?: boolean;
 }> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
@@ -382,6 +390,7 @@ async function executarSync(): Promise<{
   let recusadasRelogio = 0;
   let foraDaJanela = 0;
   let retroativas = 0;
+  let aguardandoAprovacao = 0;
   const remaining: OfflineRegistro[] = [];
   const recusas = new Map<string, NonNullable<OfflineRegistro['recusa']>>();
 
@@ -446,7 +455,9 @@ async function executarSync(): Promise<{
       continue;
     }
 
-    synced += data.success_count ?? Number(data.success);
+    const paraAprovar = data.aguardando_aprovacao?.length ?? 0;
+    aguardandoAprovacao += paraAprovar;
+    synced += (data.success_count ?? Number(data.success)) - paraAprovar;
     recusadasRelogio += data.rejected_usa_relogio?.length ?? 0;
     foraDaJanela += data.rejected_fora_da_janela?.length ?? 0;
     retroativas += data.marcadas_para_conferencia?.length ?? 0;
@@ -479,6 +490,7 @@ async function executarSync(): Promise<{
     }
   }
 
+  const paraAprovacao = aguardandoAprovacao > 0 ? { aguardandoAprovacao } : {};
   if (synced === 0 && errors > 0 && remaining.length === fatias.flat().length) {
     // Nada entrou: a fila fica como está, só com o motivo de quem foi recusado.
     if (recusas.size > 0) await gravarFilaPreservando(idsEnviados, remaining, recusas);
@@ -489,7 +501,10 @@ async function executarSync(): Promise<{
   // Notificar monitoramento sobre conclusão
   await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
 
-  if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0 || foraDaJanela > 0)) {
+  if (
+    remaining.length === 0 &&
+    (synced > 0 || errors > 0 || recusadasRelogio > 0 || foraDaJanela > 0 || aguardandoAprovacao > 0)
+  ) {
     // Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.
     const { restante, restanteIds } = await removerEnviados(idsEnviados);
     // Limpar fotos do IndexedDB apenas dos itens enviados
@@ -514,7 +529,7 @@ async function executarSync(): Promise<{
     await gravarFilaPreservando(idsEnviados, remaining, recusas);
   }
   window.dispatchEvent(new Event('ponto-offline-updated'));
-  return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
+  return { synced, errors, recusadasRelogio, foraDaJanela, retroativas, ...paraAprovacao };
 }
 
 export const pontoOfflineService = {
@@ -621,6 +636,7 @@ export const pontoOfflineService = {
     recusadasRelogio: number;
     foraDaJanela: number;
     retroativas: number;
+    aguardandoAprovacao?: number;
     ignorado?: boolean;
     filaIlegivel?: boolean;
   }> => {
