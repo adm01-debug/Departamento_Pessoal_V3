@@ -51,7 +51,8 @@ export default function AdminIdempotenciaPage() {
     <PageLayout
       title="Idempotência"
       description="Chamadas repetidas e falhas nas últimas 24 horas"
-      backTo="/configuracoes"      actions={
+      backTo="/configuracoes"
+      actions={
         <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
           Atualizar

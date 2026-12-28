@@ -285,7 +285,8 @@ export default function EscalasPage() {
                   {data?.map((r) => (
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{r.nome}</TableCell>
-                      <TableCell>{rotulo(r.tipo)}</TableCell>                      <TableCell className="text-right tabular-nums">{r.dias_trabalho ?? '-'}</TableCell>
+                      <TableCell>{rotulo(r.tipo)}</TableCell>{' '}
+                      <TableCell className="text-right tabular-nums">{r.dias_trabalho ?? '-'}</TableCell>
                       <TableCell className="text-right tabular-nums">{r.dias_folga ?? '-'}</TableCell>
                       <TableCell>
                         {r.horario_entrada && r.horario_saida ? `${r.horario_entrada} - ${r.horario_saida}` : '-'}

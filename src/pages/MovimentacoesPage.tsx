@@ -1,4 +1,5 @@
-import { formatCurrency, formatDate } from '@/utils/format';import { PageTitle } from '@/components/PageTitle';
+import { formatCurrency, formatDate } from '@/utils/format';
+import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -646,7 +647,8 @@ export default function MovimentacoesPage() {
                             >
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
-                          </div>                        </TableCell>
+                          </div>{' '}
+                        </TableCell>
                         <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
                             <Button

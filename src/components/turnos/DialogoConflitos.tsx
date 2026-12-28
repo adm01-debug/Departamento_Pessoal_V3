@@ -52,7 +52,8 @@ export function DialogoConflitos({
   // Um clique em "Excluir" na lista nao apaga nada: a linha vira a confirmacao
   // e so o segundo clique chama `onExcluir`. Fechar a janela zera o pedido.
   const fechar = (aberto: boolean) => {
-    if (!aberto) onOpenChange(aberto);  };
+    if (!aberto) onOpenChange(aberto);
+  };
 
   return (
     <CascadeDialogFrame

@@ -58,4 +58,3 @@ function fuzzyMatch(text: string, query: string): boolean {
   }
   return true;
 }
-

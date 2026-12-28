@@ -211,7 +211,9 @@ export default function AdminTelemetriaPage() {
 
   return (
     <>
-      <PageLayout title="Telemetria" description="Monitoramento de performance e queries">        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <PageLayout title="Telemetria" description="Monitoramento de performance e queries">
+        {' '}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Activity className="h-5 w-7 text-primary" />
             <div>

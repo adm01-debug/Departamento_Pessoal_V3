@@ -163,7 +163,8 @@ describe('AuditoriaEventoDialog — mesma moldura do modal de Pendências', () =
       'border-border',
       'bg-card',
       'rounded-2xl',
-    ]) {      expect(caixa.className).toContain(classe);
+    ]) {
+      expect(caixa.className).toContain(classe);
     }
 
     expect(screen.getByText('Conciliação')).toBeInTheDocument();

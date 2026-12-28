@@ -205,7 +205,8 @@ export function MetricCard({
                 passa por baixo dele, apenas trunca. */}
             <div className="flex items-center gap-1">
               <p className="flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground normal-case">
-                <span className="truncate">{title}</span>                {tooltip && (
+                <span className="truncate">{title}</span>{' '}
+                {tooltip && (
                   <span className="relative z-10 shrink-0">
                     <InfoTooltip content={tooltip} />
                   </span>

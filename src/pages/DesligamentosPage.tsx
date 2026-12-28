@@ -152,7 +152,9 @@ export default function DesligamentosPage() {
           </div>
         }
       >
-        <Tabs value={aba} onValueChange={setAba} className="space-y-6">          <TabsList className="p-1">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
+          {' '}
+          <TabsList className="p-1">
             <TabsTrigger value="lista" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Desligamentos
             </TabsTrigger>
@@ -160,7 +162,6 @@ export default function DesligamentosPage() {
               <History className="h-4 w-4" /> Trilha de Auditoria
             </TabsTrigger>
           </TabsList>
-
           <TabsContent value="lista" className="space-y-6">
             <div className="space-y-6">
               {/* KPIs */}
@@ -211,7 +212,6 @@ export default function DesligamentosPage() {
               />
             </div>
           </TabsContent>
-
           <TabsContent value="auditoria">
             {/* Trilha da PROPRIA area, em vez da timeline generica de Ponto:
                 filtros por periodo/usuario/categoria/nivel, resumo em linguagem

@@ -1,6 +1,7 @@
 ﻿import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { competenciaTexto } from '@/utils/format';import { Button } from '@/components/ui/button';
+import { competenciaTexto } from '@/utils/format';
+import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { CheckCircle, Copy } from 'lucide-react';
 import { cn } from '@/lib/utils';

@@ -492,7 +492,8 @@ export default function FaltasPage() {
                               variant="ghost"
                               aria-label="Rejeitar"
                               className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-                              onClick={() => setRejeitarAlvo(f)}                              disabled={rejeitar.isPending && rejeitar.variables === f.id}
+                              onClick={() => setRejeitarAlvo(f)}
+                              disabled={rejeitar.isPending && rejeitar.variables === f.id}
                               title="Rejeitar"
                             >
                               <X className="h-3.5 w-3.5" />

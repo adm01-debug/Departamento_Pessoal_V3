@@ -33,7 +33,8 @@ const DialogContent = React.forwardRef<
         // scroll interno ficam no primitivo para valer nas 254 telas; o `cn`
         // usa tailwind-merge, então quem já passa `max-h` próprio continua
         // mandando (48 arquivos faziam esse contorno à mão).
-        'fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100vh-2rem)] w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 overflow-y-auto border bg-background p-5 shadow-lg sm:rounded-lg',        className
+        'fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100vh-2rem)] w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 overflow-y-auto border bg-background p-5 shadow-lg sm:rounded-lg',
+        className
       )}
       {...props}
     >

@@ -106,7 +106,8 @@ export function FolhaComposicao({
           <InfoTooltip
             content="Detalhamento dos componentes que formam o total da folha de pagamento"
             className="ml-1 text-muted-foreground"
-          />        </CardTitle>
+          />{' '}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-3">

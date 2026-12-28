@@ -174,7 +174,8 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                                   </Button>
                                 }
                                 titulo={`Excluir o exame ${tipoLabels[r.tipo] || r.tipo || ''} de ${r.colaborador?.nome_completo ?? 'colaborador'}?`}
-                                descricao="O registro sai da lista e não pode ser recuperado."                                onConfirm={() => onExcluir(r.id)}
+                                descricao="O registro sai da lista e não pode ser recuperado."
+                                onConfirm={() => onExcluir(r.id)}
                               />
                             </TooltipTrigger>
                             <TooltipContent>Excluir exame</TooltipContent>
@@ -242,7 +243,8 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                           </Button>
                         }
                         titulo={`Excluir o exame ${tipoLabels[r.tipo] || r.tipo || ''} de ${r.colaborador?.nome_completo ?? 'colaborador'}?`}
-                        descricao="O registro sai da lista e não pode ser recuperado."                        onConfirm={() => onExcluir(r.id)}
+                        descricao="O registro sai da lista e não pode ser recuperado."
+                        onConfirm={() => onExcluir(r.id)}
                       />
                     </div>
                   </div>

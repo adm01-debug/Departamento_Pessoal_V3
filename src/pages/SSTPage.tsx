@@ -282,7 +282,9 @@ export default function SSTPage() {
           totalEntregas={entregas.length}
         />
 
-        <Tabs value={aba} onValueChange={setAba}>          <TabsList className="mb-4">
+        <Tabs value={aba} onValueChange={setAba}>
+          {' '}
+          <TabsList className="mb-4">
             <TabsTrigger value="exames" className="font-body">
               🩺 Exames
             </TabsTrigger>

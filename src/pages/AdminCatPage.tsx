@@ -260,7 +260,8 @@ export default function AdminCatPage() {
       description="Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal."
       icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
       backTo="/sst"
-      actions={        <Dialog open={open} onOpenChange={onOpenChange}>
+      actions={
+        <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="h-4 w-4 mr-2" />

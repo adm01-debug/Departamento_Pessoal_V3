@@ -572,7 +572,9 @@ export default function ObrigacoesFiscaisPage() {
             }}
           />
         ) : (
-          <Tabs value={aba} onValueChange={setAba}>            <TabsList className="mb-4">
+          <Tabs value={aba} onValueChange={setAba}>
+            {' '}
+            <TabsList className="mb-4">
               <TabsTrigger value="fgts" className="font-body">
                 <DollarSign className="h-4 w-4 mr-1" />
                 FGTS

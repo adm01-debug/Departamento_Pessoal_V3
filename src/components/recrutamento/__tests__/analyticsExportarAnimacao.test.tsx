@@ -137,7 +137,8 @@ describe('Exportar (Analytics) × Sincronizar (Dashboard)', () => {
 
     // Do Sincronizar veio só o movimento: `h-9`, `rounded-xl` e o `font-body`
     // dele continuam sendo dele (E084: o botão saiu de `h-10` para `h-9`).
-    for (const classe of ['h-9', 'rounded-xl', 'font-body', 'shadow-xs', 'bg-background']) {      expect(classes(sincronizar)).toContain(classe);
+    for (const classe of ['h-9', 'rounded-xl', 'font-body', 'shadow-xs', 'bg-background']) {
+      expect(classes(sincronizar)).toContain(classe);
       expect(classes(exportar)).not.toContain(classe);
     }
 

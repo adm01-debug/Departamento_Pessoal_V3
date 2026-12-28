@@ -103,7 +103,10 @@ export function CentralAjustesBuscaFiltros({
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" className="h-[30px] shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold">
+            <Button
+              variant="outline"
+              className="h-[30px] shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold"
+            >
               <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
               Filtros
               {filtrosAtivos > 0 && (
@@ -151,7 +154,8 @@ export function CentralAjustesBuscaFiltros({
                       aria-pressed={ativo}
                       onClick={() => onRisco(opcao.valor)}
                       className={cn(
-'justify-start gap-1.5 px-2 text-[11px]',                         ativo ? 'font-semibold text-foreground' : 'text-muted-foreground'
+                        'justify-start gap-1.5 px-2 text-[11px]',
+                        ativo ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', PONTO_RISCO[opcao.valor])} aria-hidden />

@@ -300,7 +300,8 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               Workflows
-            </Link>            <p className="text-caption text-muted-foreground">Otimização de processos</p>
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Otimização de processos</p>
           </div>
         </MotionCard>
         <MotionCard
@@ -318,7 +319,8 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               BI e Metas
-            </Link>            <p className="text-caption text-muted-foreground">Indicadores estratégicos</p>
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Indicadores estratégicos</p>
           </div>
         </MotionCard>
         <MotionCard
@@ -336,7 +338,8 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               Auditoria
-            </Link>            <p className="text-caption text-muted-foreground">Conformidade de dados</p>
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Conformidade de dados</p>
           </div>
         </MotionCard>
         <MotionCard
@@ -354,7 +357,8 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               IA Insights
-            </Link>            <p className="text-caption text-muted-foreground">Análise preditiva</p>
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Análise preditiva</p>
           </div>
         </MotionCard>
       </div>

@@ -381,11 +381,12 @@ export default function GovernancaDadosPage() {
         </Card>
       )}
 
-      <Tabs value={aba} onValueChange={setAba} className="space-y-4">        <TabsList className="p-1">
+      <Tabs value={aba} onValueChange={setAba} className="space-y-4">
+        {' '}
+        <TabsList className="p-1">
           <TabsTrigger value="catalogo">Catálogo de dados pessoais</TabsTrigger>
           <TabsTrigger value="auditoria">Política de auditoria</TabsTrigger>
         </TabsList>
-
         <TabsContent value="catalogo" className="mt-0 space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
@@ -561,7 +562,6 @@ export default function GovernancaDadosPage() {
             </CardContent>
           </Card>
         </TabsContent>
-
         <TabsContent value="auditoria" className="mt-0 space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">

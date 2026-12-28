@@ -61,14 +61,15 @@ export default function PlanoCargosSalariosPage() {
               isCriando={criar.isPending}
             />
 
-            <Tabs value={aba} onValueChange={setAba}>              <TabsList>
+            <Tabs value={aba} onValueChange={setAba}>
+              {' '}
+              <TabsList>
                 <TabsTrigger value="fatores">Fatores</TabsTrigger>
                 <TabsTrigger value="avaliacao">Avaliação de cargos</TabsTrigger>
                 <TabsTrigger value="grades">Matriz salarial</TabsTrigger>
                 <TabsTrigger value="equidade">Equidade & impacto</TabsTrigger>
                 <TabsTrigger value="mercado">Mercado</TabsTrigger>
               </TabsList>
-
               <TabsContent value="fatores" className="mt-4">
                 <PcsFatoresTab planoId={planoId} />
               </TabsContent>

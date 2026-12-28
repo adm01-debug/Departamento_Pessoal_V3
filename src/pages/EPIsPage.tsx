@@ -250,7 +250,9 @@ export default function EPIsPage() {
       >
         <EpiKPIs stats={stats} />
 
-        <Tabs value={aba} onValueChange={setAba} className="space-y-4">          <TabsList>
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
+          {' '}
+          <TabsList>
             <TabsTrigger value="epis" className="gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})
             </TabsTrigger>
@@ -258,7 +260,6 @@ export default function EPIsPage() {
               <Package className="h-3.5 w-3.5" /> Entregas ({entregas.length})
             </TabsTrigger>
           </TabsList>
-
           <TabsContent value="epis" className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
               <div className="lg:col-span-3 space-y-4">
@@ -403,7 +404,6 @@ export default function EPIsPage() {
               </div>
             </div>
           </TabsContent>
-
           <TabsContent value="entregas" className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <DataTableToolbar
