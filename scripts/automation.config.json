@@ -2041,6 +2041,15 @@
       "manual": ["sh", "scripts/tests/migrations-p0-zz-query-telemetry-rls.sh"],
       "triggers": ["manual"],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.query_telemetry (migration 20261216091000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "estilo-catraca",
+      "kind": "helper",
+      "files": ["scripts/estilo-catraca.mjs"],
+      "manual": ["node", "scripts/estilo-catraca.mjs"],
+      "triggers": ["manual"],
+      "callers": ["scripts/verificar-tipografia.mjs"],
+      "reason": "Modulo puro (E148/E149) extraido de verificar-tipografia.mjs com a logica de contagem de estilo consumida pela catraca."
     }
   ],
   "ci": [
