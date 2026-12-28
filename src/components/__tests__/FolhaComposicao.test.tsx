@@ -19,7 +19,7 @@ const PROPS = {
   horasExtras: 0,
   dsr: 0,
   decimoTerceiro: 0,
-  horasFalta: 0,
+  valorFaltas: 0,
   faixaInss: '12%',
   faixaIrrf: '7.5%',
 };

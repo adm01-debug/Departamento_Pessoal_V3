@@ -56,8 +56,13 @@ export const validadorFolha = {
         dependentes?: number;
       } | null;
 
+      // Mês de férias: o recibo já pagou esta parte, então ela não conta como desconto nem bruto novo.
+      const jaPago = (detalhes?.detalheEventos ?? [])
+        .filter((ev) => ev.codigo === '5018' || ev.codigo === '5019')
+        .reduce((soma, ev) => soma + Number(ev.valor ?? 0), 0);
+
       // Regra 1: Líquido negativo ou zero
-      if (totalLiquido <= 0) {
+      if (totalLiquido < 0 || (totalLiquido === 0 && jaPago === 0)) {
         alertas.push({
           colaboradorId: item.colaborador_id,
           nome: colab.nome_completo,
@@ -69,19 +74,19 @@ export const validadorFolha = {
 
       // Regra 2: Descontos > 30% do bruto (limite prudencial para empréstimos/retenções)
       // Nota: O limite legal de descontos totais é maior, mas 70% é um alerta de erro crítico
-      if (totalDescontos > totalProventos * 0.7) {
+      if (totalDescontos - jaPago > (totalProventos - jaPago) * 0.7) {
         alertas.push({
           colaboradorId: item.colaborador_id,
           nome: colab.nome_completo,
           tipo: 'desconto_excessivo',
-          mensagem: `Descontos críticos: ${((totalDescontos / totalProventos) * 100).toFixed(1)}% do bruto.`,
+          mensagem: `Descontos críticos: ${(((totalDescontos - jaPago) / (totalProventos - jaPago)) * 100).toFixed(1)}% do bruto.`,
           gravidade: 'alta',
         });
       }
 
       // Regra 3: Variação contra Salário Base
       const salarioBase = Number(colab.salario_base);
-      if (totalProventos > salarioBase * 2.0) {
+      if (totalProventos - jaPago > salarioBase * 2.0) {
         alertas.push({
           colaboradorId: item.colaborador_id,
           nome: colab.nome_completo,

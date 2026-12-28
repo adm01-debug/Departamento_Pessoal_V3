@@ -21,6 +21,8 @@ export interface Dados13SalarioEntrada {
   mesesAfastamento: number;
   dependentesIRRF: number;
   pensaoAlimenticia: number;
+  /** Omitido: a edge desconta metade do valor de hoje. */
+  primeiraParcelaPaga?: number;
 }
 
 export function montarPayload13Salario(d: Dados13SalarioEntrada, empresaId?: string | null): Record<string, unknown> {
@@ -35,10 +37,11 @@ export function montarPayload13Salario(d: Dados13SalarioEntrada, empresaId?: str
     salario_base: d.salario,
     media_variaveis: d.mediaVariaveis,
     data_admissao: d.dataAdmissao,
-    // A tela só conhece a contagem anual de afastamento; a edge converte em
-    // meses inteiros de 15 dias, que é o pior caso do trabalhador.
+    // A tela só conhece a contagem anual de afastamento; a edge tira um avo a
+    // cada 30 dias.
     dias_afastamento_ano: Math.max(0, Math.round(d.mesesAfastamento * 30)),
     dependentes_irrf: d.dependentesIRRF,
     pensao_alimenticia: d.pensaoAlimenticia,
+    ...(d.primeiraParcelaPaga === undefined ? {} : { primeira_parcela_paga: d.primeiraParcelaPaga }),
   };
 }

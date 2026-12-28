@@ -27398,6 +27398,10 @@ export type Database = {
         }[]
       }
       sec_verify_seals_scan: { Args: never; Returns: Json }
+      definir_divisor_hora: {
+        Args: { p_a_partir_de: string; p_horas: number; p_motivo: string }
+        Returns: string
+      }
       solicitar_adiantamento_13_ferias: {
         Args: { p_ferias_id: string }
         Returns: Json
