@@ -92,6 +92,7 @@ import { NovaAdmissaoDialog } from './NovaAdmissaoDialog';
 import { useContratacaoDigital } from '@/hooks/useContratacaoDigital';
 import { useAdmissaoWorkflow } from '@/hooks/useAdmissaoWorkflow';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAuth } from '@/hooks/useAuth';
 import { admissaoService } from '@/services/admissaoService';
 import { contratacaoService } from '@/services/contratacaoService';
 import { contratoTemplateService } from '@/services/contratoTemplateService';
@@ -574,6 +575,17 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
     [admissao, edicao]
   );
 
+  /**
+   * Janela do RH: o antigo diálogo aninhado de documentos passava `isAdmin` fixo
+   * ao checklist, e é isso que habilita a validação do documento enviado. Ao
+   * mudar de lugar, o `true` fixo veio junto e passou a valer para QUALQUER
+   * usuário que abrisse a janela. O papel vem do `useAuth`, que o resolve de
+   * `user.roles` (AuthContext.tsx:441) e devolve `false` por padrão.
+   *
+   * Fica aqui, com os demais hooks e ANTES do `if (!a) return null`: hook depois
+   * de early return muda de ordem entre renders (react-hooks/rules-of-hooks).
+   */
+  const { isAdmin } = useAuth();
   const documentos = useMemo(() => documentosDaAdmissao(a), [a]);
   const progresso = useMemo(() => progressoDaAdmissao(a), [a]);
   const historico = useMemo(() => (workflow?.historico ?? []) as EventoHistorico[], [workflow]);
@@ -599,13 +611,6 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
   const responsavel = (meta?.responsavel ?? '').trim() || 'Não atribuído';
   const proximaAcao = proximaAcaoDaEtapa(a.etapa);
   const docsConcluidos = documentos.filter((d) => d.status === 'validado').length;
-  /**
-   * Janela do RH: o antigo diálogo aninhado de documentos passava `isAdmin` fixo
-   * ao checklist, e é isso que habilita a validação do documento enviado. A ação
-   * continua sendo a MESMA (`handleValidar` → `validarDocumento`), só mudou de
-   * lugar — agora vive na linha expandida do próprio documento.
-   */
-  const isAdmin = true;
   const esocialEnviado = a.status_esocial === 'enviado';
   const terminal = a.etapa === 'concluida' || a.etapa === 'cancelada';
   const dias = diasAteHoje(a.data_prevista, inicioDoDia(new Date()));

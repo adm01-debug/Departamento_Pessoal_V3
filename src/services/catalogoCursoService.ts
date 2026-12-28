@@ -123,7 +123,7 @@ export const catalogoCursoService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     let q = supabase
       .from('inscricoes_cursos')
-      .select('*, colaborador:colaboradores(nome_completo), curso:catalogo_cursos(nome)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo), curso:catalogo_cursos(nome)')
       .eq('empresa_id', empresaId)
       .order('created_at', { ascending: false });
     if (cursoId) q = q.eq('curso_id', cursoId);
@@ -203,7 +203,7 @@ export const catalogoCursoService = {
     let q = supabase
       .from('treinamento_instancias')
       .select(
-        '*, curso:catalogo_cursos!treinamento_instancias_curso_id_fkey(nome), instrutor:colaboradores!treinamento_instancias_instrutor_id_fkey(nome_completo)'
+        '*, curso:catalogo_cursos!treinamento_instancias_curso_id_fkey(nome), instrutor:colaboradores_publicos!treinamento_instancias_instrutor_id_fkey(nome_completo)'
       )
       .order('data_inicio', { ascending: true });
     if (cursoId) q = q.eq('curso_id', cursoId);
@@ -275,7 +275,7 @@ export const catalogoCursoService = {
       supabase
         .from('treinamento_certificados')
         .select(
-          '*, curso:catalogo_cursos(nome, carga_horaria), colaborador:colaboradores(nome_completo)'
+          '*, curso:catalogo_cursos(nome, carga_horaria), colaborador:colaboradores_publicos(nome_completo)'
         ) as unknown as QueryBuilderType
     ).in('curso_id', cursoIds);
     if (colaboradorId) q = q.eq('colaborador_id', colaboradorId);
