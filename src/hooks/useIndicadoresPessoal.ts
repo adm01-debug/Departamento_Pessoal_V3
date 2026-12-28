@@ -34,14 +34,17 @@ export interface CadastroDepartamento {
   departamento: string;
   total: number;
   ativos: number;
-  em_ferias: number;
-  afastados: number;
+  /** Férias e afastados chegam separados só para o RH; para os demais vem a soma em `ausentes`. */
+  em_ferias: number | null;
+  afastados: number | null;
+  ausentes?: number | null;
   desligados: number;
 }
 
 export interface AbsenteismoMes {
   mes: string;
-  tipo: string;
+  /** Nulo para quem não é do RH: férias e afastamentos somados, sem o tipo. */
+  tipo: string | null;
   total: number;
   dias_totais: number | null;
   media_dias: number;
@@ -56,7 +59,8 @@ export interface FeriasSaldoColaborador {
   admissao: string;
   saldo_dias: number;
   anos_trabalhados: number;
-  gozos_12m: number;
+  /** Só para o RH. */
+  gozos_12m: number | null;
 }
 
 export interface FeriasResumo {
@@ -64,7 +68,7 @@ export interface FeriasResumo {
   saldo_total_dias: number;
   saldo_medio_dias: number;
   acima_30_dias: number;
-  sem_gozo_12m: number;
+  sem_gozo_12m: number | null;
 }
 
 export interface IndicadoresAtualizacao {
