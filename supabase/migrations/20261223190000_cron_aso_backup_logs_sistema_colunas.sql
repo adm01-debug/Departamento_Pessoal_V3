@@ -57,6 +57,22 @@ BEGIN
 END;
 $guarda$;
 
+-- A lista fechada de tipos nao conhecia os dois avisos: com um ASO a vencer, a
+-- rotina voltaria a falhar na gravacao. Os 40 tipos anteriores continuam.
+ALTER TABLE public.notificacoes
+  DROP CONSTRAINT IF EXISTS chk_notificacoes_tipo,
+  ADD CONSTRAINT chk_notificacoes_tipo CHECK (tipo IS NULL OR tipo = ANY (ARRAY[
+    'info', 'sucesso', 'aviso', 'erro', 'sistema', 'ponto', 'ferias', 'folha', 'beneficio',
+    'documento', 'avaliacao', 'treinamento', 'admissao', 'desligamento', 'alerta', 'aprovacao',
+    'tarefa', 'notificacao', 'ciencia', 'nova_admissao', 'holerites', 'rescisao', 'pdi',
+    'ferias_vencendo', 'ferias_aprovada', 'ferias_pagamento_d5', 'ferias_reconciliacao',
+    'sla_reconciliacao_ferias', 'periodo_aquisitivo', 'contrato_vencendo', 'contrato_pendente',
+    'contrato_gerado', 'contrato_assinatura_pendente', 'documento_vencendo', 'ponto_aprovado',
+    'ponto_recusado', 'sem_batida', 'medida_aplicada', 'regimento_sst_pendente',
+    'sst_regimento_pendente',
+    'aso_vencendo', 'backup_parado'
+  ]));
+
 CREATE OR REPLACE FUNCTION public.notificar_asos_vencendo()
 RETURNS integer
 LANGUAGE plpgsql
@@ -82,7 +98,8 @@ BEGIN
       JOIN public.colaboradores c ON c.id = a.colaborador_id
      WHERE a.data_validade IS NOT NULL
        -- exclui desligado: exame de quem saiu não gera ação de RH
-       AND COALESCE(c.status, '') <> 'desligado'
+       -- status e enum: comparar com '' reprova a consulta inteira
+       AND c.status IS DISTINCT FROM 'desligado'
        AND a.data_validade <= CURRENT_DATE + 7
   LOOP
     IF v_aso.dias < 0 THEN
@@ -107,6 +124,7 @@ BEGIN
       SELECT DISTINCT ur.user_id
         FROM public.user_roles ur
         JOIN public.user_empresas ue ON ue.user_id = ur.user_id
+        JOIN auth.users au ON au.id = ur.user_id  -- papel de conta que nao existe mais nao recebe aviso
        WHERE ue.empresa_id = v_aso.empresa_id
          AND ur.role IN ('admin', 'rh')
     LOOP
@@ -164,6 +182,7 @@ BEGIN
       SELECT DISTINCT ur.user_id
         FROM public.user_roles ur
         JOIN public.user_empresas ue ON ue.user_id = ur.user_id
+        JOIN auth.users au ON au.id = ur.user_id  -- papel de conta que nao existe mais nao recebe aviso
        WHERE ue.empresa_id = v_alerta.empresa_id
          AND ur.role IN ('admin', 'rh')
     LOOP
