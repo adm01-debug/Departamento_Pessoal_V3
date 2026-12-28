@@ -104,7 +104,7 @@ describe('despesaService — escritas e storage', () => {
   ])('%s: recusa do banco vira explicação', async (_acao, message, decidir) => {
     from().mockReturnValue(makeChain({ data: { id: 'd1' }, error: null }));
     mockRpc.mockResolvedValue({ data: null, error: { message } });
-    await expect(decidir()).rejects.toThrow('A sua quem decide é o RH');
+    await expect(decidir()).rejects.toThrow('login ainda não está ligado');
   });
 
   it('rejeitar: exige motivo com 3+ caracteres', async () => {

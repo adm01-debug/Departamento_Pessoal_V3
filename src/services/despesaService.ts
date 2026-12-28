@@ -2,6 +2,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { validateUploadFile } from '@/utils/uploadValidation';
 import type { Database, Insertable, Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { QUEM_DECIDE } from '@/utils/quemDecide';
 
 export type DespesaStatus =
   'rascunho' | 'pendente' | 'aprovado' | 'rejeitado' | 'integrado_folha' | 'pago' | 'cancelado';
@@ -19,10 +20,9 @@ type RejeitarDespesaResult = Database['public']['Functions']['rejeitar_despesa']
 export const STATUS_FOLHA_ACEITA_DESPESA = ['aberta', 'calculada'] as const;
 export type StatusFolhaAceita = (typeof STATUS_FOLHA_ACEITA_DESPESA)[number];
 
-// O banco responde igual para despesa já decidida e para a da própria pessoa: a tela diz as duas possibilidades.
 const motivoDaRecusa = (mensagem: string | undefined, padrao: string) =>
   mensagem?.includes('Despesa não encontrada ou não pode ser')
-    ? 'Esta despesa não pode ser decidida por você: já foi decidida ou é a sua. A sua quem decide é o RH.'
+    ? `Você não pode decidir esta despesa: ela já foi decidida, ${QUEM_DECIDE}`
     : mensagem || padrao;
 
 export const despesaService = {

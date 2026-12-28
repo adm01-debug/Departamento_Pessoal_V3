@@ -4,6 +4,7 @@
  */
 import { supabase } from '@/integrations/supabase/client';
 import { validateTablePayload } from '@/schemas/validate';
+import { QUEM_DECIDE } from '@/utils/quemDecide';
 
 /**
  * A solicitação já havia sido decidida quando o UPDATE chegou ao banco (etapa
@@ -12,7 +13,7 @@ import { validateTablePayload } from '@/schemas/validate';
  */
 export class AjusteJaDecididoError extends Error {
   constructor() {
-    super('Esta solicitação já foi decidida por outra pessoa — a lista foi atualizada.');
+    super(`Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`);
     this.name = 'AjusteJaDecididoError';
   }
 }

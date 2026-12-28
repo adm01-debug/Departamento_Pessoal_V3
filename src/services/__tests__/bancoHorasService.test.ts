@@ -283,7 +283,7 @@ describe('bancoHorasService', () => {
       ).rejects.toBeDefined();
     });
 
-    it('quando o banco recusa, explica que no próprio banco de horas quem lança é o RH', async () => {
+    it('quando o banco recusa, explica quem lança', async () => {
       const maybeSingle = vi.fn().mockResolvedValue({ data: null, error: { code: '42501', message: 'x' } });
       const select = vi.fn().mockReturnValue({ maybeSingle });
       mockFrom.mockReturnValue({ insert: vi.fn().mockReturnValue({ select }) });
@@ -293,7 +293,7 @@ describe('bancoHorasService', () => {
       } catch (e) {
         capturado = e as Error;
       }
-      expect(capturado?.message).toContain('quem lança é o RH');
+      expect(capturado?.message).toContain('login ainda não está ligado');
     });
   });
 });
