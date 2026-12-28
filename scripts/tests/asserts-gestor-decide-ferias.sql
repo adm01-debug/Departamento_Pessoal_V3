@@ -26,8 +26,8 @@ SET LOCAL ROLE authenticated;
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
 SELECT 'papel: gestor da pessoa';
-SELECT pg_temp.espera((SELECT array_agg(nome_completo || ' ' || data_inicio || ' ' || dias || ' ' || saldo_depois ORDER BY data_inicio)
-  = ARRAY['Comum Ficticio 2027-03-01 14 10', 'Comum Ficticio 2027-06-01 6 10'] FROM ferias_para_o_gestor_decidir()), 've os pedidos da equipe, com saldo que ja conta os dois');
+SELECT pg_temp.espera((SELECT array_agg(nome_completo || ' ' || data_inicio || ' ' || dias || ' ' || saldo_basta ORDER BY data_inicio)
+  = ARRAY['Comum Ficticio 2027-03-01 14 true', 'Comum Ficticio 2027-06-01 6 true'] FROM ferias_para_o_gestor_decidir()), 've os pedidos da equipe e se o saldo cobre');
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias_para_o_gestor_decidir() x WHERE x::text ~ '98765'), 'nao ve valor');
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias), 'continua sem ler a tabela');
 SELECT pg_temp.recusa($q$SELECT decidir_ferias_da_equipe(pg_temp.u('705'), true)$q$, '42501', 'nao decide por quem nao responde a ele');
@@ -43,11 +43,13 @@ SELECT decidir_ferias_da_equipe(pg_temp.u('702'), false, 'Semana do inventario d
 SELECT pg_temp.recusa($q$SELECT decidir_ferias_da_equipe(pg_temp.u('701'), false, 'mudei de ideia agora')$q$, '22023', 'nao decide duas vezes');
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias_para_o_gestor_decidir()), 'o que foi decidido sai da lista');
 SELECT pg_temp.recusa($q$INSERT INTO ferias_aprovacoes_log(ferias_id, nivel, status) VALUES (pg_temp.u('701'), 'rh', 'aprovado')$q$, '42501', 'nao escreve direto no historico');
+SELECT pg_temp.espera((SELECT count(*) = 2 AND bool_and(aprovador_id = auth.uid()) FROM ferias_aprovacoes_log), 'le no historico so o que ele decidiu');
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000007","role":"authenticated"}';
 SELECT 'papel: gestor de outra equipe';
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias_para_o_gestor_decidir()), 'nao ve pedido da outra equipe');
 SELECT pg_temp.recusa($q$SELECT decidir_ferias_da_equipe(pg_temp.u('705'), true)$q$, '42501', 'nao decide');
+SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias_aprovacoes_log), 'nao le o motivo que o outro gestor escreveu');
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated"}';
 SELECT 'papel: a propria pessoa';
@@ -70,12 +72,24 @@ SELECT pg_temp.espera((SELECT array_agg(nivel || ' ' || status || ' ' || COALESC
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000005","role":"authenticated"}';
 SELECT 'papel: RH de outra empresa';
-SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias_para_o_gestor_decidir()), 'nada desta empresa');
+SELECT pg_temp.espera((SELECT count(*) = 0 FROM ferias_para_o_gestor_decidir()) AND (SELECT count(*) = 0 FROM ferias_aprovacoes_log), 'nada desta empresa, nem o historico');
 SELECT pg_temp.recusa($q$SELECT decidir_ferias_da_equipe(pg_temp.u('705'), true)$q$, '42501', 'nao decide');
 
 RESET ROLE;
 SET LOCAL session_replication_role = replica;
-UPDATE ferias SET aprovado_gestor = false WHERE id = pg_temp.u('701');
+UPDATE ferias SET cancelado = true WHERE id IN (pg_temp.u('701'), pg_temp.u('702'));
+INSERT INTO ferias(id, empresa_id, colaborador_id, periodo_aquisitivo_id, data_inicio, data_fim, dias_gozo, dias_abono, salario_base, valor_ferias, valor_terco, valor_total, valor_liquido, status)
+VALUES (pg_temp.u('706'), pg_temp.u('a1'), pg_temp.u('c4'), pg_temp.u('ff'), '2027-10-01', '2027-10-20', 20, 10, 1, 1, 1, 1, 1, 'solicitada');
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
+SELECT 'papel: gestor da pessoa, pedido com venda de 10 dias';
+SELECT pg_temp.espera((SELECT count(*) = 1 AND bool_and(saldo_basta AND dias = 20) FROM ferias_para_o_gestor_decidir()), 'saldo cobre, sem numero que denuncie a venda');
+RESET ROLE;
+UPDATE periodos_aquisitivos SET dias_direito = 29 WHERE id = pg_temp.u('ff');
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.espera((SELECT NOT saldo_basta FROM ferias_para_o_gestor_decidir()), 'saldo nao cobre');
+RESET ROLE;
+UPDATE ferias SET cancelado = false, aprovado_gestor = false WHERE id = pg_temp.u('701');
 UPDATE colaboradores SET status = 'desligado' WHERE id = pg_temp.u('c3');
 SET LOCAL session_replication_role = origin;
 SET LOCAL ROLE authenticated;
