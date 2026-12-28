@@ -13,6 +13,8 @@ CREATE FUNCTION pg_temp.confere(titulo text, ok boolean, obtido text) RETURNS te
 CREATE FUNCTION pg_temp.trilha(acao text, quem text) RETURNS integer LANGUAGE sql AS
   $$ SELECT count(*)::int FROM public.audit_log_unified WHERE action=acao AND user_id=('00000000-0000-4000-8000-00000000000'||quem)::uuid AND empresa_id='00000000-0000-4000-8000-0000000000a1' $$;
 
+-- decidir ponto pede o login ligado a um cadastro
+INSERT INTO public.colaboradores(id,empresa_id,user_id,nome_completo,cpf,nome_mae,data_admissao,cargo,departamento,salario_base,status) VALUES ('00000000-0000-4000-8000-0000000000c2','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000002','RH Ficticio','77777777777','Mae','2020-01-01','Analista','RH',4000,'ativo');
 INSERT INTO public.periodos_aquisitivos(id,colaborador_id,data_inicio,data_fim,data_limite_concessao,empresa_id)
 VALUES ('00000000-0000-4000-8000-0000000000f0','00000000-0000-4000-8000-0000000000c9','2025-01-01','2025-12-31','2026-12-31','00000000-0000-4000-8000-0000000000a1');
 INSERT INTO public.ferias_programacao(id,empresa_id,colaborador_id,periodo_aquisitivo_id,ano,mes_previsto,dias_previstos) VALUES
@@ -282,5 +284,5 @@ UPDATE public.colaboradores SET nome_social='Nome Social', supervisor_id='000000
 UPDATE public.colaboradores SET status='desligado', data_desligamento=current_date WHERE id='00000000-0000-4000-8000-0000000000c9';
 SELECT pg_temp.confere('diretorio: '||n||' nao le', r LIKE 'permission denied%', r) FROM (SELECT n, pg_temp.tenta(n,'SELECT * FROM public.promo_colaboradores_publicos()') r FROM unnest(ARRAY['4','3','2','1']) n) t;
 SET LOCAL ROLE service_role;
-SELECT CASE WHEN count(*)=2 AND bool_or(nome='Nome Social' AND gestor_nome='Gestor Ficticio' AND email='comum@promobrindes.com.br' AND status='ativo') AND bool_and(email IS NULL OR email LIKE '%@promobrindes.com.br') THEN 'ok: diretorio: servico le quem trabalha, com nome social, gestor e so e-mail da empresa' ELSE 'FALHOU: diretorio' END FROM public.promo_colaboradores_publicos();
+SELECT CASE WHEN count(*)=2 AND bool_or(nome='Nome Social' AND gestor_nome='Gestor Ficticio' AND email='comum@promobrindes.com.br' AND status='ativo') AND bool_and(email IS NULL OR email LIKE '%@promobrindes.com.br') THEN 'ok: diretorio: servico le quem trabalha, com nome social, gestor e so e-mail da empresa' ELSE 'FALHOU: diretorio' END FROM public.promo_colaboradores_publicos() WHERE nome<>'RH Ficticio';
 RESET ROLE;

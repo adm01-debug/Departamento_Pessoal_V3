@@ -156,9 +156,9 @@ describe('horaExtraService.aprovar', () => {
     expect(updateArgs.observacoes_aprovador).toBe('Autorizado pelo gestor');
   });
 
-  it('quando o banco não muda a linha, explica que a própria quem decide é o RH', async () => {
+  it('quando o banco não muda a linha, explica quem decide', async () => {
     setupUpdateChain(null);
-    await expect(horaExtraService.aprovar('he-1', 'user-1', EMPRESA_ID)).rejects.toThrow('quem decide é o RH');
+    await expect(horaExtraService.aprovar('he-1', 'user-1', EMPRESA_ID)).rejects.toThrow('login ainda não está ligado');
   });
 
   it('throws on DB error', async () => {

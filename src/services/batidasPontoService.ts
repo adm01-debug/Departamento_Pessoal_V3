@@ -2,6 +2,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Tables, TablesInsert } from '@/integrations/supabase/types';
 import { pontoAuditService } from './pontoAuditService';
 import { validateTablePayload } from '@/schemas/validate';
+import { QUEM_DECIDE } from '@/utils/quemDecide';
 
 type BatidaPonto = Tables<'batidas_ponto'>;
 type PeriodoPonto = Tables<'periodos_ponto'>;
@@ -14,6 +15,11 @@ export type LancamentoDeBatida = Pick<BatidaPonto, 'colaborador_id' | 'empresa_i
 };
 /** A batida corrigida continua guardada e não conta no dia. */
 const queContam = <T extends BatidaPonto>(batidas: T[]) => batidas.filter((b) => !b.desconsiderada_em);
+
+const recusaDeCorrecao = <E extends { message: string }>(error: E) =>
+  error.message.startsWith('Sem permissão para corrigir')
+    ? new Error(`Você não pode corrigir esta batida: ${QUEM_DECIDE}`)
+    : error;
 
 export const batidasPontoService = {
   async listar(
@@ -86,14 +92,14 @@ export const batidasPontoService = {
       p_hora: d.hora,
       p_tipo: d.tipo,
     });
-    if (error) throw error;
+    if (error) throw recusaDeCorrecao(error);
     if (!data) throw new Error('Nenhum registro de batida de ponto foi retornado.');
     return data as unknown as BatidaPonto;
   },
   /** Batida não se apaga: ela deixa de contar no dia e continua guardada. */
   async excluir(id: string, motivo: string): Promise<void> {
     const { error } = await supabase.rpc('corrigir_batida_ponto', { p_batida_id: id, p_motivo: motivo });
-    if (error) throw error;
+    if (error) throw recusaDeCorrecao(error);
   },
   async fecharPeriodo(empresaId: string, dataInicio: string, dataFim: string): Promise<PeriodoPonto> {
     // periodos_ponto é um calendário GLOBAL de competências (sem empresa_id):
