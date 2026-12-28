@@ -60,10 +60,11 @@ export function FeriasActions(props: FeriasActionsProps) {
     if (error) toast.error(safeErrorMessage(error, 'Recibo baixado, mas não foi gravado no servidor.'));
   };
 
-  const podeAprovarGestor = !solicitacao.aprovado_gestor;
+  // Pela tabela, só o RH grava. O gestor decide em FeriasParaDecidir.
+  const podeAprovarGestor = podeGerirRH && !solicitacao.aprovado_gestor;
   const podeAssinarRH = solicitacao.aprovado_gestor && !solicitacao.aprovado_rh;
   const podeEnviarContab = solicitacao.aprovado_rh && !solicitacao.enviado_contabilidade;
-  const podeRejeitar = !solicitacao.aprovado_gestor;
+  const podeRejeitar = podeGerirRH && !solicitacao.aprovado_gestor;
   const temAvisoAssinado = !!solicitacao.aviso_pdf_url;
   // Elegibilidade vem da view `v_ferias_adiant13_elegibilidade` (prazo legal e
   // duplicidade no ano), não só das flags da própria férias.
