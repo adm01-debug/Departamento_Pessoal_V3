@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { Shield } from 'lucide-react';
+import { Shield, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 

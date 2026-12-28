@@ -8,7 +8,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
-import { Activity, Database, CheckCircle, XCircle, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
+import { Activity, Database, CheckCircle, XCircle, Trash2, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
 
 // P2-051 (batch 2026-07-26): tipos explícitos substituem useState untyped em todos
 // os estados do SystemHealthTab. Antes, qualquer typo em `result.foo` passava
@@ -29,6 +29,11 @@ export interface HealthcheckResult {
   total_latency_ms: number;
 }
 
+export interface CleanupResult {
+  total_cleaned: number;
+  results: Record<string, number>;
+}
+
 export interface BackupResult {
   counts: Record<string, number>;
   path: string | null;
@@ -41,6 +46,7 @@ export function SystemHealthTab() {
   const empresaAtualId = useEmpresaStore((state) => state.empresaAtualId);
   const [healthData, setHealthData] = useState<HealthcheckResult | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
+  const [cleanupResult, setCleanupResult] = useState<CleanupResult | null>(null);
   const [backupResult, setBackupResult] = useState<BackupResult | null>(null);
   const backupTotal = Object.values(backupResult?.counts ?? {}).reduce((acc, n) => acc + (n || 0), 0);
 
@@ -50,6 +56,20 @@ export function SystemHealthTab() {
       const result = (await edgeFunctionsService.healthcheck()) as HealthcheckResult;
       setHealthData(result);
       toast.success(`Sistema: ${result.status}`);
+    } catch (err: unknown) {
+      const error = err instanceof Error ? err : new Error(String(err));
+      toast.error(safeErrorMessage(error, 'Erro na operação.'));
+    } finally {
+      setLoading(null);
+    }
+  };
+
+  const runCleanup = async () => {
+    setLoading('cleanup');
+    try {
+      const result = (await edgeFunctionsService.limpezaDados()) as CleanupResult;
+      setCleanupResult(result);
+      toast.success(`${result.total_cleaned} registros limpos!`);
     } catch (err: unknown) {
       const error = err instanceof Error ? err : new Error(String(err));
       toast.error(safeErrorMessage(error, 'Erro na operação.'));
@@ -148,6 +168,7 @@ export function SystemHealthTab() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {[
               { id: 'health', label: 'Health Check', icon: Activity, action: runHealthcheck, color: 'text-primary' },
+              { id: 'cleanup', label: 'Limpeza de DB', icon: Trash2, action: runCleanup, color: 'text-orange-500' },
               { id: 'backup', label: 'Gerar Backup', icon: Download, action: runBackup, color: 'text-blue-500' },
               { id: 'alertas', label: 'Disparar Alertas', icon: Bell, action: runAlertasDP, color: 'text-warning' },
               {
@@ -310,7 +331,7 @@ export function SystemHealthTab() {
         )}
       </div>
 
-      {!healthData && !backupResult && (
+      {!healthData && !cleanupResult && !backupResult && (
         <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border">
           <Activity className="h-16 w-16 mb-4" />
           <p className="font-display text-xl font-bold uppercase tracking-widest">Aguardando Execução</p>

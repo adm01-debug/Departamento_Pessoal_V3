@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Spinner } from '@/components/ui/spinner';
+import { Breadcrumbs } from './Breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { motion } from 'framer-motion';
