@@ -26,7 +26,7 @@ describe('férias — front e edge fecham no centavo', () => {
     for (const dias of [30, 20, 15]) {
       for (const abono of [0, 10]) {
         it(`R$ ${salario} · ${dias} dias · abono ${abono}`, () => {
-          const front = calcularFerias(salario, dias, abono);
+          const front = calcularFerias(salario, dias, abono, 0, false, 2026);
           const edge = edgeFerias(salario, dias, abono);
           expect(front.valorFerias).toBe(edge.valorFerias);
           expect(front.tercoConstitucional).toBe(edge.tercoConstitucional);
@@ -39,7 +39,7 @@ describe('férias — front e edge fecham no centavo', () => {
   }
 
   it('sem abono o bruto é a soma exata de férias + 1/3', () => {
-    const r = calcularFerias(3000.01, 30, 0);
+    const r = calcularFerias(3000.01, 30, 0, 0, false, 2026);
     expect(r.bruto).toBe(Math.round((r.valorFerias + r.tercoConstitucional) * 100) / 100);
   });
 });

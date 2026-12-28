@@ -21,16 +21,10 @@ import {
 } from '../manutencaoObservabilidade';
 
 describe('catálogo de rotinas de manutenção', () => {
-  it('cobre exatamente as duas rotinas sem porta de entrada', () => {
-    expect(ROTINAS_MANUTENCAO.map((r) => r.id)).toEqual([
-      'purgar_ferias_reconciliacao_logs_antigos',
-      'cleanup_ciencia_rate_limits',
-    ]);
-  });
-
-  it('marca como expurgo só a rotina que apaga linha', () => {
-    expect(rotinaPorId('purgar_ferias_reconciliacao_logs_antigos')?.expurgo).toBe(true);
-    expect(rotinaPorId('cleanup_ciencia_rate_limits')?.expurgo).toBe(false);
+  it('não oferece rotina que apaga histórico', () => {
+    expect(ROTINAS_MANUTENCAO.map((r) => r.id)).toEqual(['cleanup_ciencia_rate_limits']);
+    expect(ROTINAS_MANUTENCAO.some((r) => r.expurgo)).toBe(false);
+    expect(rotinaPorId('purgar_ferias_reconciliacao_logs_antigos')).toBeUndefined();
   });
 
   it('toda rotina traz o texto de confirmação dizendo o que vai acontecer', () => {
@@ -51,19 +45,19 @@ describe('catálogo de rotinas de manutenção', () => {
 });
 
 describe('descreverResultado — quantas linhas foram afetadas', () => {
-  const purga = rotinaPorId('purgar_ferias_reconciliacao_logs_antigos')!;
   const limpeza = rotinaPorId('cleanup_ciencia_rate_limits')!;
+  const comContagem = { ...limpeza, devolveContagem: true };
 
-  it('informa o número de linhas do expurgo', () => {
-    expect(descreverResultado(purga, 12)).toContain('12 linhas');
+  it('informa o número de linhas quando a rotina conta', () => {
+    expect(descreverResultado(comContagem, 12)).toContain('12 linhas');
   });
 
   it('usa singular com uma linha', () => {
-    expect(descreverResultado(purga, 1)).toContain('1 linha (');
+    expect(descreverResultado(comContagem, 1)).toContain('1 linha (');
   });
 
   it('diz que nada se encaixava em vez de "0 linhas"', () => {
-    expect(descreverResultado(purga, 0)).toMatch(/Nenhuma linha se encaixava/);
+    expect(descreverResultado(comContagem, 0)).toMatch(/Nenhuma linha se encaixava/);
   });
 
   it('rotina void nunca inventa contagem', () => {

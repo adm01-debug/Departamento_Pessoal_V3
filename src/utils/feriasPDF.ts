@@ -3,6 +3,7 @@ import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { Empresa, Ferias } from '@/types/entities';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface JsPdfWithAutoTable extends jsPDF {
   lastAutoTable: { finalY: number };
@@ -48,7 +49,7 @@ export const feriasPDF = {
         ['Departamento', colab?.departamento || '-'],
         [
           'Período de Gozo',
-          `${format(new Date(solicitacao.data_inicio), 'dd/MM/yyyy')} a ${format(new Date(solicitacao.data_fim), 'dd/MM/yyyy')}`,
+          `${format(dataLocal(solicitacao.data_inicio), 'dd/MM/yyyy')} a ${format(dataLocal(solicitacao.data_fim), 'dd/MM/yyyy')}`,
         ],
         ['Dias de Férias', `${solicitacao.dias_ferias} dias`],
         ['Abono Pecuniário', solicitacao.abono_pecuniario ? 'Sim (10 dias)' : 'Não'],
@@ -193,8 +194,8 @@ export const feriasPDF = {
       head: [['COLABORADOR', 'INÍCIO', 'FIM', 'DIAS', 'STATUS']],
       body: data.map((f) => [
         (f.colaborador?.nome_completo || 'N/A').toUpperCase(),
-        format(new Date(f.data_inicio), 'dd/MM/yyyy'),
-        format(new Date(f.data_fim), 'dd/MM/yyyy'),
+        format(dataLocal(f.data_inicio), 'dd/MM/yyyy'),
+        format(dataLocal(f.data_fim), 'dd/MM/yyyy'),
         (f.dias_gozo || f.dias_ferias || '-').toString(),
         f.status.toUpperCase(),
       ]),
