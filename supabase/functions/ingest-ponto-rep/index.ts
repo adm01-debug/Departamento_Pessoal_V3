@@ -165,7 +165,7 @@ serve(async (req: Request): Promise<Response> => {
       if (pendentesVinculo > 0) {
         const colaboradores = await paginar<ColaboradorChave>(
           (inicio, fim) => admin.from('colaboradores')
-            .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId).order('id').range(inicio, fim),
+            .select('id, cpf, pis_pasep, matricula, nome_completo, data_admissao').eq('empresa_id', empresaId).order('id').range(inicio, fim),
           'colaboradores',
         );
         // Etapa 243: um UPDATE por funcionário virava uma viagem de rede por
@@ -211,9 +211,9 @@ serve(async (req: Request): Promise<Response> => {
           const loteLivre = apenasSemVinculo(lote, idsLivres);
           if (loteLivre.length === 0) continue;
           const { error } = await admin.from('ponto_rep_funcionarios').upsert(loteLivre, { onConflict: 'id' });
-          // 23505 = colaborador já vinculado a outro funcionario_codigo
-          // (ux_ponto_rep_funcionarios_colaborador_por_empresa, dentro do
-          // próprio lote ou de um anterior): é ambiguidade real (código
+          // 23505 = colaborador já vinculado a outro funcionario_codigo DESTE
+          // relógio (ux_ponto_rep_funcionarios_colaborador_por_relogio, dentro
+          // do próprio lote ou de um anterior; outra sede não conflita): é ambiguidade real (código
           // reaproveitado), não erro. Em lote o conflito derruba o lote
           // inteiro, então este pedaço volta a ser gravado linha por linha
           // para que só os ambíguos fiquem pendentes.
