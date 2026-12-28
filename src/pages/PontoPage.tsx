@@ -96,6 +96,12 @@ export default function PontoPage() {
   // aba de gestão, onde está a tabela completa.
   const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
   const [abaAtiva, setAbaAtiva] = useState('overview');
+  // O cartao de pendencias leva a lista da pendencia que foi clicada, nao a
+  // Visao Geral. So ele usa este handler; os outros cartoes seguem irParaGestao.
+  const irParaPendencia = useCallback((destino: 'ajustes' | 'registros') => {
+    setAbaAtiva(destino);
+    setAbaPrincipal('gestao');
+  }, []);
 
   const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
@@ -658,7 +664,7 @@ export default function PontoPage() {
                   jornadasAbertas={resumoEquipe.emJornada}
                   ajustesPendentes={ajustesPendentes}
                   colaboradoresSemRegistro={resumoEquipe.semBatida}
-                  onRevisar={irParaGestao}
+                  onRevisar={irParaPendencia}
                 />
                 <PontoFechamentoCard
                   inicio={periodoCompetencia.inicio}
@@ -731,28 +737,28 @@ export default function PontoPage() {
 
               <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
                 <TabsList className="bg-muted/30 p-1 mb-6">
-                  <TabsTrigger value="overview" className="gap-2">
+                  <TabsTrigger value="overview" className="gap-1.5 px-2">
                     <BarChart3 className="h-4 w-4" /> Visão Geral
                   </TabsTrigger>
-                  <TabsTrigger value="geofencing" className="gap-2">
+                  <TabsTrigger value="geofencing" className="gap-1.5 px-2">
                     <MapIcon className="h-4 w-4" /> Geofencing
                   </TabsTrigger>
-                  <TabsTrigger value="registros" className="gap-2">
+                  <TabsTrigger value="registros" className="gap-1.5 px-2">
                     <ClipboardList className="h-4 w-4" /> Registros
                   </TabsTrigger>
-                  <TabsTrigger value="ajustes" className="gap-2">
+                  <TabsTrigger value="ajustes" className="gap-1.5 px-2">
                     <Settings className="h-4 w-4" /> Ajustes
                   </TabsTrigger>
-                  <TabsTrigger value="auditoria" className="gap-2">
+                  <TabsTrigger value="auditoria" className="gap-1.5 px-2">
                     <ShieldCheck className="h-4 w-4" /> Auditoria
                   </TabsTrigger>
-                  <TabsTrigger value="espelhos-papel" className="gap-2">
+                  <TabsTrigger value="espelhos-papel" className="gap-1.5 px-2">
                     <FileSignature className="h-4 w-4" /> Espelhos em papel
                   </TabsTrigger>
-                  <TabsTrigger value="espelhos-assinados" className="gap-2">
+                  <TabsTrigger value="espelhos-assinados" className="gap-1.5 px-2">
                     <ShieldCheck className="h-4 w-4" /> Espelhos assinados
                   </TabsTrigger>
-                  <TabsTrigger value="arquivos-fiscais" className="gap-2">
+                  <TabsTrigger value="arquivos-fiscais" className="gap-1.5 px-2">
                     <FileDigit className="h-4 w-4" /> Arquivos fiscais
                   </TabsTrigger>
                 </TabsList>
@@ -765,12 +771,14 @@ export default function PontoPage() {
                   <PontoGeofencingPainel empresaId={empresaAtual?.id} />
                 </TabsContent>
 
-                <TabsContent value="registros" className="space-y-4">
-                  <PontoAdjustmentRequests />
+                {/* Rotulo, value e ordem das abas nao mudam: so o conteudo
+                    estava trocado (Registros abria os ajustes e vice-versa). */}
+                <TabsContent value="registros" className="space-y-6">
+                  <GestaoRegistrosPonto />
                 </TabsContent>
 
-                <TabsContent value="ajustes" className="space-y-6">
-                  <GestaoRegistrosPonto />
+                <TabsContent value="ajustes" className="space-y-4">
+                  <PontoAdjustmentRequests />
                 </TabsContent>
 
                 <TabsContent value="auditoria">

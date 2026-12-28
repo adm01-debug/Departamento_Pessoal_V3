@@ -23,6 +23,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { dataLocal } from '@/utils/dateLocal';
+import { formatDate } from '@/utils/format';
 
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
@@ -428,10 +429,15 @@ export default function FaltasPage() {
               <TableBody>
                 {filtered.map((f) => (
                   <TableRow key={f.id} className="hover:bg-accent/30 transition-colors">
-                    <TableCell className="font-body font-medium">{f.colaborador?.nome_completo || '—'}</TableCell>
-                    <TableCell className="font-body text-sm">
-                      {f.data}
-                      {f.data_fim ? ` → ${f.data_fim}` : ''}
+                    <TableCell
+                      className="max-w-[160px] truncate font-body font-medium"
+                      title={f.colaborador?.nome_completo ?? undefined}
+                    >
+                      {f.colaborador?.nome_completo || '—'}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap font-body text-sm tabular-nums">
+                      {formatDate(f.data)}
+                      {f.data_fim && f.data_fim !== f.data ? ` a ${formatDate(f.data_fim)}` : ''}
                     </TableCell>
                     <TableCell className="font-body">{f.dias_total || 1}</TableCell>
                     <TableCell>
@@ -444,8 +450,10 @@ export default function FaltasPage() {
                         {(f.status && statusLabels[f.status]) || f.status || 'Registrada'}
                       </Badge>
                     </TableCell>
-                    <TableCell className="font-body text-sm">{f.cid || '—'}</TableCell>
-                    <TableCell className="max-w-[150px] truncate font-body text-sm">{f.motivo || '—'}</TableCell>
+                    <TableCell className="whitespace-nowrap font-body text-sm">{f.cid || '—'}</TableCell>
+                    <TableCell className="max-w-[120px] truncate font-body text-sm" title={f.motivo || undefined}>
+                      {f.motivo || '—'}
+                    </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         {(!f.status || f.status === STATUS_PENDENTE) && (

@@ -30,8 +30,17 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
       color: 'text-destructive',
       bg: 'bg-destructive/10',
       shadow: 'shadow-glow-warning',
+      span: 'lg:col-span-3 xl:col-span-1',
     },
-    { label: 'Pendentes', value: pendentes, icon: Clock, color: 'text-warning', bg: 'bg-warning/10', shadow: '' },
+    {
+      label: 'Pendentes',
+      value: pendentes,
+      icon: Clock,
+      color: 'text-warning',
+      bg: 'bg-warning/10',
+      shadow: '',
+      span: 'lg:col-span-3 xl:col-span-1',
+    },
     {
       label: 'Concluídos',
       value: concluidos,
@@ -39,8 +48,17 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
       color: 'text-success',
       bg: 'bg-success/10',
       shadow: '',
+      span: 'lg:col-span-2 xl:col-span-1',
     },
-    { label: 'Este Mês', value: thisMonth, icon: BarChart3, color: 'text-info', bg: 'bg-info/10', shadow: '' },
+    {
+      label: 'Este Mês',
+      value: thisMonth,
+      icon: BarChart3,
+      color: 'text-info',
+      bg: 'bg-info/10',
+      shadow: '',
+      span: 'lg:col-span-2 xl:col-span-1',
+    },
     {
       label: 'Valor Total Rescisões',
       value: `R$ ${valorTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
@@ -48,14 +66,16 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
       color: 'text-foreground',
       bg: 'bg-primary/10',
       shadow: '',
+      span: 'col-span-2 xl:col-span-1',
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-6 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.4fr)]">
       {kpis.map((kpi, i) => (
         <motion.div
           key={kpi.label}
+          className={kpi.span}
           initial={{ opacity: 0, y: 16, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: i * 0.06, type: 'spring', stiffness: 300, damping: 24 }}
@@ -64,14 +84,16 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
           <Card className="border-border rounded-2xl hover:shadow-elevated transition-all duration-base">
             <CardContent className="p-4 flex items-center gap-3">
               <motion.div
-                className={`rounded-xl p-2.5 ${kpi.bg}`}
+                className={`shrink-0 rounded-xl p-2.5 ${kpi.bg}`}
                 whileHover={{ rotate: [0, -8, 8, 0], transition: { duration: 0.4 } }}
               >
                 <kpi.icon className={`h-5 w-5 ${kpi.color}`} />
               </motion.div>
               <div className="min-w-0">
                 <p className="text-[10px] text-muted-foreground font-body truncate">{kpi.label}</p>
-                <p className="text-lg font-display font-bold truncate">{kpi.value}</p>
+                <p className="whitespace-nowrap text-lg font-display font-bold tabular-nums" title={String(kpi.value)}>
+                  {kpi.value}
+                </p>
               </div>
             </CardContent>
           </Card>
