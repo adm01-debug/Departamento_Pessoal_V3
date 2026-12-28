@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9128fb52092a4e7f50ed971913182b2161904238",
+  "sha": "b00c491c81bd0b6653b0a4c4bbaba4dc935b199a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-28 11:12 UTC",
+  "generated_at": "2026-12-28 22:14 UTC",
   "files_total": 5637,
   "code_files": 4885,
   "code_lines": 722951
@@ -427741,10 +427741,20 @@
   }
  },
  "git": {
-  "sha": "9128fb52092a4e7f50ed971913182b2161904238",
+  "sha": "b00c491c81bd0b6653b0a4c4bbaba4dc935b199a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b00c491",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the radix-ui group with 19 updates (#2131)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "9128fb5",
     "date": "2026-12-28",
@@ -428685,22 +428695,6 @@
      "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "f5fe582",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore: atualiza a auditoria técnica das 20 dimensões (25/12, nota 5,7) (#2021)",
-    "files": [
-     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
-     "docs/auditoria/README.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/A-arquitetura-manutencao-performance-qualidade-tipagem.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/B-autenticacao-autorizacao-seguranca.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/C-integridade-negocio-validacao.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/D-cicd-documentacao-operacao-testes-processos.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/E-banco-infra-logging-observabilidade.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -428769,10 +428763,6 @@
     3
    ],
    [
-    "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
-    3
-   ],
-   [
     "src/components/metabase/MetabaseEmbed.tsx",
     3
    ],
@@ -428782,6 +428772,10 @@
    ],
    [
     "src/components/admissoes/AdmissoesDashboard.tsx",
+    3
+   ],
+   [
+    "src/pages/FaltasPage.tsx",
     3
    ]
   ]

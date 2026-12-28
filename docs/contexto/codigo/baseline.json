@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9128fb52092a4e7f50ed971913182b2161904238",
+  "commit": "b00c491c81bd0b6653b0a4c4bbaba4dc935b199a",
   "branch": "main",
-  "data_commit": "2026-12-28T07:52:46-03:00",
+  "data_commit": "2026-12-28T16:41:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b00c491",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#2131)"
+   },
    {
     "sha": "9128fb5",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "4ef18ef",
     "data": "2026-12-25",
     "assunto": "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)"
-   },
-   {
-    "sha": "8831240",
-    "data": "2026-12-25",
-    "assunto": "fix(banco): cron de ASO e de backup parado volta a rodar (#1892)"
    }
   ],
-  "arquivos_mudados_7d": 1114,
+  "arquivos_mudados_7d": 1094,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -207,7 +207,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 18
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -215,10 +219,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 13
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 10
    },
    {
     "autor": "github-actions[bot]",
