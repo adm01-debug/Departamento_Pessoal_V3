@@ -38,7 +38,11 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
         <div
           className={cn(
             'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
+<<<<<<< HEAD
             isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
+=======
+            isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border/30',
+>>>>>>> d85988b54e (fix(design): empilha as etapas da folha e tira a sobreposicao (E011))
             !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
           )}
         >
