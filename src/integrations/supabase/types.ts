@@ -24816,6 +24816,7 @@ export type Database = {
           cargo_nome: string | null
           cpf: string | null
           data_admissao: string | null
+          data_desligamento: string | null
           departamento_nome: string | null
           email_corporativo: string | null
           empresa_id: string | null
