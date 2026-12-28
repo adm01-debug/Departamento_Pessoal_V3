@@ -19,6 +19,48 @@ COMMENT ON VIEW public.ausencias_da_equipe IS
 REVOKE ALL ON public.ausencias_da_equipe FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.ausencias_da_equipe TO authenticated, service_role;
 
+-- Quem responde a quem: usado nos saldos abaixo e na decisao de ferias (20261229121000).
+CREATE OR REPLACE FUNCTION public.sou_gestor_direto(_colaborador_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+  SELECT auth.uid() IS NOT NULL
+     AND public.has_role(auth.uid(), 'gestor'::public.app_role)
+     AND EXISTS (
+       SELECT 1
+         FROM public.colaboradores p
+         JOIN public.colaboradores g ON g.id = p.supervisor_id AND g.empresa_id = p.empresa_id
+        WHERE p.id = _colaborador_id
+          AND g.user_id = auth.uid()
+          AND g.id <> p.id
+          AND p.user_id IS DISTINCT FROM auth.uid()
+          AND g.status::text <> 'desligado'
+          AND p.empresa_id IN (SELECT public.get_user_empresas(auth.uid())))
+$$;
+COMMENT ON FUNCTION public.sou_gestor_direto(uuid) IS
+  'Quem consulta e o gestor (colaboradores.supervisor_id) desta pessoa, na mesma empresa. RH e administrador nao entram por aqui.';
+REVOKE ALL ON FUNCTION public.sou_gestor_direto(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.sou_gestor_direto(uuid) TO authenticated, service_role;
+
+-- Periodo de ferias: o RH e a propria pessoa leem todos; o gestor, so os de quem responde a ele. Periodo perdido
+-- fica com o RH e a pessoa, porque o motivo (motivo_perda) pode ser afastamento por saude.
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS quem_le_o_periodo ON public.periodos_aquisitivos;
+CREATE POLICY quem_le_o_periodo ON public.periodos_aquisitivos AS RESTRICTIVE FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))
+         OR public.sou_o_colaborador(colaborador_id)
+         OR (motivo_perda IS NULL AND NOT COALESCE(perdeu_direito, false) AND public.sou_gestor_direto(colaborador_id)));
+
+-- Dia do ponto: o gestor le a linha, entao ela so diz "ausente". O motivo mora em faltas, afastamentos, ferias e
+-- ponto_rep_justificativas, que sao do RH. O codigo do dia (hash_digital) tambem nasce de "ausente".
+ALTER TABLE public.registros_ponto DROP CONSTRAINT IF EXISTS registros_ponto_tipo_dia_check;
+ALTER TABLE public.registros_ponto ADD CONSTRAINT registros_ponto_tipo_dia_check
+  CHECK (tipo_dia::text = ANY (ARRAY['normal', 'feriado', 'compensado', 'folga', 'ausente']));
+COMMENT ON COLUMN public.registros_ponto.tipo_dia IS
+  'normal, feriado, compensado, folga ou ausente. Nao gravar o motivo da ausencia aqui: o gestor le esta linha.';
+
 -- A situacao de quem esta fora: ferias e afastado viram "ausente" para quem nao e do RH nem a propria pessoa.
 -- "ausente" e so leitura: o cadastro guarda a situacao real. O lote inteiro roda numa transacao so, e o Postgres
 -- nao deixa usar nela um valor de tipo recem-criado: por isso ele aparece abaixo como texto, convertido na leitura.
@@ -215,7 +257,7 @@ BEGIN
         FROM public.mv_ferias_balance f
        WHERE f.empresa_id = p_empresa_id
     ), '[]'::jsonb)
-    -- Quem não é do RH: a mesma conta de mv_ferias_balance, na hora e só com quem está ativo.
+    -- Quem não é do RH: a mesma conta de mv_ferias_balance, na hora, só com quem está ativo e responde a ele.
     ELSE COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
                'colaborador_id', s.id,
@@ -234,7 +276,7 @@ BEGIN
                     WHERE g.colaborador_id = c.id
                       AND g.status IN ('aprovada', 'agendada', 'programada', 'em_gozo', 'concluida')), 0)) AS saldo_dias
             FROM public.colaboradores c
-           WHERE c.empresa_id = p_empresa_id AND c.status = 'ativo'
+           WHERE c.empresa_id = p_empresa_id AND c.status = 'ativo' AND public.sou_gestor_direto(c.id)
         ) s
     ), '[]'::jsonb) END,
 
@@ -265,7 +307,7 @@ BEGIN
                     WHERE g.colaborador_id = c.id
                       AND g.status IN ('aprovada', 'agendada', 'programada', 'em_gozo', 'concluida')), 0)) AS saldo_dias
             FROM public.colaboradores c
-           WHERE c.empresa_id = p_empresa_id AND c.status = 'ativo'
+           WHERE c.empresa_id = p_empresa_id AND c.status = 'ativo' AND public.sou_gestor_direto(c.id)
         ) s
     ) END
   );

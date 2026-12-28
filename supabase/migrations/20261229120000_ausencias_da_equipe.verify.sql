@@ -20,3 +20,12 @@ SELECT CASE WHEN pg_get_functiondef('public.get_indicadores_pessoal(uuid,integer
              AND NOT has_function_privilege('anon', 'public.get_indicadores_pessoal(uuid,integer,integer)', 'EXECUTE') THEN 'ok' ELSE 'FALHOU: indicadores do gestor' END;
 
 SELECT CASE WHEN EXISTS (SELECT 1 FROM pg_enum WHERE enumtypid = 'public.status_colaborador'::regtype AND enumlabel = 'ausente') THEN 'ok' ELSE 'FALHOU: situacao ausente nao existe' END;
+
+SELECT CASE WHEN count(*) = 1 AND bool_and(permissive = 'RESTRICTIVE' AND cmd = 'SELECT' AND qual LIKE '%motivo_perda IS NULL%' AND qual LIKE '%sou_gestor_direto%') THEN 'ok' ELSE 'FALHOU: leitura do periodo de ferias' END
+  FROM pg_policies WHERE schemaname = 'public' AND tablename = 'periodos_aquisitivos' AND policyname = 'quem_le_o_periodo';
+
+SELECT CASE WHEN count(*) = 1 AND bool_and(convalidated AND pg_get_constraintdef(oid) !~ '(atestado|licenca|ferias|falta)') THEN 'ok' ELSE 'FALHOU: o dia do ponto guarda o motivo' END
+  FROM pg_constraint WHERE conrelid = 'public.registros_ponto'::regclass AND conname = 'registros_ponto_tipo_dia_check';
+
+SELECT CASE WHEN (length(d) - length(replace(d, 'sou_gestor_direto(c.id)', ''))) / length('sou_gestor_direto(c.id)') = 2 THEN 'ok' ELSE 'FALHOU: saldo de ferias de quem nao responde ao gestor' END
+  FROM pg_get_functiondef('public.get_indicadores_pessoal(uuid,integer,integer)'::regprocedure) d;

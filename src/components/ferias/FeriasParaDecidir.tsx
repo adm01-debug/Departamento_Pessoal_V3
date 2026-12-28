@@ -67,7 +67,8 @@ export function FeriasParaDecidir() {
                   <p className="font-display font-bold text-sm">{p.nome_completo}</p>
                   <p className="text-xs font-body text-muted-foreground">
                     {dia(p.data_inicio)} até {dia(p.data_fim)}, {emDias(p.dias)}
-                    {p.saldo_depois != null && `. Depois sobram ${emDias(p.saldo_depois)} de saldo`}
+                    {p.saldo_basta != null &&
+                      (p.saldo_basta ? '. O saldo cobre o pedido' : '. O saldo não cobre o pedido')}
                   </p>
                 </div>
                 <div className="flex gap-2">
