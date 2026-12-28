@@ -3,12 +3,7 @@ import { calculoFerias, toFeriasCalcView } from '../calculoFerias';
 
 describe('calculoFerias', () => {
   it('deve calcular férias simples (30 dias) sem abono', () => {
-    const params = {
-      salarioBase: 3000,
-      diasFerias: 30,
-      diasAbono: 0,
-      dependentesIrrf: 0,
-    };
+    const params = { ano: 2026, salarioBase: 3000, diasFerias: 30, diasAbono: 0, dependentesIrrf: 0 };
 
     const result = calculoFerias.calcular(params);
 
@@ -31,12 +26,7 @@ describe('calculoFerias', () => {
   });
 
   it('deve calcular férias com abono pecuniário (20 dias férias + 10 dias abono)', () => {
-    const params = {
-      salarioBase: 3000,
-      diasFerias: 20,
-      diasAbono: 10,
-      dependentesIrrf: 0,
-    };
+    const params = { ano: 2026, salarioBase: 3000, diasFerias: 20, diasAbono: 10, dependentesIrrf: 0 };
 
     const result = calculoFerias.calcular(params);
 
@@ -55,6 +45,7 @@ describe('calculoFerias', () => {
 
   it('deve limitar o abono pecuniário a no máximo 10 dias', () => {
     const params = {
+      ano: 2026,
       salarioBase: 3000,
       diasFerias: 15,
       diasAbono: 15, // Tentando 15 dias de abono
@@ -69,7 +60,7 @@ describe('calculoFerias', () => {
   });
 
   it('salário mínimo (1518) sem abono — resultado estrutural', () => {
-    const result = calculoFerias.calcular({ salarioBase: 1518, diasFerias: 30, diasAbono: 0 });
+    const result = calculoFerias.calcular({ ano: 2026, salarioBase: 1518, diasFerias: 30, diasAbono: 0 });
     expect(result.valorFerias).toBe(1518);
     expect(result.tercoConstitucional).toBe(506);
     expect(result.bruto).toBe(2024);
@@ -80,13 +71,13 @@ describe('calculoFerias', () => {
   });
 
   it('abono pecuniário zero quando diasAbono omitido', () => {
-    const result = calculoFerias.calcular({ salarioBase: 4000, diasFerias: 30 });
+    const result = calculoFerias.calcular({ ano: 2026, salarioBase: 4000, diasFerias: 30 });
     expect(result.valorAbono).toBe(0);
     expect(result.tercoAbono).toBe(0);
   });
 
   it('retorna estrutura correta com todas as propriedades', () => {
-    const result = calculoFerias.calcular({ salarioBase: 3000, diasFerias: 30 });
+    const result = calculoFerias.calcular({ ano: 2026, salarioBase: 3000, diasFerias: 30 });
     expect(result).toHaveProperty('valorFerias');
     expect(result).toHaveProperty('tercoConstitucional');
     expect(result).toHaveProperty('valorAbono');
@@ -98,12 +89,12 @@ describe('calculoFerias', () => {
   });
 
   it('líquido = bruto - inss - irrf (balanço contábil)', () => {
-    const result = calculoFerias.calcular({ salarioBase: 5000, diasFerias: 30 });
+    const result = calculoFerias.calcular({ ano: 2026, salarioBase: 5000, diasFerias: 30 });
     expect(result.liquido).toBeCloseTo(result.bruto - result.inss - result.irrf, 2);
   });
 
   it('alto salário — incide alíquota máxima de INSS e IRRF', () => {
-    const result = calculoFerias.calcular({ salarioBase: 20000, diasFerias: 30 });
+    const result = calculoFerias.calcular({ ano: 2026, salarioBase: 20000, diasFerias: 30 });
     expect(result.inss).toBeGreaterThan(0);
     expect(result.irrf).toBeGreaterThan(0);
     expect(result.liquido).toBeLessThan(result.bruto);
@@ -111,7 +102,7 @@ describe('calculoFerias', () => {
 
   it('isenção de IRRF para salário muito baixo', () => {
     // Salário abaixo da faixa isenta de IRRF
-    const result = calculoFerias.calcular({ salarioBase: 1320, diasFerias: 30 });
+    const result = calculoFerias.calcular({ ano: 2026, salarioBase: 1320, diasFerias: 30 });
     // Bruto = 1320 + 440 = 1760 — abaixo da faixa tributável
     expect(result.irrf).toBe(0);
   });
@@ -119,7 +110,7 @@ describe('calculoFerias', () => {
 
 describe('toFeriasCalcView', () => {
   it('lê o formato camelCase do cálculo local (calculoFerias.calcular)', () => {
-    const instant = calculoFerias.calcular({ salarioBase: 3000, diasFerias: 30 });
+    const instant = calculoFerias.calcular({ ano: 2026, salarioBase: 3000, diasFerias: 30 });
     const view = toFeriasCalcView(instant as unknown as Record<string, unknown>);
     expect(view.ferias_brutas).toBe(instant.valorFerias);
     expect(view.terco_constitucional).toBe(instant.tercoConstitucional);

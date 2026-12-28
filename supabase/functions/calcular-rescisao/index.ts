@@ -12,7 +12,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
-import { corsHeaders, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, parseJsonBody, enforceOrigin, handlePreflight, createValidationErrorResponse, createFieldErrorResponse } from '../_shared/contract.ts';
 import { calcularRescisaoMotor, calcularAvos, normalizarTipoRescisao } from './motor.ts';
 
 const BodySchema = z.object({
@@ -78,9 +78,7 @@ Deno.serve(async (req) => {
     if (payloadErr) return payloadErr;
     const raw = parsedBody;
     const parsed = BodySchema.safeParse(raw);
-    if (!parsed.success) {
-      return json({ error: 'Payload inválido', code: 'VALIDATION_ERROR', details: parsed.error.flatten() }, 422);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const {
       salario_base, data_admissao, data_desligamento, tipo_rescisao, aviso_previo,
       saldo_fgts, ferias_vencidas, dependentes_irrf, dias_aviso_nao_cumpridos,
@@ -93,10 +91,10 @@ Deno.serve(async (req) => {
     const adm = new Date(data_admissao + 'T00:00:00');
     const desl = new Date(data_desligamento + 'T00:00:00');
     if (isNaN(adm.getTime()) || isNaN(desl.getTime())) {
-      return json({ error: 'Datas inválidas', code: 'VALIDATION_ERROR' }, 422);
+      return createFieldErrorResponse(isNaN(adm.getTime()) ? 'data_admissao' : 'data_desligamento', 'Data inválida', req);
     }
     if (desl <= adm) {
-      return json({ error: 'Desligamento deve ser posterior à admissão', code: 'VALIDATION_ERROR' }, 422);
+      return createFieldErrorResponse('data_desligamento', 'Desligamento deve ser posterior à admissão', req);
     }
 
     const admin = createClient(supabaseUrl, serviceKey, {
