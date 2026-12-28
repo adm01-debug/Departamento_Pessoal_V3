@@ -94,6 +94,19 @@ describe('despesaService — escritas e storage', () => {
     expect(r).toEqual({ ok: true });
   });
 
+  it.each([
+    ['aprovar', 'Despesa não encontrada ou não pode ser aprovada', () => despesaService.aprovar('d1', 'e1')],
+    [
+      'rejeitar',
+      'Despesa não encontrada ou não pode ser rejeitada',
+      () => despesaService.rejeitar('d1', 'e1', 'motivo'),
+    ],
+  ])('%s: recusa do banco vira explicação', async (_acao, message, decidir) => {
+    from().mockReturnValue(makeChain({ data: { id: 'd1' }, error: null }));
+    mockRpc.mockResolvedValue({ data: null, error: { message } });
+    await expect(decidir()).rejects.toThrow('A sua quem decide é o RH');
+  });
+
   it('rejeitar: exige motivo com 3+ caracteres', async () => {
     await expect(despesaService.rejeitar('d1', 'e1', 'x')).rejects.toThrow('mínimo 3');
   });
