@@ -3,6 +3,7 @@
  * normalização de acentos. Módulo próprio para o componente continuar exportando
  * só componentes (react-refresh/only-export-components).
  */
+/** Campos que a busca lê. O palette passa `CommandItem` inteiro e recebe de volta o mesmo tipo. */
 export interface ComandoBuscavel {
   label: string;
   description?: string;
@@ -15,7 +16,7 @@ export interface ComandoBuscavel {
  * palavra do rótulo que começa com o termo, rótulo que contém, palavra-chave ou
  * descrição que contém e, por último, letras em sequência.
  */
-export function filtrarComandos(comandos: ComandoBuscavel[], termo: string): ComandoBuscavel[] {
+export function filtrarComandos<T extends ComandoBuscavel>(comandos: T[], termo: string): T[] {
   const q = normalizar(termo.trim());
   if (!q) return comandos;
   const pontuar = (c: ComandoBuscavel): number => {

@@ -2,7 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { filtrarComandos, normalizar } from '@/components/ui/command-palette.busca';
 import { menuGroups } from '@/components/layout/AppSidebar';
 
-type Comando = Parameters<typeof filtrarComandos>[0][number];
+interface Comando {
+  id: string;
+  label: string;
+  description: string;
+  icon: () => null;
+  category: string;
+  path: string;
+  gradient: string;
+  adminOnly: boolean;
+}
 
 // Mesma regra da paleta: telas do menu (sem repetir caminho) + Portal.
 const destinos = (() => {
