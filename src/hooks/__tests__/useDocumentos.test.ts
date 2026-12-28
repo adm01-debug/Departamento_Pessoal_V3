@@ -37,7 +37,7 @@ function buildListChain(data: unknown, error: { message: string; code?: string }
   const response = { data, error };
   const chain: Record<string, unknown> = {};
   chain.order = vi.fn().mockReturnValue(chain);
-  chain.limit = vi.fn().mockReturnValue(chain);
+  chain.range = vi.fn().mockReturnValue(chain);
   chain.eq = vi.fn().mockReturnValue(chain);
   chain.then = (fn: (v?: unknown) => unknown) => Promise.resolve(response).then(fn);
   chain.catch = (fn: (v?: unknown) => unknown) => Promise.resolve(response).catch(fn);

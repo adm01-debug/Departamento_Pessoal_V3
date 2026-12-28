@@ -143,7 +143,7 @@ export function PontoAdjustmentRequests() {
       if (!empresaId) return [];
       const { data, error } = await supabase
         .from('solicitacoes_ajuste_ponto')
-        .select('*, colaborador:colaboradores(nome_completo)')
+        .select('*, colaborador:colaboradores_publicos(nome_completo)')
         .eq('empresa_id', empresaId)
         .order('created_at', { ascending: false });
       if (error) throw error;

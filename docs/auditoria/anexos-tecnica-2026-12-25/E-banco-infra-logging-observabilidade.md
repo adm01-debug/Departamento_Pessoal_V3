@@ -223,9 +223,8 @@ reprodutibilidade, seeds, restore nem cobertura de `ON DELETE`/`COMMENT`. Por is
 escalonamento, os headers de segurança estão versionados e testados por paridade, e os Dockerfiles
 têm digest fixo, usuário não-root e healthcheck. Mas **não existe ambiente de staging**: E2E e preview
 apontam para o banco de produção por regra escrita no workflow; não há IaC; há 24 arquivos de
-configuração que são apenas esqueleto; não há plano de DR testado nem backup off-site; e um incidente
-de credencial (`service_role` do projeto legado no histórico de um repositório público) estava aberto
-em 21/12 por depender de ação do dono.
+configuração que são apenas esqueleto; não há plano de DR testado nem backup off-site; e há
+uma pendência de credencial que depende de ação do dono.
 
 ### Checklist
 
@@ -233,7 +232,7 @@ em 21/12 por depender de ação do dono.
 | ----------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | IaC                                       | ❌            | Não há Terraform/Pulumi/CloudFormation em uso. O que existe é "config como código" parcial: `vercel.json` (headers, rewrites), `supabase/config.toml` (só `project_id` + `verify_jwt` de 16 funções; sem `[db]`, `[auth]`, `[storage]`), `infra/github/ruleset-main.json` + `ruleset-sync.yml`, `infra/github/action-pins.json`. `infra/` são 4 JSON/MD de GitHub + 14 runbooks. Terraform/K8s/Helm/Ansible estão em `docs/_archive/infra-experimental/` e são esqueletos de 200 bytes. Variáveis da Vercel, secrets do Supabase, buckets, cron e Auth são configurados à mão.                                                                                                                            |
 | Ambientes isolados (dev ≠ staging ≠ prod) | ❌            | `.github/workflows/e2e.yml:70` e `:206` **reprovam o job se o alvo não for o projeto canônico de produção**. `deploy.yml` (preview de PR) compila com `vars.VITE_SUPABASE_URL` (mesmo valor). `infra/runbooks/RECONCILIACAO_DRIFT_MIGRATIONS.md:93`: "O projeto hospedado de staging ainda não foi fornecido". Dev local = mocks de front (20 flags `VITE_*_MOCK`). Um único `project_id` em `supabase/config.toml:3`.                                                                                                                                                                                                                                                                                    |
-| Secrets management                        | ⚠️            | Bom: `.env` fora do Git, `.env.example` documenta 34 variáveis ativas + 80 comentadas com dono e arquivo consumidor; segredos de servidor só via `supabase secrets`/GitHub Secrets; `infra/runbooks/ROTACAO_SEGREDOS.md`; gitleaks em PR e push; coletor de ponto guarda token com DPAPI (`tools/coletor-ponto-atecsoft/coletor.py:35-36`). Ruim: `docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md` registra chave `service_role` **válida** de um projeto Supabase legado no histórico Git de repositório público, sem rotação até a atualização de 21/12 (bloqueio: o projeto está em outra conta). Estado em 25/12: NÃO VERIFICADO. Sem cofre central (Vault/Doppler); rotação é manual. |
+| Secrets management                        | ⚠️            | Bom: `.env` fora do Git, `.env.example` documenta 34 variáveis ativas + 80 comentadas com dono e arquivo consumidor; segredos de servidor só via `supabase secrets`/GitHub Secrets; `infra/runbooks/ROTACAO_SEGREDOS.md`; gitleaks em PR e push; coletor de ponto guarda token com DPAPI (`tools/coletor-ponto-atecsoft/coletor.py:35-36`). Pendência acompanhada em `docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md`. Sem cofre central (Vault/Doppler); rotação é manual. |
 | DNS e SSL auto-renew                      | ✅            | Front na Vercel (`*.vercel.app`, certificado gerenciado); HSTS `max-age=63072000; includeSubDomains; preload` em `vercel.json:15`. Ressalva: `infra/runbooks/VERCEL_CONFIG.md` aponta divergência não resolvida entre `APP_URL` e a homepage do repositório (dois domínios `vercel.app` diferentes) — o healthcheck pode estar olhando o domínio errado. Domínio próprio: não há no repo.                                                                                                                                                                                                                                                                                                                 |
 | CDN para estáticos                        | ✅            | Vercel Edge; `vercel.json:28-30` `Cache-Control: public, max-age=31536000, immutable` em `/assets/*` e `no-store` em `/index.html` (`:32-34`); rewrite exclui `/assets/` (`:36`). No caminho Docker o `nginx.conf` não tem `gzip`, `expires` nem `Cache-Control` (só `try_files`).                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Sizing/auto-scaling                       | ⚠️            | Front e edges escalam pela plataforma. Banco: plano/compute não versionados; `PGBOUNCER_CONFIG.md` e `READ_REPLICA.md` são guias hipotéticos ("100+ tenants", checklist desmarcado). `config/redis.conf` existe sem nenhum serviço Redis no projeto. NÃO VERIFICADO: compute do Supabase.                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -268,7 +267,7 @@ em 21/12 por depender de ação do dono.
 
 - G8.1 Sem staging; testes automatizados e previews usam o banco de produção.
 - G8.2 Sem IaC; configuração de Vercel/Supabase/GitHub feita à mão (exceto ruleset).
-- G8.3 Credencial `service_role` do projeto legado exposta em histórico público, pendente de rotação/pausa.
+- G8.3 Pendência de credencial (registro interno de segurança).
 - G8.4 Sem DR testado, sem backup off-site, documentação de backup fictícia.
 - G8.5 24 arquivos-esqueleto e scripts mortos (`config/redis.conf`, `scripts/backup.sh`, `docker/`).
 - G8.6 Caminho Docker nunca construído nem escaneado no CI; imagem não recebe variáveis de build.
@@ -284,11 +283,9 @@ baseline + migrations, semear com A4.6. Trocar a asserção de `e2e.yml` para ex
 em PR e manter o canônico só no `post-deploy-smoke` (somente leitura). Critério: `rg frjbfeamybqsejlvmqbl .github/workflows/e2e.yml` = 0
 e nenhuma linha de teste aparece em `audit_log_unified` de produção durante um PR.
 
-**A8.2 — Encerrar o incidente da `service_role` legada** · Impacto Alto · Esforço Baixo · Tipo Processo
-No painel do projeto legado: pausar o projeto (reversível) ou rotacionar o JWT secret; registrar data e
-responsável em `docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md`; avaliar comunicação
-LGPD (o documento cita dados de pessoas reais no legado). Critério: requisição com a chave antiga
-devolve 401 e o job Gitleaks de `push:main` volta a verde sem novas exceções.
+**A8.2 — Encerrar a pendência de credencial do registro interno** · Impacto Alto · Esforço Baixo · Tipo Processo
+Passos, responsável e critério de aceite no registro interno de segurança (fora deste repositório); ponteiro em
+`docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md`.
 
 **A8.3 — Backup off-site + ensaio de DR** · Impacto Alto · Esforço Médio · Tipo Config/Processo
 Mesma entrega da A4.5, mais `infra/runbooks/DR.md` com: cenários (projeto apagado, corrupção lógica,
@@ -336,7 +333,7 @@ de backup off-site; esqueletos em `docker/` e `monitoring/`; incidente de creden
 - Proteção de deployment/preview na Vercel, domínio de produção efetivo.
 - Código e autenticação do Cloudflare Worker MCP (fora deste repositório).
 - CVEs das imagens (exigiria baixar/escanear).
-- Se a `service_role` legada já foi rotacionada depois de 21/12.
+- Situação da pendência de credencial do registro interno.
 
 ---
 
@@ -673,10 +670,8 @@ A auditoria anterior não avaliou tracing distribuído, RED/USE, SLO medido nem 
 
 ## Achados transversais
 
-1. **Segurança/segredos (grave)** — `docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md`:
-   chave `service_role` válida de um projeto Supabase legado no histórico Git de repositório público,
-   com dados de pessoas reais segundo o próprio documento; em 21/12 a rotação dependia do dono e o job
-   Gitleaks de `push:main` ficava vermelho por isso. Conferir se foi resolvido.
+1. **Segurança/segredos (grave)** — pendência de credencial acompanhada no
+   registro interno de segurança (fora deste repositório); ponteiro em `docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md`.
 2. **Dado pessoal × CI** — `.github/workflows/canonical-sql-diag.yml:21-28`: com `allow_pii=true` o
    resultado da consulta vira artifact que "qualquer usuário autenticado no GitHub pode baixar"
    durante 1 dia, sob a premissa escrita de que "o banco canônico usa apenas dados sintéticos". Se o

@@ -1,8 +1,7 @@
 /**
  * ROTINAS DE MANUTENÇÃO — estado e execução sob demanda.
  *
- * As duas rotinas (`purgar_ferias_reconciliacao_logs_antigos` e
- * `cleanup_ciencia_rate_limits`) só têm EXECUTE para `service_role`, então a
+ * A rotina `cleanup_ciencia_rate_limits` só tem EXECUTE para `service_role`, então a
  * execução passa pela edge `manutencao-observabilidade`, que confere papel
  * admin no banco antes de rodar. Ver `src/schemas/manutencaoObservabilidade.ts`
  * para a medição da ACL.

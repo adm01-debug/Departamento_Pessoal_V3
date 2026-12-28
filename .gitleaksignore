@@ -34,14 +34,8 @@
 #      "restaura arquivos que apenas faltavam no checkout"): lista de RPCs em
 #      `access.ts` e argumento de `pgp_sym_encrypt` nas duas migrations.
 #
-# FORA DESTA LISTA DE PROPÓSITO (achados reais; exigem rotação pelo dono, não
-# silêncio): 2 JWT com role `service_role` de projeto real em `.env` e
-# `src/integrations/supabase/client.ts`, e 2 chaves de acesso literais em
-# `supabase/functions/migrate-helper/index.ts` (função já removida, A-015).
-# São os 4 únicos achados que restam no histórico alcançável depois desta
-# lista — ver docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md.
-# Só entram aqui DEPOIS que o dono rotacionar o JWT secret do projeto antigo
-# (aí o valor vira histórico revogado, não segredo ativo).
+# Achados que NÃO entram nesta lista têm tratamento no registro interno de
+# segurança — ver docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md.
 
 # .env
 00e1a42a4113695d229a122f8812c0d6fb235c4b:.env:jwt:2
