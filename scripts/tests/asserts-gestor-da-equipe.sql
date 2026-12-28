@@ -17,6 +17,10 @@ DECLARE c text; BEGIN
 END $$;
 SET LOCAL session_replication_role = replica;
 UPDATE colaboradores SET supervisor_id = pg_temp.u('c3') WHERE id = pg_temp.u('c4');
+-- decidir despesa e ponto pede o login ligado a um cadastro
+INSERT INTO colaboradores(id, empresa_id, user_id, nome_completo, cpf, nome_mae, data_admissao, cargo, departamento, salario_base, status)
+VALUES (pg_temp.u('c2'), pg_temp.u('a1'), pg_temp.u('2'), 'RH Ficticio', '77777777777', 'Mae', '2020-01-01', 'Analista', 'RH', 4000, 'ativo');
+UPDATE colaboradores SET status = 'afastado' WHERE id = pg_temp.u('c4');
 SELECT count(pg_temp.semeia(t, jsonb_build_object('id', pg_temp.u(p || i), 'empresa_id', pg_temp.u('a1'), 'colaborador_id', pg_temp.u('c' || p)) || j))
   FROM (VALUES ('4'), ('9')) x(p), (VALUES
   ('despesas', '10', '{"categoria":"x","descricao":"x","valor":10,"data_despesa":"2026-12-01","tipo":"outro","status":"pendente"}'::jsonb),
@@ -35,6 +39,7 @@ SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","r
 SELECT 'papel: gestor';
 SELECT pg_temp.espera((SELECT array_agg(id ORDER BY id) = ARRAY[pg_temp.u('c3'), pg_temp.u('c4')] FROM colaboradores_publicos)
   AND (SELECT array_agg(id ORDER BY id) = ARRAY[pg_temp.u('c3'), pg_temp.u('c4')] FROM v_colaboradores_pii_projetada), 'lista a si mesmo e a quem responde a ele');
+SELECT pg_temp.espera((SELECT status::text = 'ausente' FROM colaboradores_publicos WHERE id = pg_temp.u('c4')), 'de quem esta afastado, so ve ausente');
 SELECT pg_temp.espera((SELECT salario_proj IS NULL AND conta IS NULL FROM v_colaboradores_pii_projetada WHERE id = pg_temp.u('c4')), 'da equipe, sem salario e sem conta');
 SELECT pg_temp.espera((SELECT array_agg(DISTINCT colaborador_id) = ARRAY[pg_temp.u('c4')] FROM (SELECT colaborador_id FROM despesas UNION ALL SELECT colaborador_id FROM registros_ponto UNION ALL
   SELECT colaborador_id FROM batidas_ponto UNION ALL SELECT colaborador_id FROM periodos_aquisitivos UNION ALL SELECT colaborador_id FROM ferias_programacao UNION ALL SELECT colaborador_id FROM epis_fichas) t),
@@ -48,7 +53,7 @@ SELECT pg_temp.espera(pg_temp.responde(format(c, pg_temp.u('c4'))) AND NOT pg_te
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 SELECT 'papel: RH';
-SELECT pg_temp.espera((SELECT count(*) = 3 FROM colaboradores_publicos) AND (SELECT count(*) = 2 FROM despesas) AND (SELECT count(*) = 2 FROM registros_ponto) AND (SELECT count(*) = 2 FROM ferias_programacao)
+SELECT pg_temp.espera((SELECT count(*) = 4 AND count(*) FILTER (WHERE status::text = 'afastado') = 1 FROM colaboradores_publicos) AND (SELECT count(*) = 2 FROM despesas) AND (SELECT count(*) = 2 FROM registros_ponto) AND (SELECT count(*) = 2 FROM ferias_programacao)
   AND (SELECT count(*) = 2 FROM storage.objects WHERE bucket_id = 'comprovantes-despesas') AND pg_temp.responde(format('aprovar_despesa(%L)', pg_temp.u('910'))), 've e decide por todos');
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated"}';
 SELECT 'papel: usuario comum';

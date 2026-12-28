@@ -4,7 +4,8 @@ SELECT CASE WHEN count(*) = 35 AND bool_and(permissive = 'RESTRICTIVE') THEN 'ok
   FROM pg_policies WHERE schemaname = 'public' AND policyname = 'gestor_da_equipe';
 
 SELECT CASE WHEN pg_get_viewdef('public.colaboradores_publicos'::regclass) LIKE '%pode_editar_colaborador(%'
-             AND pg_get_viewdef('public.colaboradores_publicos'::regclass) NOT LIKE '%pode_gerir_pessoas(%' THEN 'ok' ELSE 'FALHOU: diretorio sem a regra da equipe' END;
+             AND pg_get_viewdef('public.colaboradores_publicos'::regclass) NOT LIKE '%pode_gerir_pessoas(%'
+             AND pg_get_viewdef('public.colaboradores_publicos'::regclass) LIKE '%''ausente''::text)::%status_colaborador%' THEN 'ok' ELSE 'FALHOU: diretorio sem a regra da equipe ou da situacao' END;
 
 SELECT CASE WHEN count(*) = 14 AND bool_and(prosrc LIKE '%pode_editar_colaborador(%') AND bool_and(prosrc NOT LIKE '%pode_gerir_pessoas(%') THEN 'ok' ELSE 'FALHOU: funcao sem a regra da equipe' END
   FROM pg_proc WHERE pronamespace = 'public'::regnamespace AND proname IN (

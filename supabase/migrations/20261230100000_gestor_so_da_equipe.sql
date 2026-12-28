@@ -10,6 +10,9 @@ BEGIN
                       JOIN public.user_roles r ON r.user_id = g.user_id AND r.role = 'gestor') THEN
     RAISE EXCEPTION 'cadastro sem gestor: preencha quem responde a quem, e o login dos gestores, antes desta migration';
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_enum WHERE enumtypid = 'public.status_colaborador'::regtype AND enumlabel = 'ausente') THEN
+    RAISE EXCEPTION 'aplique antes a 20261229120000, que cria a situacao ausente';
+  END IF;
 END
 $cadastro$;
 
@@ -55,13 +58,17 @@ CREATE POLICY gestor_da_equipe ON public.workflows_execucoes AS RESTRICTIVE FOR 
 -- 3. DIRETORIO: as regras que listam a equipe por ele acompanham --------------------------
 CREATE OR REPLACE VIEW public.colaboradores_publicos
 WITH (security_invoker = false, security_barrier = true) AS
-SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, c.status, c.foto_url, c.matricula
+SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento,
+       CASE WHEN c.status::text IN ('ferias', 'afastado') AND current_user = 'authenticated'
+                 AND c.user_id IS DISTINCT FROM auth.uid() AND NOT COALESCE(public.pode_gerir_rh(c.empresa_id), false)
+            THEN ('ausente'::text)::public.status_colaborador ELSE c.status END AS status,
+       c.foto_url, c.matricula
   FROM public.colaboradores c
  WHERE current_user IN ('postgres', 'service_role', 'supabase_admin')
     OR (current_user = 'authenticated'
         AND (c.user_id = auth.uid() OR public.pode_gerir_rh(c.empresa_id) OR public.pode_editar_colaborador(c.id)));
 COMMENT ON VIEW public.colaboradores_publicos IS
-  'Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH ve a empresa; gestor, quem responde a ele; os demais, a si mesmos. Nao acrescentar dado pessoal.';
+  'Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH ve a empresa; gestor, quem responde a ele; os demais, a si mesmos. Para quem nao e do RH, ferias e afastado aparecem como ausente. Nao acrescentar dado pessoal.';
 
 -- 4. FUNCOES: troca so a condicao de acesso; o resto do corpo fica igual ao que esta no banco.
 -- registrar_batida_ponto nao muda: a batida do totem vale o relogio do servidor, e corrigir ja passa por pode_decidir_ajuste_ponto.
