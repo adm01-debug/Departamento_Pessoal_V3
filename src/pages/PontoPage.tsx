@@ -95,7 +95,7 @@ export default function PontoPage() {
   // Mesmo handler nos tr?s atalhos de card ("Ver detalhes", "Ver relatório",
   // "Ver todas"): os ids vêm de `ACOES_CARDS_PONTO` e as três ações levam à
   // aba de gestão, onde está a tabela completa.
-  const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
+  const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), [setAbaPrincipal]);
   const [abaAtiva, setAbaAtiva] = useState('overview');
   // E092: cada pendencia leva a aba que de fato a trata.
   const irParaPendencia = useCallback(

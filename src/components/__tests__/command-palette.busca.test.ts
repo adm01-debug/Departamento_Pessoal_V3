@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filtrarComandos, normalizar } from '@/components/ui/command-palette';
+import { filtrarComandos, normalizar } from '@/components/ui/command-palette.busca';
 import { menuGroups } from '@/components/layout/AppSidebar';
 
 type Comando = Parameters<typeof filtrarComandos>[0][number];

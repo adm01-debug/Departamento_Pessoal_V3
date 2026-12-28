@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresa, useAuth } from '@/contexts';
 import { menuGroups } from '@/components/layout/AppSidebar';
+import { filtrarComandos } from './command-palette.busca';
 import { useDebounce } from '@/hooks/useDebounce';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { secureJsonParse } from '@/utils/secureJson';
@@ -353,55 +354,6 @@ const comandosDoMenu: CommandItem[] = (() => {
   acrescentar(PATH_PORTAL, 'Meu Portal', 'Portal', Home, false);
   return gerados;
 })();
-
-/* ─── Busca ─── */
-/**
- * E129: ordena por qualidade da correspondência — rótulo que começa com o termo,
- * palavra do rótulo que começa com o termo, rótulo que contém, palavra-chave ou
- * descrição que contém e, por último, letras em sequência.
- */
-export function filtrarComandos(comandos: CommandItem[], termo: string): CommandItem[] {
-  const q = normalizar(termo.trim());
-  if (!q) return comandos;
-  const pontuar = (c: CommandItem): number => {
-    const rotulo = normalizar(c.label);
-    if (rotulo.startsWith(q)) return 0;
-    if (rotulo.split(/\s+/).some((palavra) => palavra.startsWith(q))) return 1;
-    if (rotulo.includes(q)) return 2;
-    const extras = [c.description ?? '', ...(c.keywords ?? [])];
-    if (extras.some((extra) => normalizar(extra).includes(q))) return 3;
-    return fuzzyMatch(c.label, q) || extras.some((extra) => fuzzyMatch(extra, q)) ? 4 : 5;
-  };
-  return comandos
-    .map((c, indice) => ({ c, indice, nota: pontuar(c) }))
-    .filter((item) => item.nota < 5)
-    .sort((a, b) => a.nota - b.nota || a.indice - b.indice)
-    .map((item) => item.c);
-}
-
-/* ─── Fuzzy match ─── */
-/** E129: "ferias" e "férias" são a mesma busca. */
-export function normalizar(t: string): string {
-  return t
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-}
-
-function fuzzyMatch(text: string, query: string): boolean {
-  const t = normalizar(text);
-  const q = normalizar(query);
-  // Direct includes
-  if (t.includes(q)) return true;
-  // Fuzzy: all chars in order
-  let ti = 0;
-  for (let qi = 0; qi < q.length; qi++) {
-    const found = t.indexOf(q[qi], ti);
-    if (found === -1) return false;
-    ti = found + 1;
-  }
-  return true;
-}
 
 /* ─── Recent searches ─── */
 function getRecentSearches(): string[] {
