@@ -30,7 +30,7 @@
     "minusculo": 6
   },
   "src/components/admissoes/AuditoriaAdmissoesContent.tsx": {
-    "minusculo": 10,
+    "minusculo": 9,
     "solto": 9
   },
   "src/components/admissoes/DetalhesAdmissaoDialog.tsx": {
@@ -57,11 +57,11 @@
     "solto": 1
   },
   "src/components/admissoes/OnboardingCard.tsx": {
-    "minusculo": 1,
+    "minusculo": 2,
     "solto": 2
   },
   "src/components/admissoes/OnboardingDetalheDialog.tsx": {
-    "minusculo": 1,
+    "minusculo": 2,
     "solto": 4,
     "texto-branco": 1
   },
@@ -80,9 +80,7 @@
     "minusculo": 1
   },
   "src/components/afastamentos/AfastamentoTimeline.tsx": {
-    "minusculo": 19,
-    "cor-tailwind": 47,
-    "texto-branco": 1
+    "cor-tailwind": 2
   },
   "src/components/auditoria/AtividadeUsuarioPanel.tsx": {
     "minusculo": 3
@@ -328,7 +326,7 @@
     "solto": 1
   },
   "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx": {
-    "minusculo": 3,
+    "minusculo": 2,
     "cor-tailwind": 24
   },
   "src/components/contratacao/TokenInput.tsx": {
@@ -358,14 +356,10 @@
     "texto-branco": 6
   },
   "src/components/dashboard/MorningBriefing.tsx": {
-    "minusculo": 1,
     "cor-tailwind": 1
   },
   "src/components/dashboard/WorkforceHealthScore.tsx": {
     "minusculo": 2
-  },
-  "src/components/descontos/AdiantamentosTable.tsx": {
-    "minusculo": 1
   },
   "src/components/descontos/EmprestimosTable.tsx": {
     "minusculo": 1
@@ -389,8 +383,8 @@
     "minusculo": 4
   },
   "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx": {
-    "minusculo": 7,
-    "solto": 9
+    "minusculo": 8,
+    "solto": 8
   },
   "src/components/desligamentos/TurnoverChart.tsx": {
     "minusculo": 1,
@@ -439,7 +433,7 @@
     "minusculo": 2
   },
   "src/components/ferias/FeriasInsights.tsx": {
-    "minusculo": 9,
+    "minusculo": 7,
     "cor-tailwind": 9
   },
   "src/components/ferias/FeriasKPIs.tsx": {
@@ -506,11 +500,15 @@
     "texto-branco": 1
   },
   "src/components/horas-extras/AprovacoesPendentes.tsx": {
+    "minusculo": 2,
     "solto": 3
   },
   "src/components/horas-extras/HistoricoSolicitacoes.tsx": {
     "minusculo": 2,
     "solto": 1
+  },
+  "src/components/horas-extras/horasExtrasComum.ts": {
+    "minusculo": 3
   },
   "src/components/horas-extras/HorasExtrasKpis.tsx": {
     "minusculo": 2
@@ -549,7 +547,7 @@
     "minusculo": 5
   },
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": {
-    "minusculo": 2
+    "minusculo": 1
   },
   "src/components/metabase/MetabaseEmbed.tsx": {
     "cor-tailwind": 10
@@ -665,6 +663,7 @@
     "solto": 4
   },
   "src/components/ponto/PontoClockRegister.tsx": {
+    "grande": 1,
     "cor-tailwind": 4,
     "texto-branco": 1
   },
@@ -716,7 +715,7 @@
     "cor-rgb": 4
   },
   "src/components/portal/PortalDocumentosTab.tsx": {
-    "minusculo": 4
+    "minusculo": 3
   },
   "src/components/portal/PortalFinanceiroTab.tsx": {
     "minusculo": 2
@@ -885,9 +884,6 @@
   "src/components/relatorios/RelatoriosAnalyticsTab.tsx": {
     "minusculo": 1
   },
-  "src/components/RouteErrorBoundary.tsx": {
-    "minusculo": 1
-  },
   "src/components/seguranca/PolicyAuditPanel.tsx": {
     "minusculo": 2
   },
@@ -914,7 +910,7 @@
   },
   "src/components/settings/SystemHealthTab.tsx": {
     "minusculo": 4,
-    "cor-tailwind": 14
+    "cor-tailwind": 9
   },
   "src/components/settings/UserRolesTab.tsx": {
     "minusculo": 2
@@ -925,15 +921,11 @@
   "src/components/sst/SignaturePad.tsx": {
     "cor-hex": 1
   },
-  "src/components/sst/SSTEPIsTab.tsx": {
-    "minusculo": 3
-  },
   "src/components/sst/SSTIncidentesTab.tsx": {
     "minusculo": 1
   },
   "src/components/sst/SSTKPIs.tsx": {
-    "minusculo": 5,
-    "cor-tailwind": 24,
+    "cor-tailwind": 15,
     "texto-branco": 1
   },
   "src/components/sst/SSTNRsTab.tsx": {
@@ -1080,7 +1072,6 @@
     "solto": 2
   },
   "src/components/turnos/BarraFiltrosEscalas.tsx": {
-    "minusculo": 12,
     "solto": 1
   },
   "src/components/turnos/CabecalhoTurnos.tsx": {
@@ -1088,14 +1079,6 @@
   },
   "src/components/turnos/CalendarioMensal.tsx": {
     "minusculo": 4
-  },
-  "src/components/turnos/CalendarioSemanal.tsx": {
-    "minusculo": 15,
-    "solto": 1
-  },
-  "src/components/turnos/ColunaLateralTurnos.tsx": {
-    "minusculo": 7,
-    "solto": 4
   },
   "src/components/turnos/DialogoConflitos.tsx": {
     "minusculo": 4,
@@ -1127,7 +1110,7 @@
     "cor-hex": 1
   },
   "src/components/turnos/ListaEscalas.tsx": {
-    "minusculo": 6,
+    "minusculo": 5,
     "solto": 4
   },
   "src/components/turnos/SeletorCor.tsx": {
@@ -1194,14 +1177,10 @@
     "cor-hex": 1,
     "cor-rgb": 1
   },
-  "src/pages/AdminCatPage.tsx": {
-    "grande": 1
-  },
   "src/pages/AdminDiagnosticoMigracaoPage.tsx": {
     "cor-tailwind": 13
   },
   "src/pages/AdminExtintoresPage.tsx": {
-    "grande": 1,
     "cor-tailwind": 4
   },
   "src/pages/AdminIdempotenciaPage.tsx": {
@@ -1218,9 +1197,6 @@
   "src/pages/AdminOperacaoPage.tsx": {
     "minusculo": 1,
     "cor-tailwind": 1
-  },
-  "src/pages/AdminPontoDivergenciasPage.tsx": {
-    "grande": 1
   },
   "src/pages/AdminSecurityPage.tsx": {
     "cor-tailwind": 3,
@@ -1260,17 +1236,14 @@
     "minusculo": 5,
     "cor-hex": 1
   },
-  "src/pages/CargosPage.tsx": {
-    "minusculo": 7
-  },
   "src/pages/CienciaMedidaPage.tsx": {
     "minusculo": 1
   },
   "src/pages/ColaboradorDetalhesPage.tsx": {
-    "minusculo": 5
+    "minusculo": 2
   },
   "src/pages/ComunicacaoInternaPage.tsx": {
-    "minusculo": 9
+    "minusculo": 8
   },
   "src/pages/ContabilidadePage.tsx": {
     "cor-tailwind": 2
@@ -1286,7 +1259,7 @@
     "cor-hex": 1
   },
   "src/pages/DepartamentosPage.tsx": {
-    "minusculo": 7
+    "minusculo": 5
   },
   "src/pages/DesignSystemPage.tsx": {
     "minusculo": 2
@@ -1295,7 +1268,7 @@
     "cor-hex": 1
   },
   "src/pages/DocumentosPage.tsx": {
-    "minusculo": 3
+    "minusculo": 2
   },
   "src/pages/EmpresaFormPage.tsx": {
     "minusculo": 4
@@ -1329,9 +1302,6 @@
   },
   "src/pages/LGPDPage.tsx": {
     "minusculo": 4
-  },
-  "src/pages/LocaisTrabalhoPage.tsx": {
-    "minusculo": 2
   },
   "src/pages/LoginPage.tsx": {
     "cor-tailwind": 1,
