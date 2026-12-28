@@ -1,13 +1,14 @@
 // Gera AEJ (Arquivo Eletrônico de Jornada) conforme Portaria MTP 671/2021 - Anexo I.
 // Layout MVP: Registro 1 (cabeçalho), 5 (colaboradores/vínculos), 3 (marcações), 9 (trailer).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { ArquivoBody, DIAS_MAXIMOS_ARQUIVO, diasDoPeriodo } from '../_shared/arquivoPeriodo.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
+import { contamNoDia } from '../_shared/batidaQueConta.ts';
 
 const TZ = "America/Sao_Paulo";
 const CRLF = "\r\n";
@@ -98,15 +99,7 @@ Deno.serve(async (req) => {
     // (`2026/01/01`) gerava arquivo com campo deslocado; data inválida derrubava
     // a consulta e devolvia 500. Validar na borda evita os dois.
     const _parsed = ArquivoBody.safeParse(_pb ?? {});
-    if (!_parsed.success) {
-      const errosCampos = _parsed.error.issues.filter((i: { code: string; received?: unknown }) => i.code === 'invalid_type' && i.received === 'undefined');
-      if (errosCampos.length) {
-        return new Response(JSON.stringify({ error: "empresa_id, periodo_inicio, periodo_fim são obrigatórios" }), {
-          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      return createValidationErrorResponse(_parsed.error, req);
-    }
+    if (!_parsed.success) return createValidationErrorResponse(_parsed.error, req);
     const { empresa_id, periodo_inicio, periodo_fim } = _parsed.data;
 
     // Teto de janela: um pedido de anos montava o arquivo inteiro em memória
@@ -114,11 +107,9 @@ Deno.serve(async (req) => {
     // (ano civil); períodos maiores precisam ser pedidos em partes.
     const _dias = diasDoPeriodo(periodo_inicio, periodo_fim);
     if (_dias > DIAS_MAXIMOS_ARQUIVO) {
-      return createErrorResponse(
+      return createFieldErrorResponse(
+        'periodo_fim',
         `Período muito longo: ${_dias} dias (máximo ${DIAS_MAXIMOS_ARQUIVO}). Gere em partes.`,
-        400,
-        'PERIODO_MUITO_LONGO',
-        undefined,
         req,
       );
     }
@@ -213,7 +204,7 @@ Deno.serve(async (req) => {
       while (true) {
         const { data: batch, error } = await admin
           .from("batidas_ponto")
-          .select("colaborador_id,data,hora")
+          .select("*")
           .eq("empresa_id", empresa_id)
           .in("colaborador_id", colabIds)
           .gte("data", periodo_inicio)
@@ -228,7 +219,7 @@ Deno.serve(async (req) => {
         if (error) throw error;
         if (!batch || batch.length === 0) break;
 
-        for (const b of batch) {
+        for (const b of contamNoDia(batch)) {
           const c = colabById.get((b as any).colaborador_id);
           if (!c) continue;
           diasComBatida.add(`${(b as any).colaborador_id}|${(b as any).data}`);

@@ -19,12 +19,8 @@ Consultas de leitura em `frjbfeamybqsejlvmqbl`, em 25/12/2026.
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
 | RLS em todas as tabelas                                      | Sim, 418 de 418; 719 policies                                                                       |
 | Tabelas com RLS e sem policy                                 | 26, todas internas ou de homologação (acesso negado a todos)                                        |
-| Escrita só por empresa, sem papel nem titular (AZ-5)         | 126 tabelas (a leitura estática estimava 138 a 140)                                                 |
-| Hora extra, eventos variáveis e ajustes de ponto (AZ-2, N12) | Confirmado: policy `ALL` só por empresa                                                             |
-| Pensões legíveis por qualquer vinculado (AZ-7)               | Confirmado; a tabela tem 0 linhas                                                                   |
-| Colunas secretas legíveis por `authenticated` (AZ-6)         | Confirmado; `certificados_digitais`, `webhooks_config` e `user_mfa` com 0 linhas, `webhooks` com 1  |
+| Itens de autorização (AZ)                                    | Em correção; detalhe no registro interno                                                            |
 | Privilégios de `anon` em tabelas                             | Nenhum: 0 de 418 com SELECT, INSERT, UPDATE ou DELETE                                               |
-| Usuários sem papel de gestão vinculados a empresa (AZ-1)     | 3. A exposição de `relatorio` e `cache` vale hoje                                                   |
 | Administradores com MFA                                      | 1 de 8                                                                                              |
 | RPCs `qa198_*` (N1)                                          | Migration aplicada; EXECUTE só para `service_role`                                                  |
 | Colunas `categoria` e `metadata` em `logs_sistema` (A4.1)    | Não existem; os dois jobs falharam 7 de 7 vezes                                                     |
