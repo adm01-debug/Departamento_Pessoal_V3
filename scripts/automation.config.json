@@ -1995,6 +1995,22 @@
       "reason": "Roda scripts/healthcheck.sh contra um backend local de mentira e trava a conferência do usuário comum; executado pelo CI ao lado do teste de CORS."
     },
     {
+      "id": "legacy-banco-pendente",
+      "kind": "legacy",
+      "files": ["scripts/ci/banco-pendente.mjs"],
+      "manual": ["node", "scripts/ci/banco-pendente.mjs"],
+      "triggers": ["manual"],
+      "reason": "Leitura agendada por .github/workflows/banco-pendente.yml: reprova migration na main e fora do banco além do prazo. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-banco-pendente-test",
+      "kind": "legacy",
+      "files": ["scripts/tests/banco-pendente.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/banco-pendente.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Regras e saída do banco-pendente com psql e gh de mentira; executado pelo CI ao lado dos outros testes de verificação."
+    },
+    {
       "id": "legacy-healthcheck-bridge-cors",
       "kind": "legacy",
       "files": ["scripts/tests/healthcheck-bridge-cors.test.mjs"],
