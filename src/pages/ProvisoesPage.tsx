@@ -53,7 +53,11 @@ export default function ProvisoesPage() {
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
 
-  const { data: provisoes, isLoading, isError } = useQuery({
+  const {
+    data: provisoes,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ['provisoes', empresaAtual?.id, competencia],
     queryFn: () => provisaoService.list(empresaAtual!.id, `${competencia}-01`),
     enabled: !!empresaAtual?.id,

@@ -161,9 +161,7 @@ export default function PassivoTrabalhistaPage() {
         if (!sal) continue;
         const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
         const ultFim = ferC.length
-          ? new Date(
-              ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0)
-            ).toISOString()
+          ? new Date(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0)).toISOString()
           : null;
         const { dias, vf, tc, vencimento } = calcFerias(sal, c.data_admissao, ultFim, hoje);
         const v13 = calc13(sal, c.data_admissao, hoje);

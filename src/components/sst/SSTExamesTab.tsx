@@ -53,7 +53,6 @@ export function SSTExamesTab({
 
   return (
     <>
-
       {isLoading ? (
         <div className="flex justify-center p-8">
           <Spinner size="lg" />

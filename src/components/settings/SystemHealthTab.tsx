@@ -58,7 +58,6 @@ export function SystemHealthTab() {
     }
   };
 
-
   const runBackup = async () => {
     if (!empresaAtualId) {
       toast.error('Selecione uma empresa antes de gerar o backup.');
