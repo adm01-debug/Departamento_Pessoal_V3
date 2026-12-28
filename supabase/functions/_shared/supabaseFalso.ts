@@ -19,7 +19,7 @@ interface Pedido {
   papel?: Papel; // sem papel = sem sessão
   corpo?: unknown;
   ambiente?: Record<string, string>;
-  /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. */
+  /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. Um Response vai como está (erro do banco). */
   linhas?: (acesso: Acesso) => unknown;
 }
 
@@ -73,6 +73,7 @@ export async function chamar(handler: Handler, p: Pedido) {
     const acesso = { metodo: req.method, tabela: url.pathname.replace("/rest/v1/", ""), filtros: url.searchParams, corpo };
     acessos.push(acesso);
     const dado = p.linhas?.(acesso) ?? [];
+    if (dado instanceof Response) return dado;
     const umaLinha = (req.headers.get("accept") ?? "").includes("vnd.pgrst.object");
     if (umaLinha && Array.isArray(dado)) {
       return dado.length === 1 ? Response.json(dado[0]) : Response.json({ code: "PGRST116" }, { status: 406 });

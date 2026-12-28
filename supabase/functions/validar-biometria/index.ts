@@ -109,6 +109,16 @@ serve(async (req: Request): Promise<Response> => {
 
     const decisao = decidirBiometria(Boolean(colaborador.foto_referencia_url));
 
+    // Os detalhes já gravados na batida (aparelho, ajuste aprovado) continuam lá.
+    const { data: batida, error: erroBatida } = await supabase
+      .from('batidas_ponto')
+      .select('device_metadata')
+      .eq('id', batidaId)
+      .eq('colaborador_id', colaboradorId)
+      .maybeSingle();
+    if (erroBatida) throw erroBatida;
+    const detalhes = (batida?.device_metadata as Record<string, unknown> | null) ?? {};
+
     if (!colaborador.foto_referencia_url) {
       await supabase
         .from('batidas_ponto')
@@ -116,6 +126,7 @@ serve(async (req: Request): Promise<Response> => {
           biometria_status: decisao.status,
           biometria_score: 0,
           device_metadata: {
+            ...detalhes,
             biometria_analise: decisao.analise,
             validado_por: decisao.validadoPor
           }
@@ -146,6 +157,7 @@ serve(async (req: Request): Promise<Response> => {
         biometria_status: status,
         biometria_score: 0,
         device_metadata: {
+          ...detalhes,
           biometria_analise: analysis,
           validado_por: decisao.validadoPor,
         }

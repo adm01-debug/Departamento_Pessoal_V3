@@ -32,6 +32,11 @@ vi.mock('@/utils/safeError', () => ({
   safeErrorMessage: vi.fn((e: unknown, fallback: string) => fallback),
 }));
 
+vi.mock('@/services/edgeFunctionsService', () => ({ edgeFunctionsService: { calcularFerias: vi.fn() } }));
+
+import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
+import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { useProgramacaoFerias, useProgramacaoMutations } from '../useProgramacaoFerias';
 
 const MOCK_PROGRAMACOES = [
@@ -148,6 +153,60 @@ describe('useProgramacaoMutations', () => {
     const { result } = renderHook(() => useProgramacaoMutations(2026));
     expect(result.current.converter).toBeDefined();
     expect(typeof result.current.converter.mutate).toBe('function');
+  });
+
+  describe('converter', () => {
+    type Mut = { mutationFn: (id: string) => Promise<unknown>; onSuccess: (r: unknown) => void };
+    const ferias = {
+      id: 'fer-1',
+      colaborador_id: 'col-1',
+      periodo_aquisitivo_id: 'per-1',
+      salario_base: 3000,
+      dias_gozo: 20,
+      data_inicio: '2027-03-01',
+    };
+    const montar = (): Mut => {
+      const todas: Mut[] = [];
+      mockUseMutation.mockImplementation((o: Mut) => {
+        todas.push(o);
+        return { mutate: vi.fn(), isPending: false };
+      });
+      renderHook(() => useProgramacaoMutations(2027));
+      return todas[todas.length - 1];
+    };
+
+    it('manda gravar médias, INSS e IRRF nas férias que o banco criou', async () => {
+      vi.mocked(supabase.rpc).mockResolvedValue({ data: ferias, error: null } as never);
+      vi.mocked(edgeFunctionsService.calcularFerias).mockResolvedValue({} as never);
+      const m = montar();
+      m.onSuccess(await m.mutationFn('prog-1'));
+      expect(supabase.rpc).toHaveBeenCalledWith('programacao_ferias_converter', { _id: 'prog-1' });
+      expect(edgeFunctionsService.calcularFerias).toHaveBeenCalledWith({
+        ferias_id: 'fer-1',
+        colaborador_id: 'col-1',
+        periodo_aquisitivo_id: 'per-1',
+        salario_base: 3000,
+        dias_ferias: 20,
+        competencia: '2027-03',
+      });
+      expect(toast.success).toHaveBeenCalled();
+    });
+
+    it('avisa quando as férias foram criadas mas o cálculo falhou', async () => {
+      vi.mocked(supabase.rpc).mockResolvedValue({ data: ferias, error: null } as never);
+      vi.mocked(edgeFunctionsService.calcularFerias).mockRejectedValue(new Error('fora do ar'));
+      const m = montar();
+      m.onSuccess(await m.mutationFn('prog-1'));
+      expect(toast.success).not.toHaveBeenCalled();
+      expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining('valor bruto'));
+    });
+
+    it('não calcula quando o banco recusa a conversão', async () => {
+      vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: new Error('recusado') } as never);
+      const m = montar();
+      await expect(m.mutationFn('prog-1')).rejects.toThrow('recusado');
+      expect(edgeFunctionsService.calcularFerias).not.toHaveBeenCalled();
+    });
   });
 
   it('criar calls useMutation with mutationFn', () => {
