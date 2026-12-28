@@ -60,7 +60,11 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
           transition={{ delay: i * 0.05 }}
           className={cn('h-full', span)}
         >
+<<<<<<< HEAD
           <Card className="h-full border-border rounded-2xl overflow-hidden">
+=======
+          <Card className="h-full border-border/30 rounded-2xl overflow-hidden">
+>>>>>>> 0c87f1b6f0 (fix(design): totais de FGTS e INSS cabem no cartao (E026))
             <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
             <CardContent className="p-3 flex items-center gap-3">
               <div className={cn('p-2 rounded-xl bg-gradient-to-br shrink-0', gradient)}>
