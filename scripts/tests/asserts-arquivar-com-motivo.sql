@@ -15,6 +15,7 @@ INSERT INTO clinicas_partners_horarios(id, clinica_id, dia_semana, hora_abertura
 INSERT INTO periodos_aquisitivos(id, empresa_id, colaborador_id, data_inicio, data_fim, dias_direito, numero_periodo) VALUES (pg_temp.u('507'), pg_temp.u('a1'), pg_temp.u('c4'), '2025-12-01', '2026-11-30', 30, 1);
 INSERT INTO documentos(id, empresa_id, colaborador_id, nome, tipo, validado) VALUES (pg_temp.u('508'), pg_temp.u('a1'), pg_temp.u('c4'), 'Documento', 'x', true);
 INSERT INTO premiacoes_campanhas(id, empresa_id, nome, data_inicio, data_fim, status) VALUES (pg_temp.u('509'), pg_temp.u('a1'), 'Rascunho', '2026-12-01', '2026-12-31', 'rascunho'), (pg_temp.u('510'), pg_temp.u('a1'), 'Ativa', '2026-12-01', '2026-12-31', 'ativa');
+INSERT INTO premiacoes_regras(id, campanha_id, titulo, tipo_calculo) VALUES (pg_temp.u('511'), pg_temp.u('509'), 'Regra', 'fixo');
 SET LOCAL session_replication_role = origin;
 SET LOCAL ROLE authenticated;
 
@@ -45,12 +46,18 @@ SELECT arquivar_registro(t, pg_temp.u(i), 'motivo de ' || t)
   FROM (VALUES ('competencias_config', '501'), ('clinicas_partners_servicos', '504'), ('clinicas_partners_horarios', '506'), ('periodos_aquisitivos', '507'), ('documentos', '508'), ('premiacoes_campanhas', '509')) x(t, i);
 SELECT pg_temp.espera(NOT EXISTS (SELECT 1 FROM competencias_config) AND NOT EXISTS (SELECT 1 FROM clinicas_partners_horarios) AND NOT EXISTS (SELECT 1 FROM periodos_aquisitivos)
   AND NOT EXISTS (SELECT 1 FROM documentos) AND (SELECT count(*) = 1 FROM premiacoes_campanhas), 'arquiva os seis cadastros');
-SELECT pg_temp.espera((SELECT count(*) = 6 AND bool_and(motivo = 'motivo de ' || tabela) FROM listar_registros_excluidos(pg_temp.u('a1')) WHERE registro_id <> pg_temp.u('502')::text), 'a lista mostra cada um com o motivo');
+SELECT pg_temp.espera((SELECT count(*) = 6 AND bool_and(motivo = 'motivo de ' || tabela) FROM listar_registros_excluidos(pg_temp.u('a1')) WHERE registro_id <> pg_temp.u('502')::text AND NOT em_cascata), 'a lista mostra cada um com o motivo');
 SELECT pg_temp.recusa($$DELETE FROM clinicas_partners_servicos WHERE id = pg_temp.u('505')$$, 'Informe o motivo', 'o motivo de um nao vale para o seguinte');
 SELECT pg_temp.espera(restaurar_registro_excluido((SELECT id FROM listar_registros_excluidos(pg_temp.u('a1')) WHERE registro_id = pg_temp.u('507')::text)) = 1, 'restaura o periodo');
 SELECT pg_temp.espera((SELECT dias_direito = 30 AND colaborador_id = pg_temp.u('c4') FROM periodos_aquisitivos WHERE id = pg_temp.u('507')), 'o periodo volta como estava');
+SELECT pg_temp.espera(NOT EXISTS (SELECT 1 FROM premiacoes_regras), 'a regra saiu com a campanha');
+SELECT pg_temp.espera(restaurar_registro_excluido((SELECT id FROM listar_registros_excluidos(pg_temp.u('a1')) WHERE registro_id = pg_temp.u('509')::text)) = 2, 'RH restaura a campanha com a regra');
+SELECT pg_temp.espera((SELECT campanha_id = pg_temp.u('509') AND titulo = 'Regra' FROM premiacoes_regras WHERE id = pg_temp.u('511')), 'a regra volta como estava');
+SELECT restaurar_registro_excluido(id) FROM listar_registros_excluidos(pg_temp.u('a1')) WHERE registro_id IN (pg_temp.u('504')::text, pg_temp.u('506')::text);
 DELETE FROM clinicas_partners WHERE id = pg_temp.u('503');
 SELECT pg_temp.espera(NOT EXISTS (SELECT 1 FROM clinicas_partners_servicos), 'excluir a clinica leva os servicos, sem pedir motivo de cada um');
+SELECT pg_temp.espera(restaurar_registro_excluido((SELECT id FROM listar_registros_excluidos(pg_temp.u('a1')) WHERE registro_id = pg_temp.u('503')::text)) = 4, 'RH restaura a clinica com dois servicos e um horario');
+SELECT pg_temp.espera((SELECT count(*) = 2 FROM clinicas_partners_servicos) AND (SELECT count(*) = 1 FROM clinicas_partners_horarios), 'servicos e horario voltam');
 RESET ROLE;
 SELECT pg_temp.espera((SELECT excluido_por = pg_temp.u('2') AND motivo = 'motivo de documentos' AND dados ->> 'nome' = 'Documento' FROM registros_excluidos WHERE registro_id = pg_temp.u('508')::text)
   AND (SELECT motivo IS NULL FROM registros_excluidos WHERE registro_id = pg_temp.u('505')::text), 'a trilha guarda quem, o motivo e a linha');

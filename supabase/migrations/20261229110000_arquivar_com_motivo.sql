@@ -15,8 +15,8 @@ $fn$;
 REVOKE ALL ON FUNCTION public.tabelas_que_pedem_motivo() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.tabelas_que_pedem_motivo() TO authenticated, service_role;
 
--- A trilha passa a guardar o motivo e a empresa do servico e do horario da clinica (sem ela, o RH nao veria nem
--- restauraria os dois); o resto do corpo fica igual ao da 20261226230000.
+-- A trilha passa a guardar o motivo e a empresa de quem nao a tem na linha: servico e horario da clinica, e todo
+-- filho levado junto com o pai. Sem ela, o RH restauraria so o pai. O resto do corpo fica igual ao da 20261226230000.
 DO $trilha$
 DECLARE
   v_def text := pg_get_functiondef('public.arquivar_registro_excluido()'::regprocedure);
@@ -30,6 +30,13 @@ BEGIN
     v_def := replace(v_def, 'INSERT INTO public.registros_excluidos', $novo$IF v_empresa IS NULL AND v_dados->>'clinica_id' IS NOT NULL THEN
     SELECT c.empresa_id INTO v_empresa FROM public.clinicas_partners c
      WHERE c.id::text = v_dados->>'clinica_id';
+  END IF;
+  -- filho levado junto: o pai ja saiu da tabela, mas esta na trilha, no mesmo lote
+  IF v_empresa IS NULL AND pg_trigger_depth() > 1 THEN
+    SELECT e.empresa_id INTO v_empresa FROM public.registros_excluidos e
+     WHERE e.lote = pg_catalog.txid_current() AND e.empresa_id IS NOT NULL AND e.registro_id ~ '^[0-9a-f-]{36}$'
+       AND e.registro_id IN (SELECT j.value FROM jsonb_each_text(v_dados) j)
+     ORDER BY e.id DESC LIMIT 1;
   END IF;
 
   INSERT INTO public.registros_excluidos$novo$);

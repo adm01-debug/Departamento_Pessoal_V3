@@ -3,7 +3,7 @@
 SELECT CASE WHEN count(*) = cardinality(public.tabelas_que_pedem_motivo()) THEN 'ok' ELSE 'FALHOU: tabela sem a exigencia de motivo' END
   FROM pg_trigger WHERE tgname = 'aa_motivo_ao_arquivar' AND tgenabled = 'O';
 
-SELECT CASE WHEN prosrc LIKE '%app.arquivar_motivo%' THEN 'ok' ELSE 'FALHOU: a trilha nao guarda o motivo' END
+SELECT CASE WHEN prosrc LIKE '%app.arquivar_motivo%' AND prosrc LIKE '%e.lote = pg_catalog.txid_current()%' THEN 'ok' ELSE 'FALHOU: a trilha nao guarda o motivo ou a empresa do filho' END
   FROM pg_proc WHERE oid = 'public.arquivar_registro_excluido()'::regprocedure;
 
 SELECT CASE WHEN NOT prosecdef AND has_function_privilege('authenticated', oid, 'EXECUTE') AND NOT has_function_privilege('anon', oid, 'EXECUTE')
