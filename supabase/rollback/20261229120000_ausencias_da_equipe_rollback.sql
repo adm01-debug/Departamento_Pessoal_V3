@@ -215,6 +215,14 @@ END;
 $function$
 ;
 DROP VIEW IF EXISTS public.ausencias_da_equipe;
+DROP POLICY IF EXISTS quem_le_o_periodo ON public.periodos_aquisitivos;
+DROP FUNCTION IF EXISTS public.sou_gestor_direto(uuid);
+-- Dia gravado como ausente nao cabe na regra antiga: vira falta antes de ela voltar.
+UPDATE public.registros_ponto SET tipo_dia = 'falta' WHERE tipo_dia = 'ausente';
+ALTER TABLE public.registros_ponto DROP CONSTRAINT IF EXISTS registros_ponto_tipo_dia_check;
+ALTER TABLE public.registros_ponto ADD CONSTRAINT registros_ponto_tipo_dia_check
+  CHECK (tipo_dia::text = ANY (ARRAY['normal'::varchar::text, 'feriado'::varchar::text, 'compensado'::varchar::text, 'folga'::varchar::text, 'falta'::varchar::text, 'atestado'::varchar::text, 'ferias'::varchar::text, 'licenca'::varchar::text]));
+COMMENT ON COLUMN public.registros_ponto.tipo_dia IS NULL;
 ALTER TABLE public.colaboradores DROP CONSTRAINT IF EXISTS colaboradores_ausente_nao_se_grava;
 COMMENT ON VIEW public.colaboradores_publicos IS
   'Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH e gestor veem a empresa; os demais, a si mesmos. Nao acrescentar dado pessoal.';

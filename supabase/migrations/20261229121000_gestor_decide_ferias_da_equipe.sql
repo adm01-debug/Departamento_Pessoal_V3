@@ -1,42 +1,19 @@
 -- O gestor faz a primeira etapa das ferias de quem responde a ele, sem ver salario nem valor.
 --
 -- A tabela de ferias continua sendo do RH e da propria pessoa. O gestor passa por duas funcoes: uma lista
--- nome, datas e saldo de dias; a outra aprova ou recusa em nome dele. Pessoa sem gestor no cadastro fica
+-- nome, datas e se o saldo cobre; a outra aprova ou recusa em nome dele. Pessoa sem gestor no cadastro fica
 -- com o RH nas duas etapas, e o historico diz que foi o RH.
 
--- 1. QUEM RESPONDE A QUEM -----------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.sou_gestor_direto(_colaborador_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE SECURITY DEFINER
-SET search_path TO 'pg_catalog', 'public', 'pg_temp'
-AS $$
-  SELECT auth.uid() IS NOT NULL
-     AND public.has_role(auth.uid(), 'gestor'::public.app_role)
-     AND EXISTS (
-       SELECT 1
-         FROM public.colaboradores p
-         JOIN public.colaboradores g ON g.id = p.supervisor_id AND g.empresa_id = p.empresa_id
-        WHERE p.id = _colaborador_id
-          AND g.user_id = auth.uid()
-          AND g.id <> p.id
-          AND p.user_id IS DISTINCT FROM auth.uid()
-          AND g.status::text <> 'desligado'
-          AND p.empresa_id IN (SELECT public.get_user_empresas(auth.uid())))
-$$;
-COMMENT ON FUNCTION public.sou_gestor_direto(uuid) IS
-  'Quem consulta e o gestor (colaboradores.supervisor_id) desta pessoa, na mesma empresa. RH e administrador nao entram por aqui.';
-
--- 2. O QUE ESPERA A DECISAO DELE ------------------------------------------------------
+-- 1. O QUE ESPERA A DECISAO DELE ------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.ferias_para_o_gestor_decidir()
-RETURNS TABLE (ferias_id uuid, nome_completo text, data_inicio date, data_fim date, dias integer, saldo_depois integer)
+RETURNS TABLE (ferias_id uuid, nome_completo text, data_inicio date, data_fim date, dias integer, saldo_basta boolean)
 LANGUAGE sql
 STABLE SECURITY DEFINER
 SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $$
   SELECT f.id, c.nome_completo::text, f.data_inicio, f.data_fim, f.dias_gozo,
-         -- saldo do periodo aquisitivo ja contando este pedido
-         (SELECT GREATEST(a.dias_direito - COALESCE(a.dias_descontados, 0) - COALESCE(sum(u.dias_gozo + COALESCE(u.dias_abono, 0)), 0), 0)::integer
+         -- so se o saldo cobre o pedido: o numero, com pedido de 20 dias e saldo zero, diria que 10 foram vendidos
+         (SELECT a.dias_direito - COALESCE(a.dias_descontados, 0) >= COALESCE(sum(u.dias_gozo + COALESCE(u.dias_abono, 0)), 0)
             FROM public.periodos_aquisitivos a
             LEFT JOIN public.ferias u ON u.periodo_aquisitivo_id = a.id AND u.colaborador_id = f.colaborador_id
                  AND NOT COALESCE(u.cancelado, false) AND u.status NOT IN ('rejeitada', 'cancelada')
@@ -51,9 +28,9 @@ AS $$
    ORDER BY f.data_inicio, c.nome_completo
 $$;
 COMMENT ON FUNCTION public.ferias_para_o_gestor_decidir() IS
-  'Pedidos de ferias da equipe de quem consulta: nome, datas e saldo de dias. Nao acrescentar salario, valor nem venda de dias.';
+  'Pedidos de ferias da equipe de quem consulta: nome, datas e se o saldo cobre. Nao acrescentar salario, valor, saldo em numero nem venda de dias.';
 
--- 3. A DECISAO ----------------------------------------------------------------------
+-- 2. A DECISAO ----------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.decidir_ferias_da_equipe(p_ferias_id uuid, p_aprovar boolean, p_motivo text DEFAULT NULL)
 RETURNS void
 LANGUAGE plpgsql
@@ -113,7 +90,7 @@ $$;
 COMMENT ON FUNCTION public.decidir_ferias_da_equipe(uuid, boolean, text) IS
   'Primeira etapa das ferias, em nome do gestor direto. A segunda continua sendo do RH.';
 
--- 4. HISTORICO DO QUE O RH FAZ DIRETO NA TABELA --------------------------------------------
+-- 3. HISTORICO DO QUE O RH FAZ DIRETO NA TABELA --------------------------------------------
 -- As funcoes acima gravam a propria linha; por isso o gatilho so vale para quem grava com a propria conta.
 CREATE OR REPLACE FUNCTION public.ferias_registrar_decisao_do_rh()
 RETURNS trigger
@@ -143,11 +120,17 @@ CREATE TRIGGER ferias_registrar_decisao_do_rh
   FOR EACH ROW WHEN (current_user = 'authenticated')
   EXECUTE FUNCTION public.ferias_registrar_decisao_do_rh();
 
+-- 4. QUEM LE O HISTORICO --------------------------------------------------------------
+-- O motivo escrito da recusa e do RH da empresa e de quem decidiu. A pessoa recebe o motivo na notificacao.
+-- audit-migration-style: allow-silent-drop recriada logo abaixo, mais fechada
+DROP POLICY IF EXISTS ferias_que_a_pessoa_le ON public.ferias_aprovacoes_log;
+CREATE POLICY ferias_que_a_pessoa_le ON public.ferias_aprovacoes_log AS RESTRICTIVE FOR SELECT TO authenticated
+  USING (aprovador_id = auth.uid()
+         OR EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id AND public.pode_gerir_rh(f.empresa_id)));
+
 -- 5. QUEM CHAMA ----------------------------------------------------------------------
-REVOKE ALL ON FUNCTION public.sou_gestor_direto(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.ferias_para_o_gestor_decidir() FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.decidir_ferias_da_equipe(uuid, boolean, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.ferias_registrar_decisao_do_rh() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.sou_gestor_direto(uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.ferias_para_o_gestor_decidir() TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.decidir_ferias_da_equipe(uuid, boolean, text) TO authenticated, service_role;

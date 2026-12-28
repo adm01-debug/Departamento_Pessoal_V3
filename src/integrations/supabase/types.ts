@@ -25597,7 +25597,7 @@ export type Database = {
           dias: number
           ferias_id: string
           nome_completo: string
-          saldo_depois: number
+          saldo_basta: boolean
         }[]
       }
       fn_arquivar_people_hub: {
