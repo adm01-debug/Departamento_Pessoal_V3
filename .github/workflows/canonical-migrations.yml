@@ -719,7 +719,8 @@ jobs:
           20261229103000_paineis_e_funcoes_por_papel.sql
           20261227181000_decisao_so_por_outra_pessoa.sql
           20261227181000_decisao_so_por_outra_pessoa.sql \
-          20261227182000_decisao_exige_login_ligado.sql
+          20261227182000_decisao_exige_login_ligado.sql \
+          20261229120000_ausencias_da_equipe.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
