@@ -184,6 +184,8 @@ export const RPC_ALLOWLIST = new Set<string>([
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
+  // so o gestor direto da pessoa, checado por dentro (20261229121000)
+  "ferias_para_o_gestor_decidir", "decidir_ferias_da_equipe",
   "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias",
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
