@@ -135,7 +135,7 @@ export function PagamentosLateral({
   onVerAtividade,
 }: PagamentosLateralProps) {
   return (
-    <div className="flex h-full min-w-0 flex-col gap-4 xl:min-h-0">
+    <div className="flex h-full min-w-0 flex-col gap-4 2xl:min-h-0">
       {/* 1 · Resumo Financeiro */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 0))}

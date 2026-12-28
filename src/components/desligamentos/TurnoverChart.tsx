@@ -8,6 +8,7 @@ import { ChartColumn } from 'lucide-react';
 import { construirSerieMensal, type DesligamentoLike } from './desligamentosDerivacoes';
 import { entradaCard, EntradaPresenca } from './entradaCards';
 import { CLASSE_ENTRADA_TOOLTIP, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface TurnoverChartProps {
   desligamentos: DesligamentoLike[];
@@ -403,15 +404,9 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
                           tickLine={false}
                           axisLine={{ stroke: 'hsl(var(--border))', opacity: 0.4 }}
                           interval="preserveStartEnd"
-                          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                          tick={EIXO_GRAFICO}
                         />
-                        <YAxis
-                          allowDecimals={false}
-                          tickLine={false}
-                          axisLine={false}
-                          width={30}
-                          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
-                        />
+                        <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={30} tick={EIXO_GRAFICO} />
                         <TooltipGrafico
                           cursor={{ stroke: 'hsl(var(--border))', strokeOpacity: 0.5 }}
                           content={<TooltipEvolucao />}

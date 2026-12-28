@@ -6,6 +6,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { documentoSchema } from '@/schemas/documento';
+import { lerTodasAsPaginas } from '@/lib/paginacao';
 
 export function useDocumentos(colaboradorId?: string) {
   const queryClient = useQueryClient();
@@ -18,14 +19,13 @@ export function useDocumentos(colaboradorId?: string) {
   } = useQuery({
     queryKey: ['documentos', empresaAtualId, colaboradorId],
     enabled: !!empresaAtualId,
-    queryFn: async () => {
-      let query = supabase.from('documentos').select('*').order('created_at', { ascending: false }).limit(500);
-      if (empresaAtualId) query = query.eq('empresa_id', empresaAtualId);
-      if (colaboradorId) query = query.eq('colaborador_id', colaboradorId);
-      const { data, error } = await query;
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: () =>
+      lerTodasAsPaginas((inicio, fim) => {
+        let query = supabase.from('documentos').select('*').order('created_at', { ascending: false }).order('id');
+        if (empresaAtualId) query = query.eq('empresa_id', empresaAtualId);
+        if (colaboradorId) query = query.eq('colaborador_id', colaboradorId);
+        return query.range(inicio, fim);
+      }, 'documentos'),
   });
 
   const criarDocumento = useMutation({

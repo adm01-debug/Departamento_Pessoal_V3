@@ -23,7 +23,7 @@ export const lgpdService = {
 
     let q = supabase
       .from('lgpd_consentimentos')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .eq('empresa_id', empresaId)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false });
@@ -46,7 +46,7 @@ export const lgpdService = {
 
     const { data, error, count } = await supabase
       .from('lgpd_consentimentos')
-      .select('*, colaborador:colaboradores(nome_completo)', { count: 'exact' })
+      .select('*, colaborador:colaboradores_publicos(nome_completo)', { count: 'exact' })
       .eq('empresa_id', empresaId)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })

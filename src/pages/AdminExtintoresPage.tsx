@@ -28,6 +28,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { z } from 'zod';
 import { validateTablePayload } from '@/schemas/validate';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface Dashboard {
   total: number;
@@ -444,7 +445,7 @@ export default function AdminExtintoresPage() {
                 <k.icon className={`h-5 w-5 ${k.color}`} />
                 <span className="text-xs text-muted-foreground">{k.label}</span>
               </div>
-              <p className="text-2xl font-bold mt-1">{k.value}</p>
+              <p className="text-data mt-1">{k.value}</p>
             </CardContent>
           </Card>
         ))}
@@ -481,8 +482,8 @@ export default function AdminExtintoresPage() {
                     <TableCell>{TIPOS.find((t) => t.value === e.tipo)?.label ?? e.tipo}</TableCell>
                     <TableCell>{e.capacidade_kg}kg</TableCell>
                     <TableCell>{e.localizacao}</TableCell>
-                    <TableCell>{new Date(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
-                    <TableCell>{new Date(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
+                    <TableCell>{dataLocal(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
+                    <TableCell>{dataLocal(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
                       <Badge variant={statusVariant(e.status)}>{e.status}</Badge>
                     </TableCell>
