@@ -24869,6 +24869,7 @@ export type Database = {
         Row: {
           afastados: number | null
           ativos: number | null
+          ausentes: number | null
           empresa_id: string | null
           total_colaboradores: number | null
         }
@@ -27604,6 +27605,7 @@ export type Database = {
         | "afastado"
         | "desligado"
         | "pendente"
+        | "ausente"
       status_folha: "aberta" | "calculada" | "fechada" | "paga"
       tipo_afastamento:
         | "doenca"
@@ -27816,6 +27818,7 @@ export const Constants = {
         "afastado",
         "desligado",
         "pendente",
+        "ausente",
       ],
       status_folha: ["aberta", "calculada", "fechada", "paga"],
       tipo_afastamento: [

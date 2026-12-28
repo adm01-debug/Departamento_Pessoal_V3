@@ -150,7 +150,8 @@ class ColaboradorService extends BaseService<Colaborador> {
 
     // Optimized: Run counts in parallel using Supabase count feature
     const { departamento, cargo } = filters;
-    const statuses = ['ativo', 'desligado', 'afastado', 'ferias'] as const;
+    // 'ausente' é como férias e afastado chegam a quem não é do RH.
+    const statuses = ['ativo', 'desligado', 'afastado', 'ferias', 'ausente'] as const;
 
     const countPromises = statuses.map(async (status) => {
       let query = supabase
