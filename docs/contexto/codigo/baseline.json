@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f809eccca62fd51b46cc42a1f0be4eee4934ddf",
+  "commit": "16770fb63b6f5123fd459c8411b99129eb1fe962",
   "branch": "main",
-  "data_commit": "2026-12-27T22:18:10Z",
+  "data_commit": "2026-12-28T06:51:51Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "16770fb",
+    "data": "2026-12-28",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#2089)"
+   },
    {
     "sha": "6f809ec",
     "data": "2026-12-27",
@@ -126,11 +131,6 @@
     "sha": "c178747",
     "data": "2026-12-25",
     "assunto": "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)"
-   },
-   {
-    "sha": "5725543",
-    "data": "2026-12-25",
-    "assunto": "chore(ui): integra 20 PRs de design numa base validada (combo E048/E075/E083) (#2028)"
    }
   ],
   "arquivos_mudados_7d": 1114,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 6
    }
   ]
  },

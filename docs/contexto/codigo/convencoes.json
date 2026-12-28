@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#2089)",
    "fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)",
    "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)",
    "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)",
-   "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)",
-   "fix(empresas): reativar devolve os acessos e o arquivo de vínculos não se apaga (#2080)"
+   "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
