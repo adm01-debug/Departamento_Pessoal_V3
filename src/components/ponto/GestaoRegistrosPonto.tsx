@@ -37,6 +37,7 @@ import { toast } from 'sonner';
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { todayLocalISO } from '@/utils/dateLocal';
+import { formatDate } from '@/utils/format';
 
 export function GestaoRegistrosPonto() {
   const { empresaAtual } = useEmpresas();
