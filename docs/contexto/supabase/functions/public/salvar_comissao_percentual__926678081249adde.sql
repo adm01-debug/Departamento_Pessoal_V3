@@ -17,6 +17,10 @@ BEGIN
   IF v_papel !~ '^[a-z_]{2,40}$' THEN
     RAISE EXCEPTION 'papel invalido: %', _papel USING ERRCODE = '22023';
   END IF;
+  IF v_papel <> 'padrao' THEN
+    RAISE EXCEPTION 'percentual por cargo ou por pessoa e regra com vigencia: use salvar_comissao_regra'
+      USING ERRCODE = '22023';
+  END IF;
   IF _percentual IS NULL OR _percentual < 0 OR _percentual > 100 THEN
     RAISE EXCEPTION 'percentual deve estar entre 0 e 100' USING ERRCODE = '22023';
   END IF;

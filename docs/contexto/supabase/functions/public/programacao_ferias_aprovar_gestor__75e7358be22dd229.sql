@@ -23,7 +23,7 @@ BEGIN
    WHERE id = _id
   RETURNING * INTO r;
 
-  INSERT INTO public.audit_log_unified(entity, entity_id, action, user_id, empresa_id, payload)
-  VALUES ('ferias_programacao', _id, 'APROVAR_GESTOR', auth.uid(), r.empresa_id, to_jsonb(r));
+  INSERT INTO public.audit_log_unified(source_table, entity, entity_id, action, user_id, empresa_id, payload)
+  VALUES ('ferias_programacao', 'ferias_programacao', _id, 'APROVAR_GESTOR', auth.uid(), r.empresa_id, to_jsonb(r));
   RETURN r;
 END $function$

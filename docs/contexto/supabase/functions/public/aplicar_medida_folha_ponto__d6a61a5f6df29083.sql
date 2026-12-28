@@ -26,7 +26,7 @@ BEGIN
   END IF;
 
   -- Tenant guard
-  IF NOT (v_medida.empresa_id = ANY (SELECT get_user_empresas(auth.uid())))
+  IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false))
      AND NOT (auth.role() = 'service_role') THEN
     RAISE EXCEPTION 'sem_permissao';
   END IF;

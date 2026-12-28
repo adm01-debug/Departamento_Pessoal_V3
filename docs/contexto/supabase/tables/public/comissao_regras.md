@@ -33,6 +33,8 @@
 | 15 | `encerrada_por_regra_id` | `uuid` | sim |  |  |  |
 | 16 | `arquivado_por_email` | `text` | sim |  |  |  |
 | 17 | `arquivado_em` | `timestamp with time zone` | sim |  |  |  |
+| 18 | `encerrado_por` | `uuid` | sim |  |  |  |
+| 19 | `arquivado_por` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -49,6 +51,7 @@
 | comissao_regras_percentual_check | CHECK | `CHECK (percentual >= 0::numeric AND percentual <= 100::numeric)` |  |  | sim |
 | comissao_regras_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | comissao_regras_vigencia_chk | CHECK | `CHECK (vigencia_fim IS NULL OR vigencia_fim >= vigencia_inicio)` |  |  | sim |
+| trg_comissao_regra_publicar | t | `TRIGGER DEFERRABLE INITIALLY DEFERRED` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -76,7 +79,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `comissao_pode_ajustar(empresa_id)` |
+| USING | `(comissao_pode_ajustar(empresa_id) OR pode_gerir_rh(empresa_id))` |
 | WITH CHECK |  |
 
 
@@ -86,6 +89,7 @@
 |---|---|---|---|---|---|
 | tr_comissao_regras_protege | BEFORE | DELETE OR UPDATE | ROW | enabled | public.comissao_regras_protege |
 | tr_comissao_regras_protege_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.comissao_regras_protege |
+| trg_comissao_regra_publicar | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_comissao_regra_publicar |
 
 
 ## Grants

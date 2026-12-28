@@ -2,27 +2,28 @@ CREATE OR REPLACE FUNCTION public.resolver_divergencia_afdt(_divergencia_id uuid
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $function$
 DECLARE
-  v_empresa uuid;
+  v_div public.afdt_divergencias%ROWTYPE;
 BEGIN
-  SELECT empresa_id INTO v_empresa FROM public.afdt_divergencias WHERE id = _divergencia_id;
-  IF v_empresa IS NULL THEN
+  SELECT * INTO v_div FROM public.afdt_divergencias WHERE id = _divergencia_id FOR UPDATE;
+  IF v_div.id IS NULL THEN
     RAISE EXCEPTION 'Divergência não encontrada';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = v_empresa) THEN
-    RAISE EXCEPTION 'Sem permissão para esta empresa';
+  IF NOT coalesce(public.pode_gerir_rh(v_div.empresa_id), false) THEN
+    RAISE EXCEPTION 'Sem permissão para esta empresa' USING ERRCODE = '42501';
   END IF;
 
   UPDATE public.afdt_divergencias
-     SET resolvido = true,
-         observacao = COALESCE(_observacao, observacao)
+     SET resolvido = true, observacao = COALESCE(_observacao, observacao)
    WHERE id = _divergencia_id;
 
-  INSERT INTO public.trilha_auditoria_ponto (empresa_id, colaborador_id, acao, detalhes, executado_por)
-  SELECT empresa_id, colaborador_id, 'divergencia_afdt_resolvida',
-         jsonb_build_object('divergencia_id', _divergencia_id, 'observacao', _observacao),
-         auth.uid()
-    FROM public.afdt_divergencias WHERE id = _divergencia_id;
-END; $function$
+  INSERT INTO public.trilha_auditoria_ponto (ponto_id, usuario_id, acao, dados_anteriores, dados_novos, justificativa)
+  VALUES (v_div.batida_id, auth.uid(), 'divergencia_afdt_resolvida',
+          jsonb_build_object('resolvido', v_div.resolvido),
+          jsonb_build_object('empresa_id', v_div.empresa_id, 'colaborador_id', v_div.colaborador_id,
+                             'divergencia_id', _divergencia_id, 'resolvido', true),
+          _observacao);
+END
+$function$

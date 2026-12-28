@@ -1,6 +1,7 @@
 CREATE OR REPLACE FUNCTION public.colaborador_lotacoes_valida_tenant()
  RETURNS trigger
  LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 DECLARE

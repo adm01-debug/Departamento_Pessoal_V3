@@ -76,21 +76,18 @@ BEGIN
   WHERE id = v_tok.medida_id;
 
   INSERT INTO public.medidas_disciplinares_workflow_log
-    (medida_id, empresa_id, acao, executado_por, detalhes)
-  VALUES (
-    v_tok.medida_id, v_tok.empresa_id,
-    'ciencia_' || p_acao,
-    NULL,
-    jsonb_build_object('token_id', v_tok.id, 'ip', v_ip, 'user_agent', p_user_agent,
-                       'hash', v_hash, 'motivo_recusa', p_motivo_recusa)
-  );
+    (medida_id, empresa_id, acao, de_status, para_status, observacao)
+  -- A ciencia nao muda a etapa da medida. IP, aparelho e motivo ficam no token, com o mesmo selo.
+  SELECT m.id, v_tok.empresa_id, 'ciencia_' || p_acao, m.status_workflow, m.status_workflow,
+         'Pelo link. Selo ' || v_hash
+    FROM public.medidas_disciplinares m WHERE m.id = v_tok.medida_id;
 
-  INSERT INTO public.notificacoes (user_id, empresa_id, titulo, mensagem, tipo, link)
-  SELECT ue.user_id, v_tok.empresa_id,
+  INSERT INTO public.notificacoes (user_id, empresa_id, titulo, mensagem, tipo, entidade_tipo, entidade_id)
+  SELECT DISTINCT ue.user_id, v_tok.empresa_id,
          CASE WHEN p_acao='ciencia' THEN 'Ciência registrada' ELSE 'Recusa de assinatura registrada' END,
          'Colaborador ' || p_acao || ' via ciência digital.',
-         CASE WHEN p_acao='ciencia' THEN 'info' ELSE 'warning' END,
-         '/medidas-disciplinares?id=' || v_tok.medida_id
+         CASE WHEN p_acao='ciencia' THEN 'info' ELSE 'aviso' END,
+         'medida_disciplinar', v_tok.medida_id
   FROM public.user_empresas ue
   JOIN public.user_roles ur ON ur.user_id = ue.user_id
   WHERE ue.empresa_id = v_tok.empresa_id AND ur.role IN ('admin','rh');

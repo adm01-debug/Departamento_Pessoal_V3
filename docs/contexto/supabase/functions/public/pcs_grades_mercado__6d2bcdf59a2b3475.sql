@@ -7,7 +7,7 @@ AS $function$
   WITH authorized_plan AS (
     SELECT p.* FROM public.pcs_planos p
     WHERE p.id = p_plano_id AND p.deleted_at IS NULL
-      AND public.pcs_pode_ver_plano(p.id)
+      AND public.pcs_pode_gerir_plano(p.id)
   ), market AS (
     SELECT DISTINCT ON (lower(btrim(s.cargo_referencia)))
       lower(btrim(s.cargo_referencia)) AS key, s.p50

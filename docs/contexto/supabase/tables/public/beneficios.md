@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -87,6 +87,46 @@
 | roles | authenticated, dp_mcp_role |
 | USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE (user_empresas.user_id = auth.uid())))` |
 | WITH CHECK |  |
+
+### `acesso_por_papel_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+| WITH CHECK |  |
+
+### `acesso_por_papel_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+
+### `acesso_por_papel_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role))) OR (colaborador_id IS NULL) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
+
+### `acesso_por_papel_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+| WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
 
 ### `tenant_beneficios`
 

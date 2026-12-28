@@ -33,6 +33,7 @@
 | comissao_percentual_hist_valor_chk | CHECK | `CHECK (percentual_novo >= 0::numeric AND percentual_novo <= 100::numeric)` |  |  | sim |
 | comissao_percentual_historico_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | comissao_percentual_historico_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| trg_comissao_padrao_publicar | t | `TRIGGER DEFERRABLE INITIALLY DEFERRED` |  |  | sim |
 
 
 ## Índices
@@ -52,7 +53,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `comissao_pode_ajustar(empresa_id)` |
+| USING | `(comissao_pode_ajustar(empresa_id) OR pode_gerir_rh(empresa_id))` |
 | WITH CHECK |  |
 
 
@@ -61,6 +62,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | tr_comissao_percentual_hist_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_log_append_only |
+| trg_comissao_padrao_publicar | AFTER | INSERT | ROW | enabled | public.fn_comissao_padrao_publicar |
 
 
 ## Grants

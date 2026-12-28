@@ -47,16 +47,40 @@ SELECT jobid,
    FROM cron.job j;
 ```
 
+## public.cargos_publicos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false, security_barrier=true |
+| depende de | public.cargos |
+| populada | n/a |
+| comentário | Cargos da empresa sem o salario de referencia, para quem nao e do RH. |
+
+
+```sql
+SELECT id,
+    empresa_id,
+    nome,
+    departamento_id,
+    cbo,
+    nivel_hierarquico,
+    ativo
+   FROM cargos g
+  WHERE (CURRENT_USER = ANY (ARRAY['postgres'::name, 'service_role'::name, 'supabase_admin'::name])) OR CURRENT_USER = 'authenticated'::name AND pertence_a_empresa(empresa_id);
+```
+
 ## public.colaboradores_publicos (view)
 
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções | security_invoker=false, security_barrier=true |
 | depende de | public.colaboradores |
 | populada | n/a |
-| comentário | QA-153: diretorio de colaboradores sem dado sensivel (sem CPF, salario, PIS ou nascimento). security_invoker: a RLS de colaboradores continua valendo. |
+| comentário | Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH e gestor veem a empresa; os demais, a si mesmos. Nao acrescentar dado pessoal. |
 
 
 ```sql
@@ -65,8 +89,11 @@ SELECT id,
     nome_completo,
     cargo,
     departamento,
-    status
-   FROM colaboradores c;
+    status,
+    foto_url,
+    matricula
+   FROM colaboradores c
+  WHERE (CURRENT_USER = ANY (ARRAY['postgres'::name, 'service_role'::name, 'supabase_admin'::name])) OR CURRENT_USER = 'authenticated'::name AND (user_id = auth.uid() OR pode_gerir_pessoas(empresa_id));
 ```
 
 ## public.contas_bancarias_decrypted (view)
@@ -412,7 +439,7 @@ SELECT d.nome AS destino,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.batidas_ponto, public.colaboradores |
+| depende de | public.batidas_ponto, public.colaboradores_publicos |
 | populada | n/a |
 | comentário |  |
 
@@ -428,7 +455,8 @@ SELECT b.colaborador_id,
             ELSE 'Ok'::text
         END AS status_alerta
    FROM batidas_ponto b
-     JOIN colaboradores c ON b.colaborador_id = c.id
+     JOIN colaboradores_publicos c ON b.colaborador_id = c.id
+  WHERE b.desconsiderada_em IS NULL
   GROUP BY b.colaborador_id, c.nome_completo, b.data
  HAVING (count(*) % 2::bigint) <> 0 OR count(*) < 4;
 ```
@@ -775,7 +803,7 @@ WITH meses AS (
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.registros_ponto |
+| depende de | public.colaboradores_publicos, public.registros_ponto |
 | populada | n/a |
 | comentário |  |
 
@@ -791,7 +819,7 @@ SELECT rp.id,
     rp.saida_2,
     rp.empresa_id
    FROM registros_ponto rp
-     JOIN colaboradores c ON c.id = rp.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = rp.colaborador_id
   WHERE rp.saida_1 IS NULL AND rp.data <= CURRENT_DATE
   ORDER BY rp.data DESC;
 ```
@@ -1172,7 +1200,7 @@ SELECT agencia,
     user_id,
     version,
     whatsapp
-   FROM colaboradores c;
+   FROM colaboradores_visiveis() c(id, created_at, updated_at, created_by, nome_completo, nome_social, cpf, rg, rg_orgao_emissor, rg_uf, rg_data_emissao, data_nascimento, sexo, estado_civil, nacionalidade, naturalidade_cidade, naturalidade_uf, nome_mae, nome_pai, pis_pasep, ctps_numero, ctps_serie, ctps_uf, ctps_data_emissao, titulo_eleitor, titulo_zona, titulo_secao, certificado_reservista, cnh_numero, cnh_categoria, cnh_validade, email, telefone, celular, cep, logradouro, numero, complemento, bairro, cidade, uf, banco_codigo, banco_nome, agencia, conta, tipo_conta, pix_tipo, pix_chave, matricula, data_admissao, data_desligamento, tipo_contrato, cargo, departamento, centro_custo, local_trabalho, cbo, salario_base, tipo_salario, jornada_semanal, horario_entrada, horario_saida, intervalo_minutos, escolaridade, formacao, cursos_certificacoes, status, observacoes, foto_url, empresa_id, bitrix_id, bitrix_sync_status, bitrix_ultima_sync, supervisor_id, time_id, etnia, identidade_genero, tipo_admissao, tipo_estabilidade, primeiro_emprego, cargo_confianca, aposentado, cipa, email_corporativo, inscricao_orgao_classe, conselho_profissional, seguro_desemprego, data_exame_admissional, tipo_pagamento, categoria_trabalhador, nacionalidade_id, centro_custo_id, tipo_pagamento_id, tipo_salario_id, categoria_trabalhador_id, genero_documento_id, pronomes, pais_nascimento, data_senioridade, gestor_ferias_id, local_trabalho_id, nome_nascimento, rg_data_validade, identificador_tipo, identificador_validade, tipo_sanguineo, email_pessoal, telefone_residencial, whatsapp, instagram, facebook, linkedin, tiktok, conjuge_nome, conjuge_cpf, conjuge_data_nascimento, conjuge_telefone, uniforme_camiseta, uniforme_calca, uniforme_calcado, tipo_salario_descricao, jornada_horas_mensais, experiencia_tipo, experiencia_fim_1, experiencia_fim_2, cnh_data_emissao, titulo_eleitor_uf, reservista, reservista_ra, reservista_serie, codigo_firebird, unidade, timeman_ultimo_status, timeman_ultima_sync, expatriado, moeda_base, pais_origem, moeda, pais_residencia_fiscal, data_chegada_pais, data_saida_pais, regime_fiscal_especial, version, foto_referencia_url, face_id, cpf_hash, cpf_last4, cargo_id, user_id, metadata, insalubridade_grau, periculosidade, cadastro_incompleto, jornada_id);
 ```
 
 ## public.v_contrato_token_timeline (view)
@@ -1865,7 +1893,7 @@ SELECT id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.banco_horas, public.colaboradores, public.config_afastamentos |
+| depende de | public.banco_horas, public.colaboradores_publicos, public.config_afastamentos |
 | populada | n/a |
 | comentário |  |
 
@@ -1893,7 +1921,7 @@ SELECT bh.colaborador_id,
             ELSE 'normal'::text
         END AS nivel_alerta
    FROM banco_horas bh
-     JOIN colaboradores c ON c.id = bh.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = bh.colaborador_id
   GROUP BY bh.colaborador_id, c.nome_completo, bh.empresa_id
  HAVING sum(
         CASE
@@ -1937,7 +1965,7 @@ SELECT id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.banco_horas, public.colaboradores |
+| depende de | public.banco_horas, public.colaboradores_publicos |
 | populada | n/a |
 | comentário |  |
 
@@ -1953,7 +1981,7 @@ SELECT bh.colaborador_id,
         END::numeric * EXTRACT(epoch FROM bh.horas) / 3600::numeric) AS saldo_horas,
     max(bh.data) AS ultima_movimentacao
    FROM banco_horas bh
-     JOIN colaboradores c ON c.id = bh.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = bh.colaborador_id
   GROUP BY bh.colaborador_id, c.nome_completo, c.empresa_id;
 ```
 
@@ -1964,7 +1992,7 @@ SELECT bh.colaborador_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.batidas_ponto, public.colaboradores |
+| depende de | public.batidas_ponto, public.colaboradores_publicos |
 | populada | n/a |
 | comentário |  |
 
@@ -1986,7 +2014,8 @@ SELECT bp.id,
     c.foto_url,
     c.departamento
    FROM batidas_ponto bp
-     JOIN colaboradores c ON c.id = bp.colaborador_id;
+     JOIN colaboradores_publicos c ON c.id = bp.colaborador_id
+  WHERE bp.desconsiderada_em IS NULL;
 ```
 
 ## public.vw_batidas_resumo (view)
@@ -1996,7 +2025,7 @@ SELECT bp.id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.batidas_ponto, public.colaboradores |
+| depende de | public.batidas_ponto, public.colaboradores_publicos |
 | populada | n/a |
 | comentário |  |
 
@@ -2006,7 +2035,7 @@ SELECT bp.colaborador_id,
     c.nome_completo,
     bp.data,
     bp.empresa_id,
-    jsonb_agg(jsonb_build_object('ordem', bp.ordem, 'hora', bp.hora::text, 'tipo', bp.tipo) ORDER BY bp.ordem) AS batidas,
+    jsonb_agg(jsonb_build_object('ordem', bp.ordem, 'hora', bp.hora::text, 'tipo', bp.tipo) ORDER BY bp.hora, bp.ordem) AS batidas,
     count(*) AS total_batidas,
     min(
         CASE
@@ -2019,7 +2048,8 @@ SELECT bp.colaborador_id,
             ELSE NULL::time without time zone
         END)::text AS ultima_saida
    FROM batidas_ponto bp
-     JOIN colaboradores c ON c.id = bp.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = bp.colaborador_id
+  WHERE bp.desconsiderada_em IS NULL
   GROUP BY bp.colaborador_id, c.nome_completo, bp.data, bp.empresa_id;
 ```
 
@@ -2159,6 +2189,81 @@ SELECT c.id,
   WHERE c.status::text = 'ativo'::text;
 ```
 
+## public.vw_colaboradores_situacao_cadastro (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.colaboradores, public.colaboradores_conferencia |
+| populada | n/a |
+| comentário | O que falta em cada cadastro: para ativar (obrigatorios) e para completar. Vale a RLS de colaboradores. |
+
+
+```sql
+SELECT id AS colaborador_id,
+    empresa_id,
+    nome_completo,
+    status,
+    cadastro_incompleto,
+    array_remove(ARRAY[
+        CASE
+            WHEN cpf IS NULL THEN 'cpf'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN nome_mae IS NULL THEN 'nome_mae'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN data_admissao IS NULL THEN 'data_admissao'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN tipo_contrato IS NULL THEN 'tipo_contrato'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN NOT salario_base > 0::numeric THEN 'salario_base'::text
+            ELSE NULL::text
+        END], NULL::text) AS falta_para_ativar,
+    array_remove(ARRAY[
+        CASE
+            WHEN cargo = 'A definir'::text OR cargo_id IS NULL THEN 'cargo'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN departamento = 'A definir'::text THEN 'departamento'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN unidade IS NULL THEN 'unidade'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN jornada_id IS NULL THEN 'jornada_id'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN pis_pasep IS NULL THEN 'pis_pasep'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN data_nascimento IS NULL THEN 'data_nascimento'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN status = 'desligado'::status_colaborador AND data_desligamento IS NULL THEN 'data_desligamento'::text
+            ELSE NULL::text
+        END], NULL::text) AS falta_completar,
+    ( SELECT count(*) AS count
+           FROM colaboradores_conferencia f
+          WHERE f.colaborador_id = c.id AND f.situacao = 'pendente'::text) AS conferencias_pendentes
+   FROM colaboradores c
+  WHERE NOT COALESCE(metadata, '{}'::jsonb) ? 'arquivado'::text;
+```
+
 ## public.vw_dashboard_time (view)
 
 | campo | valor |
@@ -2166,7 +2271,7 @@ SELECT c.id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores |
+| depende de | public.colaboradores_publicos |
 | populada | n/a |
 | comentário |  |
 
@@ -2176,7 +2281,7 @@ SELECT empresa_id,
     count(*) AS total_colaboradores,
     count(*) FILTER (WHERE status = 'ativo'::status_colaborador) AS ativos,
     count(*) FILTER (WHERE status = 'afastado'::status_colaborador) AS afastados
-   FROM colaboradores
+   FROM colaboradores_publicos
   GROUP BY empresa_id;
 ```
 
@@ -2187,7 +2292,7 @@ SELECT empresa_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.batidas_ponto, public.colaboradores |
+| depende de | public.batidas_ponto, public.colaboradores_publicos |
 | populada | n/a |
 | comentário |  |
 
@@ -2200,7 +2305,8 @@ SELECT bp.colaborador_id,
     count(bp.id) AS total_batidas,
     c.empresa_id
    FROM batidas_ponto bp
-     JOIN colaboradores c ON bp.colaborador_id = c.id
+     JOIN colaboradores_publicos c ON bp.colaborador_id = c.id
+  WHERE bp.desconsiderada_em IS NULL
   GROUP BY bp.colaborador_id, bp.data, c.empresa_id;
 ```
 
@@ -2336,7 +2442,7 @@ SELECT id AS audit_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.registros_ponto |
+| depende de | public.colaboradores_publicos, public.registros_ponto |
 | populada | n/a |
 | comentário |  |
 
@@ -2350,7 +2456,7 @@ SELECT rp.colaborador_id,
     count(*) AS dias_trabalhados,
     count(*) FILTER (WHERE rp.entrada_1 IS NOT NULL AND rp.saida_1 IS NOT NULL) AS dias_completos
    FROM registros_ponto rp
-     JOIN colaboradores c ON c.id = rp.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = rp.colaborador_id
   GROUP BY rp.colaborador_id, c.nome_completo, c.empresa_id, c.departamento, (to_char(rp.data::timestamp with time zone, 'YYYY-MM'::text));
 ```
 
@@ -2409,7 +2515,7 @@ SELECT tipo,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.configuracoes_alertas, public.registros_ponto |
+| depende de | public.colaboradores_publicos, public.configuracoes_alertas, public.registros_ponto |
 | populada | n/a |
 | comentário |  |
 
@@ -2423,7 +2529,7 @@ SELECT rp.colaborador_id,
     count(*) FILTER (WHERE rp.entrada_1 IS NOT NULL) AS dias_com_entrada,
     count(*) FILTER (WHERE rp.saida_1 IS NOT NULL) AS dias_com_saida
    FROM registros_ponto rp
-     JOIN colaboradores c ON c.id = rp.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = rp.colaborador_id
   GROUP BY rp.colaborador_id, c.nome_completo, c.empresa_id, (to_char(rp.data::timestamp with time zone, 'YYYY-MM'::text));
 ```
 
@@ -2538,7 +2644,7 @@ SELECT c.id AS colaborador_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.registros_ponto |
+| depende de | public.colaboradores_publicos, public.registros_ponto |
 | populada | n/a |
 | comentário |  |
 
@@ -2553,7 +2659,7 @@ SELECT rp.colaborador_id,
     sum(EXTRACT(epoch FROM COALESCE(rp.horas_falta, '00:00:00'::interval))::integer / 60) AS minutos_falta,
     sum(COALESCE(rp.atraso_minutos, 0)) AS total_atrasos_minutos
    FROM registros_ponto rp
-     JOIN colaboradores c ON c.id = rp.colaborador_id
+     JOIN colaboradores_publicos c ON c.id = rp.colaborador_id
   WHERE rp.horas_trabalhadas IS NOT NULL
   GROUP BY rp.colaborador_id, c.nome_completo, rp.empresa_id, (to_char(rp.data::timestamp with time zone, 'YYYY-MM'::text));
 ```

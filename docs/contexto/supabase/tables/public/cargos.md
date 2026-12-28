@@ -6,10 +6,11 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.cargos_publicos |
 
 
 ## Colunas
@@ -38,6 +39,7 @@
 | cargos_departamento_id_fkey | FOREIGN KEY | `FOREIGN KEY (departamento_id) REFERENCES departamentos(id)` | NO ACTION | NO ACTION | sim |
 | cargos_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | cargos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| trg_comissao_cargo_publicar | t | `TRIGGER DEFERRABLE INITIALLY DEFERRED` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -46,6 +48,7 @@
 |---|---|---|---|
 | public.beneficio_regras_elegibilidade | beneficio_regras_elegibilidade_cargo_id_fkey | cargo_id | NO ACTION |
 | public.cargo_faixas_salariais | cargo_faixas_salariais_cargo_id_fkey | cargo_id | CASCADE |
+| public.colaborador_cargos_historico | colaborador_cargos_historico_cargo_id_fkey | cargo_id | NO ACTION |
 | public.colaboradores | colaboradores_cargo_id_fkey | cargo_id | SET NULL |
 | public.comissao_regras | comissao_regras_cargo_id_fkey | cargo_id | NO ACTION |
 | public.contrato_templates | contrato_templates_cargo_id_fkey | cargo_id | SET NULL |
@@ -63,9 +66,50 @@
 | cargos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX cargos_pkey ON public.cargos USING btree (id)` |
 | idx_cargos_departamento_id | btree | departamento_id | não | sim |  | `CREATE INDEX idx_cargos_departamento_id ON public.cargos USING btree (departamento_id)` |
 | idx_cargos_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_cargos_empresa_id ON public.cargos USING btree (empresa_id)` |
+| uq_cargos_empresa_nome_ativo | btree | empresa_id | sim | sim | `ativo` | `CREATE UNIQUE INDEX uq_cargos_empresa_nome_ativo ON public.cargos USING btree (empresa_id, lower(btrim(nome))) WHERE ativo` |
 
 
 ## Policies (RLS)
+
+### `acesso_por_papel_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+| WITH CHECK |  |
+
+### `acesso_por_papel_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+
+### `acesso_por_papel_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+| WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+
+### `cargos_salario_so_rh`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR sou_ocupante_do_cargo(id))` |
+| WITH CHECK |  |
 
 ### `dp_reader_select`
 
@@ -94,6 +138,7 @@
 |---|---|---|---|---|---|
 | audit_cargos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 | tr_increment_version_cargos | BEFORE | UPDATE | ROW | enabled | public.increment_version |
+| trg_comissao_cargo_publicar | AFTER | UPDATE | ROW | enabled | public.fn_comissao_cargo_publicar |
 | update_cargos_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

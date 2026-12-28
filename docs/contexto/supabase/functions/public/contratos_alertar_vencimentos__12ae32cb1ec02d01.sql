@@ -19,13 +19,12 @@ BEGIN
       AND (cg.alerta_vencimento_enviado_em IS NULL
            OR cg.alerta_vencimento_enviado_em < now() - interval '3 days')
   LOOP
-    INSERT INTO public.notificacoes(empresa_id, user_id, tipo, titulo, mensagem, link, prioridade)
-    SELECT r.empresa_id, ur.user_id, 'contrato_vencendo',
+    INSERT INTO public.notificacoes(empresa_id, user_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
+    SELECT DISTINCT r.empresa_id, ur.user_id, 'contrato_vencendo',
            'Contrato próximo ao vencimento',
            format('Contrato "%s" vence em %s dia(s) — %s. Prorrogue ou converta antes do prazo para evitar conversão automática em prazo indeterminado (CLT Art. 451).',
                   r.tnome, r.dias, to_char(r.data_fim,'DD/MM/YYYY')),
-           format('/admissoes?contrato=%s', r.id),
-           CASE WHEN r.dias <= 3 THEN 'alta' ELSE 'media' END
+           'contrato_gerado', r.id
     FROM public.user_roles ur
     JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = r.empresa_id
     WHERE ur.role IN ('admin','rh');

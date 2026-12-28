@@ -40,14 +40,11 @@ BEGIN
    WHERE id = p_ferias_id
    RETURNING * INTO v_row;
 
-  -- Auditoria unificada (best-effort)
-  BEGIN
-    INSERT INTO public.audit_log_unified (empresa_id, user_id, action, entity_type, entity_id, metadata)
-    VALUES (v_row.empresa_id, v_uid, 'FERIAS_PAGAMENTO_CONFIRMADO', 'ferias', v_row.id,
-      jsonb_build_object('valor', p_valor, 'data_inicio', v_row.data_inicio,
-                         'dias_antecedencia', (v_row.data_inicio - CURRENT_DATE)));
-  EXCEPTION WHEN OTHERS THEN NULL;
-  END;
+  -- Sem engolir erro: era isso que escondia a trilha que nunca foi gravada.
+  INSERT INTO public.audit_log_unified (source_table, empresa_id, user_id, action, entity, entity_id, payload)
+  VALUES ('ferias', v_row.empresa_id, v_uid, 'FERIAS_PAGAMENTO_CONFIRMADO', 'ferias', v_row.id,
+    jsonb_build_object('valor', p_valor, 'data_inicio', v_row.data_inicio,
+                       'dias_antecedencia', (v_row.data_inicio - CURRENT_DATE)));
 
   RETURN v_row;
 END;

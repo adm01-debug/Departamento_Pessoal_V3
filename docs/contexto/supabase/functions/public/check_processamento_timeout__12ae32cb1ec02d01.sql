@@ -8,15 +8,14 @@ BEGIN
     -- Se o status for alterado para 'failed' e o erro contiver 'timeout'
     IF NEW.status = 'failed' AND NEW.erro_log ILIKE '%timeout%' THEN
         INSERT INTO public.security_alerts (
-            title,
-            description,
+            type,
             severity,
-            metadata
+            details
         ) VALUES (
-            'Timeout Detectado na Fila',
-            'A tarefa do tipo ' || NEW.tipo_tarefa || ' (ID: ' || NEW.id || ') falhou por timeout.',
+            'timeout_fila',
             'medium',
-            jsonb_build_object('task_id', NEW.id, 'task_type', NEW.tipo_tarefa)
+            jsonb_build_object('message', 'A tarefa do tipo ' || NEW.tipo_tarefa || ' falhou por timeout.',
+                               'task_id', NEW.id, 'task_type', NEW.tipo_tarefa)
         );
     END IF;
     RETURN NEW;

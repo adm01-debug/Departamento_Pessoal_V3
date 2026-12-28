@@ -9,7 +9,7 @@ DECLARE
   r record;
 BEGIN
   FOR r IN
-    SELECT t.id, t.empresa_id, t.expira_em, t.created_at, t.reminders_enviados,
+    SELECT t.id, t.empresa_id, t.contrato_id, t.expira_em, t.created_at, t.reminders_enviados,
            col.nome_completo
     FROM public.contrato_assinatura_tokens t
     JOIN public.contratos_gerados c ON c.id = t.contrato_id
@@ -23,7 +23,7 @@ BEGIN
       )
       AND (t.ultimo_reminder_at IS NULL OR t.ultimo_reminder_at <= now() - interval '12 hours')
   LOOP
-    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, link, prioridade, created_at)
+    INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id, created_at)
     SELECT DISTINCT
       ur.user_id,
       r.empresa_id,
@@ -33,8 +33,8 @@ BEGIN
              COALESCE(r.nome_completo, 'colaborador'),
              EXTRACT(DAY FROM (now() - r.created_at))::int,
              to_char(r.expira_em, 'DD/MM/YYYY HH24:MI')),
-      '/configuracoes/contratos-templates',
-      CASE WHEN r.expira_em <= now() + interval '1 day' THEN 'alta' ELSE 'media' END,
+      'contrato_gerado',
+      r.contrato_id,
       now()
     FROM public.user_roles ur
     JOIN public.user_empresas ue ON ue.user_id = ur.user_id

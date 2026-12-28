@@ -29,7 +29,7 @@ BEGIN
     WHERE ur.role IN ('admin','rh');
 
     INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
-    SELECT uid, NEW.empresa_id, 'medida_contestada',
+    SELECT uid, NEW.empresa_id, 'aviso',
       'Nova contestação de medida disciplinar',
       COALESCE(v_colab_nome,'Colaborador') || ' contestou a medida. Prazo de resposta em análise.',
       'medida_disciplinar', NEW.id
@@ -39,7 +39,7 @@ BEGIN
   -- Resposta -> notificar colaborador
   IF NEW.contestacao_respondida_em IS NOT NULL AND OLD.contestacao_respondida_em IS NULL AND v_colab_user IS NOT NULL THEN
     INSERT INTO public.notificacoes (user_id, empresa_id, tipo, titulo, mensagem, entidade_tipo, entidade_id)
-    VALUES (v_colab_user, NEW.empresa_id, 'medida_contestacao_resposta',
+    VALUES (v_colab_user, NEW.empresa_id, 'aviso',
       CASE WHEN NEW.contestacao_aceita THEN 'Contestação aceita' ELSE 'Contestação analisada' END,
       COALESCE(NEW.contestacao_resposta, 'Sua contestação foi analisada pelo RH.'),
       'medida_disciplinar', NEW.id);

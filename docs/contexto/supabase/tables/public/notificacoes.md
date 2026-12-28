@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 7 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -56,6 +56,8 @@
 | idx_notificacoes_user_unread | btree | user_id, created_at | não | sim | `(lida = false)` | `CREATE INDEX idx_notificacoes_user_unread ON public.notificacoes USING btree (user_id, created_at DESC) WHERE (lida = false)` |
 | idx_notificacoes_usuario_status | btree | user_id, lida, created_at | não | sim | `(lida = false)` | `CREATE INDEX idx_notificacoes_usuario_status ON public.notificacoes USING btree (user_id, lida, created_at DESC) WHERE (lida = false)` |
 | notificacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX notificacoes_pkey ON public.notificacoes USING btree (id)` |
+| uq_notif_aso_prazo | btree | user_id, entidade_id, data_referencia | sim | sim | `(tipo = 'aso_vencendo'::text)` | `CREATE UNIQUE INDEX uq_notif_aso_prazo ON public.notificacoes USING btree (user_id, entidade_id, data_referencia) WHERE (tipo = 'aso_vencendo'::text)` |
+| uq_notif_backup_semana | btree | user_id, entidade_id, data_referencia | sim | sim | `(tipo = 'backup_parado'::text)` | `CREATE UNIQUE INDEX uq_notif_backup_semana ON public.notificacoes USING btree (user_id, entidade_id, data_referencia) WHERE (tipo = 'backup_parado'::text)` |
 | uq_notif_ferias_d5_dia | btree | user_id, entidade_tipo, entidade_id, data_referencia | sim | sim | `(tipo = 'ferias_pagamento_d5'::text)` | `CREATE UNIQUE INDEX uq_notif_ferias_d5_dia ON public.notificacoes USING btree (user_id, entidade_tipo, entidade_id, data_referencia) WHERE (tipo = 'ferias_pagamento_d5'::text)` |
 
 
@@ -80,6 +82,36 @@
 | roles | authenticated, dp_mcp_role |
 | USING | `((auth.uid() = user_id) AND (lida = true))` |
 | WITH CHECK |  |
+
+### `notificacoes_do_destinatario_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((user_id = auth.uid()) OR is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `notificacoes_do_destinatario_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((user_id = auth.uid()) OR is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `notificacoes_do_destinatario_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((user_id = auth.uid()) OR is_admin(auth.uid()))` |
+| WITH CHECK | `((user_id = auth.uid()) OR is_admin(auth.uid()))` |
 
 ### `notificacoes_select_policy`
 

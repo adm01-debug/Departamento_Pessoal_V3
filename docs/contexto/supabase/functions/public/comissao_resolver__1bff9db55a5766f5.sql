@@ -5,8 +5,21 @@ CREATE OR REPLACE FUNCTION public.comissao_resolver(_empresa_id uuid, _colaborad
  SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $function$
   WITH colab AS (
-    SELECT c.id, c.cargo_id, c.cargo
+    -- Cargo na data: a ultima linha registrada entre as que ja tinham comecado; antes da primeira, a mais
+    -- antiga; sem nenhuma, o do cadastro.
+    SELECT c.id,
+           CASE WHEN h.id IS NULL THEN c.cargo_id ELSE h.cargo_id END AS cargo_id,
+           CASE WHEN h.id IS NULL THEN c.cargo ELSE h.cargo END AS cargo
       FROM public.colaboradores c
+      LEFT JOIN LATERAL (
+        SELECT x.id, x.cargo_id, x.cargo
+          FROM public.colaborador_cargos_historico x
+         WHERE x.colaborador_id = c.id AND x.empresa_id = _empresa_id
+         ORDER BY (x.desde <= _data) DESC,
+                  CASE WHEN x.desde <= _data THEN x.registrado_em END DESC,
+                  x.desde, x.registrado_em DESC
+         LIMIT 1
+      ) h ON true
      WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id
   ), vigentes AS (
     SELECT r.* FROM public.comissao_regras r
@@ -16,7 +29,7 @@ AS $function$
     SELECT 1 AS ordem, v.percentual, 'pessoa'::text AS origem, v.id, v.vigencia_inicio
       FROM vigentes v JOIN colab ON v.colaborador_id = colab.id
     UNION ALL
-    -- Cargo: pelo vinculo; sem vinculo, pelo nome do cargo no cadastro.
+    -- Cargo: pelo vinculo; sem vinculo, pelo nome do cargo.
     SELECT 2, v.percentual, 'cargo', v.id, v.vigencia_inicio
       FROM colab
       JOIN public.cargos k ON k.empresa_id = _empresa_id
@@ -31,7 +44,7 @@ AS $function$
                WHERE h.empresa_id = _empresa_id AND h.papel = 'padrao'
                  AND (h.alterado_em AT TIME ZONE 'America/Sao_Paulo')::date <= _data
                ORDER BY h.alterado_em DESC LIMIT 1),
-             (SELECT h.percentual_anterior FROM public.comissao_percentual_historico h
+             (SELECT COALESCE(h.percentual_anterior, 4) FROM public.comissao_percentual_historico h
                WHERE h.empresa_id = _empresa_id AND h.papel = 'padrao'
                ORDER BY h.alterado_em LIMIT 1),
              (SELECT nullif(p.valor, '')::numeric FROM public.parametros_sistema p

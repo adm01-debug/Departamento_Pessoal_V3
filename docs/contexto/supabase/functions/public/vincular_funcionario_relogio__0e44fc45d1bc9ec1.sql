@@ -51,5 +51,17 @@ BEGIN
          updated_at = now()
    WHERE dispositivo_id = v_func.dispositivo_id
      AND funcionario_codigo = v_func.codigo;
+
+  -- Quem tinha este codigo antes: os dias dele nas outras sedes sao revistos, para o RH ser avisado
+  -- das batidas que ficaram sem marcacao.
+  IF v_func.colaborador_id IS DISTINCT FROM _colaborador_id THEN
+    UPDATE public.ponto_rep_dias o
+       SET processado_em = NULL, updated_at = now()
+      FROM public.ponto_rep_funcionarios f, public.ponto_rep_dias d
+     WHERE f.colaborador_id = v_func.colaborador_id AND f.dispositivo_id <> v_func.dispositivo_id
+       AND o.dispositivo_id = f.dispositivo_id AND o.funcionario_codigo = f.codigo
+       AND d.dispositivo_id = v_func.dispositivo_id AND d.funcionario_codigo = v_func.codigo
+       AND o.data BETWEEN d.data - 1 AND d.data + 1;
+  END IF;
 END
 $function$

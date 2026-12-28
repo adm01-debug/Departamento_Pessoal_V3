@@ -13,6 +13,9 @@ DECLARE
   v_local_id uuid;
   v_dentro boolean := true;
   v_distancia numeric;
+  v_data date := p_data;
+  v_hora time := p_hora;
+  v_motivo text := NULLIF(btrim(p_metadata ->> 'motivo_ajuste'), '');
 BEGIN
   SELECT empresa_id, local_trabalho_id INTO v_real_empresa_id, v_local_id
     FROM public.colaboradores WHERE id = p_colaborador_id;
@@ -20,10 +23,30 @@ BEGIN
     RAISE EXCEPTION 'Empresa informada nao corresponde ao colaborador';
   END IF;
 
+  IF p_tipo IS NULL OR p_tipo NOT IN ('entrada', 'saida') THEN
+    RAISE EXCEPTION 'Tipo de batida inválido.' USING ERRCODE = '22023';
+  END IF;
   IF NOT (public.sou_o_colaborador(p_colaborador_id)
           OR public.pode_gerir_rh(p_empresa_id)
           OR public.pode_gerir_pessoas(p_empresa_id)) THEN
     RAISE EXCEPTION 'Sem permissao para registrar ponto deste colaborador';
+  END IF;
+
+  -- Vale o relógio do servidor. Data e hora informadas só entram como correção: com motivo, e por quem pode
+  -- decidir o ajuste desta pessoa (RH, ou o gestor para a equipe). Para os demais, horário diferente é pedido de ajuste.
+  IF v_motivo IS NOT NULL THEN
+    IF NOT public.pode_decidir_ajuste_ponto(p_empresa_id, p_colaborador_id) THEN
+      RAISE EXCEPTION 'Horário diferente do atual é pedido de ajuste de ponto.' USING ERRCODE = '42501';
+    END IF;
+    IF v_data IS NULL OR v_hora IS NULL OR (v_data + v_hora) > (now() AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes' THEN
+      RAISE EXCEPTION 'Informe data e hora que já passaram.' USING ERRCODE = '22023';
+    END IF;
+  ELSE
+    v_data := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+    v_hora := date_trunc('minute', now() AT TIME ZONE 'America/Sao_Paulo')::time;
+  END IF;
+  IF public.ponto_periodo_fechado(v_data) THEN
+    RAISE EXCEPTION 'Período de ponto fechado: a batida não pode ser incluída.' USING ERRCODE = 'check_violation';
   END IF;
 
   -- Geofence conferido aqui, nunca confiando em p_dentro_raio.
@@ -49,27 +72,36 @@ BEGIN
   END IF;
 
   PERFORM pg_advisory_xact_lock(
-    hashtext(p_colaborador_id::text || p_data::text)
+    hashtext(p_colaborador_id::text || v_data::text)
   );
 
-  SELECT COALESCE(MAX(ordem), 0) + 1
+  -- 1 a 12 sao as posicoes do relogio: o lancamento feito por pessoa vem depois delas
+  SELECT GREATEST(COALESCE(MAX(ordem), 0), CASE WHEN v_motivo IS NOT NULL THEN 12 ELSE 0 END) + 1
     INTO v_ordem
     FROM public.batidas_ponto
    WHERE colaborador_id = p_colaborador_id
-     AND data = p_data;
+     AND data = v_data;
 
   INSERT INTO public.batidas_ponto (
     colaborador_id, empresa_id, data, hora, ordem, tipo, origem,
     latitude, longitude, precisao_metros, dispositivo_id,
-    dentro_raio, timezone, hash_integridade, audit_sha256,
-    audit_conformidade, foto_biometria_url, metadata
+    dentro_raio, timezone, foto_biometria_url, ajustado, ajustado_por, motivo_ajuste, device_metadata
+    -- hash_integridade fica de fora de proposito: trg_enforce_batida_ponto_hash sela o que foi gravado.
   ) VALUES (
-    p_colaborador_id, p_empresa_id, p_data, p_hora, v_ordem, p_tipo, p_origem,
+    p_colaborador_id, p_empresa_id, v_data, v_hora, v_ordem, p_tipo,
+    CASE WHEN v_motivo IS NOT NULL THEN 'ajuste_manual' ELSE 'web' END,
     p_latitude, p_longitude, p_precisao_metros, p_dispositivo_id,
-    v_dentro, p_timezone, p_hash_integridade, p_hash_integridade,
-    true, p_foto_biometria_url, p_metadata
+    v_dentro, p_timezone, p_foto_biometria_url,
+    v_motivo IS NOT NULL, CASE WHEN v_motivo IS NOT NULL THEN auth.uid()::text END, v_motivo,
+    -- as marcas de correcao sao do banco, nao de quem chama
+    (COALESCE(p_metadata, '{}'::jsonb) - ARRAY['solicitacao_ajuste_id', 'ajustes', 'corrige_batida', 'batidas_antes', 'hora_original']) || jsonb_strip_nulls(jsonb_build_object('device_hash', p_hash_integridade))
   )
   RETURNING * INTO v_batida;
+
+  IF v_motivo IS NOT NULL THEN
+    INSERT INTO public.ponto_auditoria (tabela_nome, registro_id, acao, dados_novos, usuario_id, justificativa)
+    VALUES ('batidas_ponto', v_batida.id, 'INSERT', jsonb_build_object('data', v_data, 'hora', v_hora, 'tipo', p_tipo), auth.uid(), v_motivo);
+  END IF;
 
   RETURN v_batida;
 END;

@@ -6,21 +6,15 @@ CREATE OR REPLACE FUNCTION public.fn_alert_severe_disciplinary_measure()
 AS $function$
 BEGIN
     IF (NEW.tipo = 'justa_causa' OR NEW.tipo = 'suspensao') THEN
-        INSERT INTO public.notificacoes (
-            user_id,
-            titulo,
-            mensagem,
-            tipo,
-            lida
-        )
-        SELECT 
-            user_id,
+        -- so quem e do RH ou administrador da empresa da medida
+        INSERT INTO public.notificacoes (user_id, empresa_id, titulo, mensagem, tipo, lida, entidade_tipo, entidade_id)
+        SELECT DISTINCT ur.user_id, NEW.empresa_id,
             'ALERTA CRÍTICO: Medida Disciplinar Grave',
             'O colaborador ' || (SELECT nome_completo FROM public.colaboradores WHERE id = NEW.colaborador_id) || ' recebeu uma ' || NEW.tipo || '.',
-            'urgente',
-            false
-        FROM public.user_roles 
-        WHERE role IN ('admin', 'rh');
+            'alerta', false, 'medida_disciplinar', NEW.id
+        FROM public.user_roles ur
+        JOIN public.user_empresas ue ON ue.user_id = ur.user_id AND ue.empresa_id = NEW.empresa_id
+        WHERE ur.role IN ('admin', 'rh');
     END IF;
     RETURN NEW;
 END;

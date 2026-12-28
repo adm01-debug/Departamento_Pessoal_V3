@@ -1339,6 +1339,14 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261225110000 | [comissao_regras_cargo_pessoa](migrations/20261225110000_comissao_regras_cargo_pessoa.sql) | 1 |
 | 20261225120000 | [folha_ponto_restritos_rh](migrations/20261225120000_folha_ponto_restritos_rh.sql) | 1 |
 | 20261225130000 | [carga_colaboradores_bitrix](migrations/20261225130000_carga_colaboradores_bitrix.sql) | 1 |
+| 20261225200000 | [acesso_por_papel_tabelas_abertas](migrations/20261225200000_acesso_por_papel_tabelas_abertas.sql) | 1 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 1 |
+| 20261227090000 | [base_carga_unica_pessoas](migrations/20261227090000_base_carga_unica_pessoas.sql) | 1 |
+| 20261227093000 | [relogio_pessoa_em_duas_sedes](migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql) | 1 |
+| 20261227100000 | [gestor_ve_equipe_sem_dado_pessoal](migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql) | 1 |
+| 20261227110000 | [comissao_percentual_definido_evento](migrations/20261227110000_comissao_percentual_definido_evento.sql) | 1 |
 | 20261227130000 | [guardar_tudo_expurgos_recusam](migrations/20261227130000_guardar_tudo_expurgos_recusam.sql) | 1 |
 | 20261227135000 | [vinculos_voltam_e_arquivo_nao_se_apaga](migrations/20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql) | 1 |
+| 20261227140000 | [comissao_cargo_na_data](migrations/20261227140000_comissao_cargo_na_data.sql) | 1 |
+| 20261227150000 | [avisos_exame_backup_ip_e_cargos](migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql) | 1 |
+| 20261227160000 | [gravacoes_que_falhavam](migrations/20261227160000_gravacoes_que_falhavam.sql) | 1 |

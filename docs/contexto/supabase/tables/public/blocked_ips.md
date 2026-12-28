@@ -63,6 +63,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| audit_blocked_ips | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 | tr_updated_at_blocked_ips | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

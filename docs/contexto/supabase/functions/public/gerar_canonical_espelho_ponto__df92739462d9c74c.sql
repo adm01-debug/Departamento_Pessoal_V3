@@ -39,6 +39,7 @@ BEGIN
   INTO v_batidas
   FROM public.batidas_ponto b
   WHERE b.colaborador_id = _colaborador_id
+    AND b.desconsiderada_em IS NULL
     AND b.data BETWEEN v_inicio AND v_fim;
 
   RETURN jsonb_build_object(

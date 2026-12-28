@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -53,6 +53,26 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM inscricoes_cursos ic   WHERE ((ic.id = treinamento_feedback.inscricao_id) AND ((ic.empresa_id IS NULL) OR pertence_a_empresa(ic.empresa_id)))))` |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM inscricoes_cursos ic   WHERE ((ic.id = treinamento_feedback.inscricao_id) AND ((ic.empresa_id IS NULL) OR pertence_a_empresa(ic.empresa_id)))))` |
+
+### `acesso_por_papel_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
+| WITH CHECK |  |
+
+### `acesso_por_papel_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
+| WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 
 
 ## Triggers

@@ -15,7 +15,7 @@ BEGIN
         updated_at = now()
     WHERE id = _despesa_id
       AND status = 'pendente'
-      AND empresa_id IN (SELECT get_user_empresas(auth.uid()))
+      AND public.pode_gerir_pessoas(empresa_id)
     RETURNING * INTO _row;
 
   IF _row.id IS NULL THEN

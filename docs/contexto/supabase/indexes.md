@@ -121,7 +121,7 @@ Uso e tamanho em `stats.md`.
 | public.banco_horas_config | banco_horas_config_pkey | btree | id | sim | sim |  |
 | public.banco_horas_config | uq_banco_horas_config_empresa | btree | empresa_id | sim | sim |  |
 | public.batidas_ponto | batidas_ponto_colaborador_id_data_ordem_key | btree | colaborador_id, data, ordem | sim | sim |  |
-| public.batidas_ponto | batidas_ponto_no_duplicate_batida | btree | colaborador_id, data, hora, tipo | sim | sim |  |
+| public.batidas_ponto | batidas_ponto_no_duplicate_batida | btree | colaborador_id, data, hora, tipo | sim | sim | `(desconsiderada_em IS NULL)` |
 | public.batidas_ponto | batidas_ponto_pkey | btree | id | sim | sim |  |
 | public.batidas_ponto | idx_batidas_anomalia_partial | btree | empresa_id, data | não | sim | `(anomalia_detectada = true)` |
 | public.batidas_ponto | idx_batidas_colab_data | btree | colaborador_id, data | não | sim |  |
@@ -133,6 +133,7 @@ Uso e tamanho em `stats.md`.
 | public.batidas_ponto | idx_batidas_ponto_data | btree | data | não | sim |  |
 | public.batidas_ponto | idx_batidas_ponto_empresa_data | btree | empresa_id, data | não | sim |  |
 | public.batidas_ponto | idx_batidas_ponto_empresa_id | btree | empresa_id | não | sim |  |
+| public.batidas_ponto | idx_batidas_ponto_substituida_por | btree | substituida_por | não | sim | `(substituida_por IS NOT NULL)` |
 | public.beneficiarios_plano | beneficiarios_plano_pkey | btree | id | sim | sim |  |
 | public.beneficiarios_plano | idx_beneficiarios_plano_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.beneficiarios_plano | idx_beneficiarios_plano_plano_saude_id | btree | plano_saude_id | não | sim |  |
@@ -187,6 +188,7 @@ Uso e tamanho em `stats.md`.
 | public.cargos | cargos_pkey | btree | id | sim | sim |  |
 | public.cargos | idx_cargos_departamento_id | btree | departamento_id | não | sim |  |
 | public.cargos | idx_cargos_empresa_id | btree | empresa_id | não | sim |  |
+| public.cargos | uq_cargos_empresa_nome_ativo | btree | empresa_id | sim | sim | `ativo` |
 | public.catalogo_cursos | catalogo_cursos_pkey | btree | id | sim | sim |  |
 | public.catalogo_cursos | idx_catalogo_cursos_empresa_id | btree | empresa_id | não | sim |  |
 | public.catalogo_infracoes | catalogo_infracoes_empresa_id_codigo_key | btree | empresa_id, codigo | sim | sim |  |
@@ -239,6 +241,10 @@ Uso e tamanho em `stats.md`.
 | public.colaborador_beneficios | colaborador_beneficios_pkey | btree | id | sim | sim |  |
 | public.colaborador_beneficios | idx_colaborador_beneficios_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.colaborador_beneficios | idx_colaborador_beneficios_empresa | btree | empresa_id | não | sim | `(empresa_id IS NOT NULL)` |
+| public.colaborador_cargos_historico | colaborador_cargos_historico_pkey | btree | id | sim | sim |  |
+| public.colaborador_cargos_historico | idx_colaborador_cargos_historico | btree | colaborador_id, registrado_em | não | sim |  |
+| public.colaborador_cargos_historico | idx_colaborador_cargos_historico_cargo | btree | cargo_id | não | sim | `(cargo_id IS NOT NULL)` |
+| public.colaborador_cargos_historico | idx_colaborador_cargos_historico_empresa | btree | empresa_id | não | sim |  |
 | public.colaborador_lotacoes | colaborador_lotacoes_pkey | btree | id | sim | sim |  |
 | public.colaborador_lotacoes | colaborador_lotacoes_principal_unica | btree | colaborador_id | sim | sim | `(principal = true)` |
 | public.colaborador_lotacoes | colaborador_lotacoes_vinculo_unico | btree | colaborador_id, lotacao_id | sim | sim |  |
@@ -270,11 +276,16 @@ Uso e tamanho em `stats.md`.
 | public.colaboradores | idx_colaboradores_empresa_status_admissao | btree | empresa_id, status, data_admissao | não | sim | `(status = 'ativo'::status_colaborador)` |
 | public.colaboradores | idx_colaboradores_genero_documento_id | btree | genero_documento_id | não | sim |  |
 | public.colaboradores | idx_colaboradores_gestor_ferias_id | btree | gestor_ferias_id | não | sim |  |
+| public.colaboradores | idx_colaboradores_jornada_id | btree | jornada_id | não | sim | `(jornada_id IS NOT NULL)` |
 | public.colaboradores | idx_colaboradores_local_trabalho_id | btree | local_trabalho_id | não | sim |  |
 | public.colaboradores | idx_colaboradores_nacionalidade_id | btree | nacionalidade_id | não | sim |  |
 | public.colaboradores | idx_colaboradores_tipo_pagamento_id | btree | tipo_pagamento_id | não | sim |  |
 | public.colaboradores | idx_colaboradores_tipo_salario_id | btree | tipo_salario_id | não | sim |  |
 | public.colaboradores | ux_colaboradores_cpf_hash | btree | cpf_hash | sim | sim | `(cpf_hash IS NOT NULL)` |
+| public.colaboradores_conferencia | colaboradores_conferencia_pkey | btree | id | sim | sim |  |
+| public.colaboradores_conferencia | idx_colaboradores_conferencia_colaborador | btree | colaborador_id | não | sim |  |
+| public.colaboradores_conferencia | idx_colaboradores_conferencia_empresa | btree | empresa_id, situacao, aberta_em | não | sim |  |
+| public.colaboradores_conferencia | uq_colaboradores_conferencia_pendente | btree | colaborador_id, campo | sim | sim | `(situacao = 'pendente'::text)` |
 | public.colaboradores_pin | colaboradores_pin_pkey | btree | colaborador_id | sim | sim |  |
 | public.colaboradores_pin | idx_colaboradores_pin_updated_by | btree | updated_by | não | sim |  |
 | public.colaboradores_pin | idx_colaboradores_pin_updated_by_fk | btree | updated_by | não | sim |  |
@@ -854,6 +865,10 @@ Uso e tamanho em `stats.md`.
 | public.lancamentos_folha | idx_lancamentos_folha_holerite_id | btree | holerite_id | não | sim |  |
 | public.lancamentos_folha | idx_lancamentos_folha_rubrica_id | btree | rubrica_id | não | sim |  |
 | public.lancamentos_folha | lancamentos_folha_pkey | btree | id | sim | sim |  |
+| public.legado_people_hub | idx_legado_people_hub_colaborador | btree | colaborador_id, tabela_origem | não | sim | `(colaborador_id IS NOT NULL)` |
+| public.legado_people_hub | idx_legado_people_hub_pessoa | btree | empresa_id, pessoa_origem_id | não | sim | `(pessoa_origem_id IS NOT NULL)` |
+| public.legado_people_hub | legado_people_hub_origem_key | btree | empresa_id, tabela_origem, id_origem | sim | sim |  |
+| public.legado_people_hub | legado_people_hub_pkey | btree | id | sim | sim |  |
 | public.lgpd_consentimentos | idx_lgpd_consentimentos_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.lgpd_consentimentos | idx_lgpd_consentimentos_empresa_id | btree | empresa_id | não | sim |  |
 | public.lgpd_consentimentos | lgpd_consentimentos_pkey | btree | id | sim | sim |  |
@@ -968,6 +983,8 @@ Uso e tamanho em `stats.md`.
 | public.notificacoes | idx_notificacoes_user_unread | btree | user_id, created_at | não | sim | `(lida = false)` |
 | public.notificacoes | idx_notificacoes_usuario_status | btree | user_id, lida, created_at | não | sim | `(lida = false)` |
 | public.notificacoes | notificacoes_pkey | btree | id | sim | sim |  |
+| public.notificacoes | uq_notif_aso_prazo | btree | user_id, entidade_id, data_referencia | sim | sim | `(tipo = 'aso_vencendo'::text)` |
+| public.notificacoes | uq_notif_backup_semana | btree | user_id, entidade_id, data_referencia | sim | sim | `(tipo = 'backup_parado'::text)` |
 | public.notificacoes | uq_notif_ferias_d5_dia | btree | user_id, entidade_tipo, entidade_id, data_referencia | sim | sim | `(tipo = 'ferias_pagamento_d5'::text)` |
 | public.notificacoes_admissao | idx_notificacoes_admissao_admissao_id | btree | admissao_id | não | sim |  |
 | public.notificacoes_admissao | notificacoes_admissao_pkey | btree | id | sim | sim |  |
@@ -1115,7 +1132,7 @@ Uso e tamanho em `stats.md`.
 | public.ponto_rep_funcionarios | idx_ponto_rep_funcionarios_empresa | btree | empresa_id | não | sim |  |
 | public.ponto_rep_funcionarios | ponto_rep_funcionarios_dispositivo_codigo_key | btree | dispositivo_id, codigo | sim | sim |  |
 | public.ponto_rep_funcionarios | ponto_rep_funcionarios_pkey | btree | id | sim | sim |  |
-| public.ponto_rep_funcionarios | ux_ponto_rep_funcionarios_colaborador_por_empresa | btree | empresa_id, colaborador_id | sim | sim | `(colaborador_id IS NOT NULL)` |
+| public.ponto_rep_funcionarios | ux_ponto_rep_funcionarios_colaborador_por_relogio | btree | dispositivo_id, colaborador_id | sim | sim | `(colaborador_id IS NOT NULL)` |
 | public.ponto_rep_horarios | idx_ponto_rep_horarios_empresa | btree | empresa_id | não | sim |  |
 | public.ponto_rep_horarios | ponto_rep_horarios_dispositivo_codigo_dia_key | btree | dispositivo_id, codigo, dia_semana | sim | sim |  |
 | public.ponto_rep_horarios | ponto_rep_horarios_pkey | btree | id | sim | sim |  |

@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
-| usada por views | public.colaboradores_publicos, public.excecoes_ponto, public.mv_ferias_balance, public.mv_fgts_passivo, public.mv_headcount_daily, public.mv_provisao_13, public.mv_saldo_ferias, public.mv_turnover_rate, public.pontos_abertos, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
+| usada por views | public.colaboradores_publicos, public.mv_ferias_balance, public.mv_fgts_passivo, public.mv_headcount_daily, public.mv_provisao_13, public.mv_saldo_ferias, public.mv_turnover_rate, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_colaboradores_situacao_cadastro, public.vw_ferias_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado |
 
 
 ## Colunas
@@ -68,7 +68,7 @@
 | 49 | `matricula` | `text` | sim |  |  |  |
 | 50 | `data_admissao` | `date` | sim |  |  |  |
 | 51 | `data_desligamento` | `date` | sim |  |  |  |
-| 52 | `tipo_contrato` | `tipo_contrato` | não | `'clt'::tipo_contrato` |  |  |
+| 52 | `tipo_contrato` | `tipo_contrato` | sim | `'clt'::tipo_contrato` |  |  |
 | 53 | `cargo` | `text` | não |  |  |  |
 | 54 | `departamento` | `text` | não |  |  |  |
 | 55 | `centro_custo` | `text` | sim |  |  |  |
@@ -170,6 +170,7 @@
 | 151 | `insalubridade_grau` | `text` | sim |  |  | Grau de insalubridade em percentual do salario minimo (NR-15): 10, 20 ou 40. NULL = sem adicional. |
 | 152 | `periculosidade` | `boolean` | não | `false` |  | Adicional de periculosidade de 30% do salario base (CLT art. 193). |
 | 153 | `cadastro_incompleto` | `boolean` | não | `false` |  |  |
+| 154 | `jornada_id` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -192,10 +193,11 @@
 | colaboradores_incompleto_nunca_ativo | CHECK | `CHECK (NOT cadastro_incompleto OR (status::text = ANY (ARRAY['pendente'::text, 'desligado'::text])))` |  |  | sim |
 | colaboradores_insalubridade_grau_check | CHECK | `CHECK (insalubridade_grau IS NULL OR (insalubridade_grau = ANY (ARRAY['10'::text, '20'::text, '40'::text])))` |  |  | sim |
 | colaboradores_intervalo_positivo | CHECK | `CHECK (intervalo_minutos IS NULL OR intervalo_minutos >= 0)` |  |  | sim |
+| colaboradores_jornada_id_fkey | FOREIGN KEY | `FOREIGN KEY (jornada_id) REFERENCES jornadas(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_matricula_key | UNIQUE | `UNIQUE (matricula)` |  |  | sim |
 | colaboradores_nacionalidade_id_fkey | FOREIGN KEY | `FOREIGN KEY (nacionalidade_id) REFERENCES nacionalidades(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_nome_completo_minimo | CHECK | `CHECK (nome_completo IS NULL OR length(btrim(nome_completo)) >= 3) NOT VALID` |  |  | não |
-| colaboradores_obrigatorios_quando_completo | CHECK | `CHECK (cadastro_incompleto OR cpf IS NOT NULL AND nome_mae IS NOT NULL AND data_admissao IS NOT NULL)` |  |  | sim |
+| colaboradores_obrigatorios_quando_completo | CHECK | `CHECK (cadastro_incompleto OR cpf IS NOT NULL AND nome_mae IS NOT NULL AND data_admissao IS NOT NULL AND tipo_contrato IS NOT NULL)` |  |  | sim |
 | colaboradores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | colaboradores_salario_base_nao_negativo | CHECK | `CHECK (salario_base IS NULL OR salario_base >= 0::numeric)` |  |  | sim |
 | colaboradores_salario_nao_negativo | CHECK | `CHECK (salario_base >= 0::numeric)` |  |  | sim |
@@ -204,6 +206,7 @@
 | colaboradores_tipo_salario_id_fkey | FOREIGN KEY | `FOREIGN KEY (tipo_salario_id) REFERENCES tipos_salario(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_uf_duas_letras | CHECK | `CHECK (uf IS NULL OR length(btrim(uf)) <= 2)` |  |  | sim |
 | colaboradores_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| trg_comissao_colaborador_publicar | t | `TRIGGER DEFERRABLE INITIALLY DEFERRED` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -226,9 +229,11 @@
 | public.beneficios_colaboradores | beneficios_colaboradores_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.cnab_itens | cnab_itens_colaborador_id_fkey | colaborador_id | SET NULL |
 | public.colaborador_beneficios | colaborador_beneficios_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.colaborador_cargos_historico | colaborador_cargos_historico_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.colaborador_lotacoes | colaborador_lotacoes_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.colaboradores | colaboradores_gestor_ferias_id_fkey | gestor_ferias_id | NO ACTION |
 | public.colaboradores | colaboradores_supervisor_id_fkey | supervisor_id | NO ACTION |
+| public.colaboradores_conferencia | colaboradores_conferencia_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.colaboradores_pin | colaboradores_pin_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.colaboradores_pin_origem | colaboradores_pin_origem_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.comissao_regras | comissao_regras_colaborador_id_fkey | colaborador_id | NO ACTION |
@@ -272,6 +277,7 @@
 | public.holerites | holerites_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.inscricoes_cursos | inscricoes_cursos_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.itens_folha | itens_folha_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.legado_people_hub | legado_people_hub_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.lgpd_consentimentos | lgpd_consentimentos_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.lgpd_solicitacoes | lgpd_solicitacoes_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.lotacoes | lotacoes_colaborador_id_fkey | colaborador_id | CASCADE |
@@ -350,6 +356,7 @@
 | idx_colaboradores_empresa_status_admissao | btree | empresa_id, status, data_admissao | não | sim | `(status = 'ativo'::status_colaborador)` | `CREATE INDEX idx_colaboradores_empresa_status_admissao ON public.colaboradores USING btree (empresa_id, status, data_admissao DESC) WHERE (status = 'ativo'::status_colaborador)` |
 | idx_colaboradores_genero_documento_id | btree | genero_documento_id | não | sim |  | `CREATE INDEX idx_colaboradores_genero_documento_id ON public.colaboradores USING btree (genero_documento_id)` |
 | idx_colaboradores_gestor_ferias_id | btree | gestor_ferias_id | não | sim |  | `CREATE INDEX idx_colaboradores_gestor_ferias_id ON public.colaboradores USING btree (gestor_ferias_id)` |
+| idx_colaboradores_jornada_id | btree | jornada_id | não | sim | `(jornada_id IS NOT NULL)` | `CREATE INDEX idx_colaboradores_jornada_id ON public.colaboradores USING btree (jornada_id) WHERE (jornada_id IS NOT NULL)` |
 | idx_colaboradores_local_trabalho_id | btree | local_trabalho_id | não | sim |  | `CREATE INDEX idx_colaboradores_local_trabalho_id ON public.colaboradores USING btree (local_trabalho_id)` |
 | idx_colaboradores_nacionalidade_id | btree | nacionalidade_id | não | sim |  | `CREATE INDEX idx_colaboradores_nacionalidade_id ON public.colaboradores USING btree (nacionalidade_id)` |
 | idx_colaboradores_tipo_pagamento_id | btree | tipo_pagamento_id | não | sim |  | `CREATE INDEX idx_colaboradores_tipo_pagamento_id ON public.colaboradores USING btree (tipo_pagamento_id)` |
@@ -386,7 +393,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id))` |
+| USING | `pode_gerir_rh(empresa_id)` |
 | WITH CHECK |  |
 
 ### `dp_reader_select`
@@ -410,8 +417,11 @@
 | tr_increment_version_colab | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_audit_delete_colaboradores | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | trg_colab_cpf_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colab_cpf_hash |
+| trg_colaborador_cargo_historico | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_cargo_historico |
 | trg_colaborador_conclui_cadastro | BEFORE | UPDATE | ROW | enabled | public.fn_colaborador_conclui_cadastro |
+| trg_colaborador_liga_cargo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_liga_cargo |
 | trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |
+| trg_comissao_colaborador_publicar | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_comissao_colaborador_publicar |
 | trg_prevent_empty_empresa_colaboradores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
 | update_colaboradores_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

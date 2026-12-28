@@ -27,7 +27,7 @@ BEGIN
     'valid', true,
     'medida_id', md.id,
     'tipo', md.tipo,
-    'motivo', md.motivo,
+    'motivo', 'Art. ' || md.artigo_clt || ' da CLT',
     'descricao', md.descricao,
     'data_ocorrencia', md.data_ocorrencia,
     'empresa_nome', e.nome_fantasia,

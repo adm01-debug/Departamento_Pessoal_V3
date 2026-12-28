@@ -51,7 +51,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(is_admin(auth.uid()) OR ((has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` |
+| USING | `(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))` |
 | WITH CHECK |  |
 
 

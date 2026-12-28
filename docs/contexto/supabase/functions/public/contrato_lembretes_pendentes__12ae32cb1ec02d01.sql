@@ -27,11 +27,7 @@ BEGIN
     v_proc := v_proc + 1;
     v_dias_restantes := GREATEST(0, EXTRACT(DAY FROM r.expira_em - now())::int);
 
-    INSERT INTO public.contrato_token_eventos (token_id, contrato_id, evento, detalhes)
-    VALUES (r.id, r.contrato_id, 'reminder_enviado',
-            jsonb_build_object('dias_restantes', v_dias_restantes,
-                               'destinatario', r.email_destinatario,
-                               'tentativa', COALESCE(r.reminders_enviados, 0) + 1));
+    -- a trilha do lembrete e do gatilho trg_contrato_token_auditar, quando o contador sobe la embaixo
 
     SELECT ur.user_id INTO v_gestor
     FROM public.user_empresas ue

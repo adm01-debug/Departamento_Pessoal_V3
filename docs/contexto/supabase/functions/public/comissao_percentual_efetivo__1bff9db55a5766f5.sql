@@ -7,7 +7,7 @@ AS $function$
 BEGIN
   -- Com sessao: quem gere a comissao, ou a propria pessoa.
   IF auth.uid() IS NOT NULL
-     AND NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false)
+     AND NOT coalesce(public.comissao_pode_ver(_empresa_id), false)
      AND NOT EXISTS (SELECT 1 FROM public.colaboradores c
                       WHERE c.id = _colaborador_id AND c.empresa_id = _empresa_id AND c.user_id = auth.uid()) THEN
     RAISE EXCEPTION 'sem permissao para ler esta comissao' USING ERRCODE = '42501';

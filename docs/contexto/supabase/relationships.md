@@ -41,6 +41,7 @@
 | public.banco_horas_config | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.batidas_ponto | colaborador_id | public.colaboradores | id | RESTRICT | NO ACTION |
 | public.batidas_ponto | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.batidas_ponto | substituida_por | public.batidas_ponto | id | NO ACTION | NO ACTION |
 | public.beneficiarios_plano | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.beneficiarios_plano | plano_saude_id | public.planos_saude | id | CASCADE | NO ACTION |
 | public.beneficiarios_seguro | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
@@ -88,6 +89,9 @@
 | public.colaborador_beneficios | beneficio_id | public.beneficios | id | CASCADE | NO ACTION |
 | public.colaborador_beneficios | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.colaborador_beneficios | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.colaborador_cargos_historico | cargo_id | public.cargos | id | NO ACTION | NO ACTION |
+| public.colaborador_cargos_historico | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.colaborador_cargos_historico | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.colaborador_lotacoes | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.colaborador_lotacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.colaborador_lotacoes | lotacao_id | public.lotacoes | id | CASCADE | NO ACTION |
@@ -98,11 +102,14 @@
 | public.colaboradores | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.colaboradores | genero_documento_id | public.generos_documento | id | NO ACTION | NO ACTION |
 | public.colaboradores | gestor_ferias_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.colaboradores | jornada_id | public.jornadas | id | NO ACTION | NO ACTION |
 | public.colaboradores | nacionalidade_id | public.nacionalidades | id | NO ACTION | NO ACTION |
 | public.colaboradores | supervisor_id | public.colaboradores | id | NO ACTION | NO ACTION |
 | public.colaboradores | tipo_pagamento_id | public.tipos_pagamento | id | NO ACTION | NO ACTION |
 | public.colaboradores | tipo_salario_id | public.tipos_salario | id | NO ACTION | NO ACTION |
 | public.colaboradores | user_id | auth.users | id | SET NULL | NO ACTION |
+| public.colaboradores_conferencia | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.colaboradores_conferencia | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.colaboradores_pin | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.colaboradores_pin | updated_by | auth.users | id | NO ACTION | NO ACTION |
 | public.colaboradores_pin_origem | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
@@ -322,6 +329,8 @@
 | public.lancamentos_contabeis | folha_id | public.folhas_pagamento | id | SET NULL | NO ACTION |
 | public.lancamentos_folha | holerite_id | public.holerites | id | CASCADE | NO ACTION |
 | public.lancamentos_folha | rubrica_id | public.rubricas_folha | id | NO ACTION | NO ACTION |
+| public.legado_people_hub | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.legado_people_hub | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.lgpd_consentimentos | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
 | public.lgpd_consentimentos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.lgpd_solicitacoes | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |

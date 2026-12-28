@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 5 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -102,6 +102,16 @@
 
 ## Policies (RLS)
 
+### `registros_ponto_restrito_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_gerir_rh(empresa_id)` |
+| WITH CHECK |  |
+
 ### `registros_ponto_restrito_select`
 
 | campo | valor |
@@ -111,6 +121,16 @@
 | roles | authenticated |
 | USING | `(pode_gerir_rh(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = registros_ponto.colaborador_id)))) OR is_admin(auth.uid()) OR pode_gerir_pessoas(COALESCE(empresa_id, ( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = registros_ponto.colaborador_id)))) OR sou_o_colaborador(colaborador_id))` |
 | WITH CHECK |  |
+
+### `registros_ponto_restrito_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_gerir_pessoas(empresa_id)` |
+| WITH CHECK | `pode_gerir_pessoas(empresa_id)` |
 
 ### `registros_ponto_tenant_select`
 
@@ -126,11 +146,11 @@
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)))` |
-| WITH CHECK | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)))` |
+| USING | `((pode_gerir_rh(empresa_id) OR (pode_gerir_pessoas(empresa_id) AND (NOT sou_o_colaborador(colaborador_id)))) AND pode_decidir_ajuste_ponto(empresa_id, colaborador_id))` |
+| WITH CHECK | `((pode_gerir_rh(empresa_id) OR (pode_gerir_pessoas(empresa_id) AND (NOT sou_o_colaborador(colaborador_id)))) AND pode_decidir_ajuste_ponto(empresa_id, colaborador_id))` |
 
 
 ## Triggers
@@ -150,6 +170,15 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| aprovado | authenticated | UPDATE |
+| aprovado_em | authenticated | UPDATE |
+| aprovado_por | authenticated | UPDATE |

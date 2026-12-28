@@ -18,6 +18,9 @@ BEGIN
   IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN
     RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501';
   END IF;
+  IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN
+    RAISE EXCEPTION 'Apenas gestor/RH pode mover' USING ERRCODE='42501';
+  END IF;
   IF r.status IN ('convertido','cancelado','rejeitado') THEN
     RAISE EXCEPTION 'Não é possível mover programação no status %', r.status USING ERRCODE='22023';
   END IF;
@@ -40,8 +43,8 @@ BEGIN
    WHERE id = _id
   RETURNING * INTO r;
 
-  INSERT INTO public.audit_log_unified(entity, entity_id, action, user_id, empresa_id, payload)
-  VALUES ('ferias_programacao', _id, 'MOVER', auth.uid(), r.empresa_id,
+  INSERT INTO public.audit_log_unified(source_table, entity, entity_id, action, user_id, empresa_id, payload)
+  VALUES ('ferias_programacao', 'ferias_programacao', _id, 'MOVER', auth.uid(), r.empresa_id,
           jsonb_build_object('novo_mes', _novo_mes, 'nova_data_inicio', _nova_data_inicio, 'aviso', v_aviso));
 
   programacao := r; aviso := v_aviso; RETURN NEXT;

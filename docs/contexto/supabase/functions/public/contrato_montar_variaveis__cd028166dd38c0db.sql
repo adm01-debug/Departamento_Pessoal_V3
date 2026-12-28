@@ -21,7 +21,7 @@ BEGIN
   WHERE a.id = p_admissao_id;
 
   IF v IS NULL THEN RAISE EXCEPTION 'Admissão % não encontrada', p_admissao_id; END IF;
-  IF NOT public.user_belongs_to_empresa(auth.uid(), (v->'admissao'->>'empresa_id')::uuid) THEN
+  IF NOT COALESCE(public.pode_gerir_rh((v->'admissao'->>'empresa_id')::uuid), false) THEN
     RAISE EXCEPTION 'Sem acesso a esta admissão';
   END IF;
   RETURN v;

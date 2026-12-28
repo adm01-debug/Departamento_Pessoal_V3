@@ -5,7 +5,7 @@ CREATE OR REPLACE FUNCTION public.comissao_regras_listar(_empresa_id uuid)
  SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $function$
 BEGIN
-  IF NOT coalesce(public.comissao_pode_ajustar(_empresa_id), false) THEN
+  IF NOT coalesce(public.comissao_pode_ver(_empresa_id), false) THEN
     RAISE EXCEPTION 'sem permissao para ler a comissao' USING ERRCODE = '42501';
   END IF;
   RETURN QUERY

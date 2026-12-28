@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -52,15 +52,35 @@
 
 ## Policies (RLS)
 
-### `Itens EPI seguem ficha`
+### `epis_fichas_itens_empresa_le`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM (epis_fichas f      JOIN user_empresas ue ON ((ue.empresa_id = f.empresa_id)))   WHERE ((f.id = epis_fichas_itens.ficha_id) AND (ue.user_id = auth.uid()))))` |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM (epis_fichas f      JOIN user_empresas ue ON ((ue.empresa_id = f.empresa_id)))   WHERE ((f.id = epis_fichas_itens.ficha_id) AND (ue.user_id = auth.uid()) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)))))` |
+| WITH CHECK |  |
+
+### `epis_fichas_itens_rh_atualiza`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM epis_fichas f   WHERE ((f.id = epis_fichas_itens.ficha_id) AND pode_gerir_rh(f.empresa_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM epis_fichas f   WHERE ((f.id = epis_fichas_itens.ficha_id) AND pode_gerir_rh(f.empresa_id))))` |
+
+### `epis_fichas_itens_rh_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM epis_fichas f   WHERE ((f.id = epis_fichas_itens.ficha_id) AND pode_gerir_rh(f.empresa_id))))` |
 
 
 ## Triggers
@@ -74,6 +94,6 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

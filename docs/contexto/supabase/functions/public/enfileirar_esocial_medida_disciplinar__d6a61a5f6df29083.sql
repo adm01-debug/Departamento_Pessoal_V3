@@ -18,14 +18,12 @@ BEGIN
   END IF;
 
   -- Autorização por tenant
-  IF v_medida.empresa_id IS NULL OR v_medida.empresa_id NOT IN (SELECT get_user_empresas(auth.uid())) THEN
-    -- permitir trigger interna (auth.uid() null)
-    IF auth.uid() IS NOT NULL THEN
-      RETURN jsonb_build_object('ok', false, 'erro', 'sem_permissao');
-    END IF;
+  -- So o RH pede o evento. Quando a medida e aplicada, quem chama e o gatilho dela, que ja conferiu o papel.
+  IF auth.uid() IS NOT NULL AND pg_trigger_depth() = 0 AND NOT COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) THEN
+    RETURN jsonb_build_object('ok', false, 'erro', 'sem_permissao');
   END IF;
 
-  SELECT id, nome, cpf, matricula, cargo, salario_base
+  SELECT id, nome_completo AS nome, cpf, matricula, cargo, salario_base
     INTO v_colab
   FROM colaboradores WHERE id = v_medida.colaborador_id;
 
@@ -42,7 +40,7 @@ BEGIN
         'motivo', 'justa_causa',
         'artigo_clt', coalesce(v_medida.artigo_clt, '482'),
         'data', v_medida.data_ocorrencia,
-        'descricao', v_medida.descricao_ocorrido
+        'descricao', v_medida.descricao
       ),
       'origem', 'medida_disciplinar'
     );

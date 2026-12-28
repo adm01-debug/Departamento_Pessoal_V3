@@ -38,9 +38,9 @@ BEGIN
   RETURNING * INTO v_row;
 
   INSERT INTO public.audit_log_unified (
-    empresa_id, entity, entity_id, action, actor_id, metadata
+    source_table, empresa_id, entity, entity_id, action, user_id, payload
   ) VALUES (
-    v_row.empresa_id, 'ferias_coletivas', v_row.id, 'comunicado_gerado', auth.uid(),
+    'ferias_coletivas', v_row.empresa_id, 'ferias_coletivas', v_row.id, 'comunicado_gerado', auth.uid(),
     jsonb_build_object('mte_hash', _mte_hash, 'sindicato_hash', _sindicato_hash, 'sindicato_nome', _sindicato_nome)
   );
 

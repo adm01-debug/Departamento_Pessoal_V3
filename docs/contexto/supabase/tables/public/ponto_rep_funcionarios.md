@@ -60,7 +60,7 @@
 | idx_ponto_rep_funcionarios_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_ponto_rep_funcionarios_empresa ON public.ponto_rep_funcionarios USING btree (empresa_id)` |
 | ponto_rep_funcionarios_dispositivo_codigo_key | btree | dispositivo_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX ponto_rep_funcionarios_dispositivo_codigo_key ON public.ponto_rep_funcionarios USING btree (dispositivo_id, codigo)` |
 | ponto_rep_funcionarios_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ponto_rep_funcionarios_pkey ON public.ponto_rep_funcionarios USING btree (id)` |
-| ux_ponto_rep_funcionarios_colaborador_por_empresa | btree | empresa_id, colaborador_id | sim | sim | `(colaborador_id IS NOT NULL)` | `CREATE UNIQUE INDEX ux_ponto_rep_funcionarios_colaborador_por_empresa ON public.ponto_rep_funcionarios USING btree (empresa_id, colaborador_id) WHERE (colaborador_id IS NOT NULL)` |
+| ux_ponto_rep_funcionarios_colaborador_por_relogio | btree | dispositivo_id, colaborador_id | sim | sim | `(colaborador_id IS NOT NULL)` | `CREATE UNIQUE INDEX ux_ponto_rep_funcionarios_colaborador_por_relogio ON public.ponto_rep_funcionarios USING btree (dispositivo_id, colaborador_id) WHERE (colaborador_id IS NOT NULL)` |
 
 
 ## Policies (RLS)

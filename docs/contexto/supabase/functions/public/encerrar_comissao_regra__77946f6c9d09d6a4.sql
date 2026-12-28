@@ -17,9 +17,12 @@ BEGIN
   IF _fim IS NULL OR _fim < r.vigencia_inicio THEN
     RAISE EXCEPTION 'o fim nao pode ser anterior ao inicio da regra' USING ERRCODE = '22023';
   END IF;
+  IF _fim < public.comissao_primeiro_dia_ajustavel() - 1 THEN
+    RAISE EXCEPTION 'o fim nao pode ser anterior ao ultimo dia do mes passado' USING ERRCODE = '22023';
+  END IF;
   UPDATE public.comissao_regras
-     SET vigencia_fim = _fim, encerrado_em = now(),
+     SET vigencia_fim = _fim, encerrado_em = now(), encerrado_por = auth.uid(),
          encerrado_por_email = (SELECT u.email FROM auth.users u WHERE u.id = auth.uid())
    WHERE id = _regra_id;
-END;
+END
 $function$

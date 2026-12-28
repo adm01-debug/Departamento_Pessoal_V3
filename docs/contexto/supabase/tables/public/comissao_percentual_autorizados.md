@@ -51,7 +51,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `comissao_pode_ajustar(empresa_id)` |
+| USING | `(comissao_pode_ajustar(empresa_id) OR pode_gerir_rh(empresa_id))` |
 | WITH CHECK |  |
 
 

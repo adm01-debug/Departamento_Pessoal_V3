@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -76,6 +76,16 @@
 | roles | authenticated |
 | USING | `(empresa_id IN ( SELECT ue.empresa_id    FROM user_empresas ue   WHERE (ue.user_id = auth.uid())))` |
 | WITH CHECK |  |
+
+### `contestacao_anexos_rh_ou_autor`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR (uploaded_by = auth.uid()))` |
+| WITH CHECK | `(pode_gerir_rh(empresa_id) OR (uploaded_by = auth.uid()))` |
 
 
 ## Triggers

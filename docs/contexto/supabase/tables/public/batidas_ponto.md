@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -55,6 +55,9 @@
 | 36 | `justificativa_anomalia` | `text` | sim |  |  |  |
 | 37 | `timestamp_dispositivo` | `timestamp with time zone` | sim |  |  |  |
 | 38 | `offset_timezone` | `integer` | sim |  |  |  |
+| 39 | `desconsiderada_em` | `timestamp with time zone` | sim |  |  | Correcao: a batida continua guardada e deixa de contar no dia. |
+| 40 | `desconsiderada_por` | `uuid` | sim |  |  | Conta de quem corrigiu. |
+| 41 | `substituida_por` | `uuid` | sim |  |  | Batida que vale no lugar desta. |
 
 
 ## Constraints
@@ -66,8 +69,8 @@
 | batidas_ponto_colaborador_id_data_ordem_key | UNIQUE | `UNIQUE (colaborador_id, data, ordem)` |  |  | sim |
 | batidas_ponto_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | batidas_ponto_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
-| batidas_ponto_no_duplicate_batida | UNIQUE | `UNIQUE (colaborador_id, data, hora, tipo)` |  |  | sim |
 | batidas_ponto_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| batidas_ponto_substituida_por_fkey | FOREIGN KEY | `FOREIGN KEY (substituida_por) REFERENCES batidas_ponto(id)` | NO ACTION | NO ACTION | sim |
 | batidas_precisao_positiva | CHECK | `CHECK (precisao_metros IS NULL OR precisao_metros >= 0)` |  |  | sim |
 
 
@@ -75,6 +78,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.batidas_ponto | batidas_ponto_substituida_por_fkey | substituida_por | NO ACTION |
 | public.conformidade_ponto_logs | conformidade_ponto_logs_batida_id_fkey | batida_id | CASCADE |
 | public.ponto_auditoria_fraude | ponto_auditoria_fraude_batida_id_fkey | batida_id | NO ACTION |
 | public.trilha_auditoria_ponto | trilha_auditoria_ponto_ponto_id_fkey | ponto_id | CASCADE |
@@ -85,7 +89,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | batidas_ponto_colaborador_id_data_ordem_key | btree | colaborador_id, data, ordem | sim | sim |  | `CREATE UNIQUE INDEX batidas_ponto_colaborador_id_data_ordem_key ON public.batidas_ponto USING btree (colaborador_id, data, ordem)` |
-| batidas_ponto_no_duplicate_batida | btree | colaborador_id, data, hora, tipo | sim | sim |  | `CREATE UNIQUE INDEX batidas_ponto_no_duplicate_batida ON public.batidas_ponto USING btree (colaborador_id, data, hora, tipo)` |
+| batidas_ponto_no_duplicate_batida | btree | colaborador_id, data, hora, tipo | sim | sim | `(desconsiderada_em IS NULL)` | `CREATE UNIQUE INDEX batidas_ponto_no_duplicate_batida ON public.batidas_ponto USING btree (colaborador_id, data, hora, tipo) WHERE (desconsiderada_em IS NULL)` |
 | batidas_ponto_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX batidas_ponto_pkey ON public.batidas_ponto USING btree (id)` |
 | idx_batidas_anomalia_partial | btree | empresa_id, data | não | sim | `(anomalia_detectada = true)` | `CREATE INDEX idx_batidas_anomalia_partial ON public.batidas_ponto USING btree (empresa_id, data DESC) WHERE (anomalia_detectada = true)` |
 | idx_batidas_colab_data | btree | colaborador_id, data | não | sim |  | `CREATE INDEX idx_batidas_colab_data ON public.batidas_ponto USING btree (colaborador_id, data DESC)` |
@@ -97,6 +101,7 @@
 | idx_batidas_ponto_data | btree | data | não | sim |  | `CREATE INDEX idx_batidas_ponto_data ON public.batidas_ponto USING btree (data)` |
 | idx_batidas_ponto_empresa_data | btree | empresa_id, data | não | sim |  | `CREATE INDEX idx_batidas_ponto_empresa_data ON public.batidas_ponto USING btree (empresa_id, data)` |
 | idx_batidas_ponto_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_batidas_ponto_empresa_id ON public.batidas_ponto USING btree (empresa_id)` |
+| idx_batidas_ponto_substituida_por | btree | substituida_por | não | sim | `(substituida_por IS NOT NULL)` | `CREATE INDEX idx_batidas_ponto_substituida_por ON public.batidas_ponto USING btree (substituida_por) WHERE (substituida_por IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -121,26 +126,6 @@
 | USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))` |
 | WITH CHECK |  |
 
-### `bp_del_role_gate`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)))` |
-| WITH CHECK |  |
-
-### `bp_ins_role_gate`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)))` |
-
 ### `bp_sel`
 
 | campo | valor |
@@ -150,16 +135,6 @@
 | roles | authenticated |
 | USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | WITH CHECK |  |
-
-### `bp_upd_role_gate`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)))` |
-| WITH CHECK | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)))` |
 
 
 ## Triggers
@@ -175,7 +150,9 @@
 | trg_enforce_batida_ponto_hash | BEFORE | INSERT | ROW | enabled | public.enforce_batida_ponto_hash |
 | trg_impedir_alteracao_batida_periodo_fechado_upd | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
 | trg_impedir_delete_batida_periodo_fechado | BEFORE | DELETE | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
+| trg_impedir_insert_batida_periodo_fechado | BEFORE | INSERT | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
 | trg_prevent_empty_empresa_batidas_ponto | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
+| trg_relogio_confirma_lancamento | BEFORE | INSERT | ROW | enabled | public.fn_relogio_confirma_lancamento |
 | trg_revogar_espelho_ao_alterar_batida | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_revogar_espelho_ao_alterar_batida |
 | trigger_detectar_fraude_ponto | AFTER | INSERT | ROW | enabled | public.trg_detectar_fraude_ponto |
 | trigger_imutabilidade_ponto | BEFORE | DELETE | ROW | enabled | public.proibir_delete_ponto |
@@ -185,6 +162,6 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

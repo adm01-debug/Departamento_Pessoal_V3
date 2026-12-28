@@ -18,7 +18,7 @@ BEGIN
   END IF;
 
   IF p_empresa_id IS NULL
-     OR NOT public.user_belongs_to_empresa(auth.uid(), p_empresa_id) THEN
+     OR NOT COALESCE(public.pode_gerir_pessoas(p_empresa_id), false) THEN
     RAISE EXCEPTION 'Sem acesso aos indicadores da empresa %', p_empresa_id
       USING ERRCODE = '42501';
   END IF;
@@ -56,7 +56,7 @@ BEGIN
       SELECT jsonb_agg(jsonb_build_object(
                'data', h.snapshot_date,
                'departamento', COALESCE(h.departamento, 'Sem departamento'),
-               'status', COALESCE(h.status, 'sem status'),
+               'status', COALESCE(h.status::text, 'sem status'),
                'total', h.headcount
              ) ORDER BY h.snapshot_date, h.departamento, h.status)
         FROM public.mv_headcount_daily h
@@ -91,7 +91,7 @@ BEGIN
     'absenteismo', COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
                'mes', to_char(a.mes, 'YYYY-MM'),
-               'tipo', COALESCE(a.tipo_afastamento, 'Não informado'),
+               'tipo', COALESCE(a.tipo_afastamento::text, 'Não informado'),
                'total', a.total_afastamentos,
                'dias_totais', a.dias_totais,
                'media_dias', ROUND(COALESCE(a.media_dias, 0)::numeric, 1),

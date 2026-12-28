@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -75,6 +75,16 @@
 | roles | authenticated |
 | USING | `(is_admin(auth.uid()) OR (EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND (c.empresa_id IS NOT NULL) AND user_belongs_to_empresa(auth.uid(), c.empresa_id)))))` |
 | WITH CHECK | `(is_admin(auth.uid()) OR (EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND (c.empresa_id IS NOT NULL) AND user_belongs_to_empresa(auth.uid(), c.empresa_id)))))` |
+
+### `equipe_do_gestor`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(colaborador_id IN ( SELECT p.id    FROM colaboradores_publicos p   WHERE pode_gerir_pessoas(p.empresa_id)))` |
+| WITH CHECK | `(colaborador_id IN ( SELECT p.id    FROM colaboradores_publicos p   WHERE pode_gerir_pessoas(p.empresa_id)))` |
 
 
 ## Triggers

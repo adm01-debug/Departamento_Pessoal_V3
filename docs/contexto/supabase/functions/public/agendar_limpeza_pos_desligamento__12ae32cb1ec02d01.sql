@@ -1,6 +1,7 @@
 CREATE OR REPLACE FUNCTION public.agendar_limpeza_pos_desligamento()
  RETURNS trigger
  LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 BEGIN

@@ -7,7 +7,7 @@ AS $function$
 DECLARE
   result jsonb;
 BEGIN
-  IF NOT public.pcs_pode_ver_plano(p_plano_id) THEN
+  IF NOT public.pcs_pode_gerir_plano(p_plano_id) THEN
     RAISE EXCEPTION 'not authorized to read this PCS plan' USING ERRCODE = '42501';
   END IF;
   IF p_encargos_pct IS NULL OR p_encargos_pct < 0 OR p_encargos_pct > 200 THEN
@@ -16,7 +16,7 @@ BEGIN
   WITH authorized_plan AS (
     SELECT p.* FROM public.pcs_planos p
     WHERE p.id = p_plano_id AND p.deleted_at IS NULL
-      AND public.pcs_pode_ver_plano(p.id)
+      AND public.pcs_pode_gerir_plano(p.id)
   ), evaluated AS (
     SELECT a.cargo_id, c.nome AS cargo_nome, a.pontos_total, a.plano_id
     FROM public.pcs_avaliacoes_cargo a

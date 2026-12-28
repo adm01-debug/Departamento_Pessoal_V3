@@ -17,6 +17,9 @@ DECLARE
   v_conflitos    text[] := ARRAY[]::text[];
   v_hash_digital text;
   v_hash_integ   text;
+  v_varias_sedes boolean;
+  v_datas_juntar date[] := ARRAY[]::date[];
+  v_avisos       text[] := ARRAY[]::text[];
 BEGIN
   SELECT * INTO v_dia FROM public.ponto_rep_dias WHERE id = _dia_id;
   IF NOT FOUND THEN
@@ -34,6 +37,12 @@ BEGIN
      WHERE id = _dia_id;
     RETURN 0;
   END IF;
+
+  -- Uma conversao por vez na empresa: dois relogios nao se cruzam na mesma pessoa.
+  PERFORM pg_advisory_xact_lock(hashtextextended('ponto_rep_empresa:' || v_dia.empresa_id::text, 0));
+  v_varias_sedes := EXISTS (
+    SELECT 1 FROM public.ponto_rep_funcionarios f
+     WHERE f.colaborador_id = v_colaborador AND f.dispositivo_id <> v_dia.dispositivo_id);
 
   -- Etapa 43: competência fechada não é reprocessada. Mesma lista de status
   -- usada por impedir_alteracao_batida_em_periodo_fechado.
@@ -68,6 +77,22 @@ BEGIN
     -- dia seguinte quando o turno vira a meia-noite; sem esse campo, vale o dia
     -- do cartão ponto.
     v_data := COALESCE(NULLIF(v_marcacao ->> 'data', '')::date, v_dia.data);
+
+    -- Outra sede tem marcacao ou batida desta pessoa na mesma data: o dia e juntado no fim, por
+    -- horario. Vale tambem depois de a outra sede apagar a marcacao ou perder o vinculo: o dia ja
+    -- foi renumerado, e gravar por posicao trocaria a batida de uma sede pela da outra.
+    IF (v_varias_sedes AND EXISTS (
+          SELECT 1 FROM public.ponto_rep_marcacoes_do_dia(v_colaborador, v_data) m
+           WHERE m.dispositivo_id <> v_dia.dispositivo_id))
+       OR EXISTS (
+          SELECT 1 FROM public.batidas_ponto b
+           WHERE b.colaborador_id = v_colaborador AND b.data = v_data AND b.origem = 'relogio'
+             AND b.dispositivo_id <> v_dia.dispositivo_id::text) THEN
+      IF v_data <> ALL (v_datas_juntar) THEN
+        v_datas_juntar := v_datas_juntar || v_data;
+      END IF;
+      CONTINUE;
+    END IF;
 
     SELECT b.id, b.hora, b.tipo, b.origem INTO v_anterior
     FROM public.batidas_ponto b
@@ -137,13 +162,33 @@ BEGIN
     END IF;
   END LOOP;
 
+  FOREACH v_data IN ARRAY v_datas_juntar LOOP
+    v_ordem := public.ponto_rep_juntar_sedes(v_colaborador, v_dia.empresa_id, v_data);
+    IF v_ordem IS NULL THEN
+      v_avisos := v_avisos || ('duas sedes com batida de outra origem em ' || v_data::text);
+    ELSE
+      v_afetadas := v_afetadas + v_ordem;
+    END IF;
+  END LOOP;
+
+  -- Batida nunca se apaga. A que perdeu a marcacao num dia de mais de uma sede fica, com aviso ao RH.
+  FOR v_data IN
+    SELECT DISTINCT b.data FROM public.batidas_ponto b
+     WHERE b.colaborador_id = v_colaborador AND b.origem = 'relogio'
+       AND (b.data = ANY (v_datas_juntar)
+            OR (v_varias_sedes AND b.data = v_dia.data AND b.dispositivo_id = v_dia.dispositivo_id::text))
+       AND NOT EXISTS (SELECT 1 FROM public.ponto_rep_marcacoes_do_dia(v_colaborador, b.data) m
+                        WHERE m.hora = b.hora AND m.tipo = b.tipo)
+  LOOP
+    v_avisos := v_avisos || ('batida sem marcacao no relogio em ' || v_data::text);
+  END LOOP;
+
   UPDATE public.ponto_rep_dias
      SET processado_em = now(),
-         erro_processamento = CASE
-           WHEN coalesce(array_length(v_conflitos, 1), 0) > 0
-             THEN 'conflito com batida de outra origem nas posicoes: ' || array_to_string(v_conflitos, ',')
-           ELSE NULL
-         END,
+         erro_processamento = NULLIF(concat_ws('; ',
+           CASE WHEN coalesce(array_length(v_conflitos, 1), 0) > 0
+             THEN 'conflito com batida de outra origem nas posicoes: ' || array_to_string(v_conflitos, ',') END,
+           NULLIF(array_to_string(v_avisos, '; '), '')), ''),
          updated_at = now()
    WHERE id = _dia_id;
 

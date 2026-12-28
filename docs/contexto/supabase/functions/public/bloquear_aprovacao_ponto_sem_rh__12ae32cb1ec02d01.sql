@@ -9,6 +9,12 @@ BEGIN
   END IF;
 
   IF public.pode_gerir_pessoas(NEW.empresa_id) THEN
+    -- quem aprovou e quando saem do banco, nao da tela
+    IF TG_OP = 'UPDATE' AND (NEW.aprovado, NEW.aprovado_por, NEW.aprovado_em)
+         IS DISTINCT FROM (OLD.aprovado, OLD.aprovado_por, OLD.aprovado_em) THEN
+      NEW.aprovado_por := CASE WHEN NEW.aprovado THEN auth.uid() END;
+      NEW.aprovado_em := CASE WHEN NEW.aprovado THEN now() END;
+    END IF;
     RETURN NEW;
   END IF;
 

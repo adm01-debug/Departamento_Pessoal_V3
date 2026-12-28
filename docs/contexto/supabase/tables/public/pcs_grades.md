@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -65,6 +65,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `pcs_pode_ver_plano(plano_id)` |
+| WITH CHECK |  |
+
+### `pcs_grades_so_quem_gere`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pcs_pode_gerir_plano(plano_id)` |
 | WITH CHECK |  |
 
 ### `pcs_grades_write`

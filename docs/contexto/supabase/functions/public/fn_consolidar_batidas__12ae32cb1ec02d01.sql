@@ -5,35 +5,35 @@ CREATE OR REPLACE FUNCTION public.fn_consolidar_batidas()
  SET search_path TO 'public'
 AS $function$
 DECLARE
-  v_total_batidas INTEGER;
-  v_entrada_1 TEXT; v_saida_1 TEXT;
-  v_entrada_2 TEXT; v_saida_2 TEXT;
-  v_entrada_3 TEXT; v_saida_3 TEXT;
-  v_entrada_4 TEXT; v_saida_4 TEXT;
-  v_entrada_5 TEXT; v_saida_5 TEXT;
-  v_entrada_6 TEXT; v_saida_6 TEXT;
+  v_total_batidas integer;
+  v_so_relogio boolean;
+  v_e time[] := array_fill(NULL::time, ARRAY[6]);
+  v_s time[] := array_fill(NULL::time, ARRAY[6]);
+  v_slot integer := 0;
+  v_aberta boolean := false;
+  r record;
 BEGIN
-  SELECT COUNT(*) INTO v_total_batidas
-  FROM public.batidas_ponto
-  WHERE colaborador_id = NEW.colaborador_id AND data = NEW.data;
+  SELECT count(*), COALESCE(bool_and(origem = 'relogio'), false) INTO v_total_batidas, v_so_relogio
+    FROM public.batidas_ponto
+   WHERE colaborador_id = NEW.colaborador_id AND data = NEW.data AND desconsiderada_em IS NULL;
 
-  SELECT
-    MAX(CASE WHEN ordem = 1  AND tipo = 'entrada' THEN hora::text END),
-    MAX(CASE WHEN ordem = 2  AND tipo = 'saida'   THEN hora::text END),
-    MAX(CASE WHEN ordem = 3  AND tipo = 'entrada' THEN hora::text END),
-    MAX(CASE WHEN ordem = 4  AND tipo = 'saida'   THEN hora::text END),
-    MAX(CASE WHEN ordem = 5  AND tipo = 'entrada' THEN hora::text END),
-    MAX(CASE WHEN ordem = 6  AND tipo = 'saida'   THEN hora::text END),
-    MAX(CASE WHEN ordem = 7  AND tipo = 'entrada' THEN hora::text END),
-    MAX(CASE WHEN ordem = 8  AND tipo = 'saida'   THEN hora::text END),
-    MAX(CASE WHEN ordem = 9  AND tipo = 'entrada' THEN hora::text END),
-    MAX(CASE WHEN ordem = 10 AND tipo = 'saida'   THEN hora::text END),
-    MAX(CASE WHEN ordem = 11 AND tipo = 'entrada' THEN hora::text END),
-    MAX(CASE WHEN ordem = 12 AND tipo = 'saida'   THEN hora::text END)
-  INTO v_entrada_1, v_saida_1, v_entrada_2, v_saida_2, v_entrada_3, v_saida_3,
-       v_entrada_4, v_saida_4, v_entrada_5, v_saida_5, v_entrada_6, v_saida_6
-  FROM public.batidas_ponto
-  WHERE colaborador_id = NEW.colaborador_id AND data = NEW.data;
+  FOR r IN SELECT hora, tipo, ordem FROM public.batidas_ponto
+            WHERE colaborador_id = NEW.colaborador_id AND data = NEW.data AND desconsiderada_em IS NULL
+            ORDER BY hora, ordem LOOP
+    IF v_so_relogio THEN
+      -- o relogio diz a posicao de cada marcacao: impar e entrada, par e saida
+      CONTINUE WHEN r.ordem NOT BETWEEN 1 AND 12 OR (r.ordem % 2 = 1) <> (r.tipo = 'entrada');
+      v_slot := (r.ordem + 1) / 2;
+    ELSIF r.tipo = 'entrada' THEN
+      v_slot := v_slot + 1; v_aberta := true;
+    ELSE
+      -- a batida incluida depois entra no lugar pela hora, nao pela ordem de chegada
+      IF NOT v_aberta THEN v_slot := v_slot + 1; END IF;
+      v_aberta := false;
+    END IF;
+    CONTINUE WHEN v_slot > 6;
+    IF r.tipo = 'entrada' THEN v_e[v_slot] := r.hora; ELSE v_s[v_slot] := r.hora; END IF;
+  END LOOP;
 
   INSERT INTO public.registros_ponto (
     colaborador_id, empresa_id, data,
@@ -42,10 +42,9 @@ BEGIN
     saida_intervalo, retorno_intervalo, total_batidas
   ) VALUES (
     NEW.colaborador_id, NEW.empresa_id, NEW.data,
-    v_entrada_1::time, v_saida_1::time, v_entrada_2::time, v_saida_2::time,
-    v_entrada_3::time, v_saida_3::time, v_entrada_4::time, v_saida_4::time,
-    v_entrada_5::time, v_saida_5::time, v_entrada_6::time, v_saida_6::time,
-    v_saida_1::time, v_entrada_2::time, v_total_batidas
+    v_e[1], v_s[1], v_e[2], v_s[2], v_e[3], v_s[3],
+    v_e[4], v_s[4], v_e[5], v_s[5], v_e[6], v_s[6],
+    v_s[1], v_e[2], v_total_batidas
   )
   ON CONFLICT (colaborador_id, data)
   DO UPDATE SET

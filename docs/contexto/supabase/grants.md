@@ -86,7 +86,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.banco_horas_config | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.banco_horas_config | dp_mcp_role | SELECT |
 | public.banco_horas_config | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.batidas_ponto | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| public.batidas_ponto | authenticated | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | public.batidas_ponto | dp_mcp_role | SELECT |
 | public.batidas_ponto | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.beneficiarios_plano | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
@@ -143,6 +143,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cargos | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.cargos | dp_mcp_role | SELECT |
 | public.cargos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.cargos_publicos | authenticated | SELECT |
+| public.cargos_publicos | dp_mcp_role | SELECT |
+| public.cargos_publicos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.catalogo_cursos | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.catalogo_cursos | dp_mcp_role | SELECT |
 | public.catalogo_cursos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -195,12 +198,18 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaborador_beneficios | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.colaborador_beneficios | dp_mcp_role | SELECT |
 | public.colaborador_beneficios | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.colaborador_cargos_historico | authenticated | SELECT |
+| public.colaborador_cargos_historico | dp_mcp_role | SELECT |
+| public.colaborador_cargos_historico | service_role | SELECT |
 | public.colaborador_lotacoes | authenticated | INSERT, SELECT, UPDATE |
 | public.colaborador_lotacoes | dp_mcp_role | SELECT |
 | public.colaborador_lotacoes | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.colaboradores | dp_mcp_role | SELECT |
 | public.colaboradores | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.colaboradores_conferencia | authenticated | SELECT |
+| public.colaboradores_conferencia | dp_mcp_role | SELECT |
+| public.colaboradores_conferencia | service_role | INSERT, SELECT |
 | public.colaboradores_pin | dp_mcp_role | SELECT |
 | public.colaboradores_pin | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_pin_origem | dp_mcp_role | SELECT |
@@ -439,7 +448,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.epis_fichas_assinaturas | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.epis_fichas_assinaturas | dp_mcp_role | SELECT |
 | public.epis_fichas_assinaturas | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.epis_fichas_itens | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| public.epis_fichas_itens | authenticated | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.epis_fichas_itens | dp_mcp_role | SELECT |
 | public.epis_fichas_itens | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.escalas | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
@@ -666,6 +675,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lancamentos_folha | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.lancamentos_folha | dp_mcp_role | SELECT |
 | public.lancamentos_folha | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.legado_people_hub | authenticated | SELECT |
+| public.legado_people_hub | dp_mcp_role | SELECT |
+| public.legado_people_hub | service_role | INSERT, SELECT |
 | public.lgpd_consentimentos | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.lgpd_consentimentos | dp_mcp_role | SELECT |
 | public.lgpd_consentimentos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1000,7 +1012,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.recrutamento_testes | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.recrutamento_testes | dp_mcp_role | SELECT |
 | public.recrutamento_testes | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.registros_ponto | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| public.registros_ponto | authenticated | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | public.registros_ponto | dp_mcp_role | SELECT |
 | public.registros_ponto | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.relacionamentos_contato_emergencia | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
@@ -1323,6 +1335,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_colaboradores_completo | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.vw_colaboradores_completo | dp_mcp_role | SELECT |
 | public.vw_colaboradores_completo | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_colaboradores_situacao_cadastro | authenticated | SELECT |
+| public.vw_colaboradores_situacao_cadastro | dp_mcp_role | SELECT |
+| public.vw_colaboradores_situacao_cadastro | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_dashboard_time | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.vw_dashboard_time | dp_mcp_role | SELECT |
 | public.vw_dashboard_time | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1455,6 +1470,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaboradores.nome_social | dp_reader | SELECT |
 | public.colaboradores.status | dp_reader | SELECT |
 | public.colaboradores.updated_at | dp_reader | SELECT |
+| public.legado_people_hub.colaborador_id | service_role | UPDATE |
+| public.registros_ponto.aprovado | authenticated | UPDATE |
+| public.registros_ponto.aprovado_em | authenticated | UPDATE |
+| public.registros_ponto.aprovado_por | authenticated | UPDATE |
 | public.whatsapp_config.created_at | authenticated | SELECT |
 | public.whatsapp_config.empresa_id | authenticated | SELECT |
 | public.whatsapp_config.id | authenticated | SELECT |

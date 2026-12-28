@@ -27,13 +27,14 @@ BEGIN
   END IF;
 
   UPDATE public.comissao_regras
-     SET arquivado_em = now(),
+     SET arquivado_em = now(), arquivado_por = auth.uid(),
          arquivado_por_email = (SELECT u.email FROM auth.users u WHERE u.id = auth.uid())
    WHERE id = _regra_id;
 
   -- Reabre a anterior que esta regra tinha encerrado.
   UPDATE public.comissao_regras
-     SET vigencia_fim = NULL, encerrado_em = NULL, encerrado_por_email = NULL, encerrada_por_regra_id = NULL
+     SET vigencia_fim = NULL, encerrado_em = NULL, encerrado_por = NULL, encerrado_por_email = NULL,
+         encerrada_por_regra_id = NULL
    WHERE encerrada_por_regra_id = _regra_id AND arquivado_em IS NULL;
-END;
+END
 $function$

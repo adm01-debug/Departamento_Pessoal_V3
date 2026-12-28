@@ -12,7 +12,7 @@ BEGIN
   END IF;
   SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF;
-  IF NOT public.user_belongs_to_empresa(v_uid, v_medida.empresa_id) THEN
+  IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = 'aguardando_gestor' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false))) THEN
     RAISE EXCEPTION 'acesso negado';
   END IF;
   IF v_medida.status_workflow NOT IN ('aguardando_gestor','aguardando_rh','aguardando_juridico') THEN

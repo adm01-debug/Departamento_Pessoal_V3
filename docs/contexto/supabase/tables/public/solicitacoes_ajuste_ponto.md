@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 7 |
+| policies | 8 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -61,36 +61,6 @@
 
 ## Policies (RLS)
 
-### `Colaboradores criam rascunho ou enviada`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING |  |
-| WITH CHECK | `((colaborador_id IN ( SELECT colaboradores.id    FROM colaboradores   WHERE (colaboradores.email = (auth.jwt() ->> 'email'::text)))) AND (status = ANY (ARRAY['rascunho'::text, 'enviado'::text])))` |
-
-### `Colaboradores deletam seus rascunhos`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING | `((colaborador_id IN ( SELECT colaboradores.id    FROM colaboradores   WHERE (colaboradores.email = (auth.jwt() ->> 'email'::text)))) AND (status = 'rascunho'::text))` |
-| WITH CHECK |  |
-
-### `Colaboradores editam seus rascunhos`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING | `((colaborador_id IN ( SELECT colaboradores.id    FROM colaboradores   WHERE (colaboradores.email = (auth.jwt() ->> 'email'::text)))) AND (status = 'rascunho'::text))` |
-| WITH CHECK |  |
-
 ### `Colaboradores veem suas próprias solicitações`
 
 | campo | valor |
@@ -101,16 +71,6 @@
 | USING | `(colaborador_id IN ( SELECT colaboradores.id    FROM colaboradores   WHERE (colaboradores.email = (auth.jwt() ->> 'email'::text))))` |
 | WITH CHECK |  |
 
-### `Gestores e RH aprovam solicitações`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING | `((EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND ((user_roles.role)::text = ANY (ARRAY['gestor'::text, 'admin'::text, 'rh'::text]))))) AND (empresa_id IN ( SELECT empresas.id    FROM empresas)))` |
-| WITH CHECK | `(status = ANY (ARRAY['aprovado'::text, 'recusado'::text, 'revisao'::text, 'encaminhado'::text]))` |
-
 ### `Gestores veem solicitações da empresa`
 
 | campo | valor |
@@ -120,6 +80,56 @@
 | roles | authenticated, dp_mcp_role |
 | USING | `pertence_a_empresa(empresa_id)` |
 | WITH CHECK |  |
+
+### `acesso_por_papel_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
+
+### `ajuste_ponto_decisao`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)) AND pode_decidir_ajuste_ponto(empresa_id, colaborador_id))` |
+| WITH CHECK | `((pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)) AND pode_decidir_ajuste_ponto(empresa_id, colaborador_id))` |
+
+### `ajuste_ponto_pessoa_apaga_rascunho`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text) AND (rascunho IS TRUE))` |
+| WITH CHECK |  |
+
+### `ajuste_ponto_pessoa_cria`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text) AND pertence_a_empresa(empresa_id) AND (aprovado_por IS NULL) AND (analisado_por IS NULL) AND (data_analise IS NULL))` |
+
+### `ajuste_ponto_pessoa_edita_pendente`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text))` |
+| WITH CHECK | `(sou_o_colaborador(colaborador_id) AND (status = ANY (ARRAY['pendente'::text, 'cancelada'::text])) AND pertence_a_empresa(empresa_id))` |
 
 ### `solicitacoes_ajuste_ponto_tenant_select`
 
@@ -139,6 +149,8 @@
 | ajuste_ponto_status_transition | BEFORE | UPDATE | ROW | enabled | public.trg_ajuste_ponto_status_transition |
 | audit_status_change | AFTER | UPDATE | ROW | enabled | public.trg_audit_status_change |
 | tr_gerar_conformidade_ponto | BEFORE | UPDATE | ROW | enabled | public.gerar_relatorio_conformidade_ponto |
+| trg_ajuste_aprovado_vira_batida | AFTER | UPDATE | ROW | enabled | public.fn_ajuste_aprovado_vira_batida |
+| trg_ajuste_ponto_decisao | BEFORE | UPDATE | ROW | enabled | public.fn_ajuste_ponto_decisao |
 
 
 ## Grants

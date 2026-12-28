@@ -96,8 +96,10 @@
 | public.cnab_configuracoes | cnab_configuracoes_empresa_id_fkey | empresa_id | CASCADE |
 | public.cnab_remessas | cnab_remessas_empresa_id_fkey | empresa_id | CASCADE |
 | public.colaborador_beneficios | colaborador_beneficios_empresa_id_fkey | empresa_id | NO ACTION |
+| public.colaborador_cargos_historico | colaborador_cargos_historico_empresa_id_fkey | empresa_id | NO ACTION |
 | public.colaborador_lotacoes | colaborador_lotacoes_empresa_id_fkey | empresa_id | CASCADE |
 | public.colaboradores | colaboradores_empresa_id_fkey | empresa_id | NO ACTION |
+| public.colaboradores_conferencia | colaboradores_conferencia_empresa_id_fkey | empresa_id | NO ACTION |
 | public.comissao_percentual_autorizados | comissao_percentual_autorizados_empresa_id_fkey | empresa_id | CASCADE |
 | public.comissao_percentual_historico | comissao_percentual_historico_empresa_id_fkey | empresa_id | CASCADE |
 | public.comissao_regras | comissao_regras_empresa_id_fkey | empresa_id | NO ACTION |
@@ -158,6 +160,7 @@
 | public.inscricoes_cursos | inscricoes_cursos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.jornadas | jornadas_empresa_id_fkey | empresa_id | NO ACTION |
 | public.lancamentos_contabeis | lancamentos_contabeis_empresa_id_fkey | empresa_id | CASCADE |
+| public.legado_people_hub | legado_people_hub_empresa_id_fkey | empresa_id | NO ACTION |
 | public.lgpd_consentimentos | lgpd_consentimentos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.lgpd_solicitacoes | lgpd_solicitacoes_empresa_id_fkey | empresa_id | NO ACTION |
 | public.locais_trabalho | locais_trabalho_empresa_id_fkey | empresa_id | CASCADE |

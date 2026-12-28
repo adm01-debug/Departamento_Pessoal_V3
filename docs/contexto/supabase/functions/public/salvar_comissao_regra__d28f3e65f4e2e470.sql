@@ -17,6 +17,9 @@ BEGIN
   IF _inicio IS NULL OR _alvo_id IS NULL THEN
     RAISE EXCEPTION 'alvo e inicio da vigencia sao obrigatorios' USING ERRCODE = '22023';
   END IF;
+  IF _inicio < public.comissao_primeiro_dia_ajustavel() THEN
+    RAISE EXCEPTION 'a regra nao pode comecar antes do primeiro dia deste mes' USING ERRCODE = '22023';
+  END IF;
   IF NOT coalesce(CASE _escopo
        WHEN 'cargo' THEN EXISTS (SELECT 1 FROM public.cargos c WHERE c.id = _alvo_id AND c.empresa_id = _empresa_id)
        WHEN 'colaborador' THEN EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = _alvo_id AND c.empresa_id = _empresa_id)
@@ -40,7 +43,7 @@ BEGIN
 
   -- Encerra a regra em aberto na vespera da nova (vinculo conferido no commit).
   UPDATE public.comissao_regras r
-     SET vigencia_fim = _inicio - 1, encerrado_por_email = v_email, encerrado_em = now(),
+     SET vigencia_fim = _inicio - 1, encerrado_por = auth.uid(), encerrado_por_email = v_email, encerrado_em = now(),
          encerrada_por_regra_id = v_id
    WHERE r.empresa_id = _empresa_id AND COALESCE(r.colaborador_id, r.cargo_id) = _alvo_id
      AND r.arquivado_em IS NULL AND r.vigencia_fim IS NULL;
@@ -53,5 +56,5 @@ BEGIN
           _percentual, _inicio, nullif(btrim(_motivo), ''), auth.uid(), v_email);
 
   RETURN v_id;
-END;
+END
 $function$
