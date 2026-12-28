@@ -16,6 +16,8 @@ import { loggerService } from '../loggerService';
 import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { feriadoService } from '@/services/feriadoService';
+import { descansoDoMes } from '../../../supabase/functions/_shared/descansoRemunerado';
+import { lugarPorDepartamento } from '../../../supabase/functions/_shared/feriadoDoLocal';
 import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
 import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
 import { CONTRATOS_NA_FOLHA } from '../../../supabase/functions/_shared/contratosNaFolha';
@@ -61,6 +63,8 @@ interface ColaboradorFolha {
   salario_base: number | null;
   jornada_horas_mensais?: string | null;
   tipo_contrato?: string | null;
+  /** Diz a cidade em que a pessoa trabalha: os feriados dela. */
+  departamento?: string | null;
   /** NR-15: '10' | '20' | '40' (colaboradores_insalubridade_grau_check). */
   insalubridade_grau?: string | null;
   /** CLT art. 193. */
@@ -255,20 +259,16 @@ export const calculoLoteService = {
       if (eventosError) throw eventosError;
       const eventosPorColaborador = new Map<string, EventoFolha[]>();
 
-      // DSR real da competência: domingos + feriados (empresa ou nacionais)
-      // dentro do mês — antes era a constante 26/4 para qualquer mês.
-      // Sem .or(): o bridge não aceita — filtra empresa/global no cliente.
-      // ponto-jorn-0023: mesma regra da tela de feriados, agora num serviço só.
-      const feriadosMes = await feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim);
-      const diasNoMes = Number(dataFim.slice(8, 10));
-      // Set único de datas DSR — feriado em domingo conta uma vez só.
-      const dsrDatas = new Set<string>(feriadosMes);
-      for (let d = 1; d <= diasNoMes; d++) {
-        const dt = new Date(Number(ano), Number(mes) - 1, d);
-        if (dt.getDay() === 0) dsrDatas.add(formatDateLocalISO(dt));
-      }
-      const domingosFeriados = dsrDatas.size;
-      const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
+      // Descanso remunerado: domingos + feriados de onde cada pessoa trabalha.
+      // Mesma conta da edge `calcular-folha` (_shared/descansoRemunerado).
+      const [feriadosMes, departamentosRes, empresaRes] = await Promise.all([
+        feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim),
+        supabase.from('departamentos').select('nome, uf, cidade').eq('empresa_id', empresaId).eq('ativo', true),
+        supabase.from('empresas').select('uf, cidade').eq('id', empresaId).maybeSingle(),
+      ]);
+      if (departamentosRes.error) throw departamentosRes.error;
+      if (empresaRes.error) throw empresaRes.error;
+      const lugarDe = lugarPorDepartamento(departamentosRes.data ?? [], empresaRes.data);
       for (const ev of (eventosData ?? []) as unknown as EventoVariavelRow[]) {
         const tipo = ev.rubrica?.tipo;
         if (!ev.rubrica || (tipo !== 'provento' && tipo !== 'desconto')) continue;
@@ -390,6 +390,7 @@ export const calculoLoteService = {
       // 4. Processar cada colaborador
       const naoCalculados: string[] = [];
       for (const colab of colaboradores) {
+        const { diasUteis, domingosFeriados } = descansoDoMes(competencia, feriadosMes, lugarDe(colab.departamento));
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
           const eventosVariaveis = eventosPorColaborador.get(colab.id) ?? [];

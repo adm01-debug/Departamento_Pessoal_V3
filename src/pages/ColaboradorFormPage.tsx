@@ -27,11 +27,14 @@ import { useDepartamentos } from '@/hooks/useDepartamentos';
 import { useCargos } from '@/hooks/useCargos';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
+import { OPCOES_VINCULO, semRegistro } from '@/constants/vinculos';
 import { useEmpresas } from '@/hooks';
 import { DefinirPinQuiosqueDialog } from '@/components/ponto/DefinirPinQuiosqueDialog';
 
 type FormData = ColaboradorFormData;
 type FormInput = ColaboradorFormInput;
+
+const respostaUsaSistema = (v?: boolean | null) => (v == null ? 'nao_informado' : v ? 'sim' : 'nao');
 
 export default function ColaboradorFormPage() {
   const { id } = useParams();
@@ -47,7 +50,7 @@ export default function ColaboradorFormPage() {
   // QA 169: inativo não aparece em cadastro novo.
   const { departamentos } = useDepartamentos({ pageSize: 100, apenasAtivos: true });
   const { cargos } = useCargos({ pageSize: 100 });
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, todasEmpresas } = useEmpresas();
 
   const { data: colaborador, isLoading } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
@@ -92,6 +95,15 @@ export default function ColaboradorFormPage() {
     const lista = atual && !nomes.includes(atual) ? [...cargos, { nome: atual }] : cargos;
     return lista.map((c) => ({ value: c.nome, label: c.nome }));
   }, [cargos, getValues]);
+
+  const opcoesEmpregador = useMemo(
+    () =>
+      (todasEmpresas ?? []).map((e) => ({
+        value: e.id,
+        label: `${e.nome_fantasia || e.razao_social}${e.cnpj ? ` (${e.cnpj})` : ''}`,
+      })),
+    [todasEmpresas]
+  );
 
   // Proteção contra perda de dados
   useFormGuard(isDirty);
@@ -335,15 +347,42 @@ export default function ColaboradorFormPage() {
                     <FormSelect
                       label="Tipo de Contrato"
                       value={watch('tipo_contrato')}
+                      options={OPCOES_VINCULO}
+                      onChange={(v) => {
+                        setValue('tipo_contrato', v as FormData['tipo_contrato'], { shouldDirty: true });
+                        if (semRegistro(v)) setValue('empregador_id', null, { shouldDirty: true });
+                      }}
+                    />
+                    {!semRegistro(watch('tipo_contrato')) && (
+                      <FormSelect
+                        label="Registrado no CNPJ"
+                        value={watch('empregador_id') ?? 'nenhum'}
+                        options={[{ value: 'nenhum', label: 'Ainda não definido' }, ...opcoesEmpregador]}
+                        onChange={(v) => setValue('empregador_id', v === 'nenhum' ? null : v, { shouldDirty: true })}
+                        description="Sem definição, fica na lista de pendências do RH."
+                      />
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormSelect
+                      label="Usa algum sistema da empresa?"
+                      value={respostaUsaSistema(watch('usa_sistema'))}
                       options={[
-                        { value: 'clt', label: 'CLT (Efetivo)' },
-                        { value: 'pj', label: 'PJ (Prestador)' },
-                        { value: 'estagiario', label: 'Estagiário' },
-                        { value: 'temporario', label: 'Temporário' },
-                        { value: 'intermitente', label: 'Intermitente' },
-                        { value: 'aprendiz', label: 'Jovem Aprendiz' },
+                        { value: 'nao_informado', label: 'Não informado' },
+                        { value: 'sim', label: 'Sim' },
+                        { value: 'nao', label: 'Não' },
                       ]}
-                      onChange={(v) => setValue('tipo_contrato', v as FormData['tipo_contrato'])}
+                      onChange={(v) =>
+                        setValue('usa_sistema', v === 'nao_informado' ? null : v === 'sim', { shouldDirty: true })
+                      }
+                    />
+                    <FormField
+                      label="E-mail corporativo"
+                      type="email"
+                      {...register('email_corporativo')}
+                      error={errors.email_corporativo?.message}
+                      placeholder="Obrigatório para quem usa sistema"
                     />
                   </div>
 
