@@ -17,6 +17,8 @@ import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, CalendarClock, Pencil } from 'lucide-react';
+import { JornadaPadraoCard } from '@/components/settings/JornadaPadraoCard';
+import { useJornadaPadrao } from '@/hooks/useJornadaPadrao';
 
 const DIAS_SEMANA = [
   { value: 0, label: 'Dom' },
@@ -118,6 +120,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
 
 export default function JornadasPage() {
   const { jornadas, isLoading, criar, atualizar, excluir } = useJornadas();
+  const cargaPadrao = String(useJornadaPadrao().hoje.horas);
 
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -129,7 +132,7 @@ export default function JornadasPage() {
   const [form, setForm] = useState({
     nome: '',
     tipo: 'padrao',
-    carga_horaria_semanal: '44',
+    carga_horaria_semanal: cargaPadrao,
     horario_entrada: '08:00',
     horario_saida: '17:00',
     intervalo_minutos: '60',
@@ -148,12 +151,14 @@ export default function JornadasPage() {
 
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
+    // A regra do banco pode ter chegado depois de a tela abrir.
+    if (o && !editandoId) setForm((p) => ({ ...p, carga_horaria_semanal: cargaPadrao }));
     if (!o && editandoId) {
       setEditandoId(null);
       setForm({
         nome: '',
         tipo: 'padrao',
-        carga_horaria_semanal: '44',
+        carga_horaria_semanal: cargaPadrao,
         horario_entrada: '08:00',
         horario_saida: '17:00',
         intervalo_minutos: '60',
@@ -172,6 +177,7 @@ export default function JornadasPage() {
     <>
       <PageTitle title="Jornadas" description="Gestão de jornadas de trabalho" />
       <PageLayout title="Jornadas de Trabalho" description="Configure as jornadas e horários dos colaboradores">
+        <JornadaPadraoCard />
         <Card>
           <CardContent className="pt-6">
             <div className="flex justify-between mb-4">

@@ -269,6 +269,15 @@ export const RUBRICAS_PADRAO: RubricaPadrao[] = [
     // A 1ª parcela não tem INSS nem IRRF, mas tem FGTS (Lei 8.036/90, art. 15).
     incide_fgts: true,
   },
+  {
+    // Só aparece com a chave DOBRA_FORA_DO_INSS ligada (_shared/tabelasLegais.ts).
+    codigo: '1057',
+    descricao: 'Dobra das férias vencidas',
+    tipo: 'provento',
+    incide_inss: false,
+    incide_irrf: true,
+    incide_fgts: false,
+  },
 
   {
     codigo: '7000',

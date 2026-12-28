@@ -18,6 +18,7 @@ import {
 } from '@/components/ferias';
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
+import { HorasSemPontoDialog } from '@/components/ferias/HorasSemPontoDialog';
 import { useFerias } from '@/hooks/useFerias';
 import { useFeriasAprovacao } from '@/hooks/useFeriasAprovacao';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -92,7 +93,16 @@ export default function FeriasPage() {
 
   useDataAccessLog('ferias', empresaAtual?.id, empresaAtual?.id);
 
-  const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar } = useFeriasAprovacao();
+  const {
+    aprovarGestor,
+    aprovarRH,
+    enviarContabilidade,
+    rejeitar,
+    cancelar,
+    pontoIncompleto,
+    cancelarPontoIncompleto,
+    aprovandoRH,
+  } = useFeriasAprovacao();
 
   const handleOpenSolicitar = (open: boolean) => {
     setOpenSolicitar(open);
@@ -533,6 +543,15 @@ export default function FeriasPage() {
             <FeriasColetivasTab />
           </TabsContent>
         </Tabs>
+        {pontoIncompleto && (
+          <HorasSemPontoDialog
+            key={pontoIncompleto.id}
+            mensagem={pontoIncompleto.mensagem}
+            isPending={aprovandoRH}
+            onCancelar={cancelarPontoIncompleto}
+            onConfirmar={(horas) => aprovarRH(pontoIncompleto.id, horas)}
+          />
+        )}
       </PageLayout>
     </>
   );

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { feriasService } from '@/services';
 import { useAuth } from '@/contexts';
 import { useEmpresas } from './useEmpresas';
 import { toast } from 'sonner';
 import { useNotificacoes } from './useNotificacoes';
+import { ehPontoIncompleto, type HorasSemPonto } from '@/services/reciboFeriasService';
 import { safeErrorMessage } from '@/utils/safeError';
 
 export function useFeriasAprovacao() {
@@ -42,13 +44,23 @@ export function useFeriasAprovacao() {
     onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao aprovar férias.')),
   });
 
+  /** Aprovação parada até o RH informar as horas dos meses sem ponto. */
+  const [pontoIncompleto, setPontoIncompleto] = useState<{ id: string; mensagem: string } | null>(null);
+
   const aprovarRH = useMutation({
-    mutationFn: (id: string) => {
+    mutationFn: ({ id, horas }: { id: string; horas?: HorasSemPonto }) => {
       const ctx = exigirContexto();
-      return feriasService.aprovarRH(id, ctx.empresaId, ctx.userId);
+      return feriasService.aprovarRH(id, ctx.empresaId, ctx.userId, horas);
     },
-    onSuccess: (_, id) => {
+    onSuccess: (recibo, { id }) => {
+      setPontoIncompleto(null);
       invalidate();
+      if (recibo?.diasSemAprovar) {
+        toast.warning(
+          `${recibo.diasSemAprovar} dia(s) de ponto do período ainda sem aprovação ficaram fora da média das férias: confira antes de pagar.`,
+          { duration: 15000 }
+        );
+      }
       criarNotificacao({
         tipo: 'ferias_aprovada',
         titulo: 'Férias Confirmadas!',
@@ -58,7 +70,10 @@ export function useFeriasAprovacao() {
       });
       toast.success('Aprovação do RH registrada. Férias confirmadas!');
     },
-    onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao aprovar férias.')),
+    onError: (error, { id }) => {
+      if (ehPontoIncompleto(error)) setPontoIncompleto({ id, mensagem: error.message });
+      else toast.error(safeErrorMessage(error, 'Erro ao aprovar férias.'));
+    },
   });
 
   const enviarContabilidade = useMutation({
@@ -106,7 +121,14 @@ export function useFeriasAprovacao() {
 
   return {
     aprovarGestor: aprovarGestor.mutateAsync,
-    aprovarRH: aprovarRH.mutateAsync,
+    /** Se faltar ponto, não rejeita: abre o pedido das horas em `pontoIncompleto`. */
+    aprovarRH: (id: string, horas?: HorasSemPonto) =>
+      aprovarRH.mutateAsync({ id, horas }).catch((erro: unknown) => {
+        if (!ehPontoIncompleto(erro)) throw erro;
+      }),
+    pontoIncompleto,
+    cancelarPontoIncompleto: () => setPontoIncompleto(null),
+    aprovandoRH: aprovarRH.isPending,
     enviarContabilidade: enviarContabilidade.mutateAsync,
     rejeitar: rejeitar.mutateAsync,
     cancelar: cancelar.mutateAsync,

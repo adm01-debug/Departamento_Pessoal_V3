@@ -363,7 +363,9 @@ Deno.test("listas: sanidade e disjunção", () => {
   // e comissao_pode_ver (20261227140000), que so responde sim ou nao. 151 -> 152:
   // corrigir_batida_ponto (20261227160000), RH e gestor, sempre com motivo. As quatro conferem por dentro.
   // 152 -> 153: definir_divisor_hora (20261228092000), administrador ou RH de todas as empresas, com motivo.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 153, "rpc allowlist com tamanho esperado");
+  // 153 -> 156: definir_jornada_padrao (20261228140000), a mesma regra, e as duas do líquido negativo
+  // (20261228160000), pode_gerir_rh da empresa da folha.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 156, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

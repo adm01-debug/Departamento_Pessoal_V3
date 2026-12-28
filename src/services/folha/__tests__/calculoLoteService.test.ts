@@ -1,5 +1,6 @@
 import { definirPoliticaParaTeste } from '../../../../supabase/functions/_shared/tabelasLegais';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { makeChain } from '@/test/chain';
 import { deepChain } from '@/test/deepChain';
 
 const { mockFrom, mockToast, mockItemUpsert, mockFolhaUpdate, mockIn } = vi.hoisted(() => ({
@@ -275,6 +276,37 @@ describe('calculoLoteService.processarLote', () => {
     expect(eqId.mock.results[0].value.eq).toHaveBeenCalledWith('status', 'aberta');
   });
 
+  // Lista vazia por falha pagaria sem hora extra ou sem descontar o consignado.
+  it.each(['registros_ponto', 'solicitacoes_hora_extra', 'emprestimos_consignados', 'adiantamentos_salariais'])(
+    'falha ao ler %s para o cálculo, sem gravar item',
+    async (tabela) => {
+      mockItemUpsert.mockClear();
+      const demais = buildSupabaseChain();
+      const falha = makeChain({ data: null, error: { message: 'fora do ar' } });
+      mockFrom.mockImplementation((t: string) => (t === tabela ? falha : demais(t)));
+      await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toMatchObject({
+        message: 'fora do ar',
+      });
+      expect(mockItemUpsert).not.toHaveBeenCalled();
+    }
+  );
+
+  it('pessoa não calculada para o lote, sem gravar os totais', async () => {
+    mockItemUpsert.mockClear();
+    mockFrom.mockImplementation(
+      buildSupabaseChain({ beneficios_colaborador: { data: null, error: { message: 'fora do ar' } } })
+    );
+    mockFolhaUpdate.mockClear();
+    const erro = await calculoLoteService.processarLote('emp-1', '2026-07').catch((e: Error) => e);
+    // O nome vai para a tela, não para o erro que segue ao registro.
+    expect((erro as Error).message).toBe(
+      'O cálculo falhou para 1 pessoa(s) e a folha não foi atualizada. Tente calcular de novo.'
+    );
+    expect(mockToast.error).toHaveBeenCalledWith('Não calculados: Ana Silva.', { duration: 20000 });
+    expect(mockItemUpsert).not.toHaveBeenCalled();
+    expect(mockFolhaUpdate).not.toHaveBeenCalled();
+  });
+
   it('throws when no colaboradores found', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({
@@ -526,9 +558,9 @@ describe('calculoLoteService.processarLote', () => {
       throw new Error('calc error');
     });
     mockFrom.mockImplementation(buildSupabaseChain());
-    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
-    expect(progress?.errors).toBe(1);
-    expect(progress?.success).toBe(0);
+    const onProgress = vi.fn();
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07', onProgress)).rejects.toThrow('falhou para 1');
+    expect(onProgress.mock.lastCall?.[0]).toMatchObject({ errors: 1, success: 0 });
   });
 
   it('counts an item upsert failure as an error instead of reporting false success', async () => {
@@ -537,9 +569,9 @@ describe('calculoLoteService.processarLote', () => {
         folha_itens: { data: null, error: new Error('unique constraint missing') },
       })
     );
-    const progress = await calculoLoteService.processarLote('emp-1', '2026-07');
-    expect(progress?.errors).toBe(1);
-    expect(progress?.success).toBe(0);
+    const onProgress = vi.fn();
+    await expect(calculoLoteService.processarLote('emp-1', '2026-07', onProgress)).rejects.toThrow('falhou para 1');
+    expect(onProgress.mock.lastCall?.[0]).toMatchObject({ errors: 1, success: 0 });
   });
 
   it('uses the folha/colaborador compound conflict target for batch item writes', async () => {

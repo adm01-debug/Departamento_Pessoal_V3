@@ -27434,6 +27434,25 @@ export type Database = {
         }[]
       }
       sec_verify_seals_scan: { Args: never; Returns: Json }
+      folha_liquidos_negativos: {
+        Args: { p_folha_id: string }
+        Returns: {
+          causas: Json
+          colaborador_id: string
+          decidido_em: string
+          decisao: string
+          nome: string
+          valor_liquido: number
+        }[]
+      }
+      registrar_liquido_negativo: {
+        Args: { p_colaborador_id: string; p_decisao: string; p_folha_id: string }
+        Returns: string
+      }
+      definir_jornada_padrao: {
+        Args: { p_a_partir_de: string; p_horas: number; p_motivo: string }
+        Returns: undefined
+      }
       definir_divisor_hora: {
         Args: { p_a_partir_de: string; p_horas: number; p_motivo: string }
         Returns: string

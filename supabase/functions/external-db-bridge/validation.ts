@@ -184,7 +184,8 @@ export const RPC_ALLOWLIST = new Set<string>([
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
-  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora",
+  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora", "definir_jornada_padrao",
+  "folha_liquidos_negativos", "registrar_liquido_negativo",
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
