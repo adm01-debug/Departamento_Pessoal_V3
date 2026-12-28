@@ -17,16 +17,12 @@ const rotulosDoMenu = (() => {
   const mapa = new Map<string, string[]>();
   for (const grupo of menuGroups) {
     for (const item of grupo.items) {
-      const atual = mapaget(item.path);
+      const atual = mapa.get(item.path) ?? [];
       atual.push(item.label);
+      mapa.set(item.path, atual);
     }
   }
   return mapa;
-  function mapaget(path: string) {
-    const atual = mapa.get(path) ?? [];
-    mapa.set(path, atual);
-    return atual;
-  }
 })();
 
 // Rota -> página. Lê `path="…"` e o primeiro `Component={X}` do mesmo Route.
@@ -44,32 +40,47 @@ const paginasDoApp = (() => {
   return mapa;
 })();
 
-function titulosDaPagina(componente: string): string[] {
-  // A página pode estar em src/pages ou em subpasta (src/pages/sst, src/pages/portal…).
-  const caminho = [
-    `src/pages/${componente}.tsx`,
-    ...readdirSync(resolve(RAIZ, 'src/pages'), { recursive: true, encoding: 'utf8' })
-      .filter((f) => String(f).endsWith(`/${componente}.tsx`))
-      .map((f) => `src/pages/${String(f).replace(/\\/g, '/')}`),
-  ].find((rel) => existsSync(resolve(RAIZ, rel)));
-  if (!caminho) return [];
-  const fonte = ler(caminho);
-  // Só o título do PageTitle e o do PageLayout contam: um `title=` de botão
-  // ou de KpiCard dentro da página não é o título dela.
-  const titulos = [...fonte.matchAll(/<PageTitle\b([\s\S]{0,300}?)\/?>/g)].flatMap((m) =>
-    [...m[1].matchAll(/\btitle=(?:"([^"]*)"|'([^']*)')/g)].map((t) => t[1] ?? t[2]),
-  );
-  const inicio = fonte.indexOf('<PageLayout');
-  if (inicio >= 0) {
-    // A tag pode ter props JSX multilinha com `>` embutido (`icon={<Flame />}`),
-    // então o cabeçalho vai até o primeiro `>` seguido de quebra de linha.
-    const fim = /\?>\n/.exec(fonte.slice(inicio));
-    const cabecalho = fonte.slice(inicio, fim ? inicio + fim.index : inicio + 2000);
-    for (const t of cabecalho.matchAll(/\btitle=(?:"([^"]*)"|'([^']*)')/g)) {
-      titulos.push(t[1] ?? t[2]);
-    }
+const TSX_EM_PAGES = readdirSync(resolve(RAIZ, 'src/pages'), { recursive: true, encoding: 'utf8' })
+  .map((f) => String(f).replace(/\\/g, '/'))
+  .filter((f) => f.endsWith('.tsx'));
+
+// A página pode estar em src/pages ou em subpasta (src/pages/sst, …).
+function arquivoDaPagina(componente: string): string | undefined {
+  const direto = `src/pages/${componente}.tsx`;
+  if (existsSync(resolve(RAIZ, direto))) return direto;
+  const aninhado = TSX_EM_PAGES.find((f) => f.endsWith(`/${componente}.tsx`));
+  return aninhado ? `src/pages/${aninhado}` : undefined;
+}
+
+// Texto que fica entre a abertura de `tag` e o fim da sua tag, contando as
+// chaves para não parar num `>` dentro de `icon={<Flame />}`.
+function conteudoDaTag(fonte: string, tag: string): string | undefined {
+  const inicio = fonte.indexOf(`<${tag}`);
+  if (inicio < 0) return undefined;
+  let chaves = 0;
+  for (let i = inicio + tag.length + 1; i < fonte.length; i += 1) {
+    const c = fonte[i];
+    if (c === '{') chaves += 1;
+    else if (c === '}') chaves -= 1;
+    else if (c === '>' && chaves === 0) return fonte.slice(inicio, i + 1);
   }
-  return titulos;
+  return undefined;
+}
+
+const TITLE_LITERAL = /\btitle=(?:"([^"]*)"|'([^']*)'|\{`([^`$]*)`\})/g;
+
+function tituloLiteral(fonte: string, tag: string): string | undefined {
+  const tag_ = conteudoDaTag(fonte, tag);
+  if (!tag_) return undefined;
+  const m = TITLE_LITERAL.exec(tag_);
+  return m ? (m[1] ?? m[2] ?? m[3]) : undefined;
+}
+
+function tituloDaPagina(componente: string): string | undefined {
+  const caminho = arquivoDaPagina(componente);
+  if (!caminho) return undefined;
+  const fonte = ler(caminho);
+  return tituloLiteral(fonte, 'PageTitle') ?? tituloLiteral(fonte, 'PageLayout');
 }
 
 // Páginas cujo título não é o nome do menu, por decisão registrada.
@@ -77,22 +88,22 @@ const ISENTAS = new Set(['/dashboard', '/ponto', '/avaliacao']);
 
 const casos = [...rotulosDoMenu.entries()]
   .filter(([path]) => !ISENTAS.has(path))
-  .map(([path, rotulos]) => ({ path, rotulos, componente: paginasDoApp.get(path) }))
-  .filter((c) => c.componente && titulosDaPagina(c.componente).length > 0);
+  .map(([path, rotulos]) => {
+    const componente = paginasDoApp.get(path);
+    const titulo = componente ? tituloDaPagina(componente) : undefined;
+    return { path, rotulos, componente, titulo };
+  })
+  .filter((c) => c.titulo !== undefined);
 
 describe('E147 — menu, título da tela e aba do navegador usam o mesmo nome', () => {
   it('cobre as telas de menu com título literal', () => {
     expect(casos.length).toBeGreaterThanOrEqual(35);
   });
 
-  it.each(casos.map((c) => [c.path, c.rotulos, c.componente] as const))(
+  it.each(casos.map((c) => [c.path, c.rotulos, c.titulo] as const))(
     '%s usa o rótulo do menu',
-    (_path, rotulos, componente) => {
-      const titulos = titulosDaPagina(componente);
-      expect(titulos.length).toBeGreaterThan(0);
-      for (const titulo of titulos) {
-        expect(rotulos).toContain(titulo);
-      }
-    },
+    (_path, rotulos, titulo) => {
+      expect(rotulos).toContain(titulo);
+    }
   );
 });

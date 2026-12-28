@@ -4,7 +4,7 @@ import { montarTrilha } from '../Breadcrumbs';
 describe('Breadcrumbs — E126 usa nomes do menu e não cria link morto', () => {
   it('/admin/sst/aso mostra grupo SST e o nome do item do menu', () => {
     const t = montarTrilha(['admin', 'sst', 'aso']);
-    expect(t.map((c) => c.label)).toEqual(['SST / Saúde Ocupacional', 'ASO Workflow']);
+    expect(t.map((c) => c.label)).toEqual(['SST / Saúde Ocupacional', 'ASO Digital']);
     expect(t.every((c) => !c.link)).toBe(true);
   });
 

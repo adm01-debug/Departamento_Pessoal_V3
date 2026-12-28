@@ -167,7 +167,13 @@ export const menuGroups: MenuGroup[] = [
       // branch `muri` tinha: a lacuna e da propria main.
       { icon: CalendarX, label: 'Faltas', path: '/faltas', color: 'text-destructive' },
       { icon: Calendar, label: 'Feriados', path: '/feriados', color: 'text-warning' },
-      { icon: Fingerprint, label: 'Controle de Acesso', path: '/controle-acesso', color: 'text-primary', adminOnly: true },
+      {
+        icon: Fingerprint,
+        label: 'Controle de Acesso',
+        path: '/controle-acesso',
+        color: 'text-primary',
+        adminOnly: true,
+      },
     ],
   },
   {
@@ -285,7 +291,13 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-destructive',
         adminOnly: true,
       },
-      { icon: FileText, label: 'CAT Eletrônica', path: '/admin/sst/cat', color: 'text-warning', adminOnly: true },
+      {
+        icon: FileText,
+        label: 'CAT Eletrônica (S-2210)',
+        path: '/admin/sst/cat',
+        color: 'text-warning',
+        adminOnly: true,
+      },
       {
         icon: ClipboardList,
         label: 'Regimento Interno',

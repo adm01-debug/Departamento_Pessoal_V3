@@ -7,7 +7,7 @@
     "itens_de_menu": 98,
     "urls_admin": 25,
     "urls_publicas": 10,
-    "hooks_distintos": 211,
+    "hooks_distintos": 212,
     "problemas": 0
   },
   "urls": [
@@ -1195,7 +1195,7 @@
     },
     {
       "grupo": "Gestão de Pessoas",
-      "rotulo": "Premiações 10/10",
+      "rotulo": "Premiações",
       "caminho": "/premiacoes"
     },
     {
@@ -1210,7 +1210,7 @@
     },
     {
       "grupo": "Gestão de Pessoas",
-      "rotulo": "Pesquisas Clima",
+      "rotulo": "Pesquisas de Clima",
       "caminho": "/pesquisas-clima"
     },
     {
@@ -1302,7 +1302,7 @@
     },
     {
       "grupo": "Tempo & Ausências",
-      "rotulo": "Controle Acesso",
+      "rotulo": "Controle de Acesso",
       "caminho": "/controle-acesso",
       "so_admin": true
     },
@@ -1358,7 +1358,7 @@
     },
     {
       "grupo": "Remuneração",
-      "rotulo": "Compliance Folha",
+      "rotulo": "Compliance da Folha",
       "caminho": "/folha/compliance"
     },
     {
@@ -1428,7 +1428,7 @@
     },
     {
       "grupo": "Documentos & Compliance",
-      "rotulo": "Gerador Docs",
+      "rotulo": "Gerador de Documentos",
       "caminho": "/gerador-documentos"
     },
     {
@@ -1467,13 +1467,13 @@
     },
     {
       "grupo": "Documentos & Compliance",
-      "rotulo": "Templates de Contrato",
+      "rotulo": "Modelos de Contrato",
       "caminho": "/configuracoes/contratos-templates",
       "so_admin": true
     },
     {
       "grupo": "Documentos & Compliance",
-      "rotulo": "Canal Ética",
+      "rotulo": "Canal de Ética",
       "caminho": "/canal-etica"
     },
     {
@@ -1501,7 +1501,7 @@
     },
     {
       "grupo": "SST / Saúde Ocupacional",
-      "rotulo": "ASO Workflow",
+      "rotulo": "ASO Digital",
       "caminho": "/admin/sst/aso",
       "so_admin": true
     },
@@ -1524,7 +1524,7 @@
     },
     {
       "grupo": "SST / Saúde Ocupacional",
-      "rotulo": "CAT Eletrônica",
+      "rotulo": "CAT Eletrônica (S-2210)",
       "caminho": "/admin/sst/cat",
       "so_admin": true
     },
@@ -1566,7 +1566,7 @@
     },
     {
       "grupo": "Administração",
-      "rotulo": "Comunicação",
+      "rotulo": "Comunicação Interna",
       "caminho": "/comunicacao-interna"
     },
     {
@@ -1640,7 +1640,7 @@
     },
     {
       "grupo": "Administração",
-      "rotulo": "Diagnóstico Migração",
+      "rotulo": "Diagnóstico da Migração",
       "caminho": "/admin/diagnostico-migracao",
       "so_admin": true
     },
@@ -1732,8 +1732,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -1760,31 +1759,86 @@
       "menu": [
         {
           "grupo": "SST / Saúde Ocupacional",
-          "rotulo": "ASO Workflow"
+          "rotulo": "ASO Digital"
         }
       ],
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa"
       ],
       "tabelas": [
         "asos",
-        "empresas"
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -1797,25 +1851,78 @@
       "menu": [
         {
           "grupo": "SST / Saúde Ocupacional",
-          "rotulo": "CAT Eletrônica"
+          "rotulo": "CAT Eletrônica (S-2210)"
         }
       ],
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa",
         "sst_cat_dashboard"
@@ -1823,7 +1930,8 @@
       "tabelas": [
         "empresas",
         "sst_cat",
-        "v_colaboradores_pii_projetada"
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -1902,8 +2010,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -1931,7 +2038,7 @@
       "menu": [
         {
           "grupo": "Administração",
-          "rotulo": "Diagnóstico Migração"
+          "rotulo": "Diagnóstico da Migração"
         }
       ],
       "arquivos_lidos": 26,
@@ -2001,8 +2108,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2074,22 +2180,75 @@
           "rotulo": "Extintores (NR-23)"
         }
       ],
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa",
         "sst_extintores_dashboard"
@@ -2097,7 +2256,9 @@
       "tabelas": [
         "empresas",
         "sst_extintores",
-        "sst_extintores_inspecoes"
+        "sst_extintores_inspecoes",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -2113,14 +2274,84 @@
           "rotulo": "Idempotência"
         }
       ],
-      "arquivos_lidos": 2,
-      "hooks": [],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [
-        "get_idempotency_health"
+      "arquivos_lidos": 24,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
       ],
-      "tabelas": [],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_idempotency_health",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2135,8 +2366,12 @@
           "rotulo": "Papéis de Acesso"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -2210,8 +2445,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2329,8 +2563,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2361,23 +2594,91 @@
           "rotulo": "Operação (Painel)"
         }
       ],
-      "arquivos_lidos": 7,
-      "hooks": [],
+      "arquivos_lidos": 28,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
+        "admin_associar_usuario_empresa",
         "alert_stale_backup",
         "folha_conflict_stats",
         "get_cron_jobs_health",
         "get_dlq_stats",
         "get_idempotency_health",
+        "get_my_user_empresas",
         "get_query_telemetry",
         "get_security_alerts_summary",
+        "log_frontend_error",
         "resolve_security_alert",
-        "search_audit_unified"
+        "search_audit_unified",
+        "set_own_default_empresa"
       ],
       "tabelas": [
-        "backup_logs"
+        "backup_logs",
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -2393,28 +2694,81 @@
           "rotulo": "Divergências de Ponto"
         }
       ],
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
           "nome": "usePiiMask",
           "arquivo": "src/hooks/usePiiMask.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "associar_pis_colaborador_afdt",
         "criar_batida_da_divergencia_afdt",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "resolver_divergencia_afdt",
         "set_own_default_empresa"
@@ -2422,7 +2776,8 @@
       "tabelas": [
         "afdt_divergencias",
         "empresas",
-        "v_colaboradores_pii_projetada"
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -2438,26 +2793,79 @@
           "rotulo": "Regimento Interno"
         }
       ],
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
           "nome": "usePiiMask",
           "arquivo": "src/hooks/usePiiMask.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
         "set_own_default_empresa",
@@ -2468,7 +2876,9 @@
       ],
       "tabelas": [
         "empresas",
-        "sst_regimento_documentos"
+        "sst_regimento_documentos",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -2484,16 +2894,85 @@
           "rotulo": "Segurança (Alertas)"
         }
       ],
-      "arquivos_lidos": 7,
-      "hooks": [],
+      "arquivos_lidos": 29,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
-        "resolve_security_alert"
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "resolve_security_alert",
+        "set_own_default_empresa"
       ],
       "tabelas": [
+        "empresas",
         "sec_policy_regressions",
-        "security_alerts"
+        "security_alerts",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -2509,28 +2988,83 @@
           "rotulo": "Dashboard SST"
         }
       ],
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa",
         "sst_dashboard_sla"
       ],
       "tabelas": [
-        "empresas"
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -2546,15 +3080,85 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 9,
-      "hooks": [],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [
-        "dp_telemetria_listar",
-        "dp_telemetria_purgar"
+      "arquivos_lidos": 32,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
       ],
-      "tabelas": [],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "dp_telemetria_listar",
+        "dp_telemetria_purgar",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2569,8 +3173,12 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 201,
+      "arquivos_lidos": 202,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAdmissaoWorkflow",
           "arquivo": "src/hooks/useAdmissaoWorkflow.ts"
@@ -2678,7 +3286,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -2745,8 +3352,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
@@ -2919,8 +3524,12 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 54,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAfastamentos",
           "arquivo": "src/hooks/useAfastamentos.ts"
@@ -3004,8 +3613,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3119,8 +3727,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3178,7 +3785,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 122,
+      "arquivos_lidos": 121,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -3250,7 +3857,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -3314,8 +3920,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "canal_etica",
         "catalogo_cursos",
         "certificados_digitais",
@@ -3521,8 +4125,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3621,8 +4224,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3763,7 +4365,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -4031,8 +4632,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4163,7 +4763,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -4431,8 +5030,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4462,8 +5060,12 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 114,
+      "arquivos_lidos": 115,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -4533,7 +5135,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -4586,8 +5187,6 @@
         "beneficios",
         "beneficios_colaborador",
         "beneficios_colaboradores",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "canal_etica",
         "catalogo_cursos",
         "ciclos_avaliacao",
@@ -4722,7 +5321,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4789,8 +5388,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4826,8 +5424,12 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 176,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -4913,7 +5515,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -5114,7 +5715,7 @@
       "menu": [
         {
           "grupo": "Documentos & Compliance",
-          "rotulo": "Canal Ética"
+          "rotulo": "Canal de Ética"
         }
       ],
       "arquivos_lidos": 173,
@@ -5203,7 +5804,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -5404,7 +6004,7 @@
           "rotulo": "Cargos"
         }
       ],
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5535,7 +6135,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -5754,8 +6353,12 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 228,
+      "arquivos_lidos": 231,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAfastamentosRecentes",
           "arquivo": "src/hooks/index.ts"
@@ -6136,7 +6739,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -6398,8 +7000,6 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "empresas",
         "log_envio_relatorios",
         "relatorios_agendados",
@@ -6416,8 +7016,12 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 183,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -6518,7 +7122,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -6717,11 +7320,15 @@
       "menu": [
         {
           "grupo": "Administração",
-          "rotulo": "Comunicação"
+          "rotulo": "Comunicação Interna"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -6806,7 +7413,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -7007,8 +7613,12 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 202,
+      "arquivos_lidos": 195,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -7113,7 +7723,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -7171,7 +7780,6 @@
         "admissao_tokens",
         "admissoes",
         "afastamentos",
-        "ajustes_ponto",
         "anotacoes_colaborador",
         "asos",
         "auditoria",
@@ -7179,11 +7787,8 @@
         "banco_horas_config",
         "batidas_ponto",
         "beneficiarios_plano",
-        "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "blocked_ips",
         "campos_customizados",
         "canal_etica",
@@ -7195,7 +7800,6 @@
         "cnab_configuracoes",
         "cnab_itens",
         "cnab_remessas",
-        "colaborador_beneficios",
         "colaboradores",
         "comissao_percentual_autorizados",
         "comissao_percentual_historico",
@@ -7219,22 +7823,16 @@
         "dependentes_beneficios",
         "despesas",
         "despesas_aprovacoes_log",
-        "documento_templates",
         "documentos",
-        "documentos_admissao",
         "documentos_afastamento",
-        "documentos_assinatura",
-        "documentos_colaborador",
         "documentos_pessoais_arquivos",
         "empresas",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
         "esocial_eventos",
-        "esocial_lotes",
         "esocial_transmissao_logs",
         "etnias",
-        "eventos_variaveis",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -7260,12 +7858,10 @@
         "jornadas",
         "jornadas_horarios",
         "lancamentos_contabeis",
-        "lancamentos_folha",
         "lgpd_consentimentos",
         "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
-        "log_envio_relatorios",
         "logs_integracoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -7298,10 +7894,6 @@
         "provisoes_mensais",
         "recargas_vale",
         "registros_ponto",
-        "relatorios_agendados",
-        "rubricas_folha",
-        "saved_filters",
-        "seguros_colaboradores",
         "solicitacoes_hora_extra",
         "sst_cat",
         "sst_exposicao_riscos",
@@ -7322,23 +7914,7 @@
         "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
-        "vw_alertas_compensacao",
-        "vw_alertas_rh",
-        "vw_banco_horas_saldo",
-        "vw_batidas_dia",
-        "vw_batidas_resumo",
-        "vw_cadastro_incompleto",
-        "vw_colaboradores_completo",
-        "vw_dashboard_time",
-        "vw_faltas_mensal",
         "vw_feedbacks_360_versao",
-        "vw_ferias_resumo",
-        "vw_folha_ponto_mensal",
-        "vw_kpi_absenteismo",
-        "vw_kpi_beneficios_custo",
-        "vw_kpi_ponto_resumo",
-        "vw_kpi_turnover",
-        "vw_saldo_compensacao_mensal",
         "webhook_logs",
         "webhooks_config",
         "webhooks_logs",
@@ -7364,8 +7940,12 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 103,
+      "arquivos_lidos": 104,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -7435,7 +8015,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -7632,26 +8211,77 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
           "nome": "useSyncedState",
           "arquivo": "src/hooks/useSyncedState.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [
         "contratos-trabalho"
       ],
       "edges": [
-        "gerar-contrato-pdf"
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-contrato-pdf",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -7659,6 +8289,7 @@
         "contrato_gerar_token_assinatura",
         "contrato_revogar_token",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
         "set_own_default_empresa"
@@ -7668,7 +8299,8 @@
         "contrato_token_eventos",
         "contratos_gerados",
         "empresas",
-        "v_colaboradores_pii_projetada"
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -7681,14 +8313,18 @@
       "menu": [
         {
           "grupo": "Documentos & Compliance",
-          "rotulo": "Templates de Contrato"
+          "rotulo": "Modelos de Contrato"
         }
       ],
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
           "nome": "useContratosAssinaturaKPI",
@@ -7709,13 +8345,60 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [
         "contratos-trabalho"
       ],
       "edges": [
-        "gerar-contrato-pdf"
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-contrato-pdf",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -7723,6 +8406,7 @@
         "contrato_gerar_token_assinatura",
         "contrato_revogar_token",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa"
       ],
@@ -7731,10 +8415,12 @@
         "contrato_token_eventos",
         "contratos_gerados",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "v_contrato_token_timeline",
         "v_contratos_assinatura_kpi",
         "v_contratos_tokens_pendentes",
-        "v_contratos_vencendo"
+        "v_contratos_vencendo",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -7747,7 +8433,7 @@
       "menu": [
         {
           "grupo": "Tempo & Ausências",
-          "rotulo": "Controle Acesso"
+          "rotulo": "Controle de Acesso"
         }
       ],
       "arquivos_lidos": 173,
@@ -7836,7 +8522,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -8037,8 +8722,12 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 177,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
@@ -8062,6 +8751,10 @@
         {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useIdempotencyKey",
+          "arquivo": "src/hooks/useIdempotencyKey.ts"
         },
         {
           "nome": "useOnMount",
@@ -8123,7 +8816,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -8327,8 +9019,12 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 74,
+      "arquivos_lidos": 76,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -8446,8 +9142,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -8494,7 +9189,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 68,
+      "arquivos_lidos": 70,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -8594,8 +9289,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -8613,8 +9307,6 @@
         "batidas_ponto",
         "beneficiarios_plano",
         "beneficiarios_seguro",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "colaborador_beneficios",
         "config_afastamentos",
         "desligamentos",
@@ -8686,7 +9378,7 @@
           "rotulo": "Departamentos"
         }
       ],
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8736,8 +9428,12 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 183,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -8826,7 +9522,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -9044,8 +9739,12 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 64,
+      "arquivos_lidos": 66,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -9124,8 +9823,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -9249,7 +9947,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -9530,7 +10227,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -9671,8 +10367,12 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 116,
+      "arquivos_lidos": 117,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -9754,7 +10454,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -9937,8 +10636,12 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 179,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAtualizarEpi",
           "arquivo": "src/hooks/index.ts"
@@ -10027,7 +10730,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -10314,7 +11016,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -10516,8 +11217,12 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 49,
+      "arquivos_lidos": 50,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -10593,7 +11298,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado"
       ],
       "rpcs": [
@@ -10725,7 +11429,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -10927,8 +11630,12 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -11013,7 +11720,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -11281,8 +11987,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -11311,8 +12016,12 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 145,
+      "arquivos_lidos": 146,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAlertasCriticosFerias",
           "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts"
@@ -11456,7 +12165,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -11606,11 +12314,15 @@
         "/ferias/programacao"
       ],
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 44,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
           "nome": "useColaboradores",
@@ -11625,6 +12337,14 @@
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
           "nome": "usePeriodosAquisitivos",
           "arquivo": "src/hooks/usePeriodosAquisitivos.ts"
         },
@@ -11635,13 +12355,54 @@
         {
           "nome": "useProgramacaoMutations",
           "arquivo": "src/hooks/ferias/useProgramacaoFerias.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_security_alerts_summary",
         "log_frontend_error",
         "programacao_ferias_aprovar_gestor",
         "programacao_ferias_aprovar_rh",
@@ -11656,7 +12417,8 @@
         "empresas",
         "ferias_programacao",
         "periodos_aquisitivos",
-        "v_colaboradores_pii_projetada"
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -11672,8 +12434,12 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 101,
+      "arquivos_lidos": 102,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -11743,7 +12509,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -11884,10 +12649,10 @@
       "menu": [
         {
           "grupo": "Remuneração",
-          "rotulo": "Compliance Folha"
+          "rotulo": "Compliance da Folha"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11954,8 +12719,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12093,7 +12857,6 @@
         "processar-ponto-offline",
         "rateLimit",
         "reabrir-folha",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -12307,7 +13070,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 75,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12396,8 +13159,7 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "reabrir-folha",
-        "sincronizar-bitrix"
+        "reabrir-folha"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12451,7 +13213,7 @@
       "menu": [
         {
           "grupo": "Documentos & Compliance",
-          "rotulo": "Gerador Docs"
+          "rotulo": "Gerador de Documentos"
         }
       ],
       "arquivos_lidos": 28,
@@ -12525,8 +13287,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12555,8 +13316,12 @@
           "rotulo": "Governança de Dados"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuditConfig",
           "arquivo": "src/hooks/useAuditConfig.ts"
@@ -12630,8 +13395,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12753,7 +13517,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -13036,8 +13799,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13068,7 +13830,7 @@
           "rotulo": "Importação"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13143,8 +13905,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13241,8 +14002,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13271,7 +14031,7 @@
           "rotulo": "Integrações"
         }
       ],
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13351,7 +14111,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "whatsapp-config",
         "whatsapp-send",
         "zapp-sync-identidades"
@@ -13370,62 +14129,15 @@
         "whatsapp_config_publica"
       ],
       "tabelas": [
-        "ajustes_ponto",
-        "beneficiarios_plano",
-        "beneficiarios_seguro",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "cnab_configuracoes",
         "cnab_remessas",
-        "colaborador_beneficios",
-        "config_afastamentos",
-        "documento_templates",
-        "documentos_admissao",
-        "documentos_afastamento",
-        "documentos_assinatura",
-        "documentos_colaborador",
         "empresas",
-        "esocial_lotes",
-        "eventos_variaveis",
-        "ferias_solicitacoes",
-        "historico_cargo",
-        "historico_ferias",
-        "lancamentos_folha",
-        "linhas_transporte",
-        "log_envio_relatorios",
-        "notificacoes_admissao",
-        "onboarding_colaborador",
-        "onboarding_tarefas",
-        "onboarding_template_tarefas",
-        "onboarding_templates",
-        "periodos_ponto",
         "ponto_rep_dispositivos",
         "ponto_rep_funcionarios",
         "ponto_rep_justificativas",
         "ponto_rep_lotes",
-        "relatorios_agendados",
-        "rubricas_folha",
-        "saved_filters",
-        "seguros_colaboradores",
-        "treinamento_participantes",
         "v_colaboradores_pii_projetada",
         "versao_banco",
-        "vw_alertas_compensacao",
-        "vw_alertas_rh",
-        "vw_banco_horas_saldo",
-        "vw_batidas_dia",
-        "vw_batidas_resumo",
-        "vw_cadastro_incompleto",
-        "vw_colaboradores_completo",
-        "vw_dashboard_time",
-        "vw_faltas_mensal",
-        "vw_ferias_resumo",
-        "vw_folha_ponto_mensal",
-        "vw_kpi_absenteismo",
-        "vw_kpi_beneficios_custo",
-        "vw_kpi_ponto_resumo",
-        "vw_kpi_turnover",
-        "vw_saldo_compensacao_mensal",
         "webhooks_config",
         "webhooks_logs",
         "whatsapp_config",
@@ -13526,7 +14238,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -13583,8 +14294,12 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 181,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -13677,7 +14392,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -14044,7 +14758,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -14317,8 +15030,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -14349,8 +15061,12 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 190,
+      "arquivos_lidos": 192,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAtualizarMedidaDisciplinar",
           "arquivo": "src/hooks/useNovasTabelas.ts"
@@ -14459,7 +15175,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -14662,8 +15377,12 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -14748,7 +15467,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -15006,8 +15724,12 @@
         "/notificacoes"
       ],
       "menu": [],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -15073,8 +15795,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15106,8 +15827,12 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 185,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -15192,7 +15917,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -15399,8 +16123,12 @@
           "rotulo": "Onboarding"
         }
       ],
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 41,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAtualizarKit",
           "arquivo": "src/hooks/useJornadaOnboarding.ts"
@@ -15490,8 +16218,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15591,8 +16318,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15684,8 +16410,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15717,7 +16442,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15807,7 +16532,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -16074,7 +16798,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "webpush-key"
       ],
       "rpcs": [
@@ -16102,7 +16825,7 @@
       "menu": [
         {
           "grupo": "Gestão de Pessoas",
-          "rotulo": "Pesquisas Clima"
+          "rotulo": "Pesquisas de Clima"
         }
       ],
       "arquivos_lidos": 183,
@@ -16195,7 +16918,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -16396,8 +17118,12 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -16483,8 +17209,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -16522,8 +17247,12 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 185,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -16612,7 +17341,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -16675,8 +17403,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
@@ -16893,8 +17619,12 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 243,
+      "arquivos_lidos": 244,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
@@ -17023,7 +17753,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -17239,8 +17968,12 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 114,
+      "arquivos_lidos": 115,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -17319,7 +18052,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -17468,11 +18200,15 @@
       "menu": [
         {
           "grupo": "Gestão de Pessoas",
-          "rotulo": "Premiações 10/10"
+          "rotulo": "Premiações"
         }
       ],
-      "arquivos_lidos": 205,
+      "arquivos_lidos": 206,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -17565,7 +18301,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -17861,7 +18596,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -18063,8 +18797,12 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 103,
+      "arquivos_lidos": 105,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -18134,7 +18872,6 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix",
         "validar-biometria"
       ],
       "rpcs": [
@@ -18279,8 +19016,12 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 216,
+      "arquivos_lidos": 217,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -18381,7 +19122,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -18603,8 +19343,12 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 40,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -18678,8 +19422,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -18805,7 +19548,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -19002,8 +19744,12 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 34,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -19069,8 +19815,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19108,8 +19853,12 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 185,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
@@ -19198,7 +19947,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -19261,8 +20009,6 @@
         "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
-        "bitrix24_config",
-        "bitrix24_sync_logs",
         "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
@@ -19520,7 +20266,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -19726,8 +20471,12 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 52,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
@@ -19813,8 +20562,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19941,7 +20689,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -20142,8 +20889,12 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 231,
+      "arquivos_lidos": 233,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -20236,7 +20987,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -20545,7 +21295,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -20814,8 +21563,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -20844,8 +21592,12 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 173,
+      "arquivos_lidos": 174,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -20930,7 +21682,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -21232,8 +21983,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
+        "rateLimit"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -21264,8 +22014,12 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 178,
       "hooks": [
+        {
+          "nome": "useAbaNaUrl",
+          "arquivo": "src/hooks/useAbaNaUrl.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -21354,7 +22108,6 @@
         "processar-ponto",
         "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
@@ -21551,6 +22304,52 @@
         "src/pages/ColaboradorDetalhesPage.tsx"
       ]
     },
+    "useAbaNaUrl": {
+      "arquivo": "src/hooks/useAbaNaUrl.ts",
+      "telas": [
+        "src/pages/AdministracaoPapeisPage.tsx",
+        "src/pages/AdmissoesPage.tsx",
+        "src/pages/AfastamentosPage.tsx",
+        "src/pages/BeneficiosPage.tsx",
+        "src/pages/CanalContabilidadePage.tsx",
+        "src/pages/ColaboradorDetalhesPage.tsx",
+        "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComunicacaoInternaPage.tsx",
+        "src/pages/ConfiguracoesPage.tsx",
+        "src/pages/ContabilidadePage.tsx",
+        "src/pages/ConveniosPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DescontosPage.tsx",
+        "src/pages/DesligamentosPage.tsx",
+        "src/pages/EPIsPage.tsx",
+        "src/pages/ESocialPage.tsx",
+        "src/pages/EmpresaFormPage.tsx",
+        "src/pages/FaltasPage.tsx",
+        "src/pages/FeriasPage.tsx",
+        "src/pages/FinanceiroBancarioPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
+        "src/pages/LGPDPage.tsx",
+        "src/pages/MedidasDisciplinaresPage.tsx",
+        "src/pages/MovimentacoesPage.tsx",
+        "src/pages/NotificacoesPage.tsx",
+        "src/pages/ObrigacoesFiscaisPage.tsx",
+        "src/pages/OnboardingPage.tsx",
+        "src/pages/PlanoCargosSalariosPage.tsx",
+        "src/pages/PlanosSaudePage.tsx",
+        "src/pages/PontoPage.tsx",
+        "src/pages/PortalPage.tsx",
+        "src/pages/PremiacoesPage.tsx",
+        "src/pages/ProvisoesPage.tsx",
+        "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RelatoriosPage.tsx",
+        "src/pages/SSTPage.tsx",
+        "src/pages/SegurancaPage.tsx",
+        "src/pages/SegurosVidaPage.tsx",
+        "src/pages/TreinamentosPage.tsx",
+        "src/pages/ValesPage.tsx",
+        "src/pages/WorkflowsPage.tsx"
+      ]
+    },
     "useAcessoBancarioAuditoria": {
       "arquivo": "src/hooks/useAcessoBancarioAuditoria.ts",
       "telas": [
@@ -21671,10 +22470,14 @@
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
         "src/pages/AdminEpisFichasPage.tsx",
         "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
         "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -21775,9 +22578,19 @@
       "arquivo": "src/hooks/useBackGesture.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminAsoWorkflowPage.tsx",
+        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
+        "src/pages/AdminPontoDivergenciasPage.tsx",
+        "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
+        "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -21798,6 +22611,8 @@
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
+        "src/pages/ContratoTemplatesPage.tsx",
+        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -21813,6 +22628,7 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
+        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -22291,10 +23107,14 @@
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
         "src/pages/AdminEpisFichasPage.tsx",
         "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
         "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -22630,9 +23450,19 @@
       "arquivo": "src/hooks/useGrupo.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminAsoWorkflowPage.tsx",
+        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
+        "src/pages/AdminPontoDivergenciasPage.tsx",
+        "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
+        "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -22653,6 +23483,8 @@
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
+        "src/pages/ContratoTemplatesPage.tsx",
+        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -22668,6 +23500,7 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
+        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -22749,6 +23582,7 @@
     "useIdempotencyKey": {
       "arquivo": "src/hooks/useIdempotencyKey.ts",
       "telas": [
+        "src/pages/ConveniosPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx"
       ]
     },
@@ -22944,9 +23778,19 @@
       "arquivo": "src/hooks/useMountEffects.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminAsoWorkflowPage.tsx",
+        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
+        "src/pages/AdminPontoDivergenciasPage.tsx",
+        "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
+        "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -22967,6 +23811,8 @@
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
+        "src/pages/ContratoTemplatesPage.tsx",
+        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -22982,6 +23828,7 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
+        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -23056,9 +23903,19 @@
       "arquivo": "src/hooks/usePWA.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminAsoWorkflowPage.tsx",
+        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
+        "src/pages/AdminPontoDivergenciasPage.tsx",
+        "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
+        "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -23079,6 +23936,8 @@
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
+        "src/pages/ContratoTemplatesPage.tsx",
+        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -23094,6 +23953,7 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
+        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -23510,9 +24370,19 @@
       "arquivo": "src/hooks/useSystemHealth.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminAsoWorkflowPage.tsx",
+        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdminOperacaoPage.tsx",
+        "src/pages/AdminPontoDivergenciasPage.tsx",
+        "src/pages/AdminRegimentoInternoPage.tsx",
+        "src/pages/AdminSecurityPage.tsx",
+        "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -23533,6 +24403,8 @@
         "src/pages/ComunicacaoInternaPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
+        "src/pages/ContratoTemplatesPage.tsx",
+        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -23549,6 +24421,7 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
+        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",

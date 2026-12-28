@@ -406,10 +406,7 @@ export default function PremiacoesPage() {
     // do Dashboard: com `prefers-reduced-motion` a Motion mantém o fade e
     // desliga o deslocamento — conteúdo 100% visível.
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
-      <PageTitle
-        title="Premiações"
-        description="Gestão estratégica de incentivos e alta performance organizacional"
-      />
+      <PageTitle title="Premiações" description="Gestão estratégica de incentivos e alta performance organizacional" />
       <PageLayout
         title="Premiações"
         description="Campanhas, Metas e ROI de Capital Humano"
