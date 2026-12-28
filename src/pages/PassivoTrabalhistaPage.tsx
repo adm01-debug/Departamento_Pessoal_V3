@@ -25,6 +25,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { motion } from 'framer-motion';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { cn } from '@/lib/utils';
 import {
   XAxis,
@@ -120,7 +121,7 @@ export default function PassivoTrabalhistaPage() {
     ? format(parseISO(folhaAtual.competencia), 'MMM/yyyy', { locale: ptBR })
     : format(new Date(), 'MMM/yyyy', { locale: ptBR });
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['passivo-trabalhista-v2', empresaAtualId, folhaAtual?.competencia],
     enabled: !!empresaAtualId,
     queryFn: async () => {
@@ -160,7 +161,9 @@ export default function PassivoTrabalhistaPage() {
         if (!sal) continue;
         const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
         const ultFim = ferC.length
-          ? String(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0))
+          ? new Date(
+              ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0)
+            ).toISOString()
           : null;
         const { dias, vf, tc, vencimento } = calcFerias(sal, c.data_admissao, ultFim, hoje);
         const v13 = calc13(sal, c.data_admissao, hoje);
@@ -306,7 +309,11 @@ export default function PassivoTrabalhistaPage() {
         </div>
       }
     >
-      {data === null && !isLoading && (
+      {isError && (
+        <EstadoErroConsulta titulo="Não foi possível carregar o passivo" onTentarNovamente={() => void refetch()} />
+      )}
+
+      {data === null && !isLoading && !isError && (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center mb-4">
             <FileWarning className="h-8 w-8 text-muted-foreground" />

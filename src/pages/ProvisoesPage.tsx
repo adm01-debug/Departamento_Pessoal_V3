@@ -2,6 +2,7 @@ import { competenciaTexto } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { PageLayout } from '@/components/layout';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -52,7 +53,7 @@ export default function ProvisoesPage() {
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
 
-  const { data: provisoes, isLoading } = useQuery({
+  const { data: provisoes, isLoading, isError } = useQuery({
     queryKey: ['provisoes', empresaAtual?.id, competencia],
     queryFn: () => provisaoService.list(empresaAtual!.id, `${competencia}-01`),
     enabled: !!empresaAtual?.id,
@@ -172,9 +173,9 @@ export default function ProvisoesPage() {
 
   return (
     <>
-      <PageTitle title="Provisões Mensais" description="Gestão de provisões de férias e 13º salário" />
+      <PageTitle title="Provisões" description="Gestão de provisões de férias e 13º salário" />
       <PageLayout
-        title="Provisões Mensais"
+        title="Provisões"
         description="Acompanhamento de provisões de férias, 13º e encargos"
         icon={<Wallet className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
@@ -353,6 +354,8 @@ export default function ProvisoesPage() {
               <div className="flex justify-center p-12">
                 <Spinner size="lg" />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta titulo="Não foi possível carregar as provisões" />
             ) : !provisoes?.length ? (
               <EmptyState
                 icon={Wallet}
