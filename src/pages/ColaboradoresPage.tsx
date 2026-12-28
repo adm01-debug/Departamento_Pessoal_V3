@@ -75,7 +75,7 @@ export default function ColaboradoresPage() {
 
   // Etapa 171: exclusão de cadastro só para admin — decisão explícita, porque
   // apagar registro é irreversível. RH/gestor continuam com o desligamento.
-  const { isAdmin } = useAuth();
+  const { isAdmin, hasRole } = useAuth();
   const [alvoExclusao, setAlvoExclusao] = useState<Colaborador | null>(null);
 
   // Histórico que bloqueia a exclusão, uma consulta por tabela para a página
@@ -183,8 +183,13 @@ export default function ColaboradoresPage() {
     // nao tinha como ser filtrado. Correcao resgatada da branch `muri`.
     { value: 'pendente', label: 'Pendentes' },
     { value: 'desligado', label: 'Desligados' },
-    { value: 'ferias', label: 'Em Férias' },
-    { value: 'afastado', label: 'Afastados' },
+    // Só o RH recebe a situação real de quem está fora; para os demais o banco devolve 'ausente'.
+    ...(isAdmin || hasRole('rh')
+      ? [
+          { value: 'ferias', label: 'Em Férias' },
+          { value: 'afastado', label: 'Afastados' },
+        ]
+      : [{ value: 'ausente', label: 'Ausentes' }]),
   ];
 
   // Chips de filtro ativo (vem da `muri`). A busca por texto NAO vira chip: o
