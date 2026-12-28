@@ -113,7 +113,7 @@ export const CONTRATOS: Record<string, Contrato> = {
   ),
   'alertas-dp': schema({ empresaId: E }, ['empresaId']),
   'alertas-preditivos': schema({ empresaId: E, mode: 'both' }, ['empresaId']),
-  assinaturaDigital: schema({ action: 'verificar', tokenId: ID }, ['action', 'tokenId']),
+  assinaturaDigital: schema({ action: 'verificar', tokenId: ID, token: 't'.repeat(32) }, ['action', 'tokenId', 'token']),
   'assistente-ia': schema({ message: 'Olá' }, ['message']),
   auditoria: schema({ action: 'listar', empresaId: E }, ['action', 'empresaId']),
   'auth-gov-br': schema({ action: 'callback', code: 'abc', state: ID }, ['action', 'code', 'state']),
@@ -329,6 +329,7 @@ export const CONTRATOS: Record<string, Contrato> = {
     { batidaId: ID, colaboradorId: ID, fotoBase64: 'AAAA' },
     ['batidaId', 'colaboradorId', 'fotoBase64'],
   ),
+  warmup: semEntrada,
   webhook: schema({ event_id: 'evt-1', event: 'user.created', data: { id: '1' } }, ['event_id', 'event', 'data'], {
     cabecalhos: assinarWebhook,
     invalidos: [

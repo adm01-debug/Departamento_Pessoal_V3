@@ -124,6 +124,7 @@ BEGIN
       SELECT DISTINCT ur.user_id
         FROM public.user_roles ur
         JOIN public.user_empresas ue ON ue.user_id = ur.user_id
+        JOIN auth.users au ON au.id = ur.user_id  -- papel de conta que nao existe mais nao recebe aviso
        WHERE ue.empresa_id = v_aso.empresa_id
          AND ur.role IN ('admin', 'rh')
     LOOP
@@ -181,6 +182,7 @@ BEGIN
       SELECT DISTINCT ur.user_id
         FROM public.user_roles ur
         JOIN public.user_empresas ue ON ue.user_id = ur.user_id
+        JOIN auth.users au ON au.id = ur.user_id  -- papel de conta que nao existe mais nao recebe aviso
        WHERE ue.empresa_id = v_alerta.empresa_id
          AND ur.role IN ('admin', 'rh')
     LOOP

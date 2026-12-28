@@ -4,6 +4,13 @@ import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import type { Empresa } from '@/types/entities';
 import { supabase } from '@/integrations/supabase/client';
 
+export interface EmpresaReativada {
+  ok: boolean;
+  vinculos_devolvidos: number;
+  /** Não voltaram: conta inexistente ou bloqueada, ou pessoa desligada. */
+  vinculos_no_arquivo: number;
+}
+
 class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Record<string, unknown>, false> {
   constructor() {
     super('empresas', {
@@ -50,24 +57,11 @@ class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Recor
     return data as { ok: boolean; vinculos_revogados: number };
   }
 
-  /** QA-154: desfaz o encerramento (volta a ativa e limpa o carimbo). A
-   * constraint `empresas_encerrada_consistente` exige as duas coisas juntas. */
-  async reativar(id: string): Promise<void> {
-    // `encerrada_*` nasceram na QA-154 e ainda nao estao no types.ts gerado
-    // (regen vem depois do apply em producao) — por isso o client sem generico.
-    const dbUntyped: typeof supabase = supabase;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const db: any = dbUntyped;
-    const { error } = await db
-      .from('empresas')
-      .update({
-        ativa: true,
-        encerrada_em: null,
-        encerrada_motivo: null,
-        encerrada_por: null,
-      })
-      .eq('id', id);
+  /** QA-154: desfaz o encerramento e devolve os acessos que ele arquivou. */
+  async reativar(id: string): Promise<EmpresaReativada> {
+    const { data, error } = await supabase.rpc('qa154_reativar_empresa', { p_empresa_id: id });
     if (error) throw error;
+    return data as unknown as EmpresaReativada;
   }
 }
 

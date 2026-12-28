@@ -6,6 +6,18 @@ export default {
     container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
     extend: {
       padding: { page: 'var(--space-page)' },
+      // Escala de texto colorido (etapa E043): `text-primary` pinta com a cor
+      // legivel sobre fundo claro/escuro, sem mexer no `bg-primary` do botao.
+      textColor: {
+        primary: { DEFAULT: 'hsl(var(--primary-text))' },
+        success: { DEFAULT: 'hsl(var(--success-text))' },
+        warning: { DEFAULT: 'hsl(var(--warning-text))' },
+        info: { DEFAULT: 'hsl(var(--info-text))' },
+        destructive: { DEFAULT: 'hsl(var(--destructive-text))' },
+        coins: { DEFAULT: 'hsl(var(--coins-text))' },
+        streak: { DEFAULT: 'hsl(var(--streak-text))' },
+        xp: { DEFAULT: 'hsl(var(--xp-text))' },
+      },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Outfit"', 'sans-serif'],
