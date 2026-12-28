@@ -1,4 +1,6 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useId, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';

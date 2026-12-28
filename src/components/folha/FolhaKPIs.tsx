@@ -108,7 +108,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         gradient="from-primary to-primary-glow"
         index={0}
         format={(n) => formatNumber(n, { decimals: 0 })}
-        colSpan="xl:col-span-3"
+        className="xl:col-span-3"
         tooltip="Total de colaboradores com folha processada nesta competência"
       />
       <FolhaKPI

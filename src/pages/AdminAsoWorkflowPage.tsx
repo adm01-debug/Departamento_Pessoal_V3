@@ -1,4 +1,6 @@
 import { useId, useMemo, useState } from 'react';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { rotulo } from '@/constants/rotulos';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';

@@ -364,7 +364,6 @@ export function MedidasTable({
                               size="icon"
                               variant="ghost"
                               className="w-7 rounded-lg"
-                              onClick={() => onExcluir(m.id)}
                               aria-label="Excluir"
                               title="Excluir registro"
                             >

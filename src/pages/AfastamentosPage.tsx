@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';

@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';

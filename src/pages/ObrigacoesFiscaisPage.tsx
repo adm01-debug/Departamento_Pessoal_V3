@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';

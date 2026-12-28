@@ -17,13 +17,8 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-h1">{greeting}!</h1>
-          <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-body text-muted-foreground font-body">
-              Gestão centralizada e analítica do seu capital humano
-            </span>
-            <span aria-label="Competência exibida" className="text-caption text-muted-foreground">
-              Competência {format(new Date(), 'MM/yyyy')}
-            </span>
+          <p className="text-body text-muted-foreground font-body mt-1">
+            Gestão centralizada e analítica do seu capital humano
           </p>
         </div>
 

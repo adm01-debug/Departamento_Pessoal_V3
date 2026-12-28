@@ -211,8 +211,7 @@ export default function AdminTelemetriaPage() {
 
   return (
     <>
-      <PageTitle title="Telemetria" description="Monitoramento de performance e queries" />
-      <div className="space-y-6">
+      <PageLayout title="Telemetria" description="Monitoramento de performance e queries">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Activity className="w-7 text-primary" />
@@ -235,8 +234,7 @@ export default function AdminTelemetriaPage() {
               Atualizar
             </Button>
           </div>
-        }
-      >
+        </div>
         <TelemetryStatsCards verySlow={verySlow} slow={slow} errors={errors} avgDuration={avgDuration} />
         <TelemetryTopOffenders offenders={topOffenders} />
         <TelemetryCharts rows={rows} timeFilter={timeFilter} />

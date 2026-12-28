@@ -1,4 +1,7 @@
 import { formatCurrency } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';

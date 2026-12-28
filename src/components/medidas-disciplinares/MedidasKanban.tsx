@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import {
