@@ -2639,7 +2639,7 @@
         },
         {
           "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
+          "arquivo": "src/hooks/useAuth.ts"
         },
         {
           "nome": "useBackGesture",
