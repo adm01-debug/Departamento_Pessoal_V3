@@ -3,10 +3,10 @@
 -- Causa: a única trava contra repetição inclui a data do dia, então cada rodada da
 -- agenda gravava tudo de novo. Em 27/12/2026 eram 468 avisos para 16 situações.
 --
--- Mudança: cada pessoa recebe UM aviso por férias em cada fase (5 dias, 2 dias,
--- iniciada sem pagamento). Volta a avisar se a fase ou a data de início mudar. O
--- aviso mostra o nome do colaborador, e a contagem do registro passa a ser a real.
--- O painel de Férias continua mostrando o que falta pagar.
+-- Mudança: cada pessoa recebe UM aviso por férias nas fases de 5 e de 2 dias. Férias
+-- iniciadas sem pagamento voltam a avisar a cada 7 dias, até o pagamento ser
+-- confirmado. Também volta a avisar se a fase ou a data de início mudar. O aviso
+-- mostra o nome do colaborador, e a contagem do registro passa a ser a real.
 --
 -- Não apaga nem altera os avisos já enviados. Idempotente.
 -- Volta: supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql
@@ -62,6 +62,7 @@ BEGIN
             AND n.entidade_id = v_alerta.id
             AND n.titulo = v_titulo
             AND position('início ' || to_char(v_alerta.data_inicio, 'DD/MM/YYYY') IN n.mensagem) > 0
+            AND (v_alerta.severidade <> 'violacao_grave' OR n.data_referencia > CURRENT_DATE - 7)
        )
       ON CONFLICT DO NOTHING;
       GET DIAGNOSTICS v_novas = ROW_COUNT;
