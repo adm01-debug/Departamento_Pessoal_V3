@@ -50,6 +50,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AusenciasDaEquipe } from '@/components/ferias/AusenciasDaEquipe';
+import { FeriasParaDecidir } from '@/components/ferias/FeriasParaDecidir';
 import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
@@ -70,6 +71,8 @@ export default function FeriasPage() {
   const { isAdmin, hasRole } = useAuth();
   // RLS de `ferias` só permite INSERT com pode_gerir_rh (admin ou RH da empresa).
   const podeSolicitar = isAdmin || hasRole('rh');
+  // O gestor não lê a tabela de férias: decide e consulta por telas sem salário nem valor.
+  const soGestor = !podeSolicitar && hasRole('gestor');
   const [statusFilter, setStatusFilter] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -371,6 +374,7 @@ export default function FeriasPage() {
           </TabsContent>
 
           <TabsContent value="solicitacoes" className="space-y-6">
+            {soGestor && <FeriasParaDecidir />}
             <DataTableToolbar
               search={search}
               onSearchChange={(value) => {
@@ -519,10 +523,7 @@ export default function FeriasPage() {
             )}
           </TabsContent>
 
-          <TabsContent value="calendario">
-            {/* O gestor não lê a tabela de férias: vê só quem está fora e quando. */}
-            {!podeSolicitar && hasRole('gestor') ? <AusenciasDaEquipe /> : <CalendarioFerias />}
-          </TabsContent>
+          <TabsContent value="calendario">{soGestor ? <AusenciasDaEquipe /> : <CalendarioFerias />}</TabsContent>
 
           <TabsContent value="periodos">
             <div className="grid gap-6">

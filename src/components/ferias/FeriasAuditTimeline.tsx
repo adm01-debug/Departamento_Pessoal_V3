@@ -88,7 +88,7 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
     try {
       const dados = dadosDe(log);
       if (dados.aprovado_rh) return 'Aprovação final confirmada pelo RH';
-      if (dados.aprovado_gestor) return 'Solicitação aprovada pelo gestor direto';
+      if (dados.aprovado_gestor) return 'Primeira etapa aprovada';
       if (dados.enviado_contabilidade) return 'Enviado para processamento na contabilidade';
       if (dados.status === 'rejeitada') return 'Solicitação rejeitada';
       if (dados.status === 'cancelada' || dados.cancelado) return 'Solicitação cancelada';

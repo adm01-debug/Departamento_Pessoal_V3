@@ -712,7 +712,8 @@ jobs:
           20261227140000_comissao_cargo_na_data.sql \
           20261227150000_avisos_exame_backup_ip_e_cargos.sql \
           20261227160000_gravacoes_que_falhavam.sql \
-          20261229120000_ausencias_da_equipe.sql
+          20261229120000_ausencias_da_equipe.sql \
+          20261229121000_gestor_decide_ferias_da_equipe.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
