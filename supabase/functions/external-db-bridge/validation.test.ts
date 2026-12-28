@@ -394,7 +394,8 @@ Deno.test("listas: sanidade e disjunção", () => {
   // (20261228160000), pode_gerir_rh da empresa da folha.
   // 156 -> 158: definir_substitutos_do_cargo (20261228100000), RH e administrador, com as politicas da tabela, e
   // definir_numero_relogio (20261228110000), RH e administrador, que confere por dentro.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 158, "rpc allowlist com tamanho esperado");
+  // 158 -> 160: ferias_para_o_gestor_decidir e decidir_ferias_da_equipe (20261229121000), so o gestor direto da pessoa, conferido por dentro.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 160, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

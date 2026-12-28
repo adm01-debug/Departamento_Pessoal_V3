@@ -68,7 +68,7 @@ vi.mock('@/hooks/useVinculos', () => ({
 // consultar dependências antes de liberar a exclusão.
 vi.mock('@/components/colaboradores/CadastrosPendentesCard', () => ({ CadastrosPendentesCard: () => null }));
 vi.mock('@/hooks/useAuth', () => ({
-  useAuth: () => ({ isAdmin: true }),
+  useAuth: () => ({ isAdmin: true, hasRole: () => false }),
 }));
 vi.mock('@/services/colaboradorService', () => ({
   colaboradorService: { contarHistorico: vi.fn(async () => ({})) },

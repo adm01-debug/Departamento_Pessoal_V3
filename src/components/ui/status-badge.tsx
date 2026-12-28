@@ -9,6 +9,7 @@ type StatusType =
   | 'inativo'
   | 'ferias'
   | 'afastado'
+  | 'ausente'
   | 'desligado'
   | 'demitido'
   | 'pendente'
@@ -21,6 +22,8 @@ const statusConfig: Record<string, { label: string; dot: string; bg: string; tex
   inativo: { label: 'Inativo', dot: 'bg-muted-foreground', bg: 'bg-muted/50', text: 'text-muted-foreground' },
   ferias: { label: 'Férias', dot: 'bg-info', bg: 'bg-info/10', text: 'text-info' },
   afastado: { label: 'Afastado', dot: 'bg-warning', bg: 'bg-warning/10', text: 'text-warning' },
+  // Férias ou afastamento, para quem não é do RH: o banco não diz qual dos dois.
+  ausente: { label: 'Ausente', dot: 'bg-info', bg: 'bg-info/10', text: 'text-info' },
   desligado: { label: 'Desligado', dot: 'bg-destructive', bg: 'bg-destructive/10', text: 'text-destructive' },
   demitido: { label: 'Demitido', dot: 'bg-destructive', bg: 'bg-destructive/10', text: 'text-destructive' },
   pendente: { label: 'Pendente', dot: 'bg-warning', bg: 'bg-warning/10', text: 'text-warning' },

@@ -23793,6 +23793,16 @@ export type Database = {
       }
     }
     Views: {
+      ausencias_da_equipe: {
+        Row: {
+          colaborador_id: string | null
+          data_fim: string | null
+          data_inicio: string | null
+          empresa_id: string | null
+          nome_completo: string | null
+        }
+        Relationships: []
+      }
       cargos_publicos: {
         Row: {
           ativo: boolean | null
@@ -25086,6 +25096,7 @@ export type Database = {
         Row: {
           afastados: number | null
           ativos: number | null
+          ausentes: number | null
           empresa_id: string | null
           total_colaboradores: number | null
         }
@@ -25797,6 +25808,10 @@ export type Database = {
         }
       }
       cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      decidir_ferias_da_equipe: {
+        Args: { p_aprovar: boolean; p_ferias_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       definir_numero_relogio: {
         Args: { _dispositivo_id: string; _numero: string }
         Returns: undefined
@@ -25812,6 +25827,17 @@ export type Database = {
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
+      }
+      ferias_para_o_gestor_decidir: {
+        Args: never
+        Returns: {
+          data_fim: string
+          data_inicio: string
+          dias: number
+          ferias_id: string
+          nome_completo: string
+          saldo_depois: number
+        }[]
       }
       fn_arquivar_people_hub: {
         Args: {
@@ -26051,6 +26077,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      sou_gestor_direto: { Args: { _colaborador_id: string }; Returns: boolean }
       whatsapp_config_chave: { Args: { _empresa_id: string }; Returns: string | null }
       whatsapp_config_publica: {
         Args: never
@@ -27810,6 +27837,7 @@ export type Database = {
         | "afastado"
         | "desligado"
         | "pendente"
+        | "ausente"
       status_folha: "aberta" | "calculada" | "fechada" | "paga"
       tipo_afastamento:
         | "doenca"
@@ -28023,6 +28051,7 @@ export const Constants = {
         "afastado",
         "desligado",
         "pendente",
+        "ausente",
       ],
       status_folha: ["aberta", "calculada", "fechada", "paga"],
       tipo_afastamento: [

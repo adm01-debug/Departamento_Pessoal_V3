@@ -57,7 +57,7 @@ export interface JustificativaRelogio {
 }
 
 /** Colaboradores com contrato vigente (desligado/pendente não entram na escolha). */
-const STATUS_ELEGIVEIS = ['ativo', 'ferias', 'afastado'] as const;
+const STATUS_ELEGIVEIS = ['ativo', 'ferias', 'afastado', 'ausente'] as const;
 
 export function mascararCpfLast4(last4: string | null | undefined): string {
   return last4 ? `***.***.*${last4.slice(0, 2)}-${last4.slice(2)}` : '—';
