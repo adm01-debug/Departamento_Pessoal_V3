@@ -1,6 +1,7 @@
 import type { ListOptions, ListResponse } from './baseService';
 import { BaseService } from './baseService';
 import type { Tables } from '@/integrations/supabase/database.types';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 export type FolhaRecord = Tables<'folhas_pagamento'>;
 
@@ -19,14 +20,15 @@ class FolhaService extends BaseService<FolhaRecord> {
   async list(competencia?: string, empresaId?: string): Promise<FolhaRecord[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
 
-    let query = this.getQuery().select('*').order('competencia', { ascending: false }).limit(500);
-
-    query = query.eq('empresa_id', empresaId);
-    if (competencia) query = query.eq('competencia', competencia);
-
-    const { data, error } = await query;
-    if (error) throw error;
-    return (data as FolhaRecord[]) || [];
+    return lerTodasAsPaginas((inicio, fim) => {
+      let query = this.getQuery()
+        .select('*')
+        .eq('empresa_id', empresaId)
+        .order('competencia', { ascending: false })
+        .order('id');
+      if (competencia) query = query.eq('competencia', competencia);
+      return query.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaRecord>>;
+    }, 'folhas de pagamento');
   }
 
   async listar(options: ListOptions = {}): Promise<ListResponse<FolhaRecord>> {
