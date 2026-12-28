@@ -3,6 +3,7 @@ import type { RescisaoResult } from './rescisaoCalc';
 import { fmt } from './rescisaoCalc';
 import { formatarCpfDigitacao } from '@/lib/masks';
 import { auditoriaService, type TrilhaAuditoriaRegistro } from '@/services/auditoriaService';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface RescisaoPdfForm {
   id?: string;
@@ -169,9 +170,9 @@ export async function gerarPDFRescisao(
   y += 6;
   doc.text(`Cargo: ${form.cargo || '—'}`, 14, y);
   y += 6;
-  doc.text(`Admissão: ${form.dataAdmissao ? new Date(form.dataAdmissao).toLocaleDateString('pt-BR') : '—'}`, 14, y);
+  doc.text(`Admissão: ${form.dataAdmissao ? dataLocal(form.dataAdmissao).toLocaleDateString('pt-BR') : '—'}`, 14, y);
   doc.text(
-    `Desligamento: ${form.dataDesligamento ? new Date(form.dataDesligamento).toLocaleDateString('pt-BR') : '—'}`,
+    `Desligamento: ${form.dataDesligamento ? dataLocal(form.dataDesligamento).toLocaleDateString('pt-BR') : '—'}`,
     110,
     y
   );

@@ -56,6 +56,7 @@ import {
   Activity,
   ShieldAlert,
   HardHat,
+  Percent,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
@@ -66,6 +67,8 @@ import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useAuth } from '@/hooks/useAuth';
+import { usePermissions } from '@/hooks/usePermissions';
+import { useVeComissao } from '@/hooks/useVeComissao';
 import { usePWA } from '@/hooks/usePWA';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
@@ -83,6 +86,12 @@ interface MenuItem {
   color: string;
   /** Rota sob AdminRoute: item some do menu para quem não é admin. */
   adminOnly?: boolean;
+  /** Item `adminOnly` que o RH também vê (quem tem leitura da folha). */
+  tambemRh?: boolean;
+  /** Também para quem o administrador autorizou a ajustar comissão. */
+  tambemComissao?: boolean;
+  /** Permissão exigida pela rota (`PermissionRoute`): sem ela o item some do menu. */
+  permissao?: string;
 }
 interface MenuGroup {
   id: string;
@@ -106,7 +115,13 @@ export const menuGroups: MenuGroup[] = [
       { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard', color: 'text-primary' },
       { icon: BarChart3, label: 'Dashboard Executivo', path: '/dashboard-executivo', color: 'text-success' },
       { icon: TrendingUp, label: 'Indicadores de Pessoal', path: '/indicadores-pessoal', color: 'text-warning' },
-      { icon: Scale, label: 'Passivo Trabalhista', path: '/passivo-trabalhista', color: 'text-destructive' },
+      {
+        icon: Scale,
+        label: 'Passivo Trabalhista',
+        path: '/passivo-trabalhista',
+        color: 'text-destructive',
+        permissao: 'folha.read',
+      },
       { icon: Users, label: 'Colaboradores', path: '/colaboradores', color: 'text-info' },
       { icon: Network, label: 'Organograma', path: '/organograma', color: 'text-info' },
       { icon: Bot, label: 'Assistente IA', path: '/assistente-ia', color: 'text-primary' },
@@ -118,15 +133,27 @@ export const menuGroups: MenuGroup[] = [
     icon: Briefcase,
     color: 'text-success',
     items: [
-      { icon: UserPlus, label: 'Admissões', path: '/admissoes', color: 'text-success' },
-      { icon: UserPlus, label: 'Onboarding', path: '/onboarding', color: 'text-info' },
-      { icon: UserMinus, label: 'Desligamentos', path: '/desligamentos', color: 'text-destructive' },
+      { icon: UserPlus, label: 'Admissões', path: '/admissoes', color: 'text-success', permissao: 'admissoes.read' },
+      { icon: UserPlus, label: 'Onboarding', path: '/onboarding', color: 'text-info', permissao: 'auditoria.read' },
+      {
+        icon: UserMinus,
+        label: 'Desligamentos',
+        path: '/desligamentos',
+        color: 'text-destructive',
+        permissao: 'desligamentos.read',
+      },
       { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
       { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
-      { icon: UserSearch, label: 'Recrutamento', path: '/recrutamento', color: 'text-success' },
-      { icon: ClipboardList, label: 'Pesquisas de Clima', path: '/pesquisas-clima', color: 'text-info' },
+      {
+        icon: UserSearch,
+        label: 'Recrutamento',
+        path: '/recrutamento',
+        color: 'text-success',
+        permissao: 'auditoria.read',
+      },
+      { icon: ClipboardList, label: 'Pesquisas Clima', path: '/pesquisas-clima', color: 'text-info' },
       { icon: ShieldAlert, label: 'Medidas Disciplinares', path: '/medidas-disciplinares', color: 'text-destructive' },
       {
         icon: Repeat,
@@ -182,20 +209,59 @@ export const menuGroups: MenuGroup[] = [
     icon: Wallet,
     color: 'text-success',
     items: [
-      { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success' },
+      { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'folha.read' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
+      {
+        icon: Percent,
+        label: 'Comissões',
+        path: '/comissoes',
+        color: 'text-success',
+        adminOnly: true,
+        tambemRh: true,
+        tambemComissao: true,
+      },
       { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
       { icon: Receipt, label: 'Despesas', path: '/despesas', color: 'text-destructive' },
-      { icon: Landmark, label: 'Bancário (CNAB/Pix)', path: '/financeiro-bancario', color: 'text-info' },
-      { icon: BookOpen, label: 'Contabilidade', path: '/contabilidade', color: 'text-primary' },
-      { icon: BookOpen, label: 'Canal Contabilidade', path: '/contabilidade/canal', color: 'text-primary' },
+      {
+        icon: Landmark,
+        label: 'Bancário (CNAB/Pix)',
+        path: '/financeiro-bancario',
+        color: 'text-info',
+        permissao: 'folha.read',
+      },
+      {
+        icon: BookOpen,
+        label: 'Contabilidade',
+        path: '/contabilidade',
+        color: 'text-primary',
+        permissao: 'folha.read',
+      },
+      {
+        icon: BookOpen,
+        label: 'Canal Contabilidade',
+        path: '/contabilidade/canal',
+        color: 'text-primary',
+        permissao: 'folha.read',
+      },
       { icon: FileText, label: 'Holerites', path: '/holerites', color: 'text-info' },
-      { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info' },
-      { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning' },
-      { icon: ShieldCheck, label: 'Compliance da Folha', path: '/folha/compliance', color: 'text-success' },
+      { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info', permissao: 'folha.read' },
+      { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning', permissao: 'folha.read' },
+      {
+        icon: ShieldCheck,
+        label: 'Compliance Folha',
+        path: '/folha/compliance',
+        color: 'text-success',
+        permissao: 'folha.read',
+      },
       // `/obrigacoes-fiscais` (ObrigacoesFiscaisPage, 506 linhas) idem:
       // registrada em App.tsx:266, sem caminho de navegacao.
-      { icon: FileCheck, label: 'Obrigações Fiscais', path: '/obrigacoes-fiscais', color: 'text-info' },
+      {
+        icon: FileCheck,
+        label: 'Obrigações Fiscais',
+        path: '/obrigacoes-fiscais',
+        color: 'text-info',
+        permissao: 'folha.read',
+      },
       { icon: Landmark, label: 'Convênios', path: '/convenios', color: 'text-info' },
       { icon: Gift, label: 'Vales', path: '/vales', color: 'text-warning' },
       { icon: Heart, label: 'Planos de Saúde', path: '/planos-saude', color: 'text-destructive' },
@@ -209,7 +275,7 @@ export const menuGroups: MenuGroup[] = [
     icon: Building2,
     color: 'text-info',
     items: [
-      { icon: Building2, label: 'Empresas', path: '/empresas', color: 'text-info' },
+      { icon: Building2, label: 'Empresas', path: '/empresas', color: 'text-info', permissao: 'auditoria.read' },
       { icon: Briefcase, label: 'Cargos', path: '/cargos', color: 'text-warning' },
       { icon: TrendingUp, label: 'Cargos & Salários (PCS)', path: '/cargos-salarios', color: 'text-success' },
       { icon: Building2, label: 'Departamentos', path: '/departamentos', color: 'text-info' },
@@ -226,8 +292,8 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
       { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
-      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
-      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
+      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
@@ -317,9 +383,15 @@ export const menuGroups: MenuGroup[] = [
       { icon: BarChart3, label: 'Relatórios', path: '/relatorios', color: 'text-info' },
       { icon: GitBranch, label: 'Workflows', path: '/workflows', color: 'text-info' },
       { icon: Shield, label: 'SST', path: '/sst', color: 'text-success' },
-      { icon: Calculator, label: 'Rescisão', path: '/calculadora-rescisao', color: 'text-warning' },
-      { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info' },
-      { icon: Megaphone, label: 'Comunicação Interna', path: '/comunicacao-interna', color: 'text-warning' },
+      {
+        icon: Calculator,
+        label: 'Rescisão',
+        path: '/calculadora-rescisao',
+        color: 'text-warning',
+        permissao: 'desligamentos.read',
+      },
+      { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info', permissao: 'colaboradores.create' },
+      { icon: Megaphone, label: 'Comunicação', path: '/comunicacao-interna', color: 'text-warning' },
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
         icon: UserCog,
@@ -379,6 +451,28 @@ export const menuGroups: MenuGroup[] = [
     ],
   },
 ];
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function filtrarMenu(
+  grupos: MenuGroup[],
+  isAdmin: boolean,
+  pode: (resource: string, action: string) => boolean,
+  veComissao = false
+): MenuGroup[] {
+  if (isAdmin) return grupos;
+  return grupos
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        if (item.adminOnly)
+          return (item.tambemRh === true && pode('folha', 'read')) || (item.tambemComissao === true && veComissao);
+        if (!item.permissao) return true;
+        const [resource, action] = item.permissao.split('.');
+        return pode(resource, action);
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
+}
 
 const portalItem: MenuItem = { icon: UserCircle, label: 'Meu Portal', path: '/portal', color: 'text-success' };
 
@@ -656,15 +750,9 @@ export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed 
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut, isAdmin } = useAuth();
-  const visibleGroups = useMemo(
-    () =>
-      isAdmin
-        ? menuGroups
-        : menuGroups
-            .map((group) => ({ ...group, items: group.items.filter((item) => !item.adminOnly) }))
-            .filter((group) => group.items.length > 0),
-    [isAdmin]
-  );
+  const { pode } = usePermissions();
+  const veComissao = useVeComissao(!!user && !isAdmin && !pode('folha', 'read'));
+  const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode, veComissao), [isAdmin, pode, veComissao]);
   const { isInstallable, installApp } = usePWA();
 
   const handleLogout = async () => {

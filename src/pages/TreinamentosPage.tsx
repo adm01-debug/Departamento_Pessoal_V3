@@ -360,7 +360,7 @@ export default function TreinamentosPage() {
       const { data, error } = await (supabase as any)
         .from('treinamento_participantes')
         .select(
-          'id, treinamento_id, colaborador_id, presente, colaborador:colaboradores!treinamento_participantes_colaborador_id_fkey(nome_completo, foto_url)'
+          'id, treinamento_id, colaborador_id, presente, colaborador:colaboradores_publicos!treinamento_participantes_colaborador_id_fkey(nome_completo, foto_url)'
         )
         .in('treinamento_id', idsTreinamentos);
       if (error) throw error;

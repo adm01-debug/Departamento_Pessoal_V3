@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -29,9 +31,7 @@ import { DarfTab, type DarfIrrfSituacao } from '@/components/obrigacoes/DarfTab'
 import { SimuladorWhatIf } from '@/components/folha/SimuladorWhatIf';
 import { resumoSimulacao } from '@/components/obrigacoes/simulacaoResumo';
 import { validateTablePayload } from '@/schemas/validate';
-import { formatDateLocalISO } from '@/utils/dateLocal';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { formatDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
 
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
@@ -440,9 +440,9 @@ export default function ObrigacoesFiscaisPage() {
     return guiasFgts.filter((g) => g.competencia === competenciaIso).reduce((acc, g) => acc + (g.valor_total || 0), 0);
   }, [guiasFgts, competencia]);
   const totalInss = guiasInss.reduce((acc, g) => acc + (g.valor_total || 0), 0);
-  const hoje = new Date();
+  const hoje = todayLocalISO();
   const guiasVencidas = [...guiasFgts, ...guiasInss].filter(
-    (g) => g.status !== 'paga' && g.data_vencimento && new Date(g.data_vencimento) < hoje
+    (g) => g.status !== 'paga' && g.data_vencimento && g.data_vencimento < hoje
   ).length;
 
   return (

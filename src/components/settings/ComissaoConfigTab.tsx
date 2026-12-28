@@ -14,14 +14,10 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { safeErrorMessage } from '@/utils/safeError';
 
-// DD-32 / RD:8 — o percentual de comissao e 4% e mora em parametros_sistema;
-// o Champions le por comissao_percentual_vigente. RD:17 — quem ajusta e a
-// Diretora Financeira, autorizada explicitamente (admin concede).
-const PAPEIS = [
-  { chave: 'comissao.percentual_padrao', papel: 'padrao', label: 'Percentual padrão' },
-  { chave: 'comissao.percentual.closer', papel: 'closer', label: 'Closer' },
-  { chave: 'comissao.percentual.sdr', papel: 'sdr', label: 'SDR' },
-] as const;
+// DD-32 / RD:8 — o percentual padrao e 4% e mora em parametros_sistema. Cargo e pessoa
+// sao regras com vigencia (ComissaoRegrasCard). RD:17 — quem ajusta e a Diretora
+// Financeira, autorizada explicitamente (admin concede).
+const PAPEIS = [{ chave: 'comissao.percentual_padrao', papel: 'padrao', label: 'Percentual padrão' }] as const;
 
 type Historico = {
   id: string;
@@ -127,13 +123,12 @@ export function ComissaoConfigTab() {
         });
         if (error) throw error;
       }
-      return alteracoes.length;
     },
-    onSuccess: (total) => {
+    onSuccess: () => {
       setDraft({});
       qc.invalidateQueries({ queryKey: ['parametros-comissao'] });
       qc.invalidateQueries({ queryKey: ['comissao-historico'] });
-      toast.success(total === 1 ? 'Percentual de comissão salvo.' : 'Percentuais de comissão salvos.');
+      toast.success('Percentual de comissão salvo.');
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao salvar percentual de comissão.')),
   });
@@ -168,7 +163,7 @@ export function ComissaoConfigTab() {
         <CardHeader>
           <CardTitle className="font-display">Percentual de Comissão</CardTitle>
           <CardDescription>
-            Vale para o cálculo de comissão do Closer e do SDR. Só a Diretora Financeira ajusta este número.
+            Vale para quem não tem regra própria nem do cargo. Só a Diretora Financeira ajusta este número.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pt-2">
@@ -194,17 +189,17 @@ export function ComissaoConfigTab() {
             <Button
               onClick={() => salvar.mutate()}
               disabled={salvar.isPending || !empresaId}
-              className="h-11 rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
+              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
             >
               {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-              Salvar percentuais
+              Salvar percentual
             </Button>
           ) : (
             <div className="flex items-start gap-2 rounded-2xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
               <ShieldCheck className="h-4 w-4 mt-0.5 shrink-0" />
               <span>
-                Os percentuais estão em modo leitura. Para ajustar, peça ao administrador para liberar seu acesso
-                (Diretora Financeira).
+                A comissão está em modo leitura. Para ajustar, peça ao administrador para liberar seu acesso (Diretora
+                Financeira).
               </span>
             </div>
           )}

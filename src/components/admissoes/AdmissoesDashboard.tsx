@@ -84,6 +84,7 @@ import {
   type PrioridadeDetalhe,
   type SlaSegmento,
 } from './admissoesDashboardModais';
+import { dataLocal } from '@/utils/dateLocal';
 
 /** Registro mínimo que este dashboard lê (admissão real ou fictícia). */
 type AdmissaoLike = {
@@ -136,7 +137,7 @@ const TONE_GRADIENT: Record<Tone, string> = {
 
 function dataValida(valor?: string | null): Date | null {
   if (!valor) return null;
-  const data = new Date(valor);
+  const data = dataLocal(valor);
   return Number.isNaN(data.getTime()) ? null : data;
 }
 
@@ -1277,7 +1278,7 @@ export function AdmissoesDashboard({
                     key={String(admissao.id ?? admissao.nome)}
                     className={cn('flex items-center gap-2 rounded-xl px-2 py-1 transition-colors', HOVER_LINHA_WIDGET)}
                   >
-                    <span className="h-7 grid w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
+                    <span className="grid w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
                       {iniciais(admissao.nome)}
                     </span>
                     <div className="min-w-0 flex-1">

@@ -102,24 +102,16 @@ export function DialogoConflitos({
                         {turno?.nome ?? escala.turno?.nome ?? 'Turno'} · {faixaHoraria(turno ?? escala.turno ?? null)}
                       </span>
                       {podeGerenciar && (
-                        <ConfirmDialog
-                          trigger={
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
-                              disabled={excluindo}
-                            >
-                              <Trash2 className="h-3 w-3" aria-hidden />
-                              Excluir
-                            </Button>
-                          }
-                          titulo="Excluir esta escala?"
-                          descricao="O colaborador sai da escala deste dia e não pode ser recuperado."
-                          textoConfirmar="Excluir"
-                          onConfirm={() => onExcluir(escala.id)}
-                          pendente={excluindo}
-                        />
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
+                          onClick={() => onExcluir(escala.id)}
+                          disabled={excluindo}
+                        >
+                          <Trash2 className="h-3 w-3" aria-hidden />
+                          Excluir
+                        </Button>
                       )}
                     </li>
                   );

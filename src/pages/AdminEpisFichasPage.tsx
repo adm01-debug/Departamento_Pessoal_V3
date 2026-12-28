@@ -190,7 +190,7 @@ export default function AdminEpisFichasPage() {
       const { data, error } = await supabase
         .from('epis_fichas')
         .select(
-          'id, tipo_movimento, status, responsavel_nome, created_at, assinada_em, colaboradores(nome_completo), epis_fichas_itens(id, descricao, ca, quantidade, status_item)'
+          'id, tipo_movimento, status, responsavel_nome, created_at, assinada_em, colaboradores:colaboradores_publicos(nome_completo), epis_fichas_itens(id, descricao, ca, quantidade, status_item)'
         )
         .eq('empresa_id', empresaAtual!.id)
         .order('created_at', { ascending: false })

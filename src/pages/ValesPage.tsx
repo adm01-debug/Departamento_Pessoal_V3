@@ -1,7 +1,7 @@
+import { currentCompetenciaLocal, todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { rotulo } from '@/constants/rotulos';
 import { formatCurrency } from '@/utils/format';
-import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -740,7 +740,7 @@ export default function ValesPage() {
                           <TableCell>{fmt(r.valor)}</TableCell>
                           <TableCell>{r.mes_referencia || '-'}</TableCell>
                           <TableCell>
-                            {r.data_recarga ? new Date(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
+                            {r.data_recarga ? dataLocal(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
                           </TableCell>
                           <TableCell>
                             <StatusBadge status={r.status || 'pendente'} />

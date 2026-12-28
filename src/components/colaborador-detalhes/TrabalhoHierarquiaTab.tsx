@@ -141,7 +141,7 @@ function CabecalhoCard({
       <Button
         variant="outline"
         size="sm"
-        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
         onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
@@ -607,7 +607,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 <p className="text-caption text-muted-foreground mb-2">Subordinados diretos</p>
                 {qtdSubordinados === 0 ? (
                   <div className="flex flex-col items-center gap-1.5 min-w-0">
-                    <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                    <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
                       <Users className="h-4 w-4 text-muted-foreground/60" />
                     </div>
                     <p className="text-sm font-semibold break-words">
@@ -624,7 +624,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                         type="button"
                         className="flex flex-col items-center gap-1.5 min-w-0 w-full rounded-lg -m-1 p-1 hover:bg-muted/40 transition-colors"
                       >
-                        <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                        <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
                           <Users className="h-4 w-4 text-muted-foreground/60" />
                         </div>
                         <p className="text-sm font-semibold break-words">
@@ -680,10 +680,8 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
               colaboradorId={colaboradorId}
             />
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6">
-              <div className="space-y-2.5 sm:pr-6 sm:border-r sm:border-border">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground pb-1 border-b border-border">
-                  Vínculo
-                </p>
+              <div className="space-y-2.5 sm:pr-6 sm:border-r sm:border-border/20">
+                <p className="text-overline text-muted-foreground pb-1 border-b border-border/20">Vínculo</p>
                 <CampoVinculo
                   icon={UserIcon}
                   label="Tipo de vínculo"

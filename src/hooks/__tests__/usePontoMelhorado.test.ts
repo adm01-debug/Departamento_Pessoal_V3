@@ -120,6 +120,9 @@ describe('usePontoMelhorado', () => {
       expect.objectContaining({
         colaborador_id: 'col-1',
         tipo_ponto: 'entrada',
+        // A tabela só aceita o pedido nascer pendente.
+        status: 'pendente',
+        rascunho: false,
       })
     );
     await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Solicitação de ajuste enviada com sucesso.'));

@@ -39,7 +39,7 @@ Deno.test("uma tabela que falha não impede as outras de serem limpas", () => {
 });
 
 Deno.test("a função usa o acumulador e responde 500 quando há falha", async () => {
-  const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
+  const fonte = await Deno.readTextFile(new URL("./rotina-desligada.ts", import.meta.url));
   for (const tabela of [
     "blocked_ips",
     "rate_limit_logs",

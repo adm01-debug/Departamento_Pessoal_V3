@@ -28,6 +28,7 @@ import type { AfastamentoCrudItem } from '@/types/afastamentos';
 import { format } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { rotuloCompactoTipoAfastamento } from '@/constants/tiposAfastamento';
+import { dataLocal } from '@/utils/dateLocal';
 
 /** Situações do afastamento e o tom. `ativo` continua azul, como antes (E142). */
 const TONS_AFASTAMENTO: Record<string, 'info' | 'success' | 'warning' | 'error' | 'default'> = {
@@ -117,9 +118,9 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
               </TableCell>
               <TableCell>
                 <div className="text-sm">
-                  {format(new Date(af.data_inicio), 'dd/MM/yyyy')}
+                  {format(dataLocal(af.data_inicio), 'dd/MM/yyyy')}
                   <span className="text-muted-foreground mx-1">→</span>
-                  {format(new Date(af.data_fim_prevista), 'dd/MM/yyyy')}
+                  {format(dataLocal(af.data_fim_prevista), 'dd/MM/yyyy')}
                 </div>
               </TableCell>
               <TableCell className="text-right">

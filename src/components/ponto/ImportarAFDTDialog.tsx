@@ -96,7 +96,7 @@ export function ImportarAFDTDialog() {
     const file = fileRef.current?.files?.[0];
     if (!file) return toast.error('Selecione um arquivo .txt');
     if (!empresaAtual?.id) return toast.error('Empresa não selecionada');
-    if (file.size > 10 * 1024 * 1024) return toast.error('Arquivo excede 10MB');
+    if (file.size > 3 * 1024 * 1024) return toast.error('Arquivo excede 3 MB. Exporte o relógio em períodos menores.');
 
     setLoading(true);
     setResultado(null);
@@ -151,7 +151,7 @@ export function ImportarAFDTDialog() {
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>
-            Portaria MTP 671/2021 (ex-1510/2009). Arquivos AFDT, ACJEF ou AEJ até 10MB.
+            Portaria MTP 671/2021 (ex-1510/2009). Arquivos AFDT, ACJEF ou AEJ até 3 MB.
           </DialogDescription>
         </DialogHeader>
 

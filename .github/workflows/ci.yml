@@ -484,10 +484,14 @@ jobs:
           node scripts/validate-plan-50.mjs
           node scripts/audit-canonical-project.mjs
           node scripts/audit-migration-style.mjs
+          node scripts/tests/audit-migration-style.test.mjs
+          node scripts/audit-funcoes-gravacao.mjs
+          node --test scripts/tests/audit-funcoes-gravacao.test.mjs
           node scripts/tests/rebaseline-artifact.test.mjs
           node scripts/tests/validate-canonical-db-url.test.mjs
           node scripts/tests/workflows-contract.test.mjs
           node --test scripts/tests/healthcheck-bridge-cors.test.mjs
+          node --test scripts/tests/healthcheck-papel.test.mjs
           node --test scripts/tests/audit-branch-resgate.test.mjs
       - name: Contexto e inventário para agentes de IA (offline)
         # Suítes dos scripts autônomos portados do Zapp Web V2 (sem banco, rede ou credencial):
@@ -714,6 +718,11 @@ jobs:
         # quebra só aparece em runtime como PGRST200. Também reprova FKs
         # duplicadas, que reintroduzem a ambiguidade de relacionamento.
         run: node scripts/audit-embed-hints.mjs --require-db
+      - name: Funções que gravam usam só colunas que existem
+        # O PostgreSQL só confere o corpo da função quando ela roda. Na PR avisa: o banco ainda não tem o
+        # conserto que ela traz. Na main reprova.
+        if: steps.db-access.outputs.skip_live != 'true'
+        run: node scripts/audit-funcoes-gravacao.mjs --banco --require-db ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
       - name: Contrato do gate de drift (--warn-only em pull_request)
         # Roda o script de verdade com um psql falso e ledger vazio: prova que
         # migration sem registro reprova em main e vira aviso em PR. É puro

@@ -1,4 +1,7 @@
 import { formatCurrency } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -39,9 +42,7 @@ import { toast } from 'sonner';
 import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
-import { StatusBadge } from '@/components/ui/status-badge';
-import { rotulo } from '@/constants/rotulos';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { dataLocal } from '@/utils/dateLocal';
 
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
@@ -576,7 +577,7 @@ export default function SegurosVidaPage() {
                           <TableCell>{fmt(r.premio_mensal)}</TableCell>
                           <TableCell>
                             {r.data_inicio && r.data_fim
-                              ? `${new Date(r.data_inicio).toLocaleDateString('pt-BR')} - ${new Date(r.data_fim).toLocaleDateString('pt-BR')}`
+                              ? `${dataLocal(r.data_inicio).toLocaleDateString('pt-BR')} - ${dataLocal(r.data_fim).toLocaleDateString('pt-BR')}`
                               : '-'}
                           </TableCell>
                           <TableCell>
@@ -868,7 +869,7 @@ export default function SegurosVidaPage() {
                         <TableCell className="font-medium">{s.colaborador?.nome_completo || '-'}</TableCell>
                         <TableCell>{rotulo(s.tipo)}</TableCell>
                         <TableCell>
-                          {s.data_sinistro ? new Date(s.data_sinistro).toLocaleDateString('pt-BR') : '-'}
+                          {s.data_sinistro ? dataLocal(s.data_sinistro.slice(0, 10)).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>
                           <StatusBadge status={s.status || 'aberto'} />

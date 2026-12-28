@@ -1,6 +1,6 @@
 import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
-import { formatDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
+import { formatDateLocalISO, addDaysLocal, dataLocal } from '@/utils/dateLocal';
 import { useEffect, useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
@@ -541,7 +541,7 @@ export default function LGPDPage() {
                         const prazoCritico =
                           s.status === 'pendente' &&
                           s.prazo_legal &&
-                          (new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;
+                          (dataLocal(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;
                         return (
                           <TableRow
                             key={s.id}

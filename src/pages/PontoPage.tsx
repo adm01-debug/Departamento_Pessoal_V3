@@ -548,7 +548,7 @@ export default function PontoPage() {
       >
         {/* Aviso em uma linha: como caixa de 70px ele era a primeira coisa que
             quem abre a tela para bater o ponto via. Sem fundo, borda nem padding. */}
-        <div className="h-5 flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
           <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <p>ambiente certificado MTP 671/21</p>
           <p className="hidden md:inline">

@@ -4,18 +4,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import {
-  Activity,
-  Database,
-  Server,
-  ShieldCheck,
-  AlertTriangle,
-  Bell,
-  Zap,
-  Trash2,
-  Loader2,
-  ChevronRight,
-} from 'lucide-react';
+import { Activity, Database, Server, ShieldCheck, AlertTriangle, Bell, Zap, Loader2, ChevronRight } from 'lucide-react';
 import { useSystemHealth } from '@/hooks/useSystemHealth';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -134,14 +123,6 @@ export function SystemStatusCard() {
       run: () => edgeFunctionsService.cache({ action: 'invalidate' }),
       msg: 'Cache limpo!',
       tooltip: dashboardTooltips.systemStatus.acoes.limparCache,
-    },
-    {
-      id: 'limpeza',
-      icon: Trash2,
-      label: 'Limpeza',
-      run: () => edgeFunctionsService.limpezaDados(),
-      msg: 'Limpeza concluída!',
-      tooltip: dashboardTooltips.systemStatus.acoes.limpeza,
     },
     {
       id: 'health',

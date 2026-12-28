@@ -37,4 +37,14 @@ export const schemaBatidaOffline = z
   })
   .strict();
 
+/**
+ * Envelope do lote. Os itens entram soltos de propósito: cada batida é validada
+ * por `schemaBatidaOffline` e recusada individualmente na resposta, para um
+ * registro ruim não prender os demais na fila do aparelho.
+ */
+export const schemaLoteOffline = z.object({
+  // deno-lint-ignore no-explicit-any
+  registros: z.array(z.any()).min(1, 'Nenhum registro fornecido'),
+});
+
 export type BatidaOffline = z.infer<typeof schemaBatidaOffline>;

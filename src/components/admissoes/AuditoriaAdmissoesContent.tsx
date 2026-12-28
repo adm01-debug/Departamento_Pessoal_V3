@@ -256,7 +256,9 @@ function DetalheEventoDialog({
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className={cn( 'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]', 'grid gap-4'
+                className={cn(
+                  'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]',
+                  'grid gap-4'
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
@@ -328,10 +330,8 @@ function DetalheEventoDialog({
 
                   {evento.evento_esocial && (
                     <motion.div variants={cascadeItemVariants}>
-                      <div className="mt-1 rounded-xl border border-border bg-muted/30 p-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          eSocial
-                        </p>
+                      <div className="mt-1 rounded-xl border border-border/40 bg-muted/30 p-3">
+                        <p className="text-overline text-muted-foreground">eSocial</p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-foreground">
                           <span className="inline-flex items-center gap-1.5 font-medium">
                             <FileCheck2 className="h-3.5 w-3.5 text-muted-foreground" /> {evento.evento_esocial}
@@ -1208,7 +1208,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

@@ -14,7 +14,6 @@ import {
   Database,
   Zap,
   Loader2,
-  Trash2,
   Bell,
   ShieldAlert,
 } from 'lucide-react';
@@ -266,10 +265,8 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
           />
         </div>
 
-        <div className="pt-4 border-t border-border">
-          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-3">
-            Manutenção do Sistema
-          </p>
+        <div className="pt-4 border-t border-border/20">
+          <p className="text-overline text-muted-foreground st mb-3">Manutenção do Sistema</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <Button
               variant="outline"
@@ -300,20 +297,6 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
                 <Zap className="h-4 w-4 text-primary" />
               )}
               <span>Limpar Cache</span>
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={!!runningAction}
-              onClick={() => handleAction('limpeza', edgeFunctionsService.limpezaDados, 'Limpeza concluída!')}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
-            >
-              {runningAction === 'limpeza' ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Trash2 className="h-4 w-4 text-destructive" />
-              )}
-              <span>Limpeza</span>
             </Button>
             <Button
               variant="outline"

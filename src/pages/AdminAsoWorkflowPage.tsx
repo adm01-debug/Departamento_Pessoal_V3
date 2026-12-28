@@ -1,4 +1,6 @@
 import { useId, useMemo, useState } from 'react';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { rotulo } from '@/constants/rotulos';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -18,8 +20,7 @@ import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableR
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
-import { PageLayout } from '@/components/layout';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { dataLocal } from '@/utils/dateLocal';
 
 type StatusAso = 'rascunho' | 'emitido_clinica' | 'recebido_rh' | 'validado' | 'arquivado' | 'cancelado';
 
@@ -267,10 +268,10 @@ export default function AdminAsoWorkflowPage() {
                   return (
                     <TableRow key={aso.id}>
                       <TableCell className="font-medium">{aso.colaboradores?.nome_completo ?? '—'}</TableCell>
-                      <TableCell>{rotulo(aso.tipo)}</TableCell>
-                      <TableCell>{new Date(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
+                      <TableCell className="capitalize">{aso.tipo}</TableCell>
+                      <TableCell>{dataLocal(aso.data_exame).toLocaleDateString('pt-BR')}</TableCell>
                       <TableCell>
-                        {aso.data_validade ? new Date(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_validade ? dataLocal(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
                       </TableCell>
                       <TableCell>{aso.clinicas_partners?.razao_social ?? '—'}</TableCell>
                       <TableCell>

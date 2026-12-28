@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { formatDate } from '@/utils/format';
 import { useQuery } from '@tanstack/react-query';
 import { addDays, format, parseISO } from 'date-fns';
 import { Loader2 } from 'lucide-react';
@@ -14,8 +15,8 @@ import { usePeriodosAquisitivos } from '@/hooks/usePeriodosAquisitivos';
 import { colaboradorService } from '@/services/colaboradorService';
 import { feriasService } from '@/services/feriasService';
 import { feriasSchema } from '@/schemas/ferias';
-import { calculoFerias } from '@/utils/calculoFerias';
-import { formatCurrency, formatDate } from '@/utils/format';
+import { calculoFerias, type CalculoFeriasResult } from '@/utils/calculoFerias';
+import { formatCurrency } from '@/utils/format';
 import { useCalculoFeriasPreview } from '@/hooks/useCalculoFeriasPreview';
 import {
   USO_VAZIO,
@@ -172,12 +173,20 @@ function FeriasFormBody({
       return;
     }
 
-    const calc = calculoFerias.calcular({
-      salarioBase,
-      diasFerias: base.dias_gozo,
-      diasAbono: abono,
-      emDobra: periodo.em_dobra === true,
-    });
+    let calc: CalculoFeriasResult;
+    try {
+      calc = calculoFerias.calcular({
+        salarioBase,
+        diasFerias: base.dias_gozo,
+        diasAbono: abono,
+        emDobra: periodo.em_dobra === true,
+        ano: new Date().getFullYear(),
+      });
+    } catch (e) {
+      // Exercício sem tabela oficial de INSS/IRRF: avisa em vez de falhar calado.
+      setErro(e instanceof Error ? e.message : 'Não foi possível calcular as férias.');
+      return;
+    }
 
     try {
       await onSubmit({

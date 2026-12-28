@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -25,8 +26,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { dataLocal } from '@/utils/dateLocal';
 
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
@@ -133,8 +133,8 @@ export default function FaltasPage() {
         documento_anexo: d.documento_anexo || null,
       };
       if (d.data_fim && d.data) {
-        const start = new Date(d.data);
-        const end = new Date(d.data_fim);
+        const start = dataLocal(d.data);
+        const end = dataLocal(d.data_fim);
         payload.dias_total = Math.max(1, Math.ceil((end.getTime() - start.getTime()) / 86400000) + 1);
       }
       return faltasService.criar(payload);

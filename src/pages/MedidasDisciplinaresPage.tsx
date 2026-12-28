@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -34,8 +36,7 @@ import type { MedidaFormState } from '@/components/medidas-disciplinares/medidaF
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
 import { Plus, AlertTriangle } from 'lucide-react';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { dataLocal } from '@/utils/dateLocal';
 
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
 
@@ -198,7 +199,7 @@ export default function MedidasDisciplinaresPage() {
       pendenteCiencia: medidas.filter((m) => !m.colaborador_ciente && !m.recusa_assinatura).length,
       recusas: medidas.filter((m) => m.recusa_assinatura).length,
       ultimosMeses: medidas.filter((m) => {
-        const d = new Date(m.data_ocorrencia);
+        const d = dataLocal(m.data_ocorrencia);
         const now = new Date();
         return d >= new Date(now.getFullYear(), now.getMonth() - 3, 1);
       }).length,

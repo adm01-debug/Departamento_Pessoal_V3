@@ -123,16 +123,15 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         )}
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <ConfirmDialog
-                              trigger={
-                                <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 rounded-lg">
-                                  <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                                </Button>
-                              }
-                              titulo={`Excluir o EPI ${e.nome}?`}
-                              descricao="O registro sai da lista e não pode ser recuperado."
-                              onConfirm={() => onExcluir(e.id)}
-                            />
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Excluir"
+                              className="w-7 rounded-lg"
+                              onClick={() => onExcluir(e.id)}
+                            >
+                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                            </Button>
                           </TooltipTrigger>
                           <TooltipContent>Excluir EPI</TooltipContent>
                         </Tooltip>
@@ -203,16 +202,15 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    <ConfirmDialog
-                      trigger={
-                        <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7">
-                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                        </Button>
-                      }
-                      titulo={`Excluir o EPI ${e.nome}?`}
-                      descricao="O registro sai da lista e não pode ser recuperado."
-                      onConfirm={() => onExcluir(e.id)}
-                    />
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label="Excluir"
+                      className="w-7"
+                      onClick={() => onExcluir(e.id)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                    </Button>
                   </div>
                 </div>
               </motion.div>

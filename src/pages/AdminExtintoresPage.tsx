@@ -1,4 +1,6 @@
 import { StatusBadge } from '@/components/ui/status-badge';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useId, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -30,8 +32,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { z } from 'zod';
 import { validateTablePayload } from '@/schemas/validate';
-import { PageLayout } from '@/components/layout';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface Dashboard {
   total: number;
@@ -492,8 +493,8 @@ export default function AdminExtintoresPage() {
                     <TableCell>{TIPOS.find((t) => t.value === e.tipo)?.label ?? e.tipo}</TableCell>
                     <TableCell>{e.capacidade_kg}kg</TableCell>
                     <TableCell>{e.localizacao}</TableCell>
-                    <TableCell>{new Date(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
-                    <TableCell>{new Date(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
+                    <TableCell>{dataLocal(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
+                    <TableCell>{dataLocal(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
                       <StatusBadge status={e.status} tom={statusVariant(e.status)} />
                     </TableCell>

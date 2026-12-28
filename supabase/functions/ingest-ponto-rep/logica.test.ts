@@ -42,8 +42,27 @@ Deno.test('CPF sem zero à esquerda casa com CPF completo', () => {
 Deno.test('sem CPF cai para PIS e depois matrícula', () => {
   assertEquals(vincular(func({ pis: '12045678901' }), [colab('c1', { pis_pasep: '120.45678.90-1' })]),
     { colaborador_id: 'c1', metodo: 'pis' });
-  assertEquals(vincular(func({ matricula: ' 0012 ' }), [colab('c1', { matricula: '0012' })]),
+  assertEquals(vincular(func({ matricula: ' 0012 ', nome: 'JOSE  da Silva' }), [colab('c1', { matricula: '0012', nome_completo: 'José da Silva' })]),
     { colaborador_id: 'c1', metodo: 'matricula' });
+  assertEquals(vincular(func({ matricula: '0012', nome: null, data_admissao: '2024-01-02' }), [colab('c1', { matricula: '0012', data_admissao: '2024-01-02' })]),
+    { colaborador_id: 'c1', metodo: 'matricula' });
+});
+
+Deno.test('mesma matrícula com CPF ou PIS diferente é outra pessoa', () => {
+  const daSede = { matricula: '12', nome: 'Ana Souza', data_admissao: '2024-01-02' };
+  const doDp = { matricula: '12', nome_completo: 'Ana Souza', data_admissao: '2024-01-02' };
+  assertEquals(vincular(func({ ...daSede, cpf: '12345678909' }), [colab('c1', { ...doDp, cpf: '52998224725' })]), null);
+  assertEquals(vincular(func({ ...daSede, pis: '12045678901' }), [colab('c1', { ...doDp, pis_pasep: '12045678902' })]), null);
+  // PIS igual com CPF diferente também é contradição: fica para o RH.
+  assertEquals(vincular(func({ cpf: '12345678909', pis: '12045678901' }), [colab('c1', { cpf: '52998224725', pis_pasep: '12045678901' })]), null);
+});
+
+Deno.test('matrícula sozinha não liga ninguém: precisa de segunda prova', () => {
+  assertEquals(vincular(func({ matricula: '12', nome: 'Ana Souza' }), [colab('c1', { matricula: '12', nome_completo: 'Bia Lima' })]), null);
+  assertEquals(vincular(func({ matricula: '12', nome: null }), [colab('c1', { matricula: '12' })]), null);
+  // Mesma admissão com nome diferente é turma contratada junta, não a mesma pessoa.
+  assertEquals(vincular(func({ matricula: '12', nome: 'Ana Souza', data_admissao: '2024-01-02' }),
+    [colab('c1', { matricula: '12', nome_completo: 'Bia Lima', data_admissao: '2024-01-02' })]), null);
 });
 
 Deno.test('chave ambígua não vincula e não tenta a próxima', () => {
