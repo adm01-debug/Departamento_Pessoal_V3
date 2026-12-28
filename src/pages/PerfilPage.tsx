@@ -316,6 +316,8 @@ export default function PerfilPage() {
                     </AvatarFallback>
                   </Avatar>
                   <button
+                    type="button"
+                    aria-label="Trocar foto do perfil"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploadingAvatar}
                     className="absolute inset-0 bg-black/50 rounded-2xl opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity flex items-center justify-center"

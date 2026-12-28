@@ -568,6 +568,7 @@ export default function ESocialPage() {
                             <Checkbox
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
+                              aria-label="Selecionar todos os eventos"
                               className="rounded border-border data-[state=checked]:bg-primary"
                             />
                             <span className="text-overline text-muted-foreground">Selecionar Todos</span>
@@ -587,6 +588,7 @@ export default function ESocialPage() {
                                 <Checkbox
                                   checked={selectedIds.includes(e.id)}
                                   onCheckedChange={() => handleToggleSelect(e.id)}
+                                  aria-label={`Selecionar evento ${e.tipo_evento}`}
                                   className="rounded border-border data-[state=checked]:bg-primary"
                                   onClick={(ev) => ev.stopPropagation()}
                                 />

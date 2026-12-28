@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo, useState } from 'react';
+import { Label } from '@/components/ui/label';
 import { PageLayout } from '@/components/layout';
 import { FormField, FormSelect } from '@/components/forms';
 import { CPFInput } from '@/components/ui/cpf-input';
@@ -267,9 +268,9 @@ export default function ColaboradorFormPage() {
                       />
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">CPF</label>
+                        <Label htmlFor="colaborador-cpf">CPF</Label>
                         {/* eslint-disable-next-line react-hooks/incompatible-library */}
-                        <CPFInput value={watch('cpf')} onChange={(v) => setValue('cpf', v)} />
+                        <CPFInput id="colaborador-cpf" value={watch('cpf')} onChange={(v) => setValue('cpf', v)} />
                         {errors.cpf && <p className="text-xs text-destructive">{errors.cpf.message}</p>}
                       </div>
 
@@ -295,9 +296,7 @@ export default function ColaboradorFormPage() {
                           cadastrado pela tela — editar ali criava um celular e
                           deixava o fixo desatualizado para sempre. */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium" htmlFor="colaborador-celular">
-                          Celular (WhatsApp)
-                        </label>
+                        <Label htmlFor="colaborador-celular">Celular (WhatsApp)</Label>
                         <PhoneInput
                           id="colaborador-celular"
                           value={watch('celular') ?? ''}
@@ -306,9 +305,7 @@ export default function ColaboradorFormPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium" htmlFor="colaborador-telefone">
-                          Telefone fixo
-                        </label>
+                        <Label htmlFor="colaborador-telefone">Telefone fixo</Label>
                         <PhoneInput
                           id="colaborador-telefone"
                           value={watch('telefone') ?? ''}
@@ -363,8 +360,12 @@ export default function ColaboradorFormPage() {
                       error={errors.data_admissao?.message}
                     />
                     <div className="space-y-2">
-                      <label className="text-sm font-medium">Salário Base</label>
-                      <CurrencyInput value={watch('salario_base')} onChange={(v) => setValue('salario_base', v)} />
+                      <Label htmlFor="colaborador-salario-base">Salário Base</Label>
+                      <CurrencyInput
+                        id="colaborador-salario-base"
+                        value={watch('salario_base')}
+                        onChange={(v) => setValue('salario_base', v)}
+                      />
                       {errors.salario_base && <p className="text-xs text-destructive">{errors.salario_base.message}</p>}
                     </div>
                     <FormSelect
@@ -483,8 +484,8 @@ export default function ColaboradorFormPage() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="max-w-xs space-y-2">
-                    <label className="text-sm font-medium">CEP</label>
-                    <CEPInput value={watch('cep')} onAddressFound={handleAddressFound} />
+                    <Label htmlFor="colaborador-cep">CEP</Label>
+                    <CEPInput id="colaborador-cep" value={watch('cep')} onAddressFound={handleAddressFound} />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

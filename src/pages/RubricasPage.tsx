@@ -498,6 +498,7 @@ export default function RubricasPage() {
                         <Switch
                           checked={r.ativo ?? true}
                           onCheckedChange={(v) => toggleAtivo.mutate({ id: r.id, ativo: v })}
+                          aria-label={`Rubrica ${r.descricao} ativa`}
                           disabled={toggleAtivo.isPending && toggleAtivo.variables?.id === r.id}
                         />
                       </TableCell>
