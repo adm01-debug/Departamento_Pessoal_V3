@@ -250,7 +250,11 @@ export default function FaltasPage() {
           </motion.div>
         </div>
 
+<<<<<<< HEAD
         <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
+=======
+        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+>>>>>>> b7615fefc6 (fix(design): degrados vermelhos e laranja deixam de sumir no meio do botao (E004))
           <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70" />
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
