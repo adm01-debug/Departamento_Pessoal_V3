@@ -30,6 +30,7 @@ const STATUS_ICON: Record<string, { icon: LucideIcon; tone: string }> = {
   desligado: { icon: LogOut, tone: 'bg-destructive/10 text-destructive' },
   ferias: { icon: CalendarDays, tone: 'bg-info/10 text-info' },
   afastado: { icon: AlertTriangle, tone: 'bg-warning/10 text-warning' },
+  ausente: { icon: CalendarDays, tone: 'bg-info/10 text-info' },
 };
 const DEFAULT_STATUS_ICON = { icon: Users, tone: 'bg-muted/40 text-muted-foreground' };
 
