@@ -2387,19 +2387,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** E055, E076, E077, E148
 - **Status:** [ ]
 
-### E150 — Atualizar a vitrine /design-system para os tokens em vigor
-
-- **Onda:** 10 Blindagem
-- **Tipo:** Padronização
-- **Problema:** A referência visual tem 2 títulos principais, amostras de 30 e 36 px que o sistema não usa e o nome de outro produto.
-- **Usuário percebe:** Quem abre a página de referência vê "Task Gifts" e aprende tamanhos de letra que nenhuma tela deveria usar.
-- **Evidência:** `src/pages/DesignSystemPage.tsx:81`; `src/pages/DesignSystemPage.tsx:82`; `src/pages/DesignSystemPage.tsx:134`; `src/pages/DesignSystemPage.tsx:135`; `src/components/ui/button.tsx:24` (trecho da primeira: `text-3xl font-display font-bold tracking-tight">Design System`). Contagem: 4 linhas fora do padrão na vitrine (81, 82, 134, 135), 2 h1 no conteúdo e 1 variante de botão com o token de texto errado, usada também em 2 janelas.
-- **Mudança:** 1) Linha 81: h1 com className="text-h1". 2) Linha 82: "Departamento Pessoal: guia visual". 3) Dentro do CardContent da seção Tipografia (linhas 132 a 147): apagar os dois blocos de exemplo, Display e Body, e pôr uma amostra por papel, todas em <p>, cada uma com nome, tamanho e uso em português: text-display (30 px, só vitrine e login), text-h1 (24), text-h3 (18), text-heading (16), text-body (14), text-control (14), text-caption (12), text-label (12), text-overline (12), text-badge (12), text-data (24). Usar frase em português no lugar de "The quick brown fox". 4) button.tsx:24, variante gradient-success: text-success-foreground → text-primary-foreground, porque o fundo é o limão da marca. Depois da E053 os dois tokens têm a mesma cor, então o visual não muda: é só o token certo para o fundo. O nome da variante não muda. Conferir as 2 janelas que a usam: CentralAjustesDetalhesDialog:287 e PendenciasDetailDialog:171. As amostras de sombra inexistente já saem na E048.
-- **Arquivos:** src/pages/DesignSystemPage.tsx, src/components/ui/button.tsx
-- **Aceite:** rg -n 'text-3xl|text-4xl|Task Gifts' src/pages/DesignSystemPage.tsx = 0 (hoje 4). rg -n 'to-primary-glow text-success-foreground' src/components/ui/button.tsx = 0 (hoje 1). npm run verificar:layout e npm run verificar:tipografia passam. Em 1366x768, /design-system tem 1 só h1 dentro do main, e o botão Gradient Success tem contraste de pelo menos 4,5:1 nos dois temas. Em 375 não há rolagem lateral.
-- **Impacto:** B · **Esforço:** P · **Risco:** B
-- **Depende de:** E044, E046, E048, E053
-- **Status:** [ ]
+[x] [ ]
 
 ---
 
