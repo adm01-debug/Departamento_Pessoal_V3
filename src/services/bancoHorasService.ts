@@ -68,7 +68,7 @@ export const bancoHorasService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await supabase
       .from('banco_horas')
-      .select('*, colaborador:colaboradores(nome_completo, departamento, cargo, foto_url)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo, departamento, cargo, foto_url)')
       .eq('empresa_id', empresaId)
       .order('data', { ascending: false })
       .order('created_at', { ascending: false })
