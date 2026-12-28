@@ -122,11 +122,11 @@ export const menuGroups: MenuGroup[] = [
       { icon: UserPlus, label: 'Onboarding', path: '/onboarding', color: 'text-info' },
       { icon: UserMinus, label: 'Desligamentos', path: '/desligamentos', color: 'text-destructive' },
       { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
-      { icon: Trophy, label: 'Premiações 10/10', path: '/premiacoes', color: 'text-primary' },
+      { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
       { icon: UserSearch, label: 'Recrutamento', path: '/recrutamento', color: 'text-success' },
-      { icon: ClipboardList, label: 'Pesquisas Clima', path: '/pesquisas-clima', color: 'text-info' },
+      { icon: ClipboardList, label: 'Pesquisas de Clima', path: '/pesquisas-clima', color: 'text-info' },
       { icon: ShieldAlert, label: 'Medidas Disciplinares', path: '/medidas-disciplinares', color: 'text-destructive' },
       {
         icon: Repeat,
@@ -167,7 +167,7 @@ export const menuGroups: MenuGroup[] = [
       // branch `muri` tinha: a lacuna e da propria main.
       { icon: CalendarX, label: 'Faltas', path: '/faltas', color: 'text-destructive' },
       { icon: Calendar, label: 'Feriados', path: '/feriados', color: 'text-warning' },
-      { icon: Fingerprint, label: 'Controle Acesso', path: '/controle-acesso', color: 'text-primary', adminOnly: true },
+      { icon: Fingerprint, label: 'Controle de Acesso', path: '/controle-acesso', color: 'text-primary', adminOnly: true },
     ],
   },
   {
@@ -186,7 +186,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileText, label: 'Holerites', path: '/holerites', color: 'text-info' },
       { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info' },
       { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning' },
-      { icon: ShieldCheck, label: 'Compliance Folha', path: '/folha/compliance', color: 'text-success' },
+      { icon: ShieldCheck, label: 'Compliance da Folha', path: '/folha/compliance', color: 'text-success' },
       // `/obrigacoes-fiscais` (ObrigacoesFiscaisPage, 506 linhas) idem:
       // registrada em App.tsx:266, sem caminho de navegacao.
       { icon: FileCheck, label: 'Obrigações Fiscais', path: '/obrigacoes-fiscais', color: 'text-info' },
@@ -218,7 +218,7 @@ export const menuGroups: MenuGroup[] = [
     color: 'text-warning',
     items: [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
-      { icon: FileText, label: 'Gerador Docs', path: '/gerador-documentos', color: 'text-info' },
+      { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
@@ -244,7 +244,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-info',
         adminOnly: true,
       },
-      { icon: Megaphone, label: 'Canal Ética', path: '/canal-etica', color: 'text-warning' },
+      { icon: Megaphone, label: 'Canal de Ética', path: '/canal-etica', color: 'text-warning' },
     ],
   },
   {
@@ -307,7 +307,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: Shield, label: 'SST', path: '/sst', color: 'text-success' },
       { icon: Calculator, label: 'Rescisão', path: '/calculadora-rescisao', color: 'text-warning' },
       { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info' },
-      { icon: Megaphone, label: 'Comunicação', path: '/comunicacao-interna', color: 'text-warning' },
+      { icon: Megaphone, label: 'Comunicação Interna', path: '/comunicacao-interna', color: 'text-warning' },
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
         icon: UserCog,
@@ -352,7 +352,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: Activity,
-        label: 'Diagnóstico Migração',
+        label: 'Diagnóstico da Migração',
         path: '/admin/diagnostico-migracao',
         color: 'text-muted-foreground',
         adminOnly: true,
