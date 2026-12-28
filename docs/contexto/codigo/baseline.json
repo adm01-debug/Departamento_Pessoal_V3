@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16770fb63b6f5123fd459c8411b99129eb1fe962",
+  "commit": "9128fb52092a4e7f50ed971913182b2161904238",
   "branch": "main",
-  "data_commit": "2026-12-28T06:51:51Z",
+  "data_commit": "2026-12-28T07:52:46-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9128fb5",
+    "data": "2026-12-28",
+    "assunto": "chore: inventario do estado real [auto] (#2130)"
+   },
    {
     "sha": "16770fb",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "8831240",
     "data": "2026-12-25",
     "assunto": "fix(banco): cron de ASO e de backup parado volta a rodar (#1892)"
-   },
-   {
-    "sha": "c178747",
-    "data": "2026-12-25",
-    "assunto": "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)"
    }
   ],
   "arquivos_mudados_7d": 1114,
@@ -193,13 +193,13 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 59
+    "mudancas": 58
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -226,16 +226,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 10
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 7
    }
   ]
  },

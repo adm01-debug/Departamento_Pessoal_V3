@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: inventario do estado real [auto] (#2130)",
    "chore: atualiza o grafo do Graphify [auto] (#2089)",
    "fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)",
    "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)",
-   "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)",
-   "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)"
+   "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16770fb63b6f5123fd459c8411b99129eb1fe962` (2026-12-28T06:51:51Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9128fb52092a4e7f50ed971913182b2161904238` (2026-12-28T07:52:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -435,22 +435,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39751 nós · 88066 arestas · 3643 comunidades · grafo do commit `16770fb6`
+- 39751 nós · 88066 arestas · 3643 comunidades · grafo do commit `9128fb52`
 - comunidades maiores: button.tsx (530), lucide-react (516), cn (504), canonical_schema.sql (502), ref_node_fs (499), 20260831_corrected_public.sql (492), @tanstack/react-query (401), vitest (390), useEmpresas (340), createErrorResponse (309), validateTablePayload (302), client.ts (299)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), todayLocalISO() (src/utils/dateLocal.ts), formatDateLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (59)
+- .github/workflows/canonical-migrations.yml (58)
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (17)
 - scripts/automation.config.json (14)
 - .github/workflows/ci.yml (13)
 - package-lock.json (13)
 - docs/auditoria-design/PLANO-150.md (11)
+- inventario/estado/rotas.json (11)
 - src/integrations/supabase/types.ts (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
-- inventario/estado/rotas.json (10)
 - src/schemas/tableColumns.ts (10)
 - src/services/edgeFunctionsService.ts (9)
 - supabase/functions/external-db-bridge/validation.test.ts (9)
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-28 `9128fb5` chore: inventario do estado real [auto] (#2130)
 - 2026-12-28 `16770fb` chore: atualiza o grafo do Graphify [auto] (#2089)
 - 2026-12-27 `6f809ec` fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)
 - 2026-12-27 `b3fea17` fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `22b0645` feat(scripts): teste pós-publicação confere o usuário comum (#2079)
 - 2026-12-27 `75d9db0` fix(relatorio): relatório confere o papel de quem pede (#2077)
 - 2026-12-26 `a403acd` feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)
-- 2026-12-26 `b63648b` fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

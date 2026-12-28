@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "16770fb63b6f5123fd459c8411b99129eb1fe962",
+  "sha": "9128fb52092a4e7f50ed971913182b2161904238",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-28 07:17 UTC",
+  "generated_at": "2026-12-28 11:12 UTC",
   "files_total": 5637,
   "code_files": 4885,
   "code_lines": 722951
@@ -427741,10 +427741,22 @@
   }
  },
  "git": {
-  "sha": "16770fb63b6f5123fd459c8411b99129eb1fe962",
+  "sha": "9128fb52092a4e7f50ed971913182b2161904238",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9128fb5",
+    "date": "2026-12-28",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#2130)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/funcionalidades.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "16770fb",
     "date": "2026-12-28",
@@ -428689,30 +428701,15 @@
      "docs/auditoria/anexos-tecnica-2026-12-25/E-banco-infra-logging-observabilidade.md",
      "docs/auditoria/anexos-tecnica-2026-12-25/README.md"
     ]
-   },
-   {
-    "sha": "171b09e",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(dinheiro): retry não cria pagamento nem empréstimo duplicado (#2001)",
-    "files": [
-     "src/components/convenios/ConsignadosPanel.tsx",
-     "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
-     "src/services/__tests__/rescisaoService.test.ts",
-     "src/services/edgeFunctionsService.ts",
-     "src/services/rescisaoService.ts",
-     "supabase/functions/emprestimo-consignado/index.ts",
-     "supabase/functions/pagar-desligamento/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/canonical-migrations.yml",
-    5
+    "inventario/estado/rotas.json",
+    6
    ],
    [
-    "inventario/estado/rotas.json",
+    ".github/workflows/canonical-migrations.yml",
     5
    ],
    [
@@ -428728,10 +428725,6 @@
     4
    ],
    [
-    "src/services/edgeFunctionsService.ts",
-    4
-   ],
-   [
     ".github/workflows/ci.yml",
     3
    ],
@@ -428741,6 +428734,10 @@
    ],
    [
     "src/App.tsx",
+    3
+   ],
+   [
+    "src/services/edgeFunctionsService.ts",
     3
    ],
    [
