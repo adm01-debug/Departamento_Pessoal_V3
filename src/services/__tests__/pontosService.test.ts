@@ -82,8 +82,8 @@ describe('pontosService facade', () => {
   });
 
   it('exposes ajustar from batidasPontoService', () => {
-    pontosService.ajustar('id-1', {} as never, 'e1');
-    expect(batidasFns.ajustar).toHaveBeenCalledWith('id-1', {}, 'e1');
+    pontosService.ajustar('id-1', { motivo: 'esqueceu' });
+    expect(batidasFns.ajustar).toHaveBeenCalledWith('id-1', { motivo: 'esqueceu' });
   });
 
   it('exposes excluir from batidasPontoService', () => {

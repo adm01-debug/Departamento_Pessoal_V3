@@ -45,7 +45,6 @@ export const dashboardTooltips = {
       alertasDp:
         'Dispara manualmente os alertas de Departamento Pessoal (férias vencendo, documentos pendentes etc.) para os responsáveis.',
       limparCache: 'Invalida o cache do sistema, forçando os dados a serem recarregados na próxima consulta.',
-      limpeza: 'Executa a rotina de limpeza de dados temporários/expirados do sistema.',
       saude: 'Executa uma verificação de integridade (healthcheck) da infraestrutura.',
     },
   },

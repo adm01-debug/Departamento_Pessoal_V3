@@ -206,7 +206,10 @@ function LinhaVinculo({
     <div className="flex items-center gap-2">
       <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">{label}</span>
-      <span className={`text-sm whitespace-nowrap ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}>
+      <span
+        title={typeof valor === 'string' ? valor : undefined}
+        className={`min-w-0 truncate text-sm ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}
+      >
         {vazio ? 'Não informado' : valor}
       </span>
     </div>
@@ -230,7 +233,10 @@ function CampoVinculo({
       <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0 mt-0.5" />
       <div className="min-w-0 space-y-0.5">
         <p className="text-xs text-muted-foreground">{label}</p>
-        <p className={`text-sm whitespace-nowrap ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}>
+        <p
+          title={typeof valor === 'string' ? valor : undefined}
+          className={`min-w-0 truncate text-sm ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}
+        >
           {vazio ? 'Não informado' : valor}
         </p>
       </div>
@@ -316,7 +322,10 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
       ) : isError ? (
         <span className="text-sm text-destructive whitespace-nowrap">Falha ao carregar</span>
       ) : (
-        <span className={`text-sm whitespace-nowrap ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}>
+        <span
+          title={nome || undefined}
+          className={`min-w-0 truncate text-sm ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}
+        >
           {vazio ? 'Não informada' : nome}
         </span>
       )}

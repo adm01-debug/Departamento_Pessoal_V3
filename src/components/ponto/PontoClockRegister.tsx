@@ -20,10 +20,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import {
   avisoBatidaForaDaJanela,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativa,
   avisoRecusaRelogio,
   pontoOfflineService,
 } from '@/services/pontoOfflineService';
+import { BatidasRecusadas } from '@/components/ponto/BatidasRecusadas';
 import { loggerService } from '@/services/loggerService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -55,7 +57,12 @@ const buttons = [
   { tipo: 'entrada' as const, label: 'Entrada', icon: LogIn, gradient: 'from-primary to-primary-glow' },
   { tipo: 'saida_almoco' as const, label: 'Saída Almoço', icon: Coffee, gradient: 'from-primary-glow to-primary' },
   { tipo: 'retorno_almoco' as const, label: 'Retorno Almoço', icon: Coffee, gradient: 'from-primary to-primary-glow' },
-  { tipo: 'saida' as const, label: 'Saída', icon: LogOut, gradient: 'from-destructive to-destructive/70/70' },
+  {
+    tipo: 'saida' as const,
+    label: 'Saída',
+    icon: LogOut,
+    gradient: 'from-destructive to-destructive text-destructive-foreground',
+  },
 ];
 
 export function PontoClockRegister({
@@ -95,6 +102,9 @@ export function PontoClockRegister({
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativa(result.retroativas));
@@ -322,6 +332,7 @@ export function PontoClockRegister({
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <BatidasRecusadas />
           <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
             {time.toLocaleTimeString('pt-BR')}
           </div>
@@ -465,7 +476,7 @@ export function PontoClockRegister({
                   stroke="currentColor"
                   strokeWidth="8"
                   fill="transparent"
-                  className="text-primary/20"
+                  className="text-primary-glow/20"
                 />
                 <circle
                   cx="128"

@@ -346,11 +346,11 @@ function HoleriteLinhaPreview({
       <TableCell className="px-3 py-2.5 text-[11px] font-medium">
         {formatCompetenciaAbrev(h.competencia) ?? h.competencia}
       </TableCell>
-      <TableCell className="px-3 py-2.5 text-[11px] text-center">{formatCurrency(bruto)}</TableCell>
-      <TableCell className="px-3 py-2.5 text-[11px] text-destructive text-center">
+      <TableCell className="px-3 py-2.5 text-[11px] text-right tabular-nums">{formatCurrency(bruto)}</TableCell>
+      <TableCell className="px-3 py-2.5 text-[11px] text-destructive text-right tabular-nums">
         {formatCurrency(descontos)}
       </TableCell>
-      <TableCell className="px-3 py-2.5 text-[11px] text-success font-semibold text-center">
+      <TableCell className="px-3 py-2.5 text-[11px] text-success font-semibold text-right tabular-nums">
         {formatCurrency(liquido)}
       </TableCell>
       <TableCell className="px-3 py-2.5 text-center">
@@ -443,9 +443,9 @@ export function HoleritesPreviewCard({
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="h-6 px-3 text-[10px]">Competência</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-center">Bruto</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-center">Descontos</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-center">Líquido</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Bruto</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Descontos</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Líquido</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-center">Status</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-center">Ações</TableHead>
                 </TableRow>
