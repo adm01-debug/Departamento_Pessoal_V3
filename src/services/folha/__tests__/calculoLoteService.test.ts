@@ -1,5 +1,6 @@
 import { definirPoliticaParaTeste } from '../../../../supabase/functions/_shared/tabelasLegais';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { makeChain } from '@/test/chain';
 import { deepChain } from '@/test/deepChain';
 
 const { mockFrom, mockToast, mockItemUpsert, mockFolhaUpdate, mockIn } = vi.hoisted(() => ({
@@ -280,7 +281,9 @@ describe('calculoLoteService.processarLote', () => {
     'falha ao ler %s para o cálculo, sem gravar item',
     async (tabela) => {
       mockItemUpsert.mockClear();
-      mockFrom.mockImplementation(buildSupabaseChain({ [tabela]: { data: null, error: { message: 'fora do ar' } } }));
+      const demais = buildSupabaseChain();
+      const falha = makeChain({ data: null, error: { message: 'fora do ar' } });
+      mockFrom.mockImplementation((t: string) => (t === tabela ? falha : demais(t)));
       await expect(calculoLoteService.processarLote('emp-1', '2026-07')).rejects.toMatchObject({
         message: 'fora do ar',
       });

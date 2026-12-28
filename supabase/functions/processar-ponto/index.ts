@@ -11,6 +11,7 @@ import { integrityHash } from '../_shared/integrityHash.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { mustWrite } from '../_shared/db-write.ts';
+import { contamNoDia } from '../_shared/batidaQueConta.ts';
 // Etapa 124 (RN-23): o crédito automático vai ao banco separado por natureza
 // (50% em dia útil, 100% em domingo/feriado). Etapa 125: o teto
 // `saldo_maximo_horas` divide a extra entre saldo e folha antes da gravação.
@@ -368,10 +369,10 @@ serve(async (req) => {
       // estar no dia seguinte.
       const dataAnt = addDia(dataRef, -1);
       const dataSeg = addDia(dataRef, 1);
-      const [{ data: prevDia }, { data: batidasRaw, error: bErr }] = await Promise.all([
+      const [{ data: prevTodas }, { data: batidasTodas, error: bErr }] = await Promise.all([
         // Ordem cronológica REAL = hora da batida (ajustes retroativos 671
         // recebem `ordem` sequencial de inserção, não a posição no dia).
-        supabase.from('batidas_ponto').select('data,hora,tipo,ordem')
+        supabase.from('batidas_ponto').select('*')
           .eq('colaborador_id', colabId).eq('data', dataAnt)
           .order('hora', { ascending: true })
           .order('ordem', { ascending: true }),
@@ -383,6 +384,9 @@ serve(async (req) => {
           .order('ordem', { ascending: true }),
       ]);
       if (bErr) throw bErr;
+      // A batida corrigida continua guardada e não conta no dia.
+      const prevDia = contamNoDia(prevTodas);
+      const batidasRaw = contamNoDia(batidasTodas);
 
       // Replay do pareamento de ontem com a MESMA regra de apurarDia (par
       // adjacente; entrada seguinte a entrada deixa a anterior pendente):

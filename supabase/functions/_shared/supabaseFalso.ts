@@ -19,7 +19,7 @@ interface Pedido {
   papel?: Papel; // sem papel = sem sessão
   corpo?: unknown;
   ambiente?: Record<string, string>;
-  /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. */
+  /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. Um Response vai como está (erro do banco). */
   linhas?: (acesso: Acesso) => unknown;
   /** Tabela cuja leitura falha, para provar que o erro não passa calado. */
   falhaEm?: string;
@@ -76,6 +76,7 @@ export async function chamar(handler: Handler, p: Pedido) {
     acessos.push(acesso);
     if (p.falhaEm === acesso.tabela) return Response.json({ code: "XX000", message: "falha simulada" }, { status: 500 });
     const dado = p.linhas?.(acesso) ?? [];
+    if (dado instanceof Response) return dado;
     const umaLinha = (req.headers.get("accept") ?? "").includes("vnd.pgrst.object");
     if (umaLinha && Array.isArray(dado)) {
       return dado.length === 1 ? Response.json(dado[0]) : Response.json({ code: "PGRST116" }, { status: 406 });

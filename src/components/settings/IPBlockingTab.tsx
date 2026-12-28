@@ -58,6 +58,7 @@ export function IPBlockingTab() {
         reason: reason || null,
         permanent: form.permanent,
         blocked_at: new Date().toISOString(),
+        expires_at: null,
       };
       if (!form.permanent) {
         const expires = new Date();
@@ -66,7 +67,10 @@ export function IPBlockingTab() {
       }
       const { error } = await supabase
         .from('blocked_ips')
-        .insert(validateTablePayload('blocked_ips', payload, 'IPBlockingTab:blocked_ips'));
+        // O IP é único: bloquear de novo (inclusive com o bloqueio vencido) renova a mesma linha.
+        .upsert(validateTablePayload('blocked_ips', payload, 'IPBlockingTab:blocked_ips'), {
+          onConflict: 'ip_address',
+        });
       if (error) throw error;
     },
     onSuccess: () => {
