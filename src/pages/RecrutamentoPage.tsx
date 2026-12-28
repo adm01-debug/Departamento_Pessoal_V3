@@ -465,8 +465,8 @@ export default function RecrutamentoPage() {
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
       <PageTitle title="Recrutamento" description="Gestão de talentos e processos seletivos" />
       <PageLayout
-        title="Recrutamento & Seleção"
-        description="Gestão de vagas, candidatos e pipeline 10/10"
+        title="Recrutamento"
+        description="Gestão de vagas, candidatos e pipeline"
         icon={<UserSearch className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={

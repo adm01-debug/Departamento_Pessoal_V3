@@ -214,9 +214,9 @@ export default function ExamesPage() {
 
   return (
     <>
-      <PageTitle title="Exames / ASOs" description="Controle de exames ocupacionais" />
+      <PageTitle title="Exames" description="Controle de exames ocupacionais" />
       <PageLayout
-        title="Exames Ocupacionais"
+        title="Exames"
         description="Controle de exames médicos obrigatórios — NR-7 / PCMSO"
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-accent"

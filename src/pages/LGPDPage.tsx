@@ -265,7 +265,7 @@ export default function LGPDPage() {
     <>
       <PageTitle title="LGPD" description="Conformidade com Lei Geral de Proteção de Dados" />
       <PageLayout
-        title="LGPD — Proteção de Dados"
+        title="LGPD"
         description="Consentimentos, solicitações, mapeamento de dados e conformidade"
         icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-info"

@@ -183,19 +183,17 @@ export default function DescontosPage() {
   return (
     <>
       <PageTitle
-        title="Saúde Financeira"
+        title="Descontos & Consignados"
         description="Gestão de consignados, adiantamentos e bem-estar do colaborador"
       />
       <PageLayout
-        title="Hub de Descontos Estratégicos"
+        title="Descontos & Consignados"
         description="Controle de margem consignável e conformidade com a Lei 10.820"
         icon={<TrendingDown className="h-5 w-5 text-primary-foreground" />}
       >
         <div className="flex items-center gap-2 mb-6 p-3 bg-primary/5 rounded-xl border border-primary/10">
           <Sparkles className="h-4 w-4 text-primary animate-pulse" />
-          <span className="text-xs font-bold text-primary uppercase tracking-tighter">
-            Financial Wellness Hub 10/10 Ativado
-          </span>
+          <span className="text-xs font-bold text-primary uppercase tracking-tighter">Bem-estar financeiro ativo</span>
         </div>
 
         <FinancialSummaryCards emprestimos={emprestimos} adiantamentos={adiantamentos} fmt={fmt} />

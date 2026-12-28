@@ -367,7 +367,7 @@ export default function GovernancaDadosPage() {
 
   return (
     <PageLayout
-      title="Governança de dados pessoais"
+      title="Governança de Dados"
       description="Catálogo de dados pessoais (LGPD Art. 37) e política de auditoria por tabela."
       icon={<ShieldCheck className="h-5 w-5 text-white" />}
       gradient="from-emerald-500 to-teal-600"

@@ -475,9 +475,9 @@ export default function CalculadoraRescisaoPage() {
 
   return (
     <>
-      <PageTitle title="Calculadora de Rescisão" description="Cálculo rescisório trabalhista" />
+      <PageTitle title="Rescisão" description="Cálculo rescisório trabalhista" />
       <PageLayout
-        title="Calculadora de Rescisão"
+        title="Rescisão"
         description="Cálculo completo de verbas rescisórias com geração de TRCT"
         icon={<Calculator className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-destructive"

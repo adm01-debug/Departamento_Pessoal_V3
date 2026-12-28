@@ -222,7 +222,7 @@ export default function FaltasPage() {
     <>
       <PageTitle title="Faltas" description="Controle de faltas e ausências" />
       <PageLayout
-        title="Gestão de Faltas"
+        title="Faltas"
         description="Controle completo de ausências com workflow de aprovação"
         icon={<UserX className="h-5 w-5 text-destructive-foreground" />}
         gradient="from-destructive to-destructive/70"

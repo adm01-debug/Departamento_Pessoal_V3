@@ -127,7 +127,7 @@ export default function AdminSecurityPage() {
 
   return (
     <PageLayout
-      title="Central de Segurança"
+      title="Segurança (Alertas)"
       description="Alertas de anomalias detectadas automaticamente pelo sistema"
       icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
       backTo="/configuracoes"

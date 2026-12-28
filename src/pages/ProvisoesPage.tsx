@@ -183,9 +183,9 @@ export default function ProvisoesPage() {
 
   return (
     <>
-      <PageTitle title="Provisões Mensais" description="Gestão de provisões de férias e 13º salário" />
+      <PageTitle title="Provisões" description="Gestão de provisões de férias e 13º salário" />
       <PageLayout
-        title="Provisões Mensais"
+        title="Provisões"
         description="Acompanhamento de provisões de férias, 13º e encargos"
         icon={<Wallet className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"

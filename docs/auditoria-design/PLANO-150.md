@@ -2333,7 +2333,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '10/10' src/components/layout/AppSidebar.tsx src/pages/{Premiacoes,Descontos,Recrutamento,Afastamentos}Page.tsx = 0 (hoje 5). O teste nomes-menu passa com 0 divergências (antes da mudança acusa as 46). node --test scripts/tests/inventario-*.test.mjs passa. Em 1366x768, menu, título da página e aba do navegador são iguais em /descontos, /premiacoes, /despesas, /esocial, /jornadas e /calculadora-rescisao, e nenhum dos 8 rótulos do menu quebra linha. Em 375 nenhum título novo estoura a largura.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E057, E058, E059, E126
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 10 — Blindagem
 

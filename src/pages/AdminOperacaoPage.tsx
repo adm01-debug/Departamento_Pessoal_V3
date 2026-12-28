@@ -185,7 +185,7 @@ export default function AdminOperacaoPage() {
 
   return (
     <PageLayout
-      title="Operação"
+      title="Operação (Painel)"
       description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
       backTo="/configuracoes"
       actions={

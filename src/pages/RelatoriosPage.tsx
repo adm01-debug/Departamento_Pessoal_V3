@@ -564,7 +564,7 @@ export default function RelatoriosPage() {
     <>
       <PageTitle title="Relatórios" description="Relatórios gerenciais" />
       <PageLayout
-        title="Relatórios Analíticos"
+        title="Relatórios"
         description="Dashboards, tendências e exportações"
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
