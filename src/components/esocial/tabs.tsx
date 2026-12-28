@@ -1,5 +1,4 @@
 import { StatusBadge } from '@/components/ui/status-badge';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useId, useState } from 'react';
 /**
  * Sub-componentes de abas do ESocialPage.
@@ -260,8 +259,8 @@ export function ESocialConfigTab({
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       }
-                      titulo={`Remover o certificado ${c.subject ?? ''}?`}
-                      descricao="O certificado será apagado e será preciso subir o arquivo novamente."
+                      titulo={`Remover certificado ${c.subject ?? ''}?`}
+                      descricao={`O certificado é apagado. Será preciso subir o arquivo novamente.`}
                       textoConfirmar="Remover"
                       onConfirm={() => excluirCertificado({ id: c.id })}
                     />
