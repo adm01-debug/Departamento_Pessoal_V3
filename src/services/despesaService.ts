@@ -19,6 +19,12 @@ type RejeitarDespesaResult = Database['public']['Functions']['rejeitar_despesa']
 export const STATUS_FOLHA_ACEITA_DESPESA = ['aberta', 'calculada'] as const;
 export type StatusFolhaAceita = (typeof STATUS_FOLHA_ACEITA_DESPESA)[number];
 
+// O banco responde igual para despesa já decidida e para a da própria pessoa: a tela diz as duas possibilidades.
+const motivoDaRecusa = (mensagem: string | undefined, padrao: string) =>
+  mensagem?.includes('Despesa não encontrada ou não pode ser')
+    ? 'Esta despesa não pode ser decidida por você: já foi decidida ou é a sua. A sua quem decide é o RH.'
+    : mensagem || padrao;
+
 export const despesaService = {
   async listar(
     empresaId: string,
@@ -65,7 +71,7 @@ export const despesaService = {
       _despesa_id: id,
       _observacoes: observacoes ?? null,
     });
-    if (error) throw new Error(error.message || 'Falha ao aprovar despesa');
+    if (error) throw new Error(motivoDaRecusa(error.message, 'Falha ao aprovar despesa'));
     return data as AprovarDespesaResult;
   },
 
@@ -81,7 +87,7 @@ export const despesaService = {
     if (checkErr) throw checkErr;
     if (!check) throw new Error('Despesa não encontrada ou sem permissão');
     const { data, error } = await supabase.rpc('rejeitar_despesa', { _despesa_id: id, _motivo: motivo });
-    if (error) throw new Error(error.message || 'Falha ao rejeitar despesa');
+    if (error) throw new Error(motivoDaRecusa(error.message, 'Falha ao rejeitar despesa'));
     return data as RejeitarDespesaResult;
   },
 

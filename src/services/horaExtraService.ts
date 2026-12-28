@@ -6,6 +6,10 @@ type SolicitacaoComColaborador = Tables<'solicitacoes_hora_extra'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
 };
 
+// O banco não muda a linha quando quem decide é a própria pessoa: a regra é a do ajuste de ponto.
+const SEM_DECISAO =
+  'Esta hora extra não pode ser decidida por você: já foi decidida ou é a sua. A sua quem decide é o RH.';
+
 export const horaExtraService = {
   async listar(empresaId: string): Promise<SolicitacaoComColaborador[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
@@ -57,7 +61,7 @@ export const horaExtraService = {
       .select()
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error('Nenhum registro de solicitação foi retornado.');
+    if (!data) throw new Error(SEM_DECISAO);
     return data;
   },
 
@@ -87,13 +91,18 @@ export const horaExtraService = {
       .select()
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error('Nenhum registro de solicitação foi retornado.');
+    if (!data) throw new Error(SEM_DECISAO);
     return data;
   },
 
   async excluir(id: string, empresaId: string): Promise<void> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { error } = await supabase.from('solicitacoes_hora_extra').delete().eq('id', id).eq('empresa_id', empresaId);
+    const { error, count } = await supabase
+      .from('solicitacoes_hora_extra')
+      .delete({ count: 'exact' })
+      .eq('id', id)
+      .eq('empresa_id', empresaId);
     if (error) throw error;
+    if (count === 0) throw new Error('Nada foi excluído: quem exclui a sua hora extra é o RH.');
   },
 };

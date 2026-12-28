@@ -130,6 +130,8 @@ export const bancoHorasService = {
       .insert(validateTablePayload('banco_horas', d, 'bancoHorasService:banco_horas'))
       .select()
       .maybeSingle();
+    if (error?.code === '42501')
+      throw new Error('Lançamento recusado: você não lança horas para si. No seu banco de horas quem lança é o RH.');
     if (error) throw error;
     return data;
   },
