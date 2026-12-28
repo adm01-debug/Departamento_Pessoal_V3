@@ -413,7 +413,7 @@ export default function PesquisasClimaPage() {
       <>
         <PageTitle title="Pesquisas de Clima" description="Pesquisas de clima organizacional e eNPS" />
         <PageLayout
-          title="Pesquisas de Clima & eNPS"
+          title="Pesquisas de Clima"
           description="Escute sua equipe, fortaleça sua cultura"
           className="max-w-none space-y-3"
           actions={

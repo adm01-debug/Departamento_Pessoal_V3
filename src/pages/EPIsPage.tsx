@@ -243,7 +243,7 @@ export default function EPIsPage() {
     <>
       <PageTitle title="EPIs" description="Controle de equipamentos de proteção individual" />
       <PageLayout
-        title="Equipamentos de Proteção Individual"
+        title="EPIs"
         description="Gestão de EPIs, entregas e conformidade NR-6"
         icon={<HardHat className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-accent"

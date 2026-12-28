@@ -377,7 +377,7 @@ export default function PlanosSaudePage() {
   const isLoading = l1 || l2;
   if (isLoading)
     return (
-      <PageLayout title="Planos e Seguros">
+      <PageLayout title="Planos de Saúde">
         <Spinner />
       </PageLayout>
     );
@@ -394,7 +394,7 @@ export default function PlanosSaudePage() {
     );
 
   return (
-    <PageLayout title="Planos de Saúde e Seguros" description="Gerencie planos de saúde e seguros de vida">
+    <PageLayout title="Planos de Saúde" description="Gerencie planos de saúde e seguros de vida">
       <Tabs value={aba} onValueChange={setAba}>
         <TabsList>
           <TabsTrigger value="planos">

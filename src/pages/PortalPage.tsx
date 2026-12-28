@@ -203,7 +203,7 @@ export default function PortalPage() {
 
   return (
     <>
-      <PageTitle title="Portal" description="Portal do colaborador" />
+      <PageTitle title="Meu Portal" description="Portal do colaborador" />
       <PageLayout
         title="Meu Portal"
         description={`${saudacao}, ${nome}!`}

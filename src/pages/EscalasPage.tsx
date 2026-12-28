@@ -154,7 +154,7 @@ export default function EscalasPage() {
     <>
       <PageTitle title="Escalas" description="Gestão de escalas de trabalho" />
       <PageLayout
-        title="Escalas de Trabalho"
+        title="Escalas"
         description="Configuração de escalas e turnos rotativos"
         icon={<CalendarRange className="h-5 w-5 text-primary-foreground" />}
       >

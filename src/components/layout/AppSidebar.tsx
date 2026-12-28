@@ -143,7 +143,7 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'desligamentos.read',
       },
       { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
-      { icon: Trophy, label: 'Premiações 10/10', path: '/premiacoes', color: 'text-primary' },
+      { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
       {
@@ -194,7 +194,13 @@ export const menuGroups: MenuGroup[] = [
       // branch `muri` tinha: a lacuna e da propria main.
       { icon: CalendarX, label: 'Faltas', path: '/faltas', color: 'text-destructive' },
       { icon: Calendar, label: 'Feriados', path: '/feriados', color: 'text-warning' },
-      { icon: Fingerprint, label: 'Controle Acesso', path: '/controle-acesso', color: 'text-primary', adminOnly: true },
+      {
+        icon: Fingerprint,
+        label: 'Controle de Acesso',
+        path: '/controle-acesso',
+        color: 'text-primary',
+        adminOnly: true,
+      },
     ],
   },
   {
@@ -284,7 +290,7 @@ export const menuGroups: MenuGroup[] = [
     color: 'text-warning',
     items: [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
-      { icon: FileText, label: 'Gerador Docs', path: '/gerador-documentos', color: 'text-info' },
+      { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
@@ -305,12 +311,12 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: FileText,
-        label: 'Templates de Contrato',
+        label: 'Modelos de Contrato',
         path: '/configuracoes/contratos-templates',
         color: 'text-info',
         adminOnly: true,
       },
-      { icon: Megaphone, label: 'Canal Ética', path: '/canal-etica', color: 'text-warning' },
+      { icon: Megaphone, label: 'Canal de Ética', path: '/canal-etica', color: 'text-warning' },
     ],
   },
   {
@@ -341,7 +347,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-info',
         adminOnly: true,
       },
-      { icon: FileCheck, label: 'ASO Workflow', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
+      { icon: FileCheck, label: 'ASO Digital', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
       { icon: HardHat, label: 'EPIs', path: '/epis', color: 'text-warning' },
       { icon: Fingerprint, label: 'Fichas de EPI', path: '/admin/sst/epis', color: 'text-warning', adminOnly: true },
       {
@@ -351,7 +357,13 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-destructive',
         adminOnly: true,
       },
-      { icon: FileText, label: 'CAT Eletrônica', path: '/admin/sst/cat', color: 'text-warning', adminOnly: true },
+      {
+        icon: FileText,
+        label: 'CAT Eletrônica (S-2210)',
+        path: '/admin/sst/cat',
+        color: 'text-warning',
+        adminOnly: true,
+      },
       {
         icon: ClipboardList,
         label: 'Regimento Interno',
@@ -424,7 +436,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: Activity,
-        label: 'Diagnóstico Migração',
+        label: 'Diagnóstico da Migração',
         path: '/admin/diagnostico-migracao',
         color: 'text-muted-foreground',
         adminOnly: true,

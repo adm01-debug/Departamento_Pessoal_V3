@@ -238,7 +238,7 @@ export default function ESocialPage() {
     <>
       <PageTitle title="eSocial" description="Gestão de eventos eSocial" />
       <PageLayout
-        title="Central eSocial"
+        title="eSocial"
         description="Valide e acompanhe eventos. Transmitir exige integração e homologação."
         icon={<FileCheck className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"

@@ -602,7 +602,7 @@ export default function OnboardingPage() {
     <>
       <PageTitle title="Onboarding" description="Acompanhamento de novos colaboradores" />
       <PageLayout
-        title={kitsAbertos ? undefined : 'Jornada de Onboarding'}
+        title={kitsAbertos ? undefined : 'Onboarding'}
         description={
           kitsAbertos ? undefined : 'Acompanhe a integração, acessos, equipamentos e adaptação dos colaboradores.'
         }

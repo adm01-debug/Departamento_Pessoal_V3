@@ -174,7 +174,7 @@ export default function SSTPage() {
     <>
       <PageTitle title="SST" description="Saúde e Segurança do Trabalho" />
       <PageLayout
-        title="Saúde e Segurança do Trabalho"
+        title="SST"
         description="Exames, EPIs, riscos, NRs, programas e incidentes"
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
