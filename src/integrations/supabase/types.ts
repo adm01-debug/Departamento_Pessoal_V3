@@ -25580,9 +25580,24 @@ export type Database = {
         }
       }
       cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      decidir_ferias_da_equipe: {
+        Args: { p_aprovar: boolean; p_ferias_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
+      }
+      ferias_para_o_gestor_decidir: {
+        Args: never
+        Returns: {
+          data_fim: string
+          data_inicio: string
+          dias: number
+          ferias_id: string
+          nome_completo: string
+          saldo_depois: number
+        }[]
       }
       fn_arquivar_people_hub: {
         Args: {
@@ -25822,6 +25837,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      sou_gestor_direto: { Args: { _colaborador_id: string }; Returns: boolean }
       whatsapp_config_chave: { Args: { _empresa_id: string }; Returns: string | null }
       whatsapp_config_publica: {
         Args: never
