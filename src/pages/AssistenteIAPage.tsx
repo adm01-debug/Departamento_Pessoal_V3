@@ -119,7 +119,7 @@ export default function AssistenteIAPage() {
     <>
       <PageTitle title="Assistente IA" description="Assistente inteligente do Departamento Pessoal" />
       <PageLayout
-        title="Assistente IA do DP"
+        title="Assistente IA"
         description="Tire dúvidas trabalhistas, calcule valores e consulte a legislação"
         icon={<Bot className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"

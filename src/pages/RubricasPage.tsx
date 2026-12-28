@@ -230,7 +230,7 @@ export default function RubricasPage() {
     <>
       <PageTitle title="Rubricas" description="Gestão de rubricas da folha de pagamento" />
       <PageLayout
-        title="Rubricas da Folha"
+        title="Rubricas"
         description="Proventos, descontos e eventos informativos"
         icon={<Hash className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"

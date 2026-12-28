@@ -154,11 +154,11 @@ export default function AdministracaoPapeisPage() {
   return (
     <>
       <PageTitle
-        title="Papéis de acesso e gateway MCP"
+        title="Papéis de Acesso"
         description="Administração dos papéis do subsistema dp_* e da configuração do gateway MCP"
       />
       <PageLayout
-        title="Papéis de acesso e gateway MCP"
+        title="Papéis de Acesso"
         description="Quem tem qual papel no subsistema dp_* e como está configurado o gateway."
         icon={<UserCog className="h-5 w-5 text-white" />}
         gradient="from-indigo-500 to-violet-600"

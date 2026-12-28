@@ -67,9 +67,9 @@ export default function BackupPage() {
 
   return (
     <>
-      <PageTitle title="Backup" description="Gerenciamento de backups do sistema" />
+      <PageTitle title="Backup e Exportação" description="Gerenciamento de backups do sistema" />
       <PageLayout
-        title="Backup"
+        title="Backup e Exportação"
         description="Exporte dados reais do sistema em CSV ou JSON"
         icon={<Database className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"

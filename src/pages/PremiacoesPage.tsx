@@ -407,11 +407,11 @@ export default function PremiacoesPage() {
     // desliga o deslocamento — conteúdo 100% visível.
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
       <PageTitle
-        title="Premiações & Renda Variável 10/10"
+        title="Premiações"
         description="Gestão estratégica de incentivos e alta performance organizacional"
       />
       <PageLayout
-        title="Hub de Premiações"
+        title="Premiações"
         description="Campanhas, Metas e ROI de Capital Humano"
         icon={<Trophy className="h-5 w-5 text-primary-foreground" />}
         gradient="from-amber-500 to-orange-600"

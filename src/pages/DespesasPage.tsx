@@ -196,8 +196,8 @@ export default function DespesasPage() {
 
   return (
     <>
-      <PageTitle title="Despesas e Reembolsos" description="Controle de despesas e reembolsos" />
-      <PageLayout title="Reembolsos & Despesas">
+      <PageTitle title="Despesas" description="Controle de despesas e reembolsos" />
+      <PageLayout title="Despesas">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <Card>
             <CardContent className="p-4 flex items-center gap-3">

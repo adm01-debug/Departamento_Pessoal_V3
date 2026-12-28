@@ -238,11 +238,11 @@ export default function MedidasAnalyticsPage() {
   return (
     <>
       <PageTitle
-        title="Analytics de Reincidência"
+        title="Reincidência (Analytics)"
         description="Reincidência de medidas disciplinares por colaborador, setor e gestor"
       />
       <PageLayout
-        title="Analytics de Reincidência"
+        title="Reincidência (Analytics)"
         description="Medidas disciplinares aplicadas: reincidência por colaborador, setor e gestor"
         icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
         gradient="from-destructive to-warning"

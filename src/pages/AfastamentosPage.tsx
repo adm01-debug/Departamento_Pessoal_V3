@@ -288,7 +288,7 @@ export default function AfastamentosPage() {
                     }
                   }}
                 >
-                  <FileText className="h-4 w-4 mr-2" /> PDF (Auditoria Detalhada 10/10)
+                  <FileText className="h-4 w-4 mr-2" /> PDF (auditoria detalhada)
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

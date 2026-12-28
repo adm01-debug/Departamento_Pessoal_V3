@@ -239,7 +239,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: FileText,
-        label: 'Templates de Contrato',
+        label: 'Modelos de Contrato',
         path: '/configuracoes/contratos-templates',
         color: 'text-info',
         adminOnly: true,
@@ -275,7 +275,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-info',
         adminOnly: true,
       },
-      { icon: FileCheck, label: 'ASO Workflow', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
+      { icon: FileCheck, label: 'ASO Digital', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
       { icon: HardHat, label: 'EPIs', path: '/epis', color: 'text-warning' },
       { icon: Fingerprint, label: 'Fichas de EPI', path: '/admin/sst/epis', color: 'text-warning', adminOnly: true },
       {

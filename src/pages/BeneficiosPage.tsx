@@ -88,7 +88,7 @@ export default function BeneficiosPage() {
 
   return (
     <>
-      <PageTitle title="Benefícios Inteligentes" description="Gestão estratégica de benefícios e adesões" />
+      <PageTitle title="Benefícios" description="Gestão estratégica de benefícios e adesões" />
       <PageLayout
         title="Benefícios"
         description="Gestão estratégica e análise de custos de benefícios"

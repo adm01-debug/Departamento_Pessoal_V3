@@ -125,9 +125,9 @@ export default function HoleritesPage() {
 
   return (
     <>
-      <PageTitle title="Holerites Digitais" description="Consulta e emissão de demonstrativos de pagamento" />
+      <PageTitle title="Holerites" description="Consulta e emissão de demonstrativos de pagamento" />
       <PageLayout
-        title="Holerites Digitais"
+        title="Holerites"
         description="Gestão de demonstrativos de pagamento por competência"
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-blue-600 to-indigo-600"

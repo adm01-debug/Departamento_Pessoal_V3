@@ -184,7 +184,7 @@ export default function WorkflowsPage() {
     <>
       <PageTitle title="Workflows" description="Automação de processos" />
       <PageLayout
-        title="Workflows de Aprovação"
+        title="Workflows"
         description="Cadeia de aprovações com SLA e notificações"
         icon={<Workflow className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
