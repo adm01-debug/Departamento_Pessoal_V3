@@ -1,4 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import {
   beginIdempotency,
@@ -10,12 +11,14 @@ import { integrityHash } from '../_shared/integrityHash.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { mustWrite } from '../_shared/db-write.ts';
+import { contamNoDia } from '../_shared/batidaQueConta.ts';
 // Etapa 124 (RN-23): o crédito automático vai ao banco separado por natureza
 // (50% em dia útil, 100% em domingo/feriado). Etapa 125: o teto
 // `saldo_maximo_horas` divide a extra entre saldo e folha antes da gravação.
 import { ErroBancoHoras, escritasDoDia, minutosAoBanco } from './banco-horas.ts';
 import { dividirCreditoNoTeto } from './tetoBancoHoras.ts';
-import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createFieldErrorResponse, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
@@ -33,7 +36,31 @@ const CHUNK_SIZE = 200;
 const CONCORRENCIA_COLABORADOR = 5;
 const CONCORRENCIA_DIA = 2;
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// QA-206: data solta chegava ao `new Date(...)` e ao filtro de dias — valor
+// não-ISO virava `Invalid Date` e o lote respondia 500.
+const dataOpcional = z
+  .string()
+  .refine((v) => v === '' || ehDataISO(v), 'deve estar no formato AAAA-MM-DD')
+  .nullish();
+
+// QA-036: `empresaId` entra numa expressão de filtro concatenada (feriados);
+// o formato validado aqui impede que valor malformado chegue ao PostgREST.
+const BodySchema = z
+  .object({
+    empresaId: uuidPg('empresaId inválido'),
+    colaboradorId: uuidPg('colaboradorId inválido').nullish(),
+    data: dataOpcional,
+    dataInicio: dataOpcional,
+    dataFim: dataOpcional,
+    cursor: uuidPg('cursor inválido').nullish(),
+    dataRef: dataOpcional,
+  })
+  .passthrough()
+  .refine((b) => b.colaboradorId || (b.dataInicio && b.dataFim), {
+    message: 'Informe colaboradorId (um dia) ou dataInicio e dataFim (lote)',
+    path: ['colaboradorId'],
+  });
 
 // Resolve a jornada do colaborador para o dia (em ordem de precedência — os
 // horários próprios do colaborador vencem qualquer grade da empresa):
@@ -242,46 +269,19 @@ serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
+    const { data: entrada, errorResponse: _pe } = await validateRequest(req, BodySchema);
     if (_pe) return _pe;
-    const body = _pb as any;
+    const body = entrada!;
 
     // Dois modos: unitário {colaboradorId, empresaId, data} ou lote
     // {empresaId, dataInicio, dataFim} (botão "Processar Servidor").
-    const { colaboradorId, empresaId, data: dataRegistro, dataInicio, dataFim } = body ?? {};
+    const { colaboradorId, empresaId, data: dataRegistro, dataInicio, dataFim } = body;
     const lote = !colaboradorId && dataInicio && dataFim;
     // QA-239: retomada do lote. `cursor` = último colaborador_id já processado
     // no dia `dataRef`; `dataRef` = dia onde a fatia anterior parou. Ausentes na
     // primeira invocação (comportamento antigo quando tudo cabe numa fatia).
-    const cursor = typeof body?.cursor === 'string' && UUID_RE.test(body.cursor) ? body.cursor : null;
-    const dataRetomada = typeof body?.dataRef === 'string' && ehDataISO(body.dataRef) ? body.dataRef : null;
-    // QA-206: data solta chegava ao `new Date(`<valor>T00:00:00`)` e ao filtro de
-    // dias — valor não-ISO virava `Invalid Date` e o lote respondia 500 em vez de
-    // 400. Validar o formato aqui devolve recusa clara.
-    const erroData = (campo: string, valor: unknown): string | null =>
-      valor == null || valor === '' ? null : ehDataISO(valor) ? null : `${campo} deve estar no formato AAAA-MM-DD`;
-    for (const [campo, valor] of [
-      ['data', dataRegistro],
-      ['dataInicio', dataInicio],
-      ['dataFim', dataFim],
-    ] as const) {
-      const msg = erroData(campo, valor);
-      if (msg) return createErrorResponse(msg, 400, 'BAD_REQUEST', undefined, req);
-    }
-    if (!empresaId || (!colaboradorId && !lote)) {
-      return createErrorResponse(
-        'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios',
-        400,
-        'BAD_REQUEST',
-        undefined,
-        req,
-      );
-    }
-    // QA-036: `empresaId` entra numa expressão de filtro concatenada (feriados);
-    // validar o formato aqui impede que um valor malformado chegue ao PostgREST.
-    if (typeof empresaId !== 'string' || !UUID_RE.test(empresaId)) {
-      return createErrorResponse('empresaId inválido', 400, 'BAD_REQUEST', undefined, req);
-    }
+    const cursor = body.cursor ?? null;
+    const dataRetomada = body.dataRef || null;
 
     // Tenant scope: user must belong to empresa
     const { requireRh, requireSelfOrRh } = await import('../_shared/authz.ts');
@@ -369,10 +369,10 @@ serve(async (req) => {
       // estar no dia seguinte.
       const dataAnt = addDia(dataRef, -1);
       const dataSeg = addDia(dataRef, 1);
-      const [{ data: prevDia }, { data: batidasRaw, error: bErr }] = await Promise.all([
+      const [{ data: prevTodas }, { data: batidasTodas, error: bErr }] = await Promise.all([
         // Ordem cronológica REAL = hora da batida (ajustes retroativos 671
         // recebem `ordem` sequencial de inserção, não a posição no dia).
-        supabase.from('batidas_ponto').select('data,hora,tipo,ordem')
+        supabase.from('batidas_ponto').select('*')
           .eq('colaborador_id', colabId).eq('data', dataAnt)
           .order('hora', { ascending: true })
           .order('ordem', { ascending: true }),
@@ -384,6 +384,9 @@ serve(async (req) => {
           .order('ordem', { ascending: true }),
       ]);
       if (bErr) throw bErr;
+      // A batida corrigida continua guardada e não conta no dia.
+      const prevDia = contamNoDia(prevTodas);
+      const batidasRaw = contamNoDia(batidasTodas);
 
       // Replay do pareamento de ontem com a MESMA regra de apurarDia (par
       // adjacente; entrada seguinte a entrada deixa a anterior pendente):
@@ -623,7 +626,7 @@ serve(async (req) => {
         const dias = Math.round((fim.getTime() - ini.getTime()) / 86400000) + 1;
         if (!Number.isFinite(dias) || dias < 1 || dias > 31) {
           await failIdempotency(supabase, idem.id);
-          return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
+          return createFieldErrorResponse('dataFim', 'Período inválido (máx. 31 dias)', req);
         }
         const dataDoDia = (d: number): string => {
           const dt = new Date(ini.getTime() + d * 86400000);
@@ -689,7 +692,7 @@ serve(async (req) => {
         };
       } else {
         const dataRef = dataRegistro || hojeISO;
-        const r = await processarColaboradorDia(colaboradorId, dataRef);
+        const r = await processarColaboradorDia(colaboradorId!, dataRef);
         responseBody = {
           success: true,
           ...r,

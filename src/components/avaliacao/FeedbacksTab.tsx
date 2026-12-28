@@ -42,6 +42,7 @@ import {
   type SegmentoFeedback,
   type TipoFeedback,
 } from './feedbacksComum';
+import { dataLocal } from '@/utils/dateLocal';
 
 /**
  * ============================================================================
@@ -235,15 +236,15 @@ export function FeedbacksTab({
 
   /** Ciclo IMEDIATAMENTE anterior (por `data_inicio`) — base do delta da média. */
   const doCicloAnterior = useMemo(() => {
-    const inicioAtual = new Date(String(ciclo?.data_inicio ?? '')).getTime();
+    const inicioAtual = dataLocal(String(ciclo?.data_inicio ?? '')).getTime();
     if (!Number.isFinite(inicioAtual)) return [];
     const anterior = [...ciclos]
       .filter((c) => {
-        const ms = new Date(String(c?.data_inicio ?? '')).getTime();
+        const ms = dataLocal(String(c?.data_inicio ?? '')).getTime();
         return Number.isFinite(ms) && ms < inicioAtual;
       })
       .sort(
-        (a, b) => new Date(String(b?.data_inicio ?? '')).getTime() - new Date(String(a?.data_inicio ?? '')).getTime()
+        (a, b) => dataLocal(String(b?.data_inicio ?? '')).getTime() - dataLocal(String(a?.data_inicio ?? '')).getTime()
       )[0];
     if (!anterior) return [];
     return derivadas.filter((d) => String(d.feedback?.ciclo_id ?? '') === String(anterior.id));

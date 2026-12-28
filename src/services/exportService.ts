@@ -5,6 +5,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from './loggerService';
 import { toError } from '@/utils/toError';
+import { dataLocal } from '@/utils/dateLocal';
 
 /**
  * jspdf-autotable v5 removeu o método de protótipo `doc.autoTable()` — só
@@ -209,7 +210,7 @@ export const exportPortaria671PDF = (solicitacao: Portaria671Solicitacao) => {
 
     const adjustmentData = [
       ['Colaborador', solicitacao.colaborador?.nome_completo || 'N/A'],
-      ['Data do Ponto', format(new Date(solicitacao.data_ponto), 'dd/MM/yyyy')],
+      ['Data do Ponto', format(dataLocal(solicitacao.data_ponto), 'dd/MM/yyyy')],
       ['Tipo', solicitacao.tipo_ponto?.toUpperCase() || 'N/A'],
       ['Hora Original', solicitacao.hora_original || 'Original'],
       ['Hora Sugerida', solicitacao.hora_sugerida || 'N/A'],

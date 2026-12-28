@@ -1,6 +1,21 @@
-// Tabelas e constantes trabalhistas 2026
+// Tabelas e constantes trabalhistas por exercício
 
 export const SALARIO_MINIMO_2026 = 1621.0;
+
+/** Salário mínimo nacional por exercício. 2027: Decreto nº 13.219, de 23/12/2026. */
+export const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
+  '2024': 1412.0,
+  '2025': 1518.0,
+  '2026': SALARIO_MINIMO_2026,
+  '2027': 1743.0,
+};
+
+/** Fail-closed: exercício sem mínimo homologado é erro explícito, nunca o valor do ano errado. */
+export function salarioMinimo(ano: number): number {
+  const minimo = SALARIO_MINIMO_POR_ANO[String(ano)];
+  if (!minimo) throw new Error(`Salário mínimo não homologado para o exercício ${ano}`);
+  return minimo;
+}
 
 export const FAIXAS_INSS_2026 = [
   { limite: 1621.0, aliquota: 0.075 },
@@ -26,6 +41,8 @@ export const TETO_INSS_2025 = 8157.41;
 export const INSS_POR_ANO: Record<number, { faixas: typeof FAIXAS_INSS_2026; teto: number }> = {
   2025: { faixas: FAIXAS_INSS_2025, teto: TETO_INSS_2025 },
   2026: { faixas: FAIXAS_INSS_2026, teto: TETO_INSS_2026 },
+  // 2027: aguarda a portaria interministerial MPS/MF (sai em janeiro, com o INPC
+  // fechado de 2026). Até lá o cálculo recusa 2027 de propósito.
 };
 
 // Tabela mensal vigente em 2025 (Lei 14.663/2023, faixas de 05/2023)
@@ -49,6 +66,9 @@ export const FAIXAS_IRRF_2026 = [
 export const IRRF_POR_ANO: Record<number, { faixas: typeof FAIXAS_IRRF_2026; simplificado: number }> = {
   2025: { faixas: FAIXAS_IRRF_2025, simplificado: 564.8 },
   2026: { faixas: FAIXAS_IRRF_2026, simplificado: 607.2 },
+  // O IRRF não tem reajuste anual: a tabela só muda por lei, e nenhuma lei a
+  // alterou para 2027 (conferido em 25/12/2026).
+  2027: { faixas: FAIXAS_IRRF_2026, simplificado: 607.2 },
 };
 
 // Redução do imposto devido — Lei 15.270/2025 (art. 3º-A da Lei 9.250/95),

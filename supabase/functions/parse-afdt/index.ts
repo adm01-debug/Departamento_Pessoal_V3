@@ -2,11 +2,26 @@
 // Recebe { conteudo: string, nome_arquivo: string, tipo?: 'AFDT'|'ACJEF'|'AEJ' }
 // Retorna { importacao_id, total_linhas, total_registros, total_erros }
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { offsetHorarioBrasilia } from './offsetHorario.ts';
+
+// Medido em 27/12/2026: 3 MB (~87 mil marcações) usa ~1 s de CPU e ~200 MB; 10 MB
+// estoura os limites da Edge Function (2 s de CPU, 256 MB).
+const MAX_ARQUIVO = 3 * 1024 * 1024;
+// Folga para o escape das quebras de linha e acentos no JSON.
+const MAX_CORPO = 4 * 1024 * 1024;
+
+const BodySchema = z.object({
+  conteudo: z.string().min(1, 'conteudo obrigatório'),
+  nome_arquivo: z.string().nullish(),
+  tipo: z.enum(['AFDT', 'ACJEF', 'AEJ']).nullish(),
+  empresa_id: uuidPg('empresa_id deve ser um UUID'),
+});
 
 function err(msg: string, status = 400, code = 'BAD_REQUEST') {
   return new Response(JSON.stringify({ error: msg, code }), {
@@ -113,7 +128,7 @@ function parseAFDT(text: string): { rows: ParsedRow[]; cnpj: string | null; dtIn
 serve(async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-  const csrf = await verifyCsrf(req.clone());
+  const csrf = await verifyCsrf(req);
   if (!csrf.ok) return csrf.response!;
 
   const authHeader = req.headers.get('Authorization') ?? '';
@@ -136,18 +151,12 @@ serve(async (req: Request): Promise<Response> => {
   const rl = await checkRateLimit(adminRL, { key: `parse-afdt:${userId}`, limit: 10, windowSec: 60 });
   if (!rl.allowed) return rateLimitResponse(rl, req);
 
-  const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
+  const { data: entrada, errorResponse: _pe } = await validateRequest(req, BodySchema, MAX_CORPO);
   if (_pe) return _pe;
-  const body = _pb as { conteudo?: string; nome_arquivo?: string; tipo?: string; empresa_id?: string };
-
-  const conteudo = String(body.conteudo ?? '');
-  const nomeArquivo = String(body.nome_arquivo ?? 'arquivo.txt').slice(0, 255);
-  const tipo = ['AFDT', 'ACJEF', 'AEJ'].includes(String(body.tipo ?? '')) ? body.tipo! : 'AFDT';
-  const empresaId = String(body.empresa_id ?? '').trim();
-
-  if (!conteudo) return err('conteudo obrigatório');
-  if (!empresaId) return err('empresa_id obrigatório');
-  if (conteudo.length > 10 * 1024 * 1024) return err('Arquivo maior que 10MB', 413, 'TOO_LARGE');
+  const { conteudo, empresa_id: empresaId } = entrada!;
+  const nomeArquivo = (entrada!.nome_arquivo ?? 'arquivo.txt').slice(0, 255);
+  const tipo = entrada!.tipo ?? 'AFDT';
+  if (conteudo.length > MAX_ARQUIVO) return err('Arquivo maior que 3 MB', 413, 'TOO_LARGE');
 
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -190,10 +199,9 @@ serve(async (req: Request): Promise<Response> => {
   if (impErr || !imp) return err(impErr?.message ?? 'Falha ao registrar importação', 500, 'DB_ERROR');
 
   if (rows.length) {
-    const inserts = rows.map((r) => ({ ...r, importacao_id: imp.id, empresa_id: empresaId }));
     // Insere em lotes de 500 para não estourar payload
-    for (let i = 0; i < inserts.length; i += 500) {
-      const slice = inserts.slice(i, i + 500);
+    for (let i = 0; i < rows.length; i += 500) {
+      const slice = rows.slice(i, i + 500).map((r) => ({ ...r, importacao_id: imp.id, empresa_id: empresaId }));
       const { error: rawErr } = await admin.from('afdt_registros_raw').insert(slice);
       if (rawErr) {
         await admin.from('afdt_importacoes').update({ status: 'erro', mensagem_erro: rawErr.message }).eq('id', imp.id);
