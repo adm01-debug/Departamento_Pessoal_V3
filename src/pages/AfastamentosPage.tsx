@@ -133,7 +133,7 @@ export default function AfastamentosPage() {
 
   return (
     <PageLayout
-      title="Gestão de Afastamentos"
+      title="Afastamentos"
       description="Controle integral de licenças, atestados e encaminhamentos ao INSS"
       icon={<Heart className="h-5 w-5 text-white" />}
       gradient="from-red-500 to-orange-500"
@@ -232,7 +232,13 @@ export default function AfastamentosPage() {
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Baixar" className="shadow-xs" title="Exportar Dados">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Baixar"
+                  className="shadow-xs"
+                  title="Exportar afastamentos"
+                >
                   <Download className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -288,7 +294,7 @@ export default function AfastamentosPage() {
                     }
                   }}
                 >
-                  <FileText className="h-4 w-4 mr-2" /> PDF (Auditoria Detalhada 10/10)
+                  <FileText className="h-4 w-4 mr-2" /> PDF (auditoria detalhada)
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

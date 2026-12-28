@@ -69,7 +69,7 @@ export default function AssinaturasPage(): React.ReactElement {
     <>
       <PageTitle title="Assinaturas" description="Gestão de assinaturas digitais" />
       <PageLayout
-        title="Assinaturas Digitais"
+        title="Assinaturas"
         description="Gerencie documentos para assinatura eletrônica"
         icon={<PenTool className="w-6 h-6 text-primary" />}
         actions={

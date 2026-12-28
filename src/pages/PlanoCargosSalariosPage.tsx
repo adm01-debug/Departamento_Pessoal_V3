@@ -33,11 +33,11 @@ export default function PlanoCargosSalariosPage() {
   return (
     <>
       <PageTitle
-        title="Plano de Cargos e Salários"
+        title="Cargos & Salários (PCS)"
         description="Estrutura salarial, equidade interna e impacto na folha"
       />
       <PageLayout
-        title="Plano de Cargos e Salários"
+        title="Cargos & Salários (PCS)"
         description="Avaliação por pontos, matriz salarial, equidade e simulação de impacto"
         icon={<TrendingUp className="h-5 w-5 text-primary-foreground" />}
       >

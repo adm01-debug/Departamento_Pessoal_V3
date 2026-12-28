@@ -59,7 +59,7 @@ export default function ControleAcessoPage() {
   return (
     <>
       <PageTitle title="Controle de Acesso" description="Gerenciamento de permissões e acessos" />
-      <PageLayout title="Controle de Presença & Acesso">
+      <PageLayout title="Controle de Acesso">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <Card>
             <CardContent className="p-4 flex items-center gap-3">

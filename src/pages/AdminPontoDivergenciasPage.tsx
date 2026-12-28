@@ -235,7 +235,7 @@ export default function AdminPontoDivergenciasPage() {
 
   return (
     <PageLayout
-      title="Divergências AFDT"
+      title="Divergências de Ponto"
       description="Conciliação entre arquivo legal de ponto e batidas registradas no sistema."
       backTo="/ponto"
       actions={

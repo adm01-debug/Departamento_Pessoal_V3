@@ -68,7 +68,7 @@ export default function ImportacaoPage() {
     <>
       <PageTitle title="Importação" description="Importação de dados em massa" />
       <PageLayout
-        title="Importação em Massa"
+        title="Importação"
         description="Importe colaboradores via Excel ou CSV"
         icon={<Upload className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-success"
