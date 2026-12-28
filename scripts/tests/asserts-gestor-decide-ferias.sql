@@ -15,7 +15,7 @@ INSERT INTO auth.users(id, email) VALUES (pg_temp.u('7'), 'gestor2@teste.invalid
 INSERT INTO user_roles(user_id, role) VALUES (pg_temp.u('7'), 'gestor');
 INSERT INTO user_empresas(user_id, empresa_id) VALUES (pg_temp.u('7'), pg_temp.u('a1'));
 INSERT INTO periodos_aquisitivos(id, empresa_id, colaborador_id, numero_periodo, data_inicio, data_fim, dias_direito, dias_descontados, status)
-VALUES (pg_temp.u('ff'), pg_temp.u('a1'), pg_temp.u('c4'), 1, '2026-01-01', '2026-12-31', 30, 0, 'aberto'), (pg_temp.u('fe'), pg_temp.u('a1'), pg_temp.u('c9'), 1, '2026-01-01', '2026-12-31', 30, 0, 'aberto');
+VALUES (pg_temp.u('ff'), pg_temp.u('a1'), pg_temp.u('c4'), 1, '2026-01-01', '2026-12-31', 30, 0, 'em_aquisicao'), (pg_temp.u('fe'), pg_temp.u('a1'), pg_temp.u('c9'), 1, '2026-01-01', '2026-12-31', 30, 0, 'em_aquisicao');
 INSERT INTO ferias(id, empresa_id, colaborador_id, periodo_aquisitivo_id, data_inicio, data_fim, dias_gozo, dias_abono, salario_base, valor_ferias, valor_terco, valor_total, valor_liquido, status, cancelado, aprovado_gestor)
 SELECT pg_temp.u(i), pg_temp.u('a1'), pg_temp.u(p), pg_temp.u(a), d, d + n - 1, n, 0, 98765.43, 98765.43, 1, 1, 1, s, c, g
   FROM (VALUES ('701', 'c4', 'ff', '2027-03-01'::date, 14, 'solicitada', false, false), ('702', 'c4', 'ff', '2027-06-01', 6, 'solicitada', false, false),
