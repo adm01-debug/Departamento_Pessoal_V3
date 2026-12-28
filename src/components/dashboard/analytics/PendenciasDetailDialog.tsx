@@ -238,6 +238,7 @@ export function PendenciasDetailDialog({
                             <Checkbox
                               checked={selectedIds.includes(item.id)}
                               onCheckedChange={() => onToggleSelect(item.id)}
+                              aria-label={`Selecionar ${item.titulo ?? 'pendência'}`}
                               className="rounded-md border-primary/50"
                             />
                           </div>
@@ -509,6 +510,9 @@ export function PendenciasDetailDialog({
                       {Array.from({ length: totalPages }).map((_, i) => (
                         <button
                           key={i}
+                          type="button"
+                          aria-label={`Página ${i + 1}`}
+                          aria-current={page === i + 1 ? 'page' : undefined}
                           onClick={() => onPageChange(i + 1)}
                           className={cn(
                             'w-2 h-2 rounded-full transition-all',

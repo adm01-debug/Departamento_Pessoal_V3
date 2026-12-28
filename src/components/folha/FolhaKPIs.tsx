@@ -1,7 +1,9 @@
 import { Card, CardContent } from '@/components/ui/card';
+
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 import { Info, Users, TrendingDown, TrendingUp, DollarSign, Shield, Receipt } from 'lucide-react';
+
 
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -62,16 +64,7 @@ function FolhaKPI({
             <div className={cn('p-1.5 rounded-lg bg-gradient-to-br', gradient)}>
               <Icon className="h-3.5 w-3.5 text-primary-foreground" />
             </div>
-            {tooltip && (
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <Info className="h-3 w-3 text-muted-foreground" />
-                  </TooltipTrigger>
-                  <TooltipContent className="max-w-[200px] text-xs">{tooltip}</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
+            {tooltip && <InfoTooltip content={tooltip} className="text-muted-foreground" />}
           </div>
 
           <p className="order-3 font-display font-bold text-h3 tabular-nums whitespace-nowrap">

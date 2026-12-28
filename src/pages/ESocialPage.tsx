@@ -585,6 +585,8 @@ export default function ESocialPage() {
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
 
+
+
                               className="rounded border-border data-[state=checked]:bg-primary"
 
                             />
@@ -609,6 +611,8 @@ export default function ESocialPage() {
                                 <Checkbox
                                   checked={selectedIds.includes(e.id)}
                                   onCheckedChange={() => handleToggleSelect(e.id)}
+
+
 
                                   className="rounded border-border data-[state=checked]:bg-primary"
 

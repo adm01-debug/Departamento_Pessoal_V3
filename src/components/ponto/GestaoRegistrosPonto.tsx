@@ -389,6 +389,7 @@ export function GestaoRegistrosPonto() {
                           <TableHead className="w-10">
                             <input
                               type="checkbox"
+                              aria-label="Selecionar todos os registros"
                               className="rounded border-gray-300"
                               checked={selecionadosVisiveis.length === filtrados.length && filtrados.length > 0}
                               onChange={(e) => {
@@ -426,6 +427,7 @@ export function GestaoRegistrosPonto() {
                               <TableCell>
                                 <input
                                   type="checkbox"
+                                  aria-label={`Selecionar registro de ${r.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(r.data)}`}
                                   className="rounded border-gray-300"
                                   checked={selecionados.includes(r.id)}
                                   onChange={(e) => {

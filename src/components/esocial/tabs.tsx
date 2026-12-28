@@ -339,6 +339,7 @@ export function ESocialConfigTab({
         </CardHeader>
         <CardContent className="space-y-6">
           <RadioGroup
+            aria-label="Ambiente de envio do eSocial"
             value={config?.ambiente || '2'}
             onValueChange={(v) =>
               empresaAtual?.id &&

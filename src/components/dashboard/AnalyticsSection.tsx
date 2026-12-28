@@ -479,7 +479,12 @@ export function AnalyticsSection({
                       <p className="text-caption text-muted-foreground line-clamp-1">{n.mensagem}</p>
                     </div>
                     {!n.lida && (
-                      <button onClick={() => markNotifRead(n.id)} className="p-1 hover:bg-muted rounded-full">
+                      <button
+                        type="button"
+                        aria-label={`Marcar como lida: ${n.titulo}`}
+                        onClick={() => markNotifRead(n.id)}
+                        className="p-1 hover:bg-muted rounded-full"
+                      >
                         <Check className="h-3 w-3" />
                       </button>
                     )}
