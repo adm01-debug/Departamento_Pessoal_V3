@@ -38,7 +38,7 @@ export default function EmpresaFormPage() {
   const qc = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<EmpresaSchemaInput>();
-  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral']);
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral', 'contato', 'endereco']);
   const isEditing = !!id;
 
   const {
