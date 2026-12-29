@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b73a5d4f4` · branch `main` · 2026-12-29 00:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `962d8e744b` · branch `main` · 2026-12-29 04:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,13 +320,12 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 541 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 540 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
 - `docs/ninebox-pre-aplicacao.sql`
 - `docs/ninebox-verificacao-truncate.sql`
-- `e2e/cleanup/seed-cleanup.spec.ts`
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
 - `scripts/audit-edge-authz.mjs`
@@ -472,7 +471,8 @@
 - `supabase/functions/relatorio/index.test.ts`
 - `supabase/functions/relatorio/index.ts`
 - `supabase/functions/tabelas-dominio/index.ts`
-- … +391 (lista completa em `context.json`)
+- `supabase/functions/training-image-dispatch/index.ts`
+- … +390 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

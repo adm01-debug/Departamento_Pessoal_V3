@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 159,
+ "total": 161,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -234,7 +234,7 @@
    "hooks_exportados": [
     "useGuidedTour"
    ],
-   "linhas": 233,
+   "linhas": 232,
    "dominio": "components/onboarding",
    "tabelas": [],
    "rpcs": [],
@@ -583,7 +583,7 @@
     "useProgramacaoFerias",
     "useProgramacaoMutations"
    ],
-   "linhas": 249,
+   "linhas": 250,
    "dominio": "hooks/ferias",
    "tabelas": [
     "ferias_programacao"
@@ -900,6 +900,56 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useAbaNaUrl.ts",
+   "hooks_exportados": [
+    "useAbaNaUrl"
+   ],
+   "linhas": 30,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useSearchParams"
+   ],
+   "canais_realtime": [],
+   "usado_por": 39,
+   "usado_por_arquivos": [
+    "src/pages/AdministracaoPapeisPage.tsx",
+    "src/pages/AdmissoesPage.tsx",
+    "src/pages/AfastamentosPage.tsx",
+    "src/pages/BeneficiosPage.tsx",
+    "src/pages/CanalContabilidadePage.tsx",
+    "src/pages/ColaboradorDetalhesPage.tsx",
+    "src/pages/ColaboradorFormPage.tsx",
+    "src/pages/ComunicacaoInternaPage.tsx",
+    "src/pages/ConfiguracoesPage.tsx",
+    "src/pages/ContabilidadePage.tsx",
+    "src/pages/ConveniosPage.tsx",
+    "src/pages/DashboardExecutivoPage.tsx",
+    "src/pages/DescontosPage.tsx",
+    "src/pages/DesligamentosPage.tsx",
+    "src/pages/EPIsPage.tsx",
+    "src/pages/ESocialPage.tsx",
+    "src/pages/EmpresaFormPage.tsx",
+    "src/pages/FaltasPage.tsx",
+    "src/pages/FeriasPage.tsx",
+    "src/pages/GovernancaDadosPage.tsx",
+    "src/pages/LGPDPage.tsx",
+    "src/pages/MedidasDisciplinaresPage.tsx",
+    "src/pages/MovimentacoesPage.tsx",
+    "src/pages/NotificacoesPage.tsx",
+    "src/pages/ObrigacoesFiscaisPage.tsx",
+    "src/pages/OnboardingPage.tsx",
+    "src/pages/PlanoCargosSalariosPage.tsx",
+    "src/pages/PlanosSaudePage.tsx",
+    "src/pages/PontoPage.tsx",
+    "src/pages/PortalPage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAcessoBancarioAuditoria.ts",
    "hooks_exportados": [
     "useAcessoBancarioAuditoria"
@@ -1104,7 +1154,7 @@
    "hooks_exportados": [
     "useAssinaturas"
    ],
-   "linhas": 82,
+   "linhas": 83,
    "dominio": "hooks",
    "tabelas": [
     "admissao_tokens"
@@ -1766,7 +1816,7 @@
    "hooks_exportados": [
     "useContratoTemplates"
    ],
-   "linhas": 72,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1958,6 +2008,29 @@
     "src/pages/DesligamentosPage.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useDevolverFoco.ts",
+   "hooks_exportados": [
+    "useDevolverFoco"
+   ],
+   "linhas": 50,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/ui/alert-dialog.tsx",
+    "src/components/ui/cascade-dialog.tsx",
+    "src/components/ui/dialog.tsx",
+    "src/components/ui/sheet.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useDocumentOCR.ts",
@@ -2309,7 +2382,7 @@
    "hooks_exportados": [
     "useFerias"
    ],
-   "linhas": 125,
+   "linhas": 126,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2333,7 +2406,7 @@
    "hooks_exportados": [
     "useFeriasAprovacao"
    ],
-   "linhas": 121,
+   "linhas": 125,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2448,7 +2521,7 @@
    "hooks_exportados": [
     "useGenericCrud"
    ],
-   "linhas": 205,
+   "linhas": 206,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2558,7 +2631,7 @@
    "hooks_exportados": [
     "useHorasExtras"
    ],
-   "linhas": 70,
+   "linhas": 73,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2681,7 +2754,7 @@
    "hooks_exportados": [
     "useJornadas"
    ],
-   "linhas": 65,
+   "linhas": 67,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2966,7 +3039,7 @@
    "hooks_exportados": [
     "useNotificacoes"
    ],
-   "linhas": 357,
+   "linhas": 363,
    "dominio": "hooks",
    "tabelas": [
     "ferias",
@@ -3130,7 +3203,7 @@
     "usePcsGrades",
     "usePcsPlanos"
    ],
-   "linhas": 224,
+   "linhas": 232,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4218,7 +4291,7 @@
     "useReducedMotion"
    ],
    "canais_realtime": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "usado_por_arquivos": [
     "src/components/avaliacao/AnaliticosDesempenho.tsx",
     "src/components/avaliacao/CicloAtivoPanel.tsx",

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 240,
+ "total": 241,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
-  "lib": 30,
+  "lib": 31,
   "providers": 1,
   "python": 5,
   "schemas": 30,
@@ -888,6 +888,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/larguraJanela.ts",
+   "camada": "lib",
+   "exports": [
+    "DialogSize",
+    "LARGURA_JANELA"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/treinamentos",
+    "components/ui"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/masks.ts",
    "camada": "lib",
    "exports": [
@@ -929,9 +954,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 7,
    "usado_por_modulos": [
-    "pages"
+    "components/colaborador-detalhes",
+    "components/medidas-disciplinares",
+    "pages",
+    "utils"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -993,7 +1021,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "usado_por_modulos": [
     "components/avaliacao",
     "components/banco-horas",
@@ -1401,7 +1429,7 @@
     "truncate"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 72,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1413,7 +1441,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 350,
+   "usado_por": 349,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -4073,9 +4101,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks",
+    "pages",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -4447,7 +4476,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_modulos": [
     "components/colaborador-detalhes",
     "components/ferias",
@@ -5942,7 +5971,7 @@
     "components/dashboard",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7148,6 +7177,7 @@
    "arquivo": "src/utils/format.ts",
    "camada": "utils",
    "exports": [
+    "competenciaTexto",
     "formatCNPJ",
     "formatCPF",
     "formatCompetencia",
@@ -7161,7 +7191,7 @@
     "parseMoedaBR"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 193,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7170,7 +7200,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 61,
+   "usado_por": 96,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -7178,6 +7208,7 @@
     "components/colaborador-detalhes",
     "components/contabilidade",
     "components/convenios",
+    "components/dashboard",
     "components/desligamentos",
     "components/despesas",
     "components/esocial",
@@ -7186,6 +7217,8 @@
     "components/horas-extras",
     "components/lgpd",
     "components/medidas-disciplinares",
+    "components/obrigacoes",
+    "components/ponto",
     "components/portal",
     "components/premiacoes",
     "components/recrutamento",
@@ -7730,7 +7763,7 @@
     "mapearResultadoDeDesligamento"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 290,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

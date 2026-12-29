@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 307,
+ "total": 308,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -2150,6 +2150,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/estilo-catraca.mjs",
+   "descricao": "* ============================================================================",
+   "linhas": 163,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/format-check-changed.sh",
    "descricao": "Format-check only files changed vs the base ref. Rationale: enforcing Prettier on the entire legacy codebase would create a",
    "linhas": 53,
@@ -3122,7 +3131,7 @@
   {
    "arquivo": "scripts/verificar-tipografia.mjs",
    "descricao": "* ============================================================================",
-   "linhas": 123,
+   "linhas": 165,
    "env": [],
    "npm_scripts": [
     "verificar:tipografia"

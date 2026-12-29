@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b73a5d4f4` · branch `main` · 2026-12-29 00:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `962d8e744b` · branch `main` · 2026-12-29 04:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1735,7 +1735,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
-| … +323 linhas — lista completa em `context.json` | | | |
+| … +324 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1847,7 +1847,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ColaboradorViewMode | tabela \| diretorio | `src/components/colaboradores/ColaboradorViewSwitcher.tsx` |
 | MetricTone | primary \| warning \| destructive \| muted \| info \| accent \| success | `src/components/dashboard/MetricCard.tsx` |
 | GrupoEntradaDashboard | kpi \| conteudo | `src/components/dashboard/entradaDashboard.ts` |
-| CORES_TIPO_VINCULO | 'hsl(var(--primary))', 'hsl(var(--warning))', 'hsl(var(--success))', 'hsl(var(--info))', 'hsl(var(--destructive))', 'hsl(var(--accent))', | `src/components/dashboard/estruturaAnimacoes.ts` |
+| CORES_TIPO_VINCULO | 'hsl(var(--chart-1))', 'hsl(var(--warning))', 'hsl(var(--success))', 'hsl(var(--info))', 'hsl(var(--destructive-vivid))', 'hsl(var(--chart-4))', | `src/components/dashboard/estruturaAnimacoes.ts` |
 | GestaoVisualizacao | tabela \| cards | `src/components/desligamentos/GestaoDesligamentos.tsx` |
 | Tone | primary \| info \| success \| warning \| destructive | `src/components/desligamentos/desligamentosComum.ts` |
 | EtapaDesligamento | comunicacao \| documentacao \| calculo \| homologacao \| pagamento \| finalizado | `src/components/desligamentos/desligamentosComum.ts` |
@@ -1935,8 +1935,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ModoPeriodo | semana \| mes | `src/components/turnos/turnosCalendario.ts` |
 | VisualizacaoTurnos | semana \| mes \| lista | `src/components/turnos/turnosCalendario.ts` |
 | RecorrenciaEscala | unica \| diaria \| semanal | `src/components/turnos/turnosCalendario.ts` |
+| CORES_GRAFICO | 'hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--info))', 'hsl(var(--chart-5))', | `src/components/ui/coresGrafico.ts` |
 | VarianteFilterChip | padrao \| compacto \| brilho | `src/components/ui/filter-chip.tsx` |
 | TomChipBrilho | primary \| success \| warning \| destructive \| neutro | `src/components/ui/filter-chip.tsx` |
+| StatusVariant | success \| warning \| error \| info \| default | `src/components/ui/status-badge.tsx` |
 | WfNodeType | start \| end \| aprovador \| gateway_xor \| gateway_and \| email \| delay \| webhook | `src/components/workflows/workflowTypes.ts` |
 | ESTADOS_CIVIS | { value: 'solteiro', label: 'Solteiro(a)' }, { value: 'casado', label: 'Casado(a)' }, { value: 'divorciado', label: 'Divorciado(a)' }, { value: 'viuvo', label: 'Viúvo(a)' }, { value: 'separado', label: 'Separado(a)' }, { value: 'uniao_estavel', label: 'União estável' }, | `src/constants/estadosCivis.ts` |
 | RegimeTributario | simples_nacional \| lucro_presumido \| lucro_real \| mei | `src/constants/regimes.ts` |
@@ -1994,6 +1996,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SituacaoReconciliacao | ok \| divergente \| pendente_envio | `src/hooks/ferias/useReconciliacaoFolha.ts` |
 | TONS_AVATAR | 'bg-primary/20 text-primary', 'bg-info/20 text-info', 'bg-success/20 text-success', 'bg-xp/20 text-xp', 'bg-warning/20 text-warning', | `src/lib/avatarTons.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `src/lib/circuitBreaker.ts` |
+| DialogSize | sm \| md \| lg \| xl | `src/lib/larguraJanela.ts` |
 | MotionReducedMode | user \| never | `src/lib/motionMode.ts` |
 | FaixaIdade | proibida \| aprendiz \| livre | `src/lib/regrasTrabalhistas.ts` |
 | TipoColuna | id \| numero \| booleano \| data \| competencia \| json \| lista \| texto | `src/mocks/gestaoMock/esquema.ts` |
@@ -2038,10 +2041,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PCS_STATUS | 'rascunho', 'em_avaliacao', 'ativo', 'arquivado' | `src/types/pcs.ts` |
 | TimelineEventType | vinculo \| salario \| contrato \| cargo \| promocao \| transferencia \| ferias \| afastamento \| treinamento \| avaliacao \| onboarding \| medida_disciplinar \| desligamento \| auditoria | `src/types/timelineEvent.ts` |
 | DocFileKind | pdf \| image \| word \| excel \| archive \| unknown | `src/utils/documentFileType.ts` |
-| SignedFileType | application/pdf \| image/jpeg \| image/png \| image/webp \| image/heic \| application/x-pkcs12 | `src/utils/fileSignature.ts` |
-| PeriodoGeo | hoje \| 7d \| 30d \| personalizado | `src/utils/pontoGeofencing.ts` |
-| OrigemCalculoRescisao | local \| servidor | `src/utils/rescisaoPDF.ts` |
-| … +36 linhas — lista completa em `context.json` | | |
+| … +39 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2860,6 +2860,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aej-fim` | type=date | `src/components/ponto/GerarAEJDialog.tsx` |
 | `afd-inicio` | type=date | `src/components/ponto/GerarAFDDialog.tsx` |
 | `afd-fim` | type=date | `src/components/ponto/GerarAFDDialog.tsx` |
+| `idArquivo` | accept=.txt,text/plain | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | `coletor-unidade` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `coletor-nome` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `premios-inicio` | type=date | `src/components/premiacoes/CampaignWizard.tsx` |
@@ -4087,7 +4088,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **DescontosPage()** — `src/pages/DescontosPage.tsx`
   ```
-  const { empresaAtual } = useEmpresas(); const qc = useQueryClient(); const [activeTab, setActiveTab] = useState('emprestimos'); const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<EmprestimoItem | null>(null); const { data: colaboradores = [] } = useQuery({ queryKey: ['colaboradores-descontos', empresaAtual?.id], queryFn: async () => { const { data, error } = await supabase .from('v_colaboradores_pii_projetada') .select('id, nome_completo') .eq('empresa_id', empresaAtual?.id as string) …
+  const { empresaAtual } = useEmpresas(); const qc = useQueryClient(); const [activeTab, setActiveTab] = useAbaNaUrl('emprestimos', ['emprestimos', 'adiantamentos']); const [abaNovo, setAbaNovo] = useState<'emprestimo' | 'adiantamento' | null>(null); const abrirNovo = useCallback( (aba: 'emprestimo' | 'adiantamento') => { setActiveTab(aba === 'emprestimo' ? 'emprestimos' : 'adiantamentos'); setAbaNovo(aba); }, [setActiveTab] ); const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<Emprestim …
   ```
 - **generateCNAB()** — `src/pages/FinanceiroBancarioPage.tsx`
   ```
@@ -4108,10 +4109,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **calcularFolhaServidor()** — `src/pages/FolhaPagamentoPage.tsx`
   ```
   const empresaId = empresaAtual?.id; if (!empresaId) { toast.error('Selecione uma empresa antes de calcular a folha.'); return; } setCalcServidor(true); const [mes, ano] = competencia.split('/'); const compServer = `${ano}-${mes}`; const intent = `calcular-folha:${empresaId}:${compServer}`; try { await edgeFunctionsService.calcularFolha({ empresaId, competencia: compServer, idempotencyKey: idemKey(intent), }); idemReset(intent); // sucesso → habilita nova operação legítima queryClient.invalidateQ …
-  ```
-- **formatCurrency(value: number)** — `src/pages/FolhaPage.tsx`
-  ```
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 }).format(value);
   ```
 - **gerarPDF(template: string, colaborador: | Pick< Tables<'v_colaboradores_pii_projetada'>, 'nome_completo' | 'cpf_proj' | 'cargo' |)** — `src/pages/GeradorDocumentosPage.tsx`
   ```
@@ -4144,6 +4141,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **totalDoChip(valor: ChipAtivo | ChipConcluido)** — `src/pages/OnboardingPage.tsx`
   ```
   baseFiltrada.filter((l) => combinaChip(l, valor)).length;
+  ```
+- **calcFerias(salario: number, admissao: string, ultimaFim: string | null, hoje: Date)** — `src/pages/PassivoTrabalhistaPage.tsx`
+  ```
+  const admiss = new Date(admissao); const ultFim = ultimaFim ? new Date(ultimaFim) : null; const periodoInicio = ultFim ? new Date(ultFim.getTime() + 86400000) : admiss; const vencimento = addMonths(periodoInicio, 12); const diasDecorridos = differenceInDays(vencimento, hoje); const vencidas = Math.max(0, -diasDecorridos); const direito = Math.min(vencidas, 30); const vf = (salario / 30) * direito; const tc = vf * TERCO; return { dias: vencidas, vf, tc, vencimento };
+  ```
+- **calc13(salario: number, admissao: string, hoje: Date)** — `src/pages/PassivoTrabalhistaPage.tsx`
+  ```
+  const iniAno = new Date(hoje.getFullYear(), 0, 1); const ini = new Date(admissao) > iniAno ? new Date(admissao) : iniAno; const meses = Math.min(12, Math.max(1, differenceInMonths(hoje, ini) + 1)); return salario * (meses / 12);
   ```
 - **formatCurrency(v: number)** — `src/pages/PassivoTrabalhistaPage.tsx`
   ```
@@ -5155,7 +5160,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* preenchimento sobe para 34% e o contorno para 2,5px, sem trocar de cor.` | `src/components/ponto/PontoHorasSemanaCard.tsx` |
 | `* `hover:text-primary-glow` = `--primary-glow` (68 100% 58% no claro, 60% no` | `src/components/ponto/acoesCardsPonto.ts` |
 | `* `text-primary` = `--primary` (68 100% 48% — o mesmo valor nos dois temas).` | `src/components/ponto/acoesCardsPonto.ts` |
-| `* escala de 125% do `<html>` só os converte em 30px / 15px / 10px / 12,5px na` | `src/components/ponto/acoesCardsPonto.ts` |
+| `* escala de 125% do `<html>` só os converte em 30px / 15px / 12,5px / 15px na` | `src/components/ponto/acoesCardsPonto.ts` |
 | `* `tom` é o par fundo + tinta 10% (chip) — mantido para quem quiser o ícone` | `src/components/ponto/centralAjustes.ts` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/portal/PortalFinanceiroTab.tsx` |
 | `transition={{ delay: 0.25 + i * 0.04 }}` | `src/components/portal/PortalOverviewTab.tsx` |
@@ -5278,7 +5283,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ALTURA_WIDGET` | `'h-[256px]'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | `ALTURA_LISTA_WIDGET` | `'h-[136px]'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | `HOVER_LINHA_WIDGET` | `'hover:bg-background/70'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
-| `LEGENDA_AREA` | `'text-[10px] leading-tight @max-[240px]:text-[9px]'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
+| `LEGENDA_AREA` | `'text-caption leading-tight'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | `BUCKET` | `'documentos'` | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | `MAX_BYTES` | `10` | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | `VALOR_TODOS` | `'__todos__'` | `src/components/admissoes/AuditoriaAdmissoesContent.tsx` |
@@ -5434,7 +5439,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SUPERFICIE_LINHA` | `'rounded-lg border border-border bg-background/40 '` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
 | `PAGINA_TRILHA` | `500` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
 | `PAGINAS_TRILHA` | `4` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
-| `COR_TOTAL` | `'hsl(190 92% 52%)'` | `src/components/desligamentos/TurnoverChart.tsx` |
+| `COR_TOTAL` | `'hsl(var(--chart-1))'` | `src/components/desligamentos/TurnoverChart.tsx` |
 | `DURACAO_S` | `1.8` | `src/components/desligamentos/TurnoverChart.tsx` |
 | `DASH_OCULTO` | `'999999'` | `src/components/desligamentos/TurnoverChart.tsx` |
 | `AMOSTRAS` | `64` | `src/components/desligamentos/TurnoverChart.tsx` |
@@ -5468,6 +5473,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PASSO_COLUNA_REDUZIDO_MS` | `80` | `src/components/kanban/entradaKanban.ts` |
 | `TODOS` | `'__todos__'` | `src/components/lgpd/TrilhaAcessoPiiTab.tsx` |
 | `DIAS_MAXIMO` | `3650` | `src/components/lgpd/retencaoRegra.ts` |
+| `ROTULO_NAO_TRANSMITIDA` | `'Calculada (não transmitida)'` | `src/components/obrigacoes/FgtsDigitalTable.tsx` |
 | `CASCADE_STEP` | `0.1` | `src/components/organograma/organogramaCascade.ts` |
 | `CASCADE_DURATION` | `0.7` | `src/components/organograma/organogramaCascade.ts` |
 | `CASCADE_EXIT_DURATION` | `0.22` | `src/components/organograma/organogramaCascade.ts` |
@@ -5483,10 +5489,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `REVEAL_CLOSE_WAVE_STEP` | `0.05` | `src/components/organograma/organogramaReveal.ts` |
 | `REVEAL_MAX_STAGGERED_CLOSE_BLOCKS` | `3` | `src/components/organograma/organogramaReveal.ts` |
 | `LIMITE_EVENTOS` | `500` | `src/components/ponto/AuditoriaPonto.tsx` |
+| `TITULO_SECAO` | `'text-overline text-muted-foreground'` | `src/components/ponto/CentralAjustesBuscaFiltros.tsx` |
+| `TITULO_SECAO` | `'flex items-center gap-1 text-overline leading-tight'` | `src/components/ponto/CentralAjustesPainel.tsx` |
 | `CARTAO` | `'rounded-[10px] border px-2.5 py-2.5'` | `src/components/ponto/CentralAjustesPainel.tsx` |
-| `VALOR` | `'text-[11px] leading-tight font-semibold'` | `src/components/ponto/CentralAjustesPainel.tsx` |
+| `VALOR` | `'text-caption leading-tight font-semibold'` | `src/components/ponto/CentralAjustesPainel.tsx` |
 | `CELULA` | `'px-2 py-[5px] align-middle'` | `src/components/ponto/CentralAjustesTabela.tsx` |
 | `LINHA_HOVER` | `'transition-colors duration-200 hover:bg-muted/70'` | `src/components/ponto/CentralAjustesTabela.tsx` |
+| `ROTULO_CAMPO` | `'block text-overline font-medium text-muted-foreground'` | `src/components/ponto/CentralAuditoriaCabecalho.tsx` |
+| `TITULO_SECAO` | `'flex items-center gap-1 text-overline text-muted-foreground'` | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
 | `SLOT_ENTRADA_CARD` | `6` | `src/components/ponto/PontoEquipeStatusCard.tsx` |
 | `ENTRADA_INDICADOR_ESCALA` | `0.9` | `src/components/ponto/PontoEquipeStatusCard.tsx` |
 | `ENTRADA_INDICADOR_INTERVALO_S` | `0.1` | `src/components/ponto/PontoEquipeStatusCard.tsx` |
@@ -5527,8 +5537,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PAD_CELULA_X` | `'px-2'` | `src/components/premiacoes/PagamentosTabela.tsx` |
 | `LARGURA_MINIMA_GRADE` | `'min-w-[893px]'` | `src/components/premiacoes/PagamentosTabela.tsx` |
 | `PAD_CELULA` | `'py-2'` | `src/components/premiacoes/PagamentosTabela.tsx` |
-| `COR_LINHA_PAYOUT` | `'#F59E0B'` | `src/components/premiacoes/RewardsSimulator.tsx` |
-| `COR_LINHA_ECONOMIA` | `'#10B981'` | `src/components/premiacoes/RewardsSimulator.tsx` |
+| `COR_LINHA_PAYOUT` | `'hsl(var(--warning))'` | `src/components/premiacoes/RewardsSimulator.tsx` |
+| `COR_LINHA_ECONOMIA` | `'hsl(var(--success))'` | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `AUDITORIA_ENTRADA_DURACAO` | `0.55` | `src/components/premiacoes/auditoriaEntrada.ts` |
 | `AUDITORIA_ENTRADA_PASSO` | `0.11` | `src/components/premiacoes/auditoriaEntrada.ts` |
 | `AUDITORIA_ENTRADA_ATRASO` | `0.08` | `src/components/premiacoes/auditoriaEntrada.ts` |
@@ -5541,12 +5551,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ENTRADA_HUB_ATRASO_INICIAL` | `0.06` | `src/components/premiacoes/premiacoesEntrada.ts` |
 | `LINHA_HUB_INICIO` | `0.46` | `src/components/premiacoes/premiacoesEntrada.ts` |
 | `LINHA_HUB_PASSO` | `0.08` | `src/components/premiacoes/premiacoesEntrada.ts` |
-| `LINHA_HUB_DURACAO` | `0.8` | `src/components/premiacoes/premiacoesEntrada.ts` |
-| `ENTRADA_SIMULADOR_DURACAO` | `0.35` | `src/components/premiacoes/simuladorEntrada.ts` |
-| `ENTRADA_SIMULADOR_PASSO` | `0.06` | `src/components/premiacoes/simuladorEntrada.ts` |
-| `VAGAS_VISIVEIS` | `4` | `src/components/recrutamento/AnalyticsVagas.tsx` |
-| `BLOCOS_CASCATA` | `5` | `src/components/recrutamento/CandidatoDetalhesDialog.tsx` |
-| … +503 linhas — lista completa em `context.json` | | |
+| … +513 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5649,6 +5654,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 2 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
 | `(dataLocal(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;` | `src/pages/LGPDPage.tsx` |
+| `? `${format(addMonths(new Date(ultFim), 1), 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`` | `src/pages/PassivoTrabalhistaPage.tsx` |
+| `const vencimento = addMonths(periodoInicio, 12);` | `src/pages/PassivoTrabalhistaPage.tsx` |
 | `setTimeout(() => { setStep('pin'); setPin(''); setPinSeguranca(''); setSelectedColab(null); }, 3000);` | `src/pages/PontoKioskPage.tsx` |
 | `{ enableHighAccuracy: true, timeout: 8000 }` | `src/pages/PontoKioskPage.tsx` |
 | `setTimeout(() => setGeoStatus('idle'), 3000);` | `src/pages/PontoPage.tsx` |
@@ -6348,7 +6355,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13398 testes em 1193 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13424 testes em 1198 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6430,7 +6437,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pushNotificationService.test.ts` | 29 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
 | `src/services/__tests__/rescisaoService.test.ts` | 29 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
-| `src/utils/__tests__/format.test.ts` | 28 | format — resiliência a entradas inválidas · formatDate(%p) → fallback · formatCurrency(%p) → fallback · respeita fallback customizado … |
+| `src/utils/__tests__/format.test.ts` | 29 | format — resiliência a entradas inválidas · formatDate(%p) → fallback · formatCurrency(%p) → fallback · respeita fallback customizado … |
 | `src/components/__tests__/PontoGeoEstrutura.test.ts` | 27 | Geofencing · mapa · desenha o perímetro com o raio REAL da unidade e borda tracejada · mantém as três visualizações reais (mapa, satélite e calor) · não usa o renderer de canvas do Leaflet (intercepta o ponteiro) … |
 | `src/hooks/__tests__/useBackupRunbook.test.tsx` | 27 | fases do runbook · a dezena do step_number define a fase · passo em faixa desconhecida cai na fase de captura, sem desaparecer da tela · agrupa em ordem de execução e esconde fase vazia … |
 | `src/pages/__tests__/OnboardingJornada.test.tsx` | 27 | Jornada de Onboarding — card e estado (cobertura herdada) · shows loading spinner while fetching · shows empty state when no onboarding data · renders the collaborator header (name + cargo • departamento + % progress) … |
@@ -6447,6 +6454,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/safeError.test.ts` | 26 | safeErrorMessage · returns fallback for null/undefined error · returns custom fallback when specified · returns user-friendly message for duplicate key error … |
 | `src/components/__tests__/CNABDialog.test.tsx` | 25 | CNABDialog · renders Exportar Bancário trigger button · renders Pagamento de Salários dialog title · renders Código do Banco label … |
 | `src/components/__tests__/CriacaoFeedbackIntegracao.test.ts` | 25 | textoOuNulo · apara e converte vazio em nulo · assinaturaFeedback (identifica a TENTATIVA) · é estável e ignora a ordem das chaves … |
+| `src/components/__tests__/PontoDashboardCards.test.tsx` | 25 | PontoEquipeStatusCard · conta jornada pela última batida do colaborador · avisa quando não há colaborador ativo vinculado · PontoBancoHorasCard … |
 | `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 25 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
 | `src/services/__tests__/contratoService.test.ts` | 25 | contratoService.listar · returns all contratos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/horaExtraService.test.ts` | 25 | horaExtraService.listar · returns records without empresa filter · returns empty array when data is null · applies empresa_id filter when provided … |
@@ -6464,7 +6472,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/CalculoFolhaWizard.test.tsx` | 23 | CalculoFolhaWizard · renders Assistente de Cálculo trigger button · renders Assistente de Folha dialog title · renders competencia in dialog header … |
 | `src/components/__tests__/CardProgramacao.test.tsx` | 23 | CardProgramacao · renders colaborador name · renders dias previstos · renders status badge for rascunho … |
 | `src/components/__tests__/NineBoxElegibilidade.test.tsx` | 23 | etapa 1 · identificação de suspeita (isolada) · a PRIMEIRA ocorrência nunca é sinalizada; as repetições são · não muta a lista recebida (função pura) · avaliadores diferentes com as MESMAS notas não se sinalizam … |
-| `src/components/__tests__/PontoDashboardCards.test.tsx` | 23 | PontoEquipeStatusCard · conta jornada pela última batida do colaborador · avisa quando não há colaborador ativo vinculado · PontoBancoHorasCard … |
 | `src/components/banco-horas/__tests__/bancoHoras.regra.test.ts` | 23 | somarMeses · soma meses simples · vira o ano · usa o último dia do mês quando o dia não existe (31/01 + 1 mês = 28/02) … |
 | `src/hooks/__tests__/useEmpresas.test.ts` | 23 | useEmpresas · returns expected shape · returns loadingEmpresas=true initially · loads todasEmpresas when isAdmin=true … |
 | `src/utils/importacao/__tests__/columnMap.test.ts` | 23 | normalizeHeader · lowercases the header · trims surrounding whitespace · strips diacritics … |
@@ -6652,7 +6659,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
-| … +893 linhas — lista completa em `context.json` | | |
+| … +898 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6734,6 +6741,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | sincronizam altura/medidas com ResizeObserver); a regra de primeira | `eslint.config.js` |
 | VITE_DEV_PORT         — porta do Vite local (default 4173; deve coincidir | `playwright.config.ts` |
 | Origin/Referer para o deployment Vercel canônico da allowlist (somente | `vite.config.ts` |
+| caminho MainLayout → Input: 1182 KB no CI de 29/12 (limite 908). | `vite.config.ts` |
+| no limite de 908 KB por chunk. | `vite.config.ts` |
 | nada: os `thresholds` são o piso real e a regra é ratchet — só sobem, | `vitest.config.ts` |
 | Se ambos falharem retorna null → quem chamou deve handlear. | `public/sw-custom.js` |
 | // A navegação NÃO pode ser stale-while-revalidate: o HTML servido do cache | `public/sw-custom.js` |
@@ -7025,6 +7034,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | funções leem SOMENTE campos que já existem nas tabelas reais lidas por | `src/components/avaliacao/desempenhoComum.ts` |
 | * Progresso (%) de uma meta. Mesma regra da área: atual ÷ objetivo. Quando não | `src/components/avaliacao/desempenhoComum.ts` |
 | * Item em atraso: tem prazo vencido e ainda não está concluído. */ | `src/components/avaliacao/desempenhoComum.ts` |
-| * As faixas intermediárias apenas repetem o mesmo acabamento (par | `src/components/avaliacao/desempenhoComum.ts` |
-| * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1576 linhas — lista completa em `context.json` | |
+| … +1580 linhas — lista completa em `context.json` | |

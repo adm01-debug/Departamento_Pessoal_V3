@@ -62,9 +62,6 @@
   "scripts/ci/notifica-falha.mjs": [
    "scripts/ci/issue-rotativa.mjs"
   ],
-  "scripts/generate-page.js": [
-   "src/components/layout/PageHeader.tsx"
-  ],
   "scripts/maintenance/run.mjs": [
    "scripts/maintenance/lib.mjs"
   ],
@@ -84,6 +81,9 @@
    "supabase/functions/_shared/trainingImages/pipeline.ts",
    "supabase/functions/_shared/trainingImages/simulatedProvider.ts",
    "supabase/functions/_shared/trainingImages/types.ts"
+  ],
+  "scripts/verificar-tipografia.mjs": [
+   "scripts/estilo-catraca.mjs"
   ],
   "src/App.tsx": [
    "src/components/AdminRoute.tsx",
@@ -348,6 +348,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
@@ -504,6 +505,7 @@
   "src/components/admissoes/NovaAdmissaoDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/cascade-motion.ts",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -610,6 +612,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
    "src/constants/tiposAfastamento.ts",
@@ -1345,14 +1348,17 @@
   ],
   "src/components/beneficios/BeneficiosDashboard.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/coresGrafico.ts",
    "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
+   "src/constants/rotulos.ts",
    "src/integrations/supabase/types.ts"
   ],
   "src/components/beneficios/CustoBeneficiosPorTipo.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/constants/rotulos.ts",
    "src/services/tabelas/index.ts",
    "src/utils/format.ts"
   ],
@@ -1396,12 +1402,14 @@
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useColaboradorDetalhes.ts"
+   "src/hooks/useColaboradorDetalhes.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/AfastamentosTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/hooks/index.ts",
    "src/utils/dateLocal.ts"
   ],
@@ -1419,17 +1427,19 @@
    "src/hooks/useColaboradorDetalhes.ts"
   ],
   "src/components/colaborador-detalhes/AquisitivosTab.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useColaboradorDetalhes.ts"
+   "src/hooks/useColaboradorDetalhes.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/BeneficiosTab.tsx": [
    "src/components/forms/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
@@ -1478,7 +1488,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/index.ts",
-   "src/hooks/useComplianceColaborador.ts"
+   "src/hooks/useComplianceColaborador.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/ContasBancariasTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -1508,6 +1519,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -1515,7 +1527,8 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useColaboradorDetalhes.ts",
-   "src/hooks/usePiiMask.ts"
+   "src/hooks/usePiiMask.ts",
+   "src/lib/masks.ts"
   ],
   "src/components/colaborador-detalhes/DesenvolvimentoResumoTab.tsx": [
    "src/components/colaborador-detalhes/desenvolvimento/DesenvolvimentoProfissionalCard.tsx",
@@ -1555,6 +1568,7 @@
    "src/hooks/useTabelasReferencia.ts",
    "src/services/documentUploadService.ts",
    "src/services/loggerService.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
   ],
@@ -1597,7 +1611,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useSyncedState.ts",
-   "src/hooks/useTabelasReferencia.ts"
+   "src/hooks/useTabelasReferencia.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/EstrangeiroTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -1607,7 +1622,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useColaboradorDetalhes.ts",
-   "src/hooks/useSyncedState.ts"
+   "src/hooks/useSyncedState.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/ExperienciaTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -1619,6 +1635,7 @@
    "src/components/ui/spinner.tsx",
    "src/hooks/useColaboradorDetalhes.ts",
    "src/integrations/supabase/database.types.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/colaborador-detalhes/FeriasResumoTab.tsx": [
@@ -1676,7 +1693,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useHistoricoContratos.ts"
+   "src/hooks/useHistoricoContratos.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/HistoricoSalarialTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -1689,7 +1707,8 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useColaboradorDetalhes.ts"
+   "src/hooks/useColaboradorDetalhes.ts",
+   "src/utils/format.ts"
   ],
   "src/components/colaborador-detalhes/HoleritesTab.tsx": [
    "src/components/colaborador-detalhes/FalhaConsulta.tsx",
@@ -1744,6 +1763,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/hooks/useSSTColaborador.ts",
    "src/utils/format.ts"
   ],
@@ -1879,6 +1899,7 @@
    "src/hooks/useEmpresas.ts",
    "src/services/documentUploadService.ts",
    "src/services/loggerService.ts",
+   "src/utils/format.ts",
    "src/utils/piiMask.ts",
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
@@ -2224,6 +2245,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
@@ -2257,7 +2279,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
    "src/schemas/validate.ts",
-   "src/services/exportService.ts"
+   "src/services/exportService.ts",
+   "src/utils/format.ts"
   ],
   "src/components/dashboard/BarChartWidget.tsx": [
    "src/lib/utils.ts"
@@ -2342,7 +2365,6 @@
   "src/components/dashboard/SaudeResumoCard.tsx": [
    "src/components/dashboard/ProximasAtividadesCard.tsx",
    "src/components/dashboard/ResumoOperacionalCard.tsx",
-   "src/components/dashboard/WorkforceHealthScore.tsx",
    "src/components/dashboard/analytics/widgets.tsx",
    "src/components/dashboard/useMorningBriefing.ts",
    "src/components/ui/card.tsx",
@@ -2458,9 +2480,9 @@
   ],
   "src/components/descontos/AdiantamentosTable.tsx": [
    "src/components/descontos/adiantamentoEdicao.ts",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/types/descontos.ts",
    "src/utils/dateLocal.ts"
@@ -2479,9 +2501,9 @@
   "src/components/descontos/EmprestimosTable.tsx": [
    "src/components/descontos/emprestimoEdicao.tsx",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/types/descontos.ts"
   ],
@@ -2708,6 +2730,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/types.ts"
@@ -2848,6 +2871,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -2875,6 +2899,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/types.ts"
@@ -2897,7 +2922,8 @@
    "src/components/ui/dialog.tsx",
    "src/hooks/useAssinarAvisoFerias.ts",
    "src/hooks/useEmpresas.ts",
-   "src/types/entities.ts"
+   "src/types/entities.ts",
+   "src/utils/format.ts"
   ],
   "src/components/ferias/CalendarioFerias.tsx": [
    "src/components/ui/badge.tsx",
@@ -2957,8 +2983,10 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/ferias/useGerarComunicadoColetivas.ts",
    "src/hooks/useEmpresas.ts",
@@ -2968,6 +2996,7 @@
   "src/components/ferias/FeriasDashboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/coresGrafico.ts",
    "src/components/ui/eixoGrafico.ts",
    "src/components/ui/tooltipGrafico.tsx",
    "src/types/entities.ts",
@@ -3117,7 +3146,8 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/ferias/useProgramacaoFerias.ts",
    "src/hooks/useColaboradores.ts",
-   "src/hooks/usePeriodosAquisitivos.ts"
+   "src/hooks/usePeriodosAquisitivos.ts",
+   "src/utils/format.ts"
   ],
   "src/components/ferias/programacao/RejeitarDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -3211,8 +3241,8 @@
   ],
   "src/components/folha/FolhaComposicao.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/info-tooltip.tsx",
    "src/components/ui/progressMotion.ts",
-   "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/folha/FolhaDashboard.tsx": [
@@ -3236,8 +3266,8 @@
   "src/components/folha/FolhaKPIs.tsx": [
    "src/components/dashboard/AnimatedNumber.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/info-tooltip.tsx",
    "src/components/ui/module-skeleton.tsx",
-   "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts",
    "src/utils/format.ts"
   ],
@@ -3428,6 +3458,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/entrada-cards.tsx",
    "src/components/ui/entradaGlobal.ts",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/linha-tabela-hover.ts",
    "src/components/ui/select.tsx",
@@ -3519,6 +3550,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/layout/Breadcrumbs.tsx": [
+   "src/components/layout/AppSidebar.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/layout/EmpresaSelector.tsx": [
@@ -3577,6 +3609,7 @@
    "src/components/layout/PageTransition.tsx",
    "src/components/onboarding/GuidedTour.tsx",
    "src/components/ui/command-palette.tsx",
+   "src/components/ui/sheet.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/useBackGesture.ts",
    "src/lib/utils.ts"
@@ -3591,9 +3624,6 @@
    "src/components/ui/button.tsx",
    "src/hooks/useAuth.ts",
    "src/hooks/usePermissions.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/PageHeader.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/layout/PageLayout.tsx": [
@@ -3699,6 +3729,7 @@
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -3722,8 +3753,8 @@
    "src/types/medidasDisciplinares.ts"
   ],
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/services/index.ts"
   ],
   "src/components/medidas-disciplinares/MedidasGravityScale.tsx": [
@@ -3741,6 +3772,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/textarea.tsx",
@@ -3756,8 +3788,10 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/masks.ts",
    "src/types/medidasDisciplinares.ts",
    "src/utils/safeUrl.ts"
   ],
@@ -3792,6 +3826,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/coresGrafico.ts",
    "src/components/ui/eixoGrafico.ts",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltipGrafico.tsx",
@@ -3821,20 +3856,21 @@
    "src/components/ui/card.tsx"
   ],
   "src/components/obrigacoes/DeclaracoesTable.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/integrations/supabase/types.ts",
-   "src/lib/utils.ts"
+   "src/utils/format.ts"
   ],
   "src/components/obrigacoes/FgtsDigitalTable.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/lib/utils.ts",
-   "src/utils/dateLocal.ts"
+   "src/utils/dateLocal.ts",
+   "src/utils/format.ts"
   ],
   "src/components/obrigacoes/GerarDctfWebDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -3846,12 +3882,13 @@
    "src/utils/safeError.ts"
   ],
   "src/components/obrigacoes/GuiasTable.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/lib/utils.ts",
-   "src/utils/dateLocal.ts"
+   "src/utils/dateLocal.ts",
+   "src/utils/format.ts"
   ],
   "src/components/obrigacoes/ObrigacoesKPIs.tsx": [
    "src/components/ui/card.tsx",
@@ -3979,6 +4016,7 @@
    "src/components/pesquisas/BarraAdesao.tsx",
    "src/components/pesquisas/pesquisasComum.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/entrada-cards.tsx",
    "src/lib/utils.ts"
@@ -4242,15 +4280,18 @@
    "src/services/exportService.ts",
    "src/services/piiAccessLogService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/ponto/ImportarAFDTDialog.tsx": [
    "src/components/ponto/acoesCabecalhoPonto.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/ponto/PontoAdjustmentRequests.tsx": [
@@ -4417,6 +4458,7 @@
    "src/lib/utils.ts",
    "src/schemas/validate.ts",
    "src/services/notificacoesService.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/ponto/PontoIndicadoresKpi.tsx": [
@@ -4565,7 +4607,8 @@
   ],
   "src/components/portal/PortalFinanceiroTab.tsx": [
    "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/utils/format.ts"
   ],
   "src/components/portal/PortalMeusDadosTab.tsx": [
    "src/components/ui/button.tsx",
@@ -4594,6 +4637,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/lib/utils.ts",
@@ -4901,6 +4945,7 @@
   "src/components/recrutamento/CandidatoFormDialog.tsx": [
    "src/components/recrutamento/candidatoForm.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -5082,6 +5127,7 @@
   ],
   "src/components/relatorios/RelatoriosAgendadosTab.tsx": [
    "src/components/relatorios/reportScheduleContract.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5226,6 +5272,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -5258,9 +5305,9 @@
    "src/utils/safeError.ts"
   ],
   "src/components/settings/LogsIntegracoesTab.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/integrations/supabase/client.ts"
   ],
@@ -5322,11 +5369,11 @@
    "src/utils/safeUrl.ts"
   ],
   "src/components/sst/GerarPgrButton.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/utils/dateLocal.ts",
@@ -5334,11 +5381,11 @@
    "src/utils/safeUrl.ts"
   ],
   "src/components/sst/SSTDocumentosTecnicosTab.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useEmpresas.ts",
@@ -5359,9 +5406,11 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/eixoGrafico.ts",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltipGrafico.tsx",
+   "src/constants/rotulos.ts",
    "src/lib/utils.ts",
    "src/types/entities.ts"
   ],
@@ -5603,10 +5652,12 @@
   ],
   "src/components/treinamentos/TreinamentosCascadeAlertDialog.tsx": [
    "src/components/ui/cascade-motion.ts",
+   "src/lib/larguraJanela.ts",
    "src/lib/utils.ts"
   ],
   "src/components/treinamentos/TreinamentosCascadeDialog.tsx": [
    "src/components/ui/cascade-motion.ts",
+   "src/lib/larguraJanela.ts",
    "src/lib/utils.ts"
   ],
   "src/components/treinamentos/TreinamentosCatalogo.tsx": [
@@ -5683,6 +5734,7 @@
    "src/components/treinamentos/trilhasDerivacoes.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/cascade-motion.ts",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -5844,7 +5896,9 @@
    "src/components/ui/button.tsx",
    "src/components/ui/cascade-dialog.tsx",
    "src/components/ui/cascade-motion.ts",
-   "src/components/ui/dialog.tsx"
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/lib/utils.ts"
   ],
   "src/components/turnos/DialogoDetalhesEscala.tsx": [
    "src/components/turnos/turnosCalendario.ts",
@@ -5919,8 +5973,8 @@
    "src/components/turnos/turnosCores.ts",
    "src/components/turnos/turnosMetricas.ts",
    "src/components/turnos/turnosSuperficies.ts",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/user-avatar.tsx",
    "src/lib/utils.ts"
   ],
@@ -5948,6 +6002,7 @@
    "src/components/turnos/turnosCalendario.ts",
    "src/components/turnos/turnosMetricas.ts",
    "src/components/turnos/useTurnosEscalas.ts",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/hooks/index.ts",
    "src/hooks/useAuth.ts",
    "src/hooks/usePermissions.ts",
@@ -5978,6 +6033,8 @@
   ],
   "src/components/ui/alert-dialog.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/useDevolverFoco.ts",
+   "src/lib/larguraJanela.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/alert.tsx": [
@@ -5985,7 +6042,8 @@
   ],
   "src/components/ui/animated-cascade-dialog.tsx": [
    "src/components/ui/cascade-dialog.tsx",
-   "src/components/ui/cascade-motion.ts"
+   "src/components/ui/cascade-motion.ts",
+   "src/lib/larguraJanela.ts"
   ],
   "src/components/ui/animated-tabs.tsx": [
    "src/components/animate-ui/primitives/animate/tabs.tsx"
@@ -6013,6 +6071,8 @@
   ],
   "src/components/ui/cascade-dialog.tsx": [
    "src/components/ui/cascade-motion.ts",
+   "src/hooks/useDevolverFoco.ts",
+   "src/lib/larguraJanela.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/cascade-table.tsx": [
@@ -6043,6 +6103,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/command-palette.tsx": [
+   "src/components/layout/AppSidebar.tsx",
+   "src/components/ui/command-palette.busca.ts",
    "src/components/ui/dialog.tsx",
    "src/components/ui/status-badge.tsx",
    "src/components/ui/user-avatar.tsx",
@@ -6089,6 +6151,8 @@
    "src/utils/dateLocal.ts"
   ],
   "src/components/ui/dialog.tsx": [
+   "src/hooks/useDevolverFoco.ts",
+   "src/lib/larguraJanela.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dropdown-menu.tsx": [
@@ -6202,6 +6266,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
+   "src/hooks/useDevolverFoco.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/signature/SignatureCanvas.tsx": [
@@ -6239,6 +6304,7 @@
    "src/components/ui/button.tsx"
   ],
   "src/components/ui/table.tsx": [
+   "src/components/ui/empty-state.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/tabs.tsx": [
@@ -7124,6 +7190,7 @@
    "src/errors/index.ts",
    "src/index.css",
    "src/lib/detectorReactDuplicado.ts",
+   "src/lib/motionMode.ts",
    "src/lib/sentryPrivacidade.ts",
    "src/providers/index.ts",
    "src/services/faixasTributariasService.ts",
@@ -7186,9 +7253,13 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
@@ -7197,16 +7268,19 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminAsoWorkflowPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/useAuth.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
@@ -7215,14 +7289,19 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminCatPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/pages/adminCatEdicao.ts",
@@ -7238,9 +7317,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useEmpresas.ts",
@@ -7262,15 +7345,18 @@
    "src/services/edgeFunctionsService.ts"
   ],
   "src/pages/AdminEpisFichasPage.tsx": [
-   "src/components/layout/PageHeader.tsx",
+   "src/components/layout/PageLayout.tsx",
    "src/components/sst/SignaturePad.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
@@ -7280,15 +7366,19 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminExtintoresPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useEmpresas.ts",
@@ -7299,10 +7389,11 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminIdempotenciaPage.tsx": [
-   "src/components/PageTitle.tsx",
+   "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/integrations/supabase/client.ts"
@@ -7330,21 +7421,24 @@
    "src/schemas/manutencaoObservabilidade.ts"
   ],
   "src/pages/AdminOperacaoPage.tsx": [
-   "src/components/PageTitle.tsx",
    "src/components/admin/BackupHealthSection.tsx",
    "src/components/admin/UnifiedAuditSection.tsx",
+   "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminPontoDivergenciasPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
@@ -7356,12 +7450,17 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminRegimentoInternoPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useEmpresas.ts",
@@ -7376,17 +7475,22 @@
   ],
   "src/pages/AdminSecurityPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/layout/index.ts",
    "src/components/seguranca/RegressoesRlsPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/integrations/supabase/client.base.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/AdminSstDashboardPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useEmpresas.ts",
@@ -7399,7 +7503,9 @@
    "src/components/admin/telemetry/TelemetryStatsCards.tsx",
    "src/components/admin/telemetry/TelemetryTable.tsx",
    "src/components/admin/telemetry/TelemetryTopOffenders.tsx",
+   "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/services/telemetriaService.ts",
    "src/utils/csv.ts"
   ],
@@ -7420,6 +7526,7 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useDpUserRoles.ts",
    "src/hooks/useMcpConfig.ts",
    "src/schemas/gatewayMcp.ts",
@@ -7438,6 +7545,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useAdmissoes.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/types.ts",
@@ -7460,6 +7568,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/eixoGrafico.ts",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
@@ -7468,6 +7577,7 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltipGrafico.tsx",
    "src/constants/tiposAfastamento.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useAfastamentos.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/afastamentoService.ts",
@@ -7520,6 +7630,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAdmissoes.ts",
@@ -7556,6 +7668,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useExcelExport.ts",
    "src/hooks/usePiiMask.ts",
@@ -7594,6 +7707,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/animated-tabs.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
@@ -7640,7 +7754,12 @@
    "src/components/forms/index.ts",
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/useBeneficios.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/beneficioService.ts"
@@ -7658,9 +7777,12 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/rotulos.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/index.ts",
    "src/utils/safeError.ts"
@@ -7674,7 +7796,9 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/command.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/currency-input.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/popover.tsx",
@@ -7700,13 +7824,17 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/types.ts",
    "src/services/canalContabilidadeService.ts",
    "src/utils/format.ts",
@@ -7716,16 +7844,20 @@
   "src/pages/CanalEticaPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/data-table-pagination.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -7742,6 +7874,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
@@ -7752,14 +7885,15 @@
   "src/pages/CentrosCustoPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
@@ -7795,9 +7929,12 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/status-badge.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useDataAccessLog.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/usePDFExport.ts",
@@ -7805,7 +7942,8 @@
    "src/hooks/usePiiMask.ts",
    "src/hooks/useProximosEventos.ts",
    "src/services/index.ts",
-   "src/utils/dateLocal.ts"
+   "src/utils/dateLocal.ts",
+   "src/utils/format.ts"
   ],
   "src/pages/ColaboradorFormPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -7818,6 +7956,9 @@
    "src/components/ui/cep-input.tsx",
    "src/components/ui/cpf-input.tsx",
    "src/components/ui/currency-input.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/label.tsx",
    "src/components/ui/phone-input.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
@@ -7825,6 +7966,7 @@
    "src/constants/estadosCivis.ts",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useCargos.ts",
    "src/hooks/useDepartamentos.ts",
    "src/hooks/useFormGuard.ts",
@@ -7885,15 +8027,20 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/contexts/AuthContext.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/lib/utils.ts",
@@ -7916,6 +8063,7 @@
    "src/components/settings/SystemHealthTab.tsx",
    "src/components/settings/UserRolesTab.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useAuth.ts"
   ],
   "src/pages/ContabilidadePage.tsx": [
@@ -7924,10 +8072,13 @@
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/rotulos.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/index.ts",
    "src/services/loggerService.ts",
@@ -7959,12 +8110,15 @@
   "src/pages/ContratoTemplatesPage.tsx": [
    "src/components/contratos/ContratosAssinaturaKPICard.tsx",
    "src/components/contratos/ContratosVencendoPanel.tsx",
+   "src/components/layout/index.ts",
    "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -7974,6 +8128,7 @@
    "src/utils/sanitizeHtml.ts"
   ],
   "src/pages/ContratosGeradosPage.tsx": [
+   "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8003,6 +8158,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
    "src/services/controleAcessoService.ts",
    "src/services/index.ts"
@@ -8012,23 +8168,27 @@
    "src/components/convenios/ConsignadosPanel.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/rotulos.ts",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/paginacao.ts",
    "src/schemas/validate.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/DashboardExecutivoPage.tsx": [
@@ -8050,6 +8210,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltipGrafico.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useCargos.ts",
    "src/hooks/useColaboradores.ts",
    "src/hooks/useDepartamentos.ts",
@@ -8091,8 +8252,8 @@
   "src/pages/DepartamentosPage.tsx": [
    "src/components/departamentos/NovoDepartamentoDialog.tsx",
    "src/components/layout/EntityPageContainer.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/contexts/index.ts",
    "src/hooks/useDepartamentos.ts",
@@ -8109,13 +8270,16 @@
    "src/components/descontos/emprestimoEdicao.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
    "src/services/edgeFunctionsService.ts",
    "src/types/descontos.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/DesignSystemPage.tsx": [
@@ -8133,6 +8297,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useDataAccessLog.ts",
    "src/hooks/useDesligamentos.ts",
    "src/hooks/useEmpresas.ts",
@@ -8150,12 +8315,15 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
    "src/services/despesaService.ts",
    "src/services/index.ts",
@@ -8168,11 +8336,13 @@
    "src/components/documents/DocumentoPreview.tsx",
    "src/components/documents/DocumentoTimeline.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/app-pagination.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -8194,15 +8364,18 @@
    "src/components/PageTitle.tsx",
    "src/components/epis/index.ts",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/types.ts",
    "src/services/index.ts",
    "src/utils/dateLocal.ts",
@@ -8229,6 +8402,7 @@
    "src/components/ui/status-badge.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useESocial.ts",
    "src/hooks/useEmpresas.ts",
    "src/lib/utils.ts",
@@ -8246,12 +8420,15 @@
    "src/components/ui/card.tsx",
    "src/components/ui/cep-input.tsx",
    "src/components/ui/cnpj-input.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/phone-input.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useFormGuard.ts",
    "src/hooks/useServerValidation.ts",
    "src/lib/utils.ts",
@@ -8279,11 +8456,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
@@ -8295,6 +8474,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/data-table-pagination.tsx",
    "src/components/ui/data-table-toolbar.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
@@ -8307,6 +8487,7 @@
   "src/pages/FaltasPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8320,9 +8501,12 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/database.types.ts",
+   "src/services/faltasService.ts",
    "src/services/index.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/FeriadosPage.tsx": [
@@ -8333,11 +8517,13 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/constants/rotulos.ts",
    "src/contexts/index.ts",
    "src/integrations/supabase/types.ts",
    "src/services/feriadoService.ts",
@@ -8354,20 +8540,25 @@
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useDataAccessLog.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useFerias.ts",
    "src/hooks/useFeriasAprovacao.ts",
    "src/services/edgeFunctionsService.ts",
+   "src/services/index.ts",
    "src/services/loggerService.ts",
+   "src/types/entities.ts",
    "src/types/uiRecord.ts",
    "src/utils/calculoFerias.ts"
   ],
@@ -8375,8 +8566,10 @@
    "src/components/ferias/programacao/KanbanMes.tsx",
    "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
    "src/components/ferias/programacao/RejeitarDialog.tsx",
+   "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/ferias/useProgramacaoFerias.ts",
@@ -8404,12 +8597,13 @@
    "src/utils/safeError.ts"
   ],
   "src/pages/FolhaCompliancePage.tsx": [
-   "src/components/PageTitle.tsx",
    "src/components/folha/MetricasFolhaDashboard.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useEmpresas.ts",
@@ -8431,6 +8625,7 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -8460,6 +8655,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
@@ -8467,7 +8663,8 @@
    "src/hooks/useFolha.ts",
    "src/hooks/usePDFExport.ts",
    "src/lib/utils.ts",
-   "src/utils/dateLocal.ts"
+   "src/utils/dateLocal.ts",
+   "src/utils/format.ts"
   ],
   "src/pages/GeradorDocumentosPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -8476,6 +8673,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
@@ -8506,6 +8704,7 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useAuditConfig.ts",
    "src/hooks/useDataCatalog.ts",
    "src/schemas/governancaDados.ts",
@@ -8544,8 +8743,10 @@
    "src/components/horas-extras/SolicitacaoDetalhesDialog.tsx",
    "src/components/horas-extras/horasExtrasComum.ts",
    "src/components/layout/index.ts",
+   "src/components/ui/confirm-dialog.tsx",
    "src/hooks/useColaboradores.ts",
-   "src/hooks/useHorasExtras.ts"
+   "src/hooks/useHorasExtras.ts",
+   "src/utils/format.ts"
   ],
   "src/pages/ImportacaoPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -8559,6 +8760,7 @@
    "src/hooks/usePiiMask.ts",
    "src/lib/utils.ts",
    "src/services/loggerService.ts",
+   "src/utils/format.ts",
    "src/utils/importacao/template.ts",
    "src/utils/safeError.ts"
   ],
@@ -8596,11 +8798,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/useJornadas.ts",
    "src/hooks/useNovasTabelas.ts",
    "src/integrations/supabase/types.ts",
@@ -8619,13 +8823,16 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/data-table-pagination.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useExportacaoDados.ts",
    "src/hooks/useNow.ts",
    "src/integrations/supabase/client.ts",
@@ -8638,12 +8845,12 @@
   ],
   "src/pages/LocaisTrabalhoPage.tsx": [
    "src/components/layout/EntityPageContainer.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useLocaisTrabalho.ts",
    "src/integrations/supabase/types.ts"
@@ -8671,6 +8878,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
@@ -8707,12 +8915,15 @@
    "src/components/layout/index.ts",
    "src/components/medidas-disciplinares/index.ts",
    "src/components/medidas-disciplinares/medidaFormConstants.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/medidasIntegracao.ts",
    "src/services/index.ts",
@@ -8728,6 +8939,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -8736,12 +8948,14 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
    "src/services/colaboradorDetalhesService.ts",
    "src/services/index.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/NineBoxPreviewPage.tsx": [
@@ -8759,17 +8973,21 @@
   "src/pages/NotificacoesPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/rotulos.ts",
    "src/contexts/AuthContext.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useNotificacoes.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
@@ -8791,17 +9009,21 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
    "src/services/edgeFunctionsService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/OnboardingPage.tsx": [
@@ -8818,11 +9040,13 @@
    "src/components/ui/app-pagination.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/filter-chip.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/sliding-indicator.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useJornadaOnboarding.ts",
    "src/lib/utils.ts",
@@ -8841,12 +9065,13 @@
    "src/lib/organogramaTree.ts"
   ],
   "src/pages/PassivoTrabalhistaPage.tsx": [
-   "src/calculators/passivoTrabalhista.ts",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/coresGrafico.ts",
    "src/components/ui/eixoGrafico.ts",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/progressMotion.ts",
@@ -8860,22 +9085,27 @@
   "src/pages/PensoesPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
+   "src/constants/rotulos.ts",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
    "src/hooks/usePiiMask.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/masks.ts",
    "src/schemas/validate.ts",
    "src/services/index.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/PerfilPage.tsx": [
@@ -8886,6 +9116,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/contexts/AuthContext.tsx",
@@ -8915,6 +9146,7 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/notification-center.tsx",
@@ -8936,31 +9168,40 @@
    "src/components/pcs/PcsFatoresTab.tsx",
    "src/components/pcs/PcsGradesTab.tsx",
    "src/components/pcs/PcsPlanoHeader.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/usePcs.ts",
    "src/types/pcs.ts"
   ],
   "src/pages/PlanosSaudePage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/usePiiMask.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/masks.ts",
    "src/schemas/validate.ts",
    "src/services/tabelasComplementaresService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/PontoKioskPage.tsx": [
@@ -9015,6 +9256,7 @@
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/usePontoDashboard.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
@@ -9038,6 +9280,7 @@
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useColaboradorVinculo.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
@@ -9070,6 +9313,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useAuth.ts",
    "src/lib/motionMode.ts",
    "src/lib/utils.ts",
@@ -9088,11 +9332,13 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/data-table-pagination.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -9109,6 +9355,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/eixoGrafico.ts",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
@@ -9122,6 +9369,7 @@
    "src/services/index.ts",
    "src/services/piiAccessLogService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/RecrutamentoPage.tsx": [
@@ -9144,7 +9392,9 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -9152,6 +9402,7 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/usePiiMask.ts",
    "src/lib/motionMode.ts",
    "src/services/recrutamentoService.ts",
@@ -9176,10 +9427,12 @@
    "src/components/relatorios/RelatoriosExportTab.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useExcelExport.ts",
    "src/hooks/usePDFExport.ts",
@@ -9202,6 +9455,8 @@
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/data-table-pagination.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -9222,12 +9477,14 @@
    "src/components/sst/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/contexts/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
    "src/types/entities.ts",
@@ -9243,12 +9500,15 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/eixoGrafico.ts",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/AuthContext.tsx",
    "src/contexts/EmpresaContext.tsx",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/services/securityService.ts",
    "src/utils/safeError.ts"
@@ -9256,26 +9516,35 @@
   "src/pages/SegurosVidaPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/cpf-input.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/rotulos.ts",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/usePiiMask.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/masks.ts",
    "src/lib/paginacao.ts",
    "src/schemas/validate.ts",
    "src/services/tabelasComplementaresService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/SindicatosPage.tsx": [
@@ -9285,6 +9554,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
@@ -9292,6 +9562,7 @@
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/TimesPage.tsx": [
@@ -9301,6 +9572,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
@@ -9346,6 +9618,7 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useTrainingImages.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
@@ -9386,21 +9659,25 @@
   "src/pages/ValesPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/status-badge.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/pages/VerificarCienciaPage.tsx": [
@@ -9427,6 +9704,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -9439,11 +9717,13 @@
   "src/pages/WorkflowsPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
@@ -9455,7 +9735,9 @@
    "src/components/workflows/WorkflowDesigner.tsx",
    "src/components/workflows/logExecucao.ts",
    "src/components/workflows/ordenarEtapas.ts",
+   "src/constants/rotulos.ts",
    "src/hooks/index.ts",
+   "src/hooks/useAbaNaUrl.ts",
    "src/hooks/useNow.ts",
    "src/lib/utils.ts",
    "src/services/workflowService.ts",
@@ -10431,6 +10713,7 @@
    "src/lib/money.ts"
   ],
   "src/utils/rescisaoPDF.ts": [
+   "src/lib/masks.ts",
    "src/services/auditoriaService.ts",
    "src/utils/dateLocal.ts",
    "src/utils/rescisaoCalc.ts"

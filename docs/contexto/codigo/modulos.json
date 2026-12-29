@@ -35,7 +35,7 @@
    "modulo": "calculators",
    "arquivos": 11,
    "testes": 22,
-   "linhas": 1270,
+   "linhas": 1269,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -89,7 +89,7 @@
    "modulo": "components",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 901,
+   "linhas": 895,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -98,6 +98,7 @@
     "useAuth",
     "useBackGesture",
     "useDebounce",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -192,7 +193,9 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
     "banner",
+    "dialog",
     "list",
     "listitem",
     "main",
@@ -230,7 +233,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 379,
+   "testes": 380,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -328,7 +331,7 @@
    "modulo": "components/admissao",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 270,
+   "linhas": 259,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -364,7 +367,7 @@
    "modulo": "components/admissoes",
    "arquivos": 21,
    "testes": 0,
-   "linhas": 11759,
+   "linhas": 11768,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -431,6 +434,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -810,6 +814,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "progressbar",
     "status",
     "user"
@@ -856,7 +862,7 @@
    "modulo": "components/afastamentos",
    "arquivos": 6,
    "testes": 1,
-   "linhas": 1385,
+   "linhas": 1379,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -866,6 +872,7 @@
     "useAfastamentosRecentes",
     "useAuth",
     "useColaboradores",
+    "useDevolverFoco",
     "useDocumentosAfastamento",
     "useEmpresaStore",
     "useEmpresas",
@@ -913,7 +920,9 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
     "combobox",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -1075,7 +1084,7 @@
    "modulo": "components/avaliacao",
    "arquivos": 84,
    "testes": 2,
-   "linhas": 23496,
+   "linhas": 23492,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1083,6 +1092,7 @@
    "hooks_locais": [
     "useAuth",
     "useDebounce",
+    "useDevolverFoco",
     "useHistoricoFeedback",
     "useMovimentoReduzido",
     "useSyncedState"
@@ -1145,6 +1155,8 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
+    "dialog",
     "gestor",
     "group",
     "img",
@@ -1192,13 +1204,14 @@
    "modulo": "components/banco-horas",
    "arquivos": 12,
    "testes": 3,
-   "linhas": 3988,
+   "linhas": 3990,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 10,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas",
     "useEntradaCardConcluida",
@@ -1237,6 +1250,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "group",
     "img",
     "user"
@@ -1272,12 +1287,14 @@
    "modulo": "components/beneficios",
    "arquivos": 4,
    "testes": 1,
-   "linhas": 761,
+   "linhas": 778,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 4,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "processar-ponto-offline"
@@ -1349,7 +1366,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -1363,6 +1383,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "constants",
     "integrations/supabase",
     "schemas",
     "services",
@@ -1446,7 +1467,9 @@
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "processar-ponto-offline"
@@ -1471,7 +1494,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -1499,7 +1525,7 @@
    "modulo": "components/colaborador-detalhes",
    "arquivos": 63,
    "testes": 10,
-   "linhas": 11801,
+   "linhas": 11851,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1568,6 +1594,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -1955,7 +1982,9 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
     "button",
+    "dialog",
     "rh",
     "status",
     "user"
@@ -2000,7 +2029,7 @@
    "modulo": "components/colaboradores",
    "arquivos": 10,
    "testes": 1,
-   "linhas": 1470,
+   "linhas": 1486,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2009,6 +2038,7 @@
     "useAuth",
     "useCargos",
     "useDepartamentos",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas",
     "useHighlight",
@@ -2058,6 +2088,8 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
+    "dialog",
     "group",
     "rh",
     "tab",
@@ -2102,7 +2134,8 @@
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
-    "useComissaoPorColaborador"
+    "useComissaoPorColaborador",
+    "useDevolverFoco"
    ],
    "hooks_definidos": [
     "useComissaoPorColaborador"
@@ -2135,7 +2168,9 @@
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "alertdialog",
+    "dialog"
    ],
    "diretos": {
     "edges": [],
@@ -2222,7 +2257,7 @@
    "modulo": "components/contratacao",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 99,
+   "linhas": 97,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2284,6 +2319,7 @@
     "useContratoTokenTimeline",
     "useContratosAssinaturaKPI",
     "useContratosVencendo",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas"
    ],
@@ -2332,6 +2368,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -2356,12 +2394,13 @@
    "modulo": "components/convenios",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 428,
+   "linhas": 456,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useDevolverFoco",
     "useIdempotencyKey"
    ],
    "hooks_definidos": [],
@@ -2422,7 +2461,9 @@
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "alertdialog",
+    "dialog"
    ],
    "diretos": {
     "edges": [],
@@ -2456,6 +2497,7 @@
    "hooks_locais": [
     "useAlertasPreditivos",
     "useAuth",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas",
     "useEntradaCardConcluida",
@@ -2611,6 +2653,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "img",
     "rh",
     "user"
@@ -2678,6 +2722,7 @@
    "hooks_locais": [
     "useAuth",
     "useDepartamentos",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas",
     "useSyncedState"
@@ -2715,6 +2760,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -2741,12 +2788,13 @@
    "modulo": "components/descontos",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1058,
+   "linhas": 1071,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 7,
    "hooks_locais": [
+    "useDevolverFoco",
     "useMargemConsignavel"
    ],
    "hooks_definidos": [
@@ -2774,7 +2822,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -2800,13 +2851,14 @@
    "modulo": "components/desligamentos",
    "arquivos": 19,
    "testes": 1,
-   "linhas": 7078,
+   "linhas": 7107,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 12,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas",
     "useMovimentoReduzido"
@@ -2855,6 +2907,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -2895,7 +2949,9 @@
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "processar-ponto-offline"
@@ -2925,7 +2981,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2950,7 +3009,9 @@
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "processar-ponto-offline"
@@ -2974,7 +3035,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -3066,12 +3130,14 @@
    "modulo": "components/epis",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 671,
+   "linhas": 676,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 4,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
@@ -3080,7 +3146,10 @@
    "canais_realtime": [],
    "env": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -3103,13 +3172,14 @@
    "modulo": "components/esocial",
    "arquivos": 22,
    "testes": 1,
-   "linhas": 2466,
+   "linhas": 2392,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 18,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useESocialPendencias",
     "useEmpresaStore",
     "useEmpresas",
@@ -3160,6 +3230,8 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alertdialog",
+    "dialog",
     "rh",
     "user"
    ],
@@ -3189,12 +3261,14 @@
    "modulo": "components/exames",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 716,
+   "linhas": 733,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 4,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
@@ -3203,7 +3277,10 @@
    "canais_realtime": [],
    "env": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -3226,7 +3303,7 @@
    "modulo": "components/ferias",
    "arquivos": 23,
    "testes": 1,
-   "linhas": 3896,
+   "linhas": 3945,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3239,6 +3316,7 @@
     "useCalculoFeriasPreview",
     "useColaboradores",
     "useConfirmarPagamentoFerias",
+    "useDevolverFoco",
     "useElegibilidadeAdiantamento13",
     "useEmpresa",
     "useEmpresaStore",
@@ -3464,6 +3542,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "list",
     "rh",
     "status",
@@ -3515,6 +3595,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useSavedFilters"
    ],
    "hooks_definidos": [],
@@ -3549,6 +3630,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -3572,7 +3655,7 @@
    "modulo": "components/folha",
    "arquivos": 27,
    "testes": 5,
-   "linhas": 5173,
+   "linhas": 5149,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3641,6 +3724,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -4000,6 +4084,8 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alertdialog",
+    "dialog",
     "rh",
     "user"
    ],
@@ -4094,12 +4180,13 @@
    "modulo": "components/horas-extras",
    "arquivos": 10,
    "testes": 11,
-   "linhas": 2555,
+   "linhas": 2607,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 8,
    "hooks_locais": [
+    "useDevolverFoco",
     "useMovimentoReduzido"
    ],
    "hooks_definidos": [],
@@ -4112,7 +4199,11 @@
     "DEV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert",
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -4137,7 +4228,7 @@
    "modulo": "components/i18n",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 76,
+   "linhas": 75,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4182,6 +4273,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -4234,6 +4326,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "rh",
     "user"
    ],
@@ -4296,19 +4390,20 @@
   },
   {
    "modulo": "components/layout",
-   "arquivos": 15,
-   "testes": 4,
-   "linhas": 2745,
+   "arquivos": 14,
+   "testes": 6,
+   "linhas": 2892,
    "itens_menu": [],
    "telas": [
     "/"
    ],
    "rotas_http": [],
-   "componentes": 14,
+   "componentes": 13,
    "hooks_locais": [
     "useAuth",
     "useBackGesture",
     "useDebounce",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -4401,7 +4496,9 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
     "banner",
+    "dialog",
     "list",
     "listitem",
     "main",
@@ -4422,6 +4519,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/ui",
     "pages"
    ],
    "depende_de_modulos": [
@@ -4450,13 +4548,14 @@
    "modulo": "components/lgpd",
    "arquivos": 5,
    "testes": 4,
-   "linhas": 966,
+   "linhas": 975,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 4,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas"
    ],
@@ -4532,6 +4631,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -4597,7 +4698,7 @@
    "modulo": "components/medidas-disciplinares",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 2578,
+   "linhas": 2606,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4664,6 +4765,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -5006,6 +5108,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -5041,7 +5145,7 @@
    "modulo": "components/metabase",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 487,
+   "linhas": 502,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5162,12 +5266,14 @@
    "modulo": "components/obrigacoes",
    "arquivos": 7,
    "testes": 1,
-   "linhas": 834,
+   "linhas": 815,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 6,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "OCR",
@@ -5221,7 +5327,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -5248,7 +5357,7 @@
    "modulo": "components/onboarding",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 233,
+   "linhas": 232,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5361,6 +5470,7 @@
    "componentes": 6,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresaStore",
     "useEmpresas",
     "usePcsAvaliacoes",
@@ -5412,6 +5522,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -5442,13 +5554,14 @@
    "modulo": "components/pesquisas",
    "arquivos": 8,
    "testes": 7,
-   "linhas": 1442,
+   "linhas": 1450,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 6,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -5647,6 +5760,8 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -5683,7 +5798,7 @@
    "modulo": "components/ponto",
    "arquivos": 64,
    "testes": 6,
-   "linhas": 15493,
+   "linhas": 15487,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5753,6 +5868,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -6131,6 +6247,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "gestor",
     "group",
     "progressbar",
@@ -6196,7 +6314,7 @@
    "modulo": "components/portal",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1551,
+   "linhas": 1607,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6204,6 +6322,7 @@
    "hooks_locais": [
     "useAuth",
     "useColaboradorVinculo",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -6410,6 +6529,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -6451,7 +6572,7 @@
    "modulo": "components/premiacoes",
    "arquivos": 24,
    "testes": 0,
-   "linhas": 9294,
+   "linhas": 9293,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6519,6 +6640,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -6862,8 +6984,10 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
     "cell",
     "columnheader",
+    "dialog",
     "row",
     "rowgroup",
     "status",
@@ -6901,13 +7025,14 @@
    "modulo": "components/recrutamento",
    "arquivos": 42,
    "testes": 30,
-   "linhas": 11258,
+   "linhas": 11245,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 26,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEntradaCardConcluida",
     "useEntradaKanbanColuna",
     "useMovimentoReduzido",
@@ -6950,6 +7075,8 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
+    "dialog",
     "group",
     "list",
     "listitem",
@@ -6998,12 +7125,14 @@
    "modulo": "components/relatorios",
    "arquivos": 4,
    "testes": 1,
-   "linhas": 771,
+   "linhas": 774,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 3,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "processar-ponto-offline"
@@ -7028,7 +7157,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -7123,7 +7255,7 @@
    "modulo": "components/settings",
    "arquivos": 13,
    "testes": 1,
-   "linhas": 4160,
+   "linhas": 4183,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7190,6 +7322,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -7549,7 +7682,9 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
     "coordenador",
+    "dialog",
     "padrao",
     "rh",
     "status",
@@ -7615,13 +7750,14 @@
    "modulo": "components/sst",
    "arquivos": 13,
    "testes": 2,
-   "linhas": 2814,
+   "linhas": 2880,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 11,
    "hooks_locais": [
     "useAuth",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -7682,6 +7818,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
+    "dialog",
     "user"
    ],
    "diretos": {
@@ -7704,6 +7842,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "constants",
     "contexts",
     "hooks",
     "integrations/supabase",
@@ -7726,12 +7865,13 @@
    "modulo": "components/treinamentos",
    "arquivos": 47,
    "testes": 20,
-   "linhas": 10405,
+   "linhas": 10438,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 41,
    "hooks_locais": [
+    "useDevolverFoco",
     "useMovimentoReduzido"
    ],
    "hooks_definidos": [],
@@ -7923,8 +8063,10 @@
    "flags": [],
    "papeis": [
     "alert",
+    "alertdialog",
     "cell",
     "columnheader",
+    "dialog",
     "group",
     "progressbar",
     "row",
@@ -7962,7 +8104,7 @@
    "modulo": "components/turnos",
    "arquivos": 22,
    "testes": 8,
-   "linhas": 5604,
+   "linhas": 5619,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8030,6 +8172,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentos",
     "useDocumentosAfastamento",
     "useDocumentosPessoais",
@@ -8374,6 +8517,9 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
+    "alertdialog",
+    "dialog",
     "group",
     "slider",
     "switch",
@@ -8406,9 +8552,9 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 79,
+   "arquivos": 81,
    "testes": 12,
-   "linhas": 8383,
+   "linhas": 8697,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8417,6 +8563,7 @@
     "useAuth",
     "useCrescimentoBarras",
     "useDebounce",
+    "useDevolverFoco",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -8424,19 +8571,54 @@
     "useMovimentoReduzido",
     "useNotificacoes",
     "useNotification",
+    "useOnMount",
+    "usePWA",
+    "usePermissions",
     "usePiiMask",
     "useSyncedState",
     "useTabs",
     "useTheme",
-    "useToast"
+    "useToast",
+    "useVeComissao"
    ],
    "hooks_definidos": [
     "useCrescimentoBarras"
    ],
    "edges": [
+    "OCR",
+    "adiantamento-salarial",
+    "admin-retencao-auditoria",
+    "admin-usuarios",
+    "alertas-dp",
+    "assinaturaDigital",
+    "auditoria",
+    "backup-automatico",
+    "cache",
+    "calcular-ferias",
+    "calcular-folha",
+    "calcular-rescisao",
+    "cnab-remessa",
     "consultarCEP",
     "consultarCNPJ",
+    "criptografia",
+    "dctfweb",
+    "emprestimo-consignado",
+    "enviar-relatorio",
+    "exportacao",
+    "external-db-bridge",
+    "fgts-digital",
+    "gerar-guias",
+    "gerar-holerite",
+    "importacao",
+    "limpeza",
+    "manutencao-observabilidade",
+    "metricas",
+    "notificacao",
+    "pix-lote",
+    "processar-agendamentos",
+    "processar-ponto",
     "processar-ponto-offline",
+    "rateLimit",
     "webpush-key"
    ],
    "tabelas": [
@@ -8446,19 +8628,25 @@
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
+    "permissions",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "comissao_pode_ver",
     "get_my_user_empresas",
+    "get_security_alerts_summary",
     "get_user_roles",
     "log_frontend_error",
+    "registrar_auditoria",
     "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "buckets": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
+   ],
    "env": [
     "DEV",
     "MODE",
@@ -8474,10 +8662,13 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
     "combobox",
+    "dialog",
     "listbox",
     "option",
     "rh",
+    "status",
     "tab",
     "tablist",
     "tabpanel",
@@ -8561,6 +8752,7 @@
    ],
    "depende_de_modulos": [
     "components/animate-ui",
+    "components/layout",
     "contexts",
     "hooks",
     "integrations/supabase",
@@ -8610,7 +8802,9 @@
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolverFoco"
+   ],
    "hooks_definidos": [],
    "edges": [
     "OCR",
@@ -8665,7 +8859,9 @@
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "alertdialog",
+    "dialog"
    ],
    "diretos": {
     "edges": [],
@@ -8690,7 +8886,7 @@
    "modulo": "components/workflows",
    "arquivos": 5,
    "testes": 3,
-   "linhas": 1181,
+   "linhas": 1188,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8705,6 +8901,7 @@
    "env": [],
    "flags": [],
    "papeis": [
+    "button",
     "gestor"
    ],
    "diretos": {
@@ -8726,9 +8923,9 @@
   },
   {
    "modulo": "constants",
-   "arquivos": 6,
-   "testes": 5,
-   "linhas": 895,
+   "arquivos": 7,
+   "testes": 6,
+   "linhas": 964,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8750,10 +8947,12 @@
    },
    "importado_por_outros_modulos": [
     "components/afastamentos",
+    "components/beneficios",
     "components/colaborador-detalhes",
     "components/dashboard",
     "components/folha",
     "components/settings",
+    "components/sst",
     "hooks",
     "pages",
     "schemas",
@@ -8939,15 +9138,16 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 131,
+   "arquivos": 133,
    "testes": 0,
-   "linhas": 14021,
+   "linhas": 14129,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useASOs",
+    "useAbaNaUrl",
     "useAcessoBancarioAuditoria",
     "useAdmissaoWorkflow",
     "useAdmissoes",
@@ -9035,6 +9235,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentOCR",
     "useDocumentos",
     "useDocumentosAfastamento",
@@ -9359,6 +9560,7 @@
     "useIsMobile",
     "useMobile",
     "useStaggerCards",
+    "useAbaNaUrl",
     "useAcessoBancarioAuditoria",
     "useActionState",
     "useFormActionState",
@@ -9457,6 +9659,7 @@
     "usePDIsColaborador",
     "useTreinamentosColaborador",
     "useDesligamentos",
+    "useDevolverFoco",
     "useDocumentOCR",
     "useDocumentos",
     "useDpUserRoles",
@@ -9957,6 +10160,8 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alertdialog",
+    "dialog",
     "gestor",
     "rh",
     "user"
@@ -10113,7 +10318,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 123,
+   "testes": 124,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10142,7 +10347,7 @@
    "modulo": "hooks/ferias",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 764,
+   "linhas": 765,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10443,9 +10648,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 30,
+   "arquivos": 31,
    "testes": 3,
-   "linhas": 3051,
+   "linhas": 3072,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10656,36 +10861,38 @@
    "modulo": "pages",
    "arquivos": 125,
    "testes": 0,
-   "linhas": 55319,
+   "linhas": 56825,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
     "Agendamento de Exames",
     "Ambientes e DR",
-    "ASO Workflow",
+    "ASO Digital",
     "Assinaturas",
     "Assistente IA",
     "Auditoria",
     "Avaliação & Performance",
+    "Backup",
     "Backup e Exportação",
     "Bancário (CNAB/Pix)",
     "Banco de Horas",
     "Benefícios",
+    "Calcular Folha",
     "Canal Contabilidade",
-    "Canal Ética",
+    "Canal de Ética",
     "Cargos",
     "Cargos & Salários (PCS)",
-    "CAT Eletrônica",
+    "CAT Eletrônica (S-2210)",
     "Centros de Custo",
     "Clínicas Parceiras",
     "Colaboradores",
     "Comissões",
     "Compliance Folha",
-    "Comunicação",
+    "Comunicação Interna",
     "Configurações",
     "Contabilidade",
     "Contratos Gerados",
-    "Controle Acesso",
+    "Controle de Acesso",
     "Convênios",
     "Dashboard",
     "Dashboard Executivo",
@@ -10694,7 +10901,7 @@
     "Descontos & Consignados",
     "Desligamentos",
     "Despesas",
-    "Diagnóstico Migração",
+    "Diagnóstico da Migração",
     "Divergências de Ponto",
     "Documentos",
     "Empresas",
@@ -10710,7 +10917,7 @@
     "Fichas de EPI",
     "Folha",
     "Folha de Pagamento",
-    "Gerador Docs",
+    "Gerador de Documentos",
     "Governança de Dados",
     "Holerites",
     "Home",
@@ -10727,7 +10934,11 @@
     "Manutenção e Observabilidade",
     "Medidas Disciplinares",
     "Meu Portal",
+    "Modelos de Contrato",
     "Movimentações",
+    "Nova Empresa",
+    "Novo Benefício",
+    "Novo Colaborador",
     "Obrigações Fiscais",
     "Onboarding",
     "Operação (Painel)",
@@ -10735,10 +10946,11 @@
     "Papéis de Acesso",
     "Passivo Trabalhista",
     "Pensões",
-    "Pesquisas Clima",
+    "Pesquisas de Clima",
     "Planos de Saúde",
     "Ponto",
-    "Premiações 10/10",
+    "Ponto Eletrônico",
+    "Premiações",
     "Promo Brindes",
     "Provisões",
     "Recrutamento",
@@ -10753,7 +10965,6 @@
     "Sindicatos",
     "SST",
     "Telemetria",
-    "Templates de Contrato",
     "Times",
     "Treinamentos",
     "Turnos & Escalas",
@@ -10893,6 +11104,7 @@
    "componentes": 119,
    "hooks_locais": [
     "useASOs",
+    "useAbaNaUrl",
     "useAcessoBancarioAuditoria",
     "useAdmissaoWorkflow",
     "useAdmissoes",
@@ -10986,6 +11198,7 @@
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
+    "useDevolverFoco",
     "useDocumentOCR",
     "useDocumentos",
     "useDocumentosAfastamento",
@@ -11720,6 +11933,7 @@
    "papeis": [
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "auditoria",
     "banner",
@@ -11728,6 +11942,7 @@
     "columnheader",
     "combobox",
     "coordenador",
+    "dialog",
     "dpo",
     "gestor",
     "group",
@@ -13670,7 +13885,7 @@
    "modulo": "utils",
    "arquivos": 38,
    "testes": 0,
-   "linhas": 5333,
+   "linhas": 5344,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

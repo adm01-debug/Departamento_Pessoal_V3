@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b73a5d4f461255909117804b6452b54604259bc",
+  "commit": "962d8e744b2a704e99f74375ce8fa02d0a41a8e0",
   "branch": "main",
-  "data_commit": "2026-12-28T23:56:16Z",
+  "data_commit": "2026-12-29T01:38:21-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "962d8e7",
+    "data": "2026-12-29",
+    "assunto": "feat(design): conclui os 150 eixos da auditoria de design, com os 57 PRs e o trabalho remoto integrados (#2033)"
+   },
    {
     "sha": "8b73a5d",
     "data": "2026-12-28",
@@ -126,30 +131,33 @@
     "sha": "a159bac",
     "data": "2026-12-26",
     "assunto": "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)"
-   },
-   {
-    "sha": "890bda7",
-    "data": "2026-12-25",
-    "assunto": "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)"
    }
   ],
-  "arquivos_mudados_7d": 1094,
+  "arquivos_mudados_7d": 1302,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 433
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 161
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 150
+    "mudancas": 488
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 148
+    "mudancas": 191
+   },
+   {
+    "pasta": "src/components/colaborador-detalhes",
+    "mudancas": 182
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 182
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 162
+   },
+   {
+    "pasta": "src/components/avaliacao",
+    "mudancas": 153
    },
    {
     "pasta": "src/services/__tests__",
@@ -160,40 +168,32 @@
     "mudancas": 144
    },
    {
-    "pasta": "src/components/avaliacao",
-    "mudancas": 143
-   },
-   {
-    "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 133
-   },
-   {
     "pasta": "src/components/treinamentos",
-    "mudancas": 114
+    "mudancas": 137
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 113
+    "mudancas": 128
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 92
+    "mudancas": 107
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 71
+    "mudancas": 94
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 64
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 62
+    "mudancas": 80
    },
    {
-    "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 59
+    "pasta": "src/components/turnos",
+    "mudancas": 70
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -210,11 +210,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 14
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 15
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "package-lock.json",
     "mudancas": 14
    },
    {
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -240,6 +240,10 @@
    {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
@@ -258,44 +262,40 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 8
+    "arquivo": "docs/agentes/decisoes-e-gaps.md",
+    "mudancas": 7
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/tabelas-dominio/index.ts",
+    "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/post-deploy-smoke.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/decisoes-e-gaps.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "infra/github/action-pins.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/AfastamentosPage.tsx",
-    "mudancas": 6
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/ColaboradorFormPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/ContabilidadePage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/FaltasPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/FolhaPagamentoPage.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5622,
-  "arquivos_codigo": 3136,
-  "linhas_codigo": 600308,
+  "arquivos_total": 5634,
+  "arquivos_codigo": 3147,
+  "linhas_codigo": 604138,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 105,
+  "itens_menu": 111,
   "modulos": 102,
-  "componentes": 771,
-  "hooks": 159,
+  "componentes": 770,
+  "hooks": 161,
   "edge_functions": 80,
   "tabelas": 461,
   "migrations": 1658,
   "cron_jobs": 45,
-  "testes": 1244,
+  "testes": 1249,
   "workflows": 23,
-  "scripts": 307,
-  "docs_md": 470
+  "scripts": 308,
+  "docs_md": 471
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -355,16 +355,16 @@
    "linhas": 291
   },
   "e2e/authenticated": {
-   "arquivos": 24,
-   "linhas": 2501
+   "arquivos": 25,
+   "linhas": 2565
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
    "linhas": 45
   },
   "e2e/cleanup": {
-   "arquivos": 2,
-   "linhas": 135
+   "arquivos": 1,
+   "linhas": 42
   },
   "e2e/fuzz-testing.spec.ts": {
    "arquivos": 1,
@@ -1152,7 +1152,7 @@
   },
   "scripts/e2e": {
    "arquivos": 3,
-   "linhas": 773
+   "linhas": 820
   },
   "scripts/escala-global.unit.mjs": {
    "arquivos": 1,
@@ -1161,6 +1161,10 @@
   "scripts/eslint-tests-any.config.mjs": {
    "arquivos": 1,
    "linhas": 36
+  },
+  "scripts/estilo-catraca.mjs": {
+   "arquivos": 1,
+   "linhas": 163
   },
   "scripts/gen-table-columns.mjs": {
    "arquivos": 1,
@@ -1284,7 +1288,7 @@
   },
   "scripts/tests": {
    "arquivos": 30,
-   "linhas": 3501
+   "linhas": 3547
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1316,7 +1320,7 @@
   },
   "scripts/verificar-tipografia.mjs": {
    "arquivos": 1,
-   "linhas": 123
+   "linhas": 165
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -1328,15 +1332,15 @@
   },
   "src/calculators": {
    "arquivos": 33,
-   "linhas": 3378
+   "linhas": 3377
   },
   "src/components": {
-   "arquivos": 1343,
-   "linhas": 258279
+   "arquivos": 1347,
+   "linhas": 259821
   },
   "src/constants": {
-   "arquivos": 11,
-   "linhas": 1267
+   "arquivos": 13,
+   "linhas": 1365
   },
   "src/contexts": {
    "arquivos": 7,
@@ -1347,20 +1351,20 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 270,
-   "linhas": 33604
+   "arquivos": 273,
+   "linhas": 33763
   },
   "src/integrations": {
    "arquivos": 12,
    "linhas": 29298
   },
   "src/lib": {
-   "arquivos": 53,
-   "linhas": 5564
+   "arquivos": 54,
+   "linhas": 5585
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 342
+   "linhas": 348
   },
   "src/mocks": {
    "arquivos": 22,
@@ -1368,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 195,
-   "linhas": 66006
+   "linhas": 67636
   },
   "src/providers": {
    "arquivos": 6,
@@ -1392,7 +1396,7 @@
   },
   "src/tests": {
    "arquivos": 5,
-   "linhas": 381
+   "linhas": 369
   },
   "src/types": {
    "arquivos": 14,
@@ -1400,7 +1404,7 @@
   },
   "src/utils": {
    "arquivos": 95,
-   "linhas": 12095
+   "linhas": 12115
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -1416,7 +1420,7 @@
   },
   "tailwind.config.js": {
    "arquivos": 1,
-   "linhas": 155
+   "linhas": 199
   },
   "tools/coletor-ponto-atecsoft": {
    "arquivos": 4,
@@ -1432,7 +1436,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 190
+   "linhas": 244
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -1465,20 +1469,20 @@
    "linhas": 1815
   },
   {
+   "arquivo": "src/components/admissoes/GestaoCandidatos.tsx",
+   "linhas": 1808
+  },
+  {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "linhas": 1802
   },
   {
-   "arquivo": "src/components/admissoes/GestaoCandidatos.tsx",
-   "linhas": 1778
-  },
-  {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linhas": 1615
+   "linhas": 1623
   },
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
-   "linhas": 1578
+   "linhas": 1574
   },
   {
    "arquivo": "src/mocks/layoutMock/dados.ts",
@@ -1486,7 +1490,7 @@
   },
   {
    "arquivo": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
-   "linhas": 1453
+   "linhas": 1449
   },
   {
    "arquivo": "src/components/premiacoes/RewardsSimulator.tsx",
@@ -1494,11 +1498,11 @@
   },
   {
    "arquivo": "src/pages/TreinamentosPage.tsx",
-   "linhas": 1377
+   "linhas": 1387
   },
   {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
-   "linhas": 1341
+   "linhas": 1334
   },
   {
    "arquivo": "src/components/recrutamento/NovaVagaDialog.tsx",
@@ -1506,15 +1510,19 @@
   },
   {
    "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-   "linhas": 1313
+   "linhas": 1309
   },
   {
    "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
-   "linhas": 1231
+   "linhas": 1225
   },
   {
    "arquivo": "src/pages/OnboardingPage.tsx",
-   "linhas": 1133
+   "linhas": 1134
+  },
+  {
+   "arquivo": "src/pages/RecrutamentoPage.tsx",
+   "linhas": 1069
   },
   {
    "arquivo": "src/components/avaliacao/aprovacaoGestor.ts",
@@ -1525,29 +1533,25 @@
    "linhas": 1044
   },
   {
-   "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linhas": 1042
-  },
-  {
    "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
    "linhas": 1040
   },
   {
-   "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
-   "linhas": 1013
+   "arquivo": "src/pages/PesquisasClimaPage.tsx",
+   "linhas": 1036
   },
   {
-   "arquivo": "scripts/graphify-local.mjs",
-   "linhas": 997
+   "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
+   "linhas": 1013
   }
  ],
  "qualidade": {
   "any": 285,
-  "console_log": 723,
+  "console_log": 727,
   "ts_ignore": 1,
   "eslint_disable": 4,
-  "todos": 34,
-  "arquivos_acima_500_linhas": 165
+  "todos": 33,
+  "arquivos_acima_500_linhas": 168
  },
  "todos": [
   {
@@ -1587,12 +1591,6 @@
    "texto": "/FIXME`);"
   },
   {
-   "arquivo": "scripts/e2e/ensure-fixtures.mjs",
-   "linha": 4,
-   "tipo": "TODO",
-   "texto": "E2E autenticado"
-  },
-  {
    "arquivo": "scripts/smoke-hash-triggers.mjs",
    "linha": 43,
    "tipo": "TODO",
@@ -1612,7 +1610,7 @@
   },
   {
    "arquivo": "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
-   "linha": 227,
+   "linha": 228,
    "tipo": "TODO",
    "texto": "tom novo precisa dele)."
   },
@@ -1696,13 +1694,13 @@
   },
   {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linha": 170,
+   "linha": 171,
    "tipo": "TODO",
    "texto": "reenvio da MESMA tentativa (duplo clique, erro de"
   },
   {
    "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linha": 173,
+   "linha": 182,
    "tipo": "TODO",
    "texto": "o processo — sem esta leitura separada, filtrar o Pipeline mudava os"
   },

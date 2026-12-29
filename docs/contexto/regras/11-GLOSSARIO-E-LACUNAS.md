@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b73a5d4f4` · branch `main` · 2026-12-29 00:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `962d8e744b` · branch `main` · 2026-12-29 04:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `motivos_afastamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `mv_refresh_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `nacionalidades` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| … +558 linhas — lista completa em `context.json` | | | |
+| … +561 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -362,6 +362,7 @@
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `aprovado_parcial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/CNABDialog.tsx`<br>`compara:supabase/functions/pix-lote/index.ts` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/FolhaESocialSync.tsx`<br>`compara:supabase/functions/_shared/canalWhatsapp.ts`<br>`compara:supabase/functions/distribuir-holerites/index.ts`<br>`compara:supabase/functions/whatsapp-send/index.ts` |
+| status | valor `gerada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/obrigacoes/FgtsDigitalTable.tsx`<br>`escreve:src/pages/ObrigacoesFiscaisPage.tsx`<br>`escreve:supabase/functions/dctfweb/index.ts`<br>`filtra:supabase/functions/gerar-guias/index.ts` |
 | status | valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/SystemHealthTab.tsx`<br>`escreve:src/components/settings/SystemHealthTab.tsx` |
 | status | valor `investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
 | status | valor `em_investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
@@ -384,7 +385,6 @@
 | status | valor `Rejeitados` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
 | status | valor `duplicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
 | status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/IntegracoesPage.tsx` |
-| status | valor `gerada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/ObrigacoesFiscaisPage.tsx`<br>`escreve:supabase/functions/dctfweb/index.ts`<br>`filtra:supabase/functions/gerar-guias/index.ts` |
 | status | valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/PlanosSaudePage.tsx`<br>`escreve:src/services/tabelas/beneficiosService.ts` |
 | status | valor `CONCLUIDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts`<br>`filtra:src/pages/ProvisoesPage.tsx` |
 | status | valor `PROCESSANDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts` |

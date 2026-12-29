@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2809)",
+   "TypeScript (2819)",
    "SQL (1754)",
-   "Markdown (470)",
-   "JavaScript (319)",
+   "Markdown (471)",
+   "JavaScript (320)",
    "Shell (76)",
    "JSON (64)",
    "YAML (58)",
@@ -1311,7 +1311,7 @@
   {
    "arquivo": "docs/DESIGN-SYSTEM-TIPOGRAFIA.md",
    "titulo": "Design System — Tipografia oficial",
-   "linhas": 132
+   "linhas": 146
   },
   {
    "arquivo": "docs/DEVELOPMENT.md",
@@ -1472,6 +1472,11 @@
    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
    "titulo": "Plano — Integração do ponto Henry / Ponto AtecSoft com o DP V3",
    "linhas": 292
+  },
+  {
+   "arquivo": "docs/PLANO_PESSOAS_E_PONTO_NO_DP_V3.md",
+   "titulo": "Plano — Colaboradores e ponto no Departamento Pessoal V3",
+   "linhas": 80
   },
   {
    "arquivo": "docs/PONTO.md",
@@ -2511,7 +2516,7 @@
   "papeis_no_codigo": [
    {
     "papel": "dialog",
-    "ocorrencias": 68
+    "ocorrencias": 69
    },
    {
     "papel": "rh",
@@ -2519,7 +2524,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 37
+    "ocorrencias": 36
    },
    {
     "papel": "tablist",
@@ -2559,7 +2564,7 @@
    },
    {
     "papel": "alertdialog",
-    "ocorrencias": 8
+    "ocorrencias": 9
    },
    {
     "papel": "row",
@@ -2638,6 +2643,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "button",
+    "ocorrencias": 2
+   },
+   {
     "papel": "checkbox",
     "ocorrencias": 2
    },
@@ -2659,10 +2668,6 @@
    },
    {
     "papel": "banner",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "button",
     "ocorrencias": 1
    },
    {
