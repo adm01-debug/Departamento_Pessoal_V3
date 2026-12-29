@@ -6,7 +6,7 @@ import { z } from 'npm:zod@3.23.8';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { requireRh } from '../_shared/authz.ts';
+import { isAdmin, requireRh } from '../_shared/authz.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
 import {
   beginIdempotency,
@@ -24,6 +24,11 @@ const ALLOWED_TABLES = [
 
 // Ligadas à empresa só pela pessoa: não têm a coluna empresa_id.
 const TABELAS_POR_PESSOA = new Set<string>(['dependentes', 'contatos_emergencia']);
+// Dados de controle do cadastro: não vêm da planilha.
+const COLUNAS_DE_CONTROLE = ['id', 'created_by', 'metadata', 'version', 'cpf_hash', 'cpf_last4'];
+const EMAILS = ['email', 'email_corporativo', 'email_pessoal'];
+const soDigitos = (v: unknown) => String(v ?? '').replace(/\D/g, '');
+const minusculo = (v: unknown) => String(v ?? '').trim().toLowerCase();
 // Colunas que apontam para uma pessoa: vazias saem da linha; preenchidas têm de ser da empresa.
 const COLUNAS_DE_PESSOA = ['colaborador_id', 'responsavel_id', 'gestor_id', 'supervisor_id', 'gestor_ferias_id'];
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -157,6 +162,8 @@ export async function handler(req: Request): Promise<Response> {
 
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
+      // O banco aplica a quem pediu as mesmas recusas da pessoa logada (quem_pediu).
+      global: { headers: { 'x-solicitante': userId } },
     });
     clienteAdmin = admin;
 
@@ -241,6 +248,27 @@ export async function handler(req: Request): Promise<Response> {
       });
     }
 
+    // A conta é ligada ao cadastro pelo administrador ou pelo portal, nunca pela planilha; e ninguém importa o próprio cadastro.
+    if (tabela === 'colaboradores') {
+      if (rows.some((r) => String(r.user_id ?? '').trim() !== '')) {
+        return createFieldErrorResponse('dados', 'A planilha não pode trazer a coluna que liga a conta ao cadastro (user_id)', req);
+      }
+      if (!(await isAdmin(admin, userId))) {
+        const { data: meus, error: erroMeus } = await admin
+          .from('colaboradores').select('cpf, email, email_corporativo, email_pessoal').eq('user_id', userId);
+        if (erroMeus) return createErrorResponse('Falha ao conferir quem importa', 500, 'QUERY_FAILED');
+        const cpfs = new Set((meus ?? []).map((m) => soDigitos(m.cpf)).filter(Boolean));
+        const emails = new Set([userData.user.email, ...(meus ?? []).flatMap((m) => [m.email, m.email_corporativo, m.email_pessoal])]
+          .map(minusculo).filter(Boolean));
+        const propria = rows.findIndex((r) => cpfs.has(soDigitos(r.cpf)) || EMAILS.some((c) => emails.has(minusculo(r[c]))));
+        if (propria >= 0) {
+          return createErrorResponse(
+            `A linha ${propria + 1} tem o seu próprio e-mail ou CPF. O administrador faz esse cadastro.`, 403, 'FORBIDDEN',
+          );
+        }
+      }
+    }
+
     // Toda pessoa citada na planilha tem de ser da empresa conferida acima.
     const pessoas = new Set<string>();
     rows = rows.map((r) => {
@@ -294,6 +322,9 @@ export async function handler(req: Request): Promise<Response> {
       rows = rows.map((r) => {
         const clean = { ...r };
         delete (clean as Record<string, unknown>).empresa_id;
+        if (tabela === 'colaboradores') {
+          for (const coluna of ['user_id', ...COLUNAS_DE_CONTROLE]) delete (clean as Record<string, unknown>)[coluna];
+        }
         return TABELAS_POR_PESSOA.has(tabela) ? clean : { ...clean, empresa_id: empresaId };
       });
     }
@@ -302,9 +333,11 @@ export async function handler(req: Request): Promise<Response> {
     const batchErrors: string[] = [];
     const detalhes: LoteFalho[] = [];
     const BATCH = 50;
+    // Pessoa entra com a conta de quem importa: valem as regras do banco, e a trilha guarda o autor.
+    const gravador = tabela === 'colaboradores' ? userClient : admin;
     for (let i = 0; i < rows.length; i += BATCH) {
       const batch = rows.slice(i, i + BATCH);
-      const { data, error } = await admin.from(tabela).insert(batch).select('id');
+      const { data, error } = await gravador.from(tabela).insert(batch).select('id');
       if (error) {
         errorsCount += batch.length;
         const lote = Math.floor(i / BATCH) + 1;
