@@ -248,7 +248,7 @@ export default function PassivoTrabalhistaPage() {
       title="Passivo Trabalhista"
       description="Análise estratégica de obrigações e riscos financeiros de pessoal"
       icon={<Scale className="h-5 w-5 text-primary-foreground" />}
-      gradient="from-destructive to-destructive-glow"
+      gradient="from-destructive to-destructive/70"
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs font-mono">
