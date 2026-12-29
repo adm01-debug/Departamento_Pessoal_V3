@@ -11,8 +11,7 @@ TIME | PROMO BRINDES
 
 Gestão de Pessoas
 
-Sua conta ainda não está vinculada a nenhuma empresa — peça ao administrador do RH para liberar o acesso.
-
+Exemplo
 Buscar...
 ⌘
 K
@@ -144,3 +143,51 @@ Pular para conteúdo
 Conferência de Cadastro
 
 Escolha o valor certo quando as origens discordam e complete o que falta em cada pessoa.
+
+Diferenças a resolver
+
+3
+
+Pessoas com diferença
+
+2
+
+Não podem ficar ativas
+
+1
+Falta dado obrigatório
+
+Já resolvidas
+
+1
+Diferenças
+Cadastro incompleto
+Já resolvidas
+Todos os campos
+Joao Exemplo Pereira
+1 diferença
+Abrir cadastro
+Salário
+Bitrix
+R$ 3.500,00
+Planilha rh
+R$ 3.650,00
+Outro valor
+Outro valor de Salário
+Marque uma opção
+Maria Exemplo da Silva
+2 diferenças
+Abrir cadastro
+Cargo
+Bitrix
+Sem informação
+Planilha rh
+Analista de RH
+Data de admissão
+Bitrix
+01/04/2023
+Planilha rh
+15/03/2023
+Outro valor
+Selecionar data
+Marque uma opção

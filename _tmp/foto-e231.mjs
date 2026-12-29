@@ -46,6 +46,9 @@ const sessao = {
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
 const json = (body) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+// O bridge devolve { data, count, error } -- devolver o array cru faz a consulta
+// terminar com data undefined e a tela nunca sai do carregando.
+const dados = (rows) => json({ data: rows, count: rows.length, error: null });
 
 await ctx.addInitScript(([ref, s]) => {
   localStorage.setItem(`sb-${ref}-auth-token`, JSON.stringify(s));
@@ -53,20 +56,34 @@ await ctx.addInitScript(([ref, s]) => {
 }, [REF, sessao]);
 
 const page = await ctx.newPage();
-await page.route('**/rest/v1/**', (route) => {
-  const tabela = route.request().url().split('/rest/v1/')[1].split('?')[0];
-  if (tabela === 'colaboradores_conferencia') return route.fulfill(json(diferencas));
-  if (tabela === 'vw_colaboradores_situacao_cadastro') return route.fulfill(json(situacoes));
-  if (tabela === 'empresas') return route.fulfill(json([{ id: EMPRESA, razao_social: 'Empresa Exemplo Ltda', cnpj: '00000000000100' }]));
-  if (listas[tabela]) return route.fulfill(json(listas[tabela]));
-  console.log('REST_VAZIA', tabela);
-  return route.fulfill(json([]));
+const tabelas = {
+  colaboradores_conferencia: diferencas,
+  vw_colaboradores_situacao_cadastro: situacoes,
+  empresas: [{ id: EMPRESA, razao_social: 'Empresa Exemplo Ltda', cnpj: '00000000000100', nome_fantasia: 'Exemplo', ativa: true }],
+  cargos: listas.cargos,
+  jornadas: listas.jornadas,
+};
+const rpc = {
+  get_user_roles: ['admin', 'rh'],
+  get_my_user_empresas: [{ empresa_id: EMPRESA, user_id: USER, is_default: true }],
+};
+
+await page.route('**/external-db-bridge', (route) => {
+  const pedido = JSON.parse(route.request().postData() || '{}');
+  const alvo = pedido.fn || pedido.table;
+  const linhas = pedido.fn ? (rpc[alvo] ?? []) : (tabelas[alvo] ?? []);
+  console.log('BRIDGE', pedido.action, alvo, linhas.length);
+  return route.fulfill(dados(linhas));
 });
 await page.route('**/auth/v1/user*', (route) => route.fulfill(json(sessao.user)));
 await page.route('**/auth/v1/token*', (route) => route.fulfill(json(sessao)));
 await page.route('**/auth/v1/**', (route) => route.fulfill(json({})));
-await page.route('**/functions/v1/**', (route) => route.fulfill(json({})));
+// catch-all de functions removido: engolia o external-db-bridge.
+await page.route('**/functions/v1/tabelas-dominio', (route) => route.fulfill(json({ data: [], error: null })));
 
+page.on('request', (r) => { const u=r.url(); if(!u.includes('/src/')&&!u.includes('/node_modules/')&&!u.includes('@vite')&&!u.includes('@react-refresh')&&!u.includes('fonts.google')) console.log('REQ', r.method(), u.slice(0,120)); });
+page.on('console', (m) => { if(m.type()==='error') console.log('CERRO', m.text().slice(0,250)); });
+page.on('pageerror', (e) => console.log('PERRO', e.message.slice(0,250)));
 await page.goto('http://localhost:4173/conferencia-cadastro', { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(9000);
 

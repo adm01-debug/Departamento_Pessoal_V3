@@ -4,6 +4,8 @@ const page = await browser.newPage();
 page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0, 300)));
 page.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 400)));
 page.on('requestfailed', (r) => console.log('FAILED', r.url().slice(0, 150), r.failure()?.errorText));
+page.on('request', (r) => { const u=r.url(); if(!u.includes('/src/')&&!u.includes('/node_modules/')&&!u.includes('@vite')&&!u.includes('@react-refresh')) console.log('REQ', r.method(), u.slice(0,120)); });
+page.on('response', (r) => { const u=r.url(); if(u.includes('bridge')||u.includes('auth')) console.log('RES', r.status(), u.slice(0,100)); });
 await page.goto('http://localhost:4173/conferencia-cadastro', { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(8000);
 console.log('HTML_LEN', (await page.content()).length);
