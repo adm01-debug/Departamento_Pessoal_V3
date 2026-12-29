@@ -298,6 +298,7 @@ export default function ESocialPage() {
                   <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                     <CardContent className="pt-6">
+<<<<<<< HEAD
                       {isLoading ? (
                         <Skeleton className="h-8 w-16" />
                       ) : (
@@ -305,6 +306,9 @@ export default function ESocialPage() {
                           {value}
                         </div>
                       )}
+=======
+                      {isLoading ? <Skeleton className="h-8 w-16" /> : <div className="text-data">{value}</div>}
+>>>>>>> 499d6f7b9f (fix(design): indicadores numericos em 24px com o token text-data (E060))
                       <p className="text-xs text-muted-foreground font-body mt-1">{label}</p>
                     </CardContent>
                   </Card>
