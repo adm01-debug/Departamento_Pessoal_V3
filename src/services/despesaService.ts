@@ -15,6 +15,7 @@ export type DespesaComColaborador = Tables<'despesas'> & {
 
 type AprovarDespesaResult = Database['public']['Functions']['aprovar_despesa']['Returns'];
 type RejeitarDespesaResult = Database['public']['Functions']['rejeitar_despesa']['Returns'];
+type CancelarDespesaResult = Database['public']['Functions']['cancelar_despesa_propria']['Returns'];
 
 /** Status de folha que ainda aceitam lançamento de reembolso. */
 export const STATUS_FOLHA_ACEITA_DESPESA = ['aberta', 'calculada'] as const;
@@ -89,6 +90,13 @@ export const despesaService = {
     const { data, error } = await supabase.rpc('rejeitar_despesa', { _despesa_id: id, _motivo: motivo });
     if (error) throw new Error(motivoDaRecusa(error.message, 'Falha ao rejeitar despesa'));
     return data as RejeitarDespesaResult;
+  },
+
+  /** A própria pessoa cancela a despesa que ainda não foi decidida. A linha continua guardada como cancelada. */
+  async cancelarPropria(id: string): Promise<CancelarDespesaResult> {
+    const { data, error } = await supabase.rpc('cancelar_despesa_propria', { _despesa_id: id });
+    if (error) throw new Error(error.message || 'Falha ao cancelar a despesa');
+    return data as CancelarDespesaResult;
   },
 
   async marcarPago(id: string, empresaId: string): Promise<Tables<'despesas'> | null> {
