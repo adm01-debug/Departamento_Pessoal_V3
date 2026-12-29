@@ -78,14 +78,14 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="month" fontSize={10} tickLine={false} axisLine={false} />
-                  <YAxis fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v) => `R$${v / 1000}k`} />
+                  <XAxis dataKey="month" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => `R$${v / 1000}k`} />
                   <TooltipGrafico
                     contentStyle={{
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: '11px',
+                      fontSize: '12px',
                     }}
                     formatter={(value: unknown) => [
                       new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value ?? 0)),
@@ -123,12 +123,12 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="month" fontSize={10} tickLine={false} axisLine={false} />
-                  <YAxis yAxisId="left" fontSize={10} tickLine={false} axisLine={false} />
+                  <XAxis dataKey="month" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis yAxisId="left" fontSize={12} tickLine={false} axisLine={false} />
                   <YAxis
                     yAxisId="right"
                     orientation="right"
-                    fontSize={10}
+                    fontSize={12}
                     tickLine={false}
                     axisLine={false}
                     tickFormatter={(v) => `${v / 1000}k`}
@@ -138,7 +138,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: '11px',
+                      fontSize: '12px',
                     }}
                   />
                   <Line
@@ -157,7 +157,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '10px', paddingTop: '10px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
@@ -193,8 +193,8 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '11px' }} />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '10px' }} />
+                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '12px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (

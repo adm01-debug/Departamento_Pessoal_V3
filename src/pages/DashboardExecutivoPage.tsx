@@ -393,8 +393,8 @@ export default function DashboardExecutivoPage() {
                       <ResponsiveContainer width="100%" height={300}>
                         <ComposedChart data={data?.evolucao || []}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                          <YAxis tick={{ fontSize: 11 }} />
+                          <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                          <YAxis tick={{ fontSize: 12 }} />
                           <TooltipUI
                             contentStyle={{
                               backgroundColor: 'hsl(var(--card))',
@@ -438,8 +438,8 @@ export default function DashboardExecutivoPage() {
                         }
                       >
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                        <YAxis tick={{ fontSize: 11 }} />
+                        <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                        <YAxis tick={{ fontSize: 12 }} />
                         <TooltipUI
                           contentStyle={{
                             backgroundColor: 'hsl(var(--card))',
@@ -471,8 +471,8 @@ export default function DashboardExecutivoPage() {
                   <ResponsiveContainer width="100%" height={350}>
                     <ComposedChart data={data?.custosMensal || []}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                      <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`} />
+                      <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                      <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`} />
                       <TooltipUI
                         contentStyle={{
                           backgroundColor: 'hsl(var(--card))',
@@ -567,8 +567,8 @@ export default function DashboardExecutivoPage() {
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={data?.departamentos || []} layout="vertical">
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis type="number" tick={{ fontSize: 11 }} />
-                        <YAxis dataKey="nome" type="category" tick={{ fontSize: 11 }} width={120} />
+                        <XAxis type="number" tick={{ fontSize: 12 }} />
+                        <YAxis dataKey="nome" type="category" tick={{ fontSize: 12 }} width={120} />
                         <TooltipGrafico
                           contentStyle={{
                             backgroundColor: 'hsl(var(--card))',

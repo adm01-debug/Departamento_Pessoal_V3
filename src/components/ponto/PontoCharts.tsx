@@ -126,7 +126,7 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
                   <YAxis
                     domain={[420, 600]}
                     tickFormatter={(v) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`}
-                    tick={{ fontSize: 10 }}
+                    tick={{ fontSize: 12 }}
                   />
                   <TooltipGrafico
                     formatter={(_, __, props) => [(props.payload as { displayTime?: string }).displayTime, 'Horário']}

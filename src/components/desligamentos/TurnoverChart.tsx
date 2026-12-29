@@ -403,14 +403,14 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
                           tickLine={false}
                           axisLine={{ stroke: 'hsl(var(--border))', opacity: 0.4 }}
                           interval="preserveStartEnd"
-                          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                          tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
                         />
                         <YAxis
                           allowDecimals={false}
                           tickLine={false}
                           axisLine={false}
                           width={30}
-                          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                          tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
                         />
                         <TooltipGrafico
                           cursor={{ stroke: 'hsl(var(--border))', strokeOpacity: 0.5 }}
