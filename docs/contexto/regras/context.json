@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ba22eb9be985aad8d170ff0a0ae27783fd463409",
+  "sha": "f6a8a944c0100c3da07a9cf865c60c7f06fc21a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 07:08 UTC",
+  "generated_at": "2026-12-29 07:35 UTC",
   "files_total": 5655,
   "code_files": 4901,
   "code_lines": 727025
  },
  "version": "1.3.2",
- "facts_hash": "56f94b32a4038abe",
+ "facts_hash": "b7c55e45310f296f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57,12 +57,12 @@
     "in": "package.json"
    },
    "react-hook-form": {
-    "version": "^7.93.0",
+    "version": "^7.94.0",
     "role": "Forms (react-hook-form)",
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "^7.18.7",
+    "version": "^7.18.8",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -428349,10 +428349,20 @@
   }
  },
  "git": {
-  "sha": "ba22eb9be985aad8d170ff0a0ae27783fd463409",
+  "sha": "f6a8a944c0100c3da07a9cf865c60c7f06fc21a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f6a8a94",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "ba22eb9",
     "date": "2026-12-29",
@@ -429759,19 +429769,6 @@
      "supabase/functions/zapp-sync-identidades/index.ts",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "890bda7",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)",
-    "files": [
-     "src/schemas/__tests__/competencia-exercicio.test.ts",
-     "src/schemas/common.ts",
-     "supabase/functions/_shared/irrf.test.ts",
-     "supabase/functions/_shared/irrf.ts",
-     "supabase/functions/_shared/schemas/common.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -429788,6 +429785,10 @@
     5
    ],
    [
+    "package.json",
+    4
+   ],
+   [
     "scripts/automation.config.json",
     4
    ],
@@ -429800,7 +429801,7 @@
     4
    ],
    [
-    "package.json",
+    "package-lock.json",
     3
    ],
    [
@@ -429849,10 +429850,6 @@
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
-    3
-   ],
-   [
-    "supabase/functions/processar-ponto-offline/index.ts",
     3
    ]
   ]

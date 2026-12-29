@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)",
    "chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)",
    "fix(sentry): mascara dado pessoal no envio de erro das funções (#2111)",
    "chore(gitleaks): registra 5 falsos positivos do retrato da branch contexto (#1989)",
-   "fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)",
-   "feat(design): conclui os 150 eixos da auditoria de design, com os 57 PRs e o trabalho remoto integrados (#2033)"
+   "fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

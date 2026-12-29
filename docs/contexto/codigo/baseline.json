@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba22eb9be985aad8d170ff0a0ae27783fd463409",
+  "commit": "f6a8a944c0100c3da07a9cf865c60c7f06fc21a3",
   "branch": "main",
-  "data_commit": "2026-12-29T04:02:03-03:00",
+  "data_commit": "2026-12-29T07:34:06Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f6a8a94",
+    "data": "2026-12-29",
+    "assunto": "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)"
+   },
    {
     "sha": "ba22eb9",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "24051c8",
     "data": "2026-12-26",
     "assunto": "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)"
-   },
-   {
-    "sha": "3f335f4",
-    "data": "2026-12-26",
-    "assunto": "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)"
    }
   ],
   "arquivos_mudados_7d": 1314,
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
