@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  ArchiveRestore,
   Database,
   Repeat,
   ServerCog,
@@ -292,8 +293,23 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
       { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
+<<<<<<< HEAD
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
+||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
+      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
+=======
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
+      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
+      {
+        icon: ArchiveRestore,
+        label: 'Registros Excluídos',
+        path: '/registros-excluidos',
+        color: 'text-primary',
+        adminOnly: true,
+      },
+>>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
