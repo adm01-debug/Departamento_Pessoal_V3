@@ -51,7 +51,6 @@ const UsuariosPage = lazy(() => import('@/pages/UsuariosPage'));
 const PerfilPage = lazy(() => import('@/pages/PerfilPage'));
 const NotificacoesPage = lazy(() => import('@/pages/NotificacoesPage'));
 const IntegracoesPage = lazy(() => import('@/pages/IntegracoesPage'));
-const BackupPage = lazy(() => import('@/pages/BackupPage'));
 const OrganogramaPage = lazy(() => import('@/pages/OrganogramaPage'));
 const PortalPage = lazy(() => import('@/pages/PortalPage'));
 const AvaliacaoPage = lazy(() => import('@/pages/AvaliacaoPage'));
@@ -500,6 +499,7 @@ export default function App() {
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
+<<<<<<< HEAD
         <Route
           path="calculadora-rescisao"
           element={
@@ -524,6 +524,21 @@ export default function App() {
             </AdminRoute>
           }
         />
+||||||| 3f335f4bb8
+        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
+        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
+        <Route
+          path="backup"
+          element={
+            <AdminRoute>
+              <LazyPage Component={BackupPage} />
+            </AdminRoute>
+          }
+        />
+=======
+        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
+        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
+>>>>>>> origin/claude/fix-sem-exportacao-261226
         <Route path="notificacoes" element={<LazyPage Component={NotificacoesPage} />} />
         <Route
           path="usuarios"

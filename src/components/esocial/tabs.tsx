@@ -37,8 +37,13 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDate, formatDateTime } from '@/utils/format';
+<<<<<<< HEAD
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+||||||| 3f335f4bb8
+import { toast } from 'sonner';
+=======
+>>>>>>> origin/claude/fix-sem-exportacao-261226
 import { ESocialEventViewer } from '@/components/esocial/ESocialEventViewer';
 import type { ESocialEvento, ESocialConfig } from '@/services/esocialService';
 
@@ -500,6 +505,7 @@ export function ESocialEventDetailsDialog({
                 <pre className="text-caption p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
+<<<<<<< HEAD
                 <Button
                   variant="ghost"
                   size="icon"
@@ -512,6 +518,21 @@ export function ESocialEventDetailsDialog({
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                 </Button>
+||||||| 3f335f4bb8
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Copiar"
+                  className="absolute top-2 right-2  w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
+                    toast.success('JSON copiado');
+                  }}
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                </Button>
+=======
+>>>>>>> origin/claude/fix-sem-exportacao-261226
               </div>
             </div>
 

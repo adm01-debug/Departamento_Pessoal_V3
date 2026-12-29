@@ -108,8 +108,7 @@
  * ============================================================================
  */
 import { useMemo, useState } from 'react';
-import { ArrowDownUp, Copy, History, MoreHorizontal, Search } from 'lucide-react';
-import { toast } from 'sonner';
+import { ArrowDownUp, History, MoreHorizontal, Search } from 'lucide-react';
 import { AppPagination } from '@/components/ui/app-pagination';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -256,16 +255,6 @@ const CHIPS: ReadonlyArray<{ valor: FiltroTipo; rotulo: string; tema: TemaChip }
   { valor: 'debito', rotulo: 'Débitos', tema: PALETAS_CHIP.red },
   { valor: 'negativos', rotulo: 'Negativos', tema: PALETAS_CHIP.amber },
 ];
-
-/** Resumo textual de um lançamento — o que o menu "⋯" copia. */
-function resumoDoRegistro(registro: RegistroBancoHoras): string {
-  return [
-    nomeDoColaborador(registro),
-    dataDoRegistro(registro),
-    rotuloTipo(tipoDoRegistro(registro)),
-    formatarHorasBanco(horasDoRegistro(registro)),
-  ].join(' · ');
-}
 
 /**
  * Faixa de chips: os quatro recortes com a contagem REAL da lista.
@@ -441,16 +430,6 @@ export function ExtratoBancoHoras({
   function limparBuscaETipo() {
     onFiltrosChange(FILTROS_EXTRATO_PADRAO);
     setPagina(1);
-  }
-
-  async function copiarResumo(registro: RegistroBancoHoras) {
-    const texto = resumoDoRegistro(registro);
-    try {
-      await navigator.clipboard.writeText(texto);
-      toast.success('Lançamento copiado', { description: texto });
-    } catch {
-      toast.error('Não foi possível copiar o lançamento');
-    }
   }
 
   return (
@@ -718,10 +697,6 @@ export function ExtratoBancoHoras({
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end" className="w-[212px]">
-                                <DropdownMenuItem onSelect={() => void copiarResumo(registro)}>
-                                  <Copy className="mr-2 h-3.5 w-3.5" aria-hidden />
-                                  Copiar resumo
-                                </DropdownMenuItem>
                                 <DropdownMenuItem onSelect={() => aplicar({ busca: nome })}>
                                   <Search className="mr-2 h-3.5 w-3.5" aria-hidden />
                                   Filtrar por este colaborador

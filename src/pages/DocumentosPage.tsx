@@ -25,17 +25,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { documentoService, colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import {
   FileText,
   Upload,
-  Download,
   Eye,
   Trash2,
   Loader2,
   File,
   Sparkles,
-  Copy,
   CheckCircle2,
   Search,
   Filter,
@@ -202,33 +199,6 @@ export default function DocumentosPage() {
       toast.error(safeErrorMessage(e, 'Erro ao processar documento.'));
     } finally {
       setIsProcessingOcr(false);
-    }
-  };
-
-  const handleDownload = async (doc: DocumentoListItem) => {
-    try {
-      const path = doc.storage_path || doc.url?.split(`${BUCKET}/`).pop();
-      if (!path) {
-        toast.error('Arquivo não encontrado');
-        return;
-      }
-
-      const { data, error } = await supabase.storage.from(BUCKET).download(path);
-      if (error) throw error;
-
-      const url = URL.createObjectURL(data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = doc.nome_arquivo || doc.nome || 'documento';
-      a.click();
-      URL.revokeObjectURL(url);
-      // Trilha LGPD — documentos de colaborador carregam PII (RG/CPF/CTPS...).
-      void registrarAcessoPII('documentos', 'download', {
-        empresaId,
-        registroId: doc.id,
-      });
-    } catch (e: unknown) {
-      toast.error(safeErrorMessage(e, 'Erro ao processar documento.'));
     }
   };
 
@@ -479,6 +449,7 @@ export default function DocumentosPage() {
                         >
                           <History className="h-4 w-4" />
                         </Button>
+<<<<<<< HEAD
                         <Button
                           aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
@@ -489,6 +460,19 @@ export default function DocumentosPage() {
                         >
                           <Download className="h-4 w-4" />
                         </Button>
+||||||| 3f335f4bb8
+                        <Button
+                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
+                          variant="ghost"
+                          size="icon"
+                          className="rounded-xl hover:bg-success/10"
+                          onClick={() => handleDownload(doc)}
+                          title="Download"
+                        >
+                          <Download className="h-4 w-4" />
+                        </Button>
+=======
+>>>>>>> origin/claude/fix-sem-exportacao-261226
                         <ConfirmDialog
                           trigger={
                             <Button
@@ -570,20 +554,6 @@ export default function DocumentosPage() {
                       {ocrResult.extractedText || ocrResult.text}
                     </pre>
                   )}
-                  <Button
-                    className="w-full rounded-xl gap-2"
-                    disabled={!(ocrResult.extractedText || ocrResult.text)}
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(ocrResult.extractedText || ocrResult.text);
-                        toast.success('Texto extraído copiado para a área de transferência');
-                      } catch {
-                        toast.error('Não foi possível copiar o texto extraído');
-                      }
-                    }}
-                  >
-                    <Copy className="h-4 w-4" /> Copiar texto extraído
-                  </Button>
                 </div>
               ) : (
                 <div className="text-center text-muted-foreground p-8">

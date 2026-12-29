@@ -1,8 +1,6 @@
-import { Briefcase, CalendarRange, Download } from 'lucide-react';
+import { Briefcase, CalendarRange } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { FlowHoverButton } from '@/components/ui/flow-hover-button';
-import { cn } from '@/lib/utils';
-import { BOTAO_ACAO, BOTAO_ACAO_SELECT, FLOW_BOTAO_ACAO } from './analyticsVisual';
+import { BOTAO_ACAO_SELECT } from './analyticsVisual';
 import {
   PERIODOS_ANALYTICS,
   VAGA_TODAS,
@@ -45,14 +43,12 @@ export function AnalyticsBarraFiltros({
   vagas,
   onPeriodo,
   onVaga,
-  onExportar,
 }: {
   filtros: FiltrosAnalytics;
   /** Vagas disponíveis no recorte do módulo (`titulo` é o rótulo do item). */
   vagas: { id: string; titulo: string }[];
   onPeriodo: (periodo: PeriodoAnalytics) => void;
   onVaga: (vagaId: string) => void;
-  onExportar: () => void;
 }) {
   const ordenadas = [...vagas].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
   const filtrando = temFiltroAtivo(filtros);
@@ -111,27 +107,6 @@ export function AnalyticsBarraFiltros({
           ))}
         </SelectContent>
       </Select>
-
-      {/* Exportar — CSV do que está na tela, no recorte atual. Sem largura
-          mínima: o botão é do tamanho do próprio rótulo (ícone + texto).
-          A ONDA de hover é a do botão "Sincronizar" do Dashboard principal —
-          mesma implementação (`ui/flow-hover-button.tsx`), mesma cor de onda e
-          mesmas classes de movimento (`FLOW_BOTAO_ACAO`, copiado 1:1 de
-          `dashboard/DashboardHeader.tsx`). O `cn()` é obrigatório aqui: é ele
-          que faz `hover:bg-primary/5` / `hover:border-primary/30` do token da
-          animação substituírem `hover:bg-muted/50` / `hover:border-border` do
-          `BOTAO_ACAO` (em vez de as duas regras disputarem no CSS gerado).
-          O que NÃO vem do Sincronizar: altura, raio, padding, tipografia,
-          espaçamento do ícone e a largura — todos seguem no `BOTAO_ACAO`. */}
-      <FlowHoverButton
-        type="button"
-        onClick={onExportar}
-        className={cn(BOTAO_ACAO, 'justify-center', FLOW_BOTAO_ACAO)}
-        title="Exportar o recorte atual em CSV"
-        icon={<Download className="h-[14px] w-[14px] shrink-0 text-muted-foreground" aria-hidden />}
-      >
-        Exportar
-      </FlowHoverButton>
 
       {/* Marca discreta de que os painéis estão recortados (só quando estão). */}
       {filtrando && (
