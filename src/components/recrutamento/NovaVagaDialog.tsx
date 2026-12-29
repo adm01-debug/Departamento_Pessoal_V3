@@ -232,7 +232,7 @@ function SeletorModalidade({
             onClick={() => aoMudar(opcao)}
             onKeyDown={(event) => navegar(event, indice)}
             className={cn(
-              'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset',
+              'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
               selecionada
                 ? 'border-primary/60 bg-primary/12 text-primary'
                 : 'border-border bg-background/50 text-foreground/65 hover:border-border hover:text-foreground',
@@ -421,7 +421,7 @@ function CampoLista({
           disabled={limiteAtingido}
           maxLength={LIMITES.lista.item}
           autoComplete="off"
-          className="h-6 min-w-[140px] flex-1 bg-transparent text-[12px] text-foreground outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed"
+          className="h-6 min-w-[140px] flex-1 bg-transparent text-[12px] text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
         />
       </div>
     </div>
@@ -492,7 +492,7 @@ function PassosAssistente({
               <span
                 className={cn(
                   'hidden shrink-0 text-[10px] font-semibold uppercase tabular-nums tracking-[0.08em] sm:block',
-                  ativa ? 'text-primary' : 'text-muted-foreground/60'
+                  ativa ? 'text-primary' : 'text-muted-foreground'
                 )}
               >
                 {passo.id}/3
@@ -735,7 +735,7 @@ function PassoInformacoes({
                 type="button"
                 onClick={() => setCampo('localizacao', '')}
                 aria-label="Limpar localização"
-                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground/70 transition-colors hover:bg-muted/60 hover:text-foreground"
+                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
               >
                 <X aria-hidden className="h-3 w-3" />
               </button>
@@ -1210,7 +1210,7 @@ export function NovaVagaDialog({
             <IconeAtual className="h-[18px] w-[18px]" />
           </span>
           <div className="min-w-0">
-            <DialogPrimitive.Title className="truncate font-display text-[16px] font-semibold leading-tight tracking-tight text-foreground">
+            <DialogPrimitive.Title className="truncate leading-tight tracking-tight text-foreground">
               Anunciar nova vaga
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-0.5 text-[11.5px] text-muted-foreground">

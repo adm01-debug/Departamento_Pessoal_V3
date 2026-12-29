@@ -1,9 +1,12 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -13,7 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { workflowService } from '@/services/workflowService';
@@ -38,11 +41,13 @@ import {
   History,
   Zap,
   ArrowRight,
+  Eye,
   type LucideIcon,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import type { LooseRow } from '@/types/db';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const statusConfig: Record<string, { color: string; icon: LucideIcon; label: string }> = {
   pendente: { color: 'bg-warning/15 text-warning border-0', icon: Clock, label: 'Pendente' },
   em_andamento: { color: 'bg-info/15 text-info border-0', icon: Play, label: 'Em Andamento' },
@@ -69,6 +74,7 @@ const ETAPAS_PADRAO = [
 ];
 
 export default function WorkflowsPage() {
+  const [aba, setAba] = useAbaNaUrl('definicoes', ['definicoes', 'execucoes', 'pipeline', 'designer']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const now = useNow();
@@ -76,11 +82,18 @@ export default function WorkflowsPage() {
   const [open, setOpen] = useState(false);
   const [selectedExec, setSelectedExec] = useState<LooseRow<'workflows_execucoes'> | null>(null);
   const [showLog, setShowLog] = useState(false);
+  /** Execução escolhida para rejeitar: o diálogo só abre com clique explícito. */
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<LooseRow<'workflows_execucoes'> | null>(null);
   const logEventos = lerLogExecucao(selectedExec?.log_execucao);
   const [form, setForm] = useState({ nome: '', descricao: '', tipo: 'ferias', etapas: ETAPAS_PADRAO.slice(0, 2) });
   const [numEtapas, setNumEtapas] = useState(2);
 
-  const { data: definicoes = [], isLoading: loadDef } = useQuery({
+  const {
+    data: definicoes = [],
+    isLoading: loadDef,
+    isError: erroDef,
+    refetch: recarregarDef,
+  } = useQuery({
     queryKey: ['workflows_def', empresaAtual?.id],
     queryFn: () => workflowService.listarDefinicoes(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -171,7 +184,7 @@ export default function WorkflowsPage() {
     <>
       <PageTitle title="Workflows" description="Automação de processos" />
       <PageLayout
-        title="Workflows de Aprovação"
+        title="Workflows"
         description="Cadeia de aprovações com SLA e notificações"
         icon={<Workflow className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
@@ -211,33 +224,34 @@ export default function WorkflowsPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="definicoes">
-          <div className="flex justify-between items-center mb-4">
+        <Tabs value={aba} onValueChange={setAba}>
+          {' '}
+          <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
                 Workflows
               </TabsTrigger>
-              <TabsTrigger value="execucoes" className="rounded-lg font-body">
+              <TabsTrigger value="execucoes" className="font-body">
                 Execuções
               </TabsTrigger>
-              <TabsTrigger value="pipeline" className="rounded-lg font-body">
+              <TabsTrigger value="pipeline" className="font-body">
                 Pipeline
               </TabsTrigger>
-              <TabsTrigger value="designer" className="rounded-lg font-body">
+              <TabsTrigger value="designer" className="font-body">
                 <GitBranch className="h-3 w-3 mr-1" />
                 Designer
               </TabsTrigger>
             </TabsList>
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body sm:w-auto">
                   <Plus className="mr-2 h-4 w-4" />
                   Novo Workflow
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className="max-w-lg">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Novo Workflow de Aprovação</DialogTitle>
+                  <DialogTitle>Novo Workflow de Aprovação</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -341,7 +355,7 @@ export default function WorkflowsPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                    className="w-full rounded-xl font-body"
                     onClick={() => criar.mutate()}
                     disabled={!form.nome || criar.isPending}
                   >
@@ -351,12 +365,16 @@ export default function WorkflowsPage() {
               </DialogContent>
             </Dialog>
           </div>
-
           <TabsContent value="definicoes">
             {loadDef ? (
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
               </div>
+            ) : erroDef ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os workflows"
+                onTentarNovamente={() => void recarregarDef()}
+              />
             ) : definicoes.length === 0 ? (
               <Card className="rounded-2xl">
                 <CardContent className="py-12 text-center text-muted-foreground">
@@ -380,7 +398,7 @@ export default function WorkflowsPage() {
                         <div className="flex justify-between items-start">
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{tipoIcons[w.tipo] || '⚙️'}</span>
-                            <CardTitle className="text-sm font-display">{w.nome}</CardTitle>
+                            <CardTitle className="text-heading font-display">{w.nome}</CardTitle>
                           </div>
                           <Badge
                             className={
@@ -397,7 +415,7 @@ export default function WorkflowsPage() {
                         {w.descricao && <p className="text-xs text-muted-foreground mb-3 font-body">{w.descricao}</p>}
                         <div className="flex items-center justify-between">
                           <Badge variant="outline" className="text-[10px] font-body">
-                            {w.tipo}
+                            {rotulo(w.tipo)}
                           </Badge>
                           <ConfirmDialog
                             trigger={
@@ -419,7 +437,6 @@ export default function WorkflowsPage() {
               </div>
             )}
           </TabsContent>
-
           <TabsContent value="execucoes">
             {loadExec ? (
               <div className="flex justify-center p-8">
@@ -437,16 +454,15 @@ export default function WorkflowsPage() {
                       <TableHead className="font-display">Data</TableHead>
                       <TableHead className="font-display">SLA</TableHead>
                       <TableHead className="font-display">Ações</TableHead>
-                      <TableHead className="font-display">SLA</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {execucoes.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
-                          Nenhuma execução registrada
-                        </TableCell>
-                      </TableRow>
+                      <TableEmpty
+                        colSpan={7}
+                        titulo="Nenhuma execução registrada"
+                        descricao="As execuções aparecem aqui quando um workflow rodar."
+                      />
                     ) : (
                       execucoes.map((e) => {
                         const config = statusConfig[e.status] || statusConfig.pendente;
@@ -507,34 +523,51 @@ export default function WorkflowsPage() {
                               )}
                             </TableCell>
                             <TableCell>
-                              {canAct && (
-                                <div className="flex gap-1">
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
-                                    onClick={(e_ev) => {
-                                      e_ev.stopPropagation();
-                                      aprovar.mutate(e.id);
-                                    }}
-                                  >
-                                    <CheckCircle className="h-3 w-3 mr-1" />
-                                    Aprovar
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
-                                    onClick={(e_ev) => {
-                                      e_ev.stopPropagation();
-                                      rejeitar.mutate(e.id);
-                                    }}
-                                  >
-                                    <XCircle className="h-3 w-3 mr-1" />
-                                    Rejeitar
-                                  </Button>
-                                </div>
-                              )}
+                              <div className="flex items-center gap-1">
+                                <Button
+                                  variant="ghost"
+                                  size="icon-sm"
+                                  title="Ver detalhes"
+                                  aria-label={`Ver detalhes da execução de ${e.workflow?.nome || 'workflow'}`}
+                                  onClick={(ev) => {
+                                    ev.stopPropagation();
+                                    setSelectedExec({ ...e } as LooseRow<'workflows_execucoes'>);
+                                    setShowLog(true);
+                                  }}
+                                >
+                                  <Eye className="h-4 w-4" />
+                                </Button>
+                                {canAct && (
+                                  <>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
+                                      onClick={(e_ev) => {
+                                        e_ev.stopPropagation();
+                                        aprovar.mutate(e.id);
+                                      }}
+                                      disabled={aprovar.isPending && aprovar.variables === e.id}
+                                    >
+                                      <CheckCircle className="h-3 w-3 mr-1" />
+                                      Aprovar
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
+                                      onClick={(e_ev) => {
+                                        e_ev.stopPropagation();
+                                        setRejeitarAlvo(e as LooseRow<'workflows_execucoes'>);
+                                      }}
+                                      disabled={rejeitar.isPending && rejeitar.variables === e.id}
+                                    >
+                                      <XCircle className="h-3 w-3 mr-1" />
+                                      Rejeitar
+                                    </Button>
+                                  </>
+                                )}
+                              </div>{' '}
                             </TableCell>
                           </TableRow>
                         );
@@ -545,7 +578,6 @@ export default function WorkflowsPage() {
               </Card>
             )}
           </TabsContent>
-
           <TabsContent value="pipeline">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[
@@ -712,20 +744,49 @@ export default function WorkflowsPage() {
                 Fechar Rastro
               </Button>
               {selectedExec?.status === 'pendente' && (
-                <Button
-                  className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                <MutationButton
+                  mutation={aprovar}
+                  className="rounded-xl font-body"
                   onClick={() => {
                     aprovar.mutate(selectedExec.id!);
                     setShowLog(false);
                   }}
+                  pendingLabel="Enviando…"
                 >
                   Forçar Aprovação
-                </Button>
+                </MutationButton>
               )}
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+          trigger={<span className="hidden" aria-hidden="true" />}
+          titulo={rejeitarAlvo ? `Rejeitar ${nomeDoProcesso(rejeitarAlvo)}?` : 'Rejeitar este processo?'}
+          descricao="A execução muda de situação assim que você confirmar."
+          textoConfirmar="Rejeitar processo"
+          textoCancelar="Voltar"
+          pendente={!!rejeitarAlvo && rejeitar.isPending}
+          abertoExterno={!!rejeitarAlvo}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setRejeitarAlvo(null);
+          }}
+          onConfirm={async () => {
+            if (!rejeitarAlvo?.id) return;
+            try {
+              await rejeitar.mutateAsync(rejeitarAlvo.id);
+            } finally {
+              setRejeitarAlvo(null);
+            }
+          }}
+        />
       </PageLayout>
     </>
   );
+}
+
+/** Nome do processo da execução — `workflow` vem como objeto livre do banco. */
+function nomeDoProcesso(execucao: LooseRow<'workflows_execucoes'>) {
+  const nome = (execucao.workflow as { nome?: string | null } | null | undefined)?.nome;
+  return nome?.trim() || 'este processo';
 }

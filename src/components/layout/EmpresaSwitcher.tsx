@@ -96,7 +96,7 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
             </div>
             <div className="flex-1 min-w-0 text-left">
               <p className="text-sm font-medium truncate text-sidebar-foreground">{labelPrincipal}</p>
-              <p className="text-[11px] text-muted-foreground truncate">{labelSecundario}</p>
+              <p className="text-caption text-muted-foreground truncate">{labelSecundario}</p>
             </div>
             <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
           </button>
@@ -191,11 +191,11 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{e.nome_fantasia ?? e.razao_social}</p>
-                      <p className="text-[11px] text-muted-foreground truncate">{e.cnpj ?? 'Sem CNPJ'}</p>
+                      <p className="text-caption text-muted-foreground truncate">{e.cnpj ?? 'Sem CNPJ'}</p>
                     </div>
                     <Badge
                       variant="outline"
-                      className="text-[10px] px-1.5 py-0 font-medium shrink-0"
+                      className="text-badge px-1.5 py-0 font-medium shrink-0"
                       style={{ borderColor: cor, color: cor }}
                     >
                       {regime?.labelCurto ?? '—'}
@@ -208,7 +208,7 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
           </ScrollArea>
 
           {!temMultiplasEmpresas && empresasVisiveis.length <= 1 && (
-            <div className="px-3 py-2 border-t bg-muted/30 text-[11px] text-muted-foreground">
+            <div className="px-3 py-2 border-t bg-muted/30 text-caption text-muted-foreground">
               Cadastre mais empresas para habilitar a visão consolidada.
             </div>
           )}

@@ -12,6 +12,11 @@ vi.mock('@tanstack/react-query', () => ({
   useQueryClient: vi.fn(() => ({ invalidateQueries: vi.fn() })),
 }));
 
+const papel = vi.hoisted(() => ({ atual: 'rh' }));
+vi.mock('@/contexts/AuthContext', () => ({
+  useAuth: () => ({ isAdmin: papel.atual === 'admin', hasRole: (p: string) => p === papel.atual }),
+}));
+
 vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: vi.fn(() => ({ empresaAtual: { id: 'emp-1' } })),
 }));
@@ -99,6 +104,23 @@ describe('GerenciamentoPeriodos', () => {
     expect(screen.getByText('Novo Período')).toBeInTheDocument();
   });
 
+  it.each([
+    ['rh', 2],
+    ['admin', 2],
+    ['gestor', 0],
+  ])('%s: botões de incluir, editar e excluir', (quem, linhas) => {
+    papel.atual = quem;
+    vi.mocked(useQuery)
+      .mockReturnValueOnce({ data: MOCK_COLABORADORES, isLoading: false } as never)
+      .mockReturnValueOnce({ data: MOCK_PERIODOS, isLoading: false } as never);
+    render(<GerenciamentoPeriodos colaboradorId="col-1" />);
+    expect(screen.getByText('#1')).toBeInTheDocument();
+    expect(screen.queryAllByText('Novo Período')).toHaveLength(linhas ? 1 : 0);
+    expect(screen.queryAllByLabelText('Editar')).toHaveLength(linhas);
+    expect(screen.queryAllByLabelText('Excluir')).toHaveLength(linhas);
+    papel.atual = 'rh';
+  });
+
   it('shows loading spinner while fetching periodos', () => {
     vi.mocked(useQuery)
       .mockReturnValueOnce({ data: MOCK_COLABORADORES, isLoading: false } as never)
@@ -112,7 +134,7 @@ describe('GerenciamentoPeriodos', () => {
       .mockReturnValueOnce({ data: MOCK_COLABORADORES, isLoading: false } as never)
       .mockReturnValueOnce({ data: [], isLoading: false } as never);
     render(<GerenciamentoPeriodos colaboradorId="col-1" />);
-    expect(screen.getByText('Nenhum período aquisitivo encontrado.')).toBeInTheDocument();
+    expect(screen.getByText('Nenhum período aquisitivo encontrado')).toBeInTheDocument();
   });
 
   it('renders periodo numbers in table', () => {

@@ -2,13 +2,25 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { feriasService, colaboradorService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Calendar, AlertTriangle, CheckCircle2, Clock, Plus, Trash2, Edit2, Loader2, Search } from 'lucide-react';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Calendar,
+  CalendarOff,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Plus,
+  Trash2,
+  Edit2,
+  Loader2,
+  Search,
+} from 'lucide-react';
 import { format, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useState, useMemo } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Tables, Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { toast } from 'sonner';
@@ -24,6 +36,9 @@ interface GerenciamentoPeriodosProps {
 
 export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: GerenciamentoPeriodosProps) {
   const { empresaAtual } = useEmpresas();
+  // Como na tabela: só administrador e RH mudam o período; o gestor consulta.
+  const { isAdmin, hasRole } = useAuth();
+  const podeEditar = isAdmin || hasRole('rh');
   const qc = useQueryClient();
   const [selectedColabId, setSelectedColabId] = useState(initialColaboradorId || '');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -195,22 +210,24 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                 </div>
               </div>
             </div>
-            <div className="p-4 flex items-end justify-center bg-muted/5">
-              <Button
-                onClick={openCreate}
-                disabled={!selectedColabId}
-                className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2 font-display py-6 px-8"
-              >
-                <Plus className="h-5 w-5" /> Novo Período
-              </Button>
-            </div>
+            {podeEditar && (
+              <div className="p-4 flex items-end justify-center bg-muted/5">
+                <Button
+                  onClick={openCreate}
+                  disabled={!selectedColabId}
+                  className="h-9 gap-2 rounded-lg px-4 text-control"
+                >
+                  <Plus className="h-4 w-4" /> Novo Período
+                </Button>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
 
       <Card className="shadow-xs rounded-2xl overflow-hidden">
         <CardHeader className="bg-muted/30 pb-4 flex flex-row items-center justify-between">
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
             Períodos Aquisitivos
           </CardTitle>
@@ -241,11 +258,12 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                   </TableCell>
                 </TableRow>
               ) : !periodos?.length ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground font-body">
-                    Nenhum período aquisitivo encontrado.
-                  </TableCell>
-                </TableRow>
+                <TableEmpty
+                  colSpan={6}
+                  icon={CalendarOff}
+                  titulo="Nenhum período aquisitivo encontrado"
+                  descricao="Os períodos aparecem aqui assim que o colaborador é admitido."
+                />
               ) : (
                 periodos.map((p) => (
                   <TableRow key={p.id} className="hover:bg-muted/20 border-border transition-colors group">
@@ -270,33 +288,35 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                     </TableCell>
                     <TableCell>{getStatusBadge(p.status || '')}</TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Editar"
-                          onClick={() => openEdit(p)}
-                          className="h-8 w-8"
-                        >
-                          <Edit2 className="h-3.5 w-3.5" />
-                        </Button>
-                        <ConfirmDialog
-                          trigger={
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label="Excluir"
-                              className="h-8 w-8 text-destructive"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </Button>
-                          }
-                          titulo="Excluir este período?"
-                          descricao="Apagar o período derruba o saldo de férias dele. Sem volta."
-                          onConfirm={() => deleteMutation.mutateAsync(p.id)}
-                          pendente={deleteMutation.isPending}
-                        />
-                      </div>
+                      {podeEditar && (
+                        <div className="flex justify-end gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Editar"
+                            onClick={() => openEdit(p)}
+                            className="h-8 w-8"
+                          >
+                            <Edit2 className="h-3.5 w-3.5" />
+                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Excluir"
+                                className="h-8 w-8 text-destructive"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </Button>
+                            }
+                            titulo="Excluir este período?"
+                            descricao="Apagar o período derruba o saldo de férias dele. Sem volta."
+                            onConfirm={() => deleteMutation.mutateAsync(p.id)}
+                            pendente={deleteMutation.isPending}
+                          />
+                        </div>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))

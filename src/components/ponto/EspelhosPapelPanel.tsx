@@ -140,7 +140,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="text-heading flex items-center gap-2">
           <FileSignature className="h-4 w-4" /> Espelhos assinados em papel
         </CardTitle>
         <div className="flex items-center gap-2">

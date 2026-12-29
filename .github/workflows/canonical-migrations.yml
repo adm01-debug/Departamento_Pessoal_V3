@@ -711,7 +711,18 @@ jobs:
           20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql \
           20261227140000_comissao_cargo_na_data.sql \
           20261227150000_avisos_exame_backup_ip_e_cargos.sql \
-          20261227160000_gravacoes_que_falhavam.sql
+          20261227160000_gravacoes_que_falhavam.sql \
+          20261227170000_editar_feriado_volta_a_gravar.sql \
+          20261228090000_folha_provisoria_nao_fecha.sql \
+          20261228091000_adiantamento_13_ferias_metade_do_salario.sql \
+          20261228092000_divisor_da_hora_por_data.sql \
+          20261228140000_jornada_padrao_por_data.sql \
+          20261228150000_aviso_ferias_sem_aprovacao.sql \
+          20261228160000_folha_liquido_negativo_com_decisao.sql \
+          20261229100000_regra_da_empresa_pelo_registro_pai.sql \
+          20261229101000_quem_grava_cadastros_e_registros.sql \
+          20261229102000_leitura_de_registro_de_pessoa.sql \
+          20261229103000_paineis_e_funcoes_por_papel.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

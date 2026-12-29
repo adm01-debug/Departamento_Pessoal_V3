@@ -60,10 +60,13 @@ export function useHorasExtras() {
   return {
     solicitacoes: query.data || [],
     isLoading: query.isLoading,
+    isError: query.isError,
     criar: criarMutation.mutateAsync,
     aprovar: aprovarMutation.mutateAsync,
     rejeitar: rejeitarMutation.mutateAsync,
     excluir: excluirMutation.mutateAsync,
+    /** A rejeição em andamento, separada da leitura (E117). */
+    rejeitando: rejeitarMutation.isPending,
     refetch: query.refetch,
   };
 }

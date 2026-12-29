@@ -15,10 +15,7 @@ export function S2220ASO({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-3 flex items-center gap-3">
             <User className="h-4 w-4 text-primary" />
             <div>
-              <Label
-                className="text-[9px] uppercase text-muted-foreground font-bold"
-                htmlFor={`trabalhador-label-${uid}`}
-              >
+              <Label className="text-overline text-muted-foreground" htmlFor={`trabalhador-label-${uid}`}>
                 Trabalhador
               </Label>
               <p className="text-xs font-bold" id={`trabalhador-label-${uid}`}>
@@ -31,10 +28,7 @@ export function S2220ASO({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-3 flex items-center gap-3">
             <Calendar className="h-4 w-4 text-primary" />
             <div>
-              <Label
-                className="text-[9px] uppercase text-muted-foreground font-bold"
-                htmlFor={`data-do-exame-aso-label-${uid}`}
-              >
+              <Label className="text-overline text-muted-foreground" htmlFor={`data-do-exame-aso-label-${uid}`}>
                 Data do Exame (ASO)
               </Label>
               <p className="text-xs font-bold" id={`data-do-exame-aso-label-${uid}`}>
@@ -52,7 +46,7 @@ export function S2220ASO({ dados }: { dados: Record<string, unknown> }) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`tipo-de-exame-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`tipo-de-exame-label-${uid}`}>
               Tipo de Exame
             </Label>
             <p className="text-xs font-semibold" id={`tipo-de-exame-label-${uid}`}>
@@ -68,7 +62,7 @@ export function S2220ASO({ dados }: { dados: Record<string, unknown> }) {
             </p>
           </div>
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`resultado-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`resultado-label-${uid}`}>
               Resultado
             </Label>
             <div className="flex items-center gap-1.5" id={`resultado-label-${uid}`}>
@@ -94,10 +88,7 @@ export function S2240AgentesNocivos({ dados }: { dados: Record<string, unknown> 
         <CardContent className="p-3 flex items-center gap-3">
           <User className="h-4 w-4 text-primary" />
           <div>
-            <Label
-              className="text-[9px] uppercase text-muted-foreground font-bold"
-              htmlFor={`trabalhador-label-2-${uid}`}
-            >
+            <Label className="text-overline text-muted-foreground" htmlFor={`trabalhador-label-2-${uid}`}>
               Trabalhador
             </Label>
             <p className="text-xs font-bold" id={`trabalhador-label-2-${uid}`}>
@@ -122,12 +113,12 @@ export function S2240AgentesNocivos({ dados }: { dados: Record<string, unknown> 
               <Thermometer className="h-4 w-4 text-warning" />
               <div>
                 <p className="text-xs font-bold">Código Agente: {ag.codAgNoc}</p>
-                <p className="text-[10px] text-muted-foreground">Início da Condição: {d.dtIniCondic}</p>
+                <p className="text-caption text-muted-foreground">Início da Condição: {d.dtIniCondic}</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
               <AlertCircle className="h-3 w-3 text-warning" />
-              <span className="text-[10px] font-bold text-warning uppercase">Risco Detectado</span>
+              <span className="text-overline text-warning">Risco Detectado</span>
             </div>
           </div>
         ))}

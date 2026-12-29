@@ -63,7 +63,7 @@ export function PCDTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Pessoa com Deficiência (PCD)</CardTitle>
+        <CardTitle className="text-heading">Pessoa com Deficiência (PCD)</CardTitle>
         {data && !editing && (
           <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
             <Edit2 className="mr-1 h-4 w-4" />

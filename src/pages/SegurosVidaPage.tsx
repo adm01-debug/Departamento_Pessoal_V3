@@ -1,9 +1,15 @@
+import { formatCurrency } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -17,11 +23,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { formatarCpfDigitacao } from '@/lib/masks';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
@@ -29,6 +37,7 @@ import { beneficiariosSeguroService, segurosColaboradoresService } from '@/servi
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/contexts';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
@@ -103,11 +112,7 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
                 </div>
                 <div>
                   <Label htmlFor={idCampo2}>CPF</Label>
-                  <Input
-                    value={form.cpf}
-                    onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}
-                    id={idCampo2}
-                  />
+                  <CPFInput value={form.cpf} onChange={(v) => setForm((p) => ({ ...p, cpf: v }))} id={idCampo2} />
                 </div>
                 <div>
                   <Label htmlFor={idCampo3}>Parentesco</Label>
@@ -126,9 +131,14 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
                     id={idCampo4}
                   />
                 </div>
-                <Button onClick={() => criar.mutate()} disabled={!form.nome}>
+                <MutationButton
+                  mutation={criar}
+                  onClick={() => criar.mutate()}
+                  disabled={!form.nome}
+                  pendingLabel="Incluindo…"
+                >
                   Incluir
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -142,7 +152,7 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
             {ativos.map((b) => (
               <div key={b.id} className="flex items-center gap-2 text-sm p-1.5 rounded bg-background">
                 <span className="flex-1">
-                  {b.nome} {b.cpf ? `(${pii.cpf(b.cpf)})` : ''}
+                  {b.nome} {b.cpf ? `(${pii.canViewPii ? formatarCpfDigitacao(b.cpf) : pii.cpf(b.cpf)})` : ''}
                 </span>
                 <Badge variant="outline" className="text-xs">
                   {b.parentesco || '—'}
@@ -176,7 +186,16 @@ export default function SegurosVidaPage() {
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
-  const [tab, setTab] = useState('seguros');
+  const [tab, setTab] = useAbaNaUrl('seguros', [
+    'seguros',
+    'colaboradores',
+    'sinistros',
+  ]); /** Vínculo escolhido para desvincular: o diálogo só abre com clique explícito. */
+  const [vinculoParaRemover, setVinculoParaRemover] = useState<{
+    id: string;
+    seguro_vida_id: string | null;
+    colaborador?: { nome_completo: string | null } | null;
+  } | null>(null);
   const [excluirAlvo, setExcluirAlvo] = useState<{ id: string; seguradora: string | null } | null>(null);
   const [expandedSeguro, setExpandedSeguro] = useState<string | null>(null);
 
@@ -201,7 +220,7 @@ export default function SegurosVidaPage() {
     }
   };
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['seguros-vida', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('seguros_vida').select('*').order('created_at', { ascending: false });
@@ -413,7 +432,15 @@ export default function SegurosVidaPage() {
     },
   });
 
-  const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+  const fmt = (v: number | null) => (v ? formatCurrency(v) : '-');
+
+  /** Seguradora e apólice no lugar do id interno do registro. */
+  const nomeDoSeguro = (id: string | null): string => {
+    if (!id) return '—';
+    const s = data?.find((d) => d.id === id);
+    if (!s) return '—';
+    return `${s.seguradora} · ${s.numero_apolice ? `nº ${s.numero_apolice}` : 'sem número'}`;
+  };
 
   return (
     <PageLayout
@@ -518,6 +545,14 @@ export default function SegurosVidaPage() {
                 <div className="p-8 flex justify-center">
                   <Spinner />
                 </div>
+              ) : isError ? (
+                <div className="p-4">
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os seguros de vida"
+                    onTentarNovamente={() => void refetch()}
+                  />
+                </div>
               ) : (
                 <Table>
                   <TableHeader>
@@ -552,6 +587,7 @@ export default function SegurosVidaPage() {
                             <Button
                               variant="ghost"
                               size="sm"
+                              aria-expanded={expandedSeguro === r.id}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setExpandedSeguro(expandedSeguro === r.id ? null : r.id);
@@ -598,13 +634,7 @@ export default function SegurosVidaPage() {
                         )}
                       </>
                     ))}
-                    {!data?.length && (
-                      <TableRow>
-                        <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
-                          Nenhum seguro cadastrado
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {!data?.length && <TableEmpty colSpan={7} titulo="Nenhum seguro cadastrado" />}
                   </TableBody>
                 </Table>
               )}
@@ -663,13 +693,15 @@ export default function SegurosVidaPage() {
                       </SelectContent>
                     </Select>
                   </div>
-                  <Button
+                  <MutationButton
+                    mutation={vincular}
                     onClick={() => vincular.mutate()}
                     disabled={!vincForm.seguro_vida_id || !vincForm.colaborador_id}
                     className="w-full"
+                    pendingLabel="Vinculando…"
                   >
                     Vincular
-                  </Button>
+                  </MutationButton>
                 </div>
               </DialogContent>
             </Dialog>
@@ -693,29 +725,26 @@ export default function SegurosVidaPage() {
                     {vinculados.map((v) => (
                       <TableRow key={v.id}>
                         <TableCell className="font-medium">{v.colaborador?.nome_completo || '-'}</TableCell>
-                        <TableCell>{v.seguro_vida_id}</TableCell>
+                        <TableCell>
+                          <span className="block max-w-xs truncate" title={nomeDoSeguro(v.seguro_vida_id)}>
+                            {nomeDoSeguro(v.seguro_vida_id)}
+                          </span>
+                        </TableCell>
                         <TableCell>
                           <Button
                             variant="ghost"
                             size="icon"
                             aria-label={`Desvincular seguro de vida de ${v.colaborador?.nome_completo || 'colaborador'}`}
                             title="Desvincular seguro de vida"
-                            onClick={() =>
-                              v.seguro_vida_id && desvincular.mutate({ id: v.id, seguroVidaId: v.seguro_vida_id })
-                            }
+                            onClick={() => setVinculoParaRemover(v)}
+                            disabled={desvincular.isPending && desvincular.variables?.id === v.id}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </TableCell>
                       </TableRow>
                     ))}
-                    {vinculados.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={3} className="text-center text-muted-foreground py-8">
-                          Nenhum colaborador vinculado
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {vinculados.length === 0 && <TableEmpty colSpan={3} titulo="Nenhum colaborador vinculado" />}
                   </TableBody>
                 </Table>
               )}
@@ -841,32 +870,16 @@ export default function SegurosVidaPage() {
                       <TableRow key={s.id}>
                         <TableCell>{s.seguro?.seguradora || '-'}</TableCell>
                         <TableCell className="font-medium">{s.colaborador?.nome_completo || '-'}</TableCell>
-                        <TableCell className="capitalize">{s.tipo || '-'}</TableCell>
+                        <TableCell>{rotulo(s.tipo)}</TableCell>
                         <TableCell>
                           {s.data_sinistro ? dataLocal(s.data_sinistro.slice(0, 10)).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>
-                          <Badge
-                            variant={
-                              s.status === 'aberto'
-                                ? 'destructive'
-                                : s.status === 'em_analise'
-                                  ? 'secondary'
-                                  : 'default'
-                            }
-                          >
-                            {s.status || 'aberto'}
-                          </Badge>
+                          <StatusBadge status={s.status || 'aberto'} />
                         </TableCell>
                       </TableRow>
                     ))}
-                    {sinistros.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                          Nenhum sinistro
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {sinistros.length === 0 && <TableEmpty colSpan={5} titulo="Nenhum sinistro" />}
                   </TableBody>
                 </Table>
               )}
@@ -900,6 +913,30 @@ export default function SegurosVidaPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <ConfirmDialog
+        abertoExterno={!!vinculoParaRemover}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setVinculoParaRemover(null);
+        }}
+        titulo={`Desvincular ${vinculoParaRemover?.colaborador?.nome_completo ?? 'esta pessoa'} do seguro de vida?`}
+        descricao="A pessoa sai deste seguro. Para voltar, será preciso vincular de novo."
+        textoConfirmar="Desvincular"
+        pendente={!!vinculoParaRemover && desvincular.isPending}
+        onConfirm={async () => {
+          if (!vinculoParaRemover?.seguro_vida_id) return;
+          try {
+            await desvincular.mutateAsync({
+              id: vinculoParaRemover.id,
+              seguroVidaId: vinculoParaRemover.seguro_vida_id,
+            });
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setVinculoParaRemover(null);
+          }
+        }}
+      />
     </PageLayout>
   );
 }

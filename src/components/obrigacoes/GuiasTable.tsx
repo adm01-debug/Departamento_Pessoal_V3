@@ -1,5 +1,6 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AlertTriangle, CheckCircle } from 'lucide-react';
@@ -16,13 +17,6 @@ export type GuiaLinha = {
   status: string | null;
   /** Nulo = guia ainda não tem código de barras FEBRABAN, logo não é pagável. */
   codigo_barras?: string | null;
-};
-
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  vencida: 'bg-destructive/15 text-destructive border-0',
 };
 
 function formatCurrency(v: number) {
@@ -45,11 +39,11 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
         <TableHeader>
           <TableRow className="bg-muted/30">
             <TableHead className="font-display">Competência</TableHead>
-            <TableHead className="font-display">Valor</TableHead>
+            <TableHead className="font-display text-right">Valor</TableHead>
             <TableHead className="font-display">Vencimento</TableHead>
             <TableHead className="font-display">Status</TableHead>
-            <TableHead className="font-display">Pagamento</TableHead>
-            <TableHead className="font-display">Ações</TableHead>
+            <TableHead className="font-display">Código de barras</TableHead>
+            <TableHead className="font-display text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -64,8 +58,9 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
               const vencida = g.status !== 'paga' && g.data_vencimento && g.data_vencimento < hoje;
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
-                  <TableCell className="font-body font-medium">{g.competencia}</TableCell>
-                  <TableCell className="font-body font-semibold">
+                  <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
+                  <TableCell className="font-body font-semibold text-right tabular-nums">
+                    {' '}
                     {g.valor_total ? formatCurrency(Number(g.valor_total)) : '—'}
                   </TableCell>
                   <TableCell className="font-body text-sm">
@@ -78,14 +73,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                     )}
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      className={cn(
-                        'font-body text-xs',
-                        (vencida ? statusColors.vencida : g.status && statusColors[g.status]) || statusColors.pendente
-                      )}
-                    >
-                      {vencida ? 'Vencida' : g.status ? g.status.charAt(0).toUpperCase() + g.status.slice(1) : '—'}
-                    </Badge>
+                    {vencida || g.status ? <StatusBadge status={vencida ? 'vencida' : (g.status as string)} /> : '—'}
                   </TableCell>
                   <TableCell className="text-xs font-body" data-testid={`guia-pagamento-${g.id}`}>
                     {g.codigo_barras ? (
@@ -106,10 +94,11 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                           size="sm"
                           variant="outline"
                           className="rounded-lg text-xs "
+                          aria-label={`Marcar a guia de ${competenciaTexto(g.competencia)} como paga`}
                           onClick={() => onMarcarPaga(g.id, tabela)}
                         >
                           <CheckCircle className="h-3 w-3 mr-1" />
-                          Paga
+                          Marcar como paga
                         </Button>
                       )}
                     </div>
