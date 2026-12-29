@@ -197,7 +197,6 @@ const POR_PAGINA_PADRAO = 8;
  */
 const CLASSE_CABECALHO =
   "sticky top-0 z-sticky h-[28px] whitespace-nowrap bg-card px-[8px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
-  "sticky top-0 z-[1] h-[28px] whitespace-nowrap bg-card px-[8px] text-overline text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
 
 /**
  * COLAPSO DE COLUNA — sem tirar a célula da GRADE.

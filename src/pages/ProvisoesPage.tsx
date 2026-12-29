@@ -285,7 +285,6 @@ export default function ProvisoesPage() {
                   value={competencia}
                   onChange={(e) => setCompetencia(e.target.value)}
                   className="bg-background border border-border rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-primary/20 outline-hidden transition-all"
-                  className="bg-background border border-border/40 rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-ring outline-hidden transition-all"
                 />
               </div>
               <div className="flex items-center gap-2">
@@ -516,8 +515,6 @@ export default function ProvisoesPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-3 bg-muted/20 rounded-xl border border-border">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</p>
-                  <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
-                    <p className="text-overline text-muted-foreground mb-1">Status</p>
                     <Badge
                       variant={selectedLog.status === 'CONCLUIDO' ? 'success' : 'destructive'}
                       className="text-caption"
@@ -527,8 +524,6 @@ export default function ProvisoesPage() {
                   </div>
                   <div className="p-3 bg-muted/20 rounded-xl border border-border">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Duração</p>
-                  <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
-                    <p className="text-overline text-muted-foreground mb-1">Duração</p>
                     <p className="text-sm font-mono">{selectedLog.duracao_ms || 0}ms</p>
                   </div>
                 </div>

@@ -287,7 +287,7 @@ export default function FinanceiroBancarioPage() {
                   Competência
                 </Label>
                 <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                  <SelectTrigger id={idFolha} className="w-[250px] rounded-xl border-border/40">
+                  <SelectTrigger id={idFolha} className="w-[250px] rounded-xl border-border">
                     <SelectValue placeholder="Selecione a competência" />
                   </SelectTrigger>
                   <SelectContent>
@@ -299,19 +299,6 @@ export default function FinanceiroBancarioPage() {
                   </SelectContent>
                 </Select>
               </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-full sm:w-[250px] rounded-xl border-border/40">
-                  <SelectValue placeholder="Selecione a competência" />
-                </SelectTrigger>
-                <SelectContent>
-                  {folhas.map((f) => (
-                    <SelectItem key={f.id} value={f.id}>
-                      {f.competencia} - {f.tipo}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
               <Dialog open={configDialogOpen} onOpenChange={setConfigDialogOpen}>
                 <DialogTrigger asChild>
                   <Button variant="outline" className="rounded-xl gap-2 font-body border-border">
@@ -394,9 +381,6 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button type="submit" className="w-full">
-                      <Button type="submit" className="w-full rounded-xl">
-                        Salvar Configurações
                       <Button
                         type="submit"
                         className="w-full"
@@ -426,12 +410,6 @@ export default function FinanceiroBancarioPage() {
               </CardHeader>
               <CardContent className="p-4 pt-0">
                 <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
-              <CardContent>
-                <Button
-                  onClick={generateCNAB}
-                  disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl font-body h-11"
-                >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (

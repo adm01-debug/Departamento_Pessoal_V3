@@ -549,9 +549,6 @@ export default function PassivoTrabalhistaPage() {
       <Card className="border rounded-2xl shadow-xs overflow-hidden">
         <CardHeader className="bg-muted/30 border-b border-border">
           <CardTitle className="text-base font-display flex items-center gap-2">
-      <Card className="border border-border/30 rounded-2xl shadow-xs overflow-hidden">
-        <CardHeader className="bg-muted/30 border-b border-border/30">
-          <CardTitle className="text-heading font-display flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-warning" />
             Radar de Risco: Férias Próximas ao Dobro
           </CardTitle>

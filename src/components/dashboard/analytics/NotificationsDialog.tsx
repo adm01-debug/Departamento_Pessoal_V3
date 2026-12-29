@@ -39,9 +39,6 @@ export function NotificationsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col p-0 rounded-2xl border-border shadow-2xl glass">
         <DialogHeader className="p-6 pb-4 border-b border-border">
-      <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col p-0 border-border/40 shadow-2xl glass">
-      <DialogContent size="lg" className="max-h-[80vh] flex flex-col p-0 rounded-2xl border-border/40 shadow-2xl glass">
-        <DialogHeader className="p-6 pb-4 border-b border-border/10">
           <div className="flex items-center justify-between">
             <div>
               <DialogTitle>Central de Notificações</DialogTitle>

@@ -209,8 +209,6 @@ function DicaMarcador({
     >
       <div className="flex items-start justify-between gap-1 border-b border-border pb-1">
         <p className="min-w-0 truncate text-[11px] font-semibold leading-tight text-foreground">
-      <div className="flex items-start justify-between gap-1 border-b border-border/40 pb-1">
-        <p className="min-w-0 truncate text-caption font-semibold leading-tight text-foreground">
           {ponto.colaboradorNome}
         </p>
         <button

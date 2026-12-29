@@ -368,8 +368,7 @@ export function FilterChip({
             // no número e o chip mantém exatamente a mesma largura nos dois
             // estados (a barra de filtros nunca quebra, então não pode haver
             // salto de largura ao alternar ativo/inativo).
-            'rounded-md px-0.5 py-0.5 text-center text-badge font-semibold tabular-nums',
-            ativo ? 'bg-primary/20 text-primary' : 'text-muted-foreground/70'
+'rounded-md px-0.5 py-0.5 text-center text-badge font-semibold tabular-nums', ativo ?'bg-primary/20 text-primary':'text-muted-foreground/70'
           )}
         >
           {total}
@@ -402,7 +401,7 @@ export function FilterChip({
             // `padrao`: contador no formato `(n)`, herdando `primary-foreground`
             // no chip de tinta cheia.
             'tabular-nums',
-            ativo ? 'text-primary-foreground/70' : 'text-muted-foreground/60'
+            ativo ? 'text-primary-foreground/70' : 'text-muted-foreground'
           )}
         >
           ({total})

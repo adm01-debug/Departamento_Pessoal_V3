@@ -127,9 +127,6 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                       {insight.title}
                     </h4>
                     <span className="text-[9px] uppercase font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
-                  <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
-                    <h4 className="text-xs font-medium truncate">{insight.title}</h4>
-                    <span className="text-overline font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
                       Impacto {insight.impact}
                     </span>
                   </div>

@@ -112,10 +112,8 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               </TableCell>
               <TableCell className="text-center">
                 <span className="inline-flex items-center justify-center w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
-                  {s.dias_gozo || s.dias_ferias || '-'}
+                  {s.dias_gozo || s.dias_ferias ||'-'}
                 </span>
-              <TableCell className="px-3 py-1 text-right tabular-nums">
-                <span className="text-body font-semibold text-foreground">{s.dias_gozo || s.dias_ferias || '-'}</span>
               </TableCell>
               <TableCell className="px-3 py-1">
                 <div className="flex flex-col items-start">
@@ -155,7 +153,6 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-md">
-                    <DialogContent size="sm" className="rounded-2xl">
                       <DialogHeader>
                         <DialogTitle className="flex items-center gap-2">
                           <History className="h-5 w-5 text-primary" /> Trilha de Auditoria

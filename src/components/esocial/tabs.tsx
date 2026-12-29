@@ -249,16 +249,6 @@ export function ESocialConfigTab({
                     </Button>
                   )}
                   {excluirCertificado && (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Remover certificado ${c.subject ?? ''}`}
-                      className="w-7 rounded-lg text-muted-foreground hover:text-destructive"
-                      disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
-                      onClick={() => excluirCertificado({ id: c.id })}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </Button>
                     <ConfirmDialog
                       trigger={
                         <Button
@@ -441,11 +431,6 @@ export function ESocialEventDetailsDialog({
       }}
     >
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border shadow-elevated rounded-2xl">
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated">
-      <DialogContent
-        size="lg"
-        className="max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl"
-      >
         <DialogHeader className="p-6 pb-2">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-primary/10 rounded-xl">

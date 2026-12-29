@@ -79,7 +79,7 @@ export function AnalyticsAtencao({ atencao, index }: { atencao: PontoAtencao[]; 
       )}
 
       {atencao.length > 0 && (
-        <p className="mt-auto pt-2.5 text-[9.5px] leading-snug text-muted-foreground/80">
+        <p className="mt-auto pt-2.5 text-[9.5px] leading-snug text-muted-foreground">
           Regras: permanência &gt; 21 dias, vaga parada &gt; 15 dias e conversão &lt; 60%.
         </p>
       )}

@@ -22,17 +22,7 @@ const statusStyles: Record<string, { label: string }> = {
   fechado: { label: 'Fechado' },
 };
 
-function PipelineStep({
-  step,
-  status,
-  index,
-  isLast,
-}: {
-  step: (typeof stepConfig)[0];
-  status: string;
-  index: number;
-  isLast: boolean;
-}) {
+function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; status: string; index: number }) {
   const st = statusStyles[status] || statusStyles.pendente;
   const isDone = ['importado', 'conferido', 'executado', 'aprovado', 'fechado'].includes(status);
   const Icon = step.icon;
@@ -47,8 +37,8 @@ function PipelineStep({
       <div className="flex flex-col items-center">
         <div
           className={cn(
-            'relative p-3 rounded-2xl border-2 transition-all',
-            isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border/30',
+            'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
+            isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
             !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
           )}
         >
@@ -66,21 +56,15 @@ function PipelineStep({
       </div>
       <div className="min-w-0 flex-1 xl:w-full xl:flex-none">
         <p className={`text-label font-display font-semibold ${isDone ? 'text-success' : 'text-foreground'}`}>
-      <div className="flex-1 min-w-0">
-        <p className={cn('text-body font-display font-semibold', isDone ? 'text-success' : 'text-foreground')}>
           {step.label}
         </p>
         <p className="text-caption text-muted-foreground font-body">{step.desc}</p>
       </div>
       <Badge
         variant="outline"
-        className={cn(
-          'text-[10px] shrink-0 rounded-full',
-          isDone ? 'bg-success/10 text-success border-success/30' : ''
-        )}
+        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
       >
-        {st.label}
-      >
+        <span className="text-caption">{st.label}</span>
       </Badge>
     </motion.div>
   );
@@ -102,8 +86,6 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
           Pipeline de Processamento
           <Badge variant="outline" className="ml-auto rounded-full font-body">
             <span className="text-caption">{competencia}</span>
-          <Badge variant="outline" className="ml-auto text-badge rounded-full font-body">
-            {competencia}
           </Badge>
         </CardTitle>
       </CardHeader>

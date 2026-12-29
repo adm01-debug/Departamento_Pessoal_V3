@@ -36,7 +36,7 @@ export function NotificationBell() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-xs h-7 rounded-lg font-body"
+              className="h-7 text-xs  rounded-lg font-body"
               onClick={() => marcarTodasComoLidas()}
             >
               <CheckCheck className="h-3.5 w-3.5 mr-1" />
@@ -82,7 +82,6 @@ export function NotificationBell() {
         </ScrollArea>
         {recentes.length > 0 && (
           <div className="p-2 border-t border-border">
-          <div className="p-2 border-t border-border/20">
             <Button
               variant="ghost"
               className="w-full text-xs h-8 rounded-lg font-body"

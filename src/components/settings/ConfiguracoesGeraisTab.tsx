@@ -213,7 +213,6 @@ export function ConfiguracoesGeraisTab() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-md">
-              <DialogContent size="sm" className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle>Nova Chave de Configuração</DialogTitle>
                 </DialogHeader>
@@ -272,8 +271,6 @@ export function ConfiguracoesGeraisTab() {
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30 border-b border-border">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
                     <TableHead className="font-display font-semibold pl-6">Chave</TableHead>
                     <TableHead className="font-display font-semibold">Valor</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Atualizado em</TableHead>
@@ -286,8 +283,6 @@ export function ConfiguracoesGeraisTab() {
                       <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6 py-4">
                         {c.chave}
                       </TableCell>
-                      <TableCell className="font-mono text-[11px] font-bold text-primary pl-6">{c.chave}</TableCell>
-                      <TableCell className="font-mono text-[11px] font-bold text-primary pl-6 ">{c.chave}</TableCell>
                       <TableCell>
                         <Badge
                           variant="secondary"
@@ -362,7 +357,6 @@ export function ConfiguracoesGeraisTab() {
 
       <Dialog open={editando !== null} onOpenChange={(aberto) => !aberto && setEditando(null)}>
         <DialogContent className="max-w-md">
-        <DialogContent size="sm" className="rounded-2xl">
           <DialogHeader>
             <DialogTitle>Editar {editando?.chave}</DialogTitle>
           </DialogHeader>

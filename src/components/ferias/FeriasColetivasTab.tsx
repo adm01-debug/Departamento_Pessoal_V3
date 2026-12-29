@@ -202,7 +202,6 @@ export function FeriasColetivasTab() {
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-md">
-        <DialogContent size="sm" className="rounded-2xl">
           <DialogHeader>
             <DialogTitle>Gerar comunicados de férias coletivas</DialogTitle>
             <DialogDescription className="text-xs">

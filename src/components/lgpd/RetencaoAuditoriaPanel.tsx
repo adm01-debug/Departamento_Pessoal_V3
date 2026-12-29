@@ -53,7 +53,6 @@ export function RetencaoAuditoriaPanel() {
       <Card className="rounded-2xl">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-          <CardTitle className="text-heading flex items-center gap-2 font-heading">
             <Database className="h-4 w-4" />
             Retenção do log de auditoria (dp_audit_log)
           </CardTitle>

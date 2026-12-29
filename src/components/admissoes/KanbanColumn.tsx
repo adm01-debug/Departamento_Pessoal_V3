@@ -132,7 +132,6 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
             ))}
             {items.length === 0 && (
               <div className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-[10.5px] text-muted-foreground/60">
-              <div className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-caption text-muted-foreground/60">
                 Solte aqui
               </div>
             )}
@@ -145,7 +144,6 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
               size="sm"
               onClick={onAdicionar}
               className="h-8 w-full justify-center gap-1.5 rounded-lg border border-dashed border-border text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
-              className="h-8 w-full justify-center gap-1.5 rounded-lg border border-dashed border-border/60 text-caption font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
               Adicionar candidato

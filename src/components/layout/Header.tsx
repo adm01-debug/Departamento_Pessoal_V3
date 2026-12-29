@@ -31,11 +31,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
     <header
       role="banner"
       className={cn(
-        'flex items-center justify-between h-14 px-4 lg:px-6',
-        'border-b border-border bg-background/80 backdrop-blur-xl',
-        'flex items-center justify-between gap-3 h-14 px-4 lg:px-6',
-        'border-b border-border/40 bg-background/80 backdrop-blur-xl',
-        className
+'flex items-center justify-between h-14 px-4 lg:px-6', 'border-b border-border bg-background/80 backdrop-blur-xl',         className
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-4">
@@ -60,7 +56,6 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
         <button
           onClick={handleSearchClick}
           className="min-w-11 hidden md:flex items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border border-border hover:border-primary/40 hover:bg-muted/80 transition-all group cursor-pointer"
-          className="hidden md:flex min-w-11 overflow-hidden items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border border-border/30 hover:border-primary/40 hover:bg-muted/80 transition-all group cursor-pointer"
           aria-label="Buscar (⌘K)"
         >
           <Search className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />

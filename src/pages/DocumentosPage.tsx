@@ -295,7 +295,6 @@ export default function DocumentosPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9 rounded-xl border-border focus:ring-primary/20"
-              className="pl-9 rounded-xl border-border/40 focus:ring-ring"
             />
           </div>
           <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">
@@ -476,7 +475,6 @@ export default function DocumentosPage() {
           }}
         >
           <DialogContent className="max-w-md">
-          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
@@ -556,7 +554,6 @@ export default function DocumentosPage() {
           }}
         >
           <DialogContent className="max-w-md">
-          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <DialogTitle>Histórico do Documento</DialogTitle>
             </DialogHeader>
@@ -640,7 +637,7 @@ export default function DocumentosPage() {
                     <div>
                       <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                       <p className="text-sm text-muted-foreground">Arraste ou clique para selecionar</p>
-                      <p className="text-[10px] text-muted-foreground/60 mt-1">PDF, PNG, JPG até 10MB</p>
+                      <p className="text-[10px] text-muted-foreground mt-1">PDF, PNG, JPG até 10MB</p>
                     </div>
                   )}
                 </div>

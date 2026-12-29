@@ -89,15 +89,13 @@ function TipoVinculoCardShell({
           `xp` (roxo): no dark mode `--accent` é um cinza quase idêntico ao fundo
           do card — o badge ficava praticamente invisível — e o padrão do resto
           do sistema é o badge "chapado" (`bg-{cor}/10 text-{cor}`). */}
-      <CardHeader className="p-4 pb-2 flex flex-row items-start gap-2">
-        <div className="h-7 w-7 rounded-lg bg-[hsl(var(--xp))]/10 text-[hsl(var(--xp))] flex items-center justify-center shrink-0">
+      <CardHeader className="h-7 p-3 pb-2 flex flex-row items-start gap-2">
+        <div className="w-7 rounded-lg bg-[hsl(var(--xp))]/10 text-[hsl(var(--xp))] flex items-center justify-center shrink-0">
           <Briefcase className="h-4 w-4" />
         </div>
         <div>
           <CardTitle className="text-sm font-display">Tipo de Vínculo</CardTitle>
           <p className="text-caption text-muted-foreground">Distribuição por regime de contratação</p>
-          <CardTitle className="text-heading font-display">Tipo de Vínculo</CardTitle>
-          <p className="text-[11px] text-muted-foreground">Distribuição por regime de contratação</p>
         </div>
       </CardHeader>
       {children}

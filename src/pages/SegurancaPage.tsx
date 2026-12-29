@@ -192,9 +192,6 @@ export default function SegurancaPage() {
               Visão Geral
             </TabsTrigger>
             <TabsTrigger value="alerts" className="rounded-lg py-2 gap-2">
-          <TabsList className="p-1 border border-border/20 overflow-x-auto">
-            <TabsTrigger value="overview">Visão Geral</TabsTrigger>
-            <TabsTrigger value="alerts" className="gap-2">
               Alertas
               {alerts?.filter((a) => !a.resolved).length ? (
                 <Badge variant="destructive" className="h-4 px-1 min-w-[16px] text-[10px]">

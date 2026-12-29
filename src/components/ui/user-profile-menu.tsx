@@ -77,9 +77,6 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             >
               {user?.email || ''}
             </span>
-          <div className="hidden md:flex flex-col items-start">
-            <span className="text-sm font-medium font-body leading-tight">{user?.name || 'Usuário'}</span>
-            <span className="text-caption text-muted-foreground font-body leading-tight">{user?.email || ''}</span>
           </div>
         </Button>
       </DropdownMenuTrigger>

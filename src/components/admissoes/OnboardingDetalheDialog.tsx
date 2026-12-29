@@ -130,8 +130,7 @@ function LinhaTarefa({
         <Button
           size="sm"
           variant="ghost"
-          className="shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
-          className="h-7 shrink-0 gap-1 text-caption text-success hover:bg-success/10 hover:text-success"
+          className="h-7 shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
           disabled={concluindo}
           onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
@@ -322,7 +321,6 @@ export function OnboardingDetalheDialog({
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl"
-                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-modal-md -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card p-0 shadow-2xl"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"

@@ -64,7 +64,6 @@ export default function AdminSstDashboardPage() {
     <div className="container mx-auto p-6 space-y-6">
       <header>
         <h1 className="text-data tracking-tight">Dashboard SST</h1>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard SST</h1>
         <p className="text-muted-foreground mt-1">
           SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6
         </p>
@@ -73,18 +72,13 @@ export default function AdminSstDashboardPage() {
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <Gauge className="h-4 w-4" />
+            Conformidade ASO
           </CardTitle>
-          <p className="text-label text-muted-foreground flex items-center gap-2">
-            <Gauge className="h-4 w-4" />
-            Conformidade ASO
-          </p>
-            <Gauge className="h-4 w-4" />
-            Conformidade ASO
         </CardHeader>
         <CardContent>
           <div className="flex items-baseline gap-3">
             <span className="text-data">{conformidade}%</span>
-            <span className="text-5xl font-bold">{conformidade}%</span>
             <span className="text-sm text-muted-foreground">
               {data.asos.total - data.asos.vencidos} de {data.asos.total} válidos
             </span>
@@ -175,16 +169,12 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+          <Icon className={`h-4 w-4 ${toneClass}`} />
+          {title}
         </CardTitle>
-        <p className="text-label text-muted-foreground flex items-center gap-2">
-          <Icon className={`h-4 w-4 ${toneClass}`} />
-          {title}
-        </p>
-          <Icon className={`h-4 w-4 ${toneClass}`} />
-          {title}
       </CardHeader>
       <CardContent>
-        <div className={`text-3xl font-bold ${toneClass}`}>
+        <div className={`text-data ${toneClass}`}>
           {value}
           {suffix ?? ''}
         </div>

@@ -55,7 +55,7 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
     .join('');
 }
 
-const fmtDate = (d: string | Date) => format(new Date(d), 'dd/MM/yyyy', { locale: ptBR });
+const fmtDate = (d: string | Date) => format(dataLocal(d), 'dd/MM/yyyy', { locale: ptBR });
 const empresaNome = (e: ComunicadoColetivasInput['empresa']) => e.razao_social || e.nome || '—';
 
 function baseDoc() {

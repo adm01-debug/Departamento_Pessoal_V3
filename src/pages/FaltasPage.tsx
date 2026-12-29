@@ -211,40 +211,40 @@ export default function FaltasPage() {
       >
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="p-4 text-center">
+            <Card className="border shadow-elevated rounded-2xl">
+              <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground font-body">Total</p>
               </CardContent>
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="p-4 text-center">
+            <Card className="border shadow-elevated rounded-2xl">
+              <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-success">{stats.justificadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Justificadas</p>
               </CardContent>
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="p-4 text-center">
+            <Card className="border shadow-elevated rounded-2xl">
+              <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-destructive">{stats.injustificadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Injustificadas</p>
               </CardContent>
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="p-4 text-center">
+            <Card className="border shadow-elevated rounded-2xl">
+              <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-warning">{stats.pendentes}</p>
                 <p className="text-sm text-muted-foreground font-body">Pendentes</p>
               </CardContent>
             </Card>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="p-4 text-center">
+            <Card className="border shadow-elevated rounded-2xl">
+              <CardContent className="pt-4 text-center">
                 <p className="text-2xl font-display font-bold text-info">{stats.descontadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Descontadas</p>
               </CardContent>
@@ -252,7 +252,7 @@ export default function FaltasPage() {
           </motion.div>
         </div>
 
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70" />
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
@@ -422,7 +422,6 @@ export default function FaltasPage() {
                   <TableHead className="font-display font-semibold">Colaborador</TableHead>
                   <TableHead className="font-display font-semibold">Período</TableHead>
                   <TableHead className="font-display font-semibold text-right">Dias</TableHead>
-                  <TableHead className="font-display font-semibold text-right tabular-nums">Dias</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
                   <TableHead className="font-display font-semibold">Status</TableHead>
                   <TableHead className="font-display font-semibold">CID</TableHead>

@@ -146,8 +146,6 @@ export function FeedbackDetalheDialog({
       onOpenChange={onOpenChange}
       blocks={6}
       className="max-w-2xl border-border sm:rounded-lg"
-      size="lg"
-      className="border-border rounded-none sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       {/* ── Cabeçalho: colaborador · tipo · status · nota · estrelas · faixa ── */}

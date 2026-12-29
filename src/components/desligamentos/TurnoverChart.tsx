@@ -109,7 +109,6 @@ function TooltipEvolucao({
         })}
       </div>
       <div className="mt-1.5 flex items-center justify-between border-t border-border pt-1.5 text-[11px]">
-      <div className="mt-1.5 flex items-center justify-between border-t border-border/50 pt-1.5 text-caption">
         <span className="font-medium text-muted-foreground">Total</span>
         <span className="font-display font-semibold tabular-nums text-foreground">{total}</span>
       </div>

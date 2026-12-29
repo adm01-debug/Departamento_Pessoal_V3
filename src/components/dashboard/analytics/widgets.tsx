@@ -300,8 +300,6 @@ export function ESocialMonitorWidget() {
 
       <div className="p-3 rounded-xl bg-muted/20 border border-border space-y-2">
         <div className="flex justify-between text-[11px]">
-      <div className="p-3 rounded-xl bg-muted/20 border border-border/30 space-y-2">
-        <div className="flex justify-between text-caption">
           <span>Eventos S-1200</span>
           <span className="font-bold">148/150</span>
         </div>
@@ -312,15 +310,10 @@ export function ESocialMonitorWidget() {
 
       <div className="grid grid-cols-2 gap-2">
         <div className="p-2 rounded-lg border border-border bg-background/50 text-[10px]">
+          <p className="text-muted-foreground">Certificado</p>
+          <p className="font-bold text-success">Válido (224d)</p>
+        </div>
         <div className="p-2 rounded-lg border border-border bg-background/50 text-[10px]">
-        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-caption">
-          <p className="text-muted-foreground">Certificado</p>
-          <p className="font-bold text-success">Válido (224d)</p>
-        </div>
-        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-caption">
-          <p className="text-muted-foreground">Certificado</p>
-          <p className="font-bold text-success">Válido (224d)</p>
-        </div>
           <p className="text-muted-foreground">Último Envio</p>
           <p className="font-bold">Hoje, 14:30</p>
         </div>

@@ -172,8 +172,6 @@ export function SituacaoSaldosCard({ situacao, isLoading, index = 0 }: SituacaoS
       {/* Rodapé: o número que fecha a leitura da rosca — a soma dos saldos. */}
       <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border pt-[6px]">
         <p className="text-[11px] text-muted-foreground">Saldo atual somado</p>
-      <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border/40 pt-[6px]">
-        <p className="text-caption text-muted-foreground">Saldo atual somado</p>
         <p
           className={cn(
             'text-[13px] font-semibold tabular-nums',

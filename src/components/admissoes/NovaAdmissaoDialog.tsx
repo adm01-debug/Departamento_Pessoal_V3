@@ -198,7 +198,6 @@ export function NovaAdmissaoDialog({
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto border bg-background [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)] shadow-elevated rounded-2xl"
-                className="fixed left-[50%] top-[50%] z-50 w-full max-w-modal-lg translate-x-[-50%] translate-y-[-50%] overflow-hidden border bg-background shadow-lg sm:rounded-lg"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"

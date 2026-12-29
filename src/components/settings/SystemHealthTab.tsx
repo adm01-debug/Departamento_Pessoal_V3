@@ -231,33 +231,6 @@ export function SystemHealthTab() {
           </Card>
         )}
 
-        {/* Cleanup Results */}
-        {cleanupResult && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
-            <div className="h-[2px] bg-gradient-to-r from-orange-500 to-red-500" />
-            <CardHeader className="pb-4">
-              <CardTitle className="font-display flex items-center gap-2">
-                <Trash2 className="h-5 w-5 text-orange-500" /> Resumo de Higienização
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-1">
-              {Object.entries(cleanupResult.results || {}).map(([key, val]: [string, number]) => (
-                <div
-                  key={key}
-                  className="flex justify-between py-2 border-b border-border/10 last:border-0 text-sm font-body px-2"
-                >
-                  <span className="text-muted-foreground capitalize">{key.replace(/_/g, ' ')}</span>
-                  <span className="font-bold text-orange-600">-{val}</span>
-                </div>
-              ))}
-              <div className="pt-4 mt-2 flex justify-between items-center border-t border-border/30">
-                <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Total Removido</span>
-                <span className="text-2xl font-display font-bold text-primary">{cleanupResult.total_cleaned}</span>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
         {/* Backup Results */}
         {backupResult && (
           <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
@@ -303,7 +276,6 @@ export function SystemHealthTab() {
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest">Registros Totais</p>
                   <p className="text-data">{backupTotal}</p>
-                  <p className="text-3xl font-display font-bold text-blue-600">{backupTotal}</p>
                 </div>
               </div>
             </CardContent>

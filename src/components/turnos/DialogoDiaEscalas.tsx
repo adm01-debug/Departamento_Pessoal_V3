@@ -89,8 +89,6 @@ export function DialogoDiaEscalas({
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
       className="sm:max-w-[560px] sm:rounded-2xl"
-      size="md"
-      className="rounded-none sm:rounded-2xl"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>

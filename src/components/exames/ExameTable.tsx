@@ -153,15 +153,6 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                           </Tooltip>
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
-                                size="icon"
-                                variant="ghost"
-                                aria-label="Excluir"
-                                className="w-7 rounded-lg"
-                                onClick={() => onExcluir(r.id)}
-                              >
-                                <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                              </Button>
                               <ConfirmDialog
                                 trigger={
                                   <Button
@@ -235,15 +226,6 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                         onClick={() => onEditar(r)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label="Excluir"
-                        className="w-7"
-                        onClick={() => onExcluir(r.id)}
-                      >
-                        <Trash2 className="h-3.5 w-3.5 text-destructive" />
                       </Button>
                       <ConfirmDialog
                         trigger={

@@ -141,7 +141,6 @@ export default function EmpresaFormPage() {
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-muted/50 rounded-xl p-1 border border-border w-full justify-start overflow-x-auto no-scrollbar">
-          <TabsList className="p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}
@@ -240,7 +239,7 @@ export default function EmpresaFormPage() {
                         <ShieldCheck
                           className={cn(
                             'h-5 w-5 transition-colors',
-                            watch('ativa') ? 'text-success' : 'text-muted-foreground/30'
+                            watch('ativa') ? 'text-success' : 'text-muted-foreground'
                           )}
                         />
                         <Switch
@@ -331,7 +330,7 @@ export default function EmpresaFormPage() {
           </TabsContent>
         </Tabs>
 
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end pt-6 border-t border-border/20">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end pt-6 border-t border-border">
           <Button
             type="button"
             variant="outline"
@@ -342,7 +341,6 @@ export default function EmpresaFormPage() {
           </Button>
           <Button
             className="rounded-xl bg-gradient-to-r from-primary to-primary-glow w-full shadow-glow sm:w-auto"
-            className="rounded-xl px-12 shadow-glow"
             onClick={handleSubmit((data) => mutation.mutate(data))}
             disabled={mutation.isPending}
           >

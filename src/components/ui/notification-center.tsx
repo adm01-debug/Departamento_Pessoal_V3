@@ -64,7 +64,7 @@ export function NotificationCenter() {
               variant="ghost"
               size="sm"
               onClick={() => marcarTodasComoLidas()}
-              className="text-xs h-7 gap-1 text-muted-foreground hover:text-foreground"
+              className="h-7 text-xs  gap-1 text-muted-foreground hover:text-foreground"
             >
               <Check className="h-3 w-3" />
               Marcar todas

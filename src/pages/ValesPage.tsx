@@ -1,6 +1,5 @@
-import { currentCompetenciaLocal, todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { formatCurrency } from '@/utils/format';
-import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
+import { currentCompetenciaLocal, todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';

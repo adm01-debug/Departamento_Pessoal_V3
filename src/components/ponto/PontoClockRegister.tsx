@@ -333,8 +333,7 @@ export function PontoClockRegister({
         </CardHeader>
         <CardContent>
           <BatidasRecusadas />
-          <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-          <div className="text-data font-display font-bold text-center mb-4 tabular-nums">
+          <div className="text-data font-display font-bold text-center mb-8 tabular-nums">
             {time.toLocaleTimeString('pt-BR')}
           </div>
           <p className="text-center text-sm text-muted-foreground font-body mb-4">
@@ -475,7 +474,6 @@ export function PontoClockRegister({
                   stroke="currentColor"
                   strokeWidth="8"
                   fill="transparent"
-                  className="text-primary-glow/20"
                   className="text-primary"
                   opacity={0.2}
                 />

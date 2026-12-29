@@ -256,11 +256,8 @@ function DetalheEventoDialog({
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className={cn(
-                  'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]',
-                  'grid gap-4'
+                className={cn( 'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]', 'grid gap-4'
                 )}
-                className="fixed left-[50%] top-[50%] z-50 w-full max-w-modal-lg -translate-x-1/2 -translate-y-1/2 border bg-background p-5 shadow-lg sm:rounded-lg"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -335,8 +332,6 @@ function DetalheEventoDialog({
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                           eSocial
                         </p>
-                      <div className="mt-1 rounded-xl border border-border/40 bg-muted/30 p-3">
-                        <p className="text-overline text-muted-foreground">eSocial</p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-foreground">
                           <span className="inline-flex items-center gap-1.5 font-medium">
                             <FileCheck2 className="h-3.5 w-3.5 text-muted-foreground" /> {evento.evento_esocial}
@@ -988,14 +983,6 @@ export default function AuditoriaAdmissoesContent() {
                     <TableHead className="w-[116px] pr-5 text-right text-[10.5px] uppercase tracking-wider">
                       Ações
                     </TableHead>
-                  <TableRow className="border-border/40 hover:bg-transparent">
-                    <TableHead className="w-[132px] pl-5 text-overline">Data/Hora</TableHead>
-                    <TableHead className="min-w-[300px] text-overline">Evento</TableHead>
-                    <TableHead className="w-[224px] text-overline">Candidato</TableHead>
-                    <TableHead className="w-[168px] min-w-[168px] text-overline">Etapa</TableHead>
-                    <TableHead className="w-[126px] text-overline">Status</TableHead>
-                    <TableHead className="w-[204px] text-overline">Responsável</TableHead>
-                    <TableHead className="w-[116px] pr-5 text-right text-overline">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 {/* CASCATA DAS LINHAS: mecanismo COMPARTILHADO (`CascadeTableBody`
@@ -1213,8 +1200,6 @@ export default function AuditoriaAdmissoesContent() {
             {/* Rodapé do bloco — contagem do recorte + atalho para os logs do sistema */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/20 px-4 py-2.5">
               <p className="text-[11px] text-muted-foreground">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/40 bg-muted/20 px-4 py-2.5">
-              <p className="text-caption text-muted-foreground">
                 Exibindo <span className="font-medium tabular-nums text-foreground">{lista.length}</span> de{' '}
                 <span className="font-medium tabular-nums text-foreground">{resumo.total}</span> evento
                 {resumo.total === 1 ? '' : 's'}
@@ -1223,8 +1208,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
-                className="h-7 gap-1.5 rounded-lg px-2 text-caption text-muted-foreground"
+                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

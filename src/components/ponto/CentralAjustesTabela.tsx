@@ -257,9 +257,7 @@ function LinhaAjuste({
         }
       }}
       className={cn(
-        'cursor-pointer border-border focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',
-        'cursor-pointer border-border/25 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring focus-visible:outline-hidden',
-        LINHA_HOVER
+'cursor-pointer border-border focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',         LINHA_HOVER
       )}
     >
       <TableCell className={CELULA} onClick={(evento) => evento.stopPropagation()}>

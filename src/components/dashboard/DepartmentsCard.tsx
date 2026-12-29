@@ -31,9 +31,7 @@ export function DepartmentsCard({ departamentos, isLoading }: DepartmentsCardPro
 
   // min-h reduzido (400→300), acompanhando HeadcountOverviewCard (mesma linha).
   return (
-    <Card className="flex h-[250px] flex-col overflow-hidden border border-border/60 rounded-xl">
-      <CardHeader className="p-4 pb-1.5 space-y-0">
-        <CardTitle className="flex items-center gap-2.5 text-base">
+    <Card className="flex h-[250px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-1.5 space-y-0">
         <CardTitle className="text-heading flex items-center gap-2.5">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">

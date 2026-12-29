@@ -779,8 +779,6 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
               <DialogPrimitive.Content asChild forceMount>
                 <motion.div
                   className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border bg-card p-0 shadow-2xl sm:rounded-lg"
-                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border/40 bg-card p-0 shadow-elevated"
-                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-modal-xl -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border/40 bg-card p-0 shadow-2xl sm:rounded-lg"
                   style={{ transformOrigin: 'top center' }}
                   variants={SHELL_CASCATA}
                   initial="closed"
@@ -1119,7 +1117,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                     <span className={cn('shrink-0 text-xs', st.className)}>{st.label}</span>
                                     <ChevronRight
                                       className={cn(
-                                        'h-4 w-4 shrink-0 text-muted-foreground/40 transition-transform',
+                                        'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
                                         aberto && 'rotate-90'
                                       )}
                                     />
@@ -1195,8 +1193,6 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               RH nunca conseguia abrir o documento enviado. */}
                           <div className="mt-3 border-t border-border pt-2">
                             <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                          <div className="mt-3 border-t border-border/40 pt-2">
-                            <h4 className="mb-1 px-2 text-overline font-medium text-muted-foreground">
                               Arquivos enviados pelo candidato
                             </h4>
                             <ArquivosAdmissaoLista admissaoId={a.id} empresaId={a.empresa_id} />

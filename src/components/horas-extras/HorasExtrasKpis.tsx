@@ -90,9 +90,6 @@ const ICONE = 'h-[17px] w-[17px]';
 const VALOR = 'shrink-0 text-data';
 const ROTULO = 'min-w-0 truncate text-[11px] font-medium leading-tight text-muted-foreground';
 const AUXILIAR = 'mt-[5px] truncate text-[10px] leading-tight text-muted-foreground';
-const VALOR = 'shrink-0 text-[21px] font-semibold leading-none tabular-nums text-foreground';
-const ROTULO = 'min-w-0 truncate text-caption font-medium leading-tight text-muted-foreground';
-const AUXILIAR = 'mt-[5px] truncate text-caption leading-tight text-muted-foreground';
 
 /** Uma superfície: ícone em bloco + valor em destaque + rótulo e texto auxiliar. */
 function Indicador({

@@ -115,12 +115,6 @@ export function PendenciasDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 rounded-2xl border-border shadow-2xl glass">
         <DialogHeader className="p-6 pb-4 border-b border-border bg-gradient-to-r from-primary/5 via-transparent to-transparent">
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 border-border/40 shadow-2xl glass">
-      <DialogContent
-        size="xl"
-        className="max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 rounded-2xl border-border/40 shadow-2xl glass"
-      >
-        <DialogHeader className="p-6 pb-4 border-b border-border/10 bg-gradient-to-r from-primary/5 via-transparent to-transparent">
           <div className="flex items-center justify-between">
             <div>
               <DialogTitle className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
@@ -349,8 +343,6 @@ export function PendenciasDetailDialog({
                           <Tabs defaultValue="highlights" className="w-full">
                             <TabsList className="grid grid-cols-2 h-8 mb-3 bg-muted/50 p-1">
                               <TabsTrigger value="highlights" className="text-control py-1">
-                            <TabsList className="grid grid-cols-2 mb-3 p-1">
-                              <TabsTrigger value="highlights" className="text-[10px] py-1">
                                 Destaques Críticos
                               </TabsTrigger>
                               <TabsTrigger value="history" className="text-control py-1">
@@ -402,8 +394,6 @@ export function PendenciasDetailDialog({
                             <TabsContent value="history" className="mt-0">
                               <div className="p-4 rounded-xl bg-muted/20 border border-border">
                                 <div className="flex items-center justify-between text-[10px] mb-3 pb-2 border-b border-border">
-                              <div className="p-4 rounded-xl bg-muted/20 border border-border/10">
-                                <div className="flex items-center justify-between text-caption mb-3 pb-2 border-b border-border/5">
                                   <span className="font-bold text-muted-foreground uppercase">Campo</span>
                                   <span className="font-bold text-muted-foreground uppercase text-right">
                                     Comparação (De → Para)

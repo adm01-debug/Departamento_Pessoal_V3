@@ -135,8 +135,8 @@ export function SystemStatusCard() {
   ];
 
   return (
-    <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border border-border/60 rounded-xl">
-      <CardHeader className="p-4 pb-1.5 space-y-0">
+    <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border rounded-xl">
+      <CardHeader className="p-3 pb-1.5 space-y-0">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-heading flex items-center gap-1.5 whitespace-nowrap">
             <Activity

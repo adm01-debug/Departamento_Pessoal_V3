@@ -118,8 +118,6 @@ const ICONE = 'h-[15px] w-[15px]';
  */
 const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
 const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-data';
-const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-caption font-medium leading-[1.15] text-muted-foreground';
-const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-[20px] font-semibold leading-none tabular-nums text-foreground';
 
 /** `+14h15` para crédito e `-3h45` para débito (o formatador segue o do sistema). */
 function horasComSinalTexto(horas: number): string {
@@ -395,8 +393,7 @@ export function BancoHorasKpis({
               variant="outline"
               onClick={onVerSaldosNegativos}
               disabled={!onVerSaldosNegativos || situacao.negativos === 0}
-              className="ml-auto  shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
-              className="ml-auto h-[20px] shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-caption "
+              className="h-[20px] ml-auto  shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
             >
               Ver lista
               <ArrowRight className="h-[10px] w-[10px]" aria-hidden />

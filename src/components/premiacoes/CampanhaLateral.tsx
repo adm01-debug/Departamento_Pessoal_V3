@@ -182,7 +182,7 @@ export function CampanhaLateral({
                         >
                           {acao.objeto} · {acao.detalhe}
                         </span>
-                        {desde && <span className="shrink-0 text-[10.5px] text-muted-foreground/80">{desde}</span>}
+                        {desde && <span className="shrink-0 text-[10.5px] text-muted-foreground">{desde}</span>}
                       </span>
                     </span>
                   </button>
@@ -204,7 +204,7 @@ export function CampanhaLateral({
           os registros e terminando na MESMA linha da borda inferior da tabela. */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 5))}
-        className="flex flex-1 flex-col rounded-[14px] border border-border/50 bg-card/60 p-4 2xl:min-h-0"
+        className="flex flex-1 flex-col rounded-[14px] border border-border bg-card/60 p-4 2xl:min-h-0"
       >
         {/* O link do cabeçalho entra na MESMA cascata da coluna, como os
             registros logo abaixo: em "Próximas ações" os itens já nasciam
@@ -265,7 +265,7 @@ export function CampanhaLateral({
                       >
                         {evento.objeto ?? evento.descricao}
                       </span>
-                      {quando && <span className="shrink-0 text-[10.5px] text-muted-foreground/80">{quando}</span>}
+                      {quando && <span className="shrink-0 text-[10.5px] text-muted-foreground">{quando}</span>}
                     </span>
                   </span>
                 </motion.li>
@@ -310,7 +310,7 @@ export function CampanhaLateral({
                 <div className="space-y-1">
                   <p className="text-xs leading-relaxed text-foreground/90">{acao.objeto}</p>
                   <p className="text-xs leading-relaxed text-muted-foreground">{acao.detalhe}</p>
-                  {desde && <p className="text-[11px] text-muted-foreground/80">Em aberto {desde}</p>}
+                  {desde && <p className="text-[11px] text-muted-foreground">Em aberto {desde}</p>}
                 </div>
                 <div className="flex justify-end pt-0.5">
                   <button

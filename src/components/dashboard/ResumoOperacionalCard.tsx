@@ -120,9 +120,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
   }
 
   return (
-    <Card className="flex h-[280px] flex-col overflow-hidden border border-border/60 rounded-xl">
-      <CardHeader className="p-4 pb-2 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+    <Card className="flex h-[280px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-2 space-y-0">
         <CardTitle className="text-heading flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
@@ -130,7 +128,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
           </div>
           Resumo Operacional
         </CardTitle>
-        <p className="text-overline text-muted-foreground/60 mt-0.5 normal-case tracking-normal">
+        <p className="text-overline text-muted-foreground mt-0.5 normal-case tracking-normal">
           Hoje é um bom dia para manter o foco!
         </p>
       </CardHeader>

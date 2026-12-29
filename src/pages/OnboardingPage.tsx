@@ -764,7 +764,6 @@ export default function OnboardingPage() {
               <Tabs key="jornada" value={activeTab} onValueChange={trocarAba} className="w-full space-y-3">
                 <motion.div custom={REVELA.abas} variants={cardVariants} initial="hidden" animate="visible">
                   <TabsList className="relative inline-grid h-auto grid-cols-2 gap-0 rounded-xl border border-border bg-muted/40 p-1">
-                  <TabsList className="relative inline-grid grid-cols-2 gap-0 border border-border/40 p-1">
                     {/* MESMA animação do toggle "Tabela/Cards" (GestaoCandidatos):
                     um indicador único que desliza por `transform` (CSS puro/GPU)
                     em vez de trocar a borda estática. `SlidingIndicator` é a peça

@@ -182,31 +182,6 @@ export default function DesignSystemPage() {
       {/* ═══ TYPOGRAPHY ═══ */}
       <Section title="Tipografia" icon={Type} delay={0.25}>
         <Card variant="elevated">
-          <CardContent className="p-6 space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-                Titulos — Outfit (font-display)
-              </p>
-              <h1 className="text-4xl font-display font-bold tracking-tight">Heading 1 — Display Bold</h1>
-              <h2 className="text-3xl font-display font-semibold">Heading 2 — Display Semibold</h2>
-              <h3 className="text-2xl font-display font-medium">Heading 3 — Display Medium</h3>
-              <h4 className="text-xl font-display font-medium">Heading 4 — Display Medium</h4>
-            </div>
-            <div className="border-t border-border pt-4 space-y-2">
-                Body — Plus Jakarta Sans
-            <div className="border-t border-border/30 pt-4 space-y-2">
-              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-                Body — Plus Jakarta Sans
-              </p>
-              <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
-              <p className="text-base font-body font-medium">
-                Body Medium — The quick brown fox jumps over the lazy dog.
-              </p>
-              <p className="text-base font-body font-semibold">
-                Body Semibold — The quick brown fox jumps over the lazy dog.
-              </p>
-              <p className="text-sm font-body text-muted-foreground">Caption — Texto auxiliar e descrições.</p>
-              <p className="text-xs font-body uppercase tracking-wider text-muted-foreground">Overline — LABEL STYLE</p>
           <CardContent className="p-6">
             <div className="divide-y divide-border">
               {escalaTipografica.map((t) => (
@@ -269,7 +244,6 @@ export default function DesignSystemPage() {
           <Card variant="default">
             <CardHeader>
               <CardTitle className="text-base">Default</CardTitle>
-              <CardTitle className="text-heading">Default</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground font-body">Card padrão com shadow-card.</p>
@@ -278,7 +252,6 @@ export default function DesignSystemPage() {
           <Card variant="elevated">
             <CardHeader>
               <CardTitle className="text-base">Elevated</CardTitle>
-              <CardTitle className="text-headinginging">Elevated</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground font-body">Sombra elevada com hover float.</p>
@@ -287,7 +260,6 @@ export default function DesignSystemPage() {
           <Card variant="glass">
             <CardHeader>
               <CardTitle className="text-base">Glass</CardTitle>
-              <CardTitle className="text-heading">Glass</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground font-body">Glassmorphism com blur.</p>
@@ -296,7 +268,6 @@ export default function DesignSystemPage() {
           <Card variant="flat">
             <CardHeader>
               <CardTitle className="text-base">Flat</CardTitle>
-              <CardTitle className="text-heading">Flat</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground font-body">Sem sombra, borda sutil.</p>
@@ -305,7 +276,6 @@ export default function DesignSystemPage() {
           <Card variant="interactive">
             <CardHeader>
               <CardTitle className="text-base">Interactive</CardTitle>
-              <CardTitle className="text-heading">Interactive</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground font-body">Hover com lift e glow.</p>
@@ -314,7 +284,6 @@ export default function DesignSystemPage() {
           <Card variant="gradient" gradient="from-primary to-primary-glow">
             <CardHeader className="relative">
               <CardTitle className="text-base">Gradient</CardTitle>
-              <CardTitle className="text-heading">Gradient</CardTitle>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-sm text-muted-foreground font-body">Top border com gradiente.</p>
@@ -382,40 +351,10 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
-              className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
-            { name: 'glow-sm', class: 'shadow-glow-sm' },
-            { name: 'glow-lg', class: 'shadow-glow-lg' },
-            { name: 'elegant', class: 'shadow-elegant' },
-          ].map((s) => (
-            <div
-              key={s.name}
-              className={cn(
-                'h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center',
-                s.class
-              )}
-            >
-              <p className="text-xs font-mono text-muted-foreground">{s.name}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ═══ ANIMATIONS ═══ */}
-      <Section title="Animações" icon={Flame} delay={0.55}>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { name: 'fade-in', class: 'animate-fade-in' },
-            { name: 'slide-up', class: 'animate-slide-up' },
-            { name: 'scale-in', class: 'animate-scale-in' },
-            { name: 'bounce-in', class: 'animate-bounce-in' },
-            { name: 'float', class: 'animate-float' },
-            { name: 'glow-pulse', class: 'animate-glow-pulse' },
-            { name: 'pop', class: 'animate-pop' },
-            { name: 'wiggle', class: 'animate-wiggle' },
           ].map((a) => (
             <div
               key={a.name}
-              className="h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center"
+              className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />
               <p className="text-[10px] font-mono text-muted-foreground ml-2">{a.name}</p>

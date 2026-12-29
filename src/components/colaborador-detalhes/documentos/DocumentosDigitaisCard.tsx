@@ -172,8 +172,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               </p>
             </div>
           </div>
-          <Button size="sm" className="px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
-          <Button size="sm" className="h-7 px-3 text-control shrink-0" onClick={() => setOpen(true)}>
+          <Button size="sm" className="h-7 px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-3 w-3" />
             Novo documento
           </Button>
@@ -267,11 +266,6 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                   <TableHead className="px-2 text-[11px] font-medium text-center">Upload em</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Validade</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-right">Ações</TableHead>
-                  <TableHead className="h-8 px-2 text-overline font-medium">Documento</TableHead>
-                  <TableHead className="h-8 px-2 text-overline font-medium text-center">Tipo</TableHead>
-                  <TableHead className="h-8 px-2 text-overline font-medium text-center">Upload em</TableHead>
-                  <TableHead className="h-8 px-2 text-overline font-medium text-center">Validade</TableHead>
-                  <TableHead className="h-8 px-2 text-overline font-medium text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

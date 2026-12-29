@@ -33,7 +33,6 @@ export function ColaboradorFilters({
 }) {
   return (
     <div className="flex flex-col gap-4 mb-6 bg-card p-4 rounded-2xl border border-border shadow-xs">
-    <div className="flex flex-col gap-4 mb-4 bg-card p-3 rounded-2xl border border-border shadow-xs">
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -42,13 +41,11 @@ export function ColaboradorFilters({
             value={currentFilters.search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="pl-9 rounded-xl border-border focus:ring-primary/20"
-            className="pl-9 rounded-xl border-border/40 focus:ring-ring"
           />
         </div>
         <div className="flex gap-2 flex-wrap md:flex-nowrap">
           <Select onValueChange={onStatusChange} value={currentFilters.status}>
             <SelectTrigger className="w-[140px] rounded-xl border-border">
-            <SelectTrigger className="w-full md:w-[140px] rounded-xl border-border">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -63,7 +60,6 @@ export function ColaboradorFilters({
 
           <Select onValueChange={onDeptoChange} value={currentFilters.departamento}>
             <SelectTrigger className="w-[180px] rounded-xl border-border">
-            <SelectTrigger className="w-full md:w-[180px] rounded-xl border-border">
               <SelectValue placeholder="Departamento" />
             </SelectTrigger>
             <SelectContent>
@@ -78,7 +74,6 @@ export function ColaboradorFilters({
 
           <Select onValueChange={onCargoChange} value={currentFilters.cargo}>
             <SelectTrigger className="w-[180px] rounded-xl border-border">
-            <SelectTrigger className="w-full md:w-[180px] rounded-xl border-border">
               <SelectValue placeholder="Cargo" />
             </SelectTrigger>
             <SelectContent>

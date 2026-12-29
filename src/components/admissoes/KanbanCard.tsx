@@ -166,7 +166,7 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         // Sombra: `shadow-card` existe desde a E047 (`theme.extend.boxShadow`), então
         // esta sombra curta resolve; `shadow-float` continua inexistente e resolve para
         // `none`. `shadow-md` no hover é o default do Tailwind, que continua disponível.
-        'group cursor-grab space-y-2 rounded-xl border border-border/50 bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
+        'group cursor-grab space-y-2 rounded-xl border border-border bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
         tom.bordaHover,
         dragging && 'rotate-1 border-primary/40 shadow-lg ring-2 ring-primary/30'
       )}
@@ -186,7 +186,6 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
       {/* DEPARTAMENTO — chip pequeno */}
       {item.departamento && (
         <span className="inline-flex max-w-full items-center truncate rounded-md border border-border bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium leading-tight text-muted-foreground">
-        <span className="inline-flex max-w-full items-center truncate rounded-md border border-border/50 bg-muted/40 px-1.5 py-0.5 text-caption font-medium leading-tight text-muted-foreground">
           {item.departamento}
         </span>
       )}
@@ -194,8 +193,6 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
       {/* BLOCO CONTEXTUAL DA ETAPA — rótulo + status + progresso + alertas */}
       <div className="rounded-lg border border-border bg-muted/20 px-2 py-1.5">
         <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">{ctx.rotulo}</p>
-      <div className="rounded-lg border border-border/40 bg-muted/20 px-2 py-1.5">
-        <p className="text-overline text-muted-foreground/70">{ctx.rotulo}</p>
 
         <p className="mt-0.5 flex items-center gap-1.5 text-caption leading-snug text-foreground/90">
           <status.icone className={cn('h-3.5 w-3.5 shrink-0', tom.tinta)} />

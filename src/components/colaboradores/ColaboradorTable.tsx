@@ -143,7 +143,6 @@ export function ColaboradorTable({
       animate="visible"
       className="rounded-2xl border border-border overflow-hidden shadow-elevated bg-card relative"
     >
-    <motion.div custom={6} variants={cardVariants} initial="hidden" animate="visible" className="relative">
       {isFetching && (
         <div className="absolute inset-0 bg-background/50 backdrop-blur-[1px] flex items-center justify-center z-10">
           <Spinner size="md" />

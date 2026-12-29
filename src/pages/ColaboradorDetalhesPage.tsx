@@ -307,10 +307,10 @@ export default function ColaboradorDetalhesPage() {
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
                   <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
-                  <p className="text-overline st text-muted-foreground">Status</p>
-                  <Badge variant={colaborador.status === 'ativo' ? 'default' : 'secondary'} className="rounded-full">
-                    {colaborador.status}
-                  </Badge>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
+                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-overline st text-muted-foreground">Admissão</p>
@@ -324,7 +324,6 @@ export default function ColaboradorDetalhesPage() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">CPF</p>
-                  <p className="text-overline st text-muted-foreground">Documento</p>
                   <p className="font-mono text-sm">{colaborador.cpf ? pii.cpf(colaborador.cpf) : '—'}</p>
                 </div>
               </div>
@@ -469,7 +468,7 @@ export default function ColaboradorDetalhesPage() {
                           {eventosDetalhados.slice(0, 3).map((e) => (
                             <div
                               key={`${e.titulo}-${e.dataFormatada}`}
-                              className="flex items-center gap-3 p-3 rounded-xl border border-border/30 bg-muted/20"
+                              className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20"
                             >
                               <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                                 <e.icon className="h-4 w-4 text-primary" />
@@ -496,27 +495,6 @@ export default function ColaboradorDetalhesPage() {
                     </CardContent>
                   </Card>
                 </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold truncate">{e.titulo}</p>
-                              <p className="text-caption text-muted-foreground">
-                                {e.dataFormatada}
-                                {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
-                              </p>
-                            </div>
-                            <Badge variant={e.badge.tone} size="sm" className="shrink-0">
-                              {e.badge.label}
-                            </Badge>
-                          </div>
-                        ))}
-                        <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
-                          {eventosDetalhados.length > 3
-                            ? `Ver todos os ${eventosDetalhados.length} eventos`
-                            : 'Ver detalhes'}
-                        </Button>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
               </div>
             )}
           </TabsContent>

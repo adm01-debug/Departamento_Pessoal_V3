@@ -263,7 +263,6 @@ export default function RubricasPage() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-lg">
-              <DialogContent size="md" className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle>{editId ? 'Editar Rubrica' : 'Nova Rubrica'}</DialogTitle>
                 </DialogHeader>
@@ -467,21 +466,21 @@ export default function RubricasPage() {
                         {r.incide_inss ? (
                           <CheckCircle className="h-4 w-4 text-success mx-auto" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-muted-foreground/30 mx-auto" />
+                          <XCircle className="h-4 w-4 text-muted-foreground mx-auto" />
                         )}
                       </TableCell>
                       <TableCell className="text-center">
                         {r.incide_irrf ? (
                           <CheckCircle className="h-4 w-4 text-success mx-auto" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-muted-foreground/30 mx-auto" />
+                          <XCircle className="h-4 w-4 text-muted-foreground mx-auto" />
                         )}
                       </TableCell>
                       <TableCell className="text-center">
                         {r.incide_fgts ? (
                           <CheckCircle className="h-4 w-4 text-success mx-auto" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-muted-foreground/30 mx-auto" />
+                          <XCircle className="h-4 w-4 text-muted-foreground mx-auto" />
                         )}
                       </TableCell>
                       <TableCell className="text-center">
