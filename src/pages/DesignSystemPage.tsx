@@ -182,7 +182,15 @@ export default function DesignSystemPage() {
       {/* ═══ TYPOGRAPHY ═══ */}
       <Section title="Tipografia" icon={Type} delay={0.25}>
         <Card variant="elevated">
-          <CardContent className="p-6">
+          <CardContent className="p-6 space-y-4">
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
+                Titulos: Outfit (font-display)
+              </p>
+              <p className="text-xs text-muted-foreground font-body">
+                Texto: Plus Jakarta Sans (font-body / font-sans)
+              </p>
+            </div>
             <div className="divide-y divide-border">
               {escalaTipografica.map((t) => (
                 <div key={t.token} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
