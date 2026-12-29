@@ -16,6 +16,8 @@ import { KanbanMes } from '@/components/ferias/programacao/KanbanMes';
 import { NovaProgramacaoDialog } from '@/components/ferias/programacao/NovaProgramacaoDialog';
 import { RejeitarDialog } from '@/components/ferias/programacao/RejeitarDialog';
 import { PageLayout } from '@/components/layout';
+import { PedidosDaEquipe } from '@/components/equipe/PedidosDaEquipe';
+import { useSoGestor } from '@/hooks/usePedidosDaEquipe';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const ANOS = [new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1];
@@ -32,6 +34,7 @@ export default function FeriasProgramacaoPage() {
   const { hasRole } = useAuth();
   const isRH = hasRole('admin') || hasRole('rh');
   const canManage = isRH;
+  const soGestor = useSoGestor();
 
   const [ano, setAno] = useState<number>(new Date().getFullYear());
   const [status, setStatus] = useState<ProgramacaoStatus | 'all'>('all');
@@ -51,6 +54,18 @@ export default function FeriasProgramacaoPage() {
       convertido: data.filter((p) => p.status === 'convertido').length,
     };
   }, [data]);
+
+  // O gestor não lê a programação da empresa: recebe só o que espera por ele, de quem responde a ele.
+  if (soGestor) {
+    return (
+      <PageLayout
+        title="Programação Anual de Férias"
+        description="Aprove ou recuse a sugestão de quem responde a você. A etapa seguinte é do RH."
+      >
+        <PedidosDaEquipe tipos={['programacao_ferias']} titulo="Programação de férias para você decidir" />
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout
