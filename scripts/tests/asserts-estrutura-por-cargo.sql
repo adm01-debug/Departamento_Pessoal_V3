@@ -60,13 +60,13 @@ UPDATE public.colaboradores SET cargo_id = (SELECT id FROM public.cargos WHERE n
 SELECT pg_temp.confere('chefia: saiu um, volta o outro', pg_temp.chefe('Sistemas Teste') = 'c9', pg_temp.chefe('Sistemas Teste'));
 
 -- substitutos: dois juntos, ausencia e papel
-SELECT pg_temp.confere('substituto: os dois juntos, na ordem', r = 'c4 1 t t,c9 2 t t', r) FROM (SELECT pg_temp.tenta('3', 'SELECT string_agg(concat_ws('' '', right(colaborador_id::text, 2), ordem, juntos, presente), '','' ORDER BY ordem) FROM public.quem_substitui(''00000000-0000-4000-8000-0000000000c3'')') r) t;
+SELECT pg_temp.confere('substituto: os dois juntos, na ordem', r = 'c4 1 t t,c9 2 t t', r) FROM (SELECT pg_temp.tenta('2', 'SELECT string_agg(concat_ws('' '', right(colaborador_id::text, 2), ordem, juntos, presente), '','' ORDER BY ordem) FROM public.quem_substitui(''00000000-0000-4000-8000-0000000000c3'')') r) t;
 SET LOCAL session_replication_role = replica;
 INSERT INTO public.afastamentos(colaborador_id, empresa_id, tipo, data_inicio, data_fim_prevista) SELECT '00000000-0000-4000-8000-0000000000c9', '00000000-0000-4000-8000-0000000000a1', (enum_range(NULL::public.tipo_afastamento))[1], current_date - 1, current_date + 5;
 SET LOCAL session_replication_role = origin;
 SELECT pg_temp.confere('substituto: afastado hoje, presente depois', h = 'c4 t,c9 f' AND d = 'c4 t,c9 t', h || ' | ' || d) FROM (SELECT pg_temp.tenta('2', q || ')') h, pg_temp.tenta('2', q || ', current_date + 30)') d
   FROM (SELECT 'SELECT string_agg(concat_ws('' '', right(colaborador_id::text, 2), presente), '','' ORDER BY ordem) FROM public.quem_substitui(''00000000-0000-4000-8000-0000000000c3''' q) z) t;
-SELECT pg_temp.confere('substituto: usuario ' || n || ' nao ve', r ~ 'Sem permiss', r) FROM (SELECT n, pg_temp.tenta(n, 'SELECT count(*) FROM public.quem_substitui(''00000000-0000-4000-8000-0000000000c3'')') r FROM unnest(ARRAY['4', '5']) n) t;
+SELECT pg_temp.confere('substituto: usuario ' || n || ' nao ve', r ~ 'Sem permiss', r) FROM (SELECT n, pg_temp.tenta(n, 'SELECT count(*) FROM public.quem_substitui(''00000000-0000-4000-8000-0000000000c3'')') r FROM unnest(ARRAY['3', '4', '5']) n) t; -- 3 e gestor, mas nao o direto de c3
 SELECT format('INSERT INTO public.cargos_substitutos(cargo_id, substituto_id, empresa_id, ordem) VALUES (%L, %L, ''00000000-0000-4000-8000-0000000000a1'', 1) RETURNING 1', (SELECT id FROM public.cargos WHERE nome = 'Vendedor' AND ativo LIMIT 1), (SELECT id FROM public.cargos WHERE nome = 'Analista Teste')) AS cmd_subst \gset
 SELECT pg_temp.confere('substituto: ' || t, r ~ e, r) FROM (VALUES ('comum nao define', '4', 'row-level'), ('gestor nao define', '3', 'row-level'), ('RH de outra empresa nao define', '5', 'row-level'), ('RH define', '2', '^1$')) x(t, n, e), LATERAL (SELECT pg_temp.tenta(n, :'cmd_subst') r) y;
 
