@@ -224,6 +224,38 @@ Deno.test('seguro-desemprego 2026: valores à mão nas três faixas', () => {
   assertEquals(parcela(9000, '2026-01-10'), 2424.11); // até 10/01/2026 vale a de 2025
 });
 
+// Rescisão de exemplo, pessoa fictícia, toda conferida à mão. O mesmo caso está
+// em src/utils/__tests__/rescisaoCalc.test.ts: tela e servidor dão o mesmo valor.
+Deno.test('rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa causa', () => {
+  const r = calcularRescisaoMotor({
+    salarioBase: 4500,
+    dataAdmissao: '2023-02-06',
+    dataDesligamento: '2026-08-20',
+    tipo: 'sem_justa_causa',
+    avisoTrabalhado: false,
+    feriasVencidas: false,
+    saldoFGTS: 14000,
+    dependentes: 1,
+  });
+  assertEquals(r.saldoSalario, 2903.23); // 4.500 ÷ 31 × 20
+  assertEquals(r.diasAviso, 39); // 30 + 3 anos completos × 3
+  assertEquals(r.avisoIndenizado, 5850); // 4.500 ÷ 30 × 39; projeta até 28/09/2026
+  assertEquals(r.feriasProporcionais, 3000); // 8/12: 06/02 a 28/09
+  assertEquals(r.tercoFerias, 1000);
+  assertEquals(r.decimoTerceiro, 3375); // 9/12: setembro conta, com 28 dias
+  assertEquals(r.totalProventos, 16128.23);
+  // Saldo: 121,57 + 115,36 + 0,04. 13º, em separado: 121,57 + 115,36 + 56,65.
+  assertEquals(r.inss, 530.55);
+  assertEquals(r.irrf, 0); // os dois rendimentos ficam abaixo de R$ 5.000 (Lei 15.270/2025)
+  assertEquals(r.totalLiquido, 15597.68);
+  assertEquals(r.fgtsRescisao, 970.25); // 8% de 2.903,23 + 5.850 + 3.375
+  assertEquals(r.multaFGTS, 5988.1); // 40% de 14.970,25, fora do líquido
+  // Acima de R$ 3.703,99 vale o teto de 2026, e não o de 2024 (R$ 2.313,74).
+  assertEquals(r.seguroDesemprego.valorParcela, 2518.65);
+  assertEquals(r.seguroDesemprego.parcelas, 5);
+  assertEquals('tabelasProvisorias' in r, false);
+});
+
 Deno.test('na opção de recusar, rescisão sem tabela de INSS publicada não é calculada', () => {
   comPolitica('recusar', () =>
     assertThrows(
