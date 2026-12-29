@@ -74,52 +74,47 @@ beforeEach(() => {
   captured.queryData.clear();
   captured.isAdmin = true;
   captured.queryData.set('comissao-pode-ajustar', true);
-  captured.queryData.set('parametros-comissao', [
-    { nome: 'comissao.percentual_padrao', valor: '4' },
-    { nome: 'comissao.percentual.closer', valor: '4' },
-    { nome: 'comissao.percentual.sdr', valor: '5' },
-  ]);
+  captured.queryData.set('parametros-comissao', [{ nome: 'comissao.percentual_padrao', valor: '4' }]);
 });
 
 const campo = (label: string) => screen.getByLabelText(label) as HTMLInputElement;
 
 describe('ComissaoConfigTab', () => {
-  it('mostra o percentual vigente de cada papel', () => {
+  it('mostra só o percentual padrão: Closer e SDR são regras de cargo', () => {
     render(<ComissaoConfigTab />);
     expect(screen.getByText('Percentual de Comissão')).toBeInTheDocument();
     expect(campo('Percentual padrão').value).toBe('4');
-    expect(campo('Closer').value).toBe('4');
-    expect(campo('SDR').value).toBe('5');
+    expect(screen.queryByLabelText('Closer')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('SDR')).not.toBeInTheDocument();
   });
 
   it('fica em modo leitura para quem não é a Diretora Financeira', () => {
     captured.queryData.set('comissao-pode-ajustar', false);
     render(<ComissaoConfigTab />);
-    expect(campo('Closer')).toBeDisabled();
-    expect(screen.queryByRole('button', { name: /Salvar percentuais/i })).not.toBeInTheDocument();
+    expect(campo('Percentual padrão')).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /Salvar percentual/i })).not.toBeInTheDocument();
     expect(screen.getByText(/modo leitura/i)).toBeInTheDocument();
   });
 
-  it('salva só o papel alterado pela RPC auditável', async () => {
+  it('salva o padrão pela RPC auditável', async () => {
     render(<ComissaoConfigTab />);
-    fireEvent.change(campo('Closer'), { target: { value: '5' } });
-    fireEvent.click(screen.getByRole('button', { name: /Salvar percentuais/i }));
+    fireEvent.change(campo('Percentual padrão'), { target: { value: '5' } });
+    fireEvent.click(screen.getByRole('button', { name: /Salvar percentual/i }));
 
     await waitFor(() =>
       expect(rpcMock).toHaveBeenCalledWith('salvar_comissao_percentual', {
         _empresa_id: 'empresa-1',
-        _papel: 'closer',
+        _papel: 'padrao',
         _percentual: 5,
       })
     );
-    expect(rpcMock).not.toHaveBeenCalledWith('salvar_comissao_percentual', expect.objectContaining({ _papel: 'sdr' }));
     expect(toast.success).toHaveBeenCalled();
   });
 
   it('recusa percentual fora de 0–100 sem chamar a RPC', async () => {
     render(<ComissaoConfigTab />);
-    fireEvent.change(campo('Closer'), { target: { value: '120' } });
-    fireEvent.click(screen.getByRole('button', { name: /Salvar percentuais/i }));
+    fireEvent.change(campo('Percentual padrão'), { target: { value: '120' } });
+    fireEvent.click(screen.getByRole('button', { name: /Salvar percentual/i }));
 
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(rpcMock).not.toHaveBeenCalledWith('salvar_comissao_percentual', expect.anything());

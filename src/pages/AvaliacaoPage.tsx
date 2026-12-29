@@ -82,6 +82,7 @@ import {
   getMockPdis,
   isDesempenhoMockEnabled,
 } from '@/mocks/desempenhoMock';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /**
  * Navegação da área — mesma ordem, rótulos e ícones de antes (nada de conteúdo
@@ -268,6 +269,7 @@ export default function AvaliacaoPage() {
     data: ciclos = [],
     isLoading: loadCiclos,
     isError: erroCiclos,
+    refetch: recarregarCiclos,
   } = useQuery({
     queryKey: ['ciclos_avaliacao', empresaAtual?.id],
     queryFn: async (): Promise<any[]> =>
@@ -1229,7 +1231,13 @@ export default function AvaliacaoPage() {
                     </div>
                   </SelectTrigger>
                   <SelectContent onKeyDownCapture={focarLixeiraNoTab}>
-                    {ciclos.length === 0 ? (
+                    {erroCiclos && ciclos.length === 0 ? (
+                      <EstadoErroConsulta
+                        variante="compacto"
+                        titulo="Não foi possível carregar os ciclos de avaliação"
+                        onTentarNovamente={() => void recarregarCiclos()}
+                      />
+                    ) : ciclos.length === 0 ? (
                       <SelectItem value="__vazio" disabled>
                         Nenhum ciclo cadastrado
                       </SelectItem>
@@ -1246,7 +1254,7 @@ export default function AvaliacaoPage() {
                                 data-acao-ciclo
                                 aria-label={`Excluir ciclo ${c.nome}`}
                                 title="Excluir ciclo"
-                                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground/70 opacity-0 transition-opacity hover:text-destructive-vivid focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover/ciclo:text-destructive-vivid group-hover/ciclo:opacity-100 group-focus-within/ciclo:opacity-100"
+                                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground opacity-0 transition-opacity hover:text-destructive-vivid focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover/ciclo:text-destructive-vivid group-hover/ciclo:opacity-100 group-focus-within/ciclo:opacity-100"
                                 onPointerDown={(e) => e.stopPropagation()}
                                 onPointerUp={(e) => e.stopPropagation()}
                                 onClick={(e) => {

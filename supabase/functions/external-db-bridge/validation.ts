@@ -173,8 +173,14 @@ export const RPC_ALLOWLIST = new Set<string>([
   // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
   // e-mail autorizado) e gravam historico append-only. Ver
   // 20261215140000_comissao_percentual_parametro.sql.
-  "comissao_pode_ajustar", "comissao_percentual_vigente",
+  "comissao_pode_ajustar", "comissao_pode_ver", "comissao_percentual_vigente",
   "salvar_comissao_percentual", "autorizar_comissao_percentual",
+  // Comissao por cargo e por pessoa (20261225110000): todas checam
+  // comissao_pode_ajustar() por dentro.
+  "comissao_por_colaborador", "comissao_regras_listar",
+  "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
+  // Conferencia de cadastro (20261227090000): so o RH da empresa, checado por dentro.
+  "colaborador_conferencia_resolver",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
@@ -183,7 +189,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
   // ponto / AFDT / AEJ
-  "registrar_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
+  "registrar_batida_ponto", "corrigir_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
   // revogação da assinatura do espelho: a RPC valida has_role(uid,'admin') e
   // grava a evidência em ponto_espelhos_revogacoes por dentro. Sem ela na
   // allowlist a tela de espelhos assinados não desfaz uma assinatura errada.
@@ -216,6 +222,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // dentro; a empresa nao e apagada (prazo legal de guarda do dado
   // trabalhista). Chamada so pela tela /empresas, por admin.
   "qa154_encerrar_empresa",
+  "qa154_reativar_empresa",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
   // Consome a pendencia de desconto disciplinar no holerite da competencia

@@ -73,23 +73,46 @@ export const RETENCAO_MAX_TENTATIVAS = 20;
  * A data de referência é `criado_em`; registros gravados antes deste campo
  * existir caem no `timestamp` da batida, que nunca é posterior à entrada na
  * fila — o limite continua conservador.
+ *
+ * Batida recusada por permissão não vence: fica guardada, com o motivo, até quem
+ * pode registrar entrar no aparelho. Passado o prazo, sai só a foto e a localização
+ * dela (`semAnexo`), que é o que não pode acumular no aparelho.
  */
 export function separarExpirados(
   fila: OfflineRegistro[],
   agoraMs: number = Date.now()
-): { validos: OfflineRegistro[]; expirados: OfflineRegistro[] } {
+): { validos: OfflineRegistro[]; expirados: OfflineRegistro[]; semAnexo: string[] } {
   const limiteMs = RETENCAO_MAX_DIAS * 24 * 60 * 60 * 1000;
   const validos: OfflineRegistro[] = [];
   const expirados: OfflineRegistro[] = [];
+  const semAnexo: string[] = [];
   for (const r of fila) {
     const referencia = Date.parse(r.criado_em || r.timestamp);
     const velho = Number.isFinite(referencia) && agoraMs - referencia > limiteMs;
     const tentativasDemais = (r.tentativas ?? 0) >= RETENCAO_MAX_TENTATIVAS;
-    if (velho || tentativasDemais) expirados.push(r);
+    if (r.recusa) {
+      const temAnexo = r.has_photo_in_idb || !!r.foto_base64 || r.latitude !== undefined || r.longitude !== undefined;
+      validos.push(velho && temAnexo ? semFotoNemLocal(r) : r);
+      if (velho && temAnexo) semAnexo.push(r.id);
+    } else if (velho || tentativasDemais) expirados.push(r);
     else validos.push(r);
   }
-  return { validos, expirados };
+  return { validos, expirados, semAnexo };
 }
+
+function semFotoNemLocal({
+  latitude: _lat,
+  longitude: _lng,
+  precisao: _prec,
+  foto_base64: _foto,
+  has_photo_in_idb: _idb,
+  ...r
+}: OfflineRegistro): OfflineRegistro {
+  return r;
+}
+
+/** Códigos de recusa que dependem de quem está logado, não da batida. */
+const RECUSA_POR_PERMISSAO = new Set(['FORBIDDEN', 'TENANT_MISMATCH']);
 
 /**
  * Item ponto-jorn-0278: teto de registros na fila local. Sem limite, um aparelho
@@ -182,7 +205,11 @@ async function removerEnviados(idsEnviados: string[]): Promise<{ restante: Offli
  * Regrava a fila lendo o localStorage no momento da gravação: o que outra aba
  * enfileirou durante o await é preservado, e os registros que falharam no lote voltam.
  */
-async function gravarFilaPreservando(idsEnviados: string[], falhas: OfflineRegistro[]) {
+async function gravarFilaPreservando(
+  idsEnviados: string[],
+  falhas: OfflineRegistro[],
+  recusas: Map<string, NonNullable<OfflineRegistro['recusa']>>
+) {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
   const atual = stored ? await decryptQueue(stored) : [];
   const novas = atual.filter((r) => !idsEnviados.includes(r.id));
@@ -190,7 +217,9 @@ async function gravarFilaPreservando(idsEnviados: string[], falhas: OfflineRegis
   // Volta a versão que está na fila, não a do lote: a do lote leva a foto embutida
   // e devolveria foto e GPS que a saída do sistema acabou de retirar.
   const naFila = new Map(atual.map((r) => [r.id, r]));
-  const restante = [...novas, ...falhas.filter((f) => !idsNovos.has(f.id)).map((f) => naFila.get(f.id) ?? f)];
+  const restante = [...novas, ...falhas.filter((f) => !idsNovos.has(f.id)).map((f) => naFila.get(f.id) ?? f)].map(
+    (r) => (recusas.has(r.id) ? { ...r, recusa: recusas.get(r.id) } : r)
+  );
   if (restante.length === 0) {
     localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
   } else {
@@ -227,6 +256,8 @@ export interface OfflineRegistro {
   criado_em?: string;
   /** Quantas sincronizações já tentaram enviar este registro. */
   tentativas?: number;
+  /** O servidor recusou por permissão: motivo mostrado na tela até alguém tratar. */
+  recusa?: { motivo: string; em: string };
 }
 
 interface OfflineSyncResponse {
@@ -234,13 +265,15 @@ interface OfflineSyncResponse {
   success_count?: number;
   error_count?: number;
   errors?: number;
-  details?: { id: string }[];
+  details?: { id: string; error?: string; code?: string }[];
   /** Batidas recusadas porque o colaborador registra no relógio da unidade (não voltam à fila). */
   rejected_usa_relogio?: { id?: string }[];
   /** Batidas recusadas pelo relógio do servidor (futuro, formato inválido ou além de 30 dias) — não voltam à fila. */
   rejected_fora_da_janela?: { id?: string; code?: string }[];
   /** QA 204: payload fora do schema (campo errado, UUID malformado, tipo desconhecido) — recusa definitiva, não volta à fila. */
   rejected_invalid_payload?: { id?: string; code?: string; campo?: string }[];
+  /** Viraram pedido de ajuste: saem da fila e esperam o RH ou o gestor. */
+  aguardando_aprovacao?: { id?: string }[];
   /** Batidas antigas gravadas, mas marcadas para o RH conferir. */
   marcadas_para_conferencia?: { id?: string; atraso_horas?: number }[];
 }
@@ -273,6 +306,11 @@ export function avisoBatidaForaDaJanelaQuiosque(qtd: number): string {
   return `${qtd} batida(s) offline não foram aceitas por estarem fora da janela de horário permitida.`;
 }
 
+/** Batida da própria pessoa feita sem internet: o horário é do aparelho, então alguém confere antes de valer. */
+export function avisoBatidaAguardandoAprovacao(qtd: number): string {
+  return `${qtd} batida(s) feita(s) sem internet foram enviadas para aprovação. Entram no ponto quando o RH ou o gestor aprovar.`;
+}
+
 /** Variante para o quiosque do aviso de batida retroativa. */
 export function avisoBatidaRetroativaQuiosque(qtd: number): string {
   return `${qtd} batida(s) offline foram registradas com atraso e ficaram marcadas para conferência do RH.`;
@@ -293,6 +331,7 @@ async function executarSync(): Promise<{
   recusadasRelogio: number;
   foraDaJanela: number;
   retroativas: number;
+  aguardandoAprovacao?: number;
   filaIlegivel?: boolean;
 }> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
@@ -302,7 +341,16 @@ async function executarSync(): Promise<{
   // envio. O descarte é logado sem CPF/foto; a foto correspondente vai junto.
   {
     const lida = stored ? await decryptQueue(stored) : [];
-    const { validos, expirados } = separarExpirados(lida);
+    const { validos, expirados, semAnexo } = separarExpirados(lida);
+    if (semAnexo.length > 0) {
+      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await encryptQueue(validos));
+      try {
+        const db = await pontoOfflineService.openDB();
+        for (const id of semAnexo) await db.delete('photos', id);
+      } catch {
+        /* IndexedDB indisponível: o registro já não aponta para a foto */
+      }
+    }
     if (expirados.length > 0) {
       loggerService.error(
         '[OfflineSync] Registros descartados por validade maxima',
@@ -342,7 +390,9 @@ async function executarSync(): Promise<{
   let recusadasRelogio = 0;
   let foraDaJanela = 0;
   let retroativas = 0;
+  let aguardandoAprovacao = 0;
   const remaining: OfflineRegistro[] = [];
+  const recusas = new Map<string, NonNullable<OfflineRegistro['recusa']>>();
 
   // Notificar monitoramento sobre início do sync
   await (
@@ -405,17 +455,19 @@ async function executarSync(): Promise<{
       continue;
     }
 
-    synced += data.success_count ?? Number(data.success);
+    const paraAprovar = data.aguardando_aprovacao?.length ?? 0;
+    aguardandoAprovacao += paraAprovar;
+    synced += (data.success_count ?? Number(data.success)) - paraAprovar;
     recusadasRelogio += data.rejected_usa_relogio?.length ?? 0;
     foraDaJanela += data.rejected_fora_da_janela?.length ?? 0;
     retroativas += data.marcadas_para_conferencia?.length ?? 0;
     // Recusas definitivas (relógio da unidade, fora da janela ou payload inválido)
     // NÃO voltam à fila e não contam como erro: o servidor as recusou de propósito.
-    const recusas =
+    const recusasDefinitivas =
       (data.rejected_usa_relogio?.length ?? 0) +
       (data.rejected_fora_da_janela?.length ?? 0) +
       (data.rejected_invalid_payload?.length ?? 0);
-    errors += Math.max(0, (data.error_count || data.errors || 0) - recusas);
+    errors += Math.max(0, (data.error_count || data.errors || 0) - recusasDefinitivas);
 
     // Mantém na fila apenas os registros desta fatia que falharam de verdade.
     const definitivas = new Set(
@@ -428,20 +480,31 @@ async function executarSync(): Promise<{
         .filter((id): id is string => !!id)
     );
     const failedIds = new Set((data.details ?? []).map((d) => d.id));
+    for (const d of data.details ?? []) {
+      if (d.code && RECUSA_POR_PERMISSAO.has(d.code)) {
+        recusas.set(d.id, { motivo: d.error || 'Sem permissão para registrar', em: new Date().toISOString() });
+      }
+    }
     for (const item of fatia) {
       if (failedIds.has(item.id) && !definitivas.has(item.id)) remaining.push(item);
     }
   }
 
+  const paraAprovacao = aguardandoAprovacao > 0 ? { aguardandoAprovacao } : {};
   if (synced === 0 && errors > 0 && remaining.length === fatias.flat().length) {
-    // Nada entrou: não regravar fila, só reportar (comportamento anterior).
+    // Nada entrou: a fila fica como está, só com o motivo de quem foi recusado.
+    if (recusas.size > 0) await gravarFilaPreservando(idsEnviados, remaining, recusas);
     await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
+    window.dispatchEvent(new Event('ponto-offline-updated'));
     return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
   }
   // Notificar monitoramento sobre conclusão
   await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
 
-  if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0 || foraDaJanela > 0)) {
+  if (
+    remaining.length === 0 &&
+    (synced > 0 || errors > 0 || recusadasRelogio > 0 || foraDaJanela > 0 || aguardandoAprovacao > 0)
+  ) {
     // Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.
     const { restante, restanteIds } = await removerEnviados(idsEnviados);
     // Limpar fotos do IndexedDB apenas dos itens enviados
@@ -463,9 +526,10 @@ async function executarSync(): Promise<{
         await db.delete('photos', item.id);
       }
     }
-    await gravarFilaPreservando(idsEnviados, remaining);
+    await gravarFilaPreservando(idsEnviados, remaining, recusas);
   }
-  return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
+  window.dispatchEvent(new Event('ponto-offline-updated'));
+  return { synced, errors, recusadasRelogio, foraDaJanela, retroativas, ...paraAprovacao };
 }
 
 export const pontoOfflineService = {
@@ -536,7 +600,9 @@ export const pontoOfflineService = {
     queue.push(entryWithId);
     if (queue.length > FILA_MAX_REGISTROS) {
       const descartados = queue.length - FILA_MAX_REGISTROS;
-      queue = queue.slice(descartados);
+      // Batida recusada por permissão é a última a sair: ela espera alguém tratar.
+      let aDescartar = descartados;
+      queue = queue.filter((r) => r.recusa || aDescartar-- <= 0);
       loggerService.error(
         '[OfflineSync] Fila local acima do teto; registros mais antigos descartados',
         { descartados, teto: FILA_MAX_REGISTROS },
@@ -570,6 +636,7 @@ export const pontoOfflineService = {
     recusadasRelogio: number;
     foraDaJanela: number;
     retroativas: number;
+    aguardandoAprovacao?: number;
     ignorado?: boolean;
     filaIlegivel?: boolean;
   }> => {
@@ -615,9 +682,7 @@ export const pontoOfflineService = {
         preservarFilaIlegivel(stored);
         localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
       } else {
-        const minima = fila.map(
-          ({ latitude: _lat, longitude: _lng, precisao: _prec, foto_base64: _foto, has_photo_in_idb: _idb, ...r }) => r
-        );
+        const minima = fila.map(semFotoNemLocal);
         localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await encryptQueue(minima));
         retidas = minima.length;
       }
@@ -642,5 +707,11 @@ export const pontoOfflineService = {
     } catch (e) {
       return 0;
     }
+  },
+
+  /** Batidas recusadas por permissão que esperam alguém tratar. */
+  getRecusadas: async (): Promise<OfflineRegistro[]> => {
+    const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
+    return stored ? (await decryptQueue(stored)).filter((r) => r.recusa) : [];
   },
 };

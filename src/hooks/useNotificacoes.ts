@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { differenceInDays, parseISO, addDays, addMonths, format } from 'date-fns';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { validateTablePayload } from '@/schemas/validate';
+import { toast } from 'sonner';
 
 interface ColaboradorRelation {
   id: string;

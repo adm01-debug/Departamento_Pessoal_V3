@@ -85,6 +85,10 @@ describe('SolicitacaoDetalhesDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: /Aprovar/i }));
     fireEvent.click(screen.getByRole('button', { name: /Rejeitar/i }));
 
+    // E117: o primeiro clique so arma a pergunta, nada e decidido ainda.
+    expect(onRejeitar).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar rejei/i }));
+
     expect(onAprovar).toHaveBeenCalledWith(s);
     expect(onRejeitar).toHaveBeenCalledWith(s);
   });

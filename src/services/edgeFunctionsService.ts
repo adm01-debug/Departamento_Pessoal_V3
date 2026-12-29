@@ -606,6 +606,10 @@ export const edgeFunctionsService = {
     dependentes_irrf?: number;
     colaborador_id?: string;
     periodo_aquisitivo_id?: string;
+    /** Com o id, a função grava o resultado na solicitação de férias. */
+    ferias_id?: string;
+    /** AAAA-MM do gozo: define a tabela de INSS e IRRF. */
+    competencia?: string;
   }) => {
     const idemKey = `calcular-ferias:${params.colaborador_id ?? 'anon'}:${Date.now()}`;
     return retryWithIdempotency({
@@ -750,6 +754,8 @@ export const edgeFunctionsService = {
   assinaturaDigital: async (params: {
     action: 'verificar' | 'assinar' | 'listar';
     tokenId?: string;
+    /** Token do link de admissão: obrigatório em verificar e assinar. */
+    token?: string;
     admissaoId?: string;
     assinaturaBase64?: string;
     ipAddress?: string;

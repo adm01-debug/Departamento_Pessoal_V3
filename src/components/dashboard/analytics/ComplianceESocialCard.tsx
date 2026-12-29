@@ -57,7 +57,7 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
   return (
     <Card className={cn('border border-border rounded-2xl overflow-hidden shadow-xs', className)}>
       <CardHeader className="bg-muted/30 pb-4">
-        <CardTitle className="text-sm font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-success" /> Compliance eSocial
         </CardTitle>
       </CardHeader>
@@ -93,14 +93,14 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
                 {aceitacao}%
               </span>
             </div>
-            <span className="mt-1 flex w-full items-center justify-center gap-1 text-center text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <span className="mt-1 flex w-full items-center justify-center gap-1 text-center text-overline r text-muted-foreground">
               Aceitação
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
                 aria-label="O que é a aceitação do eSocial"
-                className="h-4 w-4 p-0 text-muted-foreground/70 hover:text-foreground"
+                className="h-4 w-4 p-0 text-muted-foreground hover:text-foreground"
               >
                 <Info className="h-3 w-3" />
               </Button>
@@ -109,7 +109,7 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
 
           <ul className="flex-1 space-y-2">
             {linhas.map((linha) => (
-              <li key={linha.rotulo} className="flex items-center gap-2 text-[11px]">
+              <li key={linha.rotulo} className="flex items-center gap-2 text-caption">
                 <span className={cn('h-2 w-2 shrink-0 rounded-full', linha.classe)} aria-hidden />
                 <span className="flex-1 text-muted-foreground">{linha.rotulo}</span>
                 <span className="font-bold tabular-nums">{linha.valor}</span>

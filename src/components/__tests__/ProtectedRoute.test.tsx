@@ -135,4 +135,31 @@ describe('ProtectedRoute', () => {
     );
     expect(await screen.findByText('protected content')).toBeInTheDocument();
   });
+
+  // O supabase-js não rejeita a promise: devolve { data: null, error }.
+  it('AAL devolvendo erro com fator inscrito exige TOTP', async () => {
+    mockGetAAL.mockResolvedValue({ data: null, error: new Error('network') });
+    mockListFactors.mockResolvedValue({ data: { totp: [{ id: 'f1', status: 'verified' }] }, error: null });
+    mockUseAuth.mockReturnValue({ user: { id: '1', email: 'a@b.com' }, isReady: true, loading: false });
+    renderRoute(
+      <ProtectedRoute>
+        <div>protected content</div>
+      </ProtectedRoute>
+    );
+    expect(await screen.findByText('Verificação em Dois Fatores')).toBeInTheDocument();
+    expect(screen.queryByText('protected content')).toBeNull();
+  });
+
+  it('sessão com fator inscrito e lista de fatores com erro não libera', async () => {
+    mockGetAAL.mockResolvedValue({ data: { currentLevel: 'aal1', nextLevel: 'aal2' }, error: null });
+    mockListFactors.mockResolvedValue({ data: null, error: new Error('network') });
+    mockUseAuth.mockReturnValue({ user: { id: '1', email: 'a@b.com' }, isReady: true, loading: false });
+    renderRoute(
+      <ProtectedRoute>
+        <div>protected content</div>
+      </ProtectedRoute>
+    );
+    expect(await screen.findByText('Não foi possível verificar o segundo fator')).toBeInTheDocument();
+    expect(screen.queryByText('protected content')).toBeNull();
+  });
 });

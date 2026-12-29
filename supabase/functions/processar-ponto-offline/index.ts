@@ -5,6 +5,7 @@ import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
+import { podeGerirPessoas, type AdminClient } from '../_shared/authz.ts';
 import { classificarConflitoInsert } from './conflitoBatida.ts';
 import { schemaBatidaOffline, schemaLoteOffline } from './schemaBatida.ts';
 import {
@@ -41,6 +42,8 @@ async function computeExpectedHash(payload: {
   ).join("");
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -48,7 +51,7 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
@@ -116,9 +119,10 @@ serve(async (req: Request): Promise<Response> => {
     // uma linha com empresa_id NULL fica invisível às policies de RLS.
     const colaboradorIds: string[] = [
       ...new Set(
+        // Só UUID vai ao banco: um id malformado derrubaria a consulta do lote inteiro.
         registros.map((r: any) => r?.colaborador_id).filter((
           v: unknown,
-        ): v is string => typeof v === "string" && v.length > 0),
+        ): v is string => typeof v === "string" && UUID.test(v)),
       ),
     ];
     const datasEnvolvidas: string[] = [
@@ -137,16 +141,20 @@ serve(async (req: Request): Promise<Response> => {
     ];
 
     const empresaPorColaborador = new Map<string, string | null>();
+    const ehAPropriaPessoa = new Set<string>();
     if (colaboradorIds.length > 0) {
-      const { data: colabs } = await supabase
+      const { data: colabs, error: erroColabs } = await supabase
         .from("colaboradores")
-        .select("id, empresa_id")
+        .select("id, empresa_id, user_id")
         .in("id", colaboradorIds);
+      // Sem esta leitura não há como decidir: o lote volta inteiro para a fila.
+      if (erroColabs) throw erroColabs;
       for (const c of colabs ?? []) {
         empresaPorColaborador.set(
           c.id as string,
           (c as any).empresa_id ?? null,
         );
+        if ((c as any).user_id === userId) ehAPropriaPessoa.add(c.id as string);
       }
     }
 
@@ -157,13 +165,14 @@ serve(async (req: Request): Promise<Response> => {
         (v): v is string => typeof v === "string" && v.length > 0,
       )),
     ];
-    const { data: memberships } = derivedEmpresaIds.length > 0
+    const { data: memberships, error: erroVinculos } = derivedEmpresaIds.length > 0
       ? await supabase
         .from("user_empresas")
         .select("empresa_id")
         .eq("user_id", userId)
         .in("empresa_id", derivedEmpresaIds)
-      : { data: [] };
+      : { data: [], error: null };
+    if (erroVinculos) throw erroVinculos;
     const allowedEmpresas = new Set(
       (memberships ?? []).map((m: any) => String(m.empresa_id)),
     );
@@ -172,14 +181,25 @@ serve(async (req: Request): Promise<Response> => {
       _role: "admin",
     });
 
-    for (const reg of registros) {
-      const derivedEmpresa = empresaPorColaborador.get(reg?.colaborador_id);
-      if (!derivedEmpresa || reg?.empresa_id !== derivedEmpresa) {
-        return createErrorResponse('Tenant do registro divergente', 403, 'TENANT_MISMATCH', undefined, req);
+    // Horário do aparelho só vira batida direto quando quem envia pode decidir o ajuste desta pessoa
+    // (RH, ou o gestor para a equipe). Nos demais casos vira pedido de ajuste, com aprovação.
+    const decide = new Map<string, boolean>();
+    const podeDecidir = async (colaboradorId: string, empresaId: string): Promise<boolean> => {
+      if (!decide.has(colaboradorId)) {
+        const { data, error } = await userClient.rpc("pode_decidir_ajuste_ponto", {
+          _empresa_id: empresaId,
+          _colaborador_id: colaboradorId,
+        });
+        if (error) throw error;
+        decide.set(colaboradorId, data === true);
       }
-      if (!allowedEmpresas.has(derivedEmpresa) && !isGlobalAdmin) {
-        return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN', undefined, req);
-      }
+      return decide.get(colaboradorId)!;
+    };
+
+    // Quem pode enviar: a própria pessoa, o RH ou o gestor.
+    const gerePessoas = new Set<string>();
+    for (const empresa of derivedEmpresaIds) {
+      if (await podeGerirPessoas(supabase as unknown as AdminClient, userId, empresa)) gerePessoas.add(empresa);
     }
 
     // Semente do contador de ordem = MAX(ordem) já existente por (colaborador_id, data)
@@ -223,6 +243,8 @@ serve(async (req: Request): Promise<Response> => {
       // dois aparelhos sincronizando a mesma fila). Fica fora de `details`
       // porque não é erro: o app deve tirar o item da fila.
       duplicadas: Array<{ id?: string; batida_id?: string }>;
+      // Viraram pedido de ajuste: saem da fila do aparelho e esperam aprovação.
+      aguardando_aprovacao: Array<{ id?: string }>;
       batch_integrity_hash?: string;
     } = {
       success_count: 0,
@@ -234,6 +256,17 @@ serve(async (req: Request): Promise<Response> => {
       rejected_invalid_payload: [],
       marcadas_para_conferencia: [],
       duplicadas: [],
+      aguardando_aprovacao: [],
+    };
+
+    const recusarRelogio = (id?: string) => {
+      results.error_count++;
+      results.rejected_usa_relogio.push({
+        id,
+        error: "Este colaborador registra o ponto no relógio da unidade.",
+        code: "COLABORADOR_USA_RELOGIO",
+        status: 409,
+      });
     };
 
     const processedIds: string[] = [];
@@ -257,6 +290,26 @@ serve(async (req: Request): Promise<Response> => {
             status: 422,
             campo,
           });
+          continue;
+        }
+
+        // Recusa só deste item, nunca do lote. Fica em `details` com o motivo: o app
+        // guarda a batida, visível, até quem pode registrar entrar no aparelho.
+        const empresaDaPessoa = empresaPorColaborador.get(reg.colaborador_id);
+        const recusar = (error: string, code: string) => {
+          results.error_count++;
+          results.details.push({ id: reg.id, error, code });
+        };
+        if (!empresaDaPessoa || reg.empresa_id !== empresaDaPessoa) {
+          recusar('Pessoa não encontrada nesta empresa', 'TENANT_MISMATCH');
+          continue;
+        }
+        if (!allowedEmpresas.has(empresaDaPessoa) && !isGlobalAdmin) {
+          recusar('Quem está neste aparelho não tem acesso a esta empresa', 'FORBIDDEN');
+          continue;
+        }
+        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gerePessoas.has(empresaDaPessoa)) {
+          recusar('Só a própria pessoa, o RH ou o gestor registra este ponto', 'FORBIDDEN');
           continue;
         }
 
@@ -352,13 +405,11 @@ serve(async (req: Request): Promise<Response> => {
             "Colaborador sem empresa associada — batida rejeitada",
           );
         }
-        const ordemKey = `${reg.colaborador_id}|${timestampDate}`;
-        const proximaOrdem = (ordemAtual.get(ordemKey) ?? 0) + 1;
-        ordemAtual.set(ordemKey, proximaOrdem);
 
         // Upload seguro de foto (opcional)
         let finalFotoUrl: string | null = null;
-        if (reg.foto_base64 && reg.colaborador_id) {
+        const guardarFoto = async () => {
+          if (!reg.foto_base64) return;
           const fileName =
             `${empresaId}/${reg.colaborador_id}/offline-${Date.now()}.jpg`;
           const parts = String(reg.foto_base64).split(",");
@@ -372,7 +423,60 @@ serve(async (req: Request): Promise<Response> => {
           } catch {
             // foto inválida não bloqueia a batida
           }
+        };
+
+        const pedirAjuste = async () => {
+          const doPedido = {
+            colaborador_id: reg.colaborador_id,
+            data_ponto: timestampDate,
+            hora_sugerida: timestampTime,
+            tipo_ponto: tipoMapped,
+          };
+          // Reenvio da mesma fila não repete o pedido, nem o que já foi decidido.
+          const { data: existente, error: erroExistente } = await supabase
+            .from("solicitacoes_ajuste_ponto").select("id").match(doPedido).limit(1).maybeSingle();
+          if (erroExistente) throw erroExistente;
+          if (!existente) {
+            await guardarFoto();
+            const { error } = await supabase.from("solicitacoes_ajuste_ponto").insert({
+              ...doPedido,
+              empresa_id: empresaId,
+              motivo: "Ponto batido sem internet, com o horário do aparelho.",
+              status: "pendente",
+              relatorio_conformidade: {
+                origem: "offline",
+                dispositivo_id: reg.dispositivoId,
+                latitude: reg.latitude ?? null,
+                longitude: reg.longitude ?? null,
+                precisao_metros: reg.precisao ?? null,
+                foto: finalFotoUrl,
+                atraso_horas: arredondarAtrasoHoras(atrasoHoras),
+                enviado_por: userId,
+                device_hash: expected,
+              },
+            });
+            if (error) throw error;
+          }
+          results.success_count++;
+          results.aguardando_aprovacao.push({ id: reg.id });
+        };
+
+        if (!(await podeDecidir(reg.colaborador_id, empresaId))) {
+          const { data: usaRelogio, error: erroRelogio } = await supabase
+            .rpc("ponto_rep_colaborador_usa_relogio", { _colaborador_id: reg.colaborador_id });
+          if (erroRelogio) throw erroRelogio;
+          if (usaRelogio === true) {
+            recusarRelogio(reg.id);
+            continue;
+          }
+          await pedirAjuste();
+          continue;
         }
+
+        const ordemKey = `${reg.colaborador_id}|${timestampDate}`;
+        const proximaOrdem = (ordemAtual.get(ordemKey) ?? 0) + 1;
+        ordemAtual.set(ordemKey, proximaOrdem);
+        await guardarFoto();
 
         const payload = {
             colaborador_id: reg.colaborador_id,
@@ -462,6 +566,11 @@ serve(async (req: Request): Promise<Response> => {
           results.duplicadas.push({ id: reg.id });
           continue;
         }
+        // Período fechado não recebe batida: o horário não se perde, fica no pedido para o RH.
+        if ((erroInsert as { code?: string } | null)?.code === "23514" && /período de ponto fechado/i.test(String((erroInsert as { message?: string }).message))) {
+          await pedirAjuste();
+          continue;
+        }
         if (erroInsert) throw erroInsert;
         if (insertedId) processedIds.push(insertedId);
         results.success_count++;
@@ -475,13 +584,7 @@ serve(async (req: Request): Promise<Response> => {
         // Colaborador do relógio: recusa definitiva (409), não erro interno.
         // Fica fora de `details` para o cliente não reenfileirar para sempre.
         if ((err as { code?: string })?.code === "PT409") {
-          results.error_count++;
-          results.rejected_usa_relogio.push({
-            id: reg?.id,
-            error: "Este colaborador registra o ponto no relógio da unidade.",
-            code: "COLABORADOR_USA_RELOGIO",
-            status: 409,
-          });
+          recusarRelogio(reg?.id);
           continue;
         }
         console.error(
@@ -505,6 +608,7 @@ serve(async (req: Request): Promise<Response> => {
       enforce_hash: enforceHash,
       user_id: userId,
       rejected_fora_da_janela: results.rejected_fora_da_janela.length,
+      aguardando_aprovacao: results.aguardando_aprovacao.length,
       marcadas_para_conferencia: results.marcadas_para_conferencia.length,
     });
 
@@ -515,4 +619,6 @@ serve(async (req: Request): Promise<Response> => {
     try { captureException(error, { function: 'processar-ponto-offline' }); } catch { /* noop */ }
     return createErrorResponse('Erro interno no processamento offline', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
-});
+}
+
+if (import.meta.main) serve(handler);

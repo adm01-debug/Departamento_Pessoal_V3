@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useState, useCallback, useId } from 'react';
 import { useLocaisTrabalho } from '@/hooks/useLocaisTrabalho';
 import type { Tables } from '@/integrations/supabase/types';
@@ -6,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Plus, Trash2, MapPin, Pencil } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -208,15 +208,7 @@ export default function LocaisTrabalhoPage() {
           <TableCell className="text-sm font-body">{[l.cidade, l.uf].filter(Boolean).join('/') || '—'}</TableCell>
           <TableCell className="text-sm font-mono">{l.cep || '—'}</TableCell>
           <TableCell>
-            <Badge
-              className={
-                l.ativo !== false
-                  ? 'bg-success/10 text-success border-0 text-[10px]'
-                  : 'bg-muted text-muted-foreground border-0 text-[10px]'
-              }
-            >
-              {l.ativo !== false ? 'Ativo' : 'Inativo'}
-            </Badge>
+            <StatusBadge status={l.ativo !== false ? 'ativo' : 'inativo'} />
           </TableCell>
           <TableCell className="text-right pr-6">
             <Button
@@ -224,7 +216,7 @@ export default function LocaisTrabalhoPage() {
               size="icon"
               aria-label="Editar"
               onClick={() => iniciarEdicao(l)}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity"
             >
               <Pencil className="h-4 w-4" />
             </Button>
@@ -234,7 +226,7 @@ export default function LocaisTrabalhoPage() {
                   variant="ghost"
                   size="icon"
                   aria-label="Excluir"
-                  className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>

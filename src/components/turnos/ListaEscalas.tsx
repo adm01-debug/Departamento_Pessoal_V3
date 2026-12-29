@@ -39,9 +39,9 @@
  * sem emenda e cobre as linhas que passam por baixo do cabeçalho.
  * ============================================================================
  */
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useMemo } from 'react';
 import { ChevronRight, ListX } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/ui/user-avatar';
 import { cn } from '@/lib/utils';
@@ -187,9 +187,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
                     </div>
                   </td>
                   <td className={CLASSE_CELULA}>
-                    <Badge variant={folga ? 'secondary' : 'outline'} className={cn('text-[10px] capitalize')}>
-                      {escala.status || 'agendado'}
-                    </Badge>
+                    <StatusBadge status={escala.status || 'agendado'} size="sm" />
                   </td>
                   <td className={cn(CLASSE_CELULA, 'text-right')}>
                     <Button

@@ -16,7 +16,7 @@
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { cachePublic, cachedFetch, getCacheStats } from '../_shared/cache.ts';
+import { cachePrivate, cachePublic, cachedFetch, getCacheStats } from '../_shared/cache.ts';
 import { getCorsHeaders, handlePreflight, createErrorResponse, createValidationErrorResponse } from '../_shared/contract.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
@@ -29,6 +29,9 @@ const ParamsSchema = z.object({
   ano: z.coerce.number().int().min(2000).max(2100).nullish(),
 });
 
+// Feriados e rubricas têm linha própria de cada empresa: saem as gerais e as da empresa de quem pede.
+const POR_EMPRESA: ReadonlySet<DomainType> = new Set<DomainType>(['feriados', 'rubricas']);
+
 // Inicializa cliente Supabase
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -38,7 +41,7 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 // tabela legal (1ª, 2ª, ...) dentro de cada exercício.
 const ORDER_TIEBREAK: Partial<Record<DomainType, string>> = { irrf: 'id', inss: 'id' };
 
-serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
   // `type` vem da querystring (GET) ou do body — o frontend chama via
   // functions.invoke com `body: { type }`.
@@ -99,7 +102,22 @@ serve(async (req) => {
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
     const anoFiltro = ANO_COLUNA[type] ? ano : undefined;
-    const cacheKey = anoFiltro === undefined ? `domain:${type}` : `domain:${type}:${anoFiltro}`;
+    let empresas: string[] | null = null;
+    if (POR_EMPRESA.has(type)) {
+      const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+      const { data: sessao, error: erroSessao } = token
+        ? await supabase.auth.getUser(token)
+        : { data: { user: null }, error: null };
+      if (erroSessao || !sessao?.user) {
+        return createErrorResponse('Autenticação obrigatória', 401, 'UNAUTHORIZED', undefined, req);
+      }
+      const { data: vinculos, error: erroVinculos } = await supabase
+        .from('user_empresas').select('empresa_id').eq('user_id', sessao.user.id);
+      if (erroVinculos) throw erroVinculos;
+      empresas = [...new Set((vinculos ?? []).map((v: { empresa_id: string }) => v.empresa_id))].sort();
+    }
+    const cacheKey = `domain:${type}` + (anoFiltro === undefined ? '' : `:${anoFiltro}`) +
+      (empresas === null ? '' : `:${empresas.join(',')}`);
     const table = TABLE_MAP[type];
     const columns = COLUMNS_MAP[type];
 
@@ -111,6 +129,11 @@ serve(async (req) => {
         let consulta = supabase.from(table).select(columns).order(ORDER_MAP[type], { ascending: true });
         if (tiebreak) consulta = consulta.order(tiebreak, { ascending: true });
         if (anoFiltro !== undefined) consulta = consulta.eq('ano', anoFiltro);
+        if (empresas !== null) {
+          consulta = consulta.or(
+            ['empresa_id.is.null', ...(empresas.length ? [`empresa_id.in.(${empresas.join(',')})`] : [])].join(','),
+          );
+        }
         const { data, error } = await consulta;
 
         if (error) throw error;
@@ -165,7 +188,7 @@ serve(async (req) => {
         headers: {
           'Content-Type': 'application/json',
           ...getCorsHeaders(req),
-          ...cachePublic(CACHE_TTL_MS / 1000),
+          ...(empresas === null ? cachePublic(CACHE_TTL_MS / 1000) : cachePrivate(CACHE_TTL_MS / 1000)),
           ...getCorsHeaders(req),
         },
       }
@@ -182,4 +205,6 @@ serve(async (req) => {
       }
     );
   }
-});
+}
+
+if (import.meta.main) serve(handler);
