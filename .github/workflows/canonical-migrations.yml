@@ -812,6 +812,7 @@ jobs:
           sidecar_out="$(mktemp)"
           {
             echo 'BEGIN;'
+            echo "SET LOCAL lock_timeout = '15s';"
             for migration in "${sim_migrations[@]}"; do
               printf '\\i %s\n' "$migration"
             done
@@ -832,7 +833,7 @@ jobs:
               echo '\o'
             fi
             echo 'ROLLBACK;'
-          } | psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -t -A
+          } | scripts/db/psql-lote.sh "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -t -A
           if [ "${#sidecars[@]}" -gt 0 ]; then
             # O command tag `DO` de um bloco DO $$...$$ nao e uma assercao: com
             # `\o`, o psql manda o tag para o arquivo junto do resultado dos
@@ -903,6 +904,7 @@ jobs:
           fi
           {
             echo 'BEGIN;'
+            echo "SET LOCAL lock_timeout = '15s';"
             for migration in "${apply_migrations[@]}"; do
               filename="$(basename "$migration")"
               version="${filename%%_*}"
@@ -916,7 +918,7 @@ jobs:
               printf "\n\$dp_mig_stmt\$]::text[]) ON CONFLICT (version) DO NOTHING;\n"
             done
             echo 'COMMIT;'
-          } | psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1
+          } | scripts/db/psql-lote.sh "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1
 
       - name: Verificar sidecars das migrações
         if: inputs.mode == 'apply'
