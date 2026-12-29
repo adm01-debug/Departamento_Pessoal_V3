@@ -325,7 +325,7 @@ export default function IndicadoresPessoalPage() {
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-heading font-display">
-                {semTipo ? "Ausência por mês (12 meses)" : "Afastamentos por tipo (12 meses)"}
+                {semTipo ? "Ausências por mês (12 meses)" : "Afastamentos por tipo (12 meses)"}
               </CardTitle>
             </CardHeader>
             <CardContent>
