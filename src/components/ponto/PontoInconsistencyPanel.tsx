@@ -13,6 +13,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { criarNotificacao } from '@/services/notificacoesService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { useAuth } from '@/contexts';
+import { formatDate } from '@/utils/format';
 
 interface Inconsistency {
   id: string;
@@ -190,7 +191,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         throw new Error(`${inc.colaborador} não tem login vinculado; não é possível enviar a cobrança.`);
       await criarNotificacao({
         titulo: 'Justificativa de ponto pendente',
-        mensagem: `Há uma saída não registrada no seu ponto de ${inc.data}. Envie a justificativa ou solicite o ajuste.`,
+        mensagem: `Há uma saída não registrada no seu ponto de ${formatDate(inc.data)}. Envie a justificativa ou solicite o ajuste.`,
         tipo: 'alerta',
         user_id: colab.user_id,
         empresa_id: inc.empresa_id,
@@ -242,13 +243,13 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-success-foreground">Tudo em conformidade!</p>
+                    <p className="text-sm font-bold text-foreground">Tudo em conformidade!</p>
                     <p className="text-[10px] text-muted-foreground">
                       {resolvedIds.length} inconsistência(s) tratada(s) ou ocultada(s) nesta tela.
                     </p>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" className="text-[10px]" onClick={() => setResolvedIds(tratadosIds)}>
+                <Button variant="ghost" size="sm" className="text-control" onClick={() => setResolvedIds(tratadosIds)}>
                   Mostrar ocultas
                 </Button>
               </CardContent>
@@ -262,14 +263,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
     <Card className="border-warning/30 bg-warning/5 shadow-xs mb-6 overflow-hidden">
       <div className="h-1 bg-gradient-to-r from-warning/40 via-warning to-warning/40" />
       <CardHeader className="py-3 px-4 flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="text-sm font-display flex items-center gap-2 text-warning-foreground">
-          <Zap className="h-4 w-4 fill-warning" />
+        <CardTitle className="text-sm font-display flex items-center gap-2 text-foreground">
+          <Zap className="h-4 w-4 fill-warning text-warning" />
           Insights de Inteligência: {inconsistencies.length} Conflitos Identificados
         </CardTitle>
-        <Badge
-          variant="outline"
-          className="text-[10px] bg-warning/20 border-warning/30 text-warning-foreground animate-pulse"
-        >
+        <Badge variant="outline" className="text-[10px] bg-warning/20 border-warning/30 text-foreground animate-pulse">
           Resolução Assistida Ativa
         </Badge>
       </CardHeader>
@@ -307,11 +305,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       <p className="text-xs font-bold truncate group-hover:text-primary transition-colors">
                         {inc.colaborador}
                       </p>
-                      <span className="text-[9px] text-muted-foreground font-mono bg-muted/50 px-1 rounded">
+                      <span className="text-caption text-muted-foreground font-mono bg-muted/50 px-1 rounded">
                         {inc.data}
                       </span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
+                    <p className="text-caption text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
                   </div>
                 </div>
 
@@ -320,7 +318,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="text-[9px] px-2 gap-1 rounded-lg"
+                      className="h-7 text-[9px] px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -331,11 +329,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="outline"
-                      className="text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
+                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
-                      <CheckCircle className="h-3 w-3" /> Aprovar Exceção
+                      <CheckCircle className="h-3 w-3 text-warning" /> Aprovar Exceção
                     </Button>
                   )}
                   <div className="flex-1" />
@@ -358,13 +356,13 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               layout
               className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-muted/5"
             >
-              <p className="text-[11px] text-muted-foreground font-bold mb-1">
+              <p className="text-caption text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
               <Button
                 variant="link"
                 size="sm"
-                className="text-[10px] p-0 hovre:no-underline"
+                className="h-6 text-[10px] p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa

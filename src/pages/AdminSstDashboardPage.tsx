@@ -1,9 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Progress } from '@/components/ui/progress';
+import { PageLayout } from '@/components/layout';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -32,9 +35,9 @@ interface DashboardData {
 }
 
 export default function AdminSstDashboardPage() {
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['sst-dashboard-sla', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -44,31 +47,63 @@ export default function AdminSstDashboardPage() {
     },
   });
 
-  if (isLoading || !data) {
+  const pageProps = {
+    title: 'Dashboard SST',
+    description: 'SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6',
+    backTo: '/sst' as const,
+  };
+
+  if (loadingEmpresas || isLoading) {
     return (
-      <div className="container mx-auto p-6 space-y-6">
-        <h1 className="text-3xl font-bold">Dashboard SST</h1>
+      <PageLayout {...pageProps}>
         <div className="grid gap-4 md:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-32" />
           ))}
         </div>
-      </div>
+      </PageLayout>
+    );
+  }
+
+  if (!empresaAtual) {
+    return (
+      <PageLayout {...pageProps}>
+        <EmptyState
+          title="Selecione uma empresa"
+          description="O painel de SST mostra os dados de uma empresa por vez."
+        />
+      </PageLayout>
+    );
+  }
+
+  if (isError) {
+    return (
+      <PageLayout {...pageProps}>
+        <EstadoErroConsulta
+          titulo="Não foi possível carregar o Dashboard SST"
+          onTentarNovamente={() => void refetch()}
+        />
+      </PageLayout>
+    );
+  }
+
+  if (!data) {
+    return (
+      <PageLayout {...pageProps}>
+        <EmptyState title="Sem dados de SST para esta empresa" />
+      </PageLayout>
     );
   }
 
   const conformidade =
-    data.asos.total > 0 ? Math.round(((data.asos.total - data.asos.vencidos) / data.asos.total) * 100) : 100;
+    data.asos.total > 0 ? Math.round(((data.asos.total - data.asos.vencidos) / data.asos.total) * 100) : null;
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard SST</h1>
-        <p className="text-muted-foreground mt-1">
-          SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6
-        </p>
-      </header>
-
+    <PageLayout
+      title="Dashboard SST"
+      description="SLA de saúde ocupacional, vencimentos de ASO/EPI e conformidade NR-7/NR-6"
+      backTo="/sst"
+    >
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
@@ -77,13 +112,20 @@ export default function AdminSstDashboardPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-baseline gap-3">
-            <span className="text-5xl font-bold">{conformidade}%</span>
-            <span className="text-sm text-muted-foreground">
-              {data.asos.total - data.asos.vencidos} de {data.asos.total} válidos
-            </span>
-          </div>
-          <Progress value={conformidade} className="mt-4" />
+          {conformidade === null ? (
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="text-data text-muted-foreground">—</span>
+              <span className="text-sm text-muted-foreground">Sem ASO cadastrado</span>
+            </div>
+          ) : (
+            <div className="flex items-baseline gap-3">
+              <span className="text-data">{conformidade}%</span>
+              <span className="text-sm text-muted-foreground">
+                {data.asos.total - data.asos.vencidos} de {data.asos.total} válidos
+              </span>
+            </div>
+          )}
+          <Progress value={conformidade ?? 0} className="mt-4" />
         </CardContent>
       </Card>
 
@@ -144,7 +186,7 @@ export default function AdminSstDashboardPage() {
           />
         </div>
       </section>
-    </div>
+    </PageLayout>
   );
 }
 
@@ -174,7 +216,7 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className={`text-3xl font-bold ${toneClass}`}>
+        <div className={`text-data ${toneClass}`}>
           {value}
           {suffix ?? ''}
         </div>

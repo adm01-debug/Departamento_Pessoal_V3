@@ -200,6 +200,37 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-audit-funcoes-gravacao",
+      "kind": "legacy",
+      "files": [
+        "scripts/audit-funcoes-gravacao.mjs",
+        "scripts/tests/audit-funcoes-gravacao.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/audit-funcoes-gravacao.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Roda no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-gravacoes-de-funcoes",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/migrations-p0-zz-gravacoes-de-funcoes.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/tests/migrations-p0-zz-gravacoes-de-funcoes.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste em PostgreSQL descartavel; roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-64605f8ca6ecfadd",
       "kind": "legacy",
       "files": ["scripts/audit-migration-style.mjs"],
@@ -218,9 +249,17 @@
     {
       "id": "legacy-audit-branch-resgate",
       "kind": "legacy",
-      "files": ["scripts/audit-branch-resgate.mjs", "scripts/tests/audit-branch-resgate.test.mjs"],
-      "manual": ["node", "scripts/audit-branch-resgate.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/audit-branch-resgate.mjs",
+        "scripts/tests/audit-branch-resgate.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/audit-branch-resgate.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Rede de seguranca contra o prune: compara blob SHA de cada branch remota contra origin/main, as tags arquivo/* e as branches com PR aberta. Nasceu depois que a #1650 foi fechada afirmando cobertura que nao existia (3 migrations viviam so naquela branch). Roda por npm run audit:branch-resgate (--orfas para a rotina diaria) e o teste roda no job de scripts. So le git e chama gh pr list: nao altera branch, tag nem remoto."
     },
     {
@@ -1354,21 +1393,52 @@
     {
       "id": "legacy-6c334819984ce37e",
       "kind": "legacy",
-      "files": ["scripts/tests/migrations-resgate-audit-triggers.sh"],
-      "manual": ["sh", "scripts/tests/migrations-resgate-audit-triggers.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/migrations-resgate-audit-triggers.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-resgate-audit-triggers.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Teste em PostgreSQL descartavel dos 15 gatilhos de auditoria resgatados do dump Docker (#1829; migration 20261222153000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-d4a8c1e27f5b9360",
       "kind": "legacy",
-      "files": ["scripts/tests/migrations-p0-zz-comissao-regras.sh"],
-      "manual": ["sh", "scripts/tests/migrations-p0-zz-comissao-regras.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/migrations-p0-zz-comissao-regras.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-p0-zz-comissao-regras.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Teste em PostgreSQL descartavel da comissao por cargo e pessoa (migration 20261225110000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-9f3b62d0a7c4e815",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/migrations-cadastro-bitrix.sh",
+        "scripts/tests/fixtures-cadastro-bitrix.sql",
+        "scripts/tests/asserts-cadastro-bitrix.sql"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-cadastro-bitrix.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste em PostgreSQL descartavel do acesso a folha/ponto e da carga de colaboradores (migrations 20261225120000 e 20261225130000). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-b3f1d07c6a2e9d54",
       "kind": "legacy",
       "files": [
         "scripts/tests/migrations-cadastro-bitrix.sh",
@@ -1386,6 +1456,36 @@
       "manual": ["sh", "scripts/tests/migrations-p0-zz-faltas-rls.sh"],
       "triggers": ["manual"],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.faltas (migration 20261215190000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-3e9d5b7a1c8f4260",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/migrations-p0-zz-acesso-por-papel.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/tests/migrations-p0-zz-acesso-por-papel.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste em PostgreSQL descartavel do acesso por papel (migration 20261225200000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-5b1f8c2e7d904a36",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/ensaio-estrutura-real.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/tests/ensaio-estrutura-real.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ensaio manual de um lote de migrations sobre a estrutura real (sem dados) em banco descartavel; precisa do arquivo de estrutura, que nao vai para o repositorio. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-7c4e21a90d5b3f68",
@@ -1686,9 +1786,17 @@
     {
       "id": "legacy-b5c7de44eec532e6",
       "kind": "legacy",
-      "files": ["scripts/verificar-tipografia.mjs"],
-      "manual": ["node", "scripts/verificar-tipografia.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/verificar-tipografia.mjs",
+        "scripts/estilo-catraca.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/verificar-tipografia.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Gate de tipografia do design system resgatado da branch muri; referências literais: package.json:scripts (verificar:tipografia) e scripts/tests/inventario-tipografia.test.mjs. O dispatcher não executa esta operação."
     },
     {
@@ -1718,9 +1826,16 @@
     {
       "id": "legacy-8f4c1d0a72b59e63",
       "kind": "legacy",
-      "files": ["scripts/tests/migrations-p0-zz-user-empresas-rls.sh"],
-      "manual": ["sh", "scripts/tests/migrations-p0-zz-user-empresas-rls.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/migrations-p0-zz-user-empresas-rls.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/migrations-p0-zz-user-empresas-rls.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.user_empresas (migration 20261216092000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
@@ -1939,6 +2054,22 @@
       "manual": ["bash", "scripts/tests/deploy-token-pat.test.sh"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts (test:deploy-pat). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-healthcheck-papel",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/healthcheck-papel.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/healthcheck-papel.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Roda scripts/healthcheck.sh contra um backend local de mentira e trava a conferência do usuário comum; executado pelo CI ao lado do teste de CORS."
     },
     {
       "id": "legacy-healthcheck-bridge-cors",

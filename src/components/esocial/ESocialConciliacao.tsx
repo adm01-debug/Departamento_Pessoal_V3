@@ -9,7 +9,7 @@ export function ESocialConciliacao() {
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <CardHeader className="bg-muted/20 border-b">
-        <CardTitle className="text-lg font-display">Conciliação de Valores</CardTitle>
+        <CardTitle className="text-heading font-display">Conciliação de Valores</CardTitle>
         <CardDescription>Comparativo entre cálculos do sistema e retornos do Governo</CardDescription>
       </CardHeader>
       <CardContent className="p-0">

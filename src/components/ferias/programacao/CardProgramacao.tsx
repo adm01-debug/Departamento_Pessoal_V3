@@ -15,6 +15,7 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import type { ProgramacaoFerias, ProgramacaoStatus } from '@/hooks/ferias/useProgramacaoFerias';
+import { dataLocal } from '@/utils/dateLocal';
 
 const STATUS_LABEL: Record<ProgramacaoStatus, string> = {
   rascunho: 'Rascunho',
@@ -65,7 +66,7 @@ export function CardProgramacao({
 
   // Art. 137 CLT (dobra) — período estourado
   const limite = p.periodo_aquisitivo?.data_limite_concessao;
-  const emDobra = limite && new Date(`${p.ano}-${String(p.mes_previsto).padStart(2, '0')}-01`) > new Date(limite);
+  const emDobra = limite && dataLocal(`${p.ano}-${String(p.mes_previsto).padStart(2, '0')}-01`) > dataLocal(limite);
 
   const iniciais =
     p.colaborador?.nome_completo
@@ -112,7 +113,7 @@ export function CardProgramacao({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="w-6 opacity-0 transition-opacity group-hover:opacity-100"
+                  className="w-6 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100"
                   onPointerDown={(e) => e.stopPropagation()}
                   aria-label="Ações da programação"
                 >

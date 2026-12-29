@@ -40,9 +40,9 @@ function MedidaEditarDialogForm({ medida, colaboradores, open, onOpenChange }: M
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+      <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-display">Corrigir Medida Disciplinar</DialogTitle>
+          <DialogTitle>Corrigir Medida Disciplinar</DialogTitle>
         </DialogHeader>
         <MedidaFormFields
           form={form}

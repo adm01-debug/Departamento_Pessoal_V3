@@ -137,6 +137,7 @@ import {
 } from './horasExtrasComum';
 import { AcoesDaLinha } from './AcoesDaLinha';
 import { ConteudoFiltro } from './FiltroSelectConteudo';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /** Tamanho de página inicial — o mesmo do seletor do `AppPagination`. */
 const POR_PAGINA_PADRAO = 10;
@@ -145,6 +146,9 @@ export interface HistoricoSolicitacoesProps {
   /** Solicitações já recortadas pelo período da página. */
   solicitacoes: readonly SolicitacaoHoraExtra[];
   isLoading: boolean;
+  /** Leitura falhou: mostra o aviso com "Tentar novamente" no lugar da tabela (E108). */
+  isError?: boolean;
+  onTentarNovamente?: () => void;
   onVerDetalhes: (s: SolicitacaoHoraExtra) => void;
   onExcluir: (s: SolicitacaoHoraExtra) => void;
   /** Abre o formulário de nova solicitação (vazio sem registros). */
@@ -156,13 +160,13 @@ export interface HistoricoSolicitacoesProps {
 const OPCOES_POR_PAGINA = [10, 25, 50] as const;
 
 /**
- * Cabeçalho da tabela — 32 px de classe (40 px renderizados), rótulo discreto
- * mas legível (10 px → 12,5 px). `px-[10px]` alinha com as células.
+ * Cabeçalho da tabela — `h-10` com o rótulo `text-overline`, o mesmo par das
+ * outras tabelas do sistema. Fica no fluxo: rola com as linhas, sem fixar.
  */
-const CLASSE_CABECALHO = 'h-[32px] px-[10px] text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
+const CLASSE_CABECALHO = 'h-10 px-3 text-overline text-muted-foreground';
 
-/** Célula padrão: `py-[10px]` → linha de ~59 px renderizados com o conteúdo. */
-const CLASSE_CELULA = 'px-[10px] py-[10px]';
+/** Célula padrão: `py-1` com a linha em `h-12` — 48 px por solicitação. */
+const CLASSE_CELULA = 'px-3 py-1';
 
 /**
  * COLUNA AÇÕES — largura ESTÁVEL, a mesma nas sete linhas e em qualquer status.
@@ -185,11 +189,13 @@ const CLASSE_COLUNA_ACOES = 'w-[1%] whitespace-nowrap';
  * de cada escolha está no módulo compartilhado; aqui só se mantém o nome local
  * `CLASSE_LINHA`, usado no `<tr>` da tabela.
  */
-const CLASSE_LINHA = CLASSE_LINHA_HOVER;
+const CLASSE_LINHA = cn(CLASSE_LINHA_HOVER, 'h-12');
 
 export function HistoricoSolicitacoes({
   solicitacoes,
   isLoading,
+  isError = false,
+  onTentarNovamente,
   onVerDetalhes,
   onExcluir,
   onNova,
@@ -308,7 +314,7 @@ export function HistoricoSolicitacoes({
                 >
                   Histórico de solicitações
                 </h2>
-                <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
+                <p className="mt-[2px] text-caption leading-snug text-muted-foreground">
                   Consulte todas as solicitações e seus status.
                 </p>
               </div>
@@ -321,7 +327,7 @@ export function HistoricoSolicitacoes({
                 único nó de texto (o leitor de tela lê "20 registros" inteiro).
               */}
             <p
-              className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground"
+              className="shrink-0 text-body text-numeric font-medium tabular-nums text-muted-foreground"
               aria-live="polite"
               title="Recorte atual da tabela e total de registros do período"
             >
@@ -422,7 +428,13 @@ export function HistoricoSolicitacoes({
           </div>
 
           {isLoading ? (
-            <p className="px-[15px] py-8 text-center text-[11px] text-muted-foreground">Carregando solicitações…</p>
+            <p className="px-[15px] py-8 text-center text-caption text-muted-foreground">Carregando solicitações…</p>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as solicitações"
+              onTentarNovamente={onTentarNovamente}
+            />
           ) : filtradas.length === 0 ? (
             solicitacoes.length === 0 ? (
               <EmptyList entityName="registro de hora extra" onCreate={onNova} />
@@ -437,7 +449,7 @@ export function HistoricoSolicitacoes({
                     <TableHead className={CLASSE_CABECALHO}>Colaborador</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Data da solicitação</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Data da realização</TableHead>
-                    <TableHead className={CLASSE_CABECALHO}>Horas</TableHead>
+                    <TableHead className={cn(CLASSE_CABECALHO, 'text-right')}>Horas</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Motivo</TableHead>
                     <TableHead className={CLASSE_CABECALHO}>Status</TableHead>
                     <TableHead className={cn(CLASSE_CABECALHO, CLASSE_COLUNA_ACOES, 'text-right')}>Ações</TableHead>
@@ -460,16 +472,13 @@ export function HistoricoSolicitacoes({
                       >
                         <TableCell className={CLASSE_CELULA}>
                           <div className="flex min-w-0 items-center gap-[8px]">
-                            <UserAvatar name={nome} size="sm" className="h-[26px] w-[26px] shrink-0 text-[10px]" />
+                            <UserAvatar name={nome} size="sm" className="h-[26px] w-[26px] shrink-0 text-caption" />
                             <div className="min-w-0">
-                              <p
-                                className="truncate text-[11px] font-semibold leading-tight text-foreground"
-                                title={nome}
-                              >
+                              <p className="truncate text-caption leading-tight text-foreground" title={nome}>
                                 {nome}
                               </p>
                               <p
-                                className="mt-[2px] truncate text-[10px] leading-tight text-muted-foreground"
+                                className="mt-[2px] truncate text-caption leading-tight text-muted-foreground"
                                 title={departamentoDoItem}
                               >
                                 {departamentoDoItem}
@@ -480,26 +489,29 @@ export function HistoricoSolicitacoes({
                         <TableCell
                           className={cn(
                             CLASSE_CELULA,
-                            'whitespace-nowrap text-[11px] tabular-nums text-muted-foreground'
+                            'whitespace-nowrap text-body text-numeric tabular-nums text-muted-foreground'
                           )}
                         >
                           {dataDaSolicitacao(s)}
                         </TableCell>
                         <TableCell
-                          className={cn(CLASSE_CELULA, 'whitespace-nowrap text-[11px] tabular-nums text-foreground')}
+                          className={cn(
+                            CLASSE_CELULA,
+                            'whitespace-nowrap text-body text-numeric tabular-nums text-foreground'
+                          )}
                         >
                           {dataDaRealizacao(s)}
                         </TableCell>
                         <TableCell
                           className={cn(
                             CLASSE_CELULA,
-                            'whitespace-nowrap text-[11px] font-semibold tabular-nums text-foreground'
+                            'whitespace-nowrap text-right text-[11px] font-semibold tabular-nums text-foreground'
                           )}
                         >
                           {formatarHoras(s.horas_solicitadas)}
                         </TableCell>
                         <TableCell className={CLASSE_CELULA}>
-                          <p className="max-w-[260px] truncate text-[11px] text-muted-foreground" title={motivo}>
+                          <p className="max-w-[200px] truncate text-[11px] text-muted-foreground" title={motivo}>
                             {motivo}
                           </p>
                         </TableCell>
@@ -510,7 +522,7 @@ export function HistoricoSolicitacoes({
                           <Badge
                             variant="outline"
                             size="sm"
-                            className={cn('h-[21px] px-[10px] text-[10px]', seloStatus(s.status))}
+                            className={cn('px-[10px] text-badge', seloStatus(s.status))}
                           >
                             {rotuloStatus(s.status)}
                           </Badge>

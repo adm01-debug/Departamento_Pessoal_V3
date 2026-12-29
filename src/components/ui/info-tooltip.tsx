@@ -42,7 +42,7 @@ export function InfoTooltip({
               type="button"
               aria-label="Mais informações"
               className={cn(
-                'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center align-middle text-muted-foreground/60 outline-none transition-colors hover:text-muted-foreground focus-visible:text-foreground',
+                'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center align-middle text-muted-foreground outline-none transition-colors hover:text-muted-foreground focus-visible:text-foreground',
                 className
               )}
             >
@@ -54,7 +54,7 @@ export function InfoTooltip({
           side={side}
           align={align}
           className={cn(
-            'max-w-[250px] rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-[11px] leading-relaxed text-slate-50 shadow-lg',
+            'max-w-[250px] rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-caption leading-relaxed text-slate-50 shadow-lg',
             contentClassName
           )}
         >

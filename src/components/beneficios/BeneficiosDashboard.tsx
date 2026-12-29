@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
+import { rotulo } from '@/constants/rotulos';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Gift, Users, Wallet, TrendingUp, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -21,7 +23,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
       return acc;
     }, {});
 
-    const chartData = Object.entries(tiposCount).map(([name, value]) => ({ name, value }));
+    const chartData = Object.entries(tiposCount).map(([name, value]) => ({ name: rotulo(name), value }));
     const costData = beneficios
       .map((b) => ({
         name: b.nome,
@@ -33,7 +35,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
     return { totalCusto, totalAdesoes, chartData, costData };
   }, [beneficios]);
 
-  const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+  const COLORS = CORES_GRAFICO;
 
   const formatCurrency = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -62,7 +64,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border rounded-2xl overflow-hidden">
+            <Card className="border border-border/30 rounded-2xl overflow-hidden">
               <div className={`h-[2px] bg-gradient-to-r ${kpi.gradient}`} />
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-1">
@@ -79,9 +81,9 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border rounded-2xl overflow-hidden shadow-xs">
+        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-primary" /> Adesão por Tipo de Benefício
             </CardTitle>
           </CardHeader>
@@ -110,9 +112,9 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
           </CardContent>
         </Card>
 
-        <Card className="border rounded-2xl overflow-hidden shadow-xs">
+        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Wallet className="h-4 w-4 text-info" /> Custo Mensal por Benefício (Top 5)
             </CardTitle>
           </CardHeader>
@@ -124,7 +126,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                   <XAxis type="number" hide />
                   <YAxis dataKey="name" type="category" fontSize={10} width={100} />
                   <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
-                  <Bar dataKey="custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="custo" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

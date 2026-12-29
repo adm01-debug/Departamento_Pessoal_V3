@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Gift, Calculator, Loader2 } from 'lucide-react';
 import { useCalcular13Salario } from '@/hooks/useCalcular13Salario';
+import { dataLocal } from '@/utils/dateLocal';
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
@@ -39,7 +40,7 @@ export function Simulador13Dialog() {
           <span className="hidden sm:inline">13º Salário</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Gift className="h-5 w-5" /> Simulador 13º Salário
@@ -129,7 +130,7 @@ export function Simulador13Dialog() {
                   <span className="text-primary">{formatCurrency(resultado.liquido)}</span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Pagamento até: {new Date(resultado.dataLimitePagamento).toLocaleDateString('pt-BR')}
+                  Pagamento até: {dataLocal(resultado.dataLimitePagamento).toLocaleDateString('pt-BR')}
                 </p>
               </CardContent>
             </Card>

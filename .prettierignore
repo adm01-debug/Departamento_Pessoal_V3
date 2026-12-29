@@ -18,3 +18,7 @@ package-lock.json
 
 # archives: snapshots historicos, nao reformatar
 docs/_archive/**
+scripts/automation.config.json
+
+# baseline de estilo gerado por `verificar:tipografia --write` (ordem e formato do gerador)
+scripts/.estilo-baseline.json

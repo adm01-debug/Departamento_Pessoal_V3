@@ -167,8 +167,8 @@ describe('MetricCard', () => {
     const { container } = render(
       <MetricCard title="Compacto" value="5" icon={Users} trend={{ value: 150, label: 'vs. periodo anterior' }} dense />
     );
-    // A frase de apoio cai para 10px; o valor segue em `text-data`.
-    expect(container.querySelector('[class*="text-[10px]"]')).not.toBeNull();
+    // A frase de apoio cai para o token `text-caption`; o valor segue em `text-data`.
+    expect(container.querySelector('.text-caption')).not.toBeNull();
     expect(container.querySelector('.text-data')).not.toBeNull();
   });
 

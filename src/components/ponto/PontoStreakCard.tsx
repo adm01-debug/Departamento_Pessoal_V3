@@ -74,11 +74,11 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <div className="p-2 bg-primary/10 rounded-lg">
-                  <span className="text-xl font-display font-bold text-primary">Lvl {stats.level}</span>
+                  <span className="text-data text-primary">Lvl {stats.level}</span>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground">Progresso do Nível</p>
-                  <p className="text-[9px] text-muted-foreground">{stats.xp}% para o próximo nível</p>
+                  <p className="text-overline text-muted-foreground">Progresso do Nível</p>
+                  <p className="text-caption text-muted-foreground">{stats.xp}% para o próximo nível</p>
                 </div>
               </div>
               <Badge variant="outline" className="border-warning/30 text-warning bg-warning/5 font-display">
@@ -88,14 +88,11 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
             <Progress value={stats.xp} className="h-1.5 mb-6" />
 
             <div className="text-center relative">
-              <motion.div
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute -top-4 -right-2 opacity-20"
-              >
+              {/* Chama parada: a animação em `repeat: Infinity` nunca terminava. */}
+              <div className="absolute -top-4 -right-2 opacity-20" aria-hidden="true">
                 <Flame className="h-12 w-12 text-warning fill-warning" />
-              </motion.div>
-              <p className="text-5xl font-display font-bold text-warning">{stats.currentStreak}</p>
+              </div>
+              <p className="text-data font-display font-bold text-warning">{stats.currentStreak}</p>
               <p className="text-sm text-muted-foreground font-body mt-1">dias consecutivos</p>
             </div>
 
@@ -143,7 +140,7 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
                     <Icon className={`h-4 w-4 ${color}`} />
                   </div>
                   <div>
-                    <p className="text-xl font-display font-bold tracking-tight">{value}</p>
+                    <p className="text-data">{value}</p>
                     <p className="text-[10px] text-muted-foreground font-body">{label}</p>
                   </div>
                 </div>

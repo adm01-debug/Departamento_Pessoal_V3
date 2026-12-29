@@ -146,9 +146,7 @@ export function AnalyticsFunil({
                     >
                       {ROTULO_CHEVRON[item.id] ?? item.label}
                     </span>
-                    <span className="mt-1 font-display text-[22px] font-semibold leading-none text-foreground">
-                      {item.total}
-                    </span>
+                    <span className="mt-1 text-data">{item.total}</span>
                     <span className="mt-1 text-[9px] leading-none text-muted-foreground">
                       {temEntrada ? `${percentualCompacto(item.percentual)} vs. Triagem` : 'sem volume em Triagem'}
                     </span>
@@ -159,7 +157,7 @@ export function AnalyticsFunil({
           </div>
 
           {/* Mobile — mesmas etapas em linhas, com faixa lateral na cor da etapa */}
-          <p className="mb-1 text-[9px] uppercase tracking-widest text-muted-foreground/70 sm:hidden">
+          <p className="mb-1 text-[9px] uppercase tracking-widest text-muted-foreground sm:hidden">
             Participação no volume atual em Triagem
           </p>
           <ol className="space-y-1.5 sm:hidden" aria-label="Funil por etapa">
@@ -196,7 +194,7 @@ export function AnalyticsFunil({
               <p className="text-[9px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Conversão entre etapas
               </p>
-              <span className="text-[9px] leading-none text-muted-foreground/70">etapa seguinte ÷ anterior</span>
+              <span className="text-[9px] leading-none text-muted-foreground">etapa seguinte ÷ anterior</span>
             </div>
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               {conversoes.map((conversao, indice) => {

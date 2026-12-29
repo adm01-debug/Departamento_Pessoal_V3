@@ -29,6 +29,7 @@ import {
   type AlertaPagamentoD2,
   type SeveridadePagamento,
 } from '@/hooks/ferias/useAlertasPagamentoD2';
+import { dataLocal } from '@/utils/dateLocal';
 
 const severidadeMeta: Record<
   SeveridadePagamento,
@@ -40,7 +41,12 @@ const severidadeMeta: Record<
   violacao_grave: { label: 'Violação Grave', variant: 'destructive', Icon: ShieldAlert },
 };
 
-export function FeriasAlertasPagamentoCard() {
+export interface FeriasAlertasPagamentoCardProps {
+  /** id do colaborador → nome completo, para não expor o identificador interno. */
+  nomesColaboradores?: Record<string, string>;
+}
+
+export function FeriasAlertasPagamentoCard({ nomesColaboradores }: FeriasAlertasPagamentoCardProps = {}) {
   const { data, isLoading } = useAlertasPagamentoD2();
   const [alvo, setAlvo] = useState<AlertaPagamentoD2 | null>(null);
   const [valor, setValor] = useState<string>('');
@@ -79,18 +85,22 @@ export function FeriasAlertasPagamentoCard() {
             {data.map((row) => {
               const meta = severidadeMeta[row.severidade];
               return (
-                <li key={row.id} className="py-3 flex items-center justify-between gap-3">
+                <li key={row.id} className="py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <meta.Icon className="w-4 h-4" aria-hidden />
-                      <Badge variant={meta.variant}>{meta.label}</Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <meta.Icon className="h-4 w-4 shrink-0" aria-hidden />
+                      <Badge variant={meta.variant} className="whitespace-nowrap">
+                        {meta.label}
+                      </Badge>
                       <span className="text-sm text-muted-foreground">
-                        Início {new Date(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
+                        Início {dataLocal(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground truncate mt-1">Colaborador: {row.colaborador_id}</p>
+                    <p className="text-xs text-muted-foreground truncate mt-1">
+                      {nomesColaboradores?.[row.colaborador_id] ?? 'Colaborador não encontrado'}
+                    </p>
                   </div>
-                  <Button size="sm" variant="secondary" onClick={() => setAlvo(row)}>
+                  <Button size="sm" variant="secondary" className="shrink-0" onClick={() => setAlvo(row)}>
                     Confirmar pagamento
                   </Button>
                 </li>
@@ -105,8 +115,8 @@ export function FeriasAlertasPagamentoCard() {
           <DialogHeader>
             <DialogTitle>Confirmar pagamento de férias</DialogTitle>
             <DialogDescription>
-              Registra o pagamento com trilha probatória (usuário, timestamp, antecedência). Após confirmado, a férias
-              pode entrar em gozo.
+              Registra o pagamento com trilha probatória (usuário, data e hora, antecedência). Após confirmado, as
+              férias podem entrar em gozo.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -119,7 +129,7 @@ export function FeriasAlertasPagamentoCard() {
                 min="0.01"
                 value={valor}
                 onChange={(e) => setValor(e.target.value)}
-                placeholder="Ex.: 3540.50"
+                placeholder="Ex.: 3540,50"
               />
             </div>
             <div>
@@ -129,7 +139,7 @@ export function FeriasAlertasPagamentoCard() {
                 type="text"
                 value={comprovante}
                 onChange={(e) => setComprovante(e.target.value)}
-                placeholder="storage://ferias-avisos/..."
+                placeholder="Cole o endereço do comprovante"
               />
             </div>
           </div>

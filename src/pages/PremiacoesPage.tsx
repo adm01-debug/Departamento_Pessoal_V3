@@ -44,6 +44,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { premiacoesService, PERIODO_SEM_DATA } from '@/services/premiacoesService';
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/hooks/useAuth';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RewardsSimulator } from '@/components/premiacoes/RewardsSimulator';
 import { CampaignWizard } from '@/components/premiacoes/CampaignWizard';
@@ -127,7 +128,8 @@ export default function PremiacoesPage() {
   const podeGerirCampanhas = hasRole('admin') || hasRole('rh');
   const queryClient = useQueryClient();
   const [rascunhoExcluir, setRascunhoExcluir] = React.useState<{ id: string; nome: string } | null>(null);
-  const [activeTab, setActiveTab] = React.useState('campanhas');
+  const [abaNaUrl, setAba] = useAbaNaUrl('campanhas', ['campanhas', 'pagamentos', 'simulador', 'auditoria']);
+  const activeTab = abaNaUrl;
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
   const [periodoFiltro, setPeriodoFiltro] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
 
@@ -150,7 +152,7 @@ export default function PremiacoesPage() {
         /* sessionStorage indisponível: a contagem segue pelo guard de mount */
       }
     }
-    setActiveTab(valor);
+    setAba(valor);
   };
 
   const {
@@ -404,12 +406,9 @@ export default function PremiacoesPage() {
     // do Dashboard: com `prefers-reduced-motion` a Motion mantém o fade e
     // desliga o deslocamento — conteúdo 100% visível.
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
-      <PageTitle
-        title="Premiações & Renda Variável 10/10"
-        description="Gestão estratégica de incentivos e alta performance organizacional"
-      />
+      <PageTitle title="Premiações" description="Gestão estratégica de incentivos e alta performance organizacional" />
       <PageLayout
-        title="Hub de Premiações"
+        title="Premiações"
         description="Campanhas, Metas e ROI de Capital Humano"
         icon={<Trophy className="h-5 w-5 text-primary-foreground" />}
         gradient="from-amber-500 to-orange-600"
@@ -758,7 +757,7 @@ export default function PremiacoesPage() {
               )}
 
               {/* 4 · Área principal: tabela (~80%) + lateral (~20%, mín. 212px). */}
-              <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
+              <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 2xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
                 <CampanhaTabela
                   linhas={linhasVisiveis}
                   total={campanhasFiltradas.length}
@@ -779,9 +778,9 @@ export default function PremiacoesPage() {
                   onTentarNovamente={() => void recarregarCampanhas()}
                 />
 
-                {/* `xl:contain-size`: a coluna não contribui com a própria altura
+                {/* `2xl:contain-size`: a coluna não contribui com a própria altura
                     no cálculo da linha (só a tabela manda). */}
-                <div className="min-w-0 xl:contain-size xl:min-h-0">
+                <div className="min-w-0 2xl:contain-size 2xl:min-h-0">
                   <CampanhaLateral
                     acoes={acoesPendentes}
                     eventos={atividadeRecente}

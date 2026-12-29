@@ -35,6 +35,7 @@ import {
   AreaChart,
 } from 'recharts';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { RefreshCw, AlertCircle, WifiOff, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -122,7 +123,7 @@ function RechartsFallback({
 
   if (!config) {
     return (
-      <Card className="">
+      <Card className="border-border/30">
         <CardContent className="p-8 text-center">
           <AlertCircle className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
           <p className="text-body text-muted-foreground">Dashboard {dashboardId} sem dados de fallback disponíveis.</p>
@@ -135,7 +136,7 @@ function RechartsFallback({
   }
 
   // Paleta grafite + um acento — evita o gradiente roxo/violeta genérico.
-  const COLORS = ['#334155', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#475569'];
+  const COLORS = CORES_GRAFICO;
 
   const renderChart = () => {
     const baseProps = {
@@ -155,11 +156,11 @@ function RechartsFallback({
               <Legend />
               <Bar
                 dataKey="value"
-                fill="#6366f1"
+                fill="hsl(var(--chart-1))"
                 radius={[4, 4, 0, 0]}
                 name={Object.keys(config.data[0] as object)[1]}
               />
-              <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} name="Quantidade" />
+              <Bar dataKey="count" fill="hsl(var(--chart-4))" radius={[4, 4, 0, 0]} name="Quantidade" />
             </BarChart>
           </ResponsiveContainer>
         );
@@ -173,8 +174,38 @@ function RechartsFallback({
               <YAxis tick={{ fontSize: 12 }} width={60} />
               <TooltipGrafico contentStyle={{ borderRadius: 8 }} />
               <Legend />
-              <Line type="monotone" dataKey="bruto" stroke="#6366f1" strokeWidth={2} dot={{ r: 4 }} name="Bruto" />
-              <Line type="monotone" dataKey="liquido" stroke="#22c55e" strokeWidth={2} dot={{ r: 4 }} name="Líquido" />
+              <Line
+                type="monotone"
+                dataKey="bruto"
+                stroke="hsl(var(--chart-1))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Bruto"
+              />
+              <Line
+                type="monotone"
+                dataKey="liquido"
+                stroke="hsl(var(--chart-2))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Líquido"
+              />
+              <Line
+                type="monotone"
+                dataKey="bruto"
+                stroke="hsl(var(--chart-1))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Bruto"
+              />
+              <Line
+                type="monotone"
+                dataKey="liquido"
+                stroke="hsl(var(--chart-2))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Líquido"
+              />
             </LineChart>
           </ResponsiveContainer>
         );
@@ -192,8 +223,8 @@ function RechartsFallback({
                 type="monotone"
                 dataKey="ferias"
                 stackId="1"
-                stroke="#6366f1"
-                fill="#6366f1"
+                stroke="hsl(var(--chart-1))"
+                fill="hsl(var(--chart-1))"
                 fillOpacity={0.4}
                 name="Férias"
               />
@@ -201,8 +232,8 @@ function RechartsFallback({
                 type="monotone"
                 dataKey="decimo"
                 stackId="1"
-                stroke="#8b5cf6"
-                fill="#8b5cf6"
+                stroke="hsl(var(--chart-4))"
+                fill="hsl(var(--chart-4))"
                 fillOpacity={0.4}
                 name="13º"
               />
@@ -210,8 +241,8 @@ function RechartsFallback({
                 type="monotone"
                 dataKey="fgts"
                 stackId="1"
-                stroke="#22c55e"
-                fill="#22c55e"
+                stroke="hsl(var(--chart-2))"
+                fill="hsl(var(--chart-2))"
                 fillOpacity={0.4}
                 name="FGTS"
               />
@@ -248,7 +279,7 @@ function RechartsFallback({
   };
 
   return (
-    <Card className="shadow-elevated">
+    <Card className="border-border/30 shadow-elevated">
       <div className="h-[2px] bg-primary/60 rounded-t-2xl" />
       <CardContent className="p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -266,7 +297,7 @@ function RechartsFallback({
 // ── Skeleton de loading ────────────────────────────────────────
 function EmbedSkeleton({ height }: { height: string }) {
   return (
-    <Card className="">
+    <Card className="border-border/30">
       <CardContent className="p-4">
         <Skeleton className="h-4 w-48 mb-4" />
         <Skeleton className="h-full" style={{ height: `calc(${height} - 80px)` }} />
@@ -391,7 +422,7 @@ export function MetabaseEmbed({
               variant="ghost"
               size="sm"
               onClick={() => setViewMode((v) => (v === 'metabase' ? 'recharts' : 'metabase'))}
-              className="text-xs gap-1 "
+              className="text-xs gap-1 h-7"
             >
               <RefreshCw className={cn('h-3 w-3', isFetching && 'animate-spin')} />
               {viewMode === 'metabase' ? 'Recharts' : 'Metabase'}
@@ -410,13 +441,13 @@ export function MetabaseEmbed({
       {/* Erro */}
       {error && (
         <Card className="border-red-500/20 bg-red-500/5">
-          <CardContent className="p-3 flex items-start gap-3">
+          <CardContent className="flex items-start gap-3">
             <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-red-500">Erro ao carregar dashboard</p>
               <p className="text-xs text-muted-foreground mt-0.5">{error.message}</p>
             </div>
-            <Button variant="outline" size="sm" onClick={() => refetch()} className="text-xs">
+            <Button variant="outline" size="sm" onClick={() => refetch()} className="h-7 text-xs">
               Tentar novamente
             </Button>
           </CardContent>
@@ -431,7 +462,7 @@ export function MetabaseEmbed({
 
       {/* Iframe Metabase */}
       {!isLoading && !isFallbackMode && iframeUrl && (
-        <Card className="shadow-elevated overflow-hidden">
+        <Card className="border-border/30 shadow-elevated overflow-hidden">
           <div className="h-[2px] bg-primary/60" />
           <iframe
             ref={iframeRef}

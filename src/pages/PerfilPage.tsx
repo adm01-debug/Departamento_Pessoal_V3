@@ -44,6 +44,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function PerfilPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -64,7 +65,12 @@ export default function PerfilPage() {
   });
   const mfaHabilitado = !!mfaFactors?.totp?.some((f) => f.status === 'verified');
 
-  const { data: profile, isLoading } = useQuery({
+  const {
+    data: profile,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['meu-perfil', user?.id],
     enabled: !!user?.id,
     queryFn: async () => {
@@ -233,7 +239,11 @@ export default function PerfilPage() {
         icon={<User className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
       >
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-4xl mx-auto space-y-6"
+        >
           <Card className="border rounded-2xl shadow-elevated">
             <CardHeader>
               <CardTitle className="font-display flex items-center gap-2">
@@ -306,9 +316,11 @@ export default function PerfilPage() {
                     </AvatarFallback>
                   </Avatar>
                   <button
+                    type="button"
+                    aria-label="Trocar foto do perfil"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploadingAvatar}
-                    className="absolute inset-0 bg-black/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    className="absolute inset-0 bg-black/50 rounded-2xl opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity flex items-center justify-center"
                   >
                     {uploadingAvatar ? (
                       <Loader2 className="h-5 w-5 text-primary-foreground animate-spin" />
@@ -400,11 +412,7 @@ export default function PerfilPage() {
                 </div>
               </div>
 
-              <Button
-                onClick={handleSave}
-                disabled={saving}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 font-body"
-              >
+              <Button onClick={handleSave} disabled={saving} className="rounded-xl hover:opacity-90 font-body">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}Salvar
                 Alterações
               </Button>

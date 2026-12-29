@@ -140,20 +140,17 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                 <p
                   className={cn(
                     // O saldo nunca quebra nem trunca — é o dado principal.
-                    // 18px escritos = 22,5px reais no card de 390px (mesma medida
-                    // de antes, para a altura do card não mudar); a partir de 5rem
-                    // de largura ÚTIL do painel (a container query mede a caixa de
-                    // conteúdo, já sem o padding) sobe até 28px = 35px reais nos
-                    // cards largos.
-                    'whitespace-nowrap text-center font-display text-[18px] font-semibold leading-none tabular-nums @[5rem]:text-[22px] @[6rem]:text-[25px] @[9rem]:text-[28px]',
+                    // Usa `.text-heading` e não `.text-data`: o saldo precisa manter
+                    // a cor de crédito/débito, e `text-data` traz tinta própria.
+                    // A partir de 6rem de largura útil do painel (a container query
+                    // mede a caixa de conteúdo, já sem o padding) sobe para 24px.
+                    'whitespace-nowrap text-center text-heading leading-none tabular-nums @[6rem]:text-2xl @[6rem]:leading-none',
                     credor ? 'text-success' : VERMELHO_TEXTO
                   )}
                 >
                   {bancoResumo ? `${credor ? '+' : '-'}${bancoResumo.saldo}` : '--:--'}
                 </p>
-                <p className="truncate text-[10px] leading-none text-muted-foreground @[6rem]:text-[11px]">
-                  Saldo atual
-                </p>
+                <p className="truncate text-caption leading-none text-muted-foreground">Saldo atual</p>
               </div>
 
               {/* Grade 2×2 sem caixas internas: valor em cima, rótulo embaixo e
@@ -192,15 +189,13 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                         // Abaixo de `lg` vale a escada anterior por container
                         // query (12→13→14px escritos), que é o que mantém a altura
                         // do card em 390/768px exatamente como era.
-                        'truncate font-display text-[17px] font-semibold leading-none tabular-nums 2xl:text-[18px] max-lg:text-[12px] max-lg:@[18rem]:text-[13px] max-lg:@[25rem]:text-[14px]',
+                        'truncate text-heading leading-none tabular-nums max-lg:text-[12px] max-lg:@[18rem]:text-[13px] max-lg:@[25rem]:text-[14px]',
                         cor
                       )}
                     >
                       {valor}
                     </p>
-                    <p className="mt-1 text-[10px] leading-snug text-muted-foreground max-lg:text-[7.5px] max-lg:@[18rem]:text-[8px] max-lg:@[25rem]:text-[9px] max-lg:@[32rem]:text-[10px]">
-                      {rotulo}
-                    </p>
+                    <p className="mt-1 text-caption leading-snug text-muted-foreground">{rotulo}</p>
                   </div>
                 ))}
               </div>
@@ -210,7 +205,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
           {/* Sem legenda de rodapé (a referência não tem, e o espaço dela não é
               reservado). O texto abaixo é estado — só aparece sem lançamento. */}
           {!bancoResumo && (
-            <p className="mt-2.5 truncate text-[9px] font-body leading-snug text-muted-foreground">
+            <p className="mt-2.5 truncate text-caption font-body leading-snug text-muted-foreground">
               Sem lançamento no banco de horas para este colaborador.
             </p>
           )}

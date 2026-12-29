@@ -52,6 +52,7 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { formatarMinutosDuracao, horasDecimaisDeMinutos, minutosDeDuracao } from '@/utils/pontoDuracao';
 import { ACOES_CARDS_PONTO } from './acoesCardsPonto';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 /** Posição deste card na fila de entrada (o MESMO número do `custom`). */
 const SLOT_ENTRADA_CARD = 10;
@@ -161,10 +162,10 @@ function TooltipHorasTrabalhadas({ active, payload }: { active?: boolean; payloa
         CLASSE_ENTRADA_TOOLTIP
       )}
     >
-      <p className="font-body text-[10px] font-medium leading-none text-muted-foreground">{ponto.dataLonga}</p>
+      <p className="font-body text-caption font-medium leading-none text-muted-foreground">{ponto.dataLonga}</p>
       <div className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap">
         <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
-        <span className="font-body text-[10px] leading-none text-muted-foreground">Horas trabalhadas</span>
+        <span className="font-body text-caption leading-none text-muted-foreground">Horas trabalhadas</span>
         <span className="font-display text-[12px] font-semibold leading-none tabular-nums text-foreground">
           {ponto.rotulo}
         </span>
@@ -249,11 +250,9 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
           </div>
 
           <div className="flex items-center justify-between gap-2 min-w-0">
-            <p className="text-[9px] uppercase tracking-widest text-muted-foreground leading-none truncate">
-              Últimos 7 dias
-            </p>
+            <p className="text-overline text-muted-foreground leading-none truncate">Últimos 7 dias</p>
             {serie.length > 0 && (
-              <p className="shrink-0 text-[10px] font-display font-semibold tabular-nums leading-none">
+              <p className="shrink-0 text-body text-numeric font-semibold tabular-nums leading-none">
                 {formatarMinutosDuracao(totalMinutos)}
               </p>
             )}
@@ -264,9 +263,9 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={serie} margin={{ top: 12, right: 4, left: -18, bottom: 0 }} barCategoryGap="18%">
                   <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-muted" />
-                  <XAxis dataKey="eixo" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} interval={0} />
+                  <XAxis dataKey="eixo" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} interval={0} />
                   <YAxis
-                    tick={{ fontSize: 9 }}
+                    tick={EIXO_GRAFICO}
                     tickLine={false}
                     axisLine={false}
                     width={40}
@@ -281,7 +280,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
                     label={{
                       value: `Meta (${META_HORAS}h)`,
                       position: 'insideTopRight',
-                      fontSize: 9,
+                      fontSize: 12,
                       fill: 'hsl(var(--muted-foreground))',
                     }}
                   />

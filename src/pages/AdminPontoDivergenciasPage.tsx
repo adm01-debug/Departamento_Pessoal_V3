@@ -22,6 +22,8 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateTime } from '@/utils/format';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type TipoDiv = 'ok' | 'sem_colaborador' | 'sem_batida' | 'duplicado';
 
@@ -71,6 +73,7 @@ export default function AdminPontoDivergenciasPage() {
   const {
     data: divergencias = [],
     isLoading,
+    isError,
     refetch,
   } = useQuery({
     queryKey: ['afdt-divergencias', empresaId, tipoFiltro, statusFiltro],
@@ -231,19 +234,16 @@ export default function AdminPontoDivergenciasPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Divergências AFDT</h1>
-          <p className="text-sm text-muted-foreground">
-            Conciliação entre arquivo legal de ponto e batidas registradas no sistema.
-          </p>
-        </div>
+    <PageLayout
+      title="Divergências de Ponto"
+      description="Conciliação entre arquivo legal de ponto e batidas registradas no sistema."
+      backTo="/ponto"
+      actions={
         <Button variant="outline" onClick={() => refetch()} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
-      </header>
-
+      }
+    >
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Total', value: stats.total, icon: AlertTriangle, color: 'text-muted-foreground' },
@@ -256,7 +256,7 @@ export default function AdminPontoDivergenciasPage() {
               <s.icon className={`h-8 w-8 ${s.color}`} />
               <div>
                 <p className="text-xs text-muted-foreground">{s.label}</p>
-                <p className="text-2xl font-bold tabular-nums">{s.value}</p>
+                <p className="text-data tabular-nums">{s.value}</p>
               </div>
             </CardContent>
           </Card>
@@ -313,6 +313,12 @@ export default function AdminPontoDivergenciasPage() {
             <div className="p-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin mx-auto text-muted-foreground" />
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as divergências"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : divergenciasFiltradas.length === 0 ? (
             <div className="p-12 text-center text-muted-foreground">
               <CheckCircle2 className="h-12 w-12 mx-auto mb-3 text-success" />
@@ -465,6 +471,6 @@ export default function AdminPontoDivergenciasPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </PageLayout>
   );
 }

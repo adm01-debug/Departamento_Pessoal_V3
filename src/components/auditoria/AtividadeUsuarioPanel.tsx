@@ -48,7 +48,7 @@ function Contador({ rotulo, valor }: { rotulo: string; valor: number }) {
   return (
     <div className="rounded-xl border border-border bg-muted/20 p-3">
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</div>
-      <div className="font-display text-xl font-semibold">{valor}</div>
+      <div className="text-data">{valor}</div>
     </div>
   );
 }
@@ -76,7 +76,7 @@ export function AtividadeUsuarioPanel({ usuarios }: { usuarios: UsuarioDaTrilha[
   return (
     <Card className="mb-6">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 font-display text-lg">
+        <CardTitle className="text-heading flex items-center gap-2 font-display">
           <UserSearch className="h-5 w-5 text-primary" />
           Atividade por usuário
         </CardTitle>

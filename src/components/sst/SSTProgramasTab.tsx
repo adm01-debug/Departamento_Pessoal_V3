@@ -26,7 +26,7 @@ import {
   useSstProgramas,
   type TipoProgramaSst,
 } from '@/hooks/useSstProgramas';
-import { todayLocalISO } from '@/utils/dateLocal';
+import { todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { toast } from 'sonner';
 
 interface FormPrograma {
@@ -232,7 +232,7 @@ export function SSTProgramasTab() {
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-[10px] font-body">
                       <span className="text-muted-foreground">Vencimento:</span>
-                      <span className="font-medium">{new Date(prog.data_validade).toLocaleDateString('pt-BR')}</span>
+                      <span className="font-medium">{dataLocal(prog.data_validade).toLocaleDateString('pt-BR')}</span>
                     </div>
                     <div className="flex justify-between text-[10px] font-body">
                       <span className="text-muted-foreground">Responsável:</span>
@@ -243,12 +243,12 @@ export function SSTProgramasTab() {
                       <Badge
                         className={cn(
                           'border-0 text-[9px]',
-                          new Date(prog.data_validade) < new Date()
+                          prog.data_validade < todayLocalISO()
                             ? 'bg-destructive/15 text-destructive'
                             : 'bg-success/15 text-success'
                         )}
                       >
-                        {new Date(prog.data_validade) < new Date() ? 'Vencido' : 'Vigente'}
+                        {prog.data_validade < todayLocalISO() ? 'Vencido' : 'Vigente'}
                       </Badge>
                     </div>
                   </div>
@@ -304,7 +304,7 @@ export function SSTProgramasTab() {
       {/* Risk Matrix */}
       <Card className="rounded-2xl">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-warning" />
             Matriz de Risco (Probabilidade × Severidade)
           </CardTitle>

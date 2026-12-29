@@ -114,6 +114,7 @@ describe('Cabeçalho — mesma tipografia de "Controle de Ponto"', () => {
 
     // O que NÃO podia mudar: ícone (mesma caixa, mesmo lime) e subtítulo.
     const caixaIcone = container.querySelector('header span');
+    // Padr?o do DS (lote #1943/#1946/#1940/#2019): bloco de 34 px do PageLayout.
     expect(caixaIcone?.className).toContain('h-[34px]');
     expect(caixaIcone?.className).toContain('w-[34px]');
     expect(caixaIcone?.className).toContain('from-primary');

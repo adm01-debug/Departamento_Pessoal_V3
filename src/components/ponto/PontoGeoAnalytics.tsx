@@ -66,7 +66,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
       <div className="lg:col-span-2 space-y-6">
         <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Compass className="h-4 w-4 text-primary" /> Distribuição Geográfica de Batidas
             </CardTitle>
           </CardHeader>
@@ -130,7 +130,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
                           />
                         ))}
                       </div>
-                      <div className="absolute bottom-1 right-2 bg-background/80 backdrop-blur-xs px-1.5 py-0.5 rounded text-[9px] text-muted-foreground">
+                      <div className="absolute bottom-1 right-2 bg-background/80 backdrop-blur-xs px-1.5 py-0.5 rounded text-caption text-muted-foreground">
                         © OpenStreetMap contributors
                       </div>
                     </div>
@@ -139,10 +139,10 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
               )}
 
               <div className="absolute bottom-4 right-4 flex flex-col gap-2">
-                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-[10px]">
+                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-caption">
                   <div className="h-2 w-2 rounded-full bg-primary" /> Dentro do Raio
                 </div>
-                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-[10px]">
+                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-caption">
                   <div className="h-2 w-2 rounded-full bg-destructive" /> Fora do Raio
                 </div>
               </div>
@@ -154,7 +154,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
       <div className="space-y-6">
         <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2 text-center">
-            <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            <CardTitle className="text-heading uppercase tracking-widest text-muted-foreground">
               Índice de Geofencing
             </CardTitle>
           </CardHeader>
@@ -187,7 +187,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-display font-bold">{Math.round(geoStats.percentDentro)}%</span>
+                <span className="text-data">{Math.round(geoStats.percentDentro)}%</span>
                 <span className="text-[10px] text-muted-foreground font-bold">EM CONFORMIDADE</span>
               </div>
             </div>
@@ -195,11 +195,11 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
             <div className="grid grid-cols-2 gap-4 w-full mt-6">
               <div className="p-3 rounded-xl bg-success/5 border border-success/10 text-center">
                 <p className="text-[10px] text-muted-foreground mb-1">DENTRO</p>
-                <p className="text-xl font-bold text-success">{geoStats.dentro}</p>
+                <p className="text-data text-success">{geoStats.dentro}</p>
               </div>
               <div className="p-3 rounded-xl bg-destructive/5 border border-destructive/10 text-center">
                 <p className="text-[10px] text-muted-foreground mb-1">FORA</p>
-                <p className="text-xl font-bold text-destructive">{geoStats.fora}</p>
+                <p className="text-data text-destructive">{geoStats.fora}</p>
               </div>
             </div>
           </CardContent>
@@ -212,7 +212,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
             </div>
             <div>
               <p className="text-[10px] uppercase text-muted-foreground font-bold">Distância Média</p>
-              <h3 className="text-xl font-display font-bold text-primary">{Math.round(geoStats.avgDist)} metros</h3>
+              <h3 className="text-data text-primary">{Math.round(geoStats.avgDist)} metros</h3>
               <p className="text-[10px] text-muted-foreground">do perímetro autorizado</p>
             </div>
           </CardContent>

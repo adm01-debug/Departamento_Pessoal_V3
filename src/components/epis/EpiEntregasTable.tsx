@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { motion } from 'framer-motion';
 import { Package, RotateCcw } from 'lucide-react';
-import { addMonths, format, parseISO, isBefore } from 'date-fns';
+import { addMonths, format, parseISO, isBefore, startOfToday } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 interface EpiEntregasTableProps {
@@ -45,7 +45,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-accent via-primary to-accent/50" />
-      <CardContent className="pt-4 px-0">
+      <CardContent className="p-4 px-0">
         <TooltipProvider>
           {/* Desktop */}
           <div className="hidden md:block">
@@ -67,7 +67,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
               <TableBody>
                 {data.map((e, i) => {
                   const vencimento = getVencimento(e);
-                  const isVencido = vencimento && isBefore(vencimento, new Date());
+                  const isVencido = vencimento && isBefore(vencimento, startOfToday());
                   const isProximo = vencimento && !isVencido && isBefore(vencimento, addMonths(new Date(), 1));
                   const isDevolvido = !!e.data_devolucao;
 
@@ -163,7 +163,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
           <div className="md:hidden space-y-3 px-4">
             {data.map((e, i) => {
               const vencimento = getVencimento(e);
-              const isVencido = vencimento && isBefore(vencimento, new Date());
+              const isVencido = vencimento && isBefore(vencimento, startOfToday());
               return (
                 <motion.div
                   key={e.id}

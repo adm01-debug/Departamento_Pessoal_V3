@@ -214,18 +214,18 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
           )}
 
           {historicoRecente.length > 0 && (
-            <div className="mt-2 p-3 bg-blue-50/50 border border-blue-100 rounded-lg animate-in fade-in slide-in-from-top-1">
-              <div className="flex items-center gap-2 mb-2 text-blue-700">
+            <div className="mt-2 p-3 bg-info/10 border border-info/20 rounded-lg animate-in fade-in slide-in-from-top-1">
+              <div className="flex items-center gap-2 mb-2 text-info">
                 <HistoryIcon className="h-3 w-3" />
                 <span className="text-[10px] font-bold uppercase tracking-wider">Afastamentos Recentes (60 dias)</span>
               </div>
               <div className="space-y-1.5">
                 {historicoRecente.map((h) => (
-                  <div key={h.id} className="text-[11px] flex justify-between items-center text-blue-800">
+                  <div key={h.id} className="text-[11px] flex justify-between items-center text-foreground">
                     <span>
                       {formatDate(h.data_inicio)} - {h.dias_total} dias
                     </span>
-                    <Badge variant="outline" className="h-4 text-[9px] bg-white/50 border-blue-200">
+                    <Badge variant="outline" className="h-4 text-[9px] bg-background/50 border-info/25">
                       CID: {h.cid || 'N/A'}
                     </Badge>
                   </div>
@@ -297,8 +297,8 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
               </div>
             </div>
             {diasInfo.inss > 0 && (
-              <div className="mt-3 flex items-start gap-2 text-xs text-warning-foreground font-medium">
-                <AlertTriangle className="h-3 w-3 mt-0.5" />
+              <div className="mt-3 flex items-start gap-2 text-xs text-foreground font-medium">
+                <AlertTriangle className="h-3 w-3 mt-0.5 text-warning" />
                 <span>Excede 15 dias: Requer perícia e encaminhamento ao INSS.</span>
               </div>
             )}
