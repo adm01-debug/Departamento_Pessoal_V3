@@ -1,4 +1,5 @@
 import { competenciaTexto } from '@/utils/format';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -336,10 +337,9 @@ export default function ProvisoesPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                        <XAxis dataKey="competencia" fontSize={10} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
                         <YAxis
-                          fontSize={10}
-                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
+                          tick={EIXO_GRAFICO}
                           tickFormatter={(v) => `R$${v / 1000}k`}
                         />
                         <TooltipGrafico

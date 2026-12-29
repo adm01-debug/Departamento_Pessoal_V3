@@ -142,9 +142,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '/70/70|destructive-glow|warning-glow' src -g '!**/__tests__/**'` = 0 (hoje 7). Em /ponto, a 1366x768, nos temas claro e escuro, o botão Saída fica vermelho até a borda direita e o texto tem contraste de 4,5:1 ou mais (calculado: 4,80 no claro e 7,27 no escuro). Em /faltas e /passivo-trabalhista, o ícone do título aparece sobre fundo vermelho inteiro.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
-
-### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
+- **Status:** [x]### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
 
 - **Onda:** 1 Quebras de design
 - **Tipo:** Correção
@@ -924,9 +922,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg "fontSize(=\{|: ?)['\"]?(9|10|11)" src/components src/pages -g '!**/_.test._' | wc -l → 0 (hoje 79). rg '<Legend\b' src -g '!**/_.test._' | rg -v wrapperStyle | wc -l → 0 (hoje 13). Em 1366x768 e em 375, abrir /dashboard-executivo, /ponto, /folha e /banco-horas: eixos e legendas medem 12 px, sem rótulo sobreposto nem cortado. npm run lint:ci, npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E034, E042, E044
-- **Status:** [ ]
-
-### E064 — Eliminar texto abaixo de 12 px nos componentes base, na moldura e nas notificações
+- **Status:** [x]### E064 — Eliminar texto abaixo de 12 px nos componentes base, na moldura e nas notificações
 
 - **Onda:** 3 Fontes e proporções globais
 - **Tipo:** Padronização

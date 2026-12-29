@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { rotulo } from '@/constants/rotulos';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
@@ -105,7 +106,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     ))}
                   </Pie>
                   <TooltipGrafico formatter={(v) => [`${v} adisões`, 'Total']} />
-                  <Legend />
+                  <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -124,7 +125,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                 <BarChart data={stats.costData} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="hsl(var(--muted))" />
                   <XAxis type="number" hide />
-                  <YAxis dataKey="name" type="category" fontSize={10} width={100} />
+                  <YAxis dataKey="name" type="category" tick={EIXO_GRAFICO} width={100} />
                   <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
                   <Bar dataKey="custo" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                 </BarChart>

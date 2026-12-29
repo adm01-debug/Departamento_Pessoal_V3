@@ -1,4 +1,5 @@
 import type { Tables } from '@/integrations/supabase/types';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -365,13 +366,13 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     strokeLinecap="butt"
                   />
                   <TooltipGrafico content={<ConteudoTooltipRosca />} />
-                  <Legend />
+                  <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
                 </PieChart>
               </ResponsiveContainer>
               <div ref={refBarras} className="mt-2 h-28">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={segmentosRosca} barCategoryGap="28%">
-                    <XAxis dataKey="label" fontSize={10} tickLine={false} axisLine={false} />
+                    <XAxis dataKey="label" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
                     <TooltipBarras
                       contentStyle={{
                         backgroundColor: 'hsl(var(--background))',
@@ -413,8 +414,8 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                  <XAxis dataKey="hour" fontSize={10} />
-                  <YAxis fontSize={10} />
+                  <XAxis dataKey="hour" tick={EIXO_GRAFICO} />
+                  <YAxis tick={EIXO_GRAFICO} />
                   <TooltipFluxoEntradas dados={hourDistribution} reduzido={reduzirMovimento} />
                   <Area
                     type="monotone"
