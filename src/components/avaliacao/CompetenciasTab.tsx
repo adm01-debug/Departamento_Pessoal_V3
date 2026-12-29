@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { useAuth } from '@/contexts/AuthContext';
 import { avaliacaoService } from '@/services/avaliacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 
@@ -60,6 +61,9 @@ interface CompetenciaLinha {
 
 export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
   const qc = useQueryClient();
+  // Como na tabela: quem gere pessoas cadastra; os demais consultam.
+  const { isAdmin, hasRole } = useAuth();
+  const podeEditar = isAdmin || hasRole('rh') || hasRole('gestor');
   const [criando, setCriando] = useState(false);
   const [nome, setNome] = useState('');
   const [categoria, setCategoria] = useState('');
@@ -125,15 +129,17 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
             O catálogo do que a empresa espera de cada pessoa. O nível esperado (1 a 5) é a régua usada na avaliação.
           </CardDescription>
         </div>
-        <Button
-          className="shrink-0 gap-2 rounded-xl"
-          disabled={!empresaId}
-          onClick={() => setCriando(true)}
-          data-testid="competencia-nova"
-        >
-          <Plus className="h-4 w-4" />
-          Nova competência
-        </Button>
+        {podeEditar && (
+          <Button
+            className="shrink-0 gap-2 rounded-xl"
+            disabled={!empresaId}
+            onClick={() => setCriando(true)}
+            data-testid="competencia-nova"
+          >
+            <Plus className="h-4 w-4" />
+            Nova competência
+          </Button>
+        )}
       </CardHeader>
       <CardContent>
         {!empresaId ? (
@@ -179,16 +185,18 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 rounded-xl text-destructive hover:bg-destructive/5"
-                      aria-label={`Excluir ${competencia.nome}`}
-                      disabled={excluir.isPending}
-                      onClick={() => setExcluindo(competencia)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    {podeEditar && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-xl text-destructive hover:bg-destructive/5"
+                        aria-label={`Excluir ${competencia.nome}`}
+                        disabled={excluir.isPending}
+                        onClick={() => setExcluindo(competencia)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
