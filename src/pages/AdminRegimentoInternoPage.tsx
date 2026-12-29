@@ -308,7 +308,7 @@ const AdminRegimentoInternoPage = () => {
 
   return (
     <PageLayout
-      title="Regimento Interno de SST"
+      title="Regimento Interno"
       description="Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256."
       icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
       backTo="/sst"
