@@ -31,6 +31,42 @@ const SAIDAS_PERMITIDAS: Record<string, string> = {
   'utils/importacao/excelDownload.ts': 'planilha-modelo vazia da importação, sem dado',
 };
 
+/**
+ * Código guardado: gera arquivo, mas nenhuma tela chama. Ficou no repositório
+ * porque nada se apaga; religar exige ordem escrita do dono. Módulo inteiro
+ * (lista vazia) ou só as funções citadas de um arquivo que continua em uso.
+ */
+const DESLIGADOS: Record<string, string[]> = {
+  'components/banco-horas/exportarBancoHoras.ts': [],
+  'components/ferias/FeriasRelatorioDialog.tsx': [],
+  'components/folha/RelatorioContabilDialog.tsx': [],
+  'components/recrutamento/analyticsRelatorio.ts': [],
+  'components/relatorios/RelatoriosAgendadosTab.tsx': [],
+  'components/relatorios/RelatoriosExportTab.tsx': [],
+  'components/relatorios/reportScheduleContract.ts': [],
+  'hooks/useExcelExport.ts': [],
+  'hooks/useExportacaoDados.ts': [],
+  'hooks/usePDFExport.ts': [],
+  'pages/BackupPage.tsx': [],
+  'services/backupService.ts': [],
+  'utils/afastamentoPDF.ts': [],
+  'utils/desligamentoExcel.ts': [],
+  'utils/evaluationPDF.ts': [],
+  'components/banco-horas/bancoHorasComum.ts': ['linhasParaExportacao'],
+  'services/afastamentoService.ts': ['afastamentoService.exportarRelatorio'],
+  'services/edgeFunctionsService.ts': [
+    'edgeFunctionsService.enviarRelatorioEmail',
+    'edgeFunctionsService.exportarDados',
+  ],
+  'services/exportService.ts': ['exportPontoCSV', 'exportPontoPDF'],
+  'services/lgpd/trilhaAcessoPiiService.ts': ['trilhaParaCsv'],
+  'services/premiacoesService.ts': ['premiacoesService.exportarRelatorio'],
+  'services/seguranca/regressoesRlsService.ts': ['gerarCsvRegressoes'],
+  'utils/feriasPDF.ts': ['gerarRelatorioKPIs'],
+  'utils/importacao/excelDownload.ts': ['buildTabularWorkbook'],
+};
+const MODULOS = Object.keys(DESLIGADOS).filter((f) => DESLIGADOS[f].length === 0);
+
 const GERA_ARQUIVO =
   /createObjectURL\(|\.download\s*=[^=]|setAttribute\('download'|\.save\(\s*[`'"]|\)\.save\(|window\.print\(/;
 const RAIZ = join(__dirname, '..', '..');
@@ -43,17 +79,44 @@ function arquivos(pasta: string): string[] {
   });
 }
 
+const semComentario = (texto: string) => texto.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+const codigo = Object.fromEntries(
+  arquivos(RAIZ).map((f) => [relative(RAIZ, f).replace(/\\/g, '/'), semComentario(readFileSync(f, 'utf-8'))])
+);
+/** Tudo que está em uso: o código fora dos módulos guardados. */
+const emUso = Object.keys(codigo).filter((f) => !MODULOS.includes(f));
+
 describe('nenhuma informação sai do sistema', () => {
-  const geradores = arquivos(RAIZ)
-    .filter((f) => GERA_ARQUIVO.test(readFileSync(f, 'utf-8')))
-    .map((f) => relative(RAIZ, f).replace(/\\/g, '/'))
-    .sort();
+  const geradores = emUso.filter((f) => GERA_ARQUIVO.test(codigo[f])).sort();
 
   it('só os arquivos de obrigação legal ou bancária geram download', () => {
-    expect(geradores.filter((f) => !(f in SAIDAS_PERMITIDAS))).toEqual([]);
+    expect(geradores.filter((f) => !(f in SAIDAS_PERMITIDAS) && !(f in DESLIGADOS))).toEqual([]);
   });
 
   it('a lista de exceções não guarda entrada que já não existe', () => {
     expect(Object.keys(SAIDAS_PERMITIDAS).filter((f) => !geradores.includes(f))).toEqual([]);
+    expect(Object.keys(DESLIGADOS).filter((f) => !(f in codigo))).toEqual([]);
+  });
+
+  it('nenhuma tela em uso importa módulo guardado', () => {
+    const nomes = MODULOS.map((f) =>
+      f
+        .split('/')
+        .pop()!
+        .replace(/\.tsx?$/, '')
+    );
+    const importa = new RegExp(`(?:from|import\\()\\s*['"][^'"]*/(?:${nomes.join('|')})['"]`);
+    expect(emUso.filter((f) => importa.test(codigo[f]))).toEqual([]);
+  });
+
+  it('nenhuma tela em uso chama função guardada', () => {
+    const chamadas = Object.entries(DESLIGADOS).flatMap(([arquivo, funcoes]) =>
+      funcoes.flatMap((funcao) =>
+        emUso
+          .filter((f) => f !== arquivo && new RegExp(`\\b${funcao.replace('.', '\\.')}\\b`).test(codigo[f]))
+          .map((f) => `${f}: ${funcao}`)
+      )
+    );
+    expect(chamadas).toEqual([]);
   });
 });

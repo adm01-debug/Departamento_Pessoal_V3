@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Mock } from 'vitest';
 import { deepChain } from '@/test/deepChain';
-import { premiacoesService } from '../premiacoesService';
+import { premiacoesService, PERIODO_SEM_DATA } from '../premiacoesService';
 import { makeChain } from '@/test/chain';
 import type { CenarioROIInput } from '../premiacoesService';
 
@@ -514,7 +514,7 @@ describe('premiacoesService.enviarNotificacaoCritica', () => {
   });
 });
 
-// ─── buscarPagamentosTodos — paginação ───────────────────────
+// ─── exportarRelatorio — filtro de período e paginação ───────────────────────
 
 /** Builder mínimo com `range` que resolve uma página diferente por chamada. */
 function makePagedBuilder(pages: { data: unknown[] }[]) {
@@ -537,6 +537,44 @@ function makePagedBuilder(pages: { data: unknown[] }[]) {
   return { proxy, range, generated };
 }
 
+describe('premiacoesService.exportarRelatorio — período', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it('aplica fronteira do mês no filtro YYYY-MM (Dez→Jan)', async () => {
+    const { chain } = setupPagamentosChain([]);
+    await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID, periodo: '2026-12' });
+    expect(chain.gte).toHaveBeenCalledWith('data_pagamento', '2026-12-01');
+    expect(chain.lt).toHaveBeenCalledWith('data_pagamento', '2027-01-01');
+  });
+
+  it('aplica fronteira do mês em mês não-dezembro', async () => {
+    const { chain } = setupPagamentosChain([]);
+    await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID, periodo: '2026-01' });
+    expect(chain.gte).toHaveBeenCalledWith('data_pagamento', '2026-01-01');
+    expect(chain.lt).toHaveBeenCalledWith('data_pagamento', '2026-02-01');
+  });
+
+  it('período sem-data filtra por data_pagamento IS NULL', async () => {
+    const { chain } = setupPagamentosChain([]);
+    await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID, periodo: PERIODO_SEM_DATA });
+    // `.or()` em vez de `.is()`: o bridge deployado descarta {op:'is',value:null}.
+    expect(chain.or).toHaveBeenCalledWith('data_pagamento.is.null');
+    expect(chain.is).not.toHaveBeenCalled();
+    expect(chain.gte).not.toHaveBeenCalled();
+    expect(chain.lt).not.toHaveBeenCalled();
+  });
+
+  it('ignora período malformado (nenhum filtro de data)', async () => {
+    const { chain } = setupPagamentosChain([]);
+    await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID, periodo: 'abc' });
+    expect(chain.gte).not.toHaveBeenCalled();
+    expect(chain.lt).not.toHaveBeenCalled();
+    expect(chain.is).not.toHaveBeenCalled();
+  });
+});
+
 describe('premiacoesService.buscarPagamentosTodos — paginação', () => {
   beforeEach(() => {
     vi.resetAllMocks();
@@ -548,7 +586,7 @@ describe('premiacoesService.buscarPagamentosTodos — paginação', () => {
     const { proxy, range } = makePagedBuilder([{ data: pagina1 }, { data: pagina2 }]);
     mockFrom.mockReturnValue(proxy);
 
-    const result = await premiacoesService.buscarPagamentosTodos(undefined, EMPRESA_ID);
+    const result = await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID });
     expect(result).toHaveLength(1001);
     expect(range).toHaveBeenCalledTimes(2);
     expect(range).toHaveBeenNthCalledWith(1, 0, 999);
@@ -560,7 +598,7 @@ describe('premiacoesService.buscarPagamentosTodos — paginação', () => {
     const { proxy, range } = makePagedBuilder([{ data: pagina1 }]);
     mockFrom.mockReturnValue(proxy);
 
-    const result = await premiacoesService.buscarPagamentosTodos(undefined, EMPRESA_ID);
+    const result = await premiacoesService.exportarRelatorio({ empresaId: EMPRESA_ID });
     expect(result).toHaveLength(2);
     expect(range).toHaveBeenCalledTimes(1);
   });
