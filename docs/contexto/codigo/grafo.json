@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1901,
- "arestas": 8911,
+ "arestas": 8893,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -53,11 +53,11 @@
    "importado_por": 149
   },
   {
-   "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 149
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 146
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
+   "arquivo": "src/utils/dateLocal.ts",
    "importado_por": 146
   },
   {

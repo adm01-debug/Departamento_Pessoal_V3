@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e009ca2628` · branch `main` · 2026-12-29 08:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5047891ae` · branch `main` · 2026-12-29 10:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3192,7 +3192,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **dataValida(valor?: string | null)** — `src/components/admissoes/AdmissoesDashboard.tsx`
   ```
-  if (!valor) return null; const data = dataLocal(valor); return Number.isNaN(data.getTime()) ? null : data;
+  if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;
   ```
 - **kpisBas(e)** — `src/components/admissoes/AdmissoesDashboard.tsx`
   ```

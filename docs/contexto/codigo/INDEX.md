@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e009ca26289d13766321438a060854db36480502` (2026-12-29T08:01:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5047891ae6c267013a102f99e34905c089416c0` (2026-12-29T10:17:57Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5636 |
 | arquivos_codigo | 3149 |
-| linhas_codigo | 604292 |
+| linhas_codigo | 604283 |
 | rotas | 126 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -435,8 +435,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39837 nós · 88956 arestas · 3617 comunidades · grafo do commit `e009ca26`
-- comunidades maiores: lucide-react (736), react (520), vitest (508), App.tsx (506), @tanstack/react-query (502), canonical_schema.sql (502), 20260831_corrected_public.sql (492), button.tsx (486), useEmpresas (484), ref_node_fs (420), createErrorResponse (316), hooks/index.ts (209)
+- 39837 nós · 88907 arestas · 3567 comunidades · grafo do commit `b5047891`
+- comunidades maiores: @tanstack/react-query (642), useEmpresas (563), vitest (539), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (482), react (433), client.ts (417), framer-motion (383), ref_node_fs (370), createErrorResponse (330), PontoPage.tsx (308)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -447,7 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (17)
 - scripts/automation.config.json (14)
 - .github/workflows/ci.yml (13)
-- docs/auditoria-design/PLANO-150.md (12)
+- docs/auditoria-design/PLANO-150.md (13)
 - inventario/estado/rotas.json (12)
 - src/integrations/supabase/types.ts (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
@@ -720,6 +720,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-29 `b504789` feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)
 - 2026-12-29 `e009ca2` chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)
 - 2026-12-29 `f6a8a94` chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)
 - 2026-12-29 `ba22eb9` chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)
@@ -734,7 +735,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `6f809ec` fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)
 - 2026-12-27 `b3fea17` fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)
 - 2026-12-27 `25ac9dc` fix(admissões): papel de admin vem do login, não fixo na janela (#2099)
-- 2026-12-27 `dbad9b3` chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

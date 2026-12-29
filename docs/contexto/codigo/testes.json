@@ -5095,7 +5095,7 @@
   {
    "arquivo": "src/components/horas-extras/__tests__/PadroesVisuaisSolicitacoes.test.tsx",
    "tipo": "unit",
-   "linhas": 130,
+   "linhas": 131,
    "testa": [
     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
     "src/components/horas-extras/SolicitacaoDetalhesDialog.tsx",

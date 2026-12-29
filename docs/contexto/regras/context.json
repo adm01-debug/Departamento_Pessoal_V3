@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e009ca26289d13766321438a060854db36480502",
+  "sha": "b5047891ae6c267013a102f99e34905c089416c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 08:02 UTC",
+  "generated_at": "2026-12-29 10:31 UTC",
   "files_total": 5655,
   "code_files": 4901,
-  "code_lines": 727025
+  "code_lines": 727016
  },
  "version": "1.3.2",
- "facts_hash": "08b0dcd4d1816322",
+ "facts_hash": "4a066bc9189d8624",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107293,7 +107293,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 290
+    "deps_count": 289
    },
    {
     "path": "",
@@ -108075,7 +108075,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 268
+    "deps_count": 267
    },
    {
     "path": "",
@@ -108296,7 +108296,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 199
+    "deps_count": 198
    },
    {
     "path": "",
@@ -110512,7 +110512,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 165
+    "deps_count": 164
    },
    {
     "path": "",
@@ -110546,7 +110546,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 118
+    "deps_count": 117
    },
    {
     "path": "",
@@ -110824,7 +110824,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 172
+    "deps_count": 171
    },
    {
     "path": "",
@@ -112667,7 +112667,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 216
+    "deps_count": 215
    },
    {
     "path": "",
@@ -113057,7 +113057,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 91
+    "deps_count": 90
    },
    {
     "path": "",
@@ -113631,7 +113631,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 102
+    "deps_count": 101
    },
    {
     "path": "",
@@ -115678,7 +115678,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 289
+    "deps_count": 288
    },
    {
     "path": "",
@@ -116020,7 +116020,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 178
+    "deps_count": 177
    },
    {
     "path": "",
@@ -116259,7 +116259,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 124
+    "deps_count": 123
    },
    {
     "path": "",
@@ -122966,7 +122966,7 @@
   {
    "module": "(raiz)",
    "files": 13,
-   "lines": 1064,
+   "lines": 1074,
    "tables": [],
    "exports": [
     "capacitor.config.ts: capacitorConfig",
@@ -124285,7 +124285,7 @@
   {
    "module": "src/pages",
    "files": 195,
-   "lines": 67636,
+   "lines": 67617,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -196857,7 +196857,7 @@
     "file": "src/components/admissoes/AdmissoesDashboard.tsx",
     "name": "dataValida",
     "params": "valor?: string | null",
-    "body": "if (!valor) return null; const data = dataLocal(valor); return Number.isNaN(data.getTime()) ? null : data;"
+    "body": "if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;"
    },
    {
     "file": "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -327279,7 +327279,7 @@
   },
   "tailwind.config.js": {
    "path": "tailwind.config.js",
-   "lines": 199,
+   "lines": 209,
    "doc": "@type {import('tailwindcss').Config}"
   },
   "vite.analyze.config.ts": {
@@ -345335,7 +345335,7 @@
   },
   "src/components/admissoes/AdmissoesDashboard.tsx": {
    "path": "src/components/admissoes/AdmissoesDashboard.tsx",
-   "lines": 1574,
+   "lines": 1584,
    "exports": [
     "type AbaAdmissoes",
     "function AdmissoesDashboard"
@@ -345442,7 +345442,7 @@
     {
      "name": "dataValida",
      "params": "valor?: string | null",
-     "body": "if (!valor) return null; const data = dataLocal(valor); return Number.isNaN(data.getTime()) ? null : data;"
+     "body": "if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;"
     },
     {
      "name": "kpisBas",
@@ -349930,7 +349930,7 @@
   },
   "src/components/banco-horas/EvolucaoSaldoCard.tsx": {
    "path": "src/components/banco-horas/EvolucaoSaldoCard.tsx",
-   "lines": 229,
+   "lines": 228,
    "exports": [
     "interface EvolucaoSaldoCardProps",
     "function EvolucaoSaldoCard"
@@ -350388,7 +350388,7 @@
   },
   "src/components/beneficios/BeneficiosDashboard.tsx": {
    "path": "src/components/beneficios/BeneficiosDashboard.tsx",
-   "lines": 159,
+   "lines": 154,
    "exports": [
     "type BeneficioComAdesao",
     "function BeneficiosDashboard"
@@ -352344,7 +352344,7 @@
   },
   "src/components/dashboard/DashboardHeader.tsx": {
    "path": "src/components/dashboard/DashboardHeader.tsx",
-   "lines": 66,
+   "lines": 68,
    "exports": [
     "function DashboardHeader"
    ]
@@ -352408,7 +352408,7 @@
   },
   "src/components/dashboard/HeadcountOverviewCard.tsx": {
    "path": "src/components/dashboard/HeadcountOverviewCard.tsx",
-   "lines": 289,
+   "lines": 299,
    "exports": [
     "interface EvolucaoPonto",
     "function HeadcountOverviewCard"
@@ -353818,7 +353818,7 @@
   },
   "src/components/desligamentos/TurnoverChart.tsx": {
    "path": "src/components/desligamentos/TurnoverChart.tsx",
-   "lines": 487,
+   "lines": 492,
    "exports": [
     "function TurnoverChart"
    ],
@@ -355050,7 +355050,7 @@
   },
   "src/components/ferias/FeriasDashboard.tsx": {
    "path": "src/components/ferias/FeriasDashboard.tsx",
-   "lines": 164,
+   "lines": 157,
    "exports": [
     "function FeriasDashboard"
    ],
@@ -355720,7 +355720,7 @@
   },
   "src/components/folha/FolhaDashboard.tsx": {
    "path": "src/components/folha/FolhaDashboard.tsx",
-   "lines": 217,
+   "lines": 211,
    "exports": [
     "function FolhaDashboard"
    ],
@@ -356976,7 +356976,7 @@
   },
   "src/components/horas-extras/__tests__/PadroesVisuaisSolicitacoes.test.tsx": {
    "path": "src/components/horas-extras/__tests__/PadroesVisuaisSolicitacoes.test.tsx",
-   "lines": 130,
+   "lines": 131,
    "is_test": true,
    "tests": [
     "Aprovar e Rejeitar — o mesmo botão, só a cor semântica muda",
@@ -357370,7 +357370,7 @@
   },
   "src/components/layout/MobileQuickActions.tsx": {
    "path": "src/components/layout/MobileQuickActions.tsx",
-   "lines": 213,
+   "lines": 211,
    "exports": [
     "function MobileQuickActions"
    ],
@@ -358049,7 +358049,7 @@
   },
   "src/components/metabase/MetabaseEmbed.tsx": {
    "path": "src/components/metabase/MetabaseEmbed.tsx",
-   "lines": 502,
+   "lines": 499,
    "exports": [
     "interface DadosFallback",
     "function MetabaseEmbed"
@@ -359483,7 +359483,7 @@
   },
   "src/components/ponto/GestaoPontoAnalytics.tsx": {
    "path": "src/components/ponto/GestaoPontoAnalytics.tsx",
-   "lines": 522,
+   "lines": 517,
    "exports": [
     "function GestaoPontoAnalytics"
    ],
@@ -359672,7 +359672,7 @@
   },
   "src/components/ponto/PontoCharts.tsx": {
    "path": "src/components/ponto/PontoCharts.tsx",
-   "lines": 158,
+   "lines": 157,
    "exports": [
     "function PontoCharts"
    ],
@@ -361336,7 +361336,7 @@
   },
   "src/components/premiacoes/RewardsSimulator.tsx": {
    "path": "src/components/premiacoes/RewardsSimulator.tsx",
-   "lines": 1404,
+   "lines": 1406,
    "exports": [
     "function RewardsSimulator"
    ],
@@ -364086,7 +364086,7 @@
   },
   "src/components/relatorios/RelatoriosAnalyticsTab.tsx": {
    "path": "src/components/relatorios/RelatoriosAnalyticsTab.tsx",
-   "lines": 219,
+   "lines": 218,
    "exports": [
     "function RelatoriosAnalyticsTab"
    ],
@@ -365042,7 +365042,7 @@
   },
   "src/components/sst/SSTExamesTab.tsx": {
    "path": "src/components/sst/SSTExamesTab.tsx",
-   "lines": 178,
+   "lines": 179,
    "exports": [
     "function SSTExamesTab"
    ],
@@ -383736,7 +383736,7 @@
   },
   "src/pages/DashboardExecutivoPage.tsx": {
    "path": "src/pages/DashboardExecutivoPage.tsx",
-   "lines": 849,
+   "lines": 833,
    "exports": [
     "function DashboardExecutivoPage"
    ],
@@ -384934,7 +384934,7 @@
   },
   "src/pages/IndicadoresPessoalPage.tsx": {
    "path": "src/pages/IndicadoresPessoalPage.tsx",
-   "lines": 469,
+   "lines": 464,
    "exports": [
     "function IndicadoresPessoalPage"
    ],
@@ -385156,7 +385156,7 @@
   },
   "src/pages/MedidasAnalyticsPage.tsx": {
    "path": "src/pages/MedidasAnalyticsPage.tsx",
-   "lines": 626,
+   "lines": 625,
    "exports": [
     "function MedidasAnalyticsPage"
    ],
@@ -385724,7 +385724,7 @@
   },
   "src/pages/PassivoTrabalhistaPage.tsx": {
    "path": "src/pages/PassivoTrabalhistaPage.tsx",
-   "lines": 663,
+   "lines": 657,
    "exports": [
     "function PassivoTrabalhistaPage"
    ],
@@ -386497,7 +386497,7 @@
   },
   "src/pages/ProvisoesPage.tsx": {
    "path": "src/pages/ProvisoesPage.tsx",
-   "lines": 562,
+   "lines": 575,
    "exports": [
     "function ProvisoesPage"
    ],
@@ -386942,7 +386942,7 @@
   },
   "src/pages/SegurancaPage.tsx": {
    "path": "src/pages/SegurancaPage.tsx",
-   "lines": 697,
+   "lines": 693,
    "exports": [
     "function SegurancaPage"
    ],
@@ -428349,10 +428349,56 @@
   }
  },
  "git": {
-  "sha": "e009ca26289d13766321438a060854db36480502",
+  "sha": "b5047891ae6c267013a102f99e34905c089416c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b504789",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/admissoes/AdmissoesDashboard.tsx",
+     "src/components/banco-horas/EvolucaoSaldoCard.tsx",
+     "src/components/banco-horas/SituacaoSaldosCard.tsx",
+     "src/components/beneficios/BeneficiosDashboard.tsx",
+     "src/components/colaborador-detalhes/BeneficiosTab.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/dashboard/HeadcountOverviewCard.tsx",
+     "src/components/dashboard/WorkforceHealthScore.tsx",
+     "src/components/dashboard/analytics/widgets.tsx",
+     "src/components/desligamentos/TurnoverChart.tsx",
+     "src/components/ferias/FeriasDashboard.tsx",
+     "src/components/folha/FolhaDashboard.tsx",
+     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+     "src/components/horas-extras/__tests__/PadroesVisuaisSolicitacoes.test.tsx",
+     "src/components/layout/MobileQuickActions.tsx",
+     "src/components/layout/PageLayout.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/components/ponto/CentralAjustesCabecalho.tsx",
+     "src/components/ponto/GestaoPontoAnalytics.tsx",
+     "src/components/ponto/GestaoRegistrosPonto.tsx",
+     "src/components/ponto/PontoCharts.tsx",
+     "src/components/portal/PortalRegimentoCard.tsx",
+     "src/components/premiacoes/RewardsSimulator.tsx",
+     "src/components/relatorios/RelatoriosAnalyticsTab.tsx",
+     "src/components/settings/SystemHealthTab.tsx",
+     "src/components/sst/SSTExamesTab.tsx",
+     "src/components/turnos/CabecalhoTurnos.tsx",
+     "src/components/workflows/WorkflowDesigner.tsx",
+     "src/index.css",
+     "src/pages/AdminEpisFichasPage.tsx",
+     "src/pages/DashboardExecutivoPage.tsx",
+     "src/pages/IndicadoresPessoalPage.tsx",
+     "src/pages/MedidasAnalyticsPage.tsx",
+     "src/pages/PassivoTrabalhistaPage.tsx",
+     "src/pages/ProvisoesPage.tsx",
+     "src/pages/SegurancaPage.tsx",
+     "tailwind.config.js"
+    ]
+   },
    {
     "sha": "e009ca2",
     "date": "2026-12-29",
@@ -429578,21 +429624,6 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "2fc9e8e",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)",
-    "files": [
-     "src/hooks/__tests__/useServerValidation.test.ts",
-     "src/hooks/useServerValidation.ts",
-     "src/lib/__tests__/money.test.ts",
-     "src/lib/money.ts",
-     "src/services/__tests__/edgeFunctionsService.test.ts",
-     "src/services/edgeFunctionsService.ts",
-     "supabase/functions/_shared/money.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -429629,6 +429660,38 @@
     4
    ],
    [
+    "docs/auditoria-design/PLANO-150.md",
+    3
+   ],
+   [
+    "src/components/layout/MobileQuickActions.tsx",
+    3
+   ],
+   [
+    "src/components/metabase/MetabaseEmbed.tsx",
+    3
+   ],
+   [
+    "src/components/ponto/GestaoRegistrosPonto.tsx",
+    3
+   ],
+   [
+    "src/components/settings/SystemHealthTab.tsx",
+    3
+   ],
+   [
+    "src/index.css",
+    3
+   ],
+   [
+    "src/pages/AdminEpisFichasPage.tsx",
+    3
+   ],
+   [
+    "tailwind.config.js",
+    3
+   ],
+   [
     ".gitleaksignore",
     3
    ],
@@ -429643,38 +429706,6 @@
    [
     ".github/workflows/ci.yml",
     3
-   ],
-   [
-    "src/services/edgeFunctionsService.ts",
-    3
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
-    3
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
-    3
-   ],
-   [
-    ".prettierignore",
-    2
-   ],
-   [
-    "docs/agentes/decisoes-e-gaps.md",
-    2
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
-    2
-   ],
-   [
-    "src/components/ProtectedRoute.tsx",
-    2
-   ],
-   [
-    "src/components/admin/BackupHealthSection.tsx",
-    2
    ]
   ]
  }
