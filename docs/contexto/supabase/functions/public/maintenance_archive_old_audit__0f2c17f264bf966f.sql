@@ -7,7 +7,7 @@ AS $function$
 DECLARE
   v_cutoff TIMESTAMPTZ := now() - make_interval(days => _days);
   v_archived BIGINT := 0;
-  v_purged BIGINT := 0;
+  v_lote BIGINT;
   v_ids UUID[];
 BEGIN
   LOOP
@@ -21,25 +21,22 @@ BEGIN
 
     EXIT WHEN v_ids IS NULL OR array_length(v_ids, 1) = 0;
 
-    -- Arquiva (ignora conflitos, idempotente)
-    WITH moved AS (
-      INSERT INTO public.audit_log_unified_archive
-      SELECT * FROM public.audit_log_unified WHERE id = ANY(v_ids)
-      ON CONFLICT (id) DO NOTHING
+    -- Muda de tabela num comando so: a linha que nao entrar no arquivo derruba tudo e continua onde estava.
+    WITH movidas AS (
+      DELETE FROM public.audit_log_unified WHERE id = ANY(v_ids)
+      RETURNING id, source_table, source_id, empresa_id, user_id, action, entity, entity_id, payload,
+        ip_address, user_agent, occurred_at, ingested_at
+    ), arquivadas AS (
+      INSERT INTO public.audit_log_unified_archive (id, source_table, source_id, empresa_id, user_id, action,
+        entity, entity_id, payload, ip_address, user_agent, occurred_at, ingested_at)
+      SELECT * FROM movidas
       RETURNING 1
     )
-    SELECT count(*) INTO v_archived FROM moved;
-
-    -- Purga da tabela quente (bypass do trigger append-only via SECURITY DEFINER + session_replication_role)
-    PERFORM set_config('session_replication_role', 'replica', true);
-    DELETE FROM public.audit_log_unified WHERE id = ANY(v_ids);
-    GET DIAGNOSTICS v_purged = ROW_COUNT;
-    PERFORM set_config('session_replication_role', 'origin', true);
-
-    -- Commit implícito por iteração via COMMIT não é possível em plpgsql aqui;
-    -- lote pequeno mantém transação curta.
+    SELECT count(*) INTO v_lote FROM arquivadas;
+    v_archived := v_archived + v_lote;
   END LOOP;
 
-  RETURN QUERY SELECT v_archived, v_purged;
+  -- purged continua na resposta por contrato: nada e apagado sem estar no arquivo
+  RETURN QUERY SELECT v_archived, 0::bigint;
 END;
 $function$

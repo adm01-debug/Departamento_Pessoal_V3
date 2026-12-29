@@ -9,9 +9,8 @@ DECLARE
   v_tok RECORD;
   v_assinatura_hash TEXT;
   v_cpf_limpo TEXT;
-  v_ip INET;
-  v_xff TEXT;
-  v_jwt_role TEXT;
+  v_ip INET := public.contrato_endereco_de_quem_chama(p_ip);
+  v_recusa TEXT;
 BEGIN
   IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF;
   IF p_nome_completo IS NULL OR length(trim(p_nome_completo)) < 5 THEN
@@ -21,40 +20,20 @@ BEGIN
   v_cpf_limpo := regexp_replace(COALESCE(p_cpf,''), '\D', '', 'g');
   IF length(v_cpf_limpo) <> 11 THEN RAISE EXCEPTION 'CPF inválido'; END IF;
 
-  -- IP confiável: p_ip só é honrado para service_role; demais callers usam o
-  -- rightmost XFF do gateway (elemento que o gateway anexa — não forjável).
-  BEGIN
-    v_jwt_role := current_setting('request.jwt.claims', true)::jsonb ->> 'role';
-  EXCEPTION WHEN OTHERS THEN
-    v_jwt_role := NULL;
-  END;
-  IF current_user = 'service_role' OR v_jwt_role = 'service_role' THEN
-    v_ip := p_ip;
-  ELSE
-    BEGIN
-      v_xff := current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for';
-    EXCEPTION WHEN OTHERS THEN
-      v_xff := NULL;
-    END;
-    BEGIN
-      v_ip := NULLIF(btrim(split_part(v_xff, ',', -1)), '')::inet;
-    EXCEPTION WHEN OTHERS THEN
-      v_ip := NULL;
-    END;
-  END IF;
-
   v_hash := encode(digest(p_token, 'sha256'), 'hex');
 
   SELECT * INTO v_tok FROM public.contrato_assinatura_tokens
   WHERE token_hash = v_hash FOR UPDATE;
 
   IF v_tok IS NULL THEN RAISE EXCEPTION 'Token não encontrado'; END IF;
+  IF v_tok.revogado_em IS NOT NULL THEN RAISE EXCEPTION 'Token revogado'; END IF;
   IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Token já utilizado'; END IF;
   IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF;
 
-  IF v_tok.cpf_esperado IS NOT NULL
-    AND regexp_replace(v_tok.cpf_esperado, '\D', '', 'g') <> v_cpf_limpo THEN
-    RAISE EXCEPTION 'CPF não confere com o destinatário';
+  -- Resposta, e nao erro: erro desfaria a contagem.
+  v_recusa := public.contrato_conferir_cpf(v_tok.id, v_cpf_limpo, v_ip);
+  IF v_recusa IS NOT NULL THEN
+    RETURN jsonb_build_object('success', false, 'message', v_recusa);
   END IF;
 
   -- Hash de assinatura: contrato_sha256 + cpf + nome + timestamp + ip

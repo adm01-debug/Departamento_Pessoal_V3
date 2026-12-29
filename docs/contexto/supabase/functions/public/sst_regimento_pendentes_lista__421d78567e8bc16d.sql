@@ -8,11 +8,7 @@ DECLARE
   v_doc_id uuid;
   v_versao integer;
 BEGIN
-  IF NOT (
-    public.has_role(auth.uid(), 'admin')
-    OR public.has_role(auth.uid(), 'super_admin')
-    OR public.has_role(auth.uid(), 'rh')
-  ) THEN
+  IF NOT COALESCE(public.pode_gerir_rh(p_empresa_id), false) THEN
     RAISE EXCEPTION 'Acesso negado' USING ERRCODE = '42501';
   END IF;
 
@@ -29,7 +25,7 @@ BEGIN
   RETURN QUERY
   SELECT
     c.id,
-    COALESCE(c.nome_completo, c.nome, 'Sem nome')::text,
+    c.nome_completo::text,
     c.email::text,
     c.cargo::text,
     c.departamento::text,
@@ -38,8 +34,8 @@ BEGIN
       SELECT MAX(n.created_at)
       FROM public.notificacoes n
       WHERE n.user_id = c.user_id
-        AND n.tipo = 'sst_regimento_pendente'
-        AND (n.metadata->>'documento_id')::uuid = v_doc_id
+        AND n.tipo = 'regimento_sst_pendente'
+        AND n.entidade_id = v_doc_id
     ) AS ultima_notificacao
   FROM public.colaboradores c
   WHERE c.empresa_id = p_empresa_id
@@ -48,7 +44,7 @@ BEGIN
       SELECT 1 FROM public.sst_regimento_assinaturas a
       WHERE a.documento_id = v_doc_id AND a.colaborador_id = c.id
     )
-  ORDER BY COALESCE(c.nome_completo, c.nome) ASC
+  ORDER BY c.nome_completo ASC
   LIMIT 500;
 END;
 $function$

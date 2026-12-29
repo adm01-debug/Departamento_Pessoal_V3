@@ -14,6 +14,7 @@ BEGIN
 
   SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_hash;
   IF v_tok IS NULL THEN RAISE EXCEPTION 'Token não encontrado'; END IF;
+  IF v_tok.revogado_em IS NOT NULL THEN RAISE EXCEPTION 'Token revogado'; END IF;
   IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Token já utilizado'; END IF;
   IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF;
   IF v_tok.tentativas > 20 THEN RAISE EXCEPTION 'Muitas tentativas'; END IF;

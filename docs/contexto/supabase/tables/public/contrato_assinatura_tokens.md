@@ -36,6 +36,7 @@
 | 17 | `revogado_em` | `timestamp with time zone` | sim |  |  |  |
 | 18 | `revogado_por` | `uuid` | sim |  |  |  |
 | 19 | `revogacao_motivo` | `text` | sim |  |  |  |
+| 20 | `erros_cpf` | `integer` | não | `0` |  | CPFs errados neste link, na leitura e na assinatura. Com 5, o link para e o RH gera outro. |
 
 
 ## Constraints

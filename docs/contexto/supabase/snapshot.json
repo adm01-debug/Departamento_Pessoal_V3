@@ -16256,6 +16256,19 @@
         "type": "text"
       },
       {
+        "comment": "CPFs errados neste link, na leitura e na assinatura. Com 5, o link para e o RH gera outro.",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "erros_cpf",
+        "nullable": false,
+        "position": 20,
+        "schema": "public",
+        "table": "contrato_assinatura_tokens",
+        "type": "integer"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -102060,7 +102073,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "54f59284c7a8173e",
+        "definition_sha": "ce7751f0c851c6fd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -103756,8 +103769,13 @@
       {
         "args": "_conferencia_id uuid, _origem text, _valor text, _observacao text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/conferenciaCadastroService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104733,7 +104751,7 @@
           "search_path=pg_catalog, public, extensions, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "36afa21dcbbae075",
+        "definition_sha": "549be264d3509fb5",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104745,6 +104763,48 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_token_id uuid, p_cpf text, p_ip inet",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.contrato_assinar_por_token",
+            "public.contrato_preview_url_por_token"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "083e278a25c19e6c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contrato_conferir_cpf",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -104780,7 +104840,7 @@
           "search_path=pg_catalog, public, extensions"
         ],
         "definition": null,
-        "definition_sha": "d0d965b59e739265",
+        "definition_sha": "a042d2e1086a0c10",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104794,6 +104854,48 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_ip inet",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.contrato_assinar_por_token",
+            "public.contrato_preview_url_por_token"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2a344cd4c591a7f6",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contrato_endereco_de_quem_chama",
+        "owner": "postgres",
+        "returns": "inet",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_token_id uuid, p_dias integer",
@@ -104827,7 +104929,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "50bf192c1378cddc",
+        "definition_sha": "9a7d5c57b3984eba",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104968,7 +105070,7 @@
         "volatility": "stable"
       },
       {
-        "args": "p_token text",
+        "args": "p_token text, p_cpf text",
         "callers": {
           "code": [
             {
@@ -105003,7 +105105,7 @@
           "search_path=pg_catalog, public, extensions"
         ],
         "definition": null,
-        "definition_sha": "750576c1b8d4988c",
+        "definition_sha": "6b182ab8f77af117",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -110187,7 +110289,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "db8294b428cc0f96",
+        "definition_sha": "660a9001217a671a",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": false,
@@ -112395,7 +112497,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "db795221a081e5a0",
+        "definition_sha": "297f07d4dbde04ab",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -114195,8 +114297,6 @@
             "public.revogar_espelho_ponto",
             "public.search_audit_unified",
             "public.sec_verify_seals_admin",
-            "public.sst_regimento_notificar_pendentes",
-            "public.sst_regimento_pendentes_lista",
             "public.user_can_manage_tenant_storage",
             "public.vincular_funcionario_relogio"
           ],
@@ -115544,7 +115644,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0cb8fc19a76ef210",
+        "definition_sha": "e1bccae7f61cf5cd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -117991,6 +118091,8 @@
             "public.rpc_colaboradores_rh",
             "public.salvar_whatsapp_config",
             "public.sst_cat_dashboard",
+            "public.sst_regimento_notificar_pendentes",
+            "public.sst_regimento_pendentes_lista",
             "public.sst_regimento_publicar",
             "public.sugerir_proxima_medida"
           ],
@@ -123644,7 +123746,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b6645cfa6f0d6d9c",
+        "definition_sha": "64ec18c2a71845a3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -123687,7 +123789,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d21446ed0cf11e54",
+        "definition_sha": "18d1f2ce052d627e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -165502,7 +165604,7 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.contrato_preview_url_por_token(p_token text)",
+        "object": "public.contrato_preview_url_por_token(p_token text, p_cpf text)",
         "severity": "INFO"
       },
       {
@@ -172654,6 +172756,18 @@
         "statements": 1,
         "statements_sha": "fc02530ec26ac7b0",
         "version": "20261228092000"
+      },
+      {
+        "name": "funcoes_que_falhavam_ao_ler",
+        "statements": 1,
+        "statements_sha": "b44d84b77162e11c",
+        "version": "20261228120000"
+      },
+      {
+        "name": "contrato_limite_de_tentativas",
+        "statements": 1,
+        "statements_sha": "163950ab1a992594",
+        "version": "20261228125000"
       },
       {
         "name": "jornada_padrao_por_data",

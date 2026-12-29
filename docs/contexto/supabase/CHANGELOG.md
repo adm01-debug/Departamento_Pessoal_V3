@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 22:12 UTC
+
+- **colunas** adicionado (1): `public.contrato_assinatura_tokens.erros_cpf`
+- **functions** adicionado (3): `public.contrato_conferir_cpf(p_token_id uuid, p_cpf text, p_ip inet)`, `public.contrato_endereco_de_quem_chama(p_ip inet)`, `public.contrato_preview_url_por_token(p_token text, p_cpf text)`
+- **functions** removido (1): `public.contrato_preview_url_por_token(p_token text)`
+- **functions** alterado (12): `public.audit_delete_operation()`, `public.colaborador_conferencia_resolver(_conferencia_id uuid, _origem text, _valor text, _observacao text)`, `public.contrato_assinar_por_token(p_token text, p_cpf text, p_nome_completo text, p_ip inet, p_user_agent text)`, `public.contrato_consultar_por_token(p_token text)`, `public.contrato_estender_expiracao(p_token_id uuid, p_dias integer)`, `public.fn_calculate_periodo_aquisitivo(_colaborador_id uuid)`, `public.fwd_to_audit_unified()`, `public.has_role(_user_id uuid, _role app_role)`, `public.maintenance_archive_old_audit(_days integer, _batch integer)`, `public.pode_gerir_rh(_empresa_id uuid)`, `public.sst_regimento_notificar_pendentes(p_empresa_id uuid)`, `public.sst_regimento_pendentes_lista(p_empresa_id uuid)`
+- **lints** adicionado (1): `rpc_anon_executable:public.contrato_preview_url_por_token(p_token text, p_cpf text)`
+- **lints** removido (1): `rpc_anon_executable:public.contrato_preview_url_por_token(p_token text)`
+- **migrations** adicionado (2): `20261228120000_funcoes_que_falhavam_ao_ler`, `20261228125000_contrato_limite_de_tentativas`
+
 ## 2026-12-29 21:11 UTC
 
 - **functions** alterado (8): `public.contrato_assinar_por_token(p_token text, p_cpf text, p_nome_completo text, p_ip inet, p_user_agent text)`, `public.contrato_consultar_por_token(p_token text)`, `public.contrato_estender_expiracao(p_token_id uuid, p_dias integer)`, `public.contrato_preview_url_por_token(p_token text)`, `public.maintenance_archive_old_audit(_days integer, _batch integer)`, `public.pode_gerir_rh(_empresa_id uuid)`, `public.sst_regimento_notificar_pendentes(p_empresa_id uuid)`, `public.sst_regimento_pendentes_lista(p_empresa_id uuid)`

@@ -11,11 +11,7 @@ DECLARE
   v_sem_user int := 0;
 BEGIN
   -- Requer papel administrativo na empresa
-  IF NOT (
-    public.has_role(auth.uid(), 'admin'::app_role)
-    OR public.has_role(auth.uid(), 'super_admin'::app_role)
-    OR public.has_role(auth.uid(), 'rh'::app_role)
-  ) THEN
+  IF NOT COALESCE(public.pode_gerir_rh(p_empresa_id), false) THEN
     RAISE EXCEPTION 'Acesso negado: requer papel administrativo';
   END IF;
 

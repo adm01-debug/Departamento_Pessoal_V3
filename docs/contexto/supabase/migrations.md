@@ -1356,6 +1356,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261228090000 | [folha_provisoria_nao_fecha](migrations/20261228090000_folha_provisoria_nao_fecha.sql) | 1 |
 | 20261228091000 | [adiantamento_13_ferias_metade_do_salario](migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql) | 1 |
 | 20261228092000 | [divisor_da_hora_por_data](migrations/20261228092000_divisor_da_hora_por_data.sql) | 1 |
+| 20261228120000 | [funcoes_que_falhavam_ao_ler](migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql) | 1 |
+| 20261228125000 | [contrato_limite_de_tentativas](migrations/20261228125000_contrato_limite_de_tentativas.sql) | 1 |
 | 20261228140000 | [jornada_padrao_por_data](migrations/20261228140000_jornada_padrao_por_data.sql) | 1 |
 | 20261228150000 | [aviso_ferias_sem_aprovacao](migrations/20261228150000_aviso_ferias_sem_aprovacao.sql) | 1 |
 | 20261228160000 | [folha_liquido_negativo_com_decisao](migrations/20261228160000_folha_liquido_negativo_com_decisao.sql) | 1 |

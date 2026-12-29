@@ -95,7 +95,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contabilidade_threads](tables/public/contabilidade_threads.md) | table | sim | 5 | 12 | não |  |
 | [public.contas_bancarias](tables/public/contas_bancarias.md) | table | sim | 1 | 21 | não |  |
 | [public.contatos_emergencia](tables/public/contatos_emergencia.md) | table | sim | 5 | 11 | não |  |
-| [public.contrato_assinatura_tokens](tables/public/contrato_assinatura_tokens.md) | table | sim | 6 | 19 | não |  |
+| [public.contrato_assinatura_tokens](tables/public/contrato_assinatura_tokens.md) | table | sim | 6 | 20 | não |  |
 | [public.contrato_templates](tables/public/contrato_templates.md) | table | sim | 2 | 15 | não |  |
 | [public.contrato_token_eventos](tables/public/contrato_token_eventos.md) | table | sim | 5 | 10 | não |  |
 | [public.contratos](tables/public/contratos.md) | table | sim | 5 | 10 | não |  |

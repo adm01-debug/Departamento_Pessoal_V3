@@ -49,10 +49,10 @@ BEGIN
 
   v_new := GREATEST(v_current, now()) + make_interval(days => p_dias);
 
-  UPDATE public.contrato_assinatura_tokens
+  UPDATE public.contrato_assinatura_tokens t
      SET expira_em = v_new
-   WHERE id = p_token_id
-  RETURNING contrato_assinatura_tokens.id, contrato_assinatura_tokens.expira_em
+   WHERE t.id = p_token_id
+  RETURNING t.id, t.expira_em
   INTO id, expira_em;
 
   RETURN NEXT;

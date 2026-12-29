@@ -26,12 +26,6 @@ BEGIN
     NULLIF(v_row ->> 'tenant_id', '')
   );
   BEGIN v_empresa := v_raw_empresa::uuid; EXCEPTION WHEN OTHERS THEN v_empresa := NULL; END;
-  IF v_empresa IS NULL AND v_raw_empresa IS NOT NULL THEN
-    SELECT p.empresa_id INTO v_empresa
-      FROM public.profiles p
-     WHERE p.id::text = v_raw_empresa OR p.user_id::text = v_raw_empresa
-     LIMIT 1;
-  END IF;
 
   v_user := NULL;
   BEGIN v_user := (v_row ->> 'user_id')::uuid; EXCEPTION WHEN OTHERS THEN NULL; END;
