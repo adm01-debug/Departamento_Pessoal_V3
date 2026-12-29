@@ -212,11 +212,12 @@ Deno.test('seguro-desemprego: piso do salário mínimo é o do ano do desligamen
 
 Deno.test('seguro-desemprego: exercício sem salário mínimo homologado falha fechado', () => {
   assertThrows(
-    () => salarioMinimoDe('2027-03-22'),
+    () => salarioMinimoDe('2028-03-22'),
     Error,
-    'Salário mínimo não homologado para a referência 2027-03-22',
+    'Salário mínimo não homologado para a referência 2028-03-22',
   );
   assertEquals(salarioMinimoDe('2024-12-31'), 1412.00);
   assertEquals(salarioMinimoDe('2025-01-01'), 1518.00);
   assertEquals(salarioMinimoDe('2026-05-10'), 1621.00);
+  assertEquals(salarioMinimoDe('2027-01-04'), 1743.00);
 });
