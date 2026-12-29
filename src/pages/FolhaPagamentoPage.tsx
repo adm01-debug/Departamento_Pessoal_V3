@@ -52,7 +52,9 @@ import {
   FolhaAuditTimeline,
   FolhaDashboard,
   FolhaESocialSync,
+  RecalculoProvisorioCard,
 } from '@/components/folha';
+import { divisorDaHora } from '@/calculators/tabelas';
 import {
   buildFolhaResumo,
   podeEncerrarFolha,
@@ -105,7 +107,8 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
             total_descontos,
             inss_mes,
             irrf_mes,
-            fgts_mes
+            fgts_mes,
+            detalhes
           )
         `
         )
@@ -173,6 +176,7 @@ export default function FolhaPagamentoPage() {
 
   const { key: idemKey, reset: idemReset } = useIdempotencyKey();
   const stepUp = useStepUpMfa();
+  const provisoria = (resumo?.tabelasProvisorias.length ?? 0) > 0;
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
 
@@ -301,7 +305,7 @@ export default function FolhaPagamentoPage() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
+                disabled={encerrarFolha.isPending || provisoria || !podeEncerrarFolha(resumo?.status?.fechamento)}
                 className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
               >
                 {encerrarFolha.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
@@ -325,8 +329,9 @@ export default function FolhaPagamentoPage() {
           {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
             <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
           )}
-          {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
-          {resumo?.id && <CNABDialog folhaId={resumo.id} />}
+          {/* Folha provisória não fecha nem vai para o banco: precisa ser recalculada antes. */}
+          {resumo?.id && !provisoria && <PagamentoBancarioWizard folhaId={resumo.id} />}
+          {resumo?.id && !provisoria && <CNABDialog folhaId={resumo.id} />}
           {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
         </div>
 
@@ -343,6 +348,8 @@ export default function FolhaPagamentoPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
+
+            <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
 
             {!isLoading && resumo && (
               <FolhaValidationAlerts
@@ -361,6 +368,7 @@ export default function FolhaPagamentoPage() {
                 totalDescontos={resumo.totalDescontos}
                 faixaInss="Progressiva"
                 faixaIrrf="Progressiva"
+                divisor={divisorDaHora(competenciaDB)}
               />
             )}
           </div>

@@ -16,13 +16,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-<<<<<<< HEAD
           <h1 className="text-h1">{greeting}!</h1>
-=======
-          <h1 className="text-h1 flex items-center gap-2">
-            {greeting}! <span className="inline-block animate-fade-in">👋</span>
-          </h1>
->>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
           <p className="text-body text-muted-foreground font-body mt-1">
             Gestão centralizada e analítica do seu capital humano
           </p>

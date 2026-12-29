@@ -74,6 +74,7 @@ interface HoleriteLite {
   valor_inss?: number | null;
   valor_irrf?: number | null;
   valor_fgts?: number | null;
+  tabelas_provisorias?: string[];
 }
 interface ContaBancariaLite {
   id: string;
@@ -322,6 +323,7 @@ function baixarHoleritePDF(h: HoleriteLite, mascararCpf: (v: string) => string, 
       inss: Number(h.valor_inss ?? 0),
       irrf: Number(h.valor_irrf ?? 0),
       fgts: Number(h.valor_fgts ?? 0),
+      tabelas_provisorias: h.tabelas_provisorias,
     });
     toast.success('Holerite gerado com sucesso!');
   } catch {

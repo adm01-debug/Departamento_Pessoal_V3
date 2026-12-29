@@ -17,6 +17,8 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { conferirTabelas } from '../_shared/tabelasLegais.ts';
+import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 
 const MAX_SALARIO_CENTS = 100_000_000n; // R$ 1.000.000,00
 
@@ -228,6 +230,8 @@ serve(async (req: Request): Promise<Response> => {
     const totalDescontosCents = inssCents + irrfCents + pensaoCents;
     const liquidoCents = valorParcelaCents - totalDescontosCents;
 
+    // A 1ª parcela não tem desconto: só a quitação depende da tabela de INSS/IRRF.
+    const tabelasProvisorias = d.parcela === '1' ? [] : conferirTabelas(d.competencia, ['INSS', 'IRRF']);
     const resultado = {
       colaborador_id: d.colaborador_id,
       empresa_id: d.empresa_id,
@@ -250,6 +254,7 @@ serve(async (req: Request): Promise<Response> => {
       liquido: centsToReais(liquidoCents),
       data_limite_pagamento: dataLimite,
       calculado_em: new Date().toISOString(),
+      ...(tabelasProvisorias.length > 0 ? { tabelas_provisorias: tabelasProvisorias } : {}),
     };
 
     const hash = await sha256Hex(JSON.stringify(resultado));
@@ -266,6 +271,8 @@ serve(async (req: Request): Promise<Response> => {
 
     return json({ success: true, resultado, hash_sha256: hash });
   } catch (error: unknown) {
+    const semTabela = respostaTabelaAusente(error, req);
+    if (semTabela) return semTabela;
     try { captureException(error, { fn: 'calcular-13-salario' }); } catch { /* noop */ }
     return json({ success: false, error: 'Erro interno ao calcular 13º salário', code: 'INTERNAL_SERVER_ERROR' }, 500);
   }

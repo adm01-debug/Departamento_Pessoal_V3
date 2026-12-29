@@ -76,7 +76,7 @@ export function PageLayout({
                         variant="ghost"
                         size="icon"
                         onClick={handleBack}
-                        className="h-9 w-9 rounded-xl border border-border/30 hover:border-primary/30 hover:bg-primary/5 shrink-0 transition-all"
+                        className="w-9 rounded-xl border border-border hover:border-primary/30 hover:bg-primary/5 shrink-0 transition-all"
                         aria-label="Voltar à página anterior"
                       >
                         <ArrowLeft className="h-4 w-4" />
@@ -91,11 +91,7 @@ export function PageLayout({
               {icon && <div className={cn('p-2.5 rounded-xl bg-gradient-to-br shadow-lg', gradient)}>{icon}</div>}
               <div>
                 {title && <h1 className="text-h1">{title}</h1>}
-<<<<<<< HEAD
                 {description && <p className="text-muted-foreground font-body mt-0.5">{description}</p>}
-=======
-                {description && <p className="text-body text-muted-foreground mt-0.5">{description}</p>}
->>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
               </div>
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

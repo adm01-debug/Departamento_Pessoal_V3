@@ -1,4 +1,4 @@
-import { todayLocalISO } from '@/utils/dateLocal';
+import { todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { Card, CardContent } from '@/components/ui/card';
 import { useBeneficiosColaborador } from '@/hooks/useBeneficiosColaborador';
 import { useQuery } from '@tanstack/react-query';
@@ -143,7 +143,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
         <Card className="border-info/20 bg-info/5 rounded-2xl md:col-span-3">
           <CardContent className="p-4 flex items-center gap-3">
             <Info className="h-5 w-5 text-info" />
-            <p className="text-xs text-info font-body">
+            <p className="text-xs text-foreground font-body">
               Os valores de desconto em folha são calculados automaticamente com base nas regras de cada benefício e no
               salário base do colaborador.
             </p>
@@ -158,8 +158,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
               <TableRow className="bg-muted/30 hover:bg-muted/30">
                 <TableHead className="font-display font-semibold">Benefício</TableHead>
                 <TableHead className="font-display font-semibold">Tipo</TableHead>
-                <TableHead className="font-display font-semibold">Valor</TableHead>
-                <TableHead className="font-display font-semibold">Desconto</TableHead>
+                <TableHead className="font-display font-semibold text-right tabular-nums">Valor</TableHead>
+                <TableHead className="font-display font-semibold text-right tabular-nums">Desconto</TableHead>
                 <TableHead className="font-display font-semibold text-center">Vigência</TableHead>
                 <TableHead className="font-display font-semibold">Status</TableHead>
                 <TableHead className="w-[50px]" />
@@ -181,16 +181,16 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                         {b.tipo_beneficio?.codigo || '-'}
                       </Badge>
                     </TableCell>
-                    <TableCell className="font-body text-success font-semibold text-sm">
+                    <TableCell className="font-body text-success font-semibold text-sm text-right tabular-nums">
                       {formatCurrency(b.valor)}
                     </TableCell>
-                    <TableCell className="font-body text-destructive font-semibold text-sm">
+                    <TableCell className="font-body text-destructive font-semibold text-sm text-right tabular-nums">
                       {formatCurrency(b.desconto)}
                     </TableCell>
                     <TableCell className="font-body text-caption text-center">
                       <div className="flex items-center justify-center gap-1 text-muted-foreground">
                         <Calendar className="h-3 w-3" />
-                        {b.data_inicio ? new Date(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
+                        {b.data_inicio ? dataLocal(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
                       </div>
                     </TableCell>
                     <TableCell>
