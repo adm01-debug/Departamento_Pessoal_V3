@@ -11216,6 +11216,42 @@ export type Database = {
         }
         Relationships: []
       }
+      folha_liquido_negativo: {
+        Row: {
+          causas: Json
+          colaborador_id: string
+          decidido_em: string
+          decidido_por: string
+          decisao: string
+          empresa_id: string
+          folha_id: string
+          id: string
+          valor_liquido: number
+        }
+        Insert: {
+          causas: Json
+          colaborador_id: string
+          decidido_em?: string
+          decidido_por: string
+          decisao: string
+          empresa_id: string
+          folha_id: string
+          id?: string
+          valor_liquido: number
+        }
+        Update: {
+          causas?: Json
+          colaborador_id?: string
+          decidido_em?: string
+          decidido_por?: string
+          decisao?: string
+          empresa_id?: string
+          folha_id?: string
+          id?: string
+          valor_liquido?: number
+        }
+        Relationships: []
+      }
       folhas_pagamento: {
         Row: {
           alerta_calculo: Json | null

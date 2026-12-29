@@ -13,6 +13,9 @@
 #      só avisa — ver nota no checkpoint "bridge metrics" abaixo, Codex review PR #242).
 # W97: REQUIRE_BRIDGE_CORS=0 desliga o preflight com o Origin do app (default 1:
 #      o apagão de CORS não pode mais passar como ambiente saudável).
+# Site pausado: a Vercel responde 503 com x-vercel-error: DEPLOYMENT_PAUSED. Só isso é aceito,
+#      com aviso; qualquer outra resposta do site e todos os checks de banco, login e funções
+#      continuam valendo.
 # Exit: 0 = tudo saudável · 1 = pelo menos uma falha
 # ============================================================================
 set -uo pipefail
@@ -58,6 +61,12 @@ TIMEOUT="${HEALTHCHECK_TIMEOUT:-10}"
 PAPEL_TENTATIVAS="${PAPEL_TENTATIVAS:-15}"
 PAPEL_ESPERA="${PAPEL_ESPERA:-20}"
 FAILURES=0
+
+# A Vercel identifica a pausa no cabeçalho; o código 503 sozinho não prova pausa.
+site_esta_pausado() {
+  curl -sS -o /dev/null -D - -w 'codigo: %{http_code}\n' --max-time "$TIMEOUT" "$1" 2>/dev/null | tr -d '\r' \
+    | awk 'tolower($0) == "x-vercel-error: deployment_paused" { p = 1 } $0 == "codigo: 503" { c = 1 } END { exit !(p && c) }'
+}
 
 check() {
   local name="$1" url="$2" expect="${3:-200}" use_apikey="${4:-0}" required="${5:-1}"
@@ -313,11 +322,17 @@ fi
 
 # 1. App web responde (quando uma hospedagem canônica estiver configurada)
 if [[ -n "$APP_URL" ]]; then
-  check "web app" "${APP_URL%/}/"
-  # W91a: build-sha — ver comentário na definição de check_build_sha.
-  check_build_sha "${APP_URL%/}/" "$EXPECTED_BUILD_SHA"
-  # QA-271: observabilidade de erro do front — ver check_sentry.
-  check_sentry "${APP_URL%/}/"
+  if site_esta_pausado "${APP_URL%/}/"; then
+    echo "::warning::web app → SITE PAUSADO na Vercel — o site não foi conferido; o resto foi"
+    [[ -n "${GITHUB_OUTPUT:-}" ]] && echo "site_pausado=1" >> "$GITHUB_OUTPUT"
+    [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "**Site pausado na Vercel.** O site não foi conferido. Banco, login e funções foram." >> "$GITHUB_STEP_SUMMARY"
+  else
+    check "web app" "${APP_URL%/}/"
+    # W91a: build-sha — ver comentário na definição de check_build_sha.
+    check_build_sha "${APP_URL%/}/" "$EXPECTED_BUILD_SHA"
+    # QA-271: observabilidade de erro do front — ver check_sentry.
+    check_sentry "${APP_URL%/}/"
+  fi
 fi
 
 # 2. Backend Supabase (se configurado)

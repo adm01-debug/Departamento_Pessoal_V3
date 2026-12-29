@@ -19,8 +19,19 @@ AS $function$
                            WHERE c.id = _colaborador_id AND lower(btrim(u.email)) IN (lower(btrim(c.email)), lower(btrim(c.email_corporativo)))));
 $function$
 ;
-DROP TRIGGER IF EXISTS trg_colaborador_login_proprio_protegido ON public.colaboradores;
-DROP FUNCTION IF EXISTS public.fn_colaborador_login_proprio_protegido();
+DROP TRIGGER IF EXISTS trg_colaborador_vinculo_protegido ON public.colaboradores;
+DROP FUNCTION IF EXISTS public.fn_colaborador_vinculo_protegido();
+DROP TRIGGER IF EXISTS trg_zz_ponto_aprovacao_vale_o_aprovado ON public.registros_ponto;
+DROP TRIGGER IF EXISTS trg_zz_ponto_aprovacao_vale_o_aprovado ON public.ajustes_ponto;
+DROP FUNCTION IF EXISTS public.fn_ponto_aprovacao_vale_o_aprovado();
+DROP TRIGGER IF EXISTS audit_solicitacoes_hora_extra ON public.solicitacoes_hora_extra;
+DROP TRIGGER IF EXISTS audit_despesas ON public.despesas;
+GRANT INSERT ON public.audit_log TO authenticated;
+DROP TRIGGER IF EXISTS audit_banco_horas ON public.banco_horas;
+DROP TRIGGER IF EXISTS audit_ajustes_ponto ON public.ajustes_ponto;
+DO $$ BEGIN
+  EXECUTE replace(pg_get_functiondef('public.log_audit_change()'::regprocedure), 'current_user_id := public.quem_pediu();', 'current_user_id := auth.uid();');
+END $$;
 DROP FUNCTION IF EXISTS public.cancelar_despesa_propria(uuid);
 CREATE OR REPLACE FUNCTION public.fn_despesa_propria_so_comprovante()
  RETURNS trigger
@@ -83,3 +94,6 @@ BEGIN
 END;
 $function$
 ;
+DROP FUNCTION IF EXISTS public.sou_esta_pessoa(uuid);
+DROP FUNCTION IF EXISTS public.identidade_e_minha(uuid, text, text[]);
+DROP FUNCTION IF EXISTS public.quem_pediu();

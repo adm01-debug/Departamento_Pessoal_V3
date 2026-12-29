@@ -41,13 +41,49 @@
   ],
   "selected_actions_verified_allowed": true,
   "selected_actions_github_owned_allowed": true,
-  "rulesets_count": 1,
+  "rulesets": [
+    {
+      "nome": "Departamento Pessoal V3 - protect main",
+      "situacao": "active",
+      "ramos": [
+        "~DEFAULT_BRANCH"
+      ],
+      "verificacoes": [
+        "Build",
+        "CodeQL & Audit",
+        "Config de segurança (E-077, estático)",
+        "Edge Functions (deno check)",
+        "Integridade do banco (search_path x extensões)",
+        "Integridade do banco canônico (live)",
+        "Lint",
+        "Mudanças de caminho (paths-filter)",
+        "Playwright público (PR)",
+        "Revisão de dependências (PR)",
+        "Secret scanning (gitleaks)",
+        "Type Check",
+        "Unit Tests"
+      ]
+    },
+    {
+      "nome": "NAO DESLIGAR - ordem do dono 27-12 - trava de banco - pedir rotulo ao joaquim-x na Promo_Ecossistema 200",
+      "situacao": "active",
+      "ramos": [
+        "~DEFAULT_BRANCH"
+      ],
+      "verificacoes": [
+        "Liberacao de banco"
+      ]
+    }
+  ],
   "environments": [
     "copilot",
     "Preview",
     "Production"
   ],
   "environments_vercel_managed": {
-    "prefixos": ["Preview ", "Production "]
+    "prefixos": [
+      "Preview ",
+      "Production "
+    ]
   }
 }
