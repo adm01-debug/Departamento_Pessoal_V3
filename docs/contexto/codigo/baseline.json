@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "451674af61f73bf893801ef2adf8ca820792f61a",
+  "commit": "05cc2f67a2612b42fef528a8d8c5f320e4eff0d8",
   "branch": "main",
-  "data_commit": "2026-12-29T13:28:49Z",
+  "data_commit": "2026-12-29T14:40:25Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "05cc2f6",
+    "data": "2026-12-29",
+    "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)"
+   },
    {
     "sha": "451674a",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "28b20ef",
     "data": "2026-12-27",
     "assunto": "fix: importação de AFDT aceita arquivos de até 3 MB (#2087)"
-   },
-   {
-    "sha": "1830b46",
-    "data": "2026-12-27",
-    "assunto": "fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)"
    }
   ],
   "arquivos_mudados_7d": 1350,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",

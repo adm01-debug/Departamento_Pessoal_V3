@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "451674af61f73bf893801ef2adf8ca820792f61a",
+  "sha": "05cc2f67a2612b42fef528a8d8c5f320e4eff0d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 14:24 UTC",
+  "generated_at": "2026-12-29 15:24 UTC",
   "files_total": 5684,
   "code_files": 4930,
   "code_lines": 728616
@@ -429846,10 +429846,17 @@
   }
  },
  "git": {
-  "sha": "451674af61f73bf893801ef2adf8ca820792f61a",
+  "sha": "05cc2f67a2612b42fef528a8d8c5f320e4eff0d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "05cc2f6",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)",
+    "files": []
+   },
    {
     "sha": "451674a",
     "date": "2026-12-29",
@@ -431146,21 +431153,12 @@
      "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
      "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql"
     ]
-   },
-   {
-    "sha": "24051c8",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    7
+    6
    ],
    [
     "inventario/estado/rotas.json",

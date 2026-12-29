@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)",
    "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)",
    "feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)",
    "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)",
-   "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)",
-   "chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)"
+   "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
