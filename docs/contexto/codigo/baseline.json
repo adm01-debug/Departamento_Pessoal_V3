@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4717d78eadaa9f07f12e5802bc045450cb4b7138",
+  "commit": "aa5165fac52908b1e5fa057c3cf277a367503bc2",
   "branch": "main",
-  "data_commit": "2026-12-29T18:30:44Z",
+  "data_commit": "2026-12-29T19:07:07Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "aa5165f",
+    "data": "2026-12-29",
+    "assunto": "fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)"
+   },
    {
     "sha": "4717d78",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "dbad9b3",
     "data": "2026-12-27",
     "assunto": "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)"
-   },
-   {
-    "sha": "cafc940",
-    "data": "2026-12-27",
-    "assunto": "fix(empresas): reativar devolve os acessos e o arquivo de vínculos não se apaga (#2080)"
    }
   ],
   "arquivos_mudados_7d": 1371,
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 205
+    "mudancas": 207
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 188
+    "mudancas": 189
    },
    {
     "pasta": "src/components/ui",
@@ -181,25 +181,25 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 99
+    "mudancas": 103
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 90
+    "mudancas": 91
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 82
+    "mudancas": 83
    },
    {
     "pasta": "src/components/turnos",
-    "mudancas": 76
+    "mudancas": 77
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -246,7 +246,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
     "mudancas": 9
    },
    {
@@ -274,28 +282,20 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
+    "arquivo": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
+    "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/turnos/CabecalhoTurnos.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/SegurancaPage.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/healthcheck.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/decisoes-e-gaps.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/healthcheck.sh",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5683,
   "arquivos_codigo": 3160,
-  "linhas_codigo": 605438,
+  "linhas_codigo": 605435,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 196,
-   "linhas": 67767
+   "linhas": 67764
   },
   "src/providers": {
    "arquivos": 6,

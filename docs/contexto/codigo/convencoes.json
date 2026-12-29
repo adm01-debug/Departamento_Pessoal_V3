@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)",
    "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)",
    "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)",
    "fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)",
-   "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)",
-   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)"
+   "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
