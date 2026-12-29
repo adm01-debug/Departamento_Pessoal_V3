@@ -115,7 +115,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                     <div className="flex-1 text-center md:text-right">
                       <p className="text-caption text-muted-foreground font-bold mb-1">Novo Período</p>
                       <div className="flex items-center justify-center md:justify-end gap-2">
-                        <span className="text-base font-bold text-orange-700">
+                        <span className="text-base font-bold text-warning">
                           Até {prorr.data_fim_nova ? format(dataLocal(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
                         </span>
                         <Badge variant="outline" className="border-transparent bg-warning text-warning-foreground">
