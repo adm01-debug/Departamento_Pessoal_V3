@@ -9,8 +9,6 @@ import { TelemetryStatsCards } from '@/components/admin/telemetry/TelemetryStats
 import { TelemetryTopOffenders } from '@/components/admin/telemetry/TelemetryTopOffenders';
 import { TelemetryTable } from '@/components/admin/telemetry/TelemetryTable';
 import { TelemetryFilters } from '@/components/admin/telemetry/TelemetryFilters';
-import { toast } from 'sonner';
-import { csvEscapeCell } from '@/utils/csv';
 import { PageLayout } from '@/components/layout';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
@@ -72,8 +70,6 @@ export default function AdminTelemetriaPage() {
     staleTime: 10000,
   });
 
-
-
   // Stats
   const verySlow = rows.filter((r) => r.severity === 'very_slow').length;
   const slow = rows.filter((r) => r.severity === 'slow').length;
@@ -105,7 +101,7 @@ export default function AdminTelemetriaPage() {
               <p className="text-sm text-muted-foreground">Monitoramento de performance do banco externo</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
               <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
               Atualizar

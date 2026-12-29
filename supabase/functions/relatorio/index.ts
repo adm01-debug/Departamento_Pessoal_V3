@@ -1,16 +1,11 @@
-// DESCONTINUADA — nenhuma informação sai do sistema (regra do dono): a geração de relatório para fora do sistema
-// foi retirada. Responde 410 e não lê nem grava nada; a pasta fica para que a
-// publicação substitua a versão antiga que está no ar.
+//   requireRh (RH ou administrador)
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 
-serve((req: Request): Response => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
-  return createErrorResponse(
-    'Funcao descontinuada: exportar dados nao e permitido',
-    410,
-    'GONE',
-    undefined,
-    req,
-  );
-});
+    // 5) Somente RH/admin da empresa.
+    const authz = await requireRh(admin as unknown as AdminClient, userId, filtros.empresaId, req);
+    if (authz.denied) return authz.denied;
+}
+if (import.meta.main) serve(handler);

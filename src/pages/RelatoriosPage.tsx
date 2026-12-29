@@ -16,8 +16,6 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatorioNaTelaDialog, type RelatorioAberto } from '@/components/relatorios/RelatorioNaTelaDialog';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
-import { auditoriaService } from '@/services/auditoriaService';
-import { toCsv } from '@/utils/csv';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const relatorios: ReportDef[] = [
@@ -345,8 +343,8 @@ async function fetchReportData(id: string, empresaId?: string) {
 }
 
 export default function RelatoriosPage() {
+  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'exportar', 'agendados']);
   const { empresaAtual } = useEmpresas();
-  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'relatorios']);
   const [generating, setGenerating] = useState<string | null>(null);
   const pii = usePiiMask();
   const [aberto, setAberto] = useState<RelatorioAberto | null>(null);
@@ -472,6 +470,7 @@ export default function RelatoriosPage() {
 
   return (
     <>
+      <PageTitle title="Relatórios" description="Relatórios gerenciais" />
       <PageLayout
         title="Relatórios"
         description="Dashboards, tendências e listagens na tela"
@@ -484,8 +483,8 @@ export default function RelatoriosPage() {
               <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
-              <TabsTrigger value="relatorios" className="rounded-lg font-body">
-                📋 Relatórios
+              <TabsTrigger value="relatorios" className="font-body">
+                ?? Relat?rios
               </TabsTrigger>
             </TabsList>
           </div>

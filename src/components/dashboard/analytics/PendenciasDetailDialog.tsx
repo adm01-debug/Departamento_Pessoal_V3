@@ -449,6 +449,7 @@ export function PendenciasDetailDialog({
                             >
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
                             </Button>
+                              className="h-8 text-caption gap-2 rounded-lg"
                           </div>
                         </div>
                       )}

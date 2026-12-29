@@ -19,12 +19,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ShieldCheck, Loader2, FileSearch } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
-import { todayLocalISO } from '@/utils/dateLocal';
-import { csvEscapeCell } from '@/utils/csv';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { EmptyState } from '@/components/ui/empty-state';
 
 type ComplianceRow = {
   audit_id: string | null;

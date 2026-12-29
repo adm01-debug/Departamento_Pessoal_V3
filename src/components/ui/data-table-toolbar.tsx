@@ -159,6 +159,7 @@ export function DataTableToolbar({
               </Button>
             )}
 
+                className="h-11 h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
             {onAdd && (
               <Button
                 size="sm"

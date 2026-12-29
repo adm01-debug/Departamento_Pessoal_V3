@@ -188,6 +188,7 @@ export function CentralAuditoriaCabecalho({
             </Button>
           </PopoverContent>
         </Popover>
+          className="h-9 gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
       </div>
     </header>
   );

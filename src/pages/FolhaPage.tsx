@@ -47,7 +47,8 @@ export default function FolhaPage() {
         icon={<Banknote className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+                  className="rounded-xl font-body flex gap-1.5"
             <CalculoFolhaWizard competencia={currentCompetenciaLocal()} />
           </div>
         }

@@ -37,7 +37,6 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDate, formatDateTime } from '@/utils/format';
-import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ESocialEventViewer } from '@/components/esocial/ESocialEventViewer';
 import type { ESocialEvento, ESocialConfig } from '@/services/esocialService';
@@ -500,6 +499,7 @@ export function ESocialEventDetailsDialog({
                 <pre className="text-caption p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
+                  className="absolute top-2 right-2  w-7 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
               </div>
             </div>
 

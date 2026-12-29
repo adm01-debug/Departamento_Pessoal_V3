@@ -499,22 +499,14 @@ export default function App() {
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
-        <Route
           path="calculadora-rescisao"
-          element={
             <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
               <LazyPage Component={CalculadoraRescisaoPage} />
             </PermissionRoute>
-          }
-        />
-        <Route
           path="importacao"
-          element={
             <PermissionRoute permission="colaboradores.create" exigirMfa={false}>
               <LazyPage Component={ImportacaoPage} />
             </PermissionRoute>
-          }
-        />
         <Route path="notificacoes" element={<LazyPage Component={NotificacoesPage} />} />
         <Route
           path="usuarios"

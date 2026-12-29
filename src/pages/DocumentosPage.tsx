@@ -449,6 +449,7 @@ export default function DocumentosPage() {
                         >
                           <History className="h-4 w-4" />
                         </Button>
+                          size="icon-sm"
                         <ConfirmDialog
                           trigger={
                             <Button

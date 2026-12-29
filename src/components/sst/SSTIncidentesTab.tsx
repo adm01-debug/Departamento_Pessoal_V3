@@ -132,7 +132,7 @@ export function SSTIncidentesTab() {
 
       <Card className="rounded-2xl overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
+          <CardTitle className="text-heading font-display">Histórico de Ocorrências</CardTitle>
         </CardHeader>
         <Table>
           <TableHeader>

@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
-import type { TipoAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import type { TipoAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
-import { useEmpresas } from '@/hooks/useEmpresas';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';

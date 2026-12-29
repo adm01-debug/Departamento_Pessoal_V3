@@ -17,8 +17,6 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { csvEscapeCell } from '@/utils/csv';
 import { PageLayout } from '@/components/layout';
 
 type EventoContrato = {

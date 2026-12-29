@@ -46,7 +46,7 @@ export function GestaoRegistrosPonto() {
       const { data, error } = await supabase
         .from('registros_ponto')
         .select(
-          '*, colaborador:colaboradores_publicos!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
+          '*, colaborador:colaboradores!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
         )
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
@@ -64,7 +64,7 @@ export function GestaoRegistrosPonto() {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
         .from('batidas_ponto')
-        .select('*, colaborador:colaboradores_publicos(nome_completo)')
+        .select('*, colaborador:colaboradores(nome_completo)')
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
         .lte('data', filtroFim);
@@ -242,6 +242,8 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
+                    className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10"
+                    className="h-full px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
                 </div>
               </div>
             </div>
