@@ -19,6 +19,7 @@ import { despesaService, type DespesaStatus, type DespesaTipo } from '@/services
 import { colaboradorService, folhaService } from '@/services';
 import { EnviarParaFolhaDialog, type DespesaParaFolha } from '@/components/despesas/EnviarParaFolhaDialog';
 import { useEmpresas } from '@/hooks';
+import { useColaboradorVinculo } from '@/hooks/useColaboradorVinculo';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
@@ -29,6 +30,7 @@ import {
   CheckCircle,
   Clock,
   XCircle,
+  Undo2,
   Trash2,
   Eye,
   DollarSign as DollarIcon,
@@ -77,6 +79,7 @@ export default function DespesasPage() {
   const idCampo8 = useId();
 
   const { empresaAtual } = useEmpresas();
+  const { colaboradorId } = useColaboradorVinculo();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -145,6 +148,13 @@ export default function DespesasPage() {
       setRejectMotivo('');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar despesa.')),
+  });
+
+  const cancelar = useMutation({
+    mutationFn: (id: string) => despesaService.cancelarPropria(id),
+    onSuccess: () => toast.success('Despesa cancelada'),
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao cancelar a despesa.')),
+    onSettled: () => qc.invalidateQueries({ queryKey: ['despesas'] }),
   });
 
   const marcarPago = useMutation({
@@ -469,6 +479,29 @@ export default function DespesasPage() {
                                 <DollarIcon className="h-4 w-4" />
                               </Button>
                             </>
+                          )}
+                          {d.status === 'pendente' && !!colaboradorId && d.colaborador_id === colaboradorId && (
+                            <ConfirmDialog
+                              trigger={
+                                <Button
+                                  size="icon"
+                                  variant="ghost"
+                                  className="h-8 w-8"
+                                  aria-label={`Cancelar minha despesa ${d.descricao}`}
+                                  title="Cancelar minha despesa"
+                                >
+                                  <Undo2 className="h-4 w-4" />
+                                </Button>
+                              }
+                              titulo="Cancelar a sua despesa?"
+                              descricao="Ela sai da fila de aprovação e fica guardada como cancelada. Para corrigir, lance outra."
+                              textoConfirmar="Cancelar despesa"
+                              textoCancelar="Voltar"
+                              onConfirm={async () => {
+                                await cancelar.mutateAsync(d.id);
+                              }}
+                              pendente={cancelar.isPending}
+                            />
                           )}
                           <ConfirmDialog
                             trigger={

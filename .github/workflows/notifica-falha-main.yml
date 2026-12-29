@@ -3,7 +3,7 @@
 #   prova: abre issue quando qualquer workflow critico falha na main
 #   falha: a falha do workflow original fica sem issue de acompanhamento
 #   avisa: equipe de operacao, por meio da issue criada no repositorio
-#   workflows monitorados: ci, canonical-edge-functions, canonical-migrations, canonical-probes, contexto, inventario-estado-semanal, healthcheck, post-deploy-smoke, security, ruleset-sync, e2e, gitleaks, deploy, workflow-lint, branch-hygiene-audit, workflows-report
+#   workflows monitorados: ci, canonical-edge-functions, canonical-migrations, canonical-probes, contexto, inventario-estado-semanal, healthcheck, post-deploy-smoke, security, ruleset-sync, e2e, gitleaks, deploy, workflow-lint, branch-hygiene-audit, workflows-report, banco-pendente
 #   origem: pacote "scripts autônomos" do Zapp Web V2 (notifica-falha-main.yml), adaptado ao DP V3
 
 name: Notifica falha na main
@@ -32,6 +32,8 @@ on:
       # falhavam sem ninguem ver -- unicos agendados que ainda estavam fora.
       - Agendador Edge
       - Settings Guard
+      # Migration na main e fora do banco ha mais de 30 min.
+      - Banco pendente
     branches: [main]
     types: [completed]
 
