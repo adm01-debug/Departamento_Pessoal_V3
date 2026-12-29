@@ -422,7 +422,7 @@ export function MetabaseEmbed({
               variant="ghost"
               size="sm"
               onClick={() => setViewMode((v) => (v === 'metabase' ? 'recharts' : 'metabase'))}
-              size="sm" className="gap-1"
+              className="gap-1"
             >
               <RefreshCw className={cn('h-3 w-3', isFetching && 'animate-spin')} />
               {viewMode === 'metabase' ? 'Recharts' : 'Metabase'}
