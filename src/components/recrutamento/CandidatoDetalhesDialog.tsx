@@ -118,9 +118,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   {iniciaisDoNome(nome)}
                 </span>
                 <div className="min-w-0">
-                  <DialogPrimitive.Title className="truncate font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
-                    {nome}
-                  </DialogPrimitive.Title>
+                  <DialogPrimitive.Title className="truncate text-foreground">{nome}</DialogPrimitive.Title>
                   <DialogPrimitive.Description className="sr-only">
                     Detalhes do processo seletivo de {nome}
                   </DialogPrimitive.Description>
@@ -225,7 +223,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                     <span
                       className={cn(
                         'mt-1.5 block truncate text-center text-[10px] leading-tight sm:text-[11px]',
-                        atual ? 'font-semibold text-foreground' : 'text-muted-foreground/70'
+                        atual ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       <span className="sm:hidden">{item.id === 'teste' ? 'Teste' : item.label}</span>

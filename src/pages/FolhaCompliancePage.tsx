@@ -8,7 +8,6 @@
  *  - exportação CSV para arquivamento contábil
  */
 import { useMemo, useState } from 'react';
-import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -22,6 +21,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ShieldCheck, Loader2, FileSearch } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
+import { todayLocalISO } from '@/utils/dateLocal';
+import { csvEscapeCell } from '@/utils/csv';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { EmptyState } from '@/components/ui/empty-state';
 
 type ComplianceRow = {
   audit_id: string | null;
@@ -63,7 +66,7 @@ export default function FolhaCompliancePage() {
   const [acao, setAcao] = useState<string>('all');
   const [q, setQ] = useState('');
 
-  const { data, isLoading, error, refetch, isRefetching } = useQuery({
+  const { data, isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: ['folha-compliance', empresaAtualId],
     enabled: !!empresaAtualId,
     staleTime: 60_000,
@@ -98,12 +101,11 @@ export default function FolhaCompliancePage() {
   }, [data, competencia, acao, q]);
 
   return (
-    <PageLayout>
-      <PageTitle title="Compliance da Folha" />
-      <p className="-mt-4 mb-4 text-sm text-muted-foreground">
-        Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256.
-      </p>
-
+    <PageLayout
+      title="Compliance da Folha"
+      description="Trilha imutável de cálculos, fechamentos e reaberturas com hash de integridade SHA-256."
+      icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
+    >
       <div className="mb-6">
         <MetricasFolhaDashboard />
       </div>
@@ -112,7 +114,7 @@ export default function FolhaCompliancePage() {
         <CardHeader className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <CardTitle className="text-base">Eventos auditados</CardTitle>
+            <CardTitle className="text-heading">Eventos auditados</CardTitle>
             <Badge variant="outline" className="ml-2">
               {filtered.length}
             </Badge>
@@ -159,15 +161,14 @@ export default function FolhaCompliancePage() {
             <div className="flex items-center justify-center py-12 text-muted-foreground">
               <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Carregando trilha…
             </div>
-          ) : error ? (
-            <div className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-destructive">
-              Falha ao carregar a trilha de compliance.
-            </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Falha ao carregar a trilha de compliance"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
-              <FileSearch className="h-8 w-8 opacity-60" />
-              <p>Nenhum evento encontrado para os filtros atuais.</p>
-            </div>
+            <EmptyState className="py-12" icon={FileSearch} title="Nenhum evento encontrado para os filtros atuais" />
           ) : (
             <div className="space-y-2">
               {filtered.map((r) => {
@@ -189,7 +190,7 @@ export default function FolhaCompliancePage() {
                           </span>
                         )}
                         {r.override_esocial && (
-                          <Badge variant="destructive" className="text-[10px]">
+                          <Badge variant="destructive" className="text-badge">
                             override eSocial
                           </Badge>
                         )}
@@ -223,7 +224,7 @@ export default function FolhaCompliancePage() {
                     )}
 
                     {r.integrity_hash && (
-                      <div className="mt-2 flex items-center gap-2 text-[10px]">
+                      <div className="mt-2 flex items-center gap-2 text-caption">
                         <ShieldCheck className="h-3 w-3 text-emerald-500" />
                         <code className="break-all font-mono text-muted-foreground">{r.integrity_hash}</code>
                       </div>

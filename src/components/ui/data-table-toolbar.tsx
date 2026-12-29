@@ -49,7 +49,7 @@ export function DataTableToolbar({
             placeholder={searchPlaceholder}
             value={search}
             onChange={(e) => onSearchChange?.(e.target.value)}
-            className="pl-10 rounded-xl bg-card/50 border-border focus:bg-background transition-all shadow-xs"
+            className="h-9 h-11 pl-10 rounded-xl bg-card/50 border-border focus:bg-background transition-all shadow-xs"
           />
           <AnimatePresence>
             {search && (
@@ -77,10 +77,10 @@ export function DataTableToolbar({
           <div className="hidden sm:flex items-center gap-2 mr-2">
             {filters?.slice(0, 2).map((filter) => (
               <Select key={filter.key} value={filter.value} onValueChange={filter.onChange}>
-                <SelectTrigger className="min-w-[140px] rounded-xl bg-card/50 border-border shadow-xs">
+                <SelectTrigger className="h-9 h-11 min-w-[140px] rounded-xl bg-card/50 border-border shadow-xs">
                   <SelectValue placeholder={filter.label} />
                 </SelectTrigger>
-                <SelectContent className="rounded-xl">
+                <SelectContent className="rounded-lg">
                   <SelectItem value="all">Todos ({filter.label})</SelectItem>
                   {filter.options.map((opt) => (
                     <SelectItem key={opt.value} value={opt.value}>
@@ -98,7 +98,7 @@ export function DataTableToolbar({
                 variant="ghost"
                 size="sm"
                 onClick={onClearFilters}
-                className="h-9  rounded-xl px-4 text-muted-foreground hover:text-foreground"
+                className="h-11 h-9  rounded-xl px-4 text-muted-foreground hover:text-foreground"
               >
                 <X className="h-4 w-4 mr-2" />
                 Limpar
@@ -108,7 +108,11 @@ export function DataTableToolbar({
             {filters && filters.length > 0 && (
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" className="h-9  w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
+                  <Button
+                    variant="outline"
+                    className="h-11 h-9  w-11 p-0 rounded-xl sm:hidden"
+                    aria-label="Abrir filtros"
+                  >
                     <SlidersHorizontal className="h-4 w-4" />
                   </Button>
                 </SheetTrigger>
@@ -121,12 +125,12 @@ export function DataTableToolbar({
                     {filters.slice(0, 2).map((filter) => (
                       <Select key={filter.key} value={filter.value} onValueChange={filter.onChange}>
                         <SelectTrigger
-                          className="w-full rounded-xl bg-card/50 border-border shadow-xs"
+                          className="h-9 h-11 w-full rounded-xl bg-card/50 border-border shadow-xs"
                           aria-label={filter.label}
                         >
                           <SelectValue placeholder={filter.label} />
                         </SelectTrigger>
-                        <SelectContent className="rounded-xl">
+                        <SelectContent className="rounded-lg">
                           <SelectItem value="all">Todos ({filter.label})</SelectItem>
                           {filter.options.map((opt) => (
                             <SelectItem key={opt.value} value={opt.value}>
@@ -148,7 +152,7 @@ export function DataTableToolbar({
                 size="sm"
                 onClick={onRefresh}
                 disabled={isRefreshing}
-                className="h-9  w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
+                className="h-11 h-9  w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
                 title="Atualizar dados"
               >
                 <RefreshCw className={cn('h-4 w-4', isRefreshing && 'animate-spin')} />
@@ -159,7 +163,7 @@ export function DataTableToolbar({
               <Button
                 size="sm"
                 onClick={onAdd}
-                className="h-11 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
+                className="h-9 h-11 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
               >
                 <Plus className="h-4 w-4" />
                 <span>{addLabel}</span>
@@ -171,7 +175,7 @@ export function DataTableToolbar({
 
       {filters && filters.length > 2 && (
         <div className="flex flex-wrap gap-2 items-center">
-          <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mr-2">
+          <div className="flex items-center gap-2 text-overline text-muted-foreground mr-2">
             <Filter className="h-3 w-3" /> Filtros Adicionais
           </div>
           {filters.slice(2).map((filter) => (
@@ -179,7 +183,7 @@ export function DataTableToolbar({
               <SelectTrigger className="min-w-[140px] rounded-lg bg-muted/40 border-border text-xs">
                 <SelectValue placeholder={filter.label} />
               </SelectTrigger>
-              <SelectContent className="rounded-xl">
+              <SelectContent className="rounded-lg">
                 <SelectItem value="all">Todos ({filter.label})</SelectItem>
                 {filter.options.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>

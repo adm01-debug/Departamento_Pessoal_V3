@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { useEmpresa } from '@/contexts';
+import { useEmpresa, useAuth } from '@/contexts';
+import { menuGroups } from '@/components/layout/AppSidebar';
+import { filtrarComandos } from './command-palette.busca';
 import { useDebounce } from '@/hooks/useDebounce';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { secureJsonParse } from '@/utils/secureJson';
@@ -57,6 +59,8 @@ interface CommandItem {
   status?: string;
   /** Termos alternativos: quem digita "func" continua achando "colaborador". */
   keywords?: string[];
+  /** E129: item que só administrador vê no menu não aparece na busca dele. */
+  adminOnly?: boolean;
 }
 
 /* ─── Static commands ─── */
@@ -312,21 +316,34 @@ const staticCommands: CommandItem[] = [
   },
 ];
 
-/* ─── Fuzzy match ─── */
-function fuzzyMatch(text: string, query: string): boolean {
-  const t = text.toLowerCase();
-  const q = query.toLowerCase();
-  // Direct includes
-  if (t.includes(q)) return true;
-  // Fuzzy: all chars in order
-  let ti = 0;
-  for (let qi = 0; qi < q.length; qi++) {
-    const found = t.indexOf(q[qi], ti);
-    if (found === -1) return false;
-    ti = found + 1;
-  }
-  return true;
-}
+// E129: as 97 telas do menu (mais o Portal) também entram na busca.
+const PATH_PORTAL = '/portal';
+
+const comandosDoMenu: CommandItem[] = (() => {
+  const vistos = new Set<string>();
+  const gerados: CommandItem[] = [];
+  const acrescentar = (path: string, label: string, grupo: string, icon: React.ElementType, adminOnly: boolean) => {
+    if (vistos.has(path)) return;
+    vistos.add(path);
+    const fixo = staticCommands.find((c) => c.path === path);
+    gerados.push({
+      id: `nav-${path}`,
+      label: fixo?.label ?? label,
+      description: fixo?.description ?? grupo,
+      keywords: fixo?.keywords,
+      icon: fixo?.icon ?? icon ?? FileText,
+      category: 'navigation',
+      path,
+      gradient: 'from-primary to-primary-glow',
+      ...(adminOnly ? { adminOnly: true } : {}),
+    });
+  };
+  menuGroups.forEach((grupo) =>
+    grupo.items.forEach((item) => acrescentar(item.path, item.label, grupo.label, item.icon, !!item.adminOnly))
+  );
+  acrescentar(PATH_PORTAL, 'Meu Portal', 'Portal', Home, false);
+  return gerados;
+})();
 
 /* ─── Recent searches ─── */
 function getRecentSearches(): string[] {
@@ -353,6 +370,7 @@ export function CommandPalette({
   onOpenChange?: (open: boolean) => void;
 }) {
   const pii = usePiiMask();
+  const { isAdmin } = useAuth();
   const [internalOpen, setInternalOpen] = useState(false);
   const open = externalOpen !== undefined ? externalOpen : internalOpen;
   const setOpen = setExternalOpen !== undefined ? setExternalOpen : setInternalOpen;
@@ -488,16 +506,13 @@ export function CommandPalette({
     return items;
   }, [dbColaboradores, dbEmpresas, pii]);
 
-  // Filter static commands
-  const filteredStatic = useMemo(() => {
-    if (!query) return staticCommands;
-    return staticCommands.filter(
-      (c) =>
-        fuzzyMatch(c.label, query) ||
-        (c.description && fuzzyMatch(c.description, query)) ||
-        (c.keywords?.some((k) => fuzzyMatch(k, query)) ?? false)
-    );
-  }, [query]);
+  // E129: catálogo da busca = telas do menu + ações rápidas, sem item só de administrador
+  const comandosEstaticos = useMemo(
+    () => [...comandosDoMenu, ...staticCommands].filter((c) => isAdmin || !c.adminOnly),
+    [isAdmin]
+  );
+
+  const filteredStatic = useMemo(() => filtrarComandos(comandosEstaticos, query), [comandosEstaticos, query]);
 
   // Group all results
   const grouped = useMemo(
@@ -551,9 +566,9 @@ export function CommandPalette({
     if (items.length === 0) return null;
     return (
       <>
-        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 font-body">
+        <p className="text-overline text-muted-foreground px-3 py-2 font-body">
           {title}
-          <span className="ml-1.5 text-muted-foreground/40">{items.length}</span>
+          <span className="ml-1.5 text-muted-foreground">{items.length}</span>
         </p>
         {items.map((item) => {
           globalIndex++;
@@ -624,7 +639,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
             placeholder="Buscar por nome, CPF, CNPJ, páginas..."
-            className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground/50"
+            className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground"
           />
           <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border bg-muted px-2 text-[11px] font-mono text-muted-foreground">
             ESC
@@ -636,9 +651,7 @@ export function CommandPalette({
           <AnimatePresence mode="wait">
             {allItems.length === 0 && !query ? (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 py-4">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 font-body">
-                  Buscas Recentes
-                </p>
+                <p className="text-overline text-muted-foreground px-3 font-body">Buscas Recentes</p>
                 {getRecentSearches().length > 0 ? (
                   getRecentSearches().map((term, i) => (
                     <button
@@ -646,13 +659,13 @@ export function CommandPalette({
                       onClick={() => updateQuery(term)}
                       className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left hover:bg-accent/40 group transition-all"
                     >
-                      <Clock className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary transition-colors" />
+                      <Clock className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       <span className="text-sm font-body">{term}</span>
                     </button>
                   ))
                 ) : (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <Zap className="h-10 w-10 text-muted-foreground/20 mb-3" />
+                    <Zap className="h-10 w-10 text-muted-foreground mb-3" />
                     <p className="text-xs text-muted-foreground font-body">
                       Use ⌘K para encontrar pessoas e ferramentas rapidamente
                     </p>
@@ -671,7 +684,7 @@ export function CommandPalette({
                 <p className="text-sm text-muted-foreground font-body">
                   Nenhum resultado para "<span className="text-foreground font-medium">{query}</span>"
                 </p>
-                <p className="text-xs text-muted-foreground/60 font-body mt-1">Tente buscar por nome, CPF ou CNPJ</p>
+                <p className="text-xs text-muted-foreground font-body mt-1">Tente buscar por nome, CPF ou CNPJ</p>
               </motion.div>
             ) : (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-1">
@@ -694,7 +707,7 @@ export function CommandPalette({
               <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↵</kbd> selecionar
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
             <Zap className="h-3 w-3 text-primary" />
             <span className="font-body">Busca Inteligente</span>
           </div>

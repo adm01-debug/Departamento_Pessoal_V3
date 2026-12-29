@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -35,8 +36,12 @@ import {
   Pencil,
   Archive,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateTablePayload } from '@/schemas/validate';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type Documento = {
   id: string;
@@ -298,23 +303,19 @@ const AdminRegimentoInternoPage = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-start justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-primary" /> Regimento Interno de SST
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256.
-          </p>
-        </div>
+    <PageLayout
+      title="Regimento Interno"
+      description="Publique e colete assinaturas eletrônicas com cadeia de integridade SHA-256."
+      icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
+      backTo="/sst"
+      actions={
         <Dialog open={showNew} onOpenChange={setShowNew}>
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="h-4 w-4" /> Novo Documento
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-3xl">
+          <DialogContent size="lg">
             <DialogHeader>
               <DialogTitle>Novo Rascunho — v{proximaVersao}</DialogTitle>
             </DialogHeader>
@@ -339,12 +340,12 @@ const AdminRegimentoInternoPage = () => {
             </div>
           </DialogContent>
         </Dialog>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground">Vigente</CardTitle>
+            <p className="text-label text-muted-foreground">Vigente</p>
           </CardHeader>
           <CardContent>
             <div className="text-lg font-semibold truncate">{dash?.documento?.titulo ?? '—'}</div>
@@ -353,9 +354,9 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <Users className="h-4 w-4" /> Colaboradores Ativos
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{dash?.total_colaboradores ?? 0}</div>
@@ -363,9 +364,9 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" /> Assinaram
-            </CardTitle>
+            </p>
           </CardHeader>
           <CardContent>
             <div className="text-data">{dash?.assinados ?? 0}</div>
@@ -373,7 +374,7 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground">Adesão</CardTitle>
+            <p className="text-label text-muted-foreground">Adesão</p>
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="text-data">{dash?.adesao_pct ?? 0}%</div>
@@ -450,11 +451,19 @@ const AdminRegimentoInternoPage = () => {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
             </div>
+          ) : regimentoQuery.isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar o regimento interno"
+              onTentarNovamente={() => void regimentoQuery.refetch()}
+            />
           ) : documentos.length === 0 ? (
-            <div className="text-muted-foreground text-sm">Nenhum documento criado ainda.</div>
+            <EmptyState className="py-12" icon={FileText} title="Nenhum documento criado ainda" />
           ) : (
             <div className="space-y-2">
               {documentos.map((d) => (
@@ -467,13 +476,7 @@ const AdminRegimentoInternoPage = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <Badge
-                      variant={
-                        d.status === 'PUBLICADO' ? 'default' : d.status === 'ARQUIVADO' ? 'outline' : 'secondary'
-                      }
-                    >
-                      {d.status}
-                    </Badge>
+                    <StatusBadge status={d.status} />
                     {d.status === 'RASCUNHO' && (
                       <>
                         <Button size="sm" variant="outline" onClick={() => abrirEdicao(d)} className="gap-1">
@@ -498,7 +501,7 @@ const AdminRegimentoInternoPage = () => {
       </Card>
 
       <Dialog open={!!editando} onOpenChange={(open) => !open && setEditando(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Editar Rascunho — v{editando?.versao}</DialogTitle>
           </DialogHeader>
@@ -556,7 +559,7 @@ const AdminRegimentoInternoPage = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </PageLayout>
   );
 };
 

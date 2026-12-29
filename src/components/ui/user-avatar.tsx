@@ -10,7 +10,7 @@ interface UserAvatarProps {
 }
 
 const sizeClasses = {
-  sm: 'h-7 w-7 text-[10px]',
+  sm: 'h-7 w-7 text-badge',
   md: 'h-9 w-9 text-xs',
   lg: 'h-11 w-11 text-sm',
 };

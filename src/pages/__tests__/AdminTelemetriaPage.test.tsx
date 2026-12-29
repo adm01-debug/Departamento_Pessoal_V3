@@ -4,15 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 
-const { listarMock, purgarMock, toastSuccess, toastError } = vi.hoisted(() => ({
+const { listarMock, toastSuccess, toastError } = vi.hoisted(() => ({
   listarMock: vi.fn(),
-  purgarMock: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
 }));
 
 vi.mock('@/services/telemetriaService', () => ({
-  telemetriaService: { listar: listarMock, purgar: purgarMock },
+  telemetriaService: { listar: listarMock },
 }));
 vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }));
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => null }));
@@ -62,7 +61,6 @@ describe('AdminTelemetriaPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     listarMock.mockResolvedValue([linha]);
-    purgarMock.mockResolvedValue(3);
   });
 
   it('lista pela RPC do servidor e entrega as linhas à tabela', async () => {
@@ -79,21 +77,9 @@ describe('AdminTelemetriaPage', () => {
     expect(screen.queryByRole('button', { name: /csv|pdf/i })).not.toBeInTheDocument();
   });
 
-  it('Limpar +7d chama a purga do servidor e informa quantas linhas saíram', async () => {
+  it('não oferece apagar telemetria', async () => {
     renderPagina();
     await waitFor(() => expect(screen.getByText('tabela:1')).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: /limpar \+7d/i }));
-    await waitFor(() => expect(purgarMock).toHaveBeenCalledTimes(1));
-    expect(toastSuccess).toHaveBeenCalledWith('3 registro(s) com mais de 7 dias removido(s)');
-  });
-
-  it('mostra o motivo quando a purga é recusada pelo servidor', async () => {
-    purgarMock.mockRejectedValue(new Error('corte mais novo que 24h'));
-    renderPagina();
-    await waitFor(() => expect(screen.getByText('tabela:1')).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: /limpar \+7d/i }));
-    await waitFor(() =>
-      expect(toastError).toHaveBeenCalledWith('Erro ao limpar dados antigos: corte mais novo que 24h')
-    );
+    expect(screen.queryByRole('button', { name: /limpar/i })).not.toBeInTheDocument();
   });
 });

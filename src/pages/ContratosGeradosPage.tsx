@@ -17,6 +17,9 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { csvEscapeCell } from '@/utils/csv';
+import { PageLayout } from '@/components/layout';
 
 type EventoContrato = {
   id: string;
@@ -197,23 +200,18 @@ export default function ContratosGeradosPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-start justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FileText className="h-6 w-6" /> Contratos Gerados
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Auditoria e acompanhamento de contratos emitidos, assinados e verificáveis publicamente.
-          </p>
-        </div>
+    <PageLayout
+      title="Contratos Gerados"
+      description="Auditoria e acompanhamento de contratos emitidos, assinados e verificáveis publicamente."
+      icon={<FileText className="h-5 w-5 text-primary-foreground" />}
+      actions={
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => void carregar()} disabled={loading}>
             <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} /> Atualizar
           </Button>
         </div>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Card>
           <CardHeader className="pb-2">
@@ -486,6 +484,6 @@ export default function ContratosGeradosPage() {
           )}
         </SheetContent>
       </Sheet>
-    </div>
+    </PageLayout>
   );
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, Download, Eye, Fingerprint, RefreshCw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -51,6 +51,9 @@ function diaIso(dias: number): string {
  * ANPD ou a um titular.
  */
 export function TrilhaAcessoPiiTab() {
+  const idAcao = useId();
+  const idTabelaFiltro = useId();
+  const idOperador = useId();
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
 
@@ -122,7 +125,7 @@ export function TrilhaAcessoPiiTab() {
       ) : (suspeitos.data ?? []).length > 0 ? (
         <Card className="rounded-2xl border-2 border-dashed border-[hsl(var(--destructive-vivid)/0.4)]">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 font-display text-sm">
+            <CardTitle className="text-heading flex items-center gap-2 font-display">
               <AlertTriangle className="h-4 w-4 text-[hsl(var(--destructive-vivid))]" />
               Volume fora do padrão nas últimas 24 h
             </CardTitle>
@@ -149,7 +152,7 @@ export function TrilhaAcessoPiiTab() {
       ) : alertasHistoricos.length > 0 ? (
         <Card className="rounded-2xl border border-[hsl(var(--warning)/0.4)]">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 font-display text-sm">
+            <CardTitle className="text-heading flex items-center gap-2 font-display">
               <AlertTriangle className="h-4 w-4 text-[hsl(var(--warning))]" />
               Alertas já registrados nos últimos {DIAS_ALERTAS_PII} dias ({alertasHistoricos.length})
             </CardTitle>
@@ -218,12 +221,14 @@ export function TrilhaAcessoPiiTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Ação</Label>
+              <Label htmlFor={idAcao} className="text-xs">
+                Ação
+              </Label>
               <Select
                 value={filtro.acao ?? TODOS}
                 onValueChange={(v) => setFiltro((f) => ({ ...f, acao: v === TODOS ? undefined : v }))}
               >
-                <SelectTrigger aria-label="Ação">
+                <SelectTrigger id={idAcao} aria-label="Ação">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -237,12 +242,14 @@ export function TrilhaAcessoPiiTab() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Tabela</Label>
+              <Label htmlFor={idTabelaFiltro} className="text-xs">
+                Tabela
+              </Label>
               <Select
                 value={filtro.tabela ?? TODOS}
                 onValueChange={(v) => setFiltro((f) => ({ ...f, tabela: v === TODOS ? undefined : v }))}
               >
-                <SelectTrigger aria-label="Tabela">
+                <SelectTrigger id={idTabelaFiltro} aria-label="Tabela">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -256,12 +263,14 @@ export function TrilhaAcessoPiiTab() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs">Operador</Label>
+              <Label htmlFor={idOperador} className="text-xs">
+                Operador
+              </Label>
               <Select
                 value={filtro.userId ?? TODOS}
                 onValueChange={(v) => setFiltro((f) => ({ ...f, userId: v === TODOS ? undefined : v }))}
               >
-                <SelectTrigger aria-label="Operador">
+                <SelectTrigger id={idOperador} aria-label="Operador">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

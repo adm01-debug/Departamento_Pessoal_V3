@@ -112,7 +112,7 @@ describe('GerenciamentoPeriodos', () => {
       .mockReturnValueOnce({ data: MOCK_COLABORADORES, isLoading: false } as never)
       .mockReturnValueOnce({ data: [], isLoading: false } as never);
     render(<GerenciamentoPeriodos colaboradorId="col-1" />);
-    expect(screen.getByText('Nenhum período aquisitivo encontrado.')).toBeInTheDocument();
+    expect(screen.getByText('Nenhum período aquisitivo encontrado')).toBeInTheDocument();
   });
 
   it('renders periodo numbers in table', () => {

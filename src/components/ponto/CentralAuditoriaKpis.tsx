@@ -100,7 +100,7 @@ export function CentralAuditoriaKpis({ resumo, variacoes }: CentralAuditoriaKpis
                 direito nos dois casos, e `line-clamp-2` evita que o título vire
                 uma coluna de uma palavra. */}
             <div className="flex flex-wrap items-start gap-x-1 gap-y-0.5">
-              <p className="line-clamp-2 min-w-0 text-[11px] leading-tight font-medium text-muted-foreground">
+              <p className="line-clamp-2 min-w-0 text-caption leading-tight font-medium text-muted-foreground">
                 {titulo}
               </p>
               <SeloVariacao variacao={variacoes[chave]} inverter={inverter} />
@@ -127,7 +127,7 @@ function SeloVariacao({ variacao, inverter }: { variacao: number | null; inverte
   return (
     <span
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border px-1.5 py-[1px] text-[10px] leading-none font-semibold tabular-nums',
+        'ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border px-1.5 py-[1px] text-body text-numeric leading-none font-semibold tabular-nums',
         neutro
           ? 'border-border bg-muted/40 text-muted-foreground'
           : bom

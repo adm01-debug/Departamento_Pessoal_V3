@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -11,15 +12,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Building2, CalendarClock, MapPin, Plus, Search, Trash2, Pencil, Stethoscope } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { ClinicaServicosHorariosDialog, type ClinicaResumo } from '@/components/clinicas/ClinicaServicosHorariosDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type Clinica = Tables<'clinicas_partners'>;
 
@@ -67,7 +71,7 @@ export default function AdminClinicasPartnersPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['clinicas-partners', empresaId, statusFilter],
     enabled: !!empresaId,
     staleTime: 60_000,
@@ -195,9 +199,10 @@ export default function AdminClinicasPartnersPage() {
 
   return (
     <>
-      <PageTitle title="Clínicas Credenciadas" description="Rede de clínicas parceiras para exames ocupacionais" />
+      <PageTitle title="Clínicas Parceiras" description="Rede de clínicas parceiras para exames ocupacionais" />
       <PageLayout
-        title="Clínicas Credenciadas"
+        backTo="/sst"
+        title="Clínicas Parceiras"
         description="Rede de partners para saúde ocupacional (autoagendamento, ASO digital, SLA)"
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-success"
@@ -205,7 +210,7 @@ export default function AdminClinicasPartnersPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
+              <p className="text-label text-muted-foreground">Total</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.total}</p>
@@ -213,7 +218,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Ativas</CardTitle>
+              <p className="text-label text-muted-foreground">Ativas</p>
             </CardHeader>
             <CardContent>
               <p className="text-data text-success">{kpis.ativas}</p>
@@ -221,7 +226,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Cidades cobertas</CardTitle>
+              <p className="text-label text-muted-foreground">Cidades cobertas</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.cidades}</p>
@@ -229,7 +234,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Com geolocalização</CardTitle>
+              <p className="text-label text-muted-foreground">Com geolocalização</p>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.comGeo}</p>
@@ -240,13 +245,15 @@ export default function AdminClinicasPartnersPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-2 flex-1 min-w-[240px]">
-              <Search className="h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Buscar por razão social, CNPJ ou cidade..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="max-w-md"
-              />
+              <div className="relative w-full max-w-md">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  placeholder="Buscar por razão social, CNPJ ou cidade..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="pl-9"
+                />
+              </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-36">
                   <SelectValue />
@@ -265,7 +272,7 @@ export default function AdminClinicasPartnersPage() {
                   <Plus className="mr-2 h-4 w-4" /> Nova clínica
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+              <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{editingId ? 'Editar clínica' : 'Nova clínica credenciada'}</DialogTitle>
                 </DialogHeader>
@@ -463,12 +470,19 @@ export default function AdminClinicasPartnersPage() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <p className="text-muted-foreground text-center py-8">Carregando...</p>
-            ) : filtered.length === 0 ? (
-              <div className="text-center py-12">
-                <Building2 className="h-12 w-12 mx-auto text-muted-foreground mb-2" />
-                <p className="text-muted-foreground">Nenhuma clínica cadastrada</p>
+              <div className="space-y-2 py-4">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta
+                variante="compacto"
+                titulo="Não foi possível carregar as clínicas"
+                onTentarNovamente={() => void refetch()}
+              />
+            ) : filtered.length === 0 ? (
+              <EmptyState className="py-12" icon={Building2} title="Nenhuma clínica cadastrada" />
             ) : (
               <Table>
                 <TableHeader>
@@ -479,28 +493,30 @@ export default function AdminClinicasPartnersPage() {
                     <TableHead>Tipos de exame</TableHead>
                     <TableHead>SLA</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="w-32 text-right">Ações</TableHead>
+                    <TableHead className="w-36 text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {filtered.map((c) => (
                     <TableRow key={c.id}>
-                      <TableCell>
+                      <TableCell className="py-2">
                         <div className="font-medium">{c.razao_social}</div>
                         {c.nome_fantasia && <div className="text-xs text-muted-foreground">{c.nome_fantasia}</div>}
                       </TableCell>
-                      <TableCell className="font-mono text-xs">{c.cnpj}</TableCell>
-                      <TableCell>
+                      <TableCell className="font-mono text-xs py-2">{c.cnpj}</TableCell>
+                      <TableCell className="py-2">
                         {c.cidade ? (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3" />
-                            {c.cidade}/{c.uf}
+                            <MapPin className="h-3 w-3 shrink-0" />
+                            <span className="max-w-[160px] truncate" title={`${c.cidade}/${c.uf}`}>
+                              {c.cidade}/{c.uf}
+                            </span>
                           </span>
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="py-2">
                         <div className="flex flex-wrap gap-1 max-w-xs">
                           {c.tipos_exame?.slice(0, 3).map((t) => (
                             <Badge key={t} variant="secondary" className="text-xs">
@@ -514,34 +530,45 @@ export default function AdminClinicasPartnersPage() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell>{c.sla_medio_min ? `${c.sla_medio_min} min` : '—'}</TableCell>
-                      <TableCell>
-                        <Badge variant={c.status === 'ativo' ? 'default' : 'secondary'}>{c.status}</Badge>
+                      <TableCell className="whitespace-nowrap py-2">
+                        {c.sla_medio_min ? `${c.sla_medio_min} min` : '—'}
                       </TableCell>
-                      <TableCell className="text-right">
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label={`Serviços e horários de ${c.razao_social}`}
-                          onClick={() => setClinicaServicos({ id: c.id, razao_social: c.razao_social })}
-                        >
-                          <CalendarClock className="h-4 w-4" />
-                        </Button>
-                        <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <ConfirmDialog
-                          trigger={
-                            <Button size="icon" variant="ghost" aria-label="Excluir">
-                              <Trash2 className="h-4 w-4 text-destructive" />
-                            </Button>
-                          }
-                          titulo={`Remover ${c.razao_social}?`}
-                          descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. Não há como desfazer."
-                          textoConfirmar="Remover"
-                          onConfirm={() => deleteMutation.mutate(c.id)}
-                          pendente={deleteMutation.isPending}
-                        />
+                      <TableCell className="py-2">
+                        <StatusBadge status={c.status} />{' '}
+                      </TableCell>
+                      <TableCell className="text-right py-2">
+                        <div className="flex justify-end gap-1">
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            aria-label={`Serviços e horários de ${c.razao_social}`}
+                            onClick={() => setClinicaServicos({ id: c.id, razao_social: c.razao_social })}
+                          >
+                            <CalendarClock className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            aria-label="Editar"
+                            onClick={() => openEdit(c)}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Excluir">
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                              </Button>
+                            }
+                            titulo={`Remover ${c.razao_social}?`}
+                            descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. Não há como desfazer."
+                            textoConfirmar="Remover"
+                            onConfirm={() => deleteMutation.mutate(c.id)}
+                            pendente={deleteMutation.isPending}
+                          />
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}

@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -16,7 +17,8 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { FileSignature, Download, Loader2, ShieldCheck } from 'lucide-react';
+import { CalendarDays, FileSignature, Download, Loader2, ShieldCheck } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useGerarComunicadoColetivas, baixarComunicadoColetivas } from '@/hooks/ferias/useGerarComunicadoColetivas';
@@ -121,9 +123,11 @@ export function FeriasColetivasTab() {
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : !coletivas?.length ? (
-          <p className="text-sm text-muted-foreground py-6 text-center">
-            Nenhuma férias coletiva cadastrada para esta empresa.
-          </p>
+          <EmptyState
+            className="py-12"
+            icon={CalendarDays}
+            title="Nenhuma férias coletiva cadastrada para esta empresa"
+          />
         ) : (
           <Table>
             <TableHeader>
@@ -150,7 +154,7 @@ export function FeriasColetivasTab() {
                       {c.departamentos?.length ? c.departamentos.join(', ') : 'Todos'}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{c.status ?? 'planejada'}</Badge>
+                      <StatusBadge status={c.status ?? 'planejada'} />
                     </TableCell>
                     <TableCell>
                       {emitido ? (
@@ -201,9 +205,9 @@ export function FeriasColetivasTab() {
       </CardContent>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-md rounded-2xl">
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display">Gerar comunicados de férias coletivas</DialogTitle>
+            <DialogTitle>Gerar comunicados de férias coletivas</DialogTitle>
             <DialogDescription className="text-xs">
               Serão gerados 2 PDFs (MTE/SRTE e Sindicato) conforme CLT art. 139 §2º, com hash SHA-256 e armazenamento em
               bucket privado. A comunicação deve ocorrer com antecedência mínima de 15 dias do início do gozo.

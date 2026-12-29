@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ban, Fingerprint, RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
@@ -67,6 +67,7 @@ interface Props {
  * com 0 linhas em produção — nenhum espelho jamais foi assinado.
  */
 export function EspelhosAssinadosPanel({ empresaId }: Props) {
+  const idEspelho = useId();
   const queryClient = useQueryClient();
   const [colaboradorId, setColaboradorId] = useState('');
   const [verificacoes, setVerificacoes] = useState<Record<string, VerificacaoEspelho>>({});
@@ -158,9 +159,11 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
         </div>
         <div className="flex flex-wrap items-end gap-2">
           <div className="space-y-1">
-            <Label className="text-xs">Assinar espelho de</Label>
+            <Label htmlFor={idEspelho} className="text-xs">
+              Assinar espelho de
+            </Label>
             <Select value={colaboradorId} onValueChange={setColaboradorId}>
-              <SelectTrigger className="min-w-[14rem]" aria-label="Colaborador">
+              <SelectTrigger id={idEspelho} className="min-w-[14rem]" aria-label="Colaborador">
                 <SelectValue placeholder="Escolha o colaborador" />
               </SelectTrigger>
               <SelectContent>

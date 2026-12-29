@@ -10,6 +10,8 @@ import { CNPJInput } from '@/components/ui/cnpj-input';
 import { CEPInput, type Address } from '@/components/ui/cep-input';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Spinner } from '@/components/ui/spinner';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -25,7 +27,9 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useFormGuard } from '@/hooks/useFormGuard';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useServerValidation } from '@/hooks/useServerValidation';
+import { SearchX } from 'lucide-react';
 
 export default function EmpresaFormPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -34,10 +38,15 @@ export default function EmpresaFormPage() {
   const qc = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<EmpresaSchemaInput>();
-  const [activeTab, setActiveTab] = useState('geral');
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral']);
   const isEditing = !!id;
 
-  const { data: empresa, isLoading } = useQuery<Empresa | null>({
+  const {
+    data: empresa,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<Empresa | null>({
     queryKey: ['empresa', id],
     queryFn: () => empresaService.buscarPorId(id!),
     enabled: isEditing,
@@ -97,12 +106,27 @@ export default function EmpresaFormPage() {
     setValue('cep', addr.cep);
   };
 
-  if (isLoading)
+  if (isEditing && isLoading)
     return (
       <div className="flex justify-center p-12">
         <Spinner size="lg" />
       </div>
     );
+
+  if (isEditing && isError) {
+    return <EstadoErroConsulta titulo="Não foi possível carregar a empresa" onTentarNovamente={() => void refetch()} />;
+  }
+
+  if (isEditing && empresa === null) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Empresa não encontrada"
+        description="O registro pode ter sido removido ou pertencer a outra empresa."
+        secondaryAction={{ label: 'Voltar para Empresas', onClick: () => navigate('/empresas') }}
+      />
+    );
+  }
 
   const tabs = [
     { id: 'geral', label: 'Dados Cadastrais', icon: Building2 },
@@ -114,18 +138,19 @@ export default function EmpresaFormPage() {
     <>
       <PageTitle title={isEditing ? 'Editar Empresa' : 'Nova Empresa'} />
       <PageLayout
+        backTo="/empresas"
         title={isEditing ? empresa?.razao_social : 'Nova Empresa'}
         description={isEditing ? `CNPJ: ${empresa?.cnpj}` : 'Cadastre uma nova filial ou empresa parceira'}
         icon={<Building2 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/empresas')}>
               <ArrowLeft className="h-4 w-4 mr-1.5" /> Voltar
             </Button>
             <Button
               size="sm"
-              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow shadow-glow"
+              className="rounded-xl shadow-glow"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending}
             >
@@ -145,7 +170,7 @@ export default function EmpresaFormPage() {
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="rounded-lg font-body data-[state=active]:bg-card data-[state=active]:shadow-xs px-6 gap-2"
+                className="font-body data-[state=active]:bg-card data-[state=active]:shadow-xs px-6 gap-2"
               >
                 <tab.icon className="h-4 w-4" />
                 <span className="hidden sm:inline">{tab.label}</span>
@@ -239,7 +264,7 @@ export default function EmpresaFormPage() {
                         <ShieldCheck
                           className={cn(
                             'h-5 w-5 transition-colors',
-                            watch('ativa') ? 'text-success' : 'text-muted-foreground/30'
+                            watch('ativa') ? 'text-success' : 'text-muted-foreground'
                           )}
                         />
                         <Switch

@@ -66,9 +66,13 @@ Deno.test('calcIRRF nos casos de férias e 13º de 2026', () => {
 // competência — front e edge agora erram juntos e para o mesmo lado.
 Deno.test('calcIRRF recusa exercício sem tabela homologada', () => {
   assertThrows(
-    () => calcIRRF(5000, 0, '2027-01'),
+    () => calcIRRF(5000, 0, '2028-01'),
     Error,
-    'Tabela IRRF não homologada para a referência 2027-01',
+    'Tabela IRRF não homologada para a referência 2028-01',
   );
   assertThrows(() => calcIRRF(5000, 0, '2024-12'), Error, 'Tabela IRRF não homologada');
+});
+
+Deno.test('calcIRRF de 2027 mantém a tabela em vigor (sem lei nova)', () => {
+  assertEquals(calcIRRF(8000, 0, '2027-01'), calcIRRF(8000, 0, '2026-12'));
 });

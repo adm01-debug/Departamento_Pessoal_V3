@@ -16,6 +16,7 @@ import { PortalFinanceiroTab } from '@/components/portal/PortalFinanceiroTab';
 import { PortalDocumentosTab } from '@/components/portal/PortalDocumentosTab';
 import { PortalMeusDadosTab } from '@/components/portal/PortalMeusDadosTab';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useColaboradorVinculo } from '@/hooks/useColaboradorVinculo';
 import { unwrap, unwrapNullable, type SupabaseErro } from '@/lib/supabaseResult';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
@@ -181,7 +182,14 @@ export default function PortalPage() {
     isError: erroPortal,
     refetch: recarregarPortal,
   } = usePortalCompleto(user?.id, colaboradorId, empresaAtual?.id);
-  const [tab, setTab] = useState('visao-geral');
+  const [tab, setTab] = useAbaNaUrl('visao-geral', [
+    'visao-geral',
+    'financeiro',
+    'documentos',
+    'meus-dados',
+    'pesquisas',
+    'regimento',
+  ]);
 
   const nome = data?.profile?.nome || user?.name || user?.email?.split('@')[0] || 'Colaborador';
   const hoje = new Date();
@@ -195,7 +203,7 @@ export default function PortalPage() {
 
   return (
     <>
-      <PageTitle title="Portal" description="Portal do colaborador" />
+      <PageTitle title="Meu Portal" description="Portal do colaborador" />
       <PageLayout
         title="Meu Portal"
         description={`${saudacao}, ${nome}!`}

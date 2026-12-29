@@ -16,7 +16,7 @@ const severidadeIcons = {
   INFO: <Info className="h-4 w-4 text-blue-500" />,
   AVISO: <AlertTriangle className="h-4 w-4 text-amber-500" />,
   ERRO: <AlertCircle className="h-4 w-4 text-red-500" />,
-  CRITICO: <AlertCircle className="h-4 w-4 text-red-700" />,
+  CRITICO: <AlertCircle className="h-4 w-4 text-destructive" />,
 };
 
 const severidadeVariants = {
@@ -90,7 +90,7 @@ export function FolhaAuditoriaTable({ folhaId }: FolhaAuditoriaTableProps) {
                             severidadeVariants[(log.severidade ?? 'INFO') as keyof typeof severidadeVariants] ??
                             'secondary'
                           }
-                          className="text-[10px] px-1.5 py-0"
+                          className="text-caption px-1.5 py-0"
                         >
                           {log.severidade}
                         </Badge>

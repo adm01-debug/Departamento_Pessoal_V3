@@ -34,14 +34,8 @@
 #      "restaura arquivos que apenas faltavam no checkout"): lista de RPCs em
 #      `access.ts` e argumento de `pgp_sym_encrypt` nas duas migrations.
 #
-# FORA DESTA LISTA DE PROPÓSITO (achados reais; exigem rotação pelo dono, não
-# silêncio): 2 JWT com role `service_role` de projeto real em `.env` e
-# `src/integrations/supabase/client.ts`, e 2 chaves de acesso literais em
-# `supabase/functions/migrate-helper/index.ts` (função já removida, A-015).
-# São os 4 únicos achados que restam no histórico alcançável depois desta
-# lista — ver docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md.
-# Só entram aqui DEPOIS que o dono rotacionar o JWT secret do projeto antigo
-# (aí o valor vira histórico revogado, não segredo ativo).
+# Achados que NÃO entram nesta lista têm tratamento no registro interno de
+# segurança — ver docs/auditoria/REGISTRO_SEGURANCA_2026-12-13.md.
 
 # .env
 00e1a42a4113695d229a122f8812c0d6fb235c4b:.env:jwt:2
@@ -182,3 +176,13 @@ fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/migrations/20261014160000_onda
 
 # tmp-roteiro-demo/estado-demo.json
 380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-roteiro-demo/estado-demo.json:jwt:25
+
+# 7. Retrato gerado na branch `contexto` (22/12/2026): nome de objeto do banco e
+#    opção de cifra do pgp_sym_encrypt (categorias 2 e 3). Nenhum é credencial.
+931a3cbfddf0005a72738c18896214a3e56daae7:docs/contexto/supabase/functions/public/encrypt_dados_bancarios__fd4f656189f814cf.sql:generic-api-key:28
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/codigo/grafo-graphify.json:generic-api-key:6809
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/codigo/banco.json:generic-api-key:207
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/regras/context.json:generic-api-key:67025
+03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/regras/context.json:generic-api-key:267923
+# supabase/functions/_shared/sentry-mascara.test.ts: JWT inventado, dentro do
+9635954f38669168a5718177c15c144af1072fd9:supabase/functions/_shared/sentry-mascara.test.ts:jwt:8

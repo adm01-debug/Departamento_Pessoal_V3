@@ -64,7 +64,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
         <Card className="shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-primary" /> Tendência de Proventos
             </CardTitle>
           </CardHeader>
@@ -74,8 +74,8 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                 <AreaChart data={trendData}>
                   <defs>
                     <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                      <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
@@ -101,7 +101,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                   <Area
                     type="monotone"
                     dataKey="total"
-                    stroke="hsl(var(--primary))"
+                    stroke="hsl(var(--chart-1))"
                     fillOpacity={1}
                     fill="url(#colorTotal)"
                     strokeWidth={2.5}
@@ -120,7 +120,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <Card className="shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-info" /> Headcount vs Proventos Médios
             </CardTitle>
           </CardHeader>
@@ -151,7 +151,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     yAxisId="left"
                     type="monotone"
                     dataKey="colaboradores"
-                    stroke="hsl(var(--primary))"
+                    stroke="hsl(var(--chart-1))"
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
@@ -178,7 +178,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <Card className="shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <PieIcon className="h-4 w-4 text-success" /> Composição de Custos
             </CardTitle>
           </CardHeader>

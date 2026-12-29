@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { useProximosEventos } from '@/hooks/useProximosEventos';
@@ -13,6 +14,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { colaboradorService } from '@/services';
 
 // text-foreground troca o limao da skin, que no tema claro fica ~1,1:1.
@@ -79,7 +82,9 @@ import { AfastamentosTab } from '@/components/colaborador-detalhes/AfastamentosT
 import { DadosPessoaisTab } from '@/components/colaborador-detalhes/DadosPessoaisTab';
 import { destinoPendencia, destinoEvento, type DestinoDossie } from '@/components/colaborador-detalhes/destinosDossie';
 import { format } from 'date-fns';
+import { SearchX } from 'lucide-react';
 import { parseDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
+import { formatDate } from '@/utils/format';
 import { usePendenciasColaborador } from '@/hooks/usePendenciasColaborador';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -93,8 +98,19 @@ export default function ColaboradorDetalhesPage() {
   const pii = usePiiMask();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { empresaAtual } = useEmpresas();
-  const [activeMainTab, setActiveMainTab] = useState('geral');
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
+  // E130: a aba principal vai para o endereço; as sub-abas continuam locais.
+  const [activeMainTab, setActiveMainTab] = useAbaNaUrl('geral', [
+    'geral',
+    'pessoal',
+    'profissional',
+    'jornada',
+    'financeiro',
+    'documentos',
+    'beneficios',
+    'historico',
+    'timeline',
+  ]);
   const [activePessoalTab, setActivePessoalTab] = useState('identificacao');
   const [activeProfissionalTab, setActiveProfissionalTab] = useState('trabalho');
   const [activeFinanceiroTab, setActiveFinanceiroTab] = useState('contas');
@@ -104,7 +120,12 @@ export default function ColaboradorDetalhesPage() {
   const [pendenciasAberto, setPendenciasAberto] = useState(false);
   const [eventosAberto, setEventosAberto] = useState(false);
 
-  const { data: colaborador, isLoading } = useQuery({
+  const {
+    data: colaborador,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
     queryFn: () => colaboradorService.buscarPorId(id!, empresaAtual!.id),
     enabled: !!id && !!empresaAtual?.id,
@@ -200,13 +221,38 @@ export default function ColaboradorDetalhesPage() {
     onClick: () => irPara(destinoEvento(e.tipo)),
   }));
 
-  if (isLoading)
+  if (isLoading || loadingEmpresas)
     return (
       <div className="flex items-center justify-center h-64">
         <Spinner />
       </div>
     );
-  if (!colaborador) return <div className="p-6">Colaborador não encontrado</div>;
+
+  if (!empresaAtual) {
+    return (
+      <EmptyState
+        title="Selecione uma empresa"
+        description="O colaborador pertence a uma empresa. Escolha a empresa atual no topo da tela."
+      />
+    );
+  }
+
+  if (isError) {
+    return (
+      <EstadoErroConsulta titulo="Não foi possível carregar o colaborador" onTentarNovamente={() => void refetch()} />
+    );
+  }
+
+  if (!colaborador) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Colaborador não encontrado"
+        description="O registro pode ter sido removido ou pertencer a outra empresa."
+        secondaryAction={{ label: 'Voltar para Colaboradores', onClick: () => navigate('/colaboradores') }}
+      />
+    );
+  }
 
   return (
     <>
@@ -217,7 +263,7 @@ export default function ColaboradorDetalhesPage() {
         icon={<Users className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -268,19 +314,17 @@ export default function ColaboradorDetalhesPage() {
 
               <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-6">
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
-                  <ColaboradorStatus status={colaborador.status} />
+                  <p className="text-overline st text-muted-foreground">Status</p>
+                  <Badge variant={colaborador.status === 'ativo' ? 'default' : 'secondary'} className="rounded-full">
+                    {colaborador.status}
+                  </Badge>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
-                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
+                  <p className="text-overline st text-muted-foreground">Admissão</p>
+                  <p className="font-display font-semibold">{formatDate(colaborador.data_admissao)}</p>{' '}
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
-                  <p className="font-display font-semibold">{colaborador.data_admissao}</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Salário Atual</p>
+                  <p className="text-overline st text-muted-foreground">Salário Atual</p>
                   <p className="font-display font-semibold text-primary">
                     {Number(colaborador.salario_base).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </p>

@@ -23,7 +23,7 @@ beforeEach(() => {
 afterEach(() => resetarFaixasTributarias());
 
 describe('carregarFaixasDoBanco', () => {
-  it('publica o exercicio que so existe no banco e o calculo passa a aceitar', async () => {
+  it('publica a tabela do banco no lugar da provisoria e o calculo passa a usa-la', async () => {
     getINSSTable.mockImplementation(async (ano?: number) =>
       ano === 2027
         ? [
@@ -34,8 +34,8 @@ describe('carregarFaixasDoBanco', () => {
     );
     getIRRFTable.mockResolvedValue([]);
 
-    // Antes de carregar, o exercicio nao existe: calcular recusa o ano.
-    expect(() => calcularINSS(1000, 2027)).toThrow(/não homologada/);
+    // Antes de carregar vale a tabela provisoria de 2027 (a de 2026); a do banco a substitui.
+    expect(calcularINSS(1000, 2027)).toBe(75);
     await carregarFaixasDoBanco();
     expect(calcularINSS(1000, 2027)).toBeCloseTo(80, 2);
   });

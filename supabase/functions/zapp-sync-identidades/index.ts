@@ -115,7 +115,7 @@ async function sincronizarEmpresa(
   return resultado;
 }
 
-serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return handlePreflight(req) ?? new Response('ok', { headers: corsHeaders });
 
   const authHeader = req.headers.get('Authorization') ?? '';
@@ -164,14 +164,20 @@ serve(async (req) => {
     if (authz.denied) return authz.denied;
     empresas = [empresaPedida];
   } else {
-    const { data, error } = await admin.rpc('get_user_scope_empresas', { p_user_id: userId });
+    const { data, error } = await admin.rpc('get_user_scope_empresas', { _user_id: userId });
     if (error) throw error;
-    empresas = ((data ?? []) as Array<{ empresa_id?: string } | string>)
-      .map((r) => (typeof r === 'string' ? r : r.empresa_id ?? ''))
+    const doUsuario = ((data ?? []) as Array<{ get_user_scope_empresas?: string } | string>)
+      .map((r) => (typeof r === 'string' ? r : r.get_user_scope_empresas ?? ''))
       .filter((id) => id.length > 0);
-    if (empresas.length === 0) {
+    if (doUsuario.length === 0) {
       return createFieldErrorResponse('empresa_id', 'Informe a empresa: usuario sem empresa vinculada', req);
     }
+    // Todas as empresas dele, nunca uma em que ele nao e RH.
+    for (const empresaId of doUsuario) {
+      const authz = await requireRh(admin, userId, empresaId, req);
+      if (authz.denied) return authz.denied;
+    }
+    empresas = doUsuario;
   }
 
   const resultados: EmpresaResultado[] = [];
@@ -183,4 +189,6 @@ serve(async (req) => {
     (r) => r.colaboradores.falhas.length > 0 || r.grupos.falhas.length > 0,
   );
   return json({ ok: !comFalha, project: PROJETO_NO_ZAPP, empresas: resultados }, comFalha ? 207 : 200, req);
-});
+}
+
+if (import.meta.main) serve(handler);

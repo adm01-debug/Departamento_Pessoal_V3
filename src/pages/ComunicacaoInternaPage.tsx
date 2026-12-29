@@ -1,3 +1,5 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useEffect, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -14,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { supabase } from '@/integrations/supabase/client';
@@ -42,6 +44,9 @@ import {
   Send,
   Filter,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const tipoColors: Record<string, string> = {
   aviso: 'bg-warning/15 text-warning',
@@ -63,6 +68,7 @@ const statusEticaColors: Record<string, NonNullable<React.ComponentProps<typeof 
 };
 
 export default function ComunicacaoInternaPage() {
+  const [aba, setAba] = useAbaNaUrl('comunicados', ['comunicados', 'etica']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { user, isAdmin, hasRole } = useAuth();
@@ -92,7 +98,12 @@ export default function ComunicacaoInternaPage() {
     };
   }, [qc]);
 
-  const { data: comunicados = [], isLoading: loadCom } = useQuery({
+  const {
+    data: comunicados = [],
+    isLoading: loadCom,
+    isError: erroCom,
+    refetch: recarregarCom,
+  } = useQuery({
     queryKey: ['comunicados', empresaAtual?.id],
     queryFn: () => comunicacaoService.listarComunicados(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -111,7 +122,12 @@ export default function ComunicacaoInternaPage() {
     },
   });
 
-  const { data: denuncias = [], isLoading: loadEtica } = useQuery({
+  const {
+    data: denuncias = [],
+    isLoading: loadEtica,
+    isError: erroEtica,
+    refetch: recarregarEtica,
+  } = useQuery({
     queryKey: ['canal_etica', empresaAtual?.id],
     queryFn: () => comunicacaoService.listarDenuncias(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -235,7 +251,7 @@ export default function ComunicacaoInternaPage() {
                 </div>
                 <p className="text-sm text-muted-foreground font-body line-clamp-3">{c.conteudo}</p>
                 <div className="flex items-center gap-4 mt-2">
-                  <span className="text-[11px] text-muted-foreground/60 flex items-center gap-1">
+                  <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                     <Clock className="h-3 w-3" />
                     {new Date(c.created_at).toLocaleDateString('pt-BR')}
                   </span>
@@ -245,6 +261,7 @@ export default function ComunicacaoInternaPage() {
                       size="sm"
                       className="text-[11px] rounded-lg text-primary"
                       onClick={() => marcarLido.mutate(c.id)}
+                      disabled={marcarLido.isPending && marcarLido.variables === c.id}
                     >
                       <Eye className="h-3 w-3 mr-1" />
                       Marcar como lido
@@ -264,7 +281,7 @@ export default function ComunicacaoInternaPage() {
                     size="icon"
                     variant="ghost"
                     aria-label="Editar"
-                    className="h-8 w-8 opacity-0 group-hover:opacity-100 rounded-lg"
+                    className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100rounded-lg"
                     onClick={() => abrirEdicao(c)}
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -275,7 +292,7 @@ export default function ComunicacaoInternaPage() {
                         size="icon"
                         variant="ghost"
                         aria-label="Excluir"
-                        className="h-8 w-8 opacity-0 group-hover:opacity-100 text-destructive rounded-lg"
+                        className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100text-destructive rounded-lg"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -349,7 +366,7 @@ export default function ComunicacaoInternaPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="comunicados">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList className="mb-4">
             <TabsTrigger value="comunicados">
               <Megaphone className="mr-1 h-4 w-4" />
@@ -398,7 +415,7 @@ export default function ComunicacaoInternaPage() {
                     </Button>
                   </DialogTrigger>
                 )}
-                <DialogContent className="sm:max-w-lg">
+                <DialogContent size="md">
                   <DialogHeader>
                     <DialogTitle>{editandoId ? 'Editar Comunicado' : 'Novo Comunicado'}</DialogTitle>
                   </DialogHeader>
@@ -483,11 +500,20 @@ export default function ComunicacaoInternaPage() {
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
               </div>
+            ) : erroCom ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os comunicados"
+                onTentarNovamente={() => void recarregarCom()}
+              />
             ) : comunicadosFiltrados.length === 0 ? (
               <Card className="border rounded-xl">
-                <CardContent className="py-12 text-center text-muted-foreground">
-                  <Megaphone className="mx-auto h-12 w-12 mb-4 opacity-30" />
-                  <p className="font-body">Nenhum comunicado encontrado</p>
+                <CardContent>
+                  <EmptyState
+                    className="py-12"
+                    icon={Megaphone}
+                    title="Nenhum comunicado encontrado"
+                    description="Os comunicados publicados para os colaboradores aparecem aqui."
+                  />
                 </CardContent>
               </Card>
             ) : (
@@ -565,25 +591,34 @@ export default function ComunicacaoInternaPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {denuncias.length === 0 ? (
+                    {erroEtica ? (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                          Nenhum relato registrado
+                        <TableCell colSpan={5} className="p-4">
+                          <EstadoErroConsulta
+                            variante="compacto"
+                            titulo="Não foi possível carregar os relatos"
+                            onTentarNovamente={() => void recarregarEtica()}
+                          />
                         </TableCell>
                       </TableRow>
+                    ) : denuncias.length === 0 ? (
+                      <TableEmpty
+                        colSpan={5}
+                        titulo="Nenhum relato registrado"
+                        filtrado={filtroTipo !== 'todos'}
+                        onLimpar={() => setFiltroTipo('todos')}
+                      />
                     ) : (
                       denuncias.map((d) => (
                         <TableRow key={d.id}>
                           <TableCell className="font-mono text-xs">{d.protocolo?.slice(0, 8)}</TableCell>
                           <TableCell>
                             <Badge variant="outline" className="text-[10px]">
-                              {d.categoria}
+                              {rotulo(d.categoria)}
                             </Badge>
                           </TableCell>
                           <TableCell>
-                            <Badge variant={statusEticaColors[d.status ?? ''] || 'default'} className="text-[10px]">
-                              {d.status}
-                            </Badge>
+                            <StatusBadge status={d.status ?? 'pendente'} />
                           </TableCell>
                           <TableCell className="text-xs">{d.prioridade}</TableCell>
                           <TableCell className="text-xs">

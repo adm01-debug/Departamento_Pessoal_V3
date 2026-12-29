@@ -11,7 +11,7 @@ export const controleAcessoService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await supabase
       .from('controle_acesso')
-      .select('*, colaborador:colaboradores(nome_completo)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
       .eq('empresa_id', empresaId)
       .order('created_at', { ascending: false });
     if (error) throw error;

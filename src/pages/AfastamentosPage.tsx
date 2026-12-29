@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import type { TipoAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -47,10 +49,10 @@ import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { dataLocal } from '@/utils/dateLocal';
 
 export default function AfastamentosPage() {
-  const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
+  const { afastamentos, isLoading, isError, refetch, filtros, setFiltros } = useAfastamentos();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
-  const [activeTab, setActiveTab] = useState('afastamentos');
+  const [activeTab, setActiveTab] = useAbaNaUrl('afastamentos', ['afastamentos', 'prorrogacoes']);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTipo, setSelectedTipo] = useState<TipoAfastamento | null>(null);
 
@@ -126,15 +128,12 @@ export default function AfastamentosPage() {
 
   return (
     <PageLayout
-      title="Gestão de Afastamentos"
+      title="Afastamentos"
       description="Controle integral de licenças, atestados e encaminhamentos ao INSS"
       icon={<Heart className="h-5 w-5 text-white" />}
       gradient="from-red-500 to-orange-500"
       actions={
-        <Button
-          onClick={handleNew}
-          className="rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:opacity-90 shadow-md font-medium"
-        >
+        <Button onClick={handleNew} className="rounded-xl font-medium">
           <Plus className="h-4 w-4 mr-2" /> Novo Afastamento
         </Button>
       }
@@ -143,13 +142,9 @@ export default function AfastamentosPage() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <TabsList className="bg-muted/50 p-1">
-            <TabsTrigger value="afastamentos" className="rounded-lg">
-              Afastamentos
-            </TabsTrigger>
-            <TabsTrigger value="prorrogacoes" className="rounded-lg">
-              Prorrogações
-            </TabsTrigger>
+          <TabsList className="p-1">
+            <TabsTrigger value="afastamentos">Afastamentos</TabsTrigger>
+            <TabsTrigger value="prorrogacoes">Prorrogações</TabsTrigger>
           </TabsList>
 
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
@@ -240,6 +235,11 @@ export default function AfastamentosPage() {
                 <div className="flex justify-center p-12">
                   <Spinner size="lg" />
                 </div>
+              ) : isError ? (
+                <EstadoErroConsulta
+                  titulo="Não foi possível carregar os afastamentos"
+                  onTentarNovamente={() => void refetch()}
+                />
               ) : filteredAfastamentos.length === 0 ? (
                 <EmptyList entityName="afastamento" />
               ) : (
@@ -256,7 +256,7 @@ export default function AfastamentosPage() {
             <TabsContent value="prorrogacoes" className="mt-0">
               <Card className="border shadow-xs rounded-xl overflow-hidden">
                 <CardHeader className="bg-muted/30 pb-4">
-                  <CardTitle className="text-lg font-display">Histórico de Prorrogações</CardTitle>
+                  <CardTitle className="text-heading font-display">Histórico de Prorrogações</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                   {loadProrr ? (
@@ -309,7 +309,7 @@ export default function AfastamentosPage() {
           <div className="space-y-6">
             <Card className="border shadow-xs rounded-xl">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <CardTitle className="text-heading flex items-center gap-2">
                   <Clock className="h-4 w-4 text-primary" />
                   Próximas Perícias / Eventos
                 </CardTitle>
@@ -353,7 +353,7 @@ export default function AfastamentosPage() {
 
             <Card className="border shadow-xs rounded-xl bg-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                <CardTitle className="text-heading uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                   <TrendingUp className="h-3.5 w-3.5 text-primary" />
                   Volume Mensal
                 </CardTitle>
@@ -406,7 +406,7 @@ export default function AfastamentosPage() {
       </Tabs>
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{selectedAfastamento ? 'Editar Afastamento' : 'Novo Registro de Afastamento'}</DialogTitle>
           </DialogHeader>
@@ -421,7 +421,7 @@ export default function AfastamentosPage() {
       </Dialog>
 
       <Dialog open={isDocOpen} onOpenChange={setIsDocOpen}>
-        <DialogContent className="max-w-xl">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>Documentos e Anexos</DialogTitle>
             <div className="text-sm text-muted-foreground">
@@ -433,7 +433,7 @@ export default function AfastamentosPage() {
       </Dialog>
 
       <Dialog open={isTimelineOpen} onOpenChange={setIsTimelineOpen}>
-        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent size="lg" className="max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Histórico de Evolução</DialogTitle>
             <div className="text-sm text-muted-foreground">

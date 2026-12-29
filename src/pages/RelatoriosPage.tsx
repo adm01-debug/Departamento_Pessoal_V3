@@ -6,6 +6,7 @@ import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText } fr
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { RelatoriosAnalyticsTab } from '@/components/relatorios/RelatoriosAnalyticsTab';
@@ -15,6 +16,9 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatorioNaTelaDialog, type RelatorioAberto } from '@/components/relatorios/RelatorioNaTelaDialog';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import { auditoriaService } from '@/services/auditoriaService';
+import { toCsv } from '@/utils/csv';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const relatorios: ReportDef[] = [
   {
@@ -342,11 +346,16 @@ async function fetchReportData(id: string, empresaId?: string) {
 
 export default function RelatoriosPage() {
   const { empresaAtual } = useEmpresas();
+  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'relatorios']);
   const [generating, setGenerating] = useState<string | null>(null);
   const pii = usePiiMask();
   const [aberto, setAberto] = useState<RelatorioAberto | null>(null);
 
-  const { data: analytics } = useQuery({
+  const {
+    data: analytics,
+    isError: erroAnalytics,
+    refetch: refazerAnalytics,
+  } = useQuery({
     queryKey: ['relatorios_analytics', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -463,17 +472,16 @@ export default function RelatoriosPage() {
 
   return (
     <>
-      <PageTitle title="Relatórios" description="Relatórios gerenciais" />
       <PageLayout
-        title="Relatórios Analíticos"
+        title="Relatórios"
         description="Dashboards, tendências e listagens na tela"
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <Tabs defaultValue="analytics">
+        <Tabs value={aba} onValueChange={setAba}>
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
-            <TabsList className="rounded-xl">
-              <TabsTrigger value="analytics" className="rounded-lg font-body">
+            <TabsList>
+              <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
               <TabsTrigger value="relatorios" className="rounded-lg font-body">
@@ -482,7 +490,14 @@ export default function RelatoriosPage() {
             </TabsList>
           </div>
           <TabsContent value="analytics">
-            <RelatoriosAnalyticsTab analytics={analytics} />
+            {erroAnalytics ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os analytics"
+                onTentarNovamente={() => void refazerAnalytics()}
+              />
+            ) : (
+              <RelatoriosAnalyticsTab analytics={analytics} />
+            )}
           </TabsContent>
           <TabsContent value="relatorios">
             <RelatoriosListaTab relatorios={relatorios} generating={generating} onVer={verRelatorio} />

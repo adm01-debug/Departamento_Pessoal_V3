@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageTitle } from '@/components/PageTitle';
@@ -24,17 +25,21 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
 import {
-  MessageSquare,
-  Plus,
-  Send,
-  Paperclip,
-  CheckCircle2,
   Archive,
-  UserPlus,
+  CheckCircle2,
   ExternalLink,
   Inbox,
+  MessageSquare,
+  Paperclip,
+  Plus,
+  Send,
+  UserPlus,
+  Users,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { formatDateTime } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const categoriaLabels: Record<ThreadCategoria, string> = {
   folha: 'Folha',
@@ -51,12 +56,6 @@ const prioridadeLabels: Record<ThreadPrioridade, string> = {
   alta: 'Alta',
   urgente: 'Urgente',
 };
-const statusColors: Record<ThreadStatus, 'secondary' | 'default' | 'outline'> = {
-  aberto: 'secondary',
-  respondido: 'default',
-  resolvido: 'outline',
-  arquivado: 'outline',
-};
 const statusLabels: Record<ThreadStatus, string> = {
   aberto: 'Aberto',
   respondido: 'Respondido',
@@ -65,6 +64,7 @@ const statusLabels: Record<ThreadStatus, string> = {
 };
 
 export default function CanalContabilidadePage() {
+  const [aba, setAba] = useAbaNaUrl('mensagens', ['mensagens', 'contatos']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -92,7 +92,12 @@ export default function CanalContabilidadePage() {
   });
   const [contatoForm, setContatoForm] = useState({ nome: '', email: '', telefone: '', escritorio: '' });
 
-  const { data: threads = [], isLoading: loadingThreads } = useQuery({
+  const {
+    data: threads = [],
+    isLoading: loadingThreads,
+    isError: erroThreads,
+    refetch: recarregarThreads,
+  } = useQuery({
     queryKey: ['contab-threads', empresaAtual?.id, filtroStatus],
     queryFn: () =>
       canalContabilidadeService.listThreads(empresaAtual!.id, filtroStatus === 'todos' ? undefined : filtroStatus),
@@ -177,7 +182,7 @@ export default function CanalContabilidadePage() {
         title="Canal Contabilidade"
         description="Envie solicitações, arquivos e acompanhe respostas da contabilidade em um só lugar."
       >
-        <Tabs defaultValue="mensagens">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList>
             <TabsTrigger value="mensagens">
               <MessageSquare className="h-4 w-4 mr-2" />
@@ -195,7 +200,7 @@ export default function CanalContabilidadePage() {
               <Card className="lg:col-span-1 flex flex-col">
                 <CardHeader className="pb-3">
                   <div className="flex justify-between items-center">
-                    <CardTitle className="text-base">Conversas</CardTitle>
+                    <CardTitle className="text-heading">Conversas</CardTitle>
                     <Dialog open={newThreadOpen} onOpenChange={setNewThreadOpen}>
                       <DialogTrigger asChild>
                         <Button size="sm">
@@ -313,11 +318,16 @@ export default function CanalContabilidadePage() {
                     <div className="p-4">
                       <Spinner />
                     </div>
-                  ) : threads.length === 0 ? (
-                    <div className="p-6 text-center text-sm text-muted-foreground">
-                      <Inbox className="h-8 w-8 mx-auto mb-2 opacity-40" />
-                      Nenhuma conversa
+                  ) : erroThreads ? (
+                    <div className="p-4">
+                      <EstadoErroConsulta
+                        variante="compacto"
+                        titulo="Não foi possível carregar as conversas"
+                        onTentarNovamente={() => void recarregarThreads()}
+                      />
                     </div>
+                  ) : threads.length === 0 ? (
+                    <EmptyState className="py-12" icon={Inbox} title="Nenhuma conversa" />
                   ) : (
                     threads.map((t) => (
                       <button
@@ -327,9 +337,7 @@ export default function CanalContabilidadePage() {
                       >
                         <div className="flex justify-between items-start gap-2">
                           <p className="font-medium text-sm truncate flex-1">{t.assunto}</p>
-                          <Badge variant={statusColors[t.status as ThreadStatus]} className="text-xs">
-                            {statusLabels[t.status as ThreadStatus]}
-                          </Badge>
+                          <StatusBadge status={t.status} label={statusLabels[t.status as ThreadStatus] || undefined} />
                         </div>
                         <div className="flex justify-between items-center mt-1 text-xs text-muted-foreground">
                           <span>
@@ -358,7 +366,7 @@ export default function CanalContabilidadePage() {
                     <CardHeader className="border-b pb-3">
                       <div className="flex justify-between items-start gap-2">
                         <div>
-                          <CardTitle className="text-base">{threadAtiva?.assunto}</CardTitle>
+                          <CardTitle className="text-heading">{threadAtiva?.assunto}</CardTitle>
                           <p className="text-xs text-muted-foreground mt-1">
                             {threadAtiva?.contato?.nome
                               ? `Com ${threadAtiva.contato.nome} (${threadAtiva.contato.email})`
@@ -367,7 +375,12 @@ export default function CanalContabilidadePage() {
                         </div>
                         <div className="flex gap-1">
                           {threadAtiva?.status !== 'resolvido' && (
-                            <Button size="sm" variant="outline" onClick={() => mudarStatus.mutate('resolvido')}>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => mudarStatus.mutate('resolvido')}
+                              disabled={mudarStatus.isPending}
+                            >
                               <CheckCircle2 className="h-4 w-4 mr-1" />
                               Resolver
                             </Button>
@@ -379,6 +392,7 @@ export default function CanalContabilidadePage() {
                               size="sm"
                               variant="ghost"
                               onClick={() => mudarStatus.mutate('arquivado')}
+                              disabled={mudarStatus.isPending}
                             >
                               <Archive className="h-4 w-4" />
                             </Button>
@@ -502,7 +516,7 @@ export default function CanalContabilidadePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {contatos.map((c) => (
                 <Card key={c.id}>
-                  <CardContent className="pt-4">
+                  <CardContent className="p-4">
                     <div className="flex justify-between items-start">
                       <div>
                         <p className="font-medium">{c.nome}</p>
@@ -516,7 +530,9 @@ export default function CanalContabilidadePage() {
                 </Card>
               ))}
               {contatos.length === 0 && (
-                <p className="col-span-full text-center text-muted-foreground py-8">Nenhum contato cadastrado</p>
+                <div className="col-span-full">
+                  <EmptyState className="py-12" icon={Users} title="Nenhum contato cadastrado" />
+                </div>
               )}
             </div>
           </TabsContent>

@@ -21,7 +21,6 @@ vi.mock('@/services/edgeFunctionsService', () => ({
       total_latency_ms: 12,
       timestamp: new Date().toISOString(),
     }),
-    limpezaDados: vi.fn().mockResolvedValue({ total_cleaned: 5, results: {} }),
     backupServidor: vi.fn().mockResolvedValue({
       counts: { colaboradores: 100 },
       path: 'emp/backup.json',
@@ -47,9 +46,9 @@ describe('SystemHealthTab', () => {
     expect(screen.getByText('Health Check')).toBeInTheDocument();
   });
 
-  it('renders Limpeza de DB button', () => {
+  it('não oferece rotina que apaga registros', () => {
     render(<SystemHealthTab />);
-    expect(screen.getByText('Limpeza de DB')).toBeInTheDocument();
+    expect(screen.queryByText(/Limpeza/)).not.toBeInTheDocument();
   });
 
   it('renders Gerar Backup button', () => {

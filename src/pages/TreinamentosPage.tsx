@@ -23,6 +23,7 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { chaveConteudo } from '@/services/trainingImages';
 import { useEmpresas } from '@/hooks';
 import { useTrainingImages } from '@/hooks/useTrainingImages';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { motion, MotionConfig } from 'framer-motion';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
@@ -221,7 +222,16 @@ export default function TreinamentosPage() {
   };
 
   const qc = useQueryClient();
-  const [tab, setTab] = useState('treinamentos');
+  const [tabNaUrl, setAba] = useAbaNaUrl('treinamentos', [
+    'treinamentos',
+    'catalogo',
+    'trilhas',
+    'inscricoes',
+    'turmas',
+    'certificados',
+  ]);
+  const tab = tabNaUrl;
+  const setTab = setAba;
   // O hook de permissões é de outra área da muri e ainda não foi portado para a main.
   const podeCriarTurma = true;
 
@@ -350,7 +360,7 @@ export default function TreinamentosPage() {
       const { data, error } = await (supabase as any)
         .from('treinamento_participantes')
         .select(
-          'id, treinamento_id, colaborador_id, presente, colaborador:colaboradores!treinamento_participantes_colaborador_id_fkey(nome_completo, foto_url)'
+          'id, treinamento_id, colaborador_id, presente, colaborador:colaboradores_publicos!treinamento_participantes_colaborador_id_fkey(nome_completo, foto_url)'
         )
         .in('treinamento_id', idsTreinamentos);
       if (error) throw error;
@@ -579,7 +589,7 @@ export default function TreinamentosPage() {
 
   /** Troca de aba: ao ENTRAR em Trilhas, reabre o latch antes da montagem dos cards. */
   const mudarAba = (valor: string) => {
-    setTab(valor);
+    setAba(valor);
     if (valor !== 'trilhas') return;
     setAnimarTrilhas(true);
     setEntradaTrilhasPendente(true);

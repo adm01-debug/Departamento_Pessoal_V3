@@ -74,6 +74,7 @@ const actions: QuickAction[] = [
     gradient: 'from-info to-info/70',
     path: '/obrigacoes-fiscais',
     desc: 'S-1000, S-2200, etc',
+    permissao: 'folha.read',
   },
   {
     label: 'Relatórios DP',
@@ -95,6 +96,7 @@ const actions: QuickAction[] = [
     gradient: 'from-destructive/80 to-destructive',
     path: '/calculadora-rescisao',
     desc: 'Simulador',
+    permissao: 'desligamentos.read',
   },
   {
     label: 'Configurações',
@@ -137,7 +139,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-modal bg-background/80 backdrop-blur-md md:hidden"
           />
 
           {/* Sheet */}
@@ -157,7 +159,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   <Zap className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-h2 font-display font-medium">Ações Rápidas</h2>
+                  <h2 className="text-h3 font-display font-medium">Ações Rápidas</h2>
                   <p className="text-caption text-muted-foreground">O que você deseja fazer agora?</p>
                 </div>
               </div>
@@ -189,7 +191,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-medium truncate">{action.label}</p>
-                    <p className="text-[9px] text-muted-foreground truncate">{action.desc}</p>
+                    <p className="text-caption text-muted-foreground truncate">{action.desc}</p>
                   </div>
                 </motion.button>
               ))}

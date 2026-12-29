@@ -75,6 +75,7 @@ export function useAssinaturas() {
     documentos: docs,
     stats,
     isLoading: query.isLoading,
+    isError: query.isError,
     error: query.error,
     refetch: query.refetch,
   };
