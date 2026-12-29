@@ -114,7 +114,8 @@ jobs:
 
       - name: Fechar issue ao recuperar
         # E80: ambiente voltou ao verde — encerra a issue aberta com evidência.
-        if: success()
+        # Com o site pausado ele não foi conferido: a issue espera o site voltar.
+        if: success() && steps.hc.outputs.site_pausado != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
