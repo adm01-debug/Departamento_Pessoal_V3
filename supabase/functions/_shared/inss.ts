@@ -4,9 +4,9 @@
 //       FAIXAS_INSS_2026 em src/calculators/tabelas.ts.
 // A referência aceita 'YYYY-MM' (competência) ou 'YYYY-MM-DD' (data).
 
-const TABELAS: Readonly<
-  Record<string, { tetoCents: bigint; faixasCents: readonly (readonly [bigint, bigint])[] }>
-> = {
+type TabelaInss = { tetoCents: bigint; faixasCents: readonly (readonly [bigint, bigint])[] };
+
+const TABELAS: Readonly<Record<string, TabelaInss>> = {
   '2025': {
     tetoCents: 815_741n,
     faixasCents: [
@@ -27,6 +27,10 @@ const TABELAS: Readonly<
   },
 };
 
+// PROVISÓRIO (decisão do dono em 25/12/2026): 2027 usa a tabela de 2026 até sair a
+// portaria MPS/MF. Ao trocar, recalcular o que foi gerado com competência de 2027.
+const TABELAS_PROVISORIAS: Readonly<Record<string, TabelaInss>> = { '2027': TABELAS['2026'] };
+
 // Fail-closed: ano sem tabela homologada (ou competência malformada) é
 // erro explícito, nunca aplica a tabela errada.
 function tabelaDe(referencia: string) {
@@ -34,7 +38,7 @@ function tabelaDe(referencia: string) {
   // A referência pode ser 'YYYY-MM' ou 'YYYY-MM-DD' — o mês precisa ser
   // válido nos dois formatos ('2026-13' não pode cair na tabela de 2026).
   const mes = referencia.slice(5, 7);
-  const tabela = TABELAS[ano];
+  const tabela = TABELAS[ano] ?? TABELAS_PROVISORIAS[ano];
   if (!tabela || (mes !== '' && !(Number(mes) >= 1 && Number(mes) <= 12))) {
     throw new Error(`Tabela INSS não homologada para a referência ${referencia}`);
   }

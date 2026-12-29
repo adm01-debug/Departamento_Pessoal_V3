@@ -6,7 +6,7 @@ import { test, expect, type Page } from '@playwright/test';
  */
 async function abrirAuditoria(page: Page) {
   await page.goto('/premiacoes');
-  await expect(page.getByRole('heading', { name: /Hub de Premiações/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Premiações/i })).toBeVisible();
   await page.getByRole('tab', { name: /Auditoria/i }).click();
   await expect(page.locator('[data-testid="auditoria-evento"]').first()).toBeVisible({ timeout: 20_000 });
 }

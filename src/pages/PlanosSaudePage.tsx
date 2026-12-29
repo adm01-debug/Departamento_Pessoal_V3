@@ -1,27 +1,34 @@
+import { formatCurrency } from '@/utils/format';
+import { rotulo } from '@/constants/rotulos';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { formatarCpfDigitacao } from '@/lib/masks';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { beneficiariosPlanoService } from '@/services/tabelasComplementaresService';
 import { useEmpresas } from '@/hooks';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Heart, Shield, Trash2, Users, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // ========== Beneficiários de um Plano ==========
 function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
@@ -97,11 +104,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                 </div>
                 <div>
                   <Label htmlFor={idCampo2}>CPF</Label>
-                  <Input
-                    value={form.cpf}
-                    onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}
-                    id={idCampo2}
-                  />
+                  <CPFInput value={form.cpf} onChange={(v) => setForm((p) => ({ ...p, cpf: v }))} id={idCampo2} />
                 </div>
                 <div>
                   <Label htmlFor={idCampo3}>Parentesco</Label>
@@ -124,9 +127,14 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                     </SelectContent>
                   </Select>
                 </div>
-                <Button onClick={() => criar.mutate()} disabled={!form.nome}>
+                <MutationButton
+                  mutation={criar}
+                  onClick={() => criar.mutate()}
+                  disabled={!form.nome}
+                  pendingLabel="Incluindo…"
+                >
                   Incluir
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -140,7 +148,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
             {ativos.map((b) => (
               <div key={b.id} className="flex items-center gap-2 text-sm p-1.5 rounded bg-background">
                 <span className="flex-1">
-                  {b.nome} {b.cpf ? `(${pii.cpf(b.cpf)})` : ''}
+                  {b.nome} {b.cpf ? `(${pii.canViewPii ? formatarCpfDigitacao(b.cpf) : pii.cpf(b.cpf)})` : ''}
                 </span>
                 <Badge variant="outline" className="text-xs">
                   {b.tipo || b.parentesco || '—'}
@@ -167,6 +175,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
 }
 
 export default function PlanosSaudePage() {
+  const [aba, setAba] = useAbaNaUrl('planos', ['planos', 'seguros']);
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
@@ -201,7 +210,12 @@ export default function PlanosSaudePage() {
     data_vencimento_apolice: '',
   });
 
-  const { data: planos = [], isLoading: l1 } = useQuery({
+  const {
+    data: planos = [],
+    isLoading: l1,
+    isError: erroPlanos,
+    refetch: recarregarPlanos,
+  } = useQuery({
     queryKey: ['planos-saude', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('planos_saude').select('*').order('operadora');
@@ -213,7 +227,12 @@ export default function PlanosSaudePage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: seguros = [], isLoading: l2 } = useQuery({
+  const {
+    data: seguros = [],
+    isLoading: l2,
+    isError: erroSeguros,
+    refetch: recarregarSeguros,
+  } = useQuery({
     queryKey: ['seguros-vida', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('seguros_vida').select('*').order('seguradora');
@@ -358,14 +377,25 @@ export default function PlanosSaudePage() {
   const isLoading = l1 || l2;
   if (isLoading)
     return (
-      <PageLayout title="Planos e Seguros">
+      <PageLayout title="Planos de Saúde">
         <Spinner />
       </PageLayout>
     );
 
+  if (erroPlanos || erroSeguros)
+    return (
+      <EstadoErroConsulta
+        titulo="Não foi possível carregar os planos de saúde"
+        onTentarNovamente={() => {
+          void recarregarPlanos();
+          void recarregarSeguros();
+        }}
+      />
+    );
+
   return (
-    <PageLayout title="Planos de Saúde e Seguros" description="Gerencie planos de saúde e seguros de vida">
-      <Tabs defaultValue="planos">
+    <PageLayout title="Planos de Saúde" description="Gerencie planos de saúde e seguros de vida">
+      <Tabs value={aba} onValueChange={setAba}>
         <TabsList>
           <TabsTrigger value="planos">
             <Heart className="h-4 w-4 mr-1" />
@@ -499,15 +529,14 @@ export default function PlanosSaudePage() {
                         <TableCell className="font-medium">{p.operadora || '—'}</TableCell>
                         <TableCell>{p.numero_carteirinha || '—'}</TableCell>
                         <TableCell>
-                          <Badge variant="outline">{p.tipo_plano || '—'}</Badge>
+                          <Badge variant="outline">{rotulo(p.tipo_plano)}</Badge>{' '}
                         </TableCell>
-                        <TableCell>
-                          {p.valor_mensal ? `R$ ${Number(p.valor_mensal).toLocaleString('pt-BR')}` : '—'}
-                        </TableCell>
+                        <TableCell>{formatCurrency(p.valor_mensal)}</TableCell>
                         <TableCell>
                           <Button
                             variant="ghost"
                             size="sm"
+                            aria-expanded={expandedPlano === p.id}
                             onClick={(e) => {
                               e.stopPropagation();
                               setExpandedPlano(expandedPlano === p.id ? null : p.id);
@@ -558,13 +587,7 @@ export default function PlanosSaudePage() {
                       )}
                     </>
                   ))}
-                  {planos.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
-                        Nenhum plano
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {planos.length === 0 && <TableEmpty colSpan={6} titulo="Nenhum plano" />}
                 </TableBody>
               </Table>
             </CardContent>
@@ -635,13 +658,15 @@ export default function PlanosSaudePage() {
                           />
                         </div>
                       </div>
-                      <Button
+                      <MutationButton
+                        mutation={criarSeguro}
                         className="w-full"
                         onClick={() => criarSeguro.mutate(formSeguro)}
                         disabled={!formSeguro.seguradora}
+                        pendingLabel="Salvando…"
                       >
                         Salvar
-                      </Button>
+                      </MutationButton>
                     </div>
                   </DialogContent>
                 </Dialog>
@@ -660,21 +685,11 @@ export default function PlanosSaudePage() {
                     <TableRow key={s.id}>
                       <TableCell className="font-medium">{s.seguradora || '—'}</TableCell>
                       <TableCell>{s.numero_apolice || s.apolice_numero || '—'}</TableCell>
-                      <TableCell>
-                        {s.premio_mensal ? `R$ ${Number(s.premio_mensal).toLocaleString('pt-BR')}` : '—'}
-                      </TableCell>
-                      <TableCell>
-                        {s.capital_segurado ? `R$ ${Number(s.capital_segurado).toLocaleString('pt-BR')}` : '—'}
-                      </TableCell>
+                      <TableCell>{formatCurrency(s.premio_mensal)}</TableCell>
+                      <TableCell>{formatCurrency(s.capital_segurado)}</TableCell>
                     </TableRow>
                   ))}
-                  {seguros.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={4} className="text-center text-muted-foreground">
-                        Nenhum seguro
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {seguros.length === 0 && <TableEmpty colSpan={4} titulo="Nenhum seguro" />}
                 </TableBody>
               </Table>
             </CardContent>

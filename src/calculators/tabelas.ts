@@ -41,8 +41,9 @@ export const TETO_INSS_2025 = 8157.41;
 export const INSS_POR_ANO: Record<number, { faixas: typeof FAIXAS_INSS_2026; teto: number }> = {
   2025: { faixas: FAIXAS_INSS_2025, teto: TETO_INSS_2025 },
   2026: { faixas: FAIXAS_INSS_2026, teto: TETO_INSS_2026 },
-  // 2027: aguarda a portaria interministerial MPS/MF (sai em janeiro, com o INPC
-  // fechado de 2026). Até lá o cálculo recusa 2027 de propósito.
+  // PROVISÓRIO (decisão do dono em 25/12/2026): tabela de 2026 até sair a portaria
+  // MPS/MF de 2027. Ao trocar, recalcular o que foi gerado com competência de 2027.
+  2027: { faixas: FAIXAS_INSS_2026, teto: TETO_INSS_2026 },
 };
 
 // Tabela mensal vigente em 2025 (Lei 14.663/2023, faixas de 05/2023)

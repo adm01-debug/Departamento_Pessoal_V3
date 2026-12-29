@@ -22,6 +22,7 @@ const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
   '2024': 1412.00,
   '2025': 1518.00,
   '2026': 1621.00,
+  '2027': 1743.00, // Decreto nº 13.219/2026
 };
 
 export function salarioMinimoDe(referencia: string): number {

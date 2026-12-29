@@ -16,9 +16,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-display-xl sm:text-display font-display font-bold tracking-tight flex items-center gap-2">
-            {greeting}! <span className="inline-block animate-fade-in">👋</span>
-          </h1>
+          <h1 className="text-h1">{greeting}!</h1>
           <p className="text-body text-muted-foreground font-body mt-1">
             Gestão centralizada e analítica do seu capital humano
           </p>
@@ -35,7 +33,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             disabled={isLoading}
             className={cn(
               buttonVariants({ variant: 'outline', size: 'sm' }),
-              'gap-2 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-10 shadow-xs before:bg-primary hover:text-primary-foreground'
+              'gap-2 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-9 shadow-xs before:bg-primary hover:text-primary-foreground'
             )}
             icon={<RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />}
           >
@@ -43,9 +41,9 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
           </FlowHoverButton>
 
           <Button
-            variant="premium"
+            variant="outline"
             size="sm"
-            className="h-10 rounded-xl px-5 shadow-glow"
+            className="h-9 rounded-xl px-5"
             onClick={() => window.location.assign('/configuracoes')}
           >
             Configurações

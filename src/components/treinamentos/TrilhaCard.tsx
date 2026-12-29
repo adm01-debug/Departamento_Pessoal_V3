@@ -95,7 +95,7 @@ function Metrica({ icone: Icone, valor, titulo }: { icone: typeof BookOpen; valo
       className="flex min-w-0 flex-1 items-center justify-center gap-1 text-[10.5px] text-muted-foreground"
       title={titulo}
     >
-      <Icone className="h-3 w-3 shrink-0 text-muted-foreground/80" aria-hidden />
+      <Icone className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />
       <span className="truncate font-medium text-foreground/85">{valor}</span>
     </span>
   );
@@ -258,7 +258,7 @@ export function TrilhaCard({ trilha, index, animar, inscricoes, onExplorar, onEx
               )}
             </div>
           ) : (
-            <span className="flex w-7 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
+            <span className="h-7 flex w-7 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
               <Users className="h-3.5 w-3.5" aria-hidden />
             </span>
           )}

@@ -80,6 +80,7 @@ import { useEmpresas } from '@/hooks';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
 // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
 import { bloquearEscritaPesquisas, getMockPesquisas, isPesquisasMockEnabled } from '@/mocks/pesquisasClimaMock';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /* ─── Coreografia das janelas (a MESMA do popup “Pendências”) ───────────────── */
 
@@ -161,6 +162,9 @@ export default function PesquisasClimaPage() {
   const [editando, setEditando] = useState<PesquisaListada | null>(null);
   const [form, setForm] = useState<FormPesquisa>(FORM_VAZIO);
   const [resultados, setResultados] = useState<PesquisaListada | null>(null);
+  /** Pesquisa escolhida para encerrar: o diálogo só abre com clique explícito. */
+  const [pesquisaParaEncerrar, setPesquisaParaEncerrar] = useState<PesquisaListada | null>(null);
+  const [pesquisaParaExcluir, setPesquisaParaExcluir] = useState<PesquisaListada | null>(null);
   const [respondendo, setRespondendo] = useState<PesquisaListada | null>(null);
   /** Texto da pergunta sendo redigida no rascunho aberto. */
   const [novaPergunta, setNovaPergunta] = useState('');
@@ -182,7 +186,12 @@ export default function PesquisasClimaPage() {
   /* ─── Dados ──────────────────────────────────────────────────────────────── */
   // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
   const mockAtivo = isPesquisasMockEnabled();
-  const { data: pesquisas = [], isLoading } = useQuery({
+  const {
+    data: pesquisas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['pesquisas', empresaAtual?.id],
     queryFn: async (): Promise<PesquisaListada[]> => {
       const mock = getMockPesquisas() as PesquisaListada[] | undefined;
@@ -370,14 +379,12 @@ export default function PesquisasClimaPage() {
 
   function encerrar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Encerrar pesquisa')) return;
-    alterarStatus.mutate({ id: pesquisa.id, status: 'encerrada' });
+    setPesquisaParaEncerrar(pesquisa);
   }
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Excluir pesquisa')) return;
-    void excluir.mutateAsync(pesquisa.id).catch(() => {
-      /* toast no onError da mutation */
-    });
+    setPesquisaParaExcluir(pesquisa);
   }
 
   function limparFiltros() {
@@ -406,7 +413,7 @@ export default function PesquisasClimaPage() {
       <>
         <PageTitle title="Pesquisas de Clima" description="Pesquisas de clima organizacional e eNPS" />
         <PageLayout
-          title="Pesquisas de Clima & eNPS"
+          title="Pesquisas de Clima"
           description="Escute sua equipe, fortaleça sua cultura"
           className="max-w-none space-y-3"
           actions={
@@ -481,7 +488,7 @@ export default function PesquisasClimaPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar pesquisas..."
                     aria-label="Buscar pesquisas"
-                    className="rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                    className="h-9 rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
                   />
                   {busca ? (
                     <button
@@ -600,6 +607,11 @@ export default function PesquisasClimaPage() {
             <div className="flex items-center justify-center py-16">
               <Spinner />
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              titulo="Não foi possível carregar as pesquisas de clima"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : (
             <>
               {pesquisasFiltradas.length === 0 && (
@@ -660,7 +672,7 @@ export default function PesquisasClimaPage() {
             else fecharDialogo();
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-lg"
+          size="lg"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
@@ -889,7 +901,7 @@ export default function PesquisasClimaPage() {
             if (!aberto) setResultados(null);
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-md"
+          size="md"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
@@ -966,6 +978,7 @@ export default function PesquisasClimaPage() {
                     const pesquisa = resultados;
                     setResultados(null);
                     encerrar(pesquisa);
+                    /* o diálogo de confirmação continua na lista */
                   }}
                 >
                   Encerrar pesquisa
@@ -975,6 +988,47 @@ export default function PesquisasClimaPage() {
             </DialogFooter>
           </motion.div>
         </CascadeDialogFrame>
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaEncerrar}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaEncerrar(null);
+          }}
+          titulo={`Encerrar a pesquisa ${pesquisaParaEncerrar?.titulo ?? ''}?`}
+          descricao="Ela deixa de receber respostas e não pode ser reaberta por esta tela."
+          textoConfirmar="Encerrar"
+          pendente={!!pesquisaParaEncerrar && alterarStatus.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaEncerrar) return;
+            try {
+              await alterarStatus.mutateAsync({ id: pesquisaParaEncerrar.id, status: 'encerrada' });
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaEncerrar(null);
+            }
+          }}
+        />
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaExcluir}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaExcluir(null);
+          }}
+          titulo={`Excluir a pesquisa ${pesquisaParaExcluir?.titulo ?? ''}?`}
+          descricao="A pesquisa, as perguntas e as respostas registradas saem do sistema e não podem ser recuperadas."
+          pendente={!!pesquisaParaExcluir && excluir.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaExcluir) return;
+            try {
+              await excluir.mutateAsync(pesquisaParaExcluir.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaExcluir(null);
+            }
+          }}
+        />
       </>
     </MotionConfig>
   );

@@ -217,7 +217,7 @@ function EntidadeEvento({ evento }: { evento: EventoAuditoria }) {
           {evento.entidade.nome ?? 'Não informado'}
         </p>
         {evento.entidade.detalhe && (
-          <p className="truncate text-[10px] text-muted-foreground/80" title={evento.entidade.detalhe}>
+          <p className="truncate text-[10px] text-muted-foreground" title={evento.entidade.detalhe}>
             {evento.entidade.detalhe}
           </p>
         )}

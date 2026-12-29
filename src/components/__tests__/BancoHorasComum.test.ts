@@ -88,6 +88,7 @@ describe('leitura de um lançamento', () => {
   it('formata horas no padrão da família de horas do sistema', () => {
     expect(formatarHorasBanco(2.5)).toBe('2h30');
     expect(formatarHorasBanco(-12.5)).toBe('-12h30');
+    expect(formatarHorasBanco(-0.25)).toBe('-0h15');
     expect(formatarHorasBanco(0)).toBe('0h00');
     expect(formatarHorasBanco(null)).toBe('—');
   });

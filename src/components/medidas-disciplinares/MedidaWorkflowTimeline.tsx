@@ -1,7 +1,7 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery } from '@tanstack/react-query';
 import { medidasDisciplinaresService } from '@/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -61,7 +61,7 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
   return (
     <Card className="border">
       <CardHeader className="pb-3">
-        <CardTitle className="text-sm flex items-center gap-2">
+        <CardTitle className="text-heading flex items-center gap-2">
           <GitBranch className="h-4 w-4 text-muted-foreground" />
           Timeline do Workflow
         </CardTitle>
@@ -100,15 +100,17 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-medium">{cfg.label}</span>
                       {l.de_status && l.para_status && (
-                        <Badge variant="outline" className="text-[10px] h-5">
-                          {l.de_status} → {l.para_status}
-                        </Badge>
+                        <span className="inline-flex items-center gap-1">
+                          <StatusBadge status={l.de_status} size="sm" label={l.de_status} />
+                          <span aria-hidden>→</span>
+                          <StatusBadge status={l.para_status} size="sm" label={l.para_status} />
+                        </span>
                       )}
                     </div>
                     {l.observacao && (
                       <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{l.observacao}</p>
                     )}
-                    <span className="text-[10px] text-muted-foreground/70">{when}</span>
+                    <span className="text-[10px] text-muted-foreground">{when}</span>
                   </div>
                 </motion.div>
               );

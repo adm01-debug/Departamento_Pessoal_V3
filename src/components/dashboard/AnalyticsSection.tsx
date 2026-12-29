@@ -24,7 +24,7 @@ import {
   Scale,
   Brain,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatedNumber } from './AnimatedNumber';
 import { BarChartWidget } from './BarChartWidget';
 import { DonutChart } from './DonutChart';
@@ -70,6 +70,7 @@ import {
 import { AlertasPreditivosWidget } from './analytics/AlertasPreditivosWidget';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { validateTablePayload } from '@/schemas/validate';
+import { formatDate } from '@/utils/format';
 export type { PendenciaSummary } from './analytics/widgets';
 
 /* ─── Exports ─── */
@@ -173,7 +174,7 @@ export function AnalyticsSection({
           const status = payload.new.status;
           if (status === 'aprovado' || status === 'recusado') {
             toast.info(`Solicitação de Ponto ${status === 'aprovado' ? 'aprovada' : 'recusada'}.`, {
-              description: `Ajuste para ${payload.new.data_ponto} processado.`,
+              description: `Ajuste para ${formatDate(payload.new.data_ponto)} processado.`,
               icon:
                 status === 'aprovado' ? (
                   <CheckCircle2 className="h-4 w-4 text-success" />
@@ -288,60 +289,76 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
-          onClick={() => navigate('/workflows')}
-          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-primary/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 relative rounded-2xl p-4 flex items-center gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-ring hover:border-primary/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
             <Layers className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold font-display">Workflows</p>
-            <p className="text-[10px] text-muted-foreground">Otimização de processos</p>
+            <Link
+              to="/workflows"
+              className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
+            >
+              Workflows
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Otimização de processos</p>
           </div>
         </MotionCard>
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.48 }}
-          onClick={() => navigate('/relatorios')}
-          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-info/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 relative rounded-2xl p-4 flex items-center gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-ring hover:border-info/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-info/10 text-info group-hover:scale-110 transition-transform">
             <Target className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold font-display">BI e Metas</p>
-            <p className="text-[10px] text-muted-foreground">Indicadores estratégicos</p>
+            <Link
+              to="/relatorios"
+              className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
+            >
+              BI e Metas
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Indicadores estratégicos</p>
           </div>
         </MotionCard>
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.51 }}
-          onClick={() => navigate('/auditoria')}
-          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-success/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 relative rounded-2xl p-4 flex items-center gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-ring hover:border-success/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-success/10 text-success group-hover:scale-110 transition-transform">
             <Database className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold font-display">Auditoria</p>
-            <p className="text-[10px] text-muted-foreground">Conformidade de dados</p>
+            <Link
+              to="/auditoria"
+              className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
+            >
+              Auditoria
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Conformidade de dados</p>
           </div>
         </MotionCard>
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.54 }}
-          onClick={() => navigate('/assistente-ia')}
-          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 rounded-2xl p-4 flex items-center gap-4 group cursor-pointer hover:border-warning/30 transition-all"
+          className="border border-border bg-gradient-to-br from-card/50 to-accent/5 relative rounded-2xl p-4 flex items-center gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-ring hover:border-warning/30 transition-all"
         >
           <div className="p-3 rounded-xl bg-warning/10 text-warning group-hover:scale-110 transition-transform">
             <Zap className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold font-display">IA Insights</p>
-            <p className="text-[10px] text-muted-foreground">Análise preditiva</p>
+            <Link
+              to="/assistente-ia"
+              className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
+            >
+              IA Insights
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground">Análise preditiva</p>
           </div>
         </MotionCard>
       </div>
@@ -355,7 +372,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
                 <TrendingUp className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -366,7 +383,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver relatórios"
               onClick={() => navigate('/relatorios')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -418,7 +435,7 @@ export function AnalyticsSection({
                   variant="ghost"
                   size="sm"
                   onClick={markAllRead}
-                  className="text-[10px]  px-2 text-primary hover:bg-primary/5"
+                  className="h-7 text-[10px]  px-2 text-primary hover:bg-primary/5"
                 >
                   Lidas
                 </Button>
@@ -454,11 +471,16 @@ export function AnalyticsSection({
                       <Bell className="h-3 w-3" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[11px] font-bold truncate">{n.titulo}</p>
-                      <p className="text-[10px] text-muted-foreground line-clamp-1">{n.mensagem}</p>
+                      <p className="text-caption truncate">{n.titulo}</p>
+                      <p className="text-caption text-muted-foreground line-clamp-1">{n.mensagem}</p>
                     </div>
                     {!n.lida && (
-                      <button onClick={() => markNotifRead(n.id)} className="p-1 hover:bg-muted rounded-full">
+                      <button
+                        type="button"
+                        aria-label={`Marcar como lida: ${n.titulo}`}
+                        onClick={() => markNotifRead(n.id)}
+                        className="p-1 hover:bg-muted rounded-full"
+                      >
                         <Check className="h-3 w-3" />
                       </button>
                     )}
@@ -480,7 +502,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-info/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">
                 <ShieldCheck className="h-4 w-4 text-white" />
               </div>
@@ -491,7 +513,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver eSocial"
               onClick={() => navigate('/esocial')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -519,7 +541,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-destructive to-destructive/70">
                 <AlertCircle className="h-4 w-4 text-white" />
               </div>
@@ -530,7 +552,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver relatórios"
               onClick={() => navigate('/relatorios')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -547,7 +569,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning/70">
                 <Database className="h-4 w-4 text-white" />
               </div>
@@ -558,7 +580,7 @@ export function AnalyticsSection({
               size="icon"
               aria-label="Ver colaboradores"
               onClick={() => navigate('/colaboradores')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-lg opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -583,7 +605,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary/70">
                 <Brain className="h-4 w-4 text-white" />
               </div>
@@ -603,15 +625,16 @@ export function AnalyticsSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.62 }}
-          className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all cursor-pointer"
-          onClick={() => navigate('/passivo-trabalhista')}
+          className="relative border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all cursor-pointer focus-within:ring-2 focus-within:ring-ring"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-destructive to-destructive/70">
                 <Scale className="h-4 w-4 text-white" />
               </div>
-              Passivo (Risco)
+              <Link to="/passivo-trabalhista" className="outline-hidden after:absolute after:inset-0">
+                Passivo (Risco)
+              </Link>
             </CardTitle>
             {/*
               Icone, nao botao: o card inteiro ja navega para /passivo-trabalhista
@@ -625,7 +648,7 @@ export function AnalyticsSection({
           <CardContent className="space-y-4">
             <div className="flex items-end justify-between">
               <div>
-                <p className="text-display font-display font-bold text-destructive">
+                <p className="text-data font-bold text-destructive">
                   <AnimatedNumber
                     value={stats?.passivoTotal || 0}
                     format={(v) =>
@@ -637,9 +660,7 @@ export function AnalyticsSection({
                     }
                   />
                 </p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
-                  Projeção Acumulada
-                </p>
+                <p className="text-overline text-muted-foreground st ">Projeção Acumulada</p>
               </div>
             </div>
           </CardContent>
@@ -653,7 +674,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary-glow to-primary">
                 <Activity className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -705,7 +726,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
                 <PieChart className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -745,7 +766,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary/80 to-primary">
                 <TrendingUp className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -784,7 +805,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary/60 to-primary/90">
                 <AlertCircle className="h-4 w-4 text-primary-foreground" />
               </div>

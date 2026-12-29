@@ -83,12 +83,12 @@ export function DialogoGerenciarTurnos({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="rounded-none sm:max-w-[720px] sm:rounded-lg"
+      className="sm:max-w-[720px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Turnos cadastrados</DialogTitle>
+          <DialogTitle>Turnos cadastrados</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {turnos.length} turno(s) no catálogo da empresa.
           </DialogDescription>
@@ -135,12 +135,12 @@ export function DialogoGerenciarTurnos({
               </colgroup>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-10 px-3 text-[11px]">Turno</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Horário</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Intervalo</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Colaboradores</TableHead>
-                  <TableHead className="h-10 px-3 text-center text-[11px]">Status</TableHead>
-                  <TableHead className="h-10 px-3 text-right text-[11px]">Ações</TableHead>
+                  <TableHead className="px-3 text-[11px]">Turno</TableHead>
+                  <TableHead className="px-3 text-[11px]">Horário</TableHead>
+                  <TableHead className="px-3 text-[11px]">Intervalo</TableHead>
+                  <TableHead className="px-3 text-[11px]">Colaboradores</TableHead>
+                  <TableHead className="px-3 text-center text-[11px]">Status</TableHead>
+                  <TableHead className="px-3 text-right text-[11px]">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

@@ -110,7 +110,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
               nativa do Tailwind (`text-sm`/`text-base`/`text-2xl`...) é
               reconhecida pelo `tailwind-merge` e substitui corretamente
               (mesmo mecanismo já documentado em outros pontos do arquivo). */}
-          <CardTitle className="flex items-center gap-2.5 text-base">
+          <CardTitle className="text-heading flex items-center gap-2.5">
             <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
               <TrendingUp className="h-4 w-4" />
             </div>
@@ -120,16 +120,16 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
             Evolução de colaboradores, admissões e demissões.
           </p>
         </div>
-        {/* `text-[10px]` além de `text-overline`: o Badge injeta `text-xs`
+        {/* `text-badge` além de `text-overline`: o Badge injeta `text-xs`
             internamente, que vence a cascata sobre o token customizado — a
             sintaxe nativa do Tailwind corrige o tamanho sem perder o restante
             do estilo overline (uppercase, tracking, peso). */}
-        <Badge variant="outline" className="shrink-0 text-overline text-[10px] font-medium rounded-lg">
+        <Badge variant="outline" className="shrink-0 text-overline text-badge font-medium rounded-lg">
           Últimos 6 meses
         </Badge>
       </CardHeader>
 
-      <CardContent className="grid min-h-0 flex-1 grid-cols-1 gap-3 p-3 pt-0 xl:grid-cols-[minmax(0,1fr)_150px]">
+      <CardContent className="grid min-h-0 flex-1 grid-cols-1 gap-3 p-4 pt-0 xl:grid-cols-[minmax(0,1fr)_150px]">
         <div className="flex min-h-0 min-w-0 flex-col">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-overline text-muted-foreground normal-case tracking-normal">
             <span className="flex items-center gap-1.5">
@@ -177,8 +177,8 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                   <AreaChart data={serie} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
                     <defs>
                       <linearGradient id="hoc-grad-colaboradores" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.35} />
-                        <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                        <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.35} />
+                        <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="hoc-grad-admissoes" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity={0.3} />
@@ -220,7 +220,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                       type="monotone"
                       dataKey="colaboradores"
                       name="Colaboradores"
-                      stroke="hsl(var(--primary))"
+                      stroke="hsl(var(--chart-1))"
                       strokeWidth={2.5}
                       fill="url(#hoc-grad-colaboradores)"
                       dot={{ r: 3 }}

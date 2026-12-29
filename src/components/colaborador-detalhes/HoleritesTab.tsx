@@ -20,7 +20,7 @@ export function HoleritesTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">Holerites</CardTitle>
+        <CardTitle className="text-heading">Holerites</CardTitle>
         <p className="text-xs text-muted-foreground">Últimas 12 competências registradas.</p>
       </CardHeader>
       <CardContent>
