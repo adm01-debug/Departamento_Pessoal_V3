@@ -188,3 +188,5 @@ fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/migrations/20261014160000_onda
 b2085579cae9099d4c51ef385400311084c235be:supabase/functions/_shared/sentry-mascara.test.ts:jwt:8
 # a mesma linha, no commit que entrou na main (#2111)
 9635954f38669168a5718177c15c144af1072fd9:supabase/functions/_shared/sentry-mascara.test.ts:jwt:8
+b2085579cae9099d4c51ef385400311084c235be:supabase/functions/_shared/sentry-mascara.test.ts:jwt:8
+9635954f38669168a5718177c15c144af1072fd9:supabase/functions/_shared/sentry-mascara.test.ts:jwt:8
