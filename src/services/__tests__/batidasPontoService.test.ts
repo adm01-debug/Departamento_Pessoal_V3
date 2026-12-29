@@ -177,6 +177,12 @@ describe('batidasPontoService: gravação', () => {
     await expect(batidasPontoService.excluir('b1', 'x')).rejects.toEqual({ message: 'Sem permissão' });
   });
 
+  it('quando o banco não deixa corrigir, explica quem decide', async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'Sem permissão para corrigir esta batida.' } });
+    await expect(batidasPontoService.ajustar('b1', { motivo: 'x' })).rejects.toThrow('login ainda não está ligado');
+    await expect(batidasPontoService.excluir('b1', 'x')).rejects.toThrow('login ainda não está ligado');
+  });
+
   it('a batida corrigida não entra na lista do dia', async () => {
     setupListChain([
       { id: 'antiga', desconsiderada_em: '2026-01-02T10:00:00Z' },
