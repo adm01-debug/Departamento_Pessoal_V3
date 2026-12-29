@@ -16,6 +16,7 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatorioNaTelaDialog, type RelatorioAberto } from '@/components/relatorios/RelatorioNaTelaDialog';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const relatorios: ReportDef[] = [
   {
