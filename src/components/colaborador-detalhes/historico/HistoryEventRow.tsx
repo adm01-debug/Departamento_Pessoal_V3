@@ -86,7 +86,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
   const textDelay = rowBase + SUB_STEP * 2;
 
   return (
-    <div className="group flex gap-3 border-b border-border/20 px-2 py-3 last:border-0 hover:bg-muted/20 transition-colors">
+    <div className="group flex gap-3 border-b border-border px-2 py-3 last:border-0 hover:bg-muted/20 transition-colors">
       {/* `AnimatePresence` local sem props: toda rota da app já vive dentro de
           <AnimatePresence initial={false}> (PageTransition.tsx), que se
           propaga por contexto pra QUALQUER motion.* descendente e bloqueia
@@ -103,7 +103,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
           custom={dateDelay}
         >
           <p className="text-[13px] font-semibold leading-tight tabular-nums">{diaMes}</p>
-          <p className="text-[10px] text-muted-foreground tabular-nums">{ano}</p>
+          <p className="text-body text-numeric text-muted-foreground tabular-nums">{ano}</p>
         </motion.div>
       </AnimatePresence>
 
@@ -140,20 +140,20 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
             </Badge>
           </div>
           {event.description && <p className="text-xs text-muted-foreground mt-1">{event.description}</p>}
-          {event.secondary && <p className="text-[11px] text-muted-foreground/70 mt-0.5">{event.secondary}</p>}
+          {event.secondary && <p className="text-caption text-muted-foreground/70 mt-0.5">{event.secondary}</p>}
         </motion.div>
       </AnimatePresence>
 
       <div className="flex shrink-0 items-start gap-1 pt-1">
         {hasDetail && (
-          <Button variant="ghost" size="sm" className="h-7 rounded-lg px-2 text-xs" onClick={() => setDetailOpen(true)}>
+          <Button variant="ghost" size="sm" className="rounded-lg px-2 text-xs" onClick={() => setDetailOpen(true)}>
             Ver detalhes
           </Button>
         )}
         {event.onDelete && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg" aria-label="Mais ações">
+              <Button variant="ghost" size="icon" className="w-7 rounded-lg" aria-label="Mais ações">
                 <MoreHorizontal className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>

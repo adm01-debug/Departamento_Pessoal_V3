@@ -24,6 +24,8 @@ const FAIXAS_IRRF_2026 = [
 const IRRF_POR_ANO: Record<number, { faixas: typeof FAIXAS_IRRF_2026; simplificado: number }> = {
   2025: { faixas: FAIXAS_IRRF_2025, simplificado: 564.8 },
   2026: { faixas: FAIXAS_IRRF_2026, simplificado: 607.2 },
+  // Só muda por lei, e nenhuma alterou a tabela para 2027 (conferido em 25/12/2026).
+  2027: { faixas: FAIXAS_IRRF_2026, simplificado: 607.2 },
 };
 
 // Redução do imposto devido — Lei 15.270/2025 (art. 3º-A da Lei 9.250/95),
@@ -43,6 +45,20 @@ function anoCompetencia(competencia: string): number {
   return Number.isFinite(ano) && ano > 0 ? ano : 2026;
 }
 
+// Fail-closed, igual a `tabelaDe` em ./inss.ts. Antes esta função fazia
+// `IRRF_POR_ANO[Math.max(2025, Math.min(ano, 2026))]`: um exercício sem tabela
+// homologada era CLAMPADO para o mais próximo e o imposto saía calculado com a
+// tabela do ano errado, sem erro e sem aviso — enquanto o INSS da mesma
+// competência recusava. Qualquer competência >= 2028 cai aqui até que a
+// portaria do exercício seja adicionada a IRRF_POR_ANO.
+function tabelaIRRFDe(ano: number, competencia: string) {
+  const tabela = IRRF_POR_ANO[ano];
+  if (!tabela) {
+    throw new Error(`Tabela IRRF não homologada para a referência ${competencia}`);
+  }
+  return tabela;
+}
+
 export function calcIRRF(
   bruto: number,
   dependentes = 0,
@@ -51,7 +67,7 @@ export function calcIRRF(
 ): number {
   if (!Number.isFinite(bruto) || bruto <= 0) return 0;
   const ano = anoCompetencia(competencia);
-  const { faixas, simplificado } = IRRF_POR_ANO[Math.max(2025, Math.min(ano, 2026))];
+  const { faixas, simplificado } = tabelaIRRFDe(ano, competencia);
   const inss = calcularINSS(bruto, competencia);
   const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes;
   const baseSimplificada = bruto - simplificado;

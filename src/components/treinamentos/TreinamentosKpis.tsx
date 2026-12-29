@@ -62,7 +62,7 @@ function TreinamentoKpiCard({
     <MotionCard
       {...entradaCard(index)}
       data-kpi={title}
-      className="h-full overflow-hidden rounded-xl border border-border/60 bg-card/60 transition-colors duration-300 hover:border-primary/40"
+      className="h-full overflow-hidden rounded-xl border border-border bg-card/60 transition-colors duration-300 hover:border-primary/40"
     >
       <CardContent className="flex h-full items-center gap-3 p-3.5">
         <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-xl border', TOM_ICONE[tone])}>
@@ -79,10 +79,7 @@ function TreinamentoKpiCard({
 
           <div className="mt-1 flex min-w-0 items-center gap-1.5">
             <span
-              className={cn(
-                'truncate font-display text-[26px] font-semibold leading-none',
-                disponivel ? 'text-foreground' : 'text-muted-foreground/60'
-              )}
+              className={cn('truncate text-data', disponivel ? 'text-foreground' : 'text-muted-foreground/60')}
               title={disponivel ? undefined : (tooltip ?? 'Sem dados suficientes para calcular este indicador.')}
             >
               {disponivel ? <AnimatedNumber value={value} format={sufixo ? (n) => `${n}${sufixo}` : undefined} /> : '—'}

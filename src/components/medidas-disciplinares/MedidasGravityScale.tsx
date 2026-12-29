@@ -20,9 +20,9 @@ export function MedidasGravityScale({ medidas }: GravityScaleProps) {
   const total = medidas.length || 1;
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl mb-6">
+    <Card className="border shadow-elevated rounded-2xl mb-6">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <Scale className="h-4 w-4 text-muted-foreground" />
           Distribuição por Gravidade
         </CardTitle>
@@ -66,13 +66,13 @@ export function MedidasGravityScale({ medidas }: GravityScaleProps) {
           </div>
 
           {/* Escala progressiva visual */}
-          <div className="mt-4 pt-3 border-t border-border/20">
+          <div className="mt-4 pt-3 border-t border-border">
             <p className="text-[10px] text-muted-foreground font-body mb-2">Escala de progressão disciplinar (CLT)</p>
             <div className="flex items-center gap-1">
               {levels.map((level, i) => (
                 <div key={level.tipo} className="flex items-center gap-1">
                   <div className={`h-3 flex-1 rounded-xs ${level.color} min-w-[40px]`} />
-                  {i < levels.length - 1 && <span className="text-[10px] text-muted-foreground/50">→</span>}
+                  {i < levels.length - 1 && <span className="text-[10px] text-muted-foreground">→</span>}
                 </div>
               ))}
             </div>

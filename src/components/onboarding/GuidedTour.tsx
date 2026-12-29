@@ -93,7 +93,7 @@ export const GuidedTour = memo(function GuidedTour() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-background/60 backdrop-blur-xs z-[200]"
+            className="fixed inset-0 bg-background/60 backdrop-blur-xs z-tour"
             onClick={close}
           />
 
@@ -103,11 +103,11 @@ export const GuidedTour = memo(function GuidedTour() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', bounce: 0.3 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[201] w-[90vw] max-w-md"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-tour w-[90vw] max-w-md"
           >
             {completed ? (
               /* Completion screen */
-              <div className="bg-card border border-border/50 rounded-2xl shadow-float p-8 text-center">
+              <div className="bg-card border border-border rounded-2xl shadow-elevated p-8 text-center">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -122,22 +122,16 @@ export const GuidedTour = memo(function GuidedTour() {
                 </p>
               </div>
             ) : (
-              <div className="bg-card border border-border/50 rounded-2xl shadow-float overflow-hidden">
+              <div className="bg-card border border-border rounded-2xl shadow-elevated overflow-hidden">
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-3 border-b border-border/30 bg-muted/30">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-primary" />
                     <span className="text-caption font-body font-semibold text-muted-foreground">
                       Passo {currentStep + 1} de {tourSteps.length}
                     </span>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Fechar"
-                    onClick={close}
-                    className="h-7 w-7 rounded-lg"
-                  >
+                  <Button variant="ghost" size="icon" aria-label="Fechar" onClick={close} className="w-7 rounded-lg">
                     <X className="h-3.5 w-3.5" />
                   </Button>
                 </div>
@@ -171,14 +165,14 @@ export const GuidedTour = memo(function GuidedTour() {
                       >
                         {step.emoji}
                       </motion.span>
-                      <h3 className="text-h2 font-display font-bold mb-2">{step.title}</h3>
+                      <h3 className="text-h3 font-display font-bold mb-2">{step.title}</h3>
                       <p className="text-body text-muted-foreground font-body leading-relaxed">{step.description}</p>
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
                 {/* Navigation */}
-                <div className="flex items-center justify-between px-5 py-3 border-t border-border/30 bg-muted/20">
+                <div className="flex items-center justify-between px-5 py-3 border-t border-border bg-muted/20">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -195,6 +189,9 @@ export const GuidedTour = memo(function GuidedTour() {
                     {tourSteps.map((_, i) => (
                       <button
                         key={i}
+                        type="button"
+                        aria-label={`Passo ${i + 1} de ${tourSteps.length}`}
+                        aria-current={i === currentStep ? 'step' : undefined}
                         onClick={() => setCurrentStep(i)}
                         className={cn(
                           'h-2 rounded-full transition-all duration-300',
@@ -208,11 +205,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     ))}
                   </div>
 
-                  <Button
-                    size="sm"
-                    onClick={next}
-                    className="gap-1 font-body text-caption bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 rounded-lg"
-                  >
+                  <Button size="sm" onClick={next} className="gap-1 font-body text-caption hover:opacity-90 rounded-lg">
                     {currentStep === tourSteps.length - 1 ? 'Concluir' : 'Próximo'}
                     <ChevronRight className="h-3.5 w-3.5" />
                   </Button>

@@ -88,10 +88,10 @@ export function FeriasSaldoReport() {
   if (loadingColab || loadingSaldos) return <Skeleton className="h-[400px] w-full rounded-2xl" />;
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
       <CardHeader>
-        <CardTitle className="text-sm font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <Calendar className="h-4 w-4 text-primary" /> Saldo de Férias por Colaborador
         </CardTitle>
       </CardHeader>

@@ -55,12 +55,7 @@ function Step({ isActive, isCompleted, label, icon: Icon }: StepProps) {
       >
         {isCompleted ? <CheckCircle2 className="h-6 w-6" /> : <Icon className="h-5 w-5" />}
       </div>
-      <span
-        className={cn(
-          'text-[10px] font-bold uppercase tracking-widest text-center',
-          isActive ? 'text-foreground' : 'text-muted-foreground'
-        )}
-      >
+      <span className={cn('text-overline st text-center', isActive ? 'text-foreground' : 'text-muted-foreground')}>
         {label}
       </span>
     </div>
@@ -188,15 +183,12 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          size="sm"
-          className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body"
-        >
+        <Button size="sm" className="rounded-xl gap-1.5 hover:opacity-90 shadow-lg font-body">
           <Calculator className="h-4 w-4" />
           Assistente de Cálculo
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-xl overflow-hidden p-0 gap-0">
+      <DialogContent size="md" className="overflow-hidden p-0 gap-0">
         <div className="bg-gradient-to-r from-primary to-primary-glow p-6 text-primary-foreground">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs">
@@ -232,7 +224,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                <div className="flex items-center gap-3 p-4 bg-muted/30 rounded-2xl border border-border/30">
+                <div className="flex items-center gap-3 p-4 bg-muted/30 rounded-2xl border border-border">
                   <div
                     className={cn(
                       'p-2 rounded-xl',
@@ -251,7 +243,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-border/30 text-sm space-y-2">
+                <div className="p-4 rounded-2xl border border-border text-sm space-y-2">
                   <p className="font-semibold">O que será verificado:</p>
                   <ul className="space-y-1 text-xs text-muted-foreground">
                     <li className="flex items-center gap-2">
@@ -285,19 +277,19 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                <div className="p-4 rounded-2xl border border-border/30 bg-muted/20 space-y-3">
+                <div className="p-4 rounded-2xl border border-border bg-muted/20 space-y-3">
                   <p className="text-sm font-bold">Verbas Variáveis e Eventos</p>
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 bg-card rounded-xl border border-border/30">
+                    <div className="p-3 bg-card rounded-xl border border-border">
                       <p className="text-[10px] uppercase font-bold text-muted-foreground">Horas Extras (Estimadas)</p>
                       <p className="text-lg font-display font-bold text-success">Calculado</p>
                     </div>
-                    <div className="p-3 bg-card rounded-xl border border-border/30">
+                    <div className="p-3 bg-card rounded-xl border border-border">
                       <p className="text-[10px] uppercase font-bold text-muted-foreground">DSR sobre Variáveis</p>
                       <p className="text-lg font-display font-bold text-success">Automático</p>
                     </div>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-caption text-muted-foreground">
                     O sistema integra automaticamente horas extras aprovadas no ponto e calcula o DSR proporcional.
                   </p>
                 </div>
@@ -412,7 +404,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     }}
                   >
                     <Download className="h-4 w-4" />
-                    <span className="text-[10px]">Holerites (PDF)</span>
+                    <span className="text-caption">Holerites (PDF)</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -444,7 +436,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     }}
                   >
                     <Landmark className="h-4 w-4 text-primary" />
-                    <span className="text-[10px]">Arquivo CNAB</span>
+                    <span className="text-caption">Arquivo CNAB</span>
                   </Button>
                 </div>
 

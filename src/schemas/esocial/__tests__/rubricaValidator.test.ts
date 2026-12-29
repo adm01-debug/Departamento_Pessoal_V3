@@ -26,29 +26,29 @@ describe('validarRubricaESocial', () => {
 
   it('errors when codigo is missing', () => {
     const r = validarRubricaESocial({ descricao: 'X', tipo: 'provento' });
-    expect(r.errors.some(e => e.campo === 'codigo')).toBe(true);
+    expect(r.errors.some((e) => e.campo === 'codigo')).toBe(true);
     expect(r.valid).toBe(false);
   });
 
   it('errors when descricao is missing', () => {
     const r = validarRubricaESocial({ codigo: 'X', tipo: 'provento' });
-    expect(r.errors.some(e => e.campo === 'descricao')).toBe(true);
+    expect(r.errors.some((e) => e.campo === 'descricao')).toBe(true);
   });
 
   it('errors when tipo is missing', () => {
     const r = validarRubricaESocial({ codigo: 'X', descricao: 'X' });
-    expect(r.errors.some(e => e.campo === 'tipo')).toBe(true);
+    expect(r.errors.some((e) => e.campo === 'tipo')).toBe(true);
   });
 
   it('errors when tipo is invalid enum value', () => {
     const r = validarRubricaESocial({ codigo: 'X', descricao: 'X', tipo: 'invalido' });
-    expect(r.errors.some(e => e.regra === 'REGRA_ENUM')).toBe(true);
+    expect(r.errors.some((e) => e.regra === 'REGRA_ENUM')).toBe(true);
   });
 
   it('accepts all valid tipo values', () => {
     for (const tipo of ['provento', 'desconto', 'informativa', 'informativo']) {
       const r = validarRubricaESocial({ codigo: 'X', descricao: 'X', tipo });
-      expect(r.errors.some(e => e.regra === 'REGRA_ENUM')).toBe(false);
+      expect(r.errors.some((e) => e.regra === 'REGRA_ENUM')).toBe(false);
     }
   });
 
@@ -73,7 +73,7 @@ describe('validarRubricaESocial', () => {
       incide_fgts: true,
       incide_irrf: true,
     });
-    expect(r.errors.some(e => e.regra === 'REGRA_DIVERGENCIA_ESOCIAL')).toBe(true);
+    expect(r.errors.some((e) => e.regra === 'REGRA_DIVERGENCIA_ESOCIAL')).toBe(true);
     expect(r.valid).toBe(false);
   });
 
@@ -86,7 +86,7 @@ describe('validarRubricaESocial', () => {
       incide_fgts: true,
       incide_irrf: true,
     });
-    expect(r.errors.some(e => e.campo === 'incide_inss' && e.regra === 'REGRA_INCIDENCIA')).toBe(true);
+    expect(r.errors.some((e) => e.campo === 'incide_inss' && e.regra === 'REGRA_INCIDENCIA')).toBe(true);
   });
 
   it('errors when incide_fgts diverges from padrao', () => {
@@ -98,7 +98,7 @@ describe('validarRubricaESocial', () => {
       incide_fgts: false,
       incide_irrf: true,
     });
-    expect(r.errors.some(e => e.campo === 'incide_fgts' && e.regra === 'REGRA_INCIDENCIA')).toBe(true);
+    expect(r.errors.some((e) => e.campo === 'incide_fgts' && e.regra === 'REGRA_INCIDENCIA')).toBe(true);
   });
 
   it('errors when incide_irrf diverges from padrao', () => {
@@ -110,7 +110,7 @@ describe('validarRubricaESocial', () => {
       incide_fgts: true,
       incide_irrf: false,
     });
-    expect(r.errors.some(e => e.campo === 'incide_irrf' && e.regra === 'REGRA_INCIDENCIA')).toBe(true);
+    expect(r.errors.some((e) => e.campo === 'incide_irrf' && e.regra === 'REGRA_INCIDENCIA')).toBe(true);
   });
 });
 

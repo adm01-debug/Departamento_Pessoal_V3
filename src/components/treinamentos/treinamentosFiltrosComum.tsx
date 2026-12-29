@@ -40,7 +40,7 @@ export function FiltroSelect({
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger
           aria-label={label}
-          className="h-11 w-full rounded-xl border-border/60 bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-xl border-border bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5 text-left">
@@ -51,7 +51,7 @@ export function FiltroSelect({
                 {rotuloSelecionado}
               </span>
             </div>
-            {Icone && <Icone aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />}
+            {Icone && <Icone aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
           </div>
         </SelectTrigger>
         <SelectContent side="bottom" align="start">

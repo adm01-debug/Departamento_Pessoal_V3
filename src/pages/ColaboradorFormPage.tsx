@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo, useState } from 'react';
+import { Label } from '@/components/ui/label';
 import { PageLayout } from '@/components/layout';
 import { FormField, FormSelect } from '@/components/forms';
 import { CPFInput } from '@/components/ui/cpf-input';
@@ -13,6 +14,8 @@ import { CurrencyInput } from '@/components/ui/currency-input';
 import { CEPInput, type Address } from '@/components/ui/cep-input';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
@@ -24,10 +27,12 @@ import { User, MapPin, Landmark, Briefcase, FileText, Save, Loader2, Camera } fr
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useCargos } from '@/hooks/useCargos';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
 import { useEmpresas } from '@/hooks';
+import { SearchX } from 'lucide-react';
 import { DefinirPinQuiosqueDialog } from '@/components/ponto/DefinirPinQuiosqueDialog';
 
 type FormData = ColaboradorFormData;
@@ -39,7 +44,13 @@ export default function ColaboradorFormPage() {
   const queryClient = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<FormInput>();
-  const [activeTab, setActiveTab] = useState('geral');
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', [
+    'geral',
+    'profissional',
+    'endereco',
+    'bancario',
+    'documentos',
+  ]);
   const isEditing = !!id;
 
   // pageSize 100 (teto do BaseService): os selects do formulario precisam da
@@ -47,9 +58,14 @@ export default function ColaboradorFormPage() {
   // QA 169: inativo não aparece em cadastro novo.
   const { departamentos } = useDepartamentos({ pageSize: 100, apenasAtivos: true });
   const { cargos } = useCargos({ pageSize: 100 });
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, loadingEmpresas } = useEmpresas();
 
-  const { data: colaborador, isLoading } = useQuery({
+  const {
+    data: colaborador,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
     queryFn: () => colaboradorService.buscarPorId(id!, empresaAtual!.id),
     enabled: isEditing && !!empresaAtual?.id,
@@ -134,12 +150,38 @@ export default function ColaboradorFormPage() {
     setValue('cep', addr.cep);
   };
 
-  if (isLoading)
+  if (isEditing && (isLoading || loadingEmpresas))
     return (
       <div className="flex justify-center p-12">
         <Spinner size="lg" />
       </div>
     );
+
+  if (isEditing && !empresaAtual) {
+    return (
+      <EmptyState
+        title="Selecione uma empresa"
+        description="O colaborador pertence a uma empresa. Escolha a empresa atual no topo da tela."
+      />
+    );
+  }
+
+  if (isEditing && isError) {
+    return (
+      <EstadoErroConsulta titulo="Não foi possível carregar o colaborador" onTentarNovamente={() => void refetch()} />
+    );
+  }
+
+  if (isEditing && colaborador === null) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="Colaborador não encontrado"
+        description="O registro pode ter sido removido ou pertencer a outra empresa."
+        secondaryAction={{ label: 'Voltar para Colaboradores', onClick: () => navigate('/colaboradores') }}
+      />
+    );
+  }
 
   const tabs = [
     { id: 'geral', label: 'Dados Gerais', icon: User },
@@ -162,17 +204,17 @@ export default function ColaboradorFormPage() {
         icon={<User className="h-5 w-5 text-primary-foreground" />}
         backTo="/colaboradores"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
-              className="h-11 rounded-xl px-4 shadow-xs bg-card/50"
+              className="h-9  rounded-xl px-4 shadow-xs bg-card/50"
               onClick={() => navigate('/colaboradores')}
             >
               Cancelar
             </Button>
             <Button
-              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}
             >
@@ -183,12 +225,12 @@ export default function ColaboradorFormPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 rounded-xl p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">
+          <TabsList className="bg-muted/50 rounded-xl p-1 border border-border w-full justify-start overflow-x-auto no-scrollbar">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="rounded-lg font-body data-[state=active]:bg-card data-[state=active]:shadow-xs px-6 gap-2"
+                className="font-body data-[state=active]:bg-card data-[state=active]:shadow-xs px-6 gap-2"
               >
                 <tab.icon className="h-4 w-4" />
                 <span className="hidden sm:inline">{tab.label}</span>
@@ -199,7 +241,7 @@ export default function ColaboradorFormPage() {
           {/* TAB GERAL */}
           <TabsContent value="geral">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display">Informações Pessoais</CardTitle>
                   <CardDescription>Dados básicos de identificação e contato</CardDescription>
@@ -207,10 +249,10 @@ export default function ColaboradorFormPage() {
                 <CardContent className="space-y-6">
                   <div className="flex flex-col md:flex-row gap-6">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border/50 relative group cursor-pointer hover:bg-muted/80 transition-colors">
+                      <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border relative group cursor-pointer hover:bg-muted/80 transition-colors">
                         <Camera className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
                         <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity flex items-center justify-center">
-                          <span className="text-[10px] font-bold uppercase text-primary">Alterar Foto</span>
+                          <span className="text-overline text-primary">Alterar Foto</span>
                         </div>
                       </div>
                       <Badge variant="outline" className="rounded-full">
@@ -232,9 +274,9 @@ export default function ColaboradorFormPage() {
                       />
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">CPF</label>
+                        <Label htmlFor="colaborador-cpf">CPF</Label>
                         {/* eslint-disable-next-line react-hooks/incompatible-library */}
-                        <CPFInput value={watch('cpf')} onChange={(v) => setValue('cpf', v)} />
+                        <CPFInput id="colaborador-cpf" value={watch('cpf')} onChange={(v) => setValue('cpf', v)} />
                         {errors.cpf && <p className="text-xs text-destructive">{errors.cpf.message}</p>}
                       </div>
 
@@ -260,9 +302,7 @@ export default function ColaboradorFormPage() {
                           cadastrado pela tela — editar ali criava um celular e
                           deixava o fixo desatualizado para sempre. */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium" htmlFor="colaborador-celular">
-                          Celular (WhatsApp)
-                        </label>
+                        <Label htmlFor="colaborador-celular">Celular (WhatsApp)</Label>
                         <PhoneInput
                           id="colaborador-celular"
                           value={watch('celular') ?? ''}
@@ -271,9 +311,7 @@ export default function ColaboradorFormPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium" htmlFor="colaborador-telefone">
-                          Telefone fixo
-                        </label>
+                        <Label htmlFor="colaborador-telefone">Telefone fixo</Label>
                         <PhoneInput
                           id="colaborador-telefone"
                           value={watch('telefone') ?? ''}
@@ -283,7 +321,7 @@ export default function ColaboradorFormPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border/20">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border">
                     <FormSelect
                       label="Sexo"
                       value={watch('sexo')}
@@ -314,7 +352,7 @@ export default function ColaboradorFormPage() {
           {/* TAB PROFISSIONAL */}
           <TabsContent value="profissional">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display">Dados Profissionais</CardTitle>
                   <CardDescription>Cargo, departamento e remuneração</CardDescription>
@@ -328,8 +366,12 @@ export default function ColaboradorFormPage() {
                       error={errors.data_admissao?.message}
                     />
                     <div className="space-y-2">
-                      <label className="text-sm font-medium">Salário Base</label>
-                      <CurrencyInput value={watch('salario_base')} onChange={(v) => setValue('salario_base', v)} />
+                      <Label htmlFor="colaborador-salario-base">Salário Base</Label>
+                      <CurrencyInput
+                        id="colaborador-salario-base"
+                        value={watch('salario_base')}
+                        onChange={(v) => setValue('salario_base', v)}
+                      />
                       {errors.salario_base && <p className="text-xs text-destructive">{errors.salario_base.message}</p>}
                     </div>
                     <FormSelect
@@ -374,7 +416,7 @@ export default function ColaboradorFormPage() {
 
                   {/* Etapa 136 do QA: sem estes dois campos o adicional de risco nunca
                       entrava na folha, porque nao havia onde registrar o grau. */}
-                  <div className="pt-4 border-t border-border/20 space-y-4">
+                  <div className="pt-4 border-t border-border space-y-4">
                     <div>
                       <p className="text-sm font-medium">Adicionais de risco</p>
                       <p className="text-xs text-muted-foreground">
@@ -398,7 +440,7 @@ export default function ColaboradorFormPage() {
                         }
                         error={errors.insalubridade_grau?.message}
                       />
-                      <div className="flex items-center justify-between rounded-xl border border-border/40 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-xl border border-border px-4 py-3">
                         <div>
                           <p className="text-sm font-medium">Periculosidade</p>
                           <p className="text-xs text-muted-foreground">Adicional de 30% do salário base</p>
@@ -412,7 +454,7 @@ export default function ColaboradorFormPage() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-border/20">
+                  <div className="pt-4 border-t border-border">
                     <FormSelect
                       label="Status Atual"
                       value={watch('status')}
@@ -439,7 +481,7 @@ export default function ColaboradorFormPage() {
           {/* TAB ENDEREÇO */}
           <TabsContent value="endereco">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display">Endereço Residencial</CardTitle>
                   <CardDescription>
@@ -448,8 +490,8 @@ export default function ColaboradorFormPage() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="max-w-xs space-y-2">
-                    <label className="text-sm font-medium">CEP</label>
-                    <CEPInput value={watch('cep')} onAddressFound={handleAddressFound} />
+                    <Label htmlFor="colaborador-cep">CEP</Label>
+                    <CEPInput id="colaborador-cep" value={watch('cep')} onAddressFound={handleAddressFound} />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -478,7 +520,7 @@ export default function ColaboradorFormPage() {
           {/* TAB FINANCEIRO */}
           <TabsContent value="bancario">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display flex items-center gap-2">
                     <Landmark className="h-5 w-5 text-primary" />
@@ -512,7 +554,7 @@ export default function ColaboradorFormPage() {
           {/* TAB DOCUMENTOS */}
           <TabsContent value="documentos">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />

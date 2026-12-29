@@ -57,7 +57,7 @@ function CapaQuadrada({ estilo, categoria }: { estilo: EstiloCategoriaTreinament
     <div
       aria-hidden
       className={cn(
-        'relative isolate flex h-full w-full flex-col justify-between overflow-hidden border border-border/40 p-2',
+        'relative isolate flex h-full w-full flex-col justify-between overflow-hidden border border-border p-2',
         estilo.capa
       )}
     >
@@ -230,7 +230,7 @@ export function TrainingCover({
       data-training-cover={tipo}
       data-training-cover-formato={formato}
       data-training-cover-estado={exibirImagem ? 'imagem' : 'fallback'}
-      className={cn('relative isolate h-full w-full overflow-hidden bg-[hsl(216_48%_9%)]', className)}
+      className={cn('relative isolate h-full w-full overflow-hidden bg-[hsl(216_48%_9%)] dark', className)}
     >
       {exibirImagem ? (
         <>

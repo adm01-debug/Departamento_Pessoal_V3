@@ -157,7 +157,7 @@ export function OrganogramaToolbar({
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
         <Input
           placeholder="Buscar na estrutura..."
-          className="pl-9 h-11"
+          className="pl-9"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
         />

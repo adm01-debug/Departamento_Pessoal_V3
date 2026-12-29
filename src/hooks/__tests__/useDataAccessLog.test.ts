@@ -42,18 +42,14 @@ describe('useDataAccessLog', () => {
   });
 
   it('logs access when recursoId and empresaId are provided', async () => {
-    const { rerender } = renderHook(() =>
-      useDataAccessLog('colaboradores', 'c-1', 'emp-1')
-    );
+    const { rerender } = renderHook(() => useDataAccessLog('colaboradores', 'c-1', 'emp-1'));
     rerender();
     await vi.waitFor(() => expect(mockGetSession).toHaveBeenCalled());
   });
 
   it('registra o acesso pela RPC segura, sem escrita direta na tabela', async () => {
     renderHook(() => useDataAccessLog('colaboradores', 'c-1', 'emp-1'));
-    await vi.waitFor(() =>
-      expect(mockRpc).toHaveBeenCalledWith('registrar_auditoria', expect.any(Object))
-    );
+    await vi.waitFor(() => expect(mockRpc).toHaveBeenCalledWith('registrar_auditoria', expect.any(Object)));
     expect(mockFrom).not.toHaveBeenCalled();
 
     const args = mockRpc.mock.calls[0][1];
@@ -76,8 +72,6 @@ describe('useDataAccessLog', () => {
 
   it('does not throw when the audit call fails (non-blocking)', async () => {
     mockRpc.mockRejectedValue(new Error('network error'));
-    expect(() =>
-      renderHook(() => useDataAccessLog('colaboradores', 'c-1', 'emp-1'))
-    ).not.toThrow();
+    expect(() => renderHook(() => useDataAccessLog('colaboradores', 'c-1', 'emp-1'))).not.toThrow();
   });
 });

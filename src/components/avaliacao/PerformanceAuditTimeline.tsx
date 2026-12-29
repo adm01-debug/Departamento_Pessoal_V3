@@ -347,7 +347,7 @@ function ItemCascata(props: PropsItemCascata & { children: ReactNode }) {
         onClick={props.onAlternar}
         data-cascata-cabecalho={indice}
         {...comuns}
-        className="group flex w-full items-center gap-2.5 rounded-lg border border-border/50 bg-gradient-to-r from-muted/75 via-muted/45 to-muted/25 px-3.5 py-2.5 text-left transition-colors hover:from-muted/85 hover:via-muted/55 hover:to-muted/35"
+        className="group flex w-full items-center gap-2.5 rounded-lg border border-border bg-gradient-to-r from-muted/75 via-muted/45 to-muted/25 px-3.5 py-2.5 text-left transition-colors hover:from-muted/85 hover:via-muted/55 hover:to-muted/35"
       >
         {children}
       </motion.button>

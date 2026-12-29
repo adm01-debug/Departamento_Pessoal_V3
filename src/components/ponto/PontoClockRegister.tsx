@@ -20,10 +20,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import {
   avisoBatidaForaDaJanela,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativa,
   avisoRecusaRelogio,
   pontoOfflineService,
 } from '@/services/pontoOfflineService';
+import { BatidasRecusadas } from '@/components/ponto/BatidasRecusadas';
 import { loggerService } from '@/services/loggerService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -55,7 +57,12 @@ const buttons = [
   { tipo: 'entrada' as const, label: 'Entrada', icon: LogIn, gradient: 'from-primary to-primary-glow' },
   { tipo: 'saida_almoco' as const, label: 'Saída Almoço', icon: Coffee, gradient: 'from-primary-glow to-primary' },
   { tipo: 'retorno_almoco' as const, label: 'Retorno Almoço', icon: Coffee, gradient: 'from-primary to-primary-glow' },
-  { tipo: 'saida' as const, label: 'Saída', icon: LogOut, gradient: 'from-destructive to-destructive/70/70' },
+  {
+    tipo: 'saida' as const,
+    label: 'Saída',
+    icon: LogOut,
+    gradient: 'from-destructive to-destructive text-destructive-foreground',
+  },
 ];
 
 export function PontoClockRegister({
@@ -95,6 +102,9 @@ export function PontoClockRegister({
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativa(result.retroativas));
@@ -243,7 +253,10 @@ export function PontoClockRegister({
       // Ponto é sempre registrado (não bloqueamos a jornada por falha de
       // biometria — risco trabalhista), mas a foto só é gravada e a tela
       // nunca afirma identidade confirmada (QA-043).
-      await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      const resultado = await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      // A página devolve `undefined` quando a batida não foi gravada (o erro
+      // já saiu em toast): a tela não comemora um ponto que não existe.
+      if (!resultado) return;
       setScanProgress(100);
       // QA-043: nao existe mais resultado confirmado — nenhuma comparacao
       // automatica de rostos acontece; a foto fica para conferencia humana.
@@ -287,7 +300,7 @@ export function PontoClockRegister({
 
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
         <CardHeader>
           <CardTitle className="flex items-center gap-2.5 font-display">
@@ -298,7 +311,7 @@ export function PontoClockRegister({
             {offlineQueueSize > 0 && (
               <Badge
                 variant="outline"
-                className="ml-auto text-[10px] bg-warning/10 text-warning border-warning/20 animate-pulse"
+                className="ml-auto text-caption bg-warning/10 text-warning border-warning/20 animate-pulse"
               >
                 <WifiOff className="h-3 w-3 mr-1" /> {offlineQueueSize} pendentes
               </Badge>
@@ -309,7 +322,7 @@ export function PontoClockRegister({
                 title="Sincronizar registros pendentes"
                 variant="ghost"
                 size="icon"
-                className="h-6 w-6 ml-1"
+                className="w-6 ml-1"
                 onClick={handleSync}
                 disabled={isSyncing}
               >
@@ -319,7 +332,9 @@ export function PontoClockRegister({
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <BatidasRecusadas />
           <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+            {' '}
             {time.toLocaleTimeString('pt-BR')}
           </div>
           <p className="text-center text-sm text-muted-foreground font-body mb-4">
@@ -340,7 +355,7 @@ export function PontoClockRegister({
                   onClick={() => startScan(tipo)}
                   disabled={loading !== null}
                   className={cn(
-                    'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
+                    ' rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
                     gradient
                   )}
                 >
@@ -391,9 +406,7 @@ export function PontoClockRegister({
                   <Card className="bg-background/90 backdrop-blur-md border-primary/30 p-4 shadow-2xl flex flex-col items-center gap-2">
                     <Sparkles className="h-8 w-8 text-primary animate-bounce" />
                     <p className="font-display font-bold text-primary">Ponto Confirmado!</p>
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">
-                      +50 XP • Assiduidade
-                    </p>
+                    <p className="text-overline text-muted-foreground">+50 XP • Assiduidade</p>
                   </Card>
                 </div>
               </motion.div>
@@ -401,19 +414,19 @@ export function PontoClockRegister({
           </AnimatePresence>
 
           {ultimoRegistro && (
-            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
+            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-full bg-success/20 text-success">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </div>
                 <div>
-                  <p className="text-[9px] uppercase font-bold text-muted-foreground">Último Registro</p>
+                  <p className="text-overline text-muted-foreground">Último Registro</p>
                   <p className="text-xs font-bold capitalize">
                     {ultimoRegistro.tipo.replace(/_/g, ' ')} às {ultimoRegistro.hora}
                   </p>
                 </div>
               </div>
-              <Badge variant="outline" className="text-[8px] bg-background">
+              <Badge variant="outline" className="text-badge bg-background">
                 HOJE
               </Badge>
             </div>
@@ -435,7 +448,7 @@ export function PontoClockRegister({
       </Card>
 
       <Dialog open={showFaceScan} onOpenChange={setShowFaceScan}>
-        <DialogContent className="sm:max-w-md bg-slate-900 border-slate-800 text-white">
+        <DialogContent size="sm" className="bg-slate-900 border-slate-800 text-white">
           <DialogHeader>
             <DialogTitle className="text-center flex items-center justify-center gap-2 text-primary-glow">
               <Scan className="h-5 w-5" /> Autenticação Biométrica Facial
@@ -462,7 +475,7 @@ export function PontoClockRegister({
                   stroke="currentColor"
                   strokeWidth="8"
                   fill="transparent"
-                  className="text-primary/20"
+                  className="text-primary-glow/20"
                 />
                 <circle
                   cx="128"
@@ -486,7 +499,7 @@ export function PontoClockRegister({
                     ? '⚠️ Ponto registrado — foto em conferência pelo RH'
                     : '✅ Ponto Registrado!'}
               </p>
-              <div className="flex items-center gap-2 justify-center text-[10px] text-slate-400">
+              <div className="flex items-center gap-2 justify-center text-caption text-slate-400">
                 <ShieldCheck className="h-3 w-3" />
                 <span>Protocolo de Segurança MTP 671 Ativo</span>
               </div>

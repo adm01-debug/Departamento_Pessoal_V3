@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/PageTitle';
+import { PageLayout } from '@/components/layout';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { RefreshCw, ShieldCheck, AlertTriangle, Activity, Hourglass } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface IdempotencyRow {
   endpoint: string;
@@ -22,7 +23,7 @@ interface IdempotencyRow {
 }
 
 export default function AdminIdempotenciaPage() {
-  const { data, isLoading, refetch, isFetching } = useQuery({
+  const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ['idempotency-health'],
     queryFn: async (): Promise<IdempotencyRow[]> => {
       const { data, error } = await supabase.rpc('get_idempotency_health');
@@ -41,22 +42,23 @@ export default function AdminIdempotenciaPage() {
       failed: acc.failed + Number(r.failed_24h || 0),
       conflict: acc.conflict + Number(r.conflict_24h || 0),
     }),
-    { total: 0, completed: 0, pending: 0, failed: 0, conflict: 0 },
+    { total: 0, completed: 0, pending: 0, failed: 0, conflict: 0 }
   );
 
-  const failureRate =
-    totals.total > 0 ? ((totals.failed / totals.total) * 100).toFixed(2) : '0.00';
+  const failureRate = totals.total > 0 ? ((totals.failed / totals.total) * 100).toFixed(2) : '0.00';
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
-      <div className="flex items-center justify-between">
-        <PageTitle title="Idempotência — Saúde Operacional" />
-        <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
+    <PageLayout
+      title="Idempotência"
+      description="Chamadas repetidas e falhas nas últimas 24 horas"
+      backTo="/configuracoes"
+      actions={
+        <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
           Atualizar
         </Button>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={<Activity className="h-5 w-5 text-primary" />}
@@ -92,6 +94,12 @@ export default function AdminIdempotenciaPage() {
         <CardContent>
           {isLoading ? (
             <Skeleton className="h-64 w-full" />
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as métricas de idempotência"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : !data || data.length === 0 ? (
             <p className="py-8 text-center text-muted-foreground">
               Nenhuma chamada idempotente registrada nas últimas 24h.
@@ -118,20 +126,12 @@ export default function AdminIdempotenciaPage() {
                       <TableRow key={row.endpoint}>
                         <TableCell className="font-mono text-sm">{row.endpoint}</TableCell>
                         <TableCell className="text-right">{row.total_24h}</TableCell>
-                        <TableCell className="text-right text-emerald-600">
-                          {row.completed_24h}
-                        </TableCell>
-                        <TableCell className="text-right text-amber-600">
-                          {row.pending_24h}
-                        </TableCell>
-                        <TableCell className="text-right text-destructive">
-                          {row.failed_24h}
-                        </TableCell>
+                        <TableCell className="text-right text-emerald-600">{row.completed_24h}</TableCell>
+                        <TableCell className="text-right text-amber-600">{row.pending_24h}</TableCell>
+                        <TableCell className="text-right text-destructive">{row.failed_24h}</TableCell>
                         <TableCell className="text-right">{row.conflict_24h}</TableCell>
                         <TableCell className="text-right">
-                          <Badge
-                            variant={rate > 5 ? 'destructive' : rate > 1 ? 'secondary' : 'outline'}
-                          >
+                          <Badge variant={rate > 5 ? 'destructive' : rate > 1 ? 'secondary' : 'outline'}>
                             {rate.toFixed(2)}%
                           </Badge>
                         </TableCell>
@@ -152,7 +152,7 @@ export default function AdminIdempotenciaPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 }
 
@@ -175,11 +175,7 @@ function StatCard({
         <div className="rounded-lg bg-muted p-2">{icon}</div>
         <div className="flex-1">
           <p className="text-xs text-muted-foreground">{label}</p>
-          {loading ? (
-            <Skeleton className="mt-1 h-6 w-20" />
-          ) : (
-            <p className="text-xl font-semibold">{value}</p>
-          )}
+          {loading ? <Skeleton className="mt-1 h-6 w-20" /> : <p className="text-data">{value}</p>}
         </div>
       </CardContent>
     </Card>

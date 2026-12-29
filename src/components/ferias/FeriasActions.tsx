@@ -85,7 +85,7 @@ export function FeriasActions(props: FeriasActionsProps) {
                 aria-label="Aprovar (Gestor)"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
+                className="w-7 rounded-lg hover:bg-success/10 text-success"
                 onClick={() => props.onAprovarGestor(solicitacao.id)}
               >
                 <UserCheck className="h-3.5 w-3.5" />
@@ -104,7 +104,7 @@ export function FeriasActions(props: FeriasActionsProps) {
                 aria-label="Assinar Aviso e Aprovar (RH)"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
+                className="w-7 rounded-lg hover:bg-success/10 text-success"
                 onClick={() => setAssinarOpen(true)}
               >
                 <FileSignature className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export function FeriasActions(props: FeriasActionsProps) {
                 aria-label="Enviar Contabilidade"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
+                className="w-7 rounded-lg hover:bg-info/10 text-info"
                 onClick={() => props.onEnviarContabilidade(solicitacao.id)}
               >
                 <Building2 className="h-3.5 w-3.5" />
@@ -142,7 +142,7 @@ export function FeriasActions(props: FeriasActionsProps) {
                 aria-label="Rejeitar"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-lg hover:bg-destructive/10 text-destructive"
+                className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
                 onClick={() => props.onRejeitar(solicitacao.id)}
               >
                 <X className="h-3.5 w-3.5" />
@@ -160,7 +160,7 @@ export function FeriasActions(props: FeriasActionsProps) {
               aria-label="Baixar Recibo"
               variant="ghost"
               size="icon"
-              className="h-7 w-7 rounded-lg hover:bg-primary/10 text-primary"
+              className="w-7 rounded-lg hover:bg-primary/10 text-primary"
               onClick={() => void baixarRecibo()}
             >
               <FileDown className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export function FeriasActions(props: FeriasActionsProps) {
                 aria-label="Baixar Aviso Assinado"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
+                className="w-7 rounded-lg hover:bg-success/10 text-success"
                 onClick={() => baixarAvisoAssinado(solicitacao.empresa_id, solicitacao.id)}
               >
                 <Shield className="h-3.5 w-3.5" />
@@ -197,7 +197,7 @@ export function FeriasActions(props: FeriasActionsProps) {
                 aria-label={elegivel13.explicacao}
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-lg hover:bg-warning/10 text-warning"
+                className="w-7 rounded-lg hover:bg-warning/10 text-warning"
                 disabled={solicitarAdiant13.isPending || !elegivel13.permitido}
                 onClick={() => solicitarAdiant13.mutate({ feriasId: solicitacao.id })}
               >
@@ -216,7 +216,7 @@ export function FeriasActions(props: FeriasActionsProps) {
               aria-label="Cancelar"
               variant="ghost"
               size="icon"
-              className="h-7 w-7 rounded-lg hover:bg-destructive/10 text-destructive"
+              className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
               onClick={() => props.onCancelar(solicitacao.id)}
             >
               <Ban className="h-3.5 w-3.5" />

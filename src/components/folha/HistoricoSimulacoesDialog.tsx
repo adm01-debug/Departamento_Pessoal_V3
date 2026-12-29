@@ -62,7 +62,7 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
       {simulacoes.map((s) => {
         const resumo = resumoSimulacao(s.resultado);
         return (
-          <li key={s.id} className="flex items-center justify-between gap-4 rounded-xl border border-border/40 p-3">
+          <li key={s.id} className="flex items-center justify-between gap-4 rounded-xl border border-border p-3">
             <div className="min-w-0">
               <p className="font-semibold truncate">{s.titulo}</p>
               <p className="text-xs text-muted-foreground">{formatDateTime(s.created_at)}</p>
@@ -95,9 +95,9 @@ export function HistoricoSimulacoesDialog({ empresaId }: { empresaId?: string })
           <History className="h-4 w-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg overflow-y-auto max-h-[80vh]">
+      <DialogContent size="md" className="overflow-y-auto max-h-[80vh]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <History className="h-5 w-5 text-primary" />
             Histórico de Simulações
           </DialogTitle>

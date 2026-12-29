@@ -37,10 +37,10 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
         {fatores.map((fator) => {
           const graus = parseGraus(fator.graus);
           return (
-            <Card key={fator.id} className="border-border/30 rounded-2xl bg-card/50">
+            <Card key={fator.id} className="rounded-2xl bg-card/50">
               <CardHeader className="flex flex-row items-start justify-between gap-2 pb-2">
                 <div>
-                  <CardTitle className="text-base">{fator.nome}</CardTitle>
+                  <CardTitle className="text-heading">{fator.nome}</CardTitle>
                   {fator.descricao && <p className="mt-1 text-xs text-muted-foreground">{fator.descricao}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
@@ -79,7 +79,7 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
       </div>
 
       {fatores.length === 0 && (
-        <p className="rounded-2xl border border-border/30 p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-border p-6 text-center text-sm text-muted-foreground">
           Nenhum fator cadastrado neste plano.
         </p>
       )}

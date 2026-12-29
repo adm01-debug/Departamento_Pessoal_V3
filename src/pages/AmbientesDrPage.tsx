@@ -77,14 +77,14 @@ function CartaoAmbiente({
   return (
     <Card
       className={cn(
-        'rounded-2xl border border-border/40',
+        'rounded-2xl border border-border',
         ambiente.rpo.estourou && 'border-destructive/60 bg-destructive/5',
         selecionado && 'ring-2 ring-primary'
       )}
       data-testid={`ambiente-${ambiente.env_name}`}
     >
       <CardHeader className="pb-2">
-        <CardTitle className="flex flex-wrap items-center gap-2 font-display text-base">
+        <CardTitle className="text-heading flex flex-wrap items-center gap-2 font-display">
           {ambiente.env_name}
           {ambiente.is_production && <Badge variant="destructive">Produção</Badge>}
           <Badge variant={ambiente.ci_allowed ? 'success' : 'outline'}>
@@ -235,7 +235,7 @@ export default function AmbientesDrPage() {
         <div
           className={cn(
             'rounded-xl border p-3',
-            passo.is_destructive ? 'border-destructive/60 bg-destructive/5' : 'border-border/50 bg-muted/10'
+            passo.is_destructive ? 'border-destructive/60 bg-destructive/5' : 'border-border bg-muted/10'
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -353,12 +353,13 @@ export default function AmbientesDrPage() {
     <>
       <PageTitle title="Ambientes e DR" description="Ambientes, RTO/RPO e runbook de backup e recuperação" />
       <PageLayout
+        backTo="/configuracoes"
         title="Ambientes e DR"
         description="RTO/RPO por ambiente e o runbook de backup e recuperação, em ordem de execução"
         icon={<ServerCog className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Label htmlFor="modo-ensaio" className="font-body text-sm">
               Executar ensaio de DR
             </Label>
@@ -373,7 +374,7 @@ export default function AmbientesDrPage() {
           </div>
         }
       >
-        <Card className="mb-6 rounded-2xl border border-border/40">
+        <Card className="mb-6 rounded-2xl border">
           <CardContent className="flex items-start gap-2 p-4">
             <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <p className="font-body text-sm text-muted-foreground">
@@ -441,9 +442,9 @@ export default function AmbientesDrPage() {
                 const obrigatorios = grupo.passos.filter(passoObrigatorio);
                 const pendentes = passosObrigatoriosPendentes(grupo, concluidos);
                 return (
-                  <Card key={grupo.fase.id} className="rounded-2xl border border-border/40">
+                  <Card key={grupo.fase.id} className="rounded-2xl border">
                     <CardHeader className="pb-3">
-                      <CardTitle className="flex flex-wrap items-center gap-2 font-display text-base">
+                      <CardTitle className="text-heading flex flex-wrap items-center gap-2 font-display">
                         {!faseLiberada && <Lock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
                         {grupo.fase.titulo}
                         <Badge variant={pendentes.length === 0 ? 'success' : 'outline'}>

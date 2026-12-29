@@ -4,13 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import {
-  encodeCursor,
-  parseCursor,
-  buildCursorQuery,
-  extractNextCursor,
-  useCursorPagination,
-} from './cursor';
+import { encodeCursor, parseCursor, buildCursorQuery, extractNextCursor, useCursorPagination } from './cursor';
 
 describe('encodeCursor', () => {
   it('encode/decodes string values correctly', () => {

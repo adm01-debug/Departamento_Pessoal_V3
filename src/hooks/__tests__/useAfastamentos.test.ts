@@ -26,7 +26,9 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe('useAfastamentos', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns afastamentos array', async () => {
     const { result } = renderHook(() => useAfastamentos(), { wrapper });

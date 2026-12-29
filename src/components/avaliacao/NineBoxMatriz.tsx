@@ -108,7 +108,7 @@ export function NineBoxMatriz({ porQuadrante, indice = 3, onAbrirQuadrante }: Ni
   return (
     <motion.div
       {...entradaCard(indice)}
-      className="min-w-0 self-start rounded-xl border border-border/60 bg-gradient-to-b from-card to-card/60 p-3 shadow-elevated"
+      className="min-w-0 self-start rounded-xl border border-border bg-gradient-to-b from-card to-card/60 p-3 shadow-elevated"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">

@@ -48,7 +48,7 @@ import {
  * convertido em percentual.
  *
  * Mesmo idioma visual do dialog irmão (`FeedbackDetalheDialog`): caixa
- * `max-w-2xl`, blocos `rounded-lg border border-border/50 bg-background/50 p-3`.
+ * `max-w-2xl`, blocos `rounded-lg border border-border bg-background/50 p-3`.
  *
  * ── ANIMAÇÃO: A MESMA JANELA "PENDÊNCIAS" ───────────────────────────────────
  * A casca NÃO usa o `DialogContent` do Design System (que monta caixa e véu sem
@@ -107,7 +107,7 @@ function Bloco({
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-1.5 rounded-lg border border-border/50 bg-background/50 p-3">
+    <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3">
       <p
         className={cn(
           'flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider',
@@ -160,7 +160,7 @@ export function PdiDetalheDialog({
                 nascer ancorado no topo, como em "Pendências". */}
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 grid w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg"
+                className="fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]"
                 style={{ transformOrigin: 'top center' }}
                 variants={shellVariants}
                 initial="closed"
@@ -190,15 +190,15 @@ export function PdiDetalheDialog({
                         <img
                           src={item.foto}
                           alt=""
-                          className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-inset ring-border/60"
+                          className="w-11 shrink-0 rounded-full object-cover ring-1 ring-inset ring-border/60"
                         />
                       ) : (
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20">
+                        <span className="flex w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20">
                           {iniciais(item.colaborador)}
                         </span>
                       )}
                       <div className="min-w-0 flex-1">
-                        <DialogTitle className="font-display text-base">{item.titulo}</DialogTitle>
+                        <DialogTitle>{item.titulo}</DialogTitle>
                         <DialogDescription className="text-[11px]">
                           {item.colaborador}
                           {local ? ` · ${local}` : ''}

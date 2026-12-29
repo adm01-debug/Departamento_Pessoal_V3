@@ -145,8 +145,8 @@ const VAZIO: Record<GrupoTurma, { titulo: string; descricao: string }> = {
 function ColunaVazia({ coluna }: { coluna: ColunaTurma }) {
   const Icone = coluna.icone;
   return (
-    <div className="flex min-h-[170px] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border/50 bg-card/20 px-4 py-7 text-center">
-      <span className="mb-1 flex h-10 w-10 items-center justify-center rounded-full border border-border/50 bg-muted/30 text-muted-foreground">
+    <div className="flex min-h-[170px] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-card/20 px-4 py-7 text-center">
+      <span className="mb-1 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted/30 text-muted-foreground">
         <Icone className="h-4 w-4" aria-hidden />
       </span>
       <p className="text-[12px] font-medium text-foreground">{VAZIO[coluna.chave].titulo}</p>
@@ -165,7 +165,7 @@ function TurmasSkeleton() {
         <div key={coluna} className="flex min-w-0 flex-col gap-2">
           {/* Placeholder da faixa de status: mesma altura/raio do cabeçalho real,
               para a coluna não “pular” quando os dados chegam. */}
-          <div className="flex h-[58px] items-center gap-2.5 rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
+          <div className="flex h-[58px] items-center gap-2.5 rounded-xl border border-border bg-muted/20 px-3 py-2.5">
             <div className="h-[18px] w-[18px] shrink-0 rounded bg-muted/50 motion-safe:animate-pulse" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="h-3 w-32 rounded bg-muted/50 motion-safe:animate-pulse" />
@@ -176,7 +176,7 @@ function TurmasSkeleton() {
           {Array.from({ length: 2 }, (_, card) => (
             <div
               key={card}
-              className="overflow-hidden rounded-xl border border-border/40 bg-card/30 motion-safe:animate-pulse"
+              className="overflow-hidden rounded-xl border border-border bg-card/30 motion-safe:animate-pulse"
             >
               <div className="h-[104px] bg-muted/40" />
               <div className="space-y-2 p-3">
@@ -189,7 +189,7 @@ function TurmasSkeleton() {
           ))}
         </div>
       ))}
-      <div className="h-[340px] rounded-xl border border-border/40 bg-card/30 motion-safe:animate-pulse" />
+      <div className="h-[340px] rounded-xl border border-border bg-card/30 motion-safe:animate-pulse" />
     </div>
   );
 }
@@ -213,7 +213,7 @@ function TurmasErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
           type="button"
           variant="outline"
           onClick={onTentarNovamente}
-          className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
+          className="mt-4 gap-2 rounded-lg px-3.5 text-[11.5px]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
@@ -335,7 +335,7 @@ export function TurmasPainel({
       />
 
       {filtroAtivo && filtradas.length === 0 && !carregando && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-border/50 bg-card/30 px-3 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-border bg-card/30 px-3 py-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
             <Search className="h-4 w-4" aria-hidden />
           </span>

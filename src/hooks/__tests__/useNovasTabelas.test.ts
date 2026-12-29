@@ -208,7 +208,8 @@ describe('useRegistrarBatida', () => {
         colaborador_id: 'col-1',
         data: '2026-01-01',
         hora: '08:00',
-        ordem: 1,
+        empresa_id: 'emp-1',
+        motivo_ajuste: 'esqueceu de bater',
       });
     });
 

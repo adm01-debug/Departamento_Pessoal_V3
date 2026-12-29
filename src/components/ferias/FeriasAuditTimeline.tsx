@@ -101,17 +101,17 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
   return (
     <div className="space-y-4">
       <Tabs value={filtro} onValueChange={setFiltro} className="w-full">
-        <TabsList className="grid grid-cols-4 bg-muted/50 rounded-xl h-8 p-1">
-          <TabsTrigger value="all" className="text-[10px] rounded-lg">
+        <TabsList className="grid grid-cols-4 p-1">
+          <TabsTrigger value="all" className="text-[10px]">
             Tudo
           </TabsTrigger>
-          <TabsTrigger value="criacao" className="text-[10px] rounded-lg">
+          <TabsTrigger value="criacao" className="text-[10px]">
             Criação
           </TabsTrigger>
-          <TabsTrigger value="aprovacao" className="text-[10px] rounded-lg">
+          <TabsTrigger value="aprovacao" className="text-[10px]">
             Aprovação
           </TabsTrigger>
-          <TabsTrigger value="alteracao" className="text-[10px] rounded-lg">
+          <TabsTrigger value="alteracao" className="text-[10px]">
             Ajustes
           </TabsTrigger>
         </TabsList>
@@ -137,10 +137,10 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
                 >
                   {aprov.status === 'aprovado' ? <Check className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
                 </div>
-                <div className="p-3 rounded-xl border border-border/20 bg-muted/10 hover:bg-muted/20 transition-colors space-y-2">
+                <div className="p-3 rounded-xl border border-border bg-muted/10 hover:bg-muted/20 transition-colors space-y-2">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-bold font-display uppercase tracking-tight">Aprovação {aprov.nivel}</p>
-                    <span className="text-[10px] text-muted-foreground font-body bg-background px-1.5 py-0.5 rounded-md border border-border/40">
+                    <span className="text-[10px] text-muted-foreground font-body bg-background px-1.5 py-0.5 rounded-md border border-border">
                       {aprov.created_at
                         ? format(new Date(aprov.created_at), "dd 'de' MMM, HH:mm", { locale: ptBR })
                         : '—'}
@@ -163,10 +163,10 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
                   <div className="absolute left-0 p-2 rounded-full bg-background border border-border shadow-xs z-10 transition-transform hover:scale-110">
                     {getIcon(log.acao, dados)}
                   </div>
-                  <div className="p-3 rounded-xl border border-border/20 bg-muted/10 hover:bg-muted/20 transition-colors space-y-2">
+                  <div className="p-3 rounded-xl border border-border bg-muted/10 hover:bg-muted/20 transition-colors space-y-2">
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-bold font-display">{formatPayload(log)}</p>
-                      <span className="text-[10px] text-muted-foreground font-body bg-background px-1.5 py-0.5 rounded-md border border-border/40">
+                      <span className="text-[10px] text-muted-foreground font-body bg-background px-1.5 py-0.5 rounded-md border border-border">
                         {format(new Date(log.created_at), "dd 'de' MMM, HH:mm", { locale: ptBR })}
                       </span>
                     </div>

@@ -24,7 +24,7 @@ const irrf2027 = [
 
 describe('faixas do banco alimentam o cálculo', () => {
   it('sem override, o exercício não homologado em código continua recusado', () => {
-    expect(() => calcularINSS(5000, 2027)).toThrow(/não homologada/);
+    expect(() => calcularINSS(5000, 2028)).toThrow(/não homologada/);
   });
 
   it('com override, o exercício do banco passa a ser calculado', () => {

@@ -14,21 +14,21 @@ interface NodeInspectorProps {
 
 export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: NodeInspectorProps) {
   return (
-    <Card className="w-64 flex-shrink-0 rounded-2xl border-border/30 overflow-hidden">
-      <div className="bg-muted/30 px-3 py-2 border-b border-border/30 flex items-center justify-between">
+    <Card className="w-64 flex-shrink-0 rounded-2xl overflow-hidden">
+      <div className="bg-muted/30 px-3 py-2 border-b border-border flex items-center justify-between">
         <p className="text-xs font-bold font-display text-muted-foreground uppercase tracking-wide">Propriedades</p>
         <Button
           aria-label="Fechar painel de propriedades"
           title="Fechar painel de propriedades"
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 rounded-lg"
+          className="w-6 p-0 rounded-lg"
           onClick={onClose}
         >
           <X className="h-3 w-3" />
         </Button>
       </div>
-      <CardContent className="p-3 space-y-3">
+      <CardContent className="space-y-3">
         <div>
           <Label htmlFor="wf-node-nome" className="text-xs font-body">
             Nome
@@ -212,11 +212,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
           </div>
         )}
 
-        <div className="border-t border-border/30 pt-2">
+        <div className="border-t border-border pt-2">
           <Button
             variant="destructive"
             size="sm"
-            className="w-full h-7 rounded-lg text-xs font-body"
+            className="w-full  rounded-lg text-xs font-body"
             onClick={() => onDelete(selectedNode.id)}
           >
             <Trash2 className="h-3 w-3 mr-1" />

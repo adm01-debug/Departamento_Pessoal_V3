@@ -126,7 +126,7 @@ export function PendenciasAprovacao({
 
   if (pendencias.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border/40 px-6 py-12 text-center">
+      <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-12 text-center">
         <CheckCircle2 className="h-6 w-6 text-muted-foreground" />
         <p className="text-[13px] font-medium">Nenhuma avaliação na fila de aprovação</p>
         <p className="max-w-md text-[11px] text-muted-foreground">

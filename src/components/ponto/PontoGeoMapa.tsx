@@ -205,9 +205,9 @@ function DicaMarcador({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduzido ? 0 : 0.15, ease: 'easeOut' }}
       style={{ left: x, top: y }}
-      className="pointer-events-none absolute z-[600] w-[206px] -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-lg border border-border/60 bg-popover px-2.5 py-2 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.85)]"
+      className="pointer-events-none absolute z-[600] w-[206px] -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-lg border border-border bg-popover px-2.5 py-2 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.85)]"
     >
-      <div className="flex items-start justify-between gap-1 border-b border-border/40 pb-1">
+      <div className="flex items-start justify-between gap-1 border-b border-border pb-1">
         <p className="min-w-0 truncate text-[11px] font-semibold leading-tight text-foreground">
           {ponto.colaboradorNome}
         </p>
@@ -228,7 +228,7 @@ function DicaMarcador({
         <LinhaDica rotulo="Origem" valor={rotuloOrigemGeo(ponto.origem)} />
       </div>
 
-      <div className="mt-1.5 flex items-center gap-1 border-t border-border/40 pt-1.5">
+      <div className="mt-1.5 flex items-center gap-1 border-t border-border pt-1.5">
         <Badge variant={ponto.dentroRaio ? 'success' : 'destructive'} size="sm" className="gap-1 px-1.5 py-0">
           {ponto.dentroRaio ? 'Dentro do raio' : 'Fora do raio'}
         </Badge>
@@ -241,8 +241,10 @@ function DicaMarcador({
 function LinhaDica({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[10px] leading-none text-muted-foreground">{rotulo}</span>
-      <span className="shrink-0 text-[10px] font-semibold leading-none tabular-nums text-foreground">{valor}</span>
+      <span className="text-caption leading-none text-muted-foreground">{rotulo}</span>
+      <span className="shrink-0 text-body text-numeric font-semibold leading-none tabular-nums text-foreground">
+        {valor}
+      </span>
     </div>
   );
 }
@@ -250,7 +252,7 @@ function LinhaDica({ rotulo, valor }: { rotulo: string; valor: string }) {
 /** Item da legenda do rodapé do mapa. */
 function ItemLegenda({ cor, rotulo }: { cor: string; rotulo: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[10px] leading-none text-muted-foreground">
+    <span className="inline-flex items-center gap-1.5 text-caption leading-none text-muted-foreground">
       <span className={cn('h-2 w-2 shrink-0 rounded-full', cor)} aria-hidden="true" />
       {rotulo}
     </span>
@@ -554,7 +556,7 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
   };
 
   return (
-    <div className={cn('geo-mapa relative h-full w-full', modo === 'satelite' && 'geo-mapa--satelite')}>
+    <div className={cn('geo-mapa relative isolate h-full w-full', modo === 'satelite' && 'geo-mapa--satelite')}>
       <div className="h-full w-full" ref={containerRef} />
 
       {/* Calor: canvas sobreposto aos tiles, abaixo dos controles e da dica. */}
@@ -589,14 +591,14 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
       {/* Rodapé: unidade de referência + legenda (o canto direito é da escala). */}
       <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[500] flex flex-wrap items-end justify-between gap-2 pr-24">
         <div className={cn('pointer-events-auto flex items-center gap-2 px-2.5 py-1.5', PELE_SOBRE_MAPA)}>
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-primary/15 text-primary">
+          <span className="grid w-7 shrink-0 place-items-center rounded-md bg-primary/15 text-primary">
             <Building2 className="h-3.5 w-3.5" />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[11px] font-semibold leading-tight text-foreground">
+            <span className="block truncate text-caption font-semibold leading-tight text-foreground">
               {unidade.nome}
             </span>
-            <span className="block text-[10px] leading-tight text-muted-foreground">
+            <span className="block text-caption leading-tight text-muted-foreground">
               Raio: {formatarDistancia(unidade.raioMetros)}
             </span>
           </span>
@@ -609,7 +611,7 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
             rotulo={`Fora do raio (${pontos.filter((p) => !p.dentroRaio).length})`}
           />
           {camadas.perimetro && (
-            <span className="inline-flex items-center gap-1.5 text-[10px] leading-none text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-caption leading-none text-muted-foreground">
               <span className="h-0 w-4 shrink-0 border-t-2 border-dashed border-primary" aria-hidden="true" />
               Perímetro ({formatarDistancia(unidade.raioMetros)})
             </span>

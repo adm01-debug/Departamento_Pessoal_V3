@@ -26,7 +26,7 @@ export const pontosService = {
   // Monitoring and Audit
   monitor: pontoMonitorService,
   audit: pontoAuditService,
-  
+
   // Offline support
-  offline: pontoOfflineService
+  offline: pontoOfflineService,
 };

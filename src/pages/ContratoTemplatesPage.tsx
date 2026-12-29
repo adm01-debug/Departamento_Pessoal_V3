@@ -10,11 +10,14 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { FileText, Plus, Copy, Trash2, Eye, Pencil } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useContratoTemplates } from '@/hooks/useContratoTemplates';
 import { TIPO_CONTRATO_LABELS, type ContratoTemplate, type TipoContrato } from '@/services/contratoTemplateService';
 import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
 import { ContratosVencendoPanel } from '@/components/contratos/ContratosVencendoPanel';
 import { ContratosAssinaturaKPICard } from '@/components/contratos/ContratosAssinaturaKPICard';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const PLACEHOLDERS = [
   { key: 'empresa.razao_social', label: 'Razão social' },
@@ -40,7 +43,7 @@ const EMPTY: Partial<ContratoTemplate> = {
 
 export default function ContratoTemplatesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
-  const { templates, isLoading, salvar, duplicar, excluir } = useContratoTemplates();
+  const { templates, isLoading, isError, refetch, salvar, duplicar, excluir } = useContratoTemplates();
   const [openEditor, setOpenEditor] = useState(false);
   const [openPreview, setOpenPreview] = useState<ContratoTemplate | null>(null);
   const [form, setForm] = useState<Partial<ContratoTemplate>>(EMPTY);
@@ -67,22 +70,16 @@ export default function ContratoTemplatesPage() {
   };
 
   return (
-    <div className="container mx-auto py-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FileText className="h-6 w-6 text-primary" />
-            Modelos de Contrato
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Templates parametrizáveis por tipo de contrato e cargo. Usados na geração automática no fluxo de admissão.
-          </p>
-        </div>
+    <PageLayout
+      title="Modelos de Contrato"
+      description="Templates parametrizáveis por tipo de contrato e cargo. Usados na geração automática no fluxo de admissão."
+      icon={<FileText className="h-5 w-5 text-primary-foreground" />}
+      actions={
         <Button onClick={onNew}>
           <Plus className="h-4 w-4 mr-2" /> Novo modelo
         </Button>
-      </div>
-
+      }
+    >
       <ContratosVencendoPanel />
       <ContratosAssinaturaKPICard />
 
@@ -93,8 +90,19 @@ export default function ContratoTemplatesPage() {
         <CardContent>
           {isLoading ? (
             <p className="text-muted-foreground">Carregando…</p>
+          ) : isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar os modelos de contrato"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : templates.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum modelo cadastrado.</p>
+            <EmptyState
+              className="py-12"
+              icon={FileText}
+              title="Nenhum modelo cadastrado"
+              description="Crie um modelo para gerar contratos a partir de uma lista de campos."
+            />
           ) : (
             <div className="space-y-2">
               {templates.map((t) => (
@@ -145,7 +153,7 @@ export default function ContratoTemplatesPage() {
 
       {/* Editor */}
       <Dialog open={openEditor} onOpenChange={setOpenEditor}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent size="xl">
           <DialogHeader>
             <DialogTitle>{form.id ? 'Editar modelo' : 'Novo modelo'}</DialogTitle>
           </DialogHeader>
@@ -229,7 +237,7 @@ export default function ContratoTemplatesPage() {
 
       {/* Preview */}
       <Dialog open={!!openPreview} onOpenChange={(o) => !o && setOpenPreview(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Pré-visualização — {openPreview?.nome}</DialogTitle>
           </DialogHeader>
@@ -239,6 +247,6 @@ export default function ContratoTemplatesPage() {
           />
         </DialogContent>
       </Dialog>
-    </div>
+    </PageLayout>
   );
 }

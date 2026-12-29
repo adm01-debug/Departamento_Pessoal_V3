@@ -92,6 +92,7 @@ import { NovaAdmissaoDialog } from './NovaAdmissaoDialog';
 import { useContratacaoDigital } from '@/hooks/useContratacaoDigital';
 import { useAdmissaoWorkflow } from '@/hooks/useAdmissaoWorkflow';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAuth } from '@/hooks/useAuth';
 import { admissaoService } from '@/services/admissaoService';
 import { contratacaoService } from '@/services/contratacaoService';
 import { contratoTemplateService } from '@/services/contratoTemplateService';
@@ -335,11 +336,11 @@ function LinhaCampo({
  * `bg-background/50` — e `--background` (hsl 216 48% 8%) é MAIS ESCURO que o
  * `--card` — então os cards ficam um degrau ABAIXO da superfície do modal, como
  * painéis discretos embutidos no mesmo plano, em vez de "caixas claras"
- * flutuando. A separação vem de uma borda sutil (`border-border/40`) e de uma
+ * flutuando. A separação vem de uma borda sutil (`border-border`) e de uma
  * sombra curta e quase imperceptível; SEM gradiente, SEM realce claro e SEM
  * glow. O destaque deve vir do CONTEÚDO, não do fundo.
  */
-const CARD_PANEL = 'rounded-2xl border border-border/40 bg-background/50 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
+const CARD_PANEL = 'rounded-2xl border border-border bg-background/50 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
 
 /**
  * Preenchimento do painel "Progresso da Admissão" — o ÚNICO bloco "herói" do
@@ -362,7 +363,7 @@ const CARD_PANEL = 'rounded-2xl border border-border/40 bg-background/50 p-4 sha
  */
 const FUNDO_PROGRESSO = 'bg-background/60';
 
-const CARD_PROGRESSO = `rounded-2xl border border-border/70 ${FUNDO_PROGRESSO} px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.4)]`;
+const CARD_PROGRESSO = `rounded-2xl border border-border ${FUNDO_PROGRESSO} px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.4)]`;
 
 /**
  * Base OPAQUE do miolo dos nós do stepper. O visual vazado do círculo depende de
@@ -519,7 +520,7 @@ const RECUO_SCROLL = 12;
 /**
  * Destaque TEMPORÁRIO do destino: linha da `--primary` sobre o fundo do próprio
  * card (nenhum glow, nenhuma faixa nova). As duas classes vencem as do
- * `CARD_PANEL` no `cn()` — `border-primary/40` sobre `border-border/40` e
+ * `CARD_PANEL` no `cn()` — `border-primary/40` sobre `border-border` e
  * `bg-primary/5` sobre `bg-background/50` —, então o card continua idêntico
  * quando o destaque sai.
  */
@@ -574,6 +575,17 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
     [admissao, edicao]
   );
 
+  /**
+   * Janela do RH: o antigo diálogo aninhado de documentos passava `isAdmin` fixo
+   * ao checklist, e é isso que habilita a validação do documento enviado. Ao
+   * mudar de lugar, o `true` fixo veio junto e passou a valer para QUALQUER
+   * usuário que abrisse a janela. O papel vem do `useAuth`, que o resolve de
+   * `user.roles` (AuthContext.tsx:441) e devolve `false` por padrão.
+   *
+   * Fica aqui, com os demais hooks e ANTES do `if (!a) return null`: hook depois
+   * de early return muda de ordem entre renders (react-hooks/rules-of-hooks).
+   */
+  const { isAdmin } = useAuth();
   const documentos = useMemo(() => documentosDaAdmissao(a), [a]);
   const progresso = useMemo(() => progressoDaAdmissao(a), [a]);
   const historico = useMemo(() => (workflow?.historico ?? []) as EventoHistorico[], [workflow]);
@@ -599,13 +611,6 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
   const responsavel = (meta?.responsavel ?? '').trim() || 'Não atribuído';
   const proximaAcao = proximaAcaoDaEtapa(a.etapa);
   const docsConcluidos = documentos.filter((d) => d.status === 'validado').length;
-  /**
-   * Janela do RH: o antigo diálogo aninhado de documentos passava `isAdmin` fixo
-   * ao checklist, e é isso que habilita a validação do documento enviado. A ação
-   * continua sendo a MESMA (`handleValidar` → `validarDocumento`), só mudou de
-   * lugar — agora vive na linha expandida do próprio documento.
-   */
-  const isAdmin = true;
   const esocialEnviado = a.status_esocial === 'enviado';
   const terminal = a.etapa === 'concluida' || a.etapa === 'cancelada';
   const dias = diasAteHoje(a.data_prevista, inicioDoDia(new Date()));
@@ -773,7 +778,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
               </DialogPrimitive.Overlay>
               <DialogPrimitive.Content asChild forceMount>
                 <motion.div
-                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border/40 bg-card p-0 shadow-2xl sm:rounded-lg"
+                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border bg-card p-0 shadow-2xl sm:rounded-lg"
                   style={{ transformOrigin: 'top center' }}
                   variants={SHELL_CASCATA}
                   initial="closed"
@@ -794,7 +799,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                     {/* HEADER (fixo) */}
                     <MotionDialogHeader
                       variants={cascadeItemVariants}
-                      className="shrink-0 space-y-0 border-b border-border/30 bg-muted/20 px-6 py-4 text-left"
+                      className="shrink-0 space-y-0 border-b border-border bg-muted/20 px-6 py-4 text-left"
                     >
                       <div className="flex items-start gap-4">
                         {/* BLOCO PRINCIPAL (esquerda) — avatar + identificação do
@@ -805,11 +810,11 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </div>
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex min-w-0 items-center gap-2">
-                              <DialogTitle className="truncate font-display text-lg">{a.nome}</DialogTitle>
+                              <DialogTitle className="truncate">{a.nome}</DialogTitle>
                               <Badge
                                 variant="outline"
                                 className={cn(
-                                  'shrink-0 border-0 px-2 py-0.5 text-[10px] font-medium uppercase tracking-widest',
+                                  'shrink-0 border-0 px-2 py-0.5 text-overline font-medium',
                                   ETAPA_BADGE[a.etapa] ?? 'bg-muted/60 text-muted-foreground'
                                 )}
                               >
@@ -827,7 +832,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 {a.departamento || 'Departamento não informado'}
                               </span>
                             </DialogDescription>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-[11px] text-muted-foreground">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-caption text-muted-foreground">
                               <span className="inline-flex items-center gap-1">
                                 <CalendarDays className="h-3.5 w-3.5" />
                                 Iniciada em {formatDateLong(a.created_at)}
@@ -852,7 +857,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 shrink-0 gap-2 text-xs"
+                            className="shrink-0 gap-2 text-xs"
                             onClick={handleCopiarLinkPortal}
                             disabled={copiandoLink || terminal}
                             title={
@@ -890,7 +895,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <Zap className="h-4 w-4 text-primary" /> Progresso da Admissão
                           </h3>
                           <p className="flex items-center gap-3 whitespace-nowrap leading-none">
-                            <span className="text-[11px] font-normal text-muted-foreground">
+                            <span className="text-caption font-normal text-muted-foreground">
                               {progresso.concluidas} de {ETAPAS_PROGRESSO.length} etapas concluídas
                             </span>
                             <span className="text-base font-semibold text-foreground">{progresso.percentual}%</span>
@@ -955,7 +960,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 )}
                                 <span
                                   className={cn(
-                                    'mt-2 whitespace-nowrap text-center text-[10px] leading-tight',
+                                    'mt-2 whitespace-nowrap text-center text-caption leading-tight',
                                     no.ativa
                                       ? 'font-medium text-primary'
                                       : no.concluida
@@ -965,7 +970,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 >
                                   {no.label}
                                 </span>
-                                <span className="mt-0.5 text-center text-[10px] leading-none tabular-nums text-muted-foreground">
+                                <span className="mt-0.5 text-center text-body text-numeric leading-none tabular-nums text-muted-foreground">
                                   {no.data || '–'}
                                 </span>
                               </div>
@@ -980,7 +985,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           <Zap className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-[10px] font-medium uppercase tracking-widest text-info">Próxima ação</p>
+                          <p className="text-overline font-medium text-info">Próxima ação</p>
                           <p className="truncate text-sm font-medium text-foreground">{proximaAcao}</p>
                           <p className="truncate text-xs text-muted-foreground">
                             {a.observacoes || 'Siga a etapa atual para destravar o processo.'}
@@ -992,7 +997,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </span>
                           <span className="font-medium text-foreground">{responsavel}</span>
                         </div>
-                        <div className="hidden shrink-0 flex-col gap-0.5 border-l border-border/40 pl-4 pr-1 text-xs md:flex">
+                        <div className="hidden shrink-0 flex-col gap-0.5 border-l border-border pl-4 pr-1 text-xs md:flex">
                           <span className="inline-flex items-center gap-1 text-muted-foreground">
                             <CalendarClock className="h-3.5 w-3.5" /> Prazo
                           </span>
@@ -1092,7 +1097,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               {gerandoContrato ? 'Gerando...' : 'Gerar contrato'}
                             </Button>
                           </div>
-                          <ul className="-mx-2 divide-y divide-border/10">
+                          <ul className="-mx-2 divide-y divide-border">
                             {documentos.map((doc) => {
                               const st = DOC_STATUS[doc.status] ?? DOC_STATUS.pendente;
                               const aberto = docExpandido === doc.id;
@@ -1112,7 +1117,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                     <span className={cn('shrink-0 text-xs', st.className)}>{st.label}</span>
                                     <ChevronRight
                                       className={cn(
-                                        'h-4 w-4 shrink-0 text-muted-foreground/40 transition-transform',
+                                        'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
                                         aberto && 'rotate-90'
                                       )}
                                     />
@@ -1125,7 +1130,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                       <Badge
                                         variant="outline"
                                         className={cn(
-                                          'px-1.5 py-0 text-[9px] font-medium uppercase tracking-wider',
+                                          'px-1.5 py-0 text-overline font-medium',
                                           doc.obrigatorio
                                             ? 'border-destructive-vivid/20 bg-destructive-vivid/5 text-destructive-vivid'
                                             : 'text-muted-foreground'
@@ -1134,7 +1139,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                         {doc.obrigatorio ? 'Obrigatório' : 'Opcional'}
                                       </Badge>
                                       {doc.observacao && (
-                                        <span className="inline-flex items-center gap-1 text-[10px] italic text-muted-foreground">
+                                        <span className="inline-flex items-center gap-1 text-caption italic text-muted-foreground">
                                           <AlertCircle className="h-3 w-3" /> {doc.observacao}
                                         </span>
                                       )}
@@ -1147,14 +1152,14 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                                   variant="ghost"
                                                   size="icon"
                                                   aria-label="Aprovar"
-                                                  className="h-7 w-7 rounded-lg text-success hover:bg-success/10"
+                                                  className="w-7 rounded-lg text-success hover:bg-success/10"
                                                   onClick={() => handleValidar(doc.tipo || doc.id, 'validado')}
                                                 >
                                                   <CheckCircle2 className="h-4 w-4" />
                                                 </Button>
                                               </TooltipTrigger>
                                               <TooltipContent>
-                                                <p className="text-[10px]">Validar Documento</p>
+                                                <p className="text-caption">Validar Documento</p>
                                               </TooltipContent>
                                             </Tooltip>
                                             <Tooltip>
@@ -1163,14 +1168,14 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                                   variant="ghost"
                                                   size="icon"
                                                   aria-label="Rejeitar"
-                                                  className="h-7 w-7 rounded-lg text-destructive-vivid hover:bg-destructive-vivid/10"
+                                                  className="w-7 rounded-lg text-destructive-vivid hover:bg-destructive-vivid/10"
                                                   onClick={() => handleValidar(doc.tipo || doc.id, 'rejeitado')}
                                                 >
                                                   <XCircle className="h-4 w-4" />
                                                 </Button>
                                               </TooltipTrigger>
                                               <TooltipContent>
-                                                <p className="text-[10px]">Rejeitar Documento</p>
+                                                <p className="text-caption">Rejeitar Documento</p>
                                               </TooltipContent>
                                             </Tooltip>
                                           </div>
@@ -1186,7 +1191,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               /contratacao. O registro sempre existiu em
                               `documentos_admissao`, mas nenhuma tela o lia — daí o
                               RH nunca conseguia abrir o documento enviado. */}
-                          <div className="mt-3 border-t border-border/40 pt-2">
+                          <div className="mt-3 border-t border-border pt-2">
                             <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                               Arquivos enviados pelo candidato
                             </h4>
@@ -1208,11 +1213,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <h3 className="inline-flex items-center gap-2 font-display text-sm font-medium">
                               <ShieldCheck className="h-4 w-4 text-success" /> eSocial
                             </h3>
-                            <Badge
-                              variant={esocialEnviado ? 'success' : 'warning'}
-                              size="sm"
-                              className="text-[10px] uppercase tracking-wider"
-                            >
+                            <Badge variant={esocialEnviado ? 'success' : 'warning'} size="sm" className="text-overline">
                               {esocialEnviado ? 'Transmitido' : 'Não transmitido'}
                             </Badge>
                           </div>
@@ -1307,7 +1308,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                         <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
                                           {h.acao}
                                         </span>
-                                        <span className="shrink-0 tabular-nums text-[10px] text-muted-foreground">
+                                        <span className="shrink-0 tabular-nums text-body text-numeric text-muted-foreground">
                                           {formatDateTime(h.created_at)}
                                         </span>
                                       </div>
@@ -1327,7 +1328,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                               type="button"
                                               aria-expanded={expandido}
                                               onClick={() => setEventoExpandido(expandido ? null : h.id)}
-                                              className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-medium text-primary hover:underline"
+                                              className="mt-0.5 inline-flex items-center gap-0.5 text-caption font-medium text-primary hover:underline"
                                             >
                                               {expandido ? 'Ver menos' : 'Ver mais'}
                                               <ChevronRight
@@ -1338,7 +1339,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                         </>
                                       )}
                                       {autor && (
-                                        <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+                                        <span className="mt-0.5 inline-flex items-center gap-1 text-caption text-muted-foreground">
                                           <User className="h-3 w-3" /> {autor}
                                         </span>
                                       )}
@@ -1355,7 +1356,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                     {/* FOOTER (fixo) */}
                     <MotionDialogFooter
                       variants={cascadeItemVariants}
-                      className="shrink-0 flex-row items-center justify-between gap-3 space-x-0 border-t border-border/40 bg-muted/30 px-6 py-3 shadow-[0_-1px_2px_rgba(0,0,0,0.35)] sm:justify-between"
+                      className="shrink-0 flex-row items-center justify-between gap-3 space-x-0 border-t border-border bg-muted/30 px-6 py-3 shadow-[0_-1px_2px_rgba(0,0,0,0.35)] sm:justify-between"
                     >
                       <Button
                         variant="ghost"
@@ -1401,7 +1402,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                       (`right-3 top-3`, 28px) para o header continuar com a faixa
                       reservada (`ACOES_HEADER`). Fica por último no DOM, como no
                       `DialogContent`, para não mudar a ordem de foco. */}
-                  <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                  <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                     <X className="h-4 w-4" />
                     <span className="sr-only">Fechar</span>
                   </DialogPrimitive.Close>

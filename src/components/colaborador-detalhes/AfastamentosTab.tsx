@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { format } from 'date-fns';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -53,7 +54,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
   // falhou apareceria como colaborador sem afastamento nenhum.
   if (isError) {
     return (
-      <Card className="rounded-2xl border border-border/30 shadow-elevated">
+      <Card className="rounded-2xl border shadow-elevated">
         <CardContent className="p-6">
           <p className="text-sm text-muted-foreground">Não foi possível carregar os afastamentos. Tente novamente.</p>
         </CardContent>
@@ -67,7 +68,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
+      <Card className="overflow-hidden rounded-2xl border shadow-elevated">
         <CardContent className="p-6">
           <p className="mb-3 text-sm font-medium">Situação atual</p>
           {atual ? (
@@ -78,7 +79,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
               <p>Início: {dataBR(atual.data_inicio)}</p>
               <p>Previsão de retorno: {atual.data_fim_prevista ? dataBR(atual.data_fim_prevista) : 'não informada'}</p>
               <p className="flex items-center gap-2">
-                Status: <Badge>{atual.status ?? 'não informado'}</Badge>
+                Status: <StatusBadge status={atual.status ?? 'não informado'} />
               </p>
             </div>
           ) : (
@@ -87,7 +88,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
         </CardContent>
       </Card>
 
-      <Card className="overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
+      <Card className="overflow-hidden rounded-2xl border shadow-elevated">
         <CardContent className="space-y-3 p-6">
           <p className="text-sm font-medium">Histórico (últimos 12 meses)</p>
           {historico.length === 0 ? (

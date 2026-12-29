@@ -132,7 +132,7 @@ export const PELE_QUADRANTE: Record<QuadranteKey, PeleQuadrante> = {
     borda: 'border-[hsl(var(--chart-3)/0.40)] hover:border-[hsl(var(--chart-3)/0.70)]',
   },
   '3-1': { tinta: 'text-warning', caixa: 'bg-warning/[0.07]', borda: 'border-warning/30 hover:border-warning/60' },
-  '2-1': { tinta: 'text-muted-foreground', caixa: 'bg-muted/30', borda: 'border-border/50 hover:border-border' },
+  '2-1': { tinta: 'text-muted-foreground', caixa: 'bg-muted/30', borda: 'border-border hover:border-border' },
   '1-1': {
     tinta: 'text-destructive-vivid',
     caixa: 'bg-destructive-vivid/10',

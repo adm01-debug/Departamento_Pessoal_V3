@@ -123,9 +123,7 @@ describe('useLocalStorage', () => {
     act(() => result.current[1]('new-value'));
 
     await waitFor(() =>
-      expect(dispatchSpy).toHaveBeenCalledWith(
-        expect.objectContaining({ type: 'storage', key: 'event-key' })
-      )
+      expect(dispatchSpy).toHaveBeenCalledWith(expect.objectContaining({ type: 'storage', key: 'event-key' }))
     );
     dispatchSpy.mockRestore();
   });

@@ -1,7 +1,16 @@
 import { useFeriasCursor } from '@/hooks/useFeriasCursor';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, ChevronDown, Loader2, User, Info, FileText } from 'lucide-react';
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  Loader2,
+  User,
+  Info,
+  FileText,
+} from 'lucide-react';
 import { useState } from 'react';
 import { format, startOfMonth, endOfMonth, addMonths, subMonths, isWithinInterval } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -11,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { StatusBadge } from '@/components/ui/status-badge';
 import { Separator } from '@/components/ui/separator';
 import type { Ferias } from '@/types/entities';
+import { dataLocal } from '@/utils/dateLocal';
 
 // P2-051 (batch 2026-07-26): tipo concreto do tipo Ferias (já definido em entities.ts)
 // é usado em vez de um novo local. Mantém o componente em sync com o schema.
@@ -34,7 +44,13 @@ const LOTE_CALENDARIO = 200;
 const LIMITE_CALENDARIO = 10_000;
 
 export function CalendarioFerias() {
-  const { data: ferias, hasMore, isLoadingMore, loadMore, error: erroAgenda } = useFeriasCursor({ limit: LOTE_CALENDARIO });
+  const {
+    data: ferias,
+    hasMore,
+    isLoadingMore,
+    loadMore,
+    error: erroAgenda,
+  } = useFeriasCursor({ limit: LOTE_CALENDARIO });
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<FeriasItem | null>(null);
 
@@ -47,15 +63,15 @@ export function CalendarioFerias() {
   const feriasNoMes = (ferias as FeriasItem[])
     .filter((f) => {
       if (f.status === 'cancelada' || f.status === 'rejeitada') return false;
-      const start = new Date(f.data_inicio);
-      const end = new Date(f.data_fim);
+      const start = dataLocal(f.data_inicio);
+      const end = dataLocal(f.data_fim);
       return (
         isWithinInterval(start, { start: monthStart, end: monthEnd }) ||
         isWithinInterval(end, { start: monthStart, end: monthEnd }) ||
         (start < monthStart && end > monthEnd)
       );
     })
-    .sort((a, b) => new Date(a.data_inicio).getTime() - new Date(b.data_inicio).getTime());
+    .sort((a, b) => dataLocal(a.data_inicio).getTime() - dataLocal(b.data_inicio).getTime());
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -68,17 +84,17 @@ export function CalendarioFerias() {
       case 'pendente_aprovacao':
         return 'bg-warning/10 border-warning/30 text-warning';
       case 'concluida':
-        return 'bg-muted/50 border-border/40 text-muted-foreground';
+        return 'bg-muted/50 border-border text-muted-foreground';
       default:
-        return 'bg-muted/10 border-border/20';
+        return 'bg-muted/10 border-border';
     }
   };
 
   return (
-    <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
-      <CardHeader className="bg-muted/30 pb-4 border-b border-border/40">
+    <Card className="shadow-xs rounded-2xl overflow-hidden">
+      <CardHeader className="bg-muted/30 pb-4 border-b border-border">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-primary" />
             Calendário de Férias
           </CardTitle>
@@ -119,8 +135,8 @@ export function CalendarioFerias() {
             </div>
           ) : (
             feriasNoMes.map((f: FeriasItem) => {
-              const start = new Date(f.data_inicio);
-              const end = new Date(f.data_fim);
+              const start = dataLocal(f.data_inicio);
+              const end = dataLocal(f.data_fim);
               return (
                 <div
                   key={f.id}
@@ -162,24 +178,22 @@ export function CalendarioFerias() {
                 {isLoadingMore ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronDown className="h-4 w-4" />}
                 {ferias.length >= LIMITE_CALENDARIO ? 'Limite da agenda atingido' : 'Carregar mais per\u00edodos'}
               </Button>
-              <p className="text-xs text-muted-foreground">
-                J? carregamos {ferias.length} solicita??es nesta agenda.
-              </p>
+              <p className="text-xs text-muted-foreground">J? carregamos {ferias.length} solicita??es nesta agenda.</p>
             </div>
           )}
         </div>
 
         <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 font-display">
+              <DialogTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />
                 Detalhes das Férias
               </DialogTitle>
             </DialogHeader>
             {selectedEvent && (
               <div className="space-y-6 pt-4">
-                <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-2xl border border-border/40">
+                <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-2xl border border-border">
                   <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                     <User className="h-6 w-6" />
                   </div>
@@ -195,13 +209,13 @@ export function CalendarioFerias() {
                   <div className="space-y-1">
                     <p className="text-xs text-muted-foreground font-body">Data Início</p>
                     <p className="font-display font-semibold">
-                      {format(new Date(selectedEvent.data_inicio), 'dd/MM/yyyy')}
+                      {format(dataLocal(selectedEvent.data_inicio), 'dd/MM/yyyy')}
                     </p>
                   </div>
                   <div className="space-y-1">
                     <p className="text-xs text-muted-foreground font-body">Data Fim</p>
                     <p className="font-display font-semibold">
-                      {format(new Date(selectedEvent.data_fim), 'dd/MM/yyyy')}
+                      {format(dataLocal(selectedEvent.data_fim), 'dd/MM/yyyy')}
                     </p>
                   </div>
                   <div className="space-y-1">

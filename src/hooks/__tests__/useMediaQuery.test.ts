@@ -46,9 +46,7 @@ describe('useMediaQuery', () => {
     expect(result.current).toBe(false);
 
     act(() => {
-      mql._listeners.forEach((cb) =>
-        cb({ matches: true } as MediaQueryListEvent)
-      );
+      mql._listeners.forEach((cb) => cb({ matches: true } as MediaQueryListEvent));
     });
 
     expect(result.current).toBe(true);

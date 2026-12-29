@@ -102,7 +102,7 @@ export function ArquivosFiscaisPanel({ empresaId }: { empresaId: string }) {
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
       <CardHeader className="flex flex-row items-center justify-between gap-4">
         <div>
@@ -122,7 +122,7 @@ export function ArquivosFiscaisPanel({ empresaId }: { empresaId: string }) {
 
       <CardContent>
         <Tabs defaultValue="afd" className="w-full">
-          <TabsList className="bg-muted/30 p-1 mb-4">
+          <TabsList className="p-1 mb-4">
             <TabsTrigger value="afd" className="gap-2" data-testid="aba-afd">
               <FileDigit className="h-4 w-4" /> AFD emitidos
             </TabsTrigger>

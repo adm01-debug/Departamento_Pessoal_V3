@@ -50,10 +50,7 @@ describe('parseRows', () => {
   const headers = ['Nome', 'CPF', 'Email', 'Cargo', 'Salário', 'Admissão'];
 
   it('parseia linha válida', () => {
-    const rows = parseRows([
-      headers,
-      ['Ana Souza', '529.982.247-25', 'ana@x.com', 'Dev', '5000', '01/03/2024'],
-    ]);
+    const rows = parseRows([headers, ['Ana Souza', '529.982.247-25', 'ana@x.com', 'Dev', '5000', '01/03/2024']]);
     expect(rows).toHaveLength(1);
     expect(rows[0].status).toBe('valido');
     expect(rows[0].nome_completo).toBe('Ana Souza');
@@ -64,36 +61,33 @@ describe('parseRows', () => {
   });
 
   it('marca CPF inválido e nome faltante como erro', () => {
-    const rows = parseRows([
-      headers,
-      ['', '11111111111', '', '', '', ''],
-    ]);
+    const rows = parseRows([headers, ['', '11111111111', '', '', '', '']]);
     expect(rows[0].status).toBe('erro');
     expect(rows[0].erros).toContain('Nome obrigatório');
     expect(rows[0].erros).toContain('CPF inválido');
   });
 
   it('marca duplicado quando CPF já existe', () => {
-    const rows = parseRows(
-      [headers, ['Ana', '529.982.247-25', '', '', '', '']],
-      { existingCPFs: new Set(['52998224725']) }
-    );
+    const rows = parseRows([headers, ['Ana', '529.982.247-25', '', '', '', '']], {
+      existingCPFs: new Set(['52998224725']),
+    });
     expect(rows[0].status).toBe('duplicado');
     expect(rows[0].erros).toContain('CPF já cadastrado');
   });
 
   it('ignora linhas totalmente vazias', () => {
-    const rows = parseRows([
-      headers,
-      ['', '', '', '', '', ''],
-      ['Ana Souza', '529.982.247-25', '', '', '', ''],
-    ]);
+    const rows = parseRows([headers, ['', '', '', '', '', ''], ['Ana Souza', '529.982.247-25', '', '', '', '']]);
     expect(rows).toHaveLength(1);
     expect(rows[0].nome_completo).toBe('Ana Souza');
   });
 
   it('lança erro quando não há coluna "Nome"', () => {
-    expect(() => parseRows([['CPF', 'Cargo'], ['123', 'Dev']])).toThrow(/Nome/);
+    expect(() =>
+      parseRows([
+        ['CPF', 'Cargo'],
+        ['123', 'Dev'],
+      ])
+    ).toThrow(/Nome/);
   });
 
   it('lança erro quando a planilha está vazia', () => {

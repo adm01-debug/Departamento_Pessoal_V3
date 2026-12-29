@@ -62,15 +62,15 @@ import {
 } from './bancoHorasComum';
 
 /**
- * Geometria comum dos dois gatilhos — 34 px de classe (42,5 px renderizados pela
- * escala global de 125%), como o botão Exportar: os controles do recorte sobem
- * para a faixa confortável de toque (40–44 px) sem virar ação primária.
+ * Geometria comum dos dois gatilhos — `h-9` (36 px de classe), `rounded-lg` e
+ * `text-control` (12 px), como o botão Exportar: os três controles da faixa
+ * ficam na mesma régua, e só "Lançar horas" é preenchido.
  *
  * Só a GEOMETRIA e a transição moram aqui; cor/halo são de cada gatilho, porque
  * a hierarquia da faixa depende disso (ver `CLASSE_GATILHO_*` abaixo).
  */
 const CLASSE_GATILHO_BASE =
-  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-fast';
+  'h-9 shrink-0 gap-[8px] rounded-lg px-[13px] text-control font-medium transition-all duration-fast';
 
 /**
  * Seletor de período — `SelectTrigger` do DS.
@@ -98,7 +98,7 @@ const CLASSE_GATILHO_PERIODO = cn(
  *   • `hover:shadow-glow` — halo lime de baixa opacidade (`0 0 20px -5px`,
  *     a régua de todos os glows do DS). `box-shadow` não entra no layout, então
  *     nada se desloca ao passar o mouse;
- *   • 220 ms (`duration-fast`), dentro da faixa pedida de 200–250 ms, e NENHUMA
+ *   • 200 ms (`duration-base`), dentro da faixa pedida de 200–250 ms, e NENHUMA
  *     animação em loop/pulso.
  *
  * Texto e ícone continuam em `--foreground` nos dois estados (o `hover:text-*`
@@ -119,7 +119,7 @@ const CLASSE_MAIS_FILTROS = cn(
 const CLASSE_MAIS_FILTROS_ATIVO = 'border-primary/50 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary';
 
 /** Geometria do `DatePicker` dentro dos painéis (mesma régua dos gatilhos). */
-const CLASSE_CAMPO_DATA = 'h-[31px] rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
+const CLASSE_CAMPO_DATA = 'h-8 rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
 
 /**
  * Atalhos do seletor. `personalizado` não é uma janela fixa: ele abre o painel
@@ -211,7 +211,7 @@ function CamposPeriodo({
   return (
     <div className="space-y-[8px]">
       <div className="space-y-[4px]">
-        <span className="block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">De</span>
+        <span className="block text-overline font-medium text-muted-foreground">De</span>
         <DatePicker
           value={periodo.de}
           max={periodo.ate || undefined}
@@ -222,7 +222,7 @@ function CamposPeriodo({
         />
       </div>
       <div className="space-y-[4px]">
-        <span className="block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Até</span>
+        <span className="block text-overline font-medium text-muted-foreground">Até</span>
         <DatePicker
           value={periodo.ate}
           min={periodo.de || undefined}
@@ -246,7 +246,7 @@ export interface SeletorPeriodoBancoHorasProps {
  * filtros avançados) para os rodapés não divergirem em tipografia/foco.
  */
 const CLASSE_LIMPAR =
-  'text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40';
+  'text-caption font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40';
 
 /**
  * Seletor do período — o DROPDOWN PADRONIZADO do Design System.
@@ -359,7 +359,7 @@ export function SeletorPeriodoBancoHoras({ periodo, onPeriodoChange }: SeletorPe
       </PopoverAnchor>
 
       <PopoverContent align="end" className="w-[268px] p-[12px]">
-        <p className="mb-[9px] text-[11px] font-semibold leading-none text-foreground">Período personalizado</p>
+        <p className="mb-[9px] text-caption leading-none text-foreground">Período personalizado</p>
         <CamposPeriodo periodo={periodo} onPeriodoChange={onPeriodoChange} />
         <div className="mt-[10px] flex items-center justify-between gap-[8px]">
           <button
@@ -373,7 +373,7 @@ export function SeletorPeriodoBancoHoras({ periodo, onPeriodoChange }: SeletorPe
           <button
             type="button"
             onClick={() => setPainelPersonalizado(false)}
-            className="text-[10.5px] font-medium text-primary transition-colors hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="text-caption font-medium text-primary transition-colors hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             Concluir
           </button>
@@ -436,24 +436,24 @@ export function BotaoMaisFiltros({
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[268px] p-[12px]">
-        <p className="mb-[9px] text-[11px] font-semibold leading-none text-foreground">Filtros avançados</p>
+        <p className="mb-[9px] text-caption leading-none text-foreground">Filtros avançados</p>
 
         <CamposPeriodo periodo={periodo} onPeriodoChange={onPeriodoChange} />
 
-        <label className="mt-[10px] flex cursor-pointer items-center gap-[8px] rounded-[9px] border border-border/60 bg-secondary/30 px-[9px] py-[7px]">
+        <label className="mt-[10px] flex cursor-pointer items-center gap-[8px] rounded-[9px] border border-border bg-secondary/30 px-[9px] py-[7px]">
           <Checkbox
             checked={filtros.tipo === 'negativos'}
             onCheckedChange={(marcado) => onFiltrosChange({ ...filtros, tipo: marcado ? 'negativos' : 'todos' })}
             aria-label="Mostrar somente lançamentos com saldo negativo"
           />
-          <span className="text-[11px] leading-none text-muted-foreground">Somente saldos negativos</span>
+          <span className="text-caption leading-none text-muted-foreground">Somente saldos negativos</span>
         </label>
 
         <div className="mt-[10px] flex items-center justify-between gap-[8px]">
           <button type="button" onClick={onLimpar} disabled={!algumAtivo} className={CLASSE_LIMPAR}>
             Limpar filtros
           </button>
-          <span className="text-[10px] text-muted-foreground/70">{rotuloPeriodo(periodo)}</span>
+          <span className="text-caption text-muted-foreground/70">{rotuloPeriodo(periodo)}</span>
         </div>
       </PopoverContent>
     </Popover>

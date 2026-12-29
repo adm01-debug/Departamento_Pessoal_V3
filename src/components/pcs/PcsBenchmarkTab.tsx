@@ -75,7 +75,7 @@ export function PcsBenchmarkTab() {
 
   return (
     <div className="space-y-4">
-      <Card className="border-border/30 rounded-2xl bg-card/50">
+      <Card className="rounded-2xl bg-card/50">
         <CardContent className="flex items-center justify-between gap-4 p-4">
           <p className="text-xs text-muted-foreground">
             Registre pesquisas salariais para comparar as faixas internas com o mercado (P25 a P90).
@@ -119,7 +119,7 @@ export function PcsBenchmarkTab() {
           <Spinner size="lg" />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border/30">
+        <div className="overflow-hidden rounded-2xl border border-border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -136,7 +136,7 @@ export function PcsBenchmarkTab() {
             </TableHeader>
             <TableBody>
               {pesquisas.map((p) => (
-                <TableRow key={p.id} className="border-b border-border/10 last:border-0">
+                <TableRow key={p.id} className="border-b border-border last:border-0">
                   <TableCell className="py-3 pl-6 text-sm font-bold">{p.cargo_referencia}</TableCell>
                   <TableCell className="text-xs text-muted-foreground">{p.fonte}</TableCell>
                   <TableCell className="text-xs text-muted-foreground">{p.regiao || '—'}</TableCell>

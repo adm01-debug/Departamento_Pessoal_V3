@@ -161,7 +161,7 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md max-h-[85vh] overflow-y-auto">
+      <DialogContent size="sm" className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Recontratar {colaborador.nome_completo}</DialogTitle>
           <DialogDescription>
@@ -189,7 +189,7 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
           <>
             <section
               aria-label="Resumo de vínculos anteriores"
-              className="rounded-lg border border-border/60 bg-muted/30 p-3"
+              className="rounded-lg border border-border bg-muted/30 p-3"
             >
               <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Passagens anteriores
@@ -286,7 +286,7 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
                   value={salarioBase}
                   onChange={setSalarioBase}
                   disabled={recontratar.isPending}
-                  className="h-9"
+                  className=""
                 />
               </div>
             </div>

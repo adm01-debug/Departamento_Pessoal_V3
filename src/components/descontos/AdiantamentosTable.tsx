@@ -1,17 +1,20 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CheckCircle2, XCircle, Ban } from 'lucide-react';
 import type { AdiantamentoItem, AdiantamentoStatus } from '@/types/descontos';
 import { podeCancelarAdiantamento } from './adiantamentoEdicao';
+import { dataLocal } from '@/utils/dateLocal';
 
 export function AdiantamentosTable({
   adiantamentos,
+  onCriar,
   fmt,
   onUpdateStatus,
   cn,
 }: {
+  onCriar?: () => void;
   adiantamentos: AdiantamentoItem[];
   fmt: (v: number | null) => string;
   onUpdateStatus: (v: { id: string; status: AdiantamentoStatus }) => void;
@@ -33,22 +36,11 @@ export function AdiantamentosTable({
         {adiantamentos.map((a) => (
           <TableRow key={a.id}>
             <TableCell className="font-medium">{a.colaborador?.nome_completo}</TableCell>
-            <TableCell>{new Date(a.data_solicitacao ?? '').toLocaleDateString('pt-BR')}</TableCell>
+            <TableCell>{dataLocal(a.data_solicitacao ?? '').toLocaleDateString('pt-BR')}</TableCell>
             <TableCell>{fmt(a.valor_solicitado)}</TableCell>
             <TableCell>{a.competencia_desconto}</TableCell>
             <TableCell>
-              <Badge
-                className={cn(
-                  'font-bold uppercase text-[10px] tracking-widest',
-                  a.status === 'pendente' && 'bg-warning/20 text-warning border-warning/30',
-                  a.status === 'aprovado' && 'bg-success/20 text-success border-success/30',
-                  a.status === 'rejeitado' && 'bg-destructive/20 text-destructive border-destructive/30',
-                  a.status === 'pago' && 'bg-primary/20 text-primary border-primary/30',
-                  a.status === 'cancelado' && 'bg-muted text-muted-foreground border-border'
-                )}
-              >
-                {a.status}
-              </Badge>
+              <StatusBadge status={a.status ?? 'pendente'} />
             </TableCell>
             <TableCell className="text-right">
               {a.status === 'pendente' && (
@@ -103,11 +95,12 @@ export function AdiantamentosTable({
           </TableRow>
         ))}
         {adiantamentos.length === 0 && (
-          <TableRow>
-            <TableCell colSpan={6} className="text-center py-12 text-muted-foreground italic">
-              Nenhuma solicitação de adiantamento.
-            </TableCell>
-          </TableRow>
+          <TableEmpty
+            colSpan={6}
+            titulo="Nenhuma solicitação de adiantamento"
+            descricao={onCriar ? undefined : 'As solicitações de adiantamento aparecem aqui depois de enviadas.'}
+            acao={onCriar ? { label: 'Novo adiantamento', onClick: onCriar, icon: null } : undefined}
+          />
         )}
       </TableBody>
     </Table>
