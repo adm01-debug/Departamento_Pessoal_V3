@@ -1,6 +1,6 @@
 import { useState, useId } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { PageLayout } from '@/components/layout/PageLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -182,7 +182,7 @@ export default function AdminEpisFichasPage() {
       const { data, error } = await supabase
         .from('epis_fichas')
         .select(
-          'id, tipo_movimento, status, responsavel_nome, created_at, assinada_em, colaboradores:colaboradores_publicos(nome_completo), epis_fichas_itens(id, descricao, ca, quantidade, status_item)'
+          'id, tipo_movimento, status, responsavel_nome, created_at, assinada_em, colaboradores(nome_completo), epis_fichas_itens(id, descricao, ca, quantidade, status_item)'
         )
         .eq('empresa_id', empresaAtual!.id)
         .order('created_at', { ascending: false })
@@ -241,12 +241,11 @@ export default function AdminEpisFichasPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <PageHeader
-        title="Fichas de EPI (NR-6)"
-        description="Controle digital de entregas com evidência e assinatura eletrônica"
-      />
-
+    <PageLayout
+      title="Fichas de EPI (NR-6)"
+      description="Controle digital de entregas com evidência e assinatura eletrônica"
+      backTo={false}
+    >
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
           { label: 'Total', v: kpis.total, cls: '' },
@@ -257,7 +256,7 @@ export default function AdminEpisFichasPage() {
           <Card key={k.label}>
             <CardContent className="p-4">
               <div className="text-xs text-muted-foreground">{k.label}</div>
-              <div className={`text-data ${k.cls}`}>{k.v}</div>
+              <div className={`text-3xl font-bold ${k.cls}`}>{k.v}</div>
             </CardContent>
           </Card>
         ))}
@@ -447,6 +446,6 @@ export default function AdminEpisFichasPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 }

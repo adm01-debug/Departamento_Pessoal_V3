@@ -931,7 +931,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '#[0-9a-fA-F]{6}|hsl\([0-9]' src/pages/PassivoTrabalhistaPage.tsx src/components/ferias/FeriasDashboard.tsx src/components/metabase/MetabaseEmbed.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/ponto/GestaoPontoAnalytics.tsx src/components/premiacoes/RewardsSimulator.tsx src/components/desligamentos/TurnoverChart.tsx src/components/folha/folhaDashboardData.ts = 0 (hoje 21). rg -n '(stroke|fill|stopColor)="hsl\(var\(--primary\)\)"' src -g '_.tsx' = 0 (hoje 30). rg -n "^\s_'hsl\(var\(--primary\)\)',?$" src = 0 (hoje 5). rg -n 'hsl\(var\(--destructive\)\)|hsl\(var\(--destructive\) / 0\.2\)' src -g '_.ts_' -g '!_.test._' -g '!**/avaliacao/**' = 0 (hoje 21). rg -n "'hsl\(var\(--accent\)\)'" src = 0 (hoje 2). rg -n "(ring:|color =) 'hsl\(var\(--primary\)\)'|fill=\"hsl\(var\(--primary\) / 0\.1\)" src -g '*.tsx' = 0 (hoje 3). Vitest de folhaDashboardData, TurnoverChart, PontoCardsMotion e RewardsSimulator passa. Em /dashboard-executivo a 1366x768, tema claro, a linha principal aparece em verde-oliva; em /workflows, aba Designer, os ícones Notificação, Atraso e Webhook têm fundo colorido e desenho legível nos dois temas. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** —
-- **Status:** [x]
+- **Status:** [ ]
 
 ### E056 — Reduzir a margem da página para 16 px no celular
 
@@ -961,7 +961,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n '<h1 className="text-2xl font-(display font-)?medium' src/components = 0 (hoje 6). rg -n "from '.*PageHeader'" src = 0 (hoje 2). Em /cargos a 1366x768: h1 com 24px, peso 600, família Outfit; descrição com 14px. Em 375 o título quebra linha sem cortar. Vitest de PadroesVisuaisSolicitacoes, BancoHorasCabecalho e layout passa. O PageLayout também serve /avaliacao: npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E046
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E058 — Levar 11 páginas com título próprio para o PageLayout
 
