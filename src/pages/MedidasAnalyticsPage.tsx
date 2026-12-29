@@ -506,8 +506,8 @@ export default function MedidasAnalyticsPage() {
                   <ResponsiveContainer width="100%" height={260}>
                     <BarChart data={porSetor.slice(0, 10)} layout="vertical">
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-                      <YAxis type="category" dataKey="setor" width={120} tick={{ fontSize: 11 }} />
+                      <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+                      <YAxis type="category" dataKey="setor" width={120} tick={{ fontSize: 12 }} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
                       <Bar
                         dataKey="total"
@@ -542,8 +542,8 @@ export default function MedidasAnalyticsPage() {
                   <ResponsiveContainer width="100%" height={260}>
                     <BarChart data={porGestor.slice(0, 10)} layout="vertical">
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-                      <YAxis type="category" dataKey="gestor_nome" width={120} tick={{ fontSize: 11 }} />
+                      <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+                      <YAxis type="category" dataKey="gestor_nome" width={120} tick={{ fontSize: 12 }} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
                       <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                       <Bar

@@ -103,8 +103,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={analytics?.tendencia || []}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
+                <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
                 <TooltipGrafico />
                 <Area
                   type="monotone"
@@ -138,8 +138,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={analytics?.porDepartamento?.slice(0, 8) || []} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
+                <XAxis type="number" tick={{ fontSize: 12 }} />
+                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
                 <TooltipGrafico />
                 <Bar dataKey="value" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} name="Colaboradores" />
               </BarChart>
@@ -194,8 +194,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                 ]}
               >
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                 <TooltipGrafico
                   formatter={(v) => `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
                 />

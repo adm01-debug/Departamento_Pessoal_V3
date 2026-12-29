@@ -1134,14 +1134,14 @@ export function AdmissoesDashboard({
                         tickLine={false}
                         axisLine={false}
                         dy={4}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                        tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
                       />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
                         width={34}
                         allowDecimals={false}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                        tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
                       />
                       <TooltipGrafico
                         cursor={{ stroke: 'hsl(var(--primary))', strokeDasharray: '4 4' }}
