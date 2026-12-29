@@ -164,12 +164,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                             <TooltipTrigger asChild>
                               <ConfirmDialog
                                 trigger={
-                                  <Button
-                                    size="icon-sm"
-                                    variant="ghost"
-                                    aria-label="Excluir"
-                                    className="rounded-lg"
-                                  >
+                                  <Button size="icon-sm" variant="ghost" aria-label="Excluir" className="rounded-lg">
                                     <Trash2 className="h-3.5 w-3.5 text-destructive" />
                                   </Button>
                                 }

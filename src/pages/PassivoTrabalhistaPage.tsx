@@ -47,7 +47,7 @@ import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 const COLORS = CORES_GRAFICO;
 
@@ -248,7 +248,7 @@ export default function PassivoTrabalhistaPage() {
       title="Passivo Trabalhista"
       description="Análise estratégica de obrigações e riscos financeiros de pessoal"
       icon={<Scale className="h-5 w-5 text-primary-foreground" />}
-      gradient="from-destructive to-destructive/70"
+      gradient="from-destructive to-destructive-glow"
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs font-mono">
@@ -541,7 +541,7 @@ export default function PassivoTrabalhistaPage() {
                       ))}
                     </Pie>
                     <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
-                    <Legend verticalAlign="bottom" height={36} wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                    <Legend verticalAlign="bottom" height={36} />
                   </RePieChart>
                 </ResponsiveContainer>
               </div>
