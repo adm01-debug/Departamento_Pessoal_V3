@@ -695,6 +695,7 @@ jobs:
           20261219170000_encerramento_empresa_lgpd.sql \
           20261220170000_fix_chave_evento_colaborador_atualizado.sql \
           20261220180000_fix_ferias_evento_sem_coluna_tipo.sql \
+<<<<<<< HEAD
           20261221110000_secdef_rpc_prova_autorizacao.sql \
           20261222153000_rls_audit_delete_triggers_tenants.sql \
           20261224200000_promo_eventos_kit_0201.sql \
@@ -723,6 +724,12 @@ jobs:
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql
+||||||| parent of 76495c2cc9 (fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829))
+          20261221110000_secdef_rpc_prova_autorizacao.sql
+=======
+          20261221110000_secdef_rpc_prova_autorizacao.sql \
+          20261222153000_rls_audit_delete_triggers_tenants.sql
+>>>>>>> 76495c2cc9 (fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829))
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
