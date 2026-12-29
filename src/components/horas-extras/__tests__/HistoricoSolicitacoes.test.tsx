@@ -279,7 +279,7 @@ describe('HistoricoSolicitacoes', () => {
       ]);
 
       // Mesmas dimensões declaradas nos dois botões (29 × 29).
-      botoes.forEach((botao) => expect(botao).toHaveClass('h-[29px]', 'w-[29px]'));
+      botoes.forEach((botao) => expect(botao).toHaveClass('h-8', 'w-8'));
 
       // O PAR tem largura fixa e alinhamento à direita: o conjunto cai sempre na
       // mesma posição horizontal, com o mesmo vão de 6 px entre os botões.

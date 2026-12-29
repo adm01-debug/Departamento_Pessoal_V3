@@ -137,7 +137,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-modal bg-background/80 backdrop-blur-md md:hidden"
           />
 
           {/* Sheet */}
@@ -146,7 +146,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed bottom-0 left-0 right-0 z-[70] bg-card rounded-t-[2.5rem] border-t border-border/50 shadow-2xl p-6 pb-12 md:hidden"
+            className="fixed bottom-0 left-0 right-0 z-[70] bg-card rounded-t-[2.5rem] border-t border-border shadow-2xl p-6 pb-12 md:hidden"
           >
             {/* Handle */}
             <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mb-8" />
@@ -157,7 +157,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   <Zap className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-h2 font-display font-medium">Ações Rápidas</h2>
+                  <h2 className="text-h3 font-display font-medium">Ações Rápidas</h2>
                   <p className="text-caption text-muted-foreground">O que você deseja fazer agora?</p>
                 </div>
               </div>
@@ -180,7 +180,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => handleAction(action.path)}
-                  className="flex items-center gap-3 p-4 rounded-2xl border border-border/40 bg-muted/20 hover:bg-muted/40 transition-all text-left active:scale-95"
+                  className="flex items-center gap-3 p-4 rounded-2xl border border-border bg-muted/20 hover:bg-muted/40 transition-all text-left active:scale-95"
                 >
                   <div
                     className={cn('shrink-0 p-2.5 rounded-xl bg-gradient-to-br shadow-md text-white', action.gradient)}
@@ -189,7 +189,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-medium truncate">{action.label}</p>
-                    <p className="text-[9px] text-muted-foreground truncate">{action.desc}</p>
+                    <p className="text-caption text-muted-foreground truncate">{action.desc}</p>
                   </div>
                 </motion.button>
               ))}
@@ -197,7 +197,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
 
             <Button
               variant="outline"
-              className="w-full h-12 rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
+              className="w-full  rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
               onClick={() => onOpenChange(false)}
             >
               Fechar Painel

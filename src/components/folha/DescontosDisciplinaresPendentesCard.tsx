@@ -122,9 +122,9 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
   if (!empresaId) return null;
 
   return (
-    <Card className="border border-border/30 rounded-2xl" data-testid="descontos-disciplinares-card">
+    <Card className="border rounded-2xl" data-testid="descontos-disciplinares-card">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-sm">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Gavel className="h-4 w-4 text-warning" />
           Descontos disciplinares pendentes
         </CardTitle>
@@ -170,14 +170,14 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
                     <TableCell className="text-xs">{formatCurrency(p.valor)}</TableCell>
                     <TableCell className="text-right">
                       {p.bloqueio ? (
-                        <Badge variant="outline" className="text-[10px] font-normal">
+                        <Badge variant="outline" className="text-badge font-normal">
                           {p.bloqueio}
                         </Badge>
                       ) : (
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-7 rounded-lg text-xs"
+                          className="rounded-lg text-xs"
                           disabled={aplicar.isPending}
                           onClick={() =>
                             aplicar.mutate({ holeriteId: p.holeriteId as string, colaboradorId: p.colaboradorId })

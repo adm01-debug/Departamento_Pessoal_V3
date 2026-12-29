@@ -441,9 +441,7 @@ function PanelCard({
    * a mesma que o antigo chip já aplicava.
    */
   const icone = <Icon className="h-5 w-5 shrink-0 text-primary" />;
-  const titulo = (
-    <CardTitle className={cn('font-display leading-tight', compact ? 'text-sm' : 'text-heading')}>{title}</CardTitle>
-  );
+  const titulo = <CardTitle className={cn('text-heading')}>{title}</CardTitle>;
   const descricao = subtitle ? (
     <CardDescription className={cn(compact ? 'mt-0 leading-snug' : 'mt-0.5')}>{subtitle}</CardDescription>
   ) : null;
@@ -719,7 +717,7 @@ const HOVER_LINHA_WIDGET = 'hover:bg-background/70';
  * do layout de 4 colunas, e a escolha é manter o gráfico no tamanho da
  * referência em vez de encolher mais ou cortar nome.
  */
-const LEGENDA_AREA = 'text-[10px] leading-tight @max-[240px]:text-[9px]';
+const LEGENDA_AREA = 'text-caption leading-tight';
 
 /**
  * Abas internas de Admissões para onde os modais podem levar o RH. O módulo não
@@ -1109,8 +1107,8 @@ export function AdmissoesDashboard({
                     <AreaChart data={serieTempo} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                       <defs>
                         <linearGradient id="adm-tempo-fill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.32} />
-                          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                          <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.32} />
+                          <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                         </linearGradient>
                         {/* Clip-path animado (Framer Motion, não a animação nativa do
                           Recharts): a linha e a área ficam escondidas além do limite
@@ -1136,14 +1134,14 @@ export function AdmissoesDashboard({
                         tickLine={false}
                         axisLine={false}
                         dy={4}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                        tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
                       />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
                         width={34}
                         allowDecimals={false}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                        tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
                       />
                       <TooltipGrafico
                         cursor={{ stroke: 'hsl(var(--primary))', strokeDasharray: '4 4' }}
@@ -1160,7 +1158,7 @@ export function AdmissoesDashboard({
                       <Area
                         type="monotone"
                         dataKey="days"
-                        stroke="hsl(var(--primary))"
+                        stroke="hsl(var(--chart-1))"
                         strokeWidth={2}
                         fill="url(#adm-tempo-fill)"
                         dot={{ r: 2.5, fill: 'hsl(var(--primary))', strokeWidth: 0 }}
@@ -1221,7 +1219,7 @@ export function AdmissoesDashboard({
                         }}
                       />
                     </div>
-                    <span className="text-right font-display text-caption font-medium tabular-nums text-foreground">
+                    <span className="text-right text-caption font-medium tabular-nums text-foreground">
                       {item.total}
                     </span>
                     <span className="text-right text-overline font-body tabular-nums text-muted-foreground">
@@ -1290,7 +1288,7 @@ export function AdmissoesDashboard({
                     key={String(admissao.id ?? admissao.nome)}
                     className={cn('flex items-center gap-2 rounded-xl px-2 py-1 transition-colors', HOVER_LINHA_WIDGET)}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
+                    <span className="h-7 grid w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
                       {iniciais(admissao.nome)}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -1486,9 +1484,7 @@ export function AdmissoesDashboard({
                       <span className="min-w-0 flex-1 truncate text-caption font-body text-foreground">
                         {item.label}
                       </span>
-                      <span className="font-display text-caption font-medium tabular-nums text-foreground">
-                        {item.total}
-                      </span>
+                      <span className="text-caption font-medium tabular-nums text-foreground">{item.total}</span>
                       <span className={cn('w-9 text-right text-overline font-body tabular-nums', TONE_TEXT[item.tone])}>
                         {percentual(item.total, stats.emAndamento.length)}%
                       </span>

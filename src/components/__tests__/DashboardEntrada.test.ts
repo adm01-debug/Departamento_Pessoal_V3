@@ -168,7 +168,7 @@ describe('entrada dos cards dos dashboards', () => {
 
       // Paridade JSX↔driver: o grid dos KPI precisa ser o container do grupo `kpi`.
       expect(paginaDoDashboard).toMatch(
-        /<div[^>]*propsGrupoEntradaDashboard\(\s*['"]kpi['"]\s*\)[^>]*grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5/
+        /<div[^>]*propsGrupoEntradaDashboard\(\s*['"]kpi['"]\s*\)[^>]*grid shrink-0 gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4/
       );
     });
 

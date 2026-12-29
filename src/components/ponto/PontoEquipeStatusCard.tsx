@@ -155,7 +155,7 @@ export function PontoEquipeStatusCard({
       onAnimationComplete={aoConcluirEntrada}
       className="h-full"
     >
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="@container p-3 flex flex-1 flex-col gap-1.5">
           {/* Cabeçalho: ícone do módulo, título e o selo do recorte (hoje). */}
           <div className="flex items-center gap-2 min-w-0">
@@ -177,11 +177,9 @@ export function PontoEquipeStatusCard({
               <div className="flex min-w-0 items-baseline justify-between gap-2">
                 <p className="flex min-w-0 items-baseline gap-1">
                   <span className="font-display text-[13px] font-semibold leading-none tabular-nums">{emJornada}</span>
-                  <span className="truncate text-[8px] uppercase tracking-wider text-muted-foreground">
-                    em jornada agora
-                  </span>
+                  <span className="truncate text-overline text-muted-foreground">em jornada agora</span>
                 </p>
-                <span className="shrink-0 text-[8px] tabular-nums text-muted-foreground">
+                <span className="shrink-0 text-body text-numeric tabular-nums text-muted-foreground">
                   <span>
                     {comBatida}/{totalAtivos}
                   </span>{' '}
@@ -236,14 +234,14 @@ export function PontoEquipeStatusCard({
 
                     {/* Número + descrição formam um único bloco vertical. */}
                     <div className="min-w-0 flex-1">
-                      <p className="font-display text-[19px] font-semibold leading-none tabular-nums">{valor}</p>
+                      <p className="text-data">{valor}</p>
                       <p className="mt-1 truncate text-[9px] leading-none text-muted-foreground @[17rem]:text-[10px]">
                         {rotulo}
                       </p>
                     </div>
 
                     {/* Percentual independente, no canto superior direito. */}
-                    <span className="absolute right-2.5 top-2 text-[9px] font-medium leading-none tabular-nums text-muted-foreground">
+                    <span className="absolute right-2.5 top-2 text-body text-numeric font-medium leading-none tabular-nums text-muted-foreground">
                       {pct}%
                     </span>
                   </motion.div>
@@ -254,7 +252,7 @@ export function PontoEquipeStatusCard({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
+                  className="w-full h-8 rounded-lg gap-1.5 font-body text-caption"
                   onClick={onVerEquipe}
                 >
                   Ver equipe completa
@@ -263,7 +261,7 @@ export function PontoEquipeStatusCard({
               )}
             </>
           ) : (
-            <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border/60 px-2.5 py-4">
+            <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border px-2.5 py-4">
               <p className="text-[11px] text-muted-foreground font-body text-center">
                 Nenhum colaborador ativo vinculado à empresa.
               </p>

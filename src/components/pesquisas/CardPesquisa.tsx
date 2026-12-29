@@ -52,6 +52,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { BarraAdesao } from './BarraAdesao';
 import {
   adesaoDe,
@@ -135,7 +136,7 @@ function MenuAcoes({
         <Button
           variant="ghost"
           size="icon"
-          className={cn('h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
+          className={cn(' w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
           aria-label={`Ações da pesquisa ${pesquisa.titulo}`}
         >
           <MoreHorizontal className="h-4 w-4" />
@@ -170,12 +171,19 @@ function MenuAcoes({
           </>
         )}
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={() => onExcluir(pesquisa)}
-          className="gap-2 text-[12px] text-destructive focus:text-destructive"
-        >
-          <Trash2 className="h-3.5 w-3.5" /> Excluir pesquisa
-        </DropdownMenuItem>
+        <ConfirmDialog
+          trigger={
+            <DropdownMenuItem
+              onSelect={(event) => event.preventDefault()}
+              className="gap-2 text-[12px] text-destructive focus:text-destructive"
+            >
+              <Trash2 className="h-3.5 w-3.5" /> Excluir pesquisa
+            </DropdownMenuItem>
+          }
+          titulo={`Excluir a pesquisa ${pesquisa.titulo}?`}
+          descricao="O registro sai da lista e não pode ser recuperado."
+          onConfirm={() => onExcluir(pesquisa)}
+        />
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -227,7 +235,7 @@ export function CardPesquisa({
   return (
     <motion.div
       {...entradaCard(indice)}
-      className="flex h-full min-w-0 flex-col gap-2.5 rounded-[14px] border border-border/50 bg-gradient-to-b from-card to-card/60 p-4 transition-colors hover:border-border"
+      className="flex h-full min-w-0 flex-col gap-2.5 rounded-[14px] border border-border bg-gradient-to-b from-card to-card/60 p-4 transition-colors hover:border-border"
     >
       {/* TOPO: tipo · status AGRUPADOS à esquerda — a tag de status perdeu o
           `mx-auto` (que a jogava para o centro, abrindo um vão largo dos dois
@@ -328,7 +336,7 @@ export function CardPesquisa({
         </div>
       )}
 
-      <div className="mt-1 flex min-w-0 items-center justify-between gap-2 border-t border-border/40 pt-2.5">
+      <div className="mt-1 flex min-w-0 items-center justify-between gap-2 border-t border-border pt-2.5">
         <span className="truncate text-[10px] text-muted-foreground" title={formatarAtualizacao(pesquisa.updated_at)}>
           {formatarAtualizacao(pesquisa.updated_at)}
         </span>
@@ -337,7 +345,7 @@ export function CardPesquisa({
             variant="outline"
             size="sm"
             onClick={acaoPrincipal.onClick}
-            className="h-7 gap-1 rounded-lg border-border/60 bg-background/40 px-2.5 text-[11px] font-medium"
+            className="gap-1 rounded-lg border-border bg-background/40 px-2.5 text-[11px] font-medium"
           >
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />

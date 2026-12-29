@@ -66,7 +66,7 @@ export function PcsAvaliacaoTab({ planoId }: { planoId: string | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-border/30">
+      <div className="overflow-hidden rounded-2xl border border-border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -80,7 +80,7 @@ export function PcsAvaliacaoTab({ planoId }: { planoId: string | null }) {
             {(cargos ?? []).map((cargo) => {
               const aval = porCargo.get(cargo.id);
               return (
-                <TableRow key={cargo.id} className="border-b border-border/10 last:border-0">
+                <TableRow key={cargo.id} className="border-b border-border last:border-0">
                   <TableCell className="py-3 pl-6 text-sm font-bold">{cargo.nome}</TableCell>
                   <TableCell className="font-mono text-[11px]">{cargo.cbo || '—'}</TableCell>
                   <TableCell className="text-right">

@@ -117,18 +117,18 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
       <div className="space-y-4 font-body">
         {/* ── Cabeçalho da seção ─────────────────────────────────────────── */}
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <span className="flex w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
             <ListChecks className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-sm font-semibold leading-tight text-foreground">
               Checklist de Desligamento
             </h3>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
               Conclua as etapas operacionais do processo.
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-border/40 bg-card/60 px-2.5 py-1 font-display text-xs font-semibold tabular-nums text-foreground">
+          <span className="shrink-0 rounded-full border border-border bg-card/60 px-2.5 py-1 font-display text-xs font-semibold tabular-nums text-foreground">
             {`${completed}/${total}`}
           </span>
         </div>
@@ -139,15 +139,15 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
           tarefa ficam de fora de propósito: ao marcar uma tarefa ela troca de
           grupo (remonta) e a entrada tocaria de novo a cada clique — o que a
           regra de "entrada única por apresentação" proíbe. */}
-        <motion.div {...entradaCard(0)} className="rounded-2xl border border-border/40 bg-card/50 p-3.5">
+        <motion.div {...entradaCard(0)} className="rounded-2xl border border-border bg-card/50 p-3.5">
           <div className="mb-2 flex items-baseline justify-between gap-2">
             <span className="font-display text-xs font-medium text-foreground">Progresso geral</span>
-            <span className="text-[10px] text-muted-foreground">
+            <span className="text-caption text-muted-foreground">
               {completed} de {total} tarefas concluídas
             </span>
           </div>
           <Progress value={progress} className="h-1.5 bg-muted/60" />
-          <div className="mt-2 flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
+          <div className="mt-2 flex items-center justify-between gap-2 text-caption text-muted-foreground">
             <span>
               {pendentes.length > 0
                 ? `${pendentes.length} tarefa${pendentes.length > 1 ? 's' : ''} pendente${pendentes.length > 1 ? 's' : ''}`
@@ -158,7 +158,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
         </motion.div>
 
         {/* ── Filtros ────────────────────────────────────────────────────── */}
-        <div className="flex items-center gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-border bg-card/40 p-1">
           {filtros.map((f) => {
             const ativo = filtro === f.value;
             return (
@@ -168,12 +168,14 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
                 onClick={() => setFiltro(f.value)}
                 aria-pressed={ativo}
                 className={cn(
-                  'flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[11px] font-medium transition-colors',
+                  'flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5 py-1.5 text-caption font-medium transition-colors',
                   ativo ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                 )}
               >
                 <span className="truncate">{f.label}</span>
-                <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-[10px] tabular-nums">{f.count}</span>
+                <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-body text-numeric tabular-nums">
+                  {f.count}
+                </span>
               </button>
             );
           })}
@@ -200,7 +202,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
           )}
 
           {!mostrarPendentes && !mostrarConcluidas && (
-            <p className="rounded-xl border border-border/40 bg-card/40 p-4 text-center text-[11px] text-muted-foreground">
+            <p className="rounded-xl border border-border bg-card/40 p-4 text-center text-[11px] text-muted-foreground">
               Nenhuma tarefa neste filtro.
             </p>
           )}
@@ -209,9 +211,9 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
         {/* ── Ação de fechamento ─────────────────────────────────────────── */}
         <motion.div
           {...entradaCard(3)}
-          className="flex items-center justify-between gap-3 rounded-2xl border border-border/40 bg-card/40 p-3"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card/40 p-3"
         >
-          <p className="min-w-0 text-[10px] leading-snug text-muted-foreground">
+          <p className="min-w-0 text-caption leading-snug text-muted-foreground">
             {pendentes.length > 0
               ? `${pendentes.length} tarefa${pendentes.length > 1 ? 's' : ''} aguardando conclusão`
               : 'Todas as tarefas foram concluídas'}
@@ -238,10 +240,8 @@ function GrupoHeader({ titulo, count, tom }: { titulo: string; count: number; to
   return (
     <div className="flex items-center gap-2">
       <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', tom === 'concluida' ? 'bg-success' : 'bg-warning')} />
-      <span className="font-display text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-        {titulo}
-      </span>
-      <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-[10px] tabular-nums text-muted-foreground">
+      <span className="text-overline text-muted-foreground">{titulo}</span>
+      <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-body text-numeric tabular-nums text-muted-foreground">
         {count}
       </span>
       <span className="h-px flex-1 bg-border/40" />
@@ -267,7 +267,7 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
         'group flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors',
         item.concluida
           ? 'border-success/25 bg-success/5'
-          : 'border-border/40 bg-card/40 hover:border-primary/30 hover:bg-primary/5',
+          : 'border-border bg-card/40 hover:border-primary/30 hover:bg-primary/5',
         readOnly && 'cursor-not-allowed opacity-70'
       )}
     >
@@ -276,7 +276,7 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
           'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors',
           item.concluida
             ? 'border-success bg-success text-success-foreground'
-            : 'border-border/60 text-muted-foreground group-hover:border-primary group-hover:text-primary'
+            : 'border-border text-muted-foreground group-hover:border-primary group-hover:text-primary'
         )}
       >
         {item.concluida ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-2 w-2" />}
@@ -284,15 +284,15 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
 
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-medium leading-tight text-foreground">{item.label}</span>
-        <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">{item.descricao}</span>
+        <span className="mt-0.5 block text-caption leading-snug text-muted-foreground">{item.descricao}</span>
       </span>
 
       {!readOnly && (
         <span
           className={cn(
-            'mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors',
+            'mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-caption font-medium transition-colors',
             item.concluida
-              ? 'border-border/50 text-muted-foreground group-hover:border-warning/40 group-hover:text-warning'
+              ? 'border-border text-muted-foreground group-hover:border-warning/40 group-hover:text-warning'
               : 'border-primary/30 text-primary group-hover:bg-primary/15'
           )}
         >

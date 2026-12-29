@@ -76,7 +76,6 @@ function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
 }
 
-
 /**
  * `expect(promessa).rejects.toThrow(<string>)` do vitest 5 nao compara a mensagem
  * (o recebido sai vazio) e por isso falhava aqui. Este helper espera a rejeicao e
@@ -246,11 +245,14 @@ describe('useEnsaioDr', () => {
     await waitFor(() => expect(mockRpc).toHaveBeenCalled());
     mockRpc.mockClear();
 
-    await rejeitarCom(result.current.marcarPasso.mutateAsync({
+    await rejeitarCom(
+      result.current.marcarPasso.mutateAsync({
         passo: passo(3, { is_destructive: true }),
         ambiente: STAGING,
         ctx: { isAdmin: true, faseLiberada: true },
-      }), /Digite exatamente "staging"/);
+      }),
+      /Digite exatamente "staging"/
+    );
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
@@ -259,23 +261,29 @@ describe('useEnsaioDr', () => {
     await waitFor(() => expect(mockRpc).toHaveBeenCalled());
     mockRpc.mockClear();
 
-    await rejeitarCom(result.current.marcarPasso.mutateAsync({
+    await rejeitarCom(
+      result.current.marcarPasso.mutateAsync({
         passo: passo(22, { is_destructive: true }),
         ambiente: PRODUCAO,
         confirmacaoAmbiente: 'production',
         ctx: { isAdmin: false, faseLiberada: true },
-      }), /administrador/i);
+      }),
+      /administrador/i
+    );
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
   it('sem empresa no escopo nada é consultado nem registrado', async () => {
     const { result } = renderHook(() => useEnsaioDr(undefined), { wrapper });
     expect(mockRpc).not.toHaveBeenCalled();
-    await rejeitarCom(result.current.marcarPasso.mutateAsync({
+    await rejeitarCom(
+      result.current.marcarPasso.mutateAsync({
         passo: passo(1),
         ambiente: STAGING,
         ctx: { isAdmin: true, faseLiberada: true },
-      }), /empresa/i);
+      }),
+      /empresa/i
+    );
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
@@ -327,7 +335,10 @@ describe('useEditarPassoRunbook', () => {
 
   it('quem não é admin não edita o runbook e nada chega ao banco', async () => {
     const { result } = renderHook(() => useEditarPassoRunbook(false), { wrapper });
-    await rejeitarCom(result.current.mutateAsync({ id: 'p-1', step_title: 'novo', step_command: null, step_notes: null }), /administradores/i);
+    await rejeitarCom(
+      result.current.mutateAsync({ id: 'p-1', step_title: 'novo', step_command: null, step_notes: null }),
+      /administradores/i
+    );
     expect(mockUpdate).not.toHaveBeenCalled();
   });
 

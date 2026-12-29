@@ -201,7 +201,7 @@ export function TodosCiclosTable({
                 setPagina(1);
               }}
               placeholder="Buscar ciclos..."
-              className="h-9 w-full pl-9 sm:w-[230px]"
+              className="w-full pl-9 sm:w-[230px]"
             />
           </div>
           <Select
@@ -211,7 +211,7 @@ export function TodosCiclosTable({
               setPagina(1);
             }}
           >
-            <SelectTrigger className="h-9 w-full sm:w-[168px]">
+            <SelectTrigger className="w-full sm:w-[168px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -227,10 +227,10 @@ export function TodosCiclosTable({
       </div>
 
       {/* ─── Tabela ─────────────────────────────────────────────────── */}
-      <div className="overflow-hidden rounded-2xl border border-border/30 bg-card shadow-elevated">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
         <Table>
           <TableHeader>
-            <TableRow className="border-border/30 bg-muted/20 hover:bg-muted/20">
+            <TableRow className="border-border bg-muted/20 hover:bg-muted/20">
               <TableHead className="h-10 text-[11px] uppercase tracking-wider text-muted-foreground">
                 Nome do Ciclo
               </TableHead>
@@ -284,7 +284,7 @@ export function TodosCiclosTable({
                       // Design System — mesmo efeito para todas as linhas, cobrindo
                       // de "Nome do Ciclo" a "Ações". `duration-[220ms] ease-in-out`
                       // é a transição pedida.
-                      'border-border/20 transition-colors duration-[220ms] ease-in-out hover:bg-background'
+                      'border-border transition-colors duration-[220ms] ease-in-out hover:bg-background'
                     )}
                   >
                     <TableCell className="py-2.5">
@@ -332,7 +332,7 @@ export function TodosCiclosTable({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-muted-foreground"
+                            className="w-7 text-muted-foreground"
                             aria-label={`Ações do ciclo ${c.nome}`}
                           >
                             <MoreHorizontal className="h-4 w-4" />
@@ -364,7 +364,7 @@ export function TodosCiclosTable({
         </Table>
 
         {/* ─── Rodapé: paginação (padrão único do sistema) ────────────── */}
-        <div className="border-t border-border/20 px-4 py-1.5">
+        <div className="border-t border-border px-4 py-1.5">
           <AppPagination
             page={paginaAtual}
             total={filtrados.length}

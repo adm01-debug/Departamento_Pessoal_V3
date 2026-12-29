@@ -91,7 +91,7 @@ export function SignatureCanvas({ onSave, onCancel, className, disabled }: Signa
 
   return (
     <div className={cn('space-y-4', className)}>
-      <div className="relative border-2 border-dashed border-border/50 rounded-xl bg-white overflow-hidden touch-none h-48 sm:h-64">
+      <div className="relative border-2 border-dashed border-border rounded-xl bg-white overflow-hidden touch-none h-48 sm:h-64">
         <canvas
           ref={canvasRef}
           onMouseDown={startDrawing}
@@ -124,11 +124,7 @@ export function SignatureCanvas({ onSave, onCancel, className, disabled }: Signa
         >
           <Eraser className="h-4 w-4" />
         </Button>
-        <Button
-          className="flex-[2] rounded-xl bg-gradient-to-r from-success to-primary shadow-lg"
-          disabled={!hasSignature || disabled}
-          onClick={handleSave}
-        >
+        <Button className="flex-[2] rounded-xl" disabled={!hasSignature || disabled} onClick={handleSave}>
           <Check className="h-4 w-4 mr-2" />
           Confirmar Assinatura
         </Button>

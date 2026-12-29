@@ -100,7 +100,7 @@ export function UserRolesTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display flex items-center gap-2">
@@ -228,7 +228,7 @@ export function UserRolesTab() {
         pendente={removerPerfil.isPending}
       />
 
-      <Card className="border border-border/30 bg-muted/20">
+      <Card className="border bg-muted/20">
         <CardContent className="p-4 flex gap-3">
           <ShieldAlert className="h-5 w-5 text-warning shrink-0" />
           <div className="text-xs space-y-1 font-body">

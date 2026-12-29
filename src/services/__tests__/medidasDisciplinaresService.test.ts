@@ -16,7 +16,6 @@ async function rejeitarCom(promessa: Promise<unknown>, esperado: string | RegExp
   expect({ erro, ok }).toEqual({ erro, ok: true });
 }
 
-
 const { mockFrom, mockRpc, mockInvoke, mockStorageUpload, mockSignedUrl, mockGetUser } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
   mockRpc: vi.fn(),

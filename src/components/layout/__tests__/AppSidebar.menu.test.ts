@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { menuGroups } from '@/components/layout/AppSidebar';
+import { filtrarMenu, menuGroups } from '@/components/layout/AppSidebar';
 
 // Valida a config de dados do menu — é ela que decide para onde cada item
 // navega (via `to={item.path}` no NavLink). Ver a justificativa de não montar
@@ -44,6 +45,53 @@ describe('AppSidebar — config do menu', () => {
     for (const item of todosOsItens) {
       expect(item.label.trim()).not.toBe('');
       expect(item.path).toMatch(/^\//);
+    }
+  });
+});
+
+describe('AppSidebar — menu por papel', () => {
+  const caminhos = (isAdmin: boolean, permitidas: string[], veComissao = false) =>
+    filtrarMenu(menuGroups, isAdmin, (r, a) => permitidas.includes(`${r}.${a}`), veComissao).flatMap((g) =>
+      g.items.map((i) => i.path)
+    );
+
+  it('usuário comum não vê folha, banco, rescisão nem auditoria', () => {
+    const vistos = caminhos(false, []);
+    for (const p of ['/folha', '/financeiro-bancario', '/calculadora-rescisao', '/desligamentos', '/auditoria']) {
+      expect(vistos).not.toContain(p);
+    }
+    expect(vistos).toContain('/dashboard');
+    expect(vistos).toContain('/ponto');
+  });
+
+  it('RH vê folha e auditoria, mas não os itens só de admin', () => {
+    const vistos = caminhos(false, ['auditoria.read', 'folha.read', 'admissoes.read', 'desligamentos.read']);
+    expect(vistos).toEqual(
+      expect.arrayContaining(['/folha', '/comissoes', '/auditoria', '/admissoes', '/desligamentos'])
+    );
+    expect(vistos).not.toContain('/usuarios');
+  });
+
+  it('gestor vê a equipe e o ponto, e nada de folha, banco, comissão ou rescisão', () => {
+    const vistos = caminhos(false, ['auditoria.read', 'colaboradores.read']);
+    for (const p of ['/folha', '/comissoes', '/financeiro-bancario', '/admissoes', '/desligamentos']) {
+      expect(vistos).not.toContain(p);
+    }
+    expect(vistos).toContain('/ponto');
+  });
+
+  it('quem foi autorizado a ajustar comissão vê só esse item a mais', () => {
+    const antes = caminhos(false, []);
+    const depois = caminhos(false, [], true);
+    expect(depois.filter((p) => !antes.includes(p))).toEqual(['/comissoes']);
+  });
+
+  it('todo item com permissao aponta para rota com a mesma guarda no App.tsx', () => {
+    const app = readFileSync('src/App.tsx', 'utf8');
+    for (const item of todosOsItens.filter((i) => i.permissao)) {
+      const inicio = app.indexOf(`path="${item.path.slice(1)}"`);
+      expect(inicio, item.path).toBeGreaterThan(-1);
+      expect(app.slice(inicio, inicio + 160), item.path).toContain(`permission="${item.permissao}"`);
     }
   });
 });

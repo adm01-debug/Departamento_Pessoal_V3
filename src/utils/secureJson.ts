@@ -14,11 +14,7 @@
  * apenas objetos simples recebem protótipo nulo.
  */
 
-const DANGEROUS_KEYS: ReadonlySet<string> = new Set([
-  '__proto__',
-  'constructor',
-  'prototype',
-]);
+const DANGEROUS_KEYS: ReadonlySet<string> = new Set(['__proto__', 'constructor', 'prototype']);
 
 /** Reviver que remove chaves perigosas durante o parse. */
 function dangerousKeyReviver(this: unknown, key: string, value: unknown): unknown {

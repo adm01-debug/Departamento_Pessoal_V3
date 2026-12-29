@@ -18,8 +18,10 @@ export interface ColaboradorOrigem {
   whatsapp?: string | null;
   celular?: string | null;
   telefone?: string | null;
-  situacao?: string | null;
-  desligado?: boolean | null;
+  /** Enum `status_colaborador` de public.colaboradores (ativo, ferias, afastado, desligado, pendente). */
+  status?: string | null;
+  /** Data (AAAA-MM-DD) do desligamento; no futuro = aviso previo, ainda ativo. */
+  data_desligamento?: string | null;
 }
 
 export interface ColaboradorEspelho {
@@ -45,15 +47,26 @@ export function emailDoColaborador(c: ColaboradorOrigem): string | null {
   return null;
 }
 
-export function estaDesligado(c: ColaboradorOrigem): boolean {
-  return c.desligado === true || (c.situacao ?? '').toLowerCase() === 'desligado';
+export function estaDesligado(c: ColaboradorOrigem, hoje: Date = new Date()): boolean {
+  if ((c.status ?? '').toLowerCase() === 'desligado') return true;
+  const data = (c.data_desligamento ?? '').slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(data) && data <= hoje.toISOString().slice(0, 10);
+}
+
+/**
+ * Numeros de exemplo usados para popular a base: celular 11 99000-xxxx e fixo
+ * 11 3333-xxxx (com ou sem 55). Nunca vao ao Zapp: um aviso por WhatsApp chegaria
+ * ao telefone de um terceiro.
+ */
+export function ehTelefoneDeTeste(digitos: string): boolean {
+  return /^(55)?11(99000|3333)\d{4}$/.test(digitos);
 }
 
 /** Telefone so quando parece numero: o Zapp descarta o resto e nao recebe. */
 function telefoneDoColaborador(c: ColaboradorOrigem): string | undefined {
   for (const candidato of [c.whatsapp, c.celular, c.telefone]) {
     const digitos = (candidato ?? '').replace(/\D/g, '');
-    if (digitos.length >= 10 && digitos.length <= 13) return digitos;
+    if (digitos.length >= 10 && digitos.length <= 13 && !ehTelefoneDeTeste(digitos)) return digitos;
   }
   return undefined;
 }

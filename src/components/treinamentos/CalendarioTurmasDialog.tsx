@@ -58,7 +58,7 @@ function TurmaChip({ turma, onAbrir }: { turma: Turma; onAbrir: (turma: Turma) =
       data-calendario-turma={turma.id}
       onClick={() => onAbrir(turma)}
       title={`${turma.cursoNome}${detalhe ? ` · ${detalhe}` : ''}`}
-      className="group flex w-full min-w-0 items-start gap-1 rounded border border-border/40 bg-background/70 px-1 py-0.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+      className="group flex w-full min-w-0 items-start gap-1 rounded border border-border bg-background/70 px-1 py-0.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
     >
       <span
         className={cn('mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full', PONTO_STATUS[turma.statusInfo.tom])}
@@ -135,7 +135,7 @@ export function CalendarioTurmasDialog({
               <CalendarDays className="h-4 w-4" aria-hidden />
             </span>
             <div className="min-w-0">
-              <DialogTitle className="text-left text-base leading-tight">Calendário de turmas</DialogTitle>
+              <DialogTitle className="text-left leading-tight">Calendário de turmas</DialogTitle>
               <DialogDescription className="text-left text-xs leading-relaxed">
                 Visão mensal das turmas do painel, respeitando os filtros ativos. Clique em uma turma para abrir os
                 detalhes.
@@ -172,7 +172,7 @@ export function CalendarioTurmasDialog({
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem>
-        <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-border/50 bg-border/50">
+        <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-border bg-border/50">
           {cabecalhos.map((rotulo) => (
             <div
               key={rotulo}
@@ -201,11 +201,7 @@ export function CalendarioTurmasDialog({
                   <span
                     className={cn(
                       'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-[10.5px] font-semibold tabular-nums',
-                      ehHoje
-                        ? 'bg-primary/15 text-primary'
-                        : foraDoMes
-                          ? 'text-muted-foreground/60'
-                          : 'text-foreground/90'
+                      ehHoje ? 'bg-primary/15 text-primary' : foraDoMes ? 'text-muted-foreground' : 'text-foreground/90'
                     )}
                   >
                     {numeroDia(dia)}
@@ -261,7 +257,7 @@ export function CalendarioTurmasDialog({
                     data-calendario-turma={turma.id}
                     onClick={() => onAbrirTurma(turma)}
                     title={`${turma.cursoNome}${detalhe ? ` · ${detalhe}` : ''}`}
-                    className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border/40 bg-background/50 px-2 py-1.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-2 py-1.5 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex w-9 shrink-0 flex-col items-center leading-none">
                       <span className="text-[8px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
@@ -279,7 +275,7 @@ export function CalendarioTurmasDialog({
                         <span className="mt-0.5 block truncate text-[9.5px] text-muted-foreground">{detalhe}</span>
                       ) : null}
                     </span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground/50" aria-hidden />
+                    <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />
                   </button>
                 </li>
               );

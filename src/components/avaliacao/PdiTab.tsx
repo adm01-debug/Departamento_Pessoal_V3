@@ -233,7 +233,7 @@ export function PdiTab({ pdis, colaboradores = [], onExcluir, onInformarProgress
         {visiveis.length === 0 ? (
           <motion.div
             {...entradaCard(2)}
-            className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border/40 px-6 py-12 text-center"
+            className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-12 text-center"
           >
             <TrendingUp className="h-6 w-6 text-muted-foreground" />
             <p className="text-[13px] font-medium">Nenhum PDI encontrado</p>

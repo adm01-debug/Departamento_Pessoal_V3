@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/PageTitle';
+import { PageLayout } from '@/components/layout';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { UnifiedAuditSection } from '@/components/admin/UnifiedAuditSection';
 import { BackupHealthSection } from '@/components/admin/BackupHealthSection';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface DlqRow {
   tipo_tarefa: string;
@@ -74,9 +75,9 @@ function SectionCard({
   badge?: string;
 }) {
   return (
-    <Card className="border-border/60">
+    <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Icon className="h-4 w-4 text-primary" />
           {title}
         </CardTitle>
@@ -183,17 +184,16 @@ export default function AdminOperacaoPage() {
   const criticalAlerts = alerts.data?.filter((a) => a.severity === 'critical' || a.severity === 'high').length ?? 0;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
-        <PageTitle
-          title="Operação — Painel Consolidado"
-          description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
-        />
+    <PageLayout
+      title="Operação (Painel)"
+      description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
+      backTo="/configuracoes"
+      actions={
         <Button onClick={refetchAll} variant="outline" size="sm" className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
-      </div>
-
+      }
+    >
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
@@ -201,7 +201,7 @@ export default function AdminOperacaoPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground uppercase">DLQ (fila morta)</p>
-                <p className="text-3xl font-bold mt-1">{totalDlq}</p>
+                <p className="text-data mt-1">{totalDlq}</p>
               </div>
               <ShieldAlert className={`h-8 w-8 ${totalDlq > 0 ? 'text-destructive' : 'text-muted-foreground'}`} />
             </div>
@@ -212,7 +212,7 @@ export default function AdminOperacaoPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground uppercase">Conflitos folha (7d)</p>
-                <p className="text-3xl font-bold mt-1">{totalConflitos}</p>
+                <p className="text-data mt-1">{totalConflitos}</p>
               </div>
               <GitBranch className={`h-8 w-8 ${totalConflitos > 5 ? 'text-yellow-500' : 'text-muted-foreground'}`} />
             </div>
@@ -223,7 +223,7 @@ export default function AdminOperacaoPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground uppercase">Endpoints com falha &gt; 5%</p>
-                <p className="text-3xl font-bold mt-1">{idemFailingHigh}</p>
+                <p className="text-data mt-1">{idemFailingHigh}</p>
               </div>
               <AlertTriangle
                 className={`h-8 w-8 ${idemFailingHigh > 0 ? 'text-destructive' : 'text-muted-foreground'}`}
@@ -243,6 +243,12 @@ export default function AdminOperacaoPage() {
       >
         {dlq.isLoading ? (
           <Skeleton className="h-24" />
+        ) : dlq.isError ? (
+          <EstadoErroConsulta
+            variante="compacto"
+            titulo="Não foi possível carregar a fila de falhas"
+            onTentarNovamente={() => void dlq.refetch()}
+          />
         ) : !dlq.data?.length ? (
           <EmptyState msg="Sem worker de fila: fila_processamento não é alimentada nem consumida por nenhum processo — este painel não indica saúde" />
         ) : (
@@ -250,7 +256,7 @@ export default function AdminOperacaoPage() {
             {dlq.data.map((r) => (
               <div
                 key={r.tipo_tarefa}
-                className="flex items-start justify-between gap-3 p-3 rounded-md border border-border/50"
+                className="flex items-start justify-between gap-3 p-3 rounded-md border border-border"
               >
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-medium">{r.tipo_tarefa}</p>
@@ -281,7 +287,7 @@ export default function AdminOperacaoPage() {
             {conflitos.data.map((r) => (
               <div
                 key={r.competencia}
-                className="flex items-center justify-between p-3 rounded-md border border-border/50"
+                className="flex items-center justify-between p-3 rounded-md border border-border"
               >
                 <div>
                   <p className="font-mono text-sm font-medium">{r.competencia}</p>
@@ -305,7 +311,7 @@ export default function AdminOperacaoPage() {
         ) : (
           <div className="space-y-2">
             {telemetry.data.map((r, i) => (
-              <div key={i} className="p-3 rounded-md border border-border/50">
+              <div key={i} className="p-3 rounded-md border border-border">
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <Badge variant="outline" className="font-mono text-xs">
                     {Number(r.mean_ms).toFixed(1)} ms média
@@ -334,10 +340,7 @@ export default function AdminOperacaoPage() {
         ) : (
           <div className="space-y-2">
             {idem.data.map((r) => (
-              <div
-                key={r.endpoint}
-                className="flex items-center justify-between p-3 rounded-md border border-border/50"
-              >
+              <div key={r.endpoint} className="flex items-center justify-between p-3 rounded-md border border-border">
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-medium truncate">{r.endpoint}</p>
                   <p className="text-xs text-muted-foreground">
@@ -366,7 +369,7 @@ export default function AdminOperacaoPage() {
               return (
                 <div
                   key={r.jobname}
-                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${failed ? 'border-destructive/50' : 'border-border/50'}`}
+                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${failed ? 'border-destructive/50' : 'border-border'}`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -418,7 +421,7 @@ export default function AdminOperacaoPage() {
               return (
                 <div
                   key={a.id}
-                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${isCritical ? 'border-destructive/50 bg-destructive/5' : 'border-border/50'}`}
+                  className={`flex items-start justify-between gap-3 p-3 rounded-md border ${isCritical ? 'border-destructive/50 bg-destructive/5' : 'border-border'}`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -469,7 +472,7 @@ export default function AdminOperacaoPage() {
       <BackupHealthSection />
 
       <UnifiedAuditSection />
-    </div>
+    </PageLayout>
   );
 }
 

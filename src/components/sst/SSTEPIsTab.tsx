@@ -7,6 +7,7 @@ import { HardHat } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format, parseISO } from 'date-fns';
 import type { Tables } from '@/integrations/supabase/types';
+import { dataLocal } from '@/utils/dateLocal';
 
 export type EpiResumo = Pick<Tables<'epis'>, 'id' | 'nome' | 'ca' | 'categoria' | 'ca_validade'> &
   Partial<Pick<Tables<'epis'>, 'validade_ca'>>;
@@ -26,7 +27,7 @@ interface SSTEPIsTabProps {
 // render em `agoraMs` e passado adiante.
 function mesesRestantes(dataIso: string | null, agoraMs: number): number | null {
   if (!dataIso) return null;
-  const ms = new Date(dataIso).getTime() - agoraMs;
+  const ms = dataLocal(dataIso).getTime() - agoraMs;
   return Math.max(0, ms / (1000 * 60 * 60 * 24 * 30.4));
 }
 
@@ -38,7 +39,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {epis.length === 0 ? (
-          <Card className="col-span-full rounded-2xl border-border/30">
+          <Card className="col-span-full rounded-2xl">
             <CardContent className="py-12 text-center text-muted-foreground font-body">
               <HardHat className="mx-auto h-12 w-12 mb-4 opacity-30" />
               <p>Nenhum EPI cadastrado</p>
@@ -52,24 +53,24 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
             >
-              <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all">
+              <Card className="h-full rounded-2xl hover:shadow-elevated transition-all">
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <HardHat className="h-5 w-5 text-info" />
                       <div>
                         <p className="font-display font-semibold text-sm">{epi.nome}</p>
-                        <p className="text-[10px] text-muted-foreground font-body">CA: {epi.ca || '—'}</p>
+                        <p className="text-caption text-muted-foreground font-body">CA: {epi.ca || '—'}</p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="text-[10px] font-body">
+                    <Badge variant="outline" className="text-badge font-body">
                       {epi.categoria}
                     </Badge>
                   </div>
                   {/* O cadastro/edição grava `validade_ca`; `ca_validade` é coluna legada. */}
                   {(epi.validade_ca ?? epi.ca_validade) && (
                     <div className="mt-2">
-                      <p className="text-[10px] text-muted-foreground font-body">
+                      <p className="text-caption text-muted-foreground font-body">
                         Validade CA: {format(parseISO((epi.validade_ca ?? epi.ca_validade) as string), 'dd/MM/yyyy')}
                       </p>
                       <Progress
@@ -89,9 +90,9 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
       </div>
 
       {entregas.length > 0 && (
-        <Card className="rounded-2xl border-border/30 overflow-hidden mt-4">
+        <Card className="rounded-2xl overflow-hidden mt-4">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Últimas Entregas</CardTitle>
+            <CardTitle className="text-heading font-display">Últimas Entregas</CardTitle>
           </CardHeader>
           <Table>
             <TableHeader>
@@ -100,7 +101,7 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
                 <TableHead className="font-display">EPI</TableHead>
                 <TableHead className="font-display">CA</TableHead>
                 <TableHead className="font-display">Data</TableHead>
-                <TableHead className="font-display">Qtd</TableHead>
+                <TableHead className="font-display text-right">Qtd</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -110,9 +111,9 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
                   <TableCell className="font-body text-sm">{e.epi?.nome || '—'}</TableCell>
                   <TableCell className="font-body text-xs text-muted-foreground">{e.epi?.ca || '—'}</TableCell>
                   <TableCell className="font-body text-sm">
-                    {e.data_entrega ? new Date(e.data_entrega).toLocaleDateString('pt-BR') : '—'}
+                    {e.data_entrega ? dataLocal(e.data_entrega).toLocaleDateString('pt-BR') : '—'}
                   </TableCell>
-                  <TableCell className="font-body text-sm">{e.quantidade || 1}</TableCell>
+                  <TableCell className="font-body text-sm text-right tabular-nums">{e.quantidade || 1}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

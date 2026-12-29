@@ -32,20 +32,20 @@ function MarcoLinha({
   onEditar?: () => void;
 }) {
   return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-border/30 bg-background/70 p-3">
+    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/70 p-3">
       <div className="h-8 w-8 rounded-full flex items-center justify-center shrink-0 bg-primary/10 text-primary">
         <Icon className="h-4 w-4" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-medium leading-tight">{titulo}</p>
-        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">{subtitulo}</p>
+        <p className="text-caption font-medium leading-tight">{titulo}</p>
+        <p className="text-caption text-muted-foreground leading-tight mt-0.5">{subtitulo}</p>
       </div>
       <div className="flex items-center gap-3 shrink-0">
         <Badge variant={variant} size="sm">
           {status}
         </Badge>
         {data && (
-          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="flex items-center gap-1 text-caption text-muted-foreground">
             <Calendar className="h-3 w-3 shrink-0" /> {data}
           </span>
         )}
@@ -53,7 +53,7 @@ function MarcoLinha({
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 rounded-lg"
+            className="w-6 rounded-lg"
             aria-label="Editar período de experiência"
             onClick={onEditar}
           >
@@ -114,14 +114,14 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-full"
+      className="border border-border rounded-2xl shadow-elevated h-full"
     >
       <CardContent className="p-4 flex flex-col h-full">
         <div className="flex items-start gap-2 mb-3">
           <Clock className="h-5 w-5 text-primary mt-0.5" />
           <div>
             <p className="text-sm font-display font-medium">Jornada Interna</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Marcos da jornada na empresa</p>
+            <p className="text-caption text-muted-foreground mt-0.5">Marcos da jornada na empresa</p>
           </div>
         </div>
 
@@ -160,7 +160,7 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
         )}
 
         {ultimaAtualizacao && (
-          <p className="text-[10px] text-muted-foreground mt-3 pt-2 border-t border-border/20">
+          <p className="text-[10px] text-muted-foreground mt-3 pt-2 border-t border-border">
             Última atualização desta seção: {formatDate(ultimaAtualizacao)}
           </p>
         )}

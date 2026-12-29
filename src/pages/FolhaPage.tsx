@@ -1,3 +1,4 @@
+import { competenciaTexto, formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { PageLayout } from '@/components/layout';
@@ -37,17 +38,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
-
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 }).format(value);
-}
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
   const { exportarExcel } = useExcelExport();
   const { exportarPDF } = usePDFExport();
-  const { folhas, isLoading } = useFolha(competencia || undefined);
+  const { folhas, isLoading, isError, refetch } = useFolha(competencia || undefined);
 
   // Summary KPIs from loaded data
   const totais = (folhas || []).reduce(
@@ -84,13 +82,13 @@ export default function FolhaPage() {
         icon={<Banknote className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="rounded-xl font-body hidden sm:flex gap-1.5"
+                  className="rounded-xl font-body flex gap-1.5"
                   disabled={!folhas?.length}
                 >
                   <Download className="h-4 w-4" />
@@ -151,7 +149,7 @@ export default function FolhaPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
               >
-                <Card className="border border-border/30 rounded-2xl overflow-hidden">
+                <Card className="border rounded-2xl overflow-hidden">
                   <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-4">
                     <div className="flex items-center gap-2 mb-1">
@@ -161,12 +159,12 @@ export default function FolhaPage() {
                     </div>
                     <p className="text-lg font-display font-bold">
                       {kpi.isCurrency ? (
-                        <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                        <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                       ) : (
                         <AnimatedNumber value={kpi.value} />
                       )}
                     </p>
-                    <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
+                    <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -177,13 +175,18 @@ export default function FolhaPage() {
         <DataTableToolbar
           search={competencia}
           onSearchChange={setCompetencia}
-          searchPlaceholder="Filtrar por competência (AAAA-MM)"
+          searchPlaceholder="Filtrar por competência (MM/AAAA)"
         />
 
         {isLoading ? (
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar as folhas de pagamento"
+            onTentarNovamente={() => void refetch()}
+          />
         ) : !folhas?.length ? (
           <EmptyList entityName="folha" onCreate={() => navigate('/folha/calcular')} />
         ) : (
@@ -192,7 +195,7 @@ export default function FolhaPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="hidden md:block rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+              className="hidden md:block rounded-2xl border border-border overflow-hidden shadow-elevated"
             >
               <Table>
                 <TableHeader>
@@ -203,13 +206,13 @@ export default function FolhaPage() {
                     <TableHead className="font-display font-semibold text-right">Descontos</TableHead>
                     <TableHead className="font-display font-semibold text-right">Líquido</TableHead>
                     <TableHead className="font-display font-semibold">Status</TableHead>
-                    <TableHead className="w-[120px]" />
+                    <TableHead className="font-display font-semibold w-[120px] text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {folhas.map((f) => (
                     <TableRow key={f.id} className="hover:bg-accent/30 transition-colors group">
-                      <TableCell className="font-body font-semibold">{f.competencia}</TableCell>
+                      <TableCell className="font-body font-semibold">{competenciaTexto(f.competencia)}</TableCell>
                       <TableCell className="capitalize font-body text-muted-foreground">
                         {(f.tipo || '').replace('_', ' ')}
                       </TableCell>
@@ -226,7 +229,7 @@ export default function FolhaPage() {
                         <FolhaStatus status={f.status} />
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="flex items-center gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity">
                           <Dialog>
                             <DialogTrigger asChild>
                               <Button
@@ -239,11 +242,11 @@ export default function FolhaPage() {
                                 <ClipboardList className="h-4 w-4" />
                               </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col rounded-2xl">
+                            <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
                               <DialogHeader>
                                 <DialogTitle className="flex items-center gap-2">
                                   <ClipboardList className="h-5 w-5 text-primary" />
-                                  Auditoria e Conferência - Competência {f.competencia}
+                                  Auditoria e Conferência - Competência {competenciaTexto(f.competencia)}
                                 </DialogTitle>
                               </DialogHeader>
                               <div className="flex-1 overflow-hidden py-4">
@@ -278,30 +281,27 @@ export default function FolhaPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Card
-                    className="border border-border/30 rounded-2xl overflow-hidden"
-                    onClick={() => navigate('/folha/calcular')}
-                  >
+                  <Card className="border rounded-2xl overflow-hidden" onClick={() => navigate('/folha/calcular')}>
                     <CardContent className="p-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-display font-bold">{f.competencia}</span>
+                        <span className="font-display font-bold">{competenciaTexto(f.competencia)}</span>
                         <FolhaStatus status={f.status} />
                       </div>
-                      <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="grid grid-cols-3 gap-2 text-right tabular-nums">
                         <div>
-                          <p className="text-[10px] text-muted-foreground font-body uppercase">Proventos</p>
+                          <p className="text-overline text-muted-foreground font-body ">Proventos</p>
                           <p className="text-caption font-display font-bold text-success">
                             {formatCurrency(f.total_proventos || 0)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-muted-foreground font-body uppercase">Descontos</p>
+                          <p className="text-overline text-muted-foreground font-body ">Descontos</p>
                           <p className="text-caption font-display font-bold text-destructive">
                             {formatCurrency(f.total_descontos || 0)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-muted-foreground font-body uppercase">Líquido</p>
+                          <p className="text-overline text-muted-foreground font-body ">Líquido</p>
                           <p className="text-caption font-display font-bold">{formatCurrency(f.total_liquido || 0)}</p>
                         </div>
                       </div>

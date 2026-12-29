@@ -120,7 +120,6 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { UserAvatar } from '@/components/ui/user-avatar';
@@ -179,7 +178,7 @@ function rotuloQuantidade(qtd: number): string {
  *
  * O botão NÃO é decisão: divide a linha com Aprovar (verde) e Rejeitar
  * (vermelho), então em repouso continua no cinza translúcido de antes —
- * `border-border/60 bg-muted/20`, texto herdado. Só o MOUSE (e o foco por
+ * `border-border bg-muted/20`, texto herdado. Só o MOUSE (e o foco por
  * teclado) acende o lime da marca: texto `text-primary`, borda
  * `border-primary/45` e fundo `bg-primary/10` (10% de alfa, a faixa pedida de
  * 8–12%) — a mesma receita de hover das ações de ícone do sistema
@@ -187,7 +186,7 @@ function rotuloQuantidade(qtd: number): string {
  *
  * `transition-colors duration-200`: a troca é só de COR e leva 200 ms — dentro
  * da faixa 180–200 ms pedida, um passo abaixo dos 220 ms de
- * `--transition-duration-fast` (a régua de hover do `index.css`). Sair do
+ * `--transition-duration-base` (a régua de hover do `index.css`). Sair do
  * `transition-all` do `Button` é intencional: nenhuma outra propriedade muda
  * aqui, então nada pode "arrastar" junto no hover.
  *
@@ -196,8 +195,7 @@ function rotuloQuantidade(qtd: number): string {
  * `Button`. Aprovar e Rejeitar não são tocados.
  */
 const CLASSE_BOTAO_DETALHES =
-  'h-[31px] gap-[5px] rounded-[8px] border-border/60 bg-muted/20 px-[6px] text-[11px] font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
-
+  ' h-8  gap-[5px] rounded-[8px] border-border bg-muted/20 px-[6px] text-control font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
 function CartaoPendente({
   solicitacao: s,
   posicao,
@@ -255,44 +253,40 @@ function CartaoPendente({
     <MotionCard
       {...propsEntradaGlobal(entrada.posicao, entrada.variantes)}
       data-entrada="cascata"
-      className="flex min-w-0 flex-col rounded-[11px] border-border/50 p-[15px]"
+      className="flex min-w-0 flex-col rounded-[11px] border-border p-[15px]"
     >
       {/* Bloco 1 — identificação (avatar · nome/departamento · selo) */}
       <div className="flex min-w-0 items-center gap-[10px]">
-        <UserAvatar name={nome} className="h-[34px] w-[34px] shrink-0 text-[11px]" />
+        <UserAvatar name={nome} className="h-[34px] w-[34px] shrink-0 text-caption" />
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 text-[13px] font-semibold leading-tight text-foreground" title={nome}>
             {nome}
           </p>
           <p
-            className="mt-[2px] truncate text-[10px] leading-tight text-muted-foreground"
+            className="mt-[2px] truncate text-caption leading-tight text-muted-foreground"
             title={departamento ?? 'Departamento não informado'}
           >
             {departamento ?? 'Departamento não informado'}
           </p>
         </div>
-        <Badge
-          variant="outline"
-          size="sm"
-          className={cn('h-[21px] shrink-0 px-[10px] text-[10px]', seloStatus(s.status))}
-        >
+        <Badge variant="outline" size="sm" className={cn('shrink-0 px-[10px] text-badge', seloStatus(s.status))}>
           {rotuloStatus(s.status)}
         </Badge>
       </div>
 
       {/* Bloco 2 — data da realização | horas solicitadas (linha horizontal) */}
-      <div className="mt-[10px] flex min-w-0 items-center gap-[8px] border-t border-border/40 pt-[10px]">
+      <div className="mt-[10px] flex min-w-0 items-center gap-[8px] border-t border-border pt-[10px]">
         <div className="flex min-w-0 flex-[0_0_45%] items-center gap-[6px]">
           <CalendarDays className="h-[13px] w-[13px] shrink-0 text-muted-foreground" aria-hidden />
           <span className="sr-only">Data da realização:</span>
-          <span className="truncate text-[11px] font-medium tabular-nums text-foreground">{data}</span>
+          <span className="truncate text-body text-numeric font-medium tabular-nums text-foreground">{data}</span>
         </div>
         <span aria-hidden className="h-[28px] w-px shrink-0 bg-border/50" />
         <div className="flex min-w-0 flex-1 items-center gap-[6px]">
           <Clock3 className="h-[15px] w-[15px] shrink-0 text-primary" aria-hidden />
           <div className="min-w-0">
             <p className="text-[18px] font-semibold leading-none tabular-nums text-foreground">{horas}</p>
-            <p className="mt-[4px] truncate text-[10px] leading-none text-muted-foreground">Horas solicitadas</p>
+            <p className="mt-[4px] truncate text-caption leading-none text-muted-foreground">Horas solicitadas</p>
           </div>
         </div>
       </div>
@@ -308,7 +302,7 @@ function CartaoPendente({
         title={motivo}
       >
         <FileText className="h-[13px] w-[13px] shrink-0 text-info" aria-hidden />
-        <p className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">{motivo}</p>
+        <p className="min-w-0 flex-1 truncate text-caption text-muted-foreground">{motivo}</p>
       </div>
 
       {/* Bloco 4 — ações: três colunas iguais (neutra / verde / vermelha). O
@@ -330,7 +324,7 @@ function CartaoPendente({
           variant="outline"
           disabled={decidindo !== null}
           onClick={() => decidir('aprovar', onAprovar)}
-          className="h-[31px] gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-[11px] font-medium text-success hover:bg-success/15 hover:text-success"
+          className="h-[31px] gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-control font-medium text-success hover:bg-success/15 hover:text-success"
         >
           {decidindo === 'aprovar' ? (
             <Spinner size="sm" className="h-[13px] w-[13px] text-success" />
@@ -346,7 +340,7 @@ function CartaoPendente({
           variant="outline"
           disabled={decidindo !== null}
           onClick={() => decidir('rejeitar', onRejeitar)}
-          className="h-[31px] gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-[11px] font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
+          className="h-[31px] gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-control font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
         >
           {decidindo === 'rejeitar' ? (
             <Spinner size="sm" className="h-[13px] w-[13px] text-danger" />
@@ -393,7 +387,7 @@ export function AprovacoesPendentes({
               >
                 Aprovações pendentes
               </h2>
-              <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
+              <p className="mt-[2px] text-caption leading-snug text-muted-foreground">
                 Analise as solicitações abaixo e tome uma decisão.
               </p>
             </div>
@@ -450,7 +444,7 @@ export function AprovacoesPendentes({
                 )}
               </Button>
             )}
-            <Badge variant="warning" size="sm" className="shrink-0 px-[10px] py-[3px] text-[10px]" aria-live="polite">
+            <Badge variant="warning" size="sm" className="shrink-0 px-[10px] py-[3px] text-badge" aria-live="polite">
               {rotuloQuantidade(solicitacoes.length)}
             </Badge>
           </div>
@@ -462,11 +456,15 @@ export function AprovacoesPendentes({
             data-entrada="cascata"
             className="mt-[13px] rounded-[11px]"
           >
-            <EmptyState
-              icon={ClipboardCheck}
-              title="Nenhuma aprovação pendente"
-              description="Não há solicitações de horas extras aguardando decisão no período selecionado."
-            />
+            <div className="flex items-center gap-3 px-4 py-6">
+              <ClipboardCheck className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+              <div className="min-w-0">
+                <p className="text-body font-medium">Nenhuma aprovação pendente</p>
+                <p className="text-caption text-muted-foreground">
+                  Não há solicitações de horas extras aguardando decisão no período selecionado.
+                </p>
+              </div>
+            </div>
           </MotionCard>
         ) : (
           <div id="horas-extras-cartoes-pendentes" className="mt-[13px] grid gap-[13px] md:grid-cols-2 xl:grid-cols-3">

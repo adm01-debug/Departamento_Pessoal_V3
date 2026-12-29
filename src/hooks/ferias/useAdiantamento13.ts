@@ -32,7 +32,7 @@ export function useSolicitarAdiantamento13() {
     },
     onSuccess: (res) => {
       toast.success(
-        `Adiantamento do 13º aprovado — R$ ${res.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (${res.meses_avos} avos/${res.ano}).`,
+        `Adiantamento do 13º aprovado — R$ ${res.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (${res.meses_avos} avos/${res.ano}).`
       );
       qc.invalidateQueries({ queryKey: ['ferias'] });
     },

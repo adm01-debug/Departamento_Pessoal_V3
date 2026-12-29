@@ -525,17 +525,18 @@ describe('GestaoCandidatos', () => {
         atuais saem da medição do maior valor (94px + padding 24px + chevron
         14px + folga) — nenhum rótulo/valor corta. */
 
-  it('mantém busca, filtros e ações numa ÚNICA linha — sem "Limpar filtros" órfão', () => {
+  it('mantém busca, filtros e ações numa ÚNICA linha a partir de 1280px — sem "Limpar filtros" órfão', () => {
     montar();
     const busca = screen.getByLabelText('Buscar candidatos');
     const faixa = busca.parentElement!.parentElement!;
 
-    // `flex-nowrap` SEM prefixo: a linha NÃO quebra em viewport nenhum. Quem
-    // absorve a sobra é só a busca (`flex-1`); se o espaço faltar, o
-    // `overflow-auto` do `<main>` rola na horizontal — encolher/rolar, nunca
-    // empilhar.
-    expect(faixa).toHaveClass('flex', 'flex-nowrap', 'items-center', 'gap-2');
-    expect(faixa).not.toHaveClass('flex-wrap');
+    // `flex-wrap` por padrão e `xl:flex-nowrap`: abaixo de 1280px a faixa
+    // QUEBRA (a linha única estourava a tela em 1366/1280/375 e escondia
+    // "Limpar filtros"); de 1280px em diante continua uma linha só. Quem
+    // absorve a sobra é só a busca (`flex-1`).
+    expect(faixa).toHaveClass('flex', 'flex-wrap', 'items-center', 'gap-2');
+    expect(faixa).toHaveClass('xl:flex-nowrap', 'xl:gap-1', '2xl:gap-2');
+    expect(busca.parentElement).toHaveClass('flex-1', 'basis-full', 'md:basis-0');
 
     // Linha 1 da referência = busca + os 5 filtros + o bloco de ações, todos
     // irmãos DENTRO da mesma faixa (5 comboboxes = Departamento..Período).
@@ -561,7 +562,8 @@ describe('GestaoCandidatos', () => {
 
     // Busca: ÚNICO item elástico da linha (`flex-1` = basis 0 + grow 1) e com
     // piso de `min-w-[180px]` — é sempre o maior elemento da faixa.
-    expect(moldura).toHaveClass('relative', 'min-w-[180px]', 'flex-1');
+    // `basis-full` abaixo de md: no celular a busca ocupa a própria linha.
+    expect(moldura).toHaveClass('relative', 'min-w-[180px]', 'flex-1', 'basis-full', 'md:basis-0');
     // Mesma altura dos filtros (`h-10`) e padding que livra o ícone de busca.
     expect(busca).toHaveClass('h-10', 'pl-9');
 
@@ -570,7 +572,7 @@ describe('GestaoCandidatos', () => {
     // coluna aperta (aí sim o valor corta com "…", nunca quebra em 2 linhas).
     const filtros = within(faixa).getAllByRole('combobox');
     filtros.forEach((filtro) => {
-      expect(filtro).toHaveClass('h-10', 'w-[136px]', 'min-w-[100px]');
+      expect(filtro).toHaveClass('h-10', 'w-[136px]', 'min-w-[100px]', 'max-w-full');
     });
 
     // O valor é o ÚLTIMO span do wrapper (o 1º é o rótulo) e o Radix descarta
@@ -805,7 +807,7 @@ describe('GestaoCandidatos', () => {
     const ordenacao = within(cabecalho).getByRole('combobox');
 
     // ── Altura EXTERNA = a moldura do grupo, não a dos botões internos. ──
-    expect(ordenacao).toHaveClass('h-[42px]', 'rounded-lg', 'border-border/40');
+    expect(ordenacao).toHaveClass('h-[42px]', 'rounded-lg', 'border-border');
     // ...e NÃO o volume antigo (`h-9`/`w-[176px]`) nem a altura só dos botões.
     expect(ordenacao).not.toHaveClass('h-9', 'h-8', 'w-[176px]');
     // Largura reduzida, fixa e curta: o controle não encolhe ao trocar a ordem.
@@ -821,7 +823,7 @@ describe('GestaoCandidatos', () => {
     within(grupo)
       .getAllByRole('button')
       .forEach((botao) => expect(botao).toHaveClass('h-8'));
-    expect(grupo).toHaveClass('rounded-xl', 'border', 'border-border/40', 'p-1');
+    expect(grupo).toHaveClass('rounded-xl', 'border', 'border-border', 'p-1');
     // …e 42px é exatamente essa moldura (4 + 1 + 32 + 1 + 4): os DOIS blocos têm
     // a mesma altura externa e, como o pai é `items-center`, o mesmo centro Y.
     expect(ordenacao).toHaveClass('h-[42px]');
@@ -901,9 +903,9 @@ describe('GestaoCandidatos', () => {
 
     // ── Nenhum filtro ativo: o estilo neutro de sempre, desabilitado. ──
     expect(botao()).toHaveClass('h-10', 'gap-2', 'rounded-lg', 'border', 'text-xs', 'shadow-xs');
-    expect(botao()).toHaveClass('border-border/60', 'bg-muted/60', 'text-foreground');
+    expect(botao()).toHaveClass('border-border', 'bg-muted/60', 'text-foreground');
     expect(botao()).toHaveClass('hover:bg-muted', 'hover:border-border');
-    expect(botao()).toHaveClass('disabled:bg-muted/30', 'disabled:border-border/30');
+    expect(botao()).toHaveClass('disabled:bg-muted/30', 'disabled:border-border');
     expect(botao()).not.toHaveClass('bg-primary');
     expect(botao()).toBeDisabled();
 

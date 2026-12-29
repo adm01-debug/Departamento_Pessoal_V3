@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
+import type { Tables, TablesInsert } from '@/integrations/supabase/types';
 import { pontoAuditService } from './pontoAuditService';
 import { validateTablePayload } from '@/schemas/validate';
 
@@ -8,6 +8,12 @@ type PeriodoPonto = Tables<'periodos_ponto'>;
 type BatidaComColaborador = BatidaPonto & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo' | 'foto_url'> | null;
 };
+/** Lançamento feito pelo RH ou pelo gestor: data e hora escolhidas exigem motivo. */
+export type LancamentoDeBatida = Pick<BatidaPonto, 'colaborador_id' | 'empresa_id' | 'data' | 'hora' | 'tipo'> & {
+  motivo_ajuste: string;
+};
+/** A batida corrigida continua guardada e não conta no dia. */
+const queContam = <T extends BatidaPonto>(batidas: T[]) => batidas.filter((b) => !b.desconsiderada_em);
 
 export const batidasPontoService = {
   async listar(
@@ -23,20 +29,20 @@ export const batidasPontoService = {
     if (dataFim) q = q.lte('data', dataFim);
     const { data, error } = await q;
     if (error) throw error;
-    return (data || []) as unknown as BatidaPonto[];
+    return queContam((data || []) as unknown as BatidaPonto[]);
   },
   async listarPorData(data: string, empresaId: string): Promise<BatidaComColaborador[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
 
     let q = supabase
       .from('batidas_ponto')
-      .select('*, colaborador:colaboradores!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
+      .select('*, colaborador:colaboradores_publicos!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
       .eq('data', data)
       .order('ordem');
     q = q.eq('empresa_id', empresaId);
     const { data: result, error } = await q;
     if (error) throw error;
-    return (result || []) as unknown as BatidaComColaborador[];
+    return queContam((result || []) as unknown as BatidaComColaborador[]);
   },
   /**
    * Batidas de um INTERVALO de datas locais (`yyyy-MM-dd`), com o colaborador
@@ -50,69 +56,44 @@ export const batidasPontoService = {
 
     const { data: result, error } = await supabase
       .from('batidas_ponto')
-      .select('*, colaborador:colaboradores!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
+      .select('*, colaborador:colaboradores_publicos!batidas_ponto_colaborador_id_fkey(nome_completo, foto_url)')
       .eq('empresa_id', empresaId)
       .gte('data', dataInicio)
       .lte('data', dataFim)
       .order('data')
       .order('hora');
     if (error) throw error;
-    return (result || []) as unknown as BatidaComColaborador[];
+    return queContam((result || []) as unknown as BatidaComColaborador[]);
   },
-  async registrar(d: TablesInsert<'batidas_ponto'>): Promise<BatidaPonto> {
-    const { data, error } = await supabase
-      .from('batidas_ponto')
-      .insert(validateTablePayload('batidas_ponto', d, 'batidasPontoService:batidas_ponto'))
-      .select()
-      .maybeSingle();
+  async registrar(d: LancamentoDeBatida): Promise<BatidaPonto> {
+    const { data, error } = await supabase.rpc('registrar_batida_ponto', {
+      p_colaborador_id: d.colaborador_id,
+      p_empresa_id: d.empresa_id,
+      p_data: d.data,
+      p_hora: d.hora,
+      p_tipo: d.tipo,
+      p_metadata: { motivo_ajuste: d.motivo_ajuste },
+    });
     if (error) throw error;
     if (!data) throw new Error('Nenhum registro de batida de ponto foi retornado.');
     return data as unknown as BatidaPonto;
   },
-  async ajustar(id: string, d: TablesUpdate<'batidas_ponto'>, empresaId: string): Promise<BatidaPonto> {
-    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    try {
-      const { data: anterior } = await supabase
-        .from('batidas_ponto')
-        .select('*')
-        .eq('id', id)
-        .eq('empresa_id', empresaId)
-        .single();
-
-      const { data, error } = await supabase
-        .from('batidas_ponto')
-        .update(validateTablePayload('batidas_ponto', { ...d, ajustado: true }, 'batidasPontoService:batidas_ponto'))
-        .eq('id', id)
-        .eq('empresa_id', empresaId)
-        .select()
-        .maybeSingle();
-      if (error) throw error;
-
-      if (data) {
-        await pontoAuditService.logAdjustment(id, anterior, data);
-      }
-
-      if (!data) throw new Error('Nenhum registro de batida de ponto foi retornado.');
-      return data as unknown as BatidaPonto;
-    } catch (e) {
-      throw new Error('Falha ao ajustar batida de ponto', { cause: e });
-    }
-  },
-  async excluir(id: string, empresaId: string): Promise<void> {
-    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { data: anterior } = await supabase
-      .from('batidas_ponto')
-      .select('*')
-      .eq('id', id)
-      .eq('empresa_id', empresaId)
-      .single();
-
-    const { error } = await supabase.from('batidas_ponto').delete().eq('id', id).eq('empresa_id', empresaId);
+  /** Corrige hora ou tipo. O banco guarda a original, quem corrigiu e o motivo. */
+  async ajustar(id: string, d: { hora?: string; tipo?: string; motivo: string }): Promise<BatidaPonto> {
+    const { data, error } = await supabase.rpc('corrigir_batida_ponto', {
+      p_batida_id: id,
+      p_motivo: d.motivo,
+      p_hora: d.hora,
+      p_tipo: d.tipo,
+    });
     if (error) throw error;
-
-    if (anterior) {
-      await pontoAuditService.logExclusion(id, anterior);
-    }
+    if (!data) throw new Error('Nenhum registro de batida de ponto foi retornado.');
+    return data as unknown as BatidaPonto;
+  },
+  /** Batida não se apaga: ela deixa de contar no dia e continua guardada. */
+  async excluir(id: string, motivo: string): Promise<void> {
+    const { error } = await supabase.rpc('corrigir_batida_ponto', { p_batida_id: id, p_motivo: motivo });
+    if (error) throw error;
   },
   async fecharPeriodo(empresaId: string, dataInicio: string, dataFim: string): Promise<PeriodoPonto> {
     // periodos_ponto é um calendário GLOBAL de competências (sem empresa_id):

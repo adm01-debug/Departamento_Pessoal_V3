@@ -103,7 +103,7 @@ export function AnalyticsFunil({
       }
     >
       {total === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-8 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-background/30 px-4 py-8 text-center">
           <p className="text-[12px] font-medium text-foreground/80">Nenhuma candidatura no funil</p>
           <p className="max-w-[260px] text-[10.5px] leading-snug text-muted-foreground">
             Assim que houver candidaturas, o volume e a conversão de cada etapa aparecem aqui.
@@ -146,9 +146,7 @@ export function AnalyticsFunil({
                     >
                       {ROTULO_CHEVRON[item.id] ?? item.label}
                     </span>
-                    <span className="mt-1 font-display text-[22px] font-semibold leading-none text-foreground">
-                      {item.total}
-                    </span>
+                    <span className="mt-1 text-data">{item.total}</span>
                     <span className="mt-1 text-[9px] leading-none text-muted-foreground">
                       {temEntrada ? `${percentualCompacto(item.percentual)} vs. Triagem` : 'sem volume em Triagem'}
                     </span>
@@ -159,7 +157,7 @@ export function AnalyticsFunil({
           </div>
 
           {/* Mobile — mesmas etapas em linhas, com faixa lateral na cor da etapa */}
-          <p className="mb-1 text-[9px] uppercase tracking-widest text-muted-foreground/70 sm:hidden">
+          <p className="mb-1 text-[9px] uppercase tracking-widest text-muted-foreground sm:hidden">
             Participação no volume atual em Triagem
           </p>
           <ol className="space-y-1.5 sm:hidden" aria-label="Funil por etapa">
@@ -168,7 +166,7 @@ export function AnalyticsFunil({
               return (
                 <motion.li
                   key={item.id}
-                  className="flex items-center gap-2 rounded-lg border border-border/40 bg-background/40 px-2.5 py-2"
+                  className="flex items-center gap-2 rounded-lg border border-border bg-background/40 px-2.5 py-2"
                   variants={VARIANTES_DESLIZE}
                   custom={{ deslocamento: DESLOCAMENTO_ETAPA_MOBILE_PX, atraso: atrasoEtapa(indice) }}
                   {...entradaEmCena}
@@ -196,7 +194,7 @@ export function AnalyticsFunil({
               <p className="text-[9px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Conversão entre etapas
               </p>
-              <span className="text-[9px] leading-none text-muted-foreground/70">etapa seguinte ÷ anterior</span>
+              <span className="text-[9px] leading-none text-muted-foreground">etapa seguinte ÷ anterior</span>
             </div>
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               {conversoes.map((conversao, indice) => {
@@ -206,7 +204,7 @@ export function AnalyticsFunil({
                 return (
                   <motion.div
                     key={`${conversao.de}-${conversao.para}`}
-                    className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2 py-1.5"
+                    className="min-w-0 rounded-lg border border-border bg-background/40 px-2 py-1.5"
                     variants={VARIANTES_MINI_CARD}
                     custom={{ atraso: atrasoMiniCard(indice) }}
                     {...entradaEmCena}

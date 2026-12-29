@@ -27,19 +27,17 @@ describe('useSyncedState', () => {
   });
 
   it('suspende a sincronização quando enabled=false', () => {
-    const { result, rerender } = renderHook(
-      ({ v, on }) => useSyncedState(v, (x) => x, on),
-      { initialProps: { v: 1, on: false } }
-    );
+    const { result, rerender } = renderHook(({ v, on }) => useSyncedState(v, (x) => x, on), {
+      initialProps: { v: 1, on: false },
+    });
     rerender({ v: 2, on: false });
     expect(result.current[0]).toBe(1);
   });
 
   it('ressincroniza com a fonte mais recente ao reabilitar', () => {
-    const { result, rerender } = renderHook(
-      ({ v, on }) => useSyncedState(v, (x) => x, on),
-      { initialProps: { v: 1, on: true } }
-    );
+    const { result, rerender } = renderHook(({ v, on }) => useSyncedState(v, (x) => x, on), {
+      initialProps: { v: 1, on: true },
+    });
     rerender({ v: 2, on: false });
     rerender({ v: 3, on: false });
     expect(result.current[0]).toBe(1);
@@ -50,9 +48,16 @@ describe('useSyncedState', () => {
   it('não dispara render em cascata para fontes iguais por Object.is', () => {
     const obj = { a: 1 };
     let derives = 0;
-    const { result, rerender } = renderHook(({ v }) => useSyncedState(v, (x) => { derives++; return { ...x }; }), {
-      initialProps: { v: obj },
-    });
+    const { result, rerender } = renderHook(
+      ({ v }) =>
+        useSyncedState(v, (x) => {
+          derives++;
+          return { ...x };
+        }),
+      {
+        initialProps: { v: obj },
+      }
+    );
     const first = result.current[0];
     rerender({ v: obj });
     expect(result.current[0]).toBe(first);

@@ -46,7 +46,10 @@ describe('usePontosAbertos', () => {
   });
 
   it('returns pontosAbertos from service', async () => {
-    mockListar.mockResolvedValue([{ id: 'pa1', colaborador_id: 'col-1' }, { id: 'pa2', colaborador_id: 'col-2' }]);
+    mockListar.mockResolvedValue([
+      { id: 'pa1', colaborador_id: 'col-1' },
+      { id: 'pa2', colaborador_id: 'col-2' },
+    ]);
     const { result } = renderHook(() => usePontosAbertos(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.pontosAbertos).toHaveLength(2);

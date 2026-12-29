@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Banknote, Plus, RotateCcw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
@@ -13,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import {
   MARGEM_CONSIGNAVEL_PCT,
@@ -60,6 +62,8 @@ interface ConsignadosPanelProps {
 export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps) {
   const qc = useQueryClient();
   const [aberto, setAberto] = useState(false);
+  /** Consignado escolhido para cancelar: o diálogo só abre com clique explícito. */
+  const [consignadoParaCancelar, setConsignadoParaCancelar] = useState<ConsignadoComColaborador | null>(null);
   const [form, setForm] = useState(formVazio);
 
   const consignados = useQuery({
@@ -92,6 +96,27 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
     if (!v) setForm(formVazio);
   };
 
+  // Chave estável enquanto o formulário não muda: dois cliques em "Contratar"
+  // mandam a MESMA chave e a edge reapresenta a resposta em vez de contratar
+  // um segundo empréstimo. Mudar qualquer campo gera uma intenção nova — e,
+  // portanto, uma chave nova — então o usuário nunca fica preso.
+  const { key: chaveIdem, reset: resetIdem } = useIdempotencyKey();
+
+  // Uma única derivação da intenção, usada no envio e no reset. Duas
+  // derivações separadas podiam divergir e o reset deixaria de liberar a chave.
+  const intentoContratacao = useMemo(
+    () =>
+      [
+        'consignado',
+        empresaId,
+        form.colaboradorId,
+        Math.round(parseMoedaBR(form.valor) * 100),
+        form.taxa,
+        form.prazo,
+      ].join(':'),
+    [empresaId, form.colaboradorId, form.valor, form.taxa, form.prazo]
+  );
+
   const contratar = useMutation({
     mutationFn: async () => {
       const valor = parseMoedaBR(form.valor);
@@ -114,10 +139,14 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
         taxaJurosMensal: taxa,
         prazoMeses: prazo,
         observacoes: form.observacoes.trim() || undefined,
+        idempotencyKey: chaveIdem(intentoContratacao),
       });
     },
     onSuccess: (r) => {
       toast.success(`Consignado registrado — parcela de ${formatCurrency(r.parcela_centavos / 100)}`);
+      // Libera a intenção: um segundo empréstimo igual, depois, é legítimo e
+      // precisa de chave nova (o registro de idempotência vive 24h).
+      resetIdem(intentoContratacao);
       fechar(false);
       qc.invalidateQueries({ queryKey: ['consignados', empresaId] });
     },
@@ -181,7 +210,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                   <Plus className="mr-2 h-4 w-4" /> Novo consignado
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-lg">
+              <DialogContent size="md">
                 <DialogHeader>
                   <DialogTitle>Contratar consignado</DialogTitle>
                 </DialogHeader>
@@ -363,6 +392,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                             size="sm"
                             data-testid={`suspender-${c.id}`}
                             onClick={() => mudarStatus.mutate({ id: c.id, status: 'suspenso' })}
+                            disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                           >
                             Suspender
                           </Button>
@@ -374,6 +404,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           size="sm"
                           data-testid={`reativar-${c.id}`}
                           onClick={() => mudarStatus.mutate({ id: c.id, status: 'ativo' })}
+                          disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Reativar
                         </Button>
@@ -383,7 +414,8 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           variant="ghost"
                           size="sm"
                           data-testid={`cancelar-${c.id}`}
-                          onClick={() => mudarStatus.mutate({ id: c.id, status: 'cancelado' })}
+                          onClick={() => setConsignadoParaCancelar(c)}
+                          disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Cancelar
                         </Button>
@@ -396,6 +428,28 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
           </TableBody>
         </Table>
       )}
+
+      <ConfirmDialog
+        abertoExterno={!!consignadoParaCancelar}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setConsignadoParaCancelar(null);
+        }}
+        titulo={`Cancelar o consignado de ${consignadoParaCancelar?.colaborador_nome ?? ''}?`}
+        descricao="Não é possível reativar por esta tela."
+        textoConfirmar="Cancelar consignado"
+        textoCancelar="Voltar"
+        pendente={!!consignadoParaCancelar && mudarStatus.isPending}
+        onConfirm={async () => {
+          if (!consignadoParaCancelar) return;
+          try {
+            await mudarStatus.mutateAsync({ id: consignadoParaCancelar.id, status: 'cancelado' });
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setConsignadoParaCancelar(null);
+          }
+        }}
+      />
     </div>
   );
 }

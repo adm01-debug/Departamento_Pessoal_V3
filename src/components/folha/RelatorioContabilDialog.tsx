@@ -128,9 +128,9 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
           <span className="hidden sm:inline">Conciliação Contábil</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-primary" />
             Exportar para Contabilidade (Analítico)
           </DialogTitle>
@@ -140,7 +140,7 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
             Gere o arquivo de lançamentos contábeis analíticos por evento para importação no seu ERP (Domínio,
             Alterdata, Totvs, etc).
           </p>
-          <Card className="border border-border/30 bg-muted/20">
+          <Card className="border bg-muted/20">
             <CardContent className="p-4 text-xs space-y-2">
               <p>• Lançamentos detalhados por Rubrica/Evento</p>
               <p>• Rateio por Centro de Custo/Departamento</p>
@@ -148,7 +148,7 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
               <p>• Encargos Patronais (FGTS/INSS)</p>
             </CardContent>
           </Card>
-          <Button onClick={handleExport} className="w-full rounded-xl gap-2 h-11" disabled={loading}>
+          <Button onClick={handleExport} className="w-full rounded-xl gap-2  h-9" disabled={loading}>
             {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
             Gerar Lançamentos Contábeis
           </Button>

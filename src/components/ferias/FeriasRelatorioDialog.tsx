@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Ferias } from '@/types/entities';
 import type { FeriasKpiStats, FeriasRelatorioFilters } from '@/utils/feriasPDF';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 interface FeriasRelatorioDialogProps {
   stats: FeriasKpiStats;
@@ -29,14 +30,14 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
 
     if (periodo === '6_meses') {
       const sixMonthsAgo = subMonths(now, 6);
-      filtered = data.filter((f) => isAfter(new Date(f.data_inicio), sixMonthsAgo));
+      filtered = data.filter((f) => isAfter(dataLocal(f.data_inicio), sixMonthsAgo));
     } else if (periodo === 'vencidos') {
       filtered = data.filter(
-        (f) => f.status === 'vencida' || (new Date(f.data_fim) < now && f.status === 'solicitada')
+        (f) => f.status === 'vencida' || (f.data_fim < todayLocalISO() && f.status === 'solicitada')
       );
     } else if (periodo === 'ano_atual') {
       const startOfYear = new Date(now.getFullYear(), 0, 1);
-      filtered = data.filter((f) => isAfter(new Date(f.data_inicio), startOfYear));
+      filtered = data.filter((f) => isAfter(dataLocal(f.data_inicio), startOfYear));
     }
 
     return filtered;
@@ -75,9 +76,9 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
           <FileDown className="h-4 w-4" /> Relatório PDF
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md rounded-2xl">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <FileDown className="h-5 w-5 text-primary" /> Gerar Relatório de Férias
           </DialogTitle>
         </DialogHeader>
@@ -88,7 +89,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
               Selecione o Período
             </Label>
             <Select value={periodo} onValueChange={setPeriodo}>
-              <SelectTrigger id="ferias-relatorio-selecione-o-periodo" className="rounded-xl border-border/40">
+              <SelectTrigger id="ferias-relatorio-selecione-o-periodo" className="rounded-xl border-border">
                 <SelectValue placeholder="Selecione o período" />
               </SelectTrigger>
               <SelectContent className="rounded-xl">
@@ -100,7 +101,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
             </Select>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/30 border border-border/20 space-y-3">
+          <div className="p-4 rounded-xl bg-muted/30 border border-border space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Pré-visualização Rápida
@@ -114,12 +115,12 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
               {filtered.slice(0, 5).map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between text-xs border-b border-border/10 pb-2 last:border-0 last:pb-0"
+                  className="flex items-center justify-between text-xs border-b border-border pb-2 last:border-0 last:pb-0"
                 >
                   <div className="flex flex-col">
                     <span className="font-bold">{item.colaborador?.nome_completo || 'Colaborador'}</span>
                     <span className="text-[10px] text-muted-foreground">
-                      {format(new Date(item.data_inicio), 'dd/MM/yy')} - {format(new Date(item.data_fim), 'dd/MM/yy')}
+                      {format(dataLocal(item.data_inicio), 'dd/MM/yy')} - {format(dataLocal(item.data_fim), 'dd/MM/yy')}
                     </span>
                   </div>
                   <Badge
@@ -144,7 +145,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
           </div>
         </div>
 
-        <DialogFooter className="gap-2 sm:gap-0">
+        <DialogFooter>
           <Button
             variant="ghost"
             className="rounded-xl font-body"
@@ -154,7 +155,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
             <Eye className="h-4 w-4 mr-2" /> Visualizar
           </Button>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary font-body flex-1 sm:flex-none"
+            className="rounded-xl font-body flex-1 sm:flex-none"
             onClick={handleDownload}
             disabled={loading || filtered.length === 0}
           >

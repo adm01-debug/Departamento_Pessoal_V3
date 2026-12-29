@@ -44,7 +44,8 @@
           { "context": "Playwright público (PR)" },
           { "context": "Playwright autenticado somente-leitura (PR)" },
           { "context": "Build" },
-          { "context": "Revisão de dependências (PR)" }
+          { "context": "Revisão de dependências (PR)" },
+          { "context": "Mudanças de caminho (paths-filter)" }
         ]
       }
     }

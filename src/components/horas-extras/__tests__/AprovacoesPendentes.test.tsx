@@ -95,9 +95,8 @@ describe('AprovacoesPendentes — selo "Pendente" em âmbar', () => {
 
     for (const selo of selos()) {
       const cls = classes(selo);
-      expect(cls).toContain('h-[21px]');
       expect(cls).toContain('px-[10px]');
-      expect(cls).toContain('text-[10px]');
+      expect(cls).toContain('text-badge');
       // O peso segue `font-medium` — `semibold` alargaria o pill e mexeria no
       // respiro do cabeçalho do cartão.
       expect(cls).toContain('font-medium');
@@ -125,7 +124,7 @@ describe('AprovacoesPendentes — "Ver detalhes" acende o lime só no hover/foco
     for (const botao of botoesDetalhes()) {
       const cls = classes(botao);
       // Aparência de repouso preservada: borda e fundo cinzas translúcidos.
-      expect(cls).toContain('border-border/60');
+      expect(cls).toContain('border-border');
       expect(cls).toContain('bg-muted/20');
       // Nenhuma classe lime SEM prefixo de estado — o botão não fica verde.
       expect(cls).not.toContain('text-primary');
@@ -177,10 +176,10 @@ describe('AprovacoesPendentes — "Ver detalhes" acende o lime só no hover/foco
 
     for (const botao of botoesDetalhes()) {
       const cls = classes(botao);
-      expect(cls).toContain('h-[31px]');
+      expect(cls).toContain('h-8');
       expect(cls).toContain('rounded-[8px]');
       expect(cls).toContain('px-[6px]');
-      expect(cls).toContain('text-[11px]');
+      expect(cls).toContain('text-control');
     }
   });
 });
@@ -261,7 +260,7 @@ describe('AprovacoesPendentes — nada muda de medida nem vaza para os vizinhos'
     const cls = classes(card());
     expect(cls).toContain('p-[15px]');
     expect(cls).toContain('rounded-[11px]');
-    expect(cls).toContain('border-border/50');
+    expect(cls).toContain('border-border');
     expect(cls).toContain('flex');
     expect(cls).toContain('flex-col');
 

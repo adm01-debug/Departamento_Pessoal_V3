@@ -17,7 +17,7 @@ function formatarData(iso: string | null | undefined): string {
 function CampoInfo({ label, valor }: { label: string; valor?: string | null }) {
   return (
     <div className="min-w-0">
-      <p className="text-[10px] font-display font-semibold text-muted-foreground uppercase tracking-wider">{label}</p>
+      <p className="text-overline text-muted-foreground r">{label}</p>
       <p className="text-sm font-body truncate" title={valor || undefined}>
         {valor || '—'}
       </p>
@@ -54,9 +54,9 @@ export function DadosPessoaisTab({ colaborador }: { colaborador: Colaborador | n
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <IdCard className="h-4 w-4 text-primary" /> Identificação Pessoal
           </CardTitle>
         </CardHeader>
@@ -76,9 +76,9 @@ export function DadosPessoaisTab({ colaborador }: { colaborador: Colaborador | n
         </CardContent>
       </Card>
 
-      <Card className="border border-border/30 rounded-2xl">
+      <Card className="border rounded-2xl">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <MapPin className="h-4 w-4 text-info" /> Contato e Endereço
           </CardTitle>
         </CardHeader>

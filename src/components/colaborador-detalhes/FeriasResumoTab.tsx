@@ -246,7 +246,7 @@ function KpiCard({
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-full"
+      className="border border-border rounded-2xl shadow-elevated h-full"
     >
       <CardContent className="px-3 py-2 h-full flex flex-col justify-center">
         <div className="flex items-center gap-2.5">
@@ -667,7 +667,7 @@ export function FeriasResumoTab({
                 ? `${formatDMY(periodoInicio)} → ${formatDMY(periodoFim)}`
                 : 'Nenhum período aquisitivo em aberto'
             }
-            subClassName="text-[11px]"
+            subClassName="text-caption"
             footer={
               diasDecorridos !== null ? (
                 <div className="mt-0.5 space-y-0.5">
@@ -683,7 +683,7 @@ export function FeriasResumoTab({
                         className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                       />
                     </div>
-                    <span className="text-[10px] leading-none text-muted-foreground shrink-0">
+                    <span className="text-caption leading-none text-muted-foreground shrink-0">
                       {percentualPeriodo}%
                     </span>
                   </div>
@@ -692,7 +692,7 @@ export function FeriasResumoTab({
                       {PERIODO_STATUS_LABEL.vencido}
                     </Badge>
                   ) : periodoVencimento ? (
-                    <p className="text-[10px] leading-none text-muted-foreground truncate">
+                    <p className="text-caption leading-none text-muted-foreground truncate">
                       Vence em {formatDMY(periodoVencimento)}
                     </p>
                   ) : null}
@@ -723,7 +723,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated h-[192px]"
+            className="border border-border rounded-2xl shadow-elevated h-[192px]"
           >
             <CardContent className="p-4 h-full flex flex-col">
               <SecaoHeader
@@ -737,7 +737,7 @@ export function FeriasResumoTab({
                 <p className="text-sm text-muted-foreground">Nenhuma férias concluída até o momento.</p>
               ) : (
                 <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-1">
-                  <div className="hidden sm:flex items-center gap-3 text-[11px] text-muted-foreground font-medium px-1 pb-1">
+                  <div className="hidden sm:flex items-center gap-3 text-caption text-muted-foreground font-medium px-1 pb-1">
                     <span className="flex-1">Período</span>
                     <span className="w-24 text-center">Tipo</span>
                     <span className="w-16 text-center">Duração</span>
@@ -770,7 +770,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated h-[192px]"
+            className="border border-border rounded-2xl shadow-elevated h-[192px]"
           >
             <CardContent className="p-4 h-full flex flex-col">
               <SecaoHeader
@@ -795,7 +795,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start"
+            className="border border-border rounded-2xl shadow-elevated self-start"
           >
             <CardContent className="p-4">
               <SecaoHeader icon={Heart} titulo="Afastamentos" />
@@ -839,9 +839,9 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start h-[188px]"
+            className="border border-border rounded-2xl shadow-elevated self-start h-[188px]"
           >
-            <CardContent className="p-3 h-full flex gap-3">
+            <CardContent className="h-full flex gap-3">
               <div className="flex-1 min-w-0">
                 <SecaoHeader
                   icon={Calendar}
@@ -850,7 +850,7 @@ export function FeriasResumoTab({
                 />
                 <div className="grid grid-cols-7 gap-0.5 text-center">
                   {DIA_SEMANA.map((d) => (
-                    <div key={d} className="text-[10px] font-medium text-muted-foreground uppercase">
+                    <div key={d} className="text-overline font-medium text-muted-foreground ">
                       {d}
                     </div>
                   ))}
@@ -865,7 +865,7 @@ export function FeriasResumoTab({
                       <div
                         key={key}
                         className={cn(
-                          'h-5 flex items-center justify-center rounded text-[10px]',
+                          'h-5 flex items-center justify-center rounded text-caption',
                           categoria ? CATEGORIA_CLASSE[categoria] : 'text-foreground',
                           ehHoje && 'ring-1 ring-primary font-semibold'
                         )}
@@ -876,31 +876,31 @@ export function FeriasResumoTab({
                   })}
                 </div>
               </div>
-              <div className="shrink-0 flex flex-col gap-2 pl-3 border-l border-border/20">
+              <div className="shrink-0 flex flex-col gap-2 pl-3 border-l border-border">
                 <div className="flex items-center justify-end gap-0.5">
                   <Button
                     variant="outline"
                     size="icon"
                     aria-label="Mês anterior"
-                    className="h-6 w-6 rounded-full"
+                    className="w-6 rounded-full"
                     onClick={() => setMesAtual((m) => subMonths(m, 1))}
                   >
                     <ChevronLeft className="h-3 w-3" />
                   </Button>
-                  <span className="text-[11px] font-medium min-w-[80px] text-center">
+                  <span className="text-caption font-medium min-w-[80px] text-center">
                     {MES_NOME[mesAtual.getMonth()]} {mesAtual.getFullYear()}
                   </span>
                   <Button
                     variant="outline"
                     size="icon"
                     aria-label="Próximo mês"
-                    className="h-6 w-6 rounded-full"
+                    className="w-6 rounded-full"
                     onClick={() => setMesAtual((m) => addMonths(m, 1))}
                   >
                     <ChevronRight className="h-3 w-3" />
                   </Button>
                 </div>
-                <div className="flex-1 flex flex-col justify-between py-1 text-[11px] text-muted-foreground">
+                <div className="flex-1 flex flex-col justify-between py-1 text-caption text-muted-foreground">
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <span className="h-2 w-2 rounded-full bg-success shrink-0" /> Férias
                   </span>
@@ -923,7 +923,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start h-[188px]"
+            className="border border-border rounded-2xl shadow-elevated self-start h-[188px]"
           >
             <CardContent className="p-4 h-full flex flex-col">
               <SecaoHeader icon={Calendar} titulo="Agenda do mês" />
@@ -944,7 +944,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start"
+            className="border border-border rounded-2xl shadow-elevated self-start"
           >
             <CardContent className="p-4">
               <SecaoHeader
@@ -994,7 +994,7 @@ export function FeriasResumoTab({
         titleIconClassName="h-5 w-5 text-primary"
         emptyMessage="Nenhuma férias concluída até o momento."
         items={historico.map((f) => (
-          <div key={f.id} className="rounded-xl border border-border/30 p-3.5 flex items-center gap-3">
+          <div key={f.id} className="rounded-xl border border-border p-3.5 flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium">
                 {formatDMY(parseLocalDate(f.data_inicio)!)} – {formatDMY(parseLocalDate(f.data_fim)!)}

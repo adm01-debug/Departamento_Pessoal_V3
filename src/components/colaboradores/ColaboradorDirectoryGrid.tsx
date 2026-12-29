@@ -64,7 +64,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
               animate="visible"
               whileHover={{ y: -2, transition: { duration: 0.2 } }}
               onClick={() => navigate(`/colaboradores/${c.id}`)}
-              className="group cursor-pointer rounded-2xl border border-border/30 bg-card shadow-elevated hover:border-primary/30 hover:shadow-glow-lg transition-all p-4 flex flex-col gap-3"
+              className="group cursor-pointer rounded-2xl border border-border bg-card shadow-elevated hover:border-primary/30 hover:shadow-glow transition-all p-4 flex flex-col gap-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
@@ -78,14 +78,14 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                <div className="flex gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity shrink-0">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
                         variant="ghost"
                         size="icon"
                         aria-label="Visualizar"
-                        className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
+                        className="w-7 rounded-lg hover:bg-info/10 text-info"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/colaboradores/${c.id}`);
@@ -102,7 +102,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                         variant="ghost"
                         size="icon"
                         aria-label="Editar"
-                        className="h-7 w-7 rounded-lg hover:bg-primary/10 text-primary"
+                        className="w-7 rounded-lg hover:bg-primary/10 text-primary"
                         onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/colaboradores/editar/${c.id}`);
@@ -120,18 +120,16 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                 <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 <span className="font-body font-medium text-foreground truncate">{c.cargo || '—'}</span>
                 {c.departamento && (
-                  <span className="text-[10px] text-primary font-medium uppercase tracking-wider truncate">
-                    · {c.departamento}
-                  </span>
+                  <span className="text-overline text-primary font-medium r truncate">· {c.departamento}</span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/20">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
                   <Calendar className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{formatAdmissao(c.data_admissao)}</span>
                   {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
-                    <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal shrink-0">
+                    <Badge variant="secondary" className="text-badge px-1.5 font-normal shrink-0">
                       {passagensPorId![c.id].quantidadePassagens}ª passagem
                     </Badge>
                   )}

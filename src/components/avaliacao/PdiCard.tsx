@@ -129,7 +129,7 @@ export function PdiCard({
   return (
     <MotionCard
       {...entradaCard(indice)}
-      className="group relative overflow-hidden rounded-xl border-border/60 bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-colors hover:border-primary/30 hover:bg-card"
+      className="group relative overflow-hidden rounded-xl border-border bg-gradient-to-b from-card to-card/60 px-4 py-3 shadow-elevated transition-colors hover:border-primary/30 hover:bg-card"
     >
       {/* Faixa lateral esquerda — semântica do prazo, discreta. */}
       <span aria-hidden className={cn('absolute inset-y-0 left-0 w-[3px]', FAIXA_PRAZO[item.situacao])} />
@@ -172,7 +172,7 @@ export function PdiCard({
             card no desktop (`lg:contents` — o contêiner não cria caixa). */}
         <div className="grid grid-cols-2 gap-3 lg:contents">
           {/* ── B · Progresso ────────────────────────────────────────────── */}
-          <div className="min-w-0 space-y-1.5 lg:border-l lg:border-border/30 lg:pl-4">
+          <div className="min-w-0 space-y-1.5 lg:border-l lg:border-border lg:pl-4">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Progresso</p>
             <div className="flex items-center gap-2">
               <BarraProgresso
@@ -219,7 +219,7 @@ export function PdiCard({
           </div>
 
           {/* ── C · Ação de desenvolvimento ──────────────────────────────── */}
-          <div className="min-w-0 space-y-1 lg:border-l lg:border-border/30 lg:pl-4">
+          <div className="min-w-0 space-y-1 lg:border-l lg:border-border lg:pl-4">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
               Ação de desenvolvimento
             </p>
@@ -230,7 +230,7 @@ export function PdiCard({
           </div>
 
           {/* ── D · Prazo ────────────────────────────────────────────────── */}
-          <div className="space-y-0.5 lg:border-l lg:border-border/30 lg:pl-4">
+          <div className="space-y-0.5 lg:border-l lg:border-border lg:pl-4">
             <p className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
               <Calendar className="h-3 w-3" />
               Prazo
@@ -249,7 +249,7 @@ export function PdiCard({
           </div>
 
           {/* ── E · Status (do plano) + situação do prazo (complementar) ─── */}
-          <div className="min-w-0 space-y-1 lg:border-l lg:border-border/30 lg:pl-4">
+          <div className="min-w-0 space-y-1 lg:border-l lg:border-border lg:pl-4">
             <span className={cn(ETIQUETA_BASE, CLASSE_STATUS[item.categoria])}>{item.statusRotulo}</span>
             <span className="flex items-center gap-1.5 text-[10px] leading-snug text-muted-foreground">
               <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', COR_PONTO_PRAZO[item.situacao])} />
@@ -264,7 +264,7 @@ export function PdiCard({
                 variant="outline"
                 size="sm"
                 onClick={() => onVerPdi(item)}
-                className="h-8 gap-1 rounded-lg border-border/60 bg-muted/30 px-2.5 text-[11px] font-medium transition-colors group-hover:border-primary/40 group-hover:text-primary"
+                className="h-8 gap-1 rounded-lg border-border bg-muted/30 px-2.5 text-[11px] font-medium transition-colors group-hover:border-primary/40 group-hover:text-primary"
               >
                 Ver PDI
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -67,14 +67,14 @@ export default function BackupPage() {
 
   return (
     <>
-      <PageTitle title="Backup" description="Gerenciamento de backups do sistema" />
+      <PageTitle title="Backup e Exportação" description="Gerenciamento de backups do sistema" />
       <PageLayout
-        title="Backup"
+        title="Backup e Exportação"
         description="Exporte dados reais do sistema em CSV ou JSON"
         icon={<Database className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               onClick={() => handleBackup('csv')}
               disabled={!!backing}
@@ -91,7 +91,7 @@ export default function BackupPage() {
             <Button
               onClick={() => handleBackup('json')}
               disabled={!!backing}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body"
+              className="rounded-xl hover:opacity-90 shadow-lg font-body"
             >
               {backing === 'json' ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -125,7 +125,7 @@ export default function BackupPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="border border-border/30 rounded-2xl overflow-hidden relative">
+              <Card className="border rounded-2xl overflow-hidden relative">
                 <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r', stat.gradient)} />
                 <CardContent className="p-4 flex items-center gap-3">
                   <div className={cn('p-2.5 rounded-xl bg-gradient-to-br', stat.gradient)}>
@@ -141,7 +141,7 @@ export default function BackupPage() {
           ))}
         </div>
 
-        <Card className="border border-border/30 rounded-2xl shadow-elevated">
+        <Card className="border rounded-2xl shadow-elevated">
           <CardHeader>
             <CardTitle className="font-display">Histórico de Backups (Sessão Atual)</CardTitle>
           </CardHeader>

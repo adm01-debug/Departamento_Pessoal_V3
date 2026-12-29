@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -30,7 +31,14 @@ vi.mock('framer-motion', () => ({
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
-vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }));
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => vi.fn(),
+  // E130: a aba mora em ?tab=; dublê com estado para o clique na aba refletir na tela.
+  useSearchParams: () => {
+    const [busca, setBusca] = useState(() => new URLSearchParams());
+    return [busca, setBusca] as const;
+  },
+}));
 
 vi.mock('@tanstack/react-query', () => ({
   useQuery: vi.fn(() => ({ data: [], isLoading: false })),

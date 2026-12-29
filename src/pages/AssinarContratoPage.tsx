@@ -13,6 +13,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
 import { formatarCpfDigitacao } from '@/lib/masks';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface ContratoInfo {
   contrato_id: string;
@@ -23,7 +24,6 @@ interface ContratoInfo {
   requer_cpf: boolean;
   expira_em: string;
 }
-
 
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
@@ -215,7 +215,7 @@ export default function AssinarContratoPage() {
         <Card className="w-full max-w-xl border-primary/40">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <CheckCircle2 className="h-7 w-7 text-primary" />
+              <CheckCircle2 className="w-7 text-primary" />
             </div>
             <CardTitle>Contrato assinado</CardTitle>
             <CardDescription>
@@ -325,13 +325,13 @@ export default function AssinarContratoPage() {
             {info.data_inicio && (
               <p>
                 <span className="text-muted-foreground">Início da vigência: </span>
-                {new Date(info.data_inicio).toLocaleDateString('pt-BR')}
+                {dataLocal(info.data_inicio).toLocaleDateString('pt-BR')}
               </p>
             )}
             {info.data_fim && (
               <p>
                 <span className="text-muted-foreground">Fim previsto: </span>
-                {new Date(info.data_fim).toLocaleDateString('pt-BR')}
+                {dataLocal(info.data_fim).toLocaleDateString('pt-BR')}
               </p>
             )}
             {info.sha256 && (

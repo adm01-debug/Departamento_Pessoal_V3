@@ -49,6 +49,8 @@
  */
 import { useMemo, useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { formatDate as formatarData } from '@/utils/format';
 import { PageLayout } from '@/components/layout';
 import { useHorasExtras } from '@/hooks/useHorasExtras';
 import { useColaboradores } from '@/hooks/useColaboradores';
@@ -68,8 +70,10 @@ import {
 } from '@/components/horas-extras/horasExtrasComum';
 
 export default function HorasExtrasPage() {
-  const { solicitacoes, isLoading, criar, aprovar, rejeitar, excluir } = useHorasExtras();
+  const { solicitacoes, isLoading, isError, refetch, criar, aprovar, rejeitar, rejeitando, excluir } = useHorasExtras();
   const { colaboradores } = useColaboradores();
+  /** Solicitação que o cartão da fila quer rejeitar — só grava após confirmação. */
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<SolicitacaoHoraExtra | null>(null);
 
   /** Recorte de período da faixa de indicadores, da fila e do histórico. */
   const [periodo, setPeriodo] = useState<PeriodoId>('todos');
@@ -117,13 +121,20 @@ export default function HorasExtrasPage() {
     }
   };
 
+  /**
+   * A rejeição só é confirmada no diálogo (E117). Aqui não há `try/catch`
+   * mudo: se a gravação falhar, o diálogo continua aberto e o toast vem do hook.
+   */
   const rejeitarSolicitacao = async (s: SolicitacaoHoraExtra) => {
-    try {
-      await rejeitar({ id: s.id });
-      setDetalhe(null);
-    } catch {
-      /* toast no hook */
-    }
+    await rejeitar({ id: s.id });
+    setDetalhe(null);
+    setRejeitarAlvo(null);
+  };
+
+  const confirmarRejeicaoDaFila = async () => {
+    if (!rejeitarAlvo) return;
+    await rejeitar({ id: rejeitarAlvo.id });
+    setRejeitarAlvo(null);
   };
 
   const excluirSolicitacao = async (s: SolicitacaoHoraExtra) => {
@@ -151,15 +162,19 @@ export default function HorasExtrasPage() {
       <PageLayout className="flex w-full flex-col gap-[16px] space-y-0">
         <CabecalhoSolicitacoes onNova={() => setNovaAberta(true)} index={0} />
 
-        <HorasExtrasKpis
-          pendentes={pendentes.length}
-          horasPendentes={horasPendentes}
-          aprovadas={decisoes.aprovadas}
-          horasAprovadas={horasAprovadas}
-          total={doPeriodo.length}
-          decisoes={decisoes}
-          index={0}
-        />
+        {/* No celular os KPIs vêm DEPOIS das solicitações: o gestor abre a tela
+            para aprovar. A partir de 640 px a ordem volta ao padrão. */}
+        <div className="order-last sm:order-none">
+          <HorasExtrasKpis
+            pendentes={pendentes.length}
+            horasPendentes={horasPendentes}
+            aprovadas={decisoes.aprovadas}
+            horasAprovadas={horasAprovadas}
+            total={doPeriodo.length}
+            decisoes={decisoes}
+            index={0}
+          />
+        </div>
 
         <AprovacoesPendentes
           solicitacoes={pendentes}
@@ -167,13 +182,15 @@ export default function HorasExtrasPage() {
           onPeriodoChange={setPeriodo}
           onVerDetalhes={abrirDetalhes}
           onAprovar={aprovarSolicitacao}
-          onRejeitar={rejeitarSolicitacao}
+          onRejeitar={setRejeitarAlvo}
           index={0}
         />
 
         <HistoricoSolicitacoes
           solicitacoes={doPeriodo}
           isLoading={isLoading}
+          isError={isError}
+          onTentarNovamente={() => void refetch()}
           onVerDetalhes={abrirDetalhes}
           // A linha da tabela NÃO recebe aprovar/rejeitar: a coluna AÇÕES é
           // sempre o mesmo par [ 👁 ] [ 🗑 ]. A decisão mora nos cartões da fila
@@ -199,6 +216,24 @@ export default function HorasExtrasPage() {
           }}
           onAprovar={aprovarSolicitacao}
           onRejeitar={rejeitarSolicitacao}
+        />
+
+        <ConfirmDialog
+          trigger={<span className="hidden" aria-hidden="true" />}
+          titulo={
+            rejeitarAlvo
+              ? `Rejeitar as horas extras de ${rejeitarAlvo.colaborador?.nome_completo?.trim() || 'colaborador sem nome'} em ${formatarData(rejeitarAlvo.data)}?`
+              : 'Rejeitar esta solicitação de horas extras?'
+          }
+          descricao="A solicitação muda de situação assim que você confirmar."
+          textoConfirmar="Rejeitar horas extras"
+          textoCancelar="Voltar"
+          pendente={!!rejeitarAlvo && rejeitando}
+          abertoExterno={!!rejeitarAlvo}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setRejeitarAlvo(null);
+          }}
+          onConfirm={confirmarRejeicaoDaFila}
         />
       </PageLayout>
     </>

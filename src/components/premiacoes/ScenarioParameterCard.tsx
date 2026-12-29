@@ -156,7 +156,7 @@ export function ScenarioParameterCard({
     <motion.div
       {...entradaSimulador(indice)}
       className={cn(
-        'flex min-w-0 flex-col rounded-xl border border-border/60 bg-card/80 p-3.5',
+        'flex min-w-0 flex-col rounded-xl border border-border bg-card/80 p-3.5',
         'transition-colors duration-150 hover:border-border hover:bg-card'
       )}
     >
@@ -178,7 +178,7 @@ export function ScenarioParameterCard({
             larguraCampo,
             invalido
               ? 'border-destructive/70 focus-within:border-destructive/70 focus-within:ring-1 focus-within:ring-destructive/15'
-              : 'border-border/60 focus-within:border-muted-foreground/70 focus-within:ring-1 focus-within:ring-muted-foreground/15'
+              : 'border-border focus-within:border-muted-foreground/70 focus-within:ring-1 focus-within:ring-muted-foreground/15'
           )}
         >
           {unit === 'currency' && (
@@ -237,7 +237,7 @@ export function ScenarioParameterCard({
             }}
             className={cn(
               'text-numeric w-full min-w-0 bg-transparent text-right text-[11px] font-semibold tabular-nums',
-              'text-foreground outline-none placeholder:text-muted-foreground/60',
+              'text-foreground outline-none placeholder:text-muted-foreground',
               // O `:focus-visible` global aplica `ring-2 ring-ring ring-inset` (lime)
               // DENTRO do input. O indicador de foco deste campo é a borda
               // azul-acinzentada do contêiner — anulamos apenas esse anel local.

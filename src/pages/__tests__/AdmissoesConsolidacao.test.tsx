@@ -9,6 +9,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { ComponentProps, ElementType, ReactNode } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 const { navigateSpy } = vi.hoisted(() => ({ navigateSpy: vi.fn() }));
 
@@ -92,6 +93,44 @@ vi.mock('@/components/ui/dropdown-menu', () => ({
   DropdownMenuItem: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock('@/components/ui/table', () => ({
+  TableEmpty: ({
+    titulo,
+    descricao,
+    acao,
+    filtrado,
+    tituloFiltrado,
+    descricaoFiltrado,
+    onLimpar,
+    icon,
+    iconeFiltro,
+    ...rest
+  }: {
+    titulo?: string;
+    descricao?: string;
+    acao?: { label: string; onClick?: () => void };
+    filtrado?: boolean;
+    tituloFiltrado?: string;
+    descricaoFiltrado?: string;
+    onLimpar?: () => void;
+    icon?: unknown;
+    iconeFiltro?: unknown;
+  } & Record<string, unknown>) => {
+    const Icone = (filtrado ? iconeFiltro : icon) as ElementType | null;
+    return (
+      <tr {...rest}>
+        <td>
+          <p>{filtrado ? (tituloFiltrado ?? 'Nenhum resultado com este filtro') : titulo}</p>
+          {(filtrado ? descricaoFiltrado : descricao) ? <p>{filtrado ? descricaoFiltrado : descricao}</p> : null}
+          {filtrado ? (
+            <button onClick={onLimpar}>Limpar filtro</button>
+          ) : acao ? (
+            <button onClick={acao.onClick}>{acao.label}</button>
+          ) : null}
+          {Icone ? <Icone /> : null}
+        </td>
+      </tr>
+    );
+  },
   Table: ({ children }: { children?: ReactNode }) => <table>{children}</table>,
   TableBody: ({ children }: { children?: ReactNode }) => <tbody>{children}</tbody>,
   TableCell: ({ children }: { children?: ReactNode }) => <td>{children}</td>,
@@ -115,7 +154,9 @@ function renderPagina() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <AdmissoesPage />
+      <MemoryRouter>
+        <AdmissoesPage />
+      </MemoryRouter>
     </QueryClientProvider>
   );
 }

@@ -167,7 +167,7 @@ export function MFASetup() {
 
   if (isLoading) {
     return (
-      <Card className="border border-border/30 shadow-elevated rounded-2xl">
+      <Card className="border shadow-elevated rounded-2xl">
         <CardContent className="p-8 flex justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         </CardContent>
@@ -179,7 +179,7 @@ export function MFASetup() {
     <>
       <div className="space-y-6">
         {/* Status Card */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div
             className={`h-[2px] bg-gradient-to-r ${isEnabled ? 'from-success to-success/70' : 'from-warning to-destructive'}`}
           />
@@ -225,7 +225,7 @@ export function MFASetup() {
             </div>
 
             {isEnabled ? (
-              <div className="flex items-center justify-between p-4 rounded-xl border border-border/30">
+              <div className="flex items-center justify-between p-4 rounded-xl border border-border">
                 <div className="flex items-center gap-3">
                   <Key className="h-4 w-4 text-success" />
                   <div>
@@ -247,11 +247,7 @@ export function MFASetup() {
                 </Button>
               </div>
             ) : (
-              <Button
-                onClick={handleEnroll}
-                disabled={enrolling}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 font-body"
-              >
+              <Button onClick={handleEnroll} disabled={enrolling} className="rounded-xl hover:opacity-90 font-body">
                 {enrolling ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Shield className="h-4 w-4 mr-2" />}
                 Ativar 2FA
               </Button>
@@ -267,10 +263,10 @@ export function MFASetup() {
         </Card>
 
         {/* Security Tips */}
-        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-info to-info/70" />
           <CardHeader>
-            <CardTitle className="font-display text-base">Dicas de Segurança</CardTitle>
+            <CardTitle className="text-heading font-display">Dicas de Segurança</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 font-body text-sm text-muted-foreground">
@@ -296,9 +292,9 @@ export function MFASetup() {
 
       {/* Enroll Dialog */}
       <Dialog open={showEnrollDialog} onOpenChange={setShowEnrollDialog}>
-        <DialogContent className="max-w-md">
+        <DialogContent size="sm">
           <DialogHeader>
-            <DialogTitle className="font-display flex items-center gap-2">
+            <DialogTitle className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-primary" />
               Configurar 2FA
             </DialogTitle>
@@ -371,7 +367,7 @@ export function MFASetup() {
             <Button
               onClick={handleVerifyAndActivate}
               disabled={verifyCode.length !== 6 || enrolling}
-              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90"
+              className="rounded-xl hover:opacity-90"
             >
               {enrolling ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <ShieldCheck className="h-4 w-4 mr-2" />}
               Ativar
@@ -382,9 +378,9 @@ export function MFASetup() {
 
       {/* Disable Dialog */}
       <Dialog open={showDisableDialog} onOpenChange={setShowDisableDialog}>
-        <DialogContent className="max-w-sm">
+        <DialogContent size="sm">
           <DialogHeader>
-            <DialogTitle className="font-display text-destructive flex items-center gap-2">
+            <DialogTitle className="text-destructive flex items-center gap-2">
               <ShieldAlert className="h-5 w-5" />
               Desativar 2FA
             </DialogTitle>
@@ -406,9 +402,9 @@ export function MFASetup() {
 
       {/* Backup Codes Dialog */}
       <Dialog open={showBackupCodes} onOpenChange={setShowBackupCodes}>
-        <DialogContent className="max-w-sm">
+        <DialogContent size="sm">
           <DialogHeader>
-            <DialogTitle className="font-display flex items-center gap-2">
+            <DialogTitle className="flex items-center gap-2">
               <Key className="h-5 w-5 text-warning" />
               Códigos de Recuperação
             </DialogTitle>

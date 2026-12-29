@@ -21,8 +21,9 @@ export interface BackupRunRow {
 export interface StaleBackupRow {
   empresa_id: string | null;
   empresa_nome: string | null;
-  last_backup_at: string;
-  hours_since: number;
+  /** Nulo: nunca houve backup desta empresa. */
+  last_backup_at: string | null;
+  hours_since: number | null;
   records_backup: number | null;
   tables_backup: number | null;
 }
@@ -63,9 +64,9 @@ export function BackupHealthSection() {
   });
 
   return (
-    <Card className="border-border/60">
+    <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2">
           <DatabaseBackup className="h-4 w-4 text-primary" />
           Backups
         </CardTitle>
@@ -79,7 +80,8 @@ export function BackupHealthSection() {
               <p className="font-medium">Backup atrasado (mais de 24h)</p>
               {stale.data.map((s) => (
                 <p key={s.empresa_id ?? 'global'} className="text-muted-foreground">
-                  {s.empresa_nome ?? 'Sem empresa vinculada'} — último backup há {s.hours_since}h
+                  {s.empresa_nome ?? 'Sem empresa vinculada'} —{' '}
+                  {s.last_backup_at === null ? 'nunca houve backup registrado' : `último backup há ${s.hours_since}h`}
                 </p>
               ))}
             </div>
@@ -95,7 +97,7 @@ export function BackupHealthSection() {
         ) : (
           <div className="space-y-2">
             {runs.data.map((r) => (
-              <div key={r.id} className="rounded-md border border-border/50 p-3">
+              <div key={r.id} className="rounded-md border border-border p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
                     variant={r.status === 'success' ? 'secondary' : r.status === 'error' ? 'destructive' : 'outline'}

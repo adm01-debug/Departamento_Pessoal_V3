@@ -124,7 +124,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
       className={cn(
         'group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-3.5 transition-colors duration-200',
         FUNDO_NEUTRO
-          ? 'border-border/60 hover:border-border/85'
+          ? 'border-border hover:border-border'
           : 'border-[var(--vaga-borda)] hover:border-[var(--vaga-borda-hover)]'
       )}
     >
@@ -149,7 +149,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
                 ? 'border-success/35 bg-success/15 text-success'
                 : fechada
                   ? 'border-[#ef4444] bg-[#ef4444]/15 text-[#f87171]'
-                  : 'border-border/60 bg-muted/30 text-muted-foreground'
+                  : 'border-border bg-muted/30 text-muted-foreground'
             )}
           >
             {statusRotulo}
@@ -272,7 +272,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
           <span
             title={`Mais ${restantes.length}: ${restantes.join(', ')}`}
             aria-label={`Mais ${restantes.length} competências: ${restantes.join(', ')}`}
-            className="inline-flex h-6 items-center rounded-full border border-border/70 bg-muted px-2 text-[11px] font-medium leading-none text-foreground/75"
+            className="inline-flex h-6 items-center rounded-full border border-border bg-muted px-2 text-[11px] font-medium leading-none text-foreground/75"
           >
             +{restantes.length}
           </span>
@@ -282,7 +282,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
         ) : null}
       </div>
 
-      <div data-vaga-funil className="mt-3 rounded-lg border border-border/60 bg-background p-2.5">
+      <div data-vaga-funil className="mt-3 rounded-lg border border-border bg-background p-2.5">
         <p className="flex items-baseline gap-1.5 leading-none">
           <span className="text-[14px] font-semibold tabular-nums text-foreground">{totalCandidatos}</span>
           <span className="text-[10px] font-medium text-foreground/60">
@@ -329,7 +329,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
         ) : null}
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/45 pt-2.5">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
         <span className="flex min-w-0 items-center gap-1 text-[10px] leading-tight text-foreground/70">
           <Clock className="h-3 w-3 shrink-0 text-foreground/60" aria-hidden />
           <span className="truncate" title={atividade}>
@@ -341,7 +341,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
           variant="outline"
           onClick={() => onGerenciar(vaga)}
           aria-label={`Gerenciar vaga ${titulo}`}
-          className="group/botao h-[34px] shrink-0 gap-1.5 rounded-lg border-info/55 bg-background/50 px-3.5 text-[11px] font-semibold text-foreground transition-colors hover:border-info/80 hover:bg-info/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="group/botao  shrink-0 gap-1.5 rounded-lg border-info/55 bg-background/50 px-3.5 text-[11px] font-semibold text-foreground transition-colors hover:border-info/80 hover:bg-info/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           Gerenciar Vaga
           <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/botao:translate-x-0.5" />

@@ -20,6 +20,7 @@ import { loggerService } from '@/services/loggerService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 const BUCKET = 'documentos';
 
@@ -149,9 +150,9 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
               <Plus className="h-4 w-4 mr-2" /> Novo Documento
             </Button>
           </DialogTrigger>
-          <DialogContent className="rounded-2xl max-w-md">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display">Adicionar Novo Documento</DialogTitle>
+              <DialogTitle>Adicionar Novo Documento</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
@@ -218,11 +219,11 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
         </Dialog>
       </div>
 
-      <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+      <Card className="border rounded-2xl overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/30">
-              <TableHead className="font-display py-4 pl-6">Documento</TableHead>
+              <TableHead className="font-display pl-6">Documento</TableHead>
               <TableHead className="font-display">Tipo</TableHead>
               <TableHead className="font-display">Upload em</TableHead>
               <TableHead className="font-display">Validade</TableHead>
@@ -245,7 +246,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
             ) : (
               documentos.map((doc) => (
                 <TableRow key={doc.id} className="group transition-colors hover:bg-muted/10">
-                  <TableCell className="py-4 pl-6">
+                  <TableCell className="pl-6">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-primary/10 rounded-lg">
                         <FileText className="h-5 w-5 text-primary" />
@@ -254,7 +255,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="rounded-full bg-muted/30 font-body text-[10px] uppercase">
+                    <Badge variant="outline" className="rounded-full bg-muted/30 font-body text-overline ">
                       {doc.tipo}
                     </Badge>
                   </TableCell>
@@ -265,19 +266,17 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                     {doc.data_validade ? (
                       <span
                         className={
-                          new Date(doc.data_validade) < new Date()
-                            ? 'text-destructive font-bold'
-                            : 'text-success font-bold'
+                          doc.data_validade < todayLocalISO() ? 'text-destructive font-bold' : 'text-success font-bold'
                         }
                       >
-                        {format(new Date(doc.data_validade), 'dd/MM/yyyy', { locale: ptBR })}
+                        {format(dataLocal(doc.data_validade), 'dd/MM/yyyy', { locale: ptBR })}
                       </span>
                     ) : (
                       <span className="text-muted-foreground opacity-50">—</span>
                     )}
                   </TableCell>
                   <TableCell className="pr-6 text-right">
-                    <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex justify-end gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity">
                       {(doc.storage_path || doc.url) && (
                         <Button
                           variant="ghost"

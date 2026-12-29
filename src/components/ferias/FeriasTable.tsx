@@ -7,7 +7,7 @@ import { format, differenceInCalendarDays } from 'date-fns';
 type SeveridadePgto = { label: string; className: string } | null;
 function calcularSeveridadePagamento(s: Ferias): SeveridadePgto {
   if (s?.cancelado || s?.pagamento_confirmado_em) return null;
-  const inicio = s?.data_inicio ? new Date(s.data_inicio) : null;
+  const inicio = s?.data_inicio ? dataLocal(s.data_inicio) : null;
   if (!inicio || Number.isNaN(inicio.getTime())) return null;
   const dias = differenceInCalendarDays(inicio, new Date());
   if (dias < 0) return null;
@@ -37,6 +37,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useAuth } from '@/contexts';
 import type { Ferias } from '@/types/entities';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface FeriasTableProps {
   data: Ferias[];
@@ -55,19 +56,19 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+      className="rounded-2xl border border-border overflow-hidden shadow-elevated"
     >
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30 hover:bg-muted/30">
-            <TableHead className="font-display font-semibold">Colaborador</TableHead>
-            <TableHead className="font-display font-semibold">Período</TableHead>
-            <TableHead className="font-display font-semibold text-center">Dias</TableHead>
-            <TableHead className="font-display font-semibold">Status</TableHead>
-            <TableHead className="font-display font-semibold">Auditoria</TableHead>
-            <TableHead className="font-display font-semibold">Workflow</TableHead>
-            <TableHead className="font-display font-semibold">Abono/13°</TableHead>
-            <TableHead className="w-[160px] font-display font-semibold text-right">Ações</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Colaborador</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Período</TableHead>
+            <TableHead className="px-3 text-right font-display font-semibold tabular-nums">Dias</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Status</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Auditoria</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Workflow</TableHead>
+            <TableHead className="px-3 font-display font-semibold">Abono/13°</TableHead>
+            <TableHead className="w-[160px] px-3 text-right font-display font-semibold">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -77,11 +78,11 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.02 }}
-              className="hover:bg-accent/30 transition-colors border-b border-border/20"
+              className="hover:bg-accent/30 transition-colors border-b border-border"
             >
-              <TableCell className="font-body font-medium">
+              <TableCell className="px-3 py-1 font-body font-medium">
                 <div className="flex items-center gap-3">
-                  <Avatar className="h-8 w-8 border border-border/50">
+                  <Avatar className="h-8 w-8 border border-border">
                     <AvatarImage src={s.colaborador?.foto_url ?? undefined} />
                     <AvatarFallback className="bg-primary/5 text-primary text-[10px]">
                       {s.colaborador?.nome_completo
@@ -92,31 +93,36 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                         .toUpperCase() || <User className="h-3 w-3" />}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="flex flex-col">
-                    <span className="text-sm font-bold">{s.colaborador?.nome_completo || '-'}</span>
+                  <div className="flex min-w-0 flex-col">
+                    <span
+                      className="block max-w-[160px] truncate text-body font-medium"
+                      title={s.colaborador?.nome_completo || undefined}
+                    >
+                      {s.colaborador?.nome_completo || '-'}
+                    </span>
                     <span className="text-[10px] text-muted-foreground">{s.colaborador?.cargo || 'Colaborador'}</span>
                   </div>
                 </div>
               </TableCell>
-              <TableCell className="font-body text-sm text-muted-foreground">
+              <TableCell className="px-3 py-1 font-body text-sm text-muted-foreground">
                 <div className="flex flex-col">
-                  <span>{format(new Date(s.data_inicio), 'dd/MM/yyyy')}</span>
-                  <span className="text-[10px] opacity-70">até {format(new Date(s.data_fim), 'dd/MM/yyyy')}</span>
+                  <span>{format(dataLocal(s.data_inicio), 'dd/MM/yyyy')}</span>
+                  <span className="text-[10px] opacity-70">até {format(dataLocal(s.data_fim), 'dd/MM/yyyy')}</span>
                 </div>
               </TableCell>
               <TableCell className="text-center">
-                <span className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
+                <span className="inline-flex items-center justify-center w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
                   {s.dias_gozo || s.dias_ferias || '-'}
                 </span>
               </TableCell>
-              <TableCell>
-                <div className="flex flex-col gap-1">
+              <TableCell className="px-3 py-1">
+                <div className="flex flex-col items-start">
                   {s.cancelado ? (
-                    <Badge variant="destructive" className="text-xs w-fit">
+                    <Badge variant="destructive" size="sm" className="w-fit">
                       Cancelada
                     </Badge>
                   ) : (
-                    <StatusBadge status={s.status} />
+                    <StatusBadge status={s.status} size="sm" />
                   )}
                   {(() => {
                     const sev = calcularSeveridadePagamento(s);
@@ -124,7 +130,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                     return (
                       <Badge
                         variant="outline"
-                        className={`text-[10px] gap-1 w-fit font-body ${sev.className}`}
+                        className={`whitespace-nowrap py-0 gap-1 w-fit font-body text-[10px] ${sev.className}`}
                         title="Art. 145 CLT — pagamento devido até 2 dias antes do início"
                       >
                         <AlertTriangle className="h-3 w-3" />
@@ -146,9 +152,9 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                         <History className="h-3.5 w-3.5" /> Ver Trilha
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="max-w-md rounded-2xl">
+                    <DialogContent className="max-w-md">
                       <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 font-display">
+                        <DialogTitle className="flex items-center gap-2">
                           <History className="h-5 w-5 text-primary" /> Trilha de Auditoria
                         </DialogTitle>
                       </DialogHeader>
@@ -167,13 +173,13 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               <TableCell>
                 <div className="flex gap-1">
                   {s.abono_pecuniario && (
-                    <Badge variant="outline" className="text-xs gap-1 border-border/30">
+                    <Badge variant="outline" className="text-xs gap-1 border-border">
                       <DollarSign className="h-3 w-3" />
                       Abono
                     </Badge>
                   )}
                   {s.adiantamento_13 && (
-                    <Badge variant="outline" className="text-xs border-border/30">
+                    <Badge variant="outline" className="text-xs border-border">
                       13°
                     </Badge>
                   )}

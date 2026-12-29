@@ -63,9 +63,9 @@ export function BloqueiosLoginCard() {
   const travados = linhas.filter((b) => estaTravado(b, agora)).length;
 
   return (
-    <Card className="rounded-2xl border-border/30 shadow-elevated" data-testid="bloqueios-login">
+    <Card className="rounded-2xl shadow-elevated" data-testid="bloqueios-login">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 font-display text-base">
+        <CardTitle className="text-heading flex items-center gap-2 font-display">
           <LockKeyhole className="h-4 w-4 text-primary" />
           Contas travadas por erro de senha
         </CardTitle>

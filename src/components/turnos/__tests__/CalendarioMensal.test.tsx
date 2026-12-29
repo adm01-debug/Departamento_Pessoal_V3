@@ -115,12 +115,12 @@ describe('CalendarioMensal — células e abertura do dia', () => {
 
     // Dia com escala (e que não é hoje): borda mais forte + quantidade escrita.
     const comEscala = screen.getByRole('button', { name: /: 1 escala\(s\)/ });
-    expect(comEscala.className).toContain('border-border/70');
+    expect(comEscala.className).toContain('border-border');
     expect(comEscala).toHaveTextContent('1 escala');
 
     // Qualquer outro dia do mês está vazio: borda base + texto "Sem escala".
     const semEscala = screen.getAllByRole('button', { name: /: 0 escala\(s\)/ })[0];
-    expect(semEscala.className).toContain('border-border/50');
+    expect(semEscala.className).toContain('border-border');
     expect(semEscala).toHaveTextContent('Sem escala');
   });
 

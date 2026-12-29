@@ -91,7 +91,7 @@ function LinhaTarefa({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-xl border border-border/40 bg-background/40 p-3',
+        'flex items-start gap-3 rounded-xl border border-border bg-background/40 p-3',
         feito && 'opacity-70'
       )}
     >
@@ -109,9 +109,9 @@ function LinhaTarefa({
           {tarefa.titulo || 'Tarefa sem título'}
         </p>
         {tarefa.descricao && (
-          <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{tarefa.descricao}</p>
+          <p className="mt-0.5 text-caption leading-snug text-muted-foreground">{tarefa.descricao}</p>
         )}
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-muted-foreground">
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted-foreground">
           {prazo && (
             <span
               className={cn(
@@ -150,7 +150,7 @@ function LinhaTarefa({
             <Button
               size="sm"
               variant="ghost"
-              className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+              className="w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
               aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
               disabled={!!excluindo}
             >
@@ -188,7 +188,7 @@ function NovaTarefa({
       <Button
         size="sm"
         variant="outline"
-        className="mt-1 h-8 w-full gap-1.5 border-dashed text-[11.5px] font-semibold"
+        className="mt-1 h-8 w-full gap-1.5 border-dashed text-caption font-semibold"
         onClick={() => setAberto(true)}
         data-testid="abrir-nova-tarefa"
       >
@@ -202,7 +202,7 @@ function NovaTarefa({
   return (
     <form
       data-testid="nova-tarefa-jornada"
-      className="mt-1 space-y-2.5 rounded-xl border border-border/40 bg-background/40 p-3"
+      className="mt-1 space-y-2.5 rounded-xl border border-border bg-background/40 p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (!titulo.trim() || pendente) return;
@@ -221,7 +221,7 @@ function NovaTarefa({
       }}
     >
       <div className="space-y-1">
-        <Label htmlFor="tarefa-titulo" className="text-[11px]">
+        <Label htmlFor="tarefa-titulo" className="text-control">
           Título
         </Label>
         <Input
@@ -234,7 +234,7 @@ function NovaTarefa({
       </div>
       <div className="grid gap-2.5 sm:grid-cols-[1fr_7rem]">
         <div className="space-y-1">
-          <Label htmlFor="tarefa-descricao" className="text-[11px]">
+          <Label htmlFor="tarefa-descricao" className="text-control">
             Descrição (opcional)
           </Label>
           <Input
@@ -246,7 +246,7 @@ function NovaTarefa({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="tarefa-prazo" className="text-[11px]">
+          <Label htmlFor="tarefa-prazo" className="text-control">
             Prazo (dias)
           </Label>
           <Input
@@ -265,7 +265,7 @@ function NovaTarefa({
           type="button"
           size="sm"
           variant="ghost"
-          className="h-8 text-[11.5px]"
+          className="h-8 text-caption"
           disabled={pendente}
           onClick={limpar}
         >
@@ -274,7 +274,7 @@ function NovaTarefa({
         <Button
           type="submit"
           size="sm"
-          className="h-8 text-[11.5px] font-semibold"
+          className="h-8 text-caption font-semibold"
           disabled={!titulo.trim() || pendente}
         >
           {pendente ? 'Adicionando…' : 'Adicionar tarefa'}
@@ -320,7 +320,7 @@ export function OnboardingDetalheDialog({
 
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card p-0 shadow-2xl"
+                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -337,7 +337,7 @@ export function OnboardingDetalheDialog({
                   {/* HEADER — avatar + identificação + progresso + contadores */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="shrink-0 border-b border-border/30 bg-muted/20 px-5 py-4"
+                    className="shrink-0 border-b border-border bg-muted/20 px-5 py-4"
                   >
                     <DialogPrimitive.Title className="sr-only">Onboarding de {colaborador.nome}</DialogPrimitive.Title>
                     <DialogPrimitive.Description className="sr-only">
@@ -374,7 +374,7 @@ export function OnboardingDetalheDialog({
                       />
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption">
                       <span className="inline-flex items-center gap-1 text-success">
                         <CheckCircle2 className="h-3 w-3" /> {resumo.concluidas} concluída(s)
                       </span>
@@ -394,9 +394,7 @@ export function OnboardingDetalheDialog({
                     variants={cascadeItemVariants}
                     className="min-h-0 flex-1 space-y-2 overflow-y-auto px-5 py-4"
                   >
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
-                      Tarefas de integração
-                    </p>
+                    <p className="text-overline text-muted-foreground/70">Tarefas de integração</p>{' '}
                     {tarefas.length === 0 ? (
                       <p className="py-6 text-center text-xs text-muted-foreground">
                         Esta admissão não tem tarefas de onboarding.
@@ -420,25 +418,25 @@ export function OnboardingDetalheDialog({
                   {/* RODAPÉ — e-mail + fechar */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="flex shrink-0 items-center justify-between gap-2 border-t border-border/30 bg-muted/20 px-5 py-3"
+                    className="flex shrink-0 items-center justify-between gap-2 border-t border-border bg-muted/20 px-5 py-3"
                   >
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 gap-2 text-xs"
+                      className="gap-2 text-xs"
                       onClick={() => onCopiarMensagemBoasVindas(colaborador)}
                     >
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
                     <DialogPrimitive.Close asChild>
-                      <Button variant="ghost" size="sm" className="h-9 text-xs">
+                      <Button variant="ghost" size="sm" className="text-xs">
                         Fechar
                       </Button>
                     </DialogPrimitive.Close>
                   </motion.div>
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

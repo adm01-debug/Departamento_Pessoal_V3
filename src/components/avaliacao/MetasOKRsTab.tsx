@@ -182,7 +182,7 @@ export function MetasOKRsTab({ metas, ciclos = [], colaboradores = [], onAbrirCi
         {visiveis.length === 0 ? (
           <motion.div
             {...entradaCard(2)}
-            className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border/40 px-6 py-12 text-center"
+            className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-12 text-center"
           >
             <Target className="h-6 w-6 text-muted-foreground" />
             <p className="text-[13px] font-medium">Nenhuma meta encontrada</p>
