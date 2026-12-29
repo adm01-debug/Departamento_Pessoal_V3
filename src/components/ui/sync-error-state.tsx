@@ -58,7 +58,7 @@ export function SyncErrorState({ error, onRetry, entityName = 'dados' }: SyncErr
           <div className="mt-4 border-t border-destructive/10 pt-4">
             <button
               onClick={() => setShowDetails(!showDetails)}
-              className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider opacity-70 hover:opacity-100 transition-opacity"
+              className="flex items-center gap-1 text-overline opacity-70 hover:opacity-100 transition-opacity"
             >
               {showDetails ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
               {showDetails ? 'Ocultar Detalhes Técnicos' : 'Ver Detalhes Técnicos'}
@@ -72,7 +72,7 @@ export function SyncErrorState({ error, onRetry, entityName = 'dados' }: SyncErr
                   exit={{ height: 0, opacity: 0 }}
                   className="overflow-hidden"
                 >
-                  <p className="mt-2 text-[11px] font-mono opacity-80 p-3 bg-background/50 rounded-lg break-all border border-destructive/10">
+                  <p className="mt-2 text-caption font-mono opacity-80 p-3 bg-background/50 rounded-lg break-all border border-destructive/10">
                     {errorMessage}
                   </p>
                 </motion.div>
@@ -91,7 +91,7 @@ export function SyncErrorState({ error, onRetry, entityName = 'dados' }: SyncErr
           <RefreshCw className="h-4 w-4" />
           Tentar Novamente
         </Button>
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           O sistema tentará restabelecer a conexão com o banco externo.
         </p>
       </div>

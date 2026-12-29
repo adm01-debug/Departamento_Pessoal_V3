@@ -1,8 +1,11 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { useEffect, useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -10,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth, useEmpresas } from '@/hooks';
@@ -20,6 +23,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/types';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // 'aberto' é o DEFAULT da coluna; 'em_analise' e 'resolvido' são os estados já exibidos na listagem.
 const STATUS_DENUNCIA = [
@@ -45,7 +49,12 @@ export default function CanalEticaPage() {
 
   // Etapa 250: recorte e contagem no servidor. `id desc` desempata — dois
   // registros no mesmo segundo fariam a paginação repetir/perder linha.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['canal-etica', empresaAtual?.id, page],
     queryFn: async () => {
       const { data, error, count } = await supabase
@@ -116,9 +125,6 @@ export default function CanalEticaPage() {
     setTratamento({ status: r.status || 'aberto', resposta: r.resposta || '' });
   };
 
-  const statusColor = (s: string | null) =>
-    s === 'resolvido' ? 'default' : s === 'em_analise' ? 'secondary' : 'outline';
-
   return (
     <>
       <PageTitle title="Canal de Ética" description="Canal de denúncias e ética" />
@@ -186,13 +192,15 @@ export default function CanalEticaPage() {
                   />
                   <Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
                 </div>
-                <Button
+                <MutationButton
+                  mutation={criar}
                   onClick={() => criar.mutate(form)}
                   disabled={!form.categoria || !form.descricao}
                   className="w-full"
+                  pendingLabel="Registrando…"
                 >
                   Registrar
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -204,6 +212,12 @@ export default function CanalEticaPage() {
               <div className="p-8 flex justify-center">
                 <Spinner />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta
+                variante="compacto"
+                titulo="Não foi possível carregar as denúncias"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : (
               <Table>
                 <TableHeader>
@@ -221,12 +235,14 @@ export default function CanalEticaPage() {
                   {data?.map((r) => (
                     <TableRow key={r.id}>
                       <TableCell className="font-mono text-sm">{r.protocolo}</TableCell>
-                      <TableCell className="capitalize">{r.categoria}</TableCell>
+                      <TableCell>{rotulo(r.categoria)}</TableCell>
                       <TableCell>
-                        <Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>{r.prioridade}</Badge>
+                        <Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>
+                          {rotulo(r.prioridade)}
+                        </Badge>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={statusColor(r.status)}>{r.status || 'pendente'}</Badge>
+                        <StatusBadge status={r.status ?? 'pendente'} />
                       </TableCell>
                       <TableCell>{r.anonimo ? 'Sim' : 'Não'}</TableCell>
                       <TableCell>{r.created_at ? new Date(r.created_at).toLocaleDateString('pt-BR') : '-'}</TableCell>
@@ -239,13 +255,7 @@ export default function CanalEticaPage() {
                       )}
                     </TableRow>
                   ))}
-                  {!data?.length && (
-                    <TableRow>
-                      <TableCell colSpan={podeTratar ? 7 : 6} className="text-center text-muted-foreground py-8">
-                        Nenhuma denúncia registrada
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {!data?.length && <TableEmpty colSpan={podeTratar ? 7 : 6} titulo="Nenhuma denúncia registrada" />}
                 </TableBody>
               </Table>
             )}
@@ -267,7 +277,8 @@ export default function CanalEticaPage() {
             {selecionada && (
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground">
-                  <span className="capitalize">{selecionada.categoria}</span> · prioridade {selecionada.prioridade} ·{' '}
+                  <span>{rotulo(selecionada.categoria)}</span> · prioridade{' '}
+                  {rotulo(selecionada.prioridade).toLowerCase()} ·{' '}
                   {selecionada.anonimo ? 'anônima' : 'não anônima (identidade não registrada)'}
                 </div>
                 <div>

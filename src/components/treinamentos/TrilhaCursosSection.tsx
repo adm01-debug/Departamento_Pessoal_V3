@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Plus, Route, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
@@ -47,6 +48,11 @@ export function TrilhaCursosSection({
 }) {
   const qc = useQueryClient();
   const [addOpen, setAddOpen] = useState(false);
+  /** Vínculo curso-trilha escolhido para remover; o diálogo só abre com clique explícito. */
+  const [vinculoParaRemover, setVinculoParaRemover] = useState<{
+    id: string;
+    curso?: { nome: string | null } | null;
+  } | null>(null);
   const addCursoRef = useRef<HTMLButtonElement>(null);
   const [selCurso, setSelCurso] = useState('');
 
@@ -172,19 +178,41 @@ export function TrilhaCursosSection({
         categoriaPorCurso={categoriaPorCurso}
         onRemover={(id) => {
           if (bloquearEscritaTreinamentos('Desvincular curso da trilha')) return;
-          desvincular.mutate(id);
+          setVinculoParaRemover(vinculados.find((v) => v.id === id) ?? { id });
         }}
       />
 
       {!isLoading && vinculadosOrdenados.length > 0 && (
         <motion.p
           variants={cascadeItemVariants}
-          className="mt-2 flex items-center gap-1 text-[10.5px] text-muted-foreground/70"
+          className="mt-2 flex items-center gap-1 text-[10.5px] text-muted-foreground"
         >
           <Trash2 className="h-3 w-3 shrink-0" aria-hidden />
           Use o ícone de lixeira na etapa para desvincular o curso.
         </motion.p>
       )}
+
+      <ConfirmDialog
+        abertoExterno={!!vinculoParaRemover}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setVinculoParaRemover(null);
+        }}
+        titulo={`Tirar ${vinculoParaRemover?.curso?.nome ?? 'este curso'} da trilha?`}
+        descricao="O curso continua cadastrado e pode ser vinculado de novo."
+        textoConfirmar="Desvincular"
+        reversivel
+        pendente={!!vinculoParaRemover && desvincular.isPending}
+        onConfirm={async () => {
+          if (!vinculoParaRemover) return;
+          try {
+            await desvincular.mutateAsync(vinculoParaRemover.id);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setVinculoParaRemover(null);
+          }
+        }}
+      />
     </div>
   );
 }

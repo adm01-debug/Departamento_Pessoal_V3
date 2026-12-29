@@ -73,7 +73,7 @@ function FiltroSelect({
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className={`h-10 rounded-lg border-border bg-card px-3 ${className ?? ''}`}>
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left [&>span:last-child]:w-full [&>span:last-child]:truncate">
-          <span className="text-[10px] uppercase leading-none tracking-wide text-muted-foreground">{label}</span>
+          <span className="text-overline leading-none text-muted-foreground">{label}</span>
           <SelectValue />
         </div>
       </SelectTrigger>

@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { motion } from 'framer-motion';
 import {
@@ -24,6 +24,8 @@ import { ptBR } from 'date-fns/locale';
 import { safeHref } from '@/utils/safeUrl';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { motivoBloqueioEdicao, podeEditarMedida } from './medidaEdicao';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { formatarCpfDigitacao } from '@/lib/masks';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Adv. Verbal',
@@ -31,6 +33,9 @@ const tipoLabels: Record<string, string> = {
   suspensao: 'Suspensão',
   justa_causa: 'Justa Causa',
 };
+
+const rotuloTipoMedida = (m: MedidaDisciplinarComColaborador) =>
+  (tipoLabels[m.tipo] ?? m.tipo ?? 'medida').toLowerCase();
 
 const gravidade: Record<string, 'secondary' | 'default' | 'destructive'> = {
   advertencia_verbal: 'secondary',
@@ -67,6 +72,8 @@ interface MedidasTableProps {
   onEditar?: (m: MedidaDisciplinarComColaborador) => void;
   /** Abre o bloco de integrações (folha/ponto e eSocial) da medida. */
   onAbrirIntegracoes?: (m: MedidaDisciplinarComColaborador) => void;
+  /** Abre a janela de registro quando a lista está vazia (E121). */
+  onCriar?: () => void;
   gerandoPDFId?: string | null;
 }
 
@@ -80,6 +87,7 @@ export function MedidasTable({
   onGerarLinkCiencia,
   onEditar,
   onAbrirIntegracoes,
+  onCriar,
   gerandoPDFId,
 }: MedidasTableProps) {
   const formatDate = (d: string) => {
@@ -91,7 +99,7 @@ export function MedidasTable({
   };
 
   return (
-    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-destructive via-warning to-primary" />
       <CardContent className="pt-4 px-0">
         <TooltipProvider>
@@ -163,12 +171,12 @@ export function MedidasTable({
                           <TooltipContent className="text-xs">
                             <div>
                               {m.testemunha_1_nome}
-                              {m.testemunha_1_cpf && ` (${m.testemunha_1_cpf})`}
+                              {m.testemunha_1_cpf && ` (${formatarCpfDigitacao(m.testemunha_1_cpf)})`}
                             </div>
                             {m.testemunha_2_nome && (
                               <div>
                                 {m.testemunha_2_nome}
-                                {m.testemunha_2_cpf && ` (${m.testemunha_2_cpf})`}
+                                {m.testemunha_2_cpf && ` (${formatarCpfDigitacao(m.testemunha_2_cpf)})`}
                               </div>
                             )}
                           </TooltipContent>
@@ -197,7 +205,7 @@ export function MedidasTable({
                         <Button
                           size="sm"
                           variant="outline"
-                          className="text-[10px] rounded-lg"
+                          className="h-6 text-[10px] rounded-lg"
                           onClick={() => onMarcarCiencia(m.id)}
                         >
                           Registrar
@@ -222,7 +230,7 @@ export function MedidasTable({
                                 title="Ver documento da medida"
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 asChild
                               >
                                 <a href={safeHref(m.documento_url)} target="_blank" rel="noopener noreferrer">
@@ -239,7 +247,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onAbrirDocumento(m.pdf_url as string)}
                                 aria-label="Abrir documento gerado"
                               >
@@ -259,7 +267,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onGerarPDF(m.id)}
                                 disabled={gerandoPDFId === m.id}
                                 aria-label="Gerar documento PDF"
@@ -282,7 +290,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onGerarLinkCiencia(m)}
                                 aria-label="Gerar link de ciência"
                               >
@@ -298,7 +306,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onAbrirContestacao(m)}
                                 aria-label="Contestação"
                               >
@@ -321,7 +329,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onAbrirIntegracoes(m)}
                                 aria-label="Integrações da medida"
                               >
@@ -338,7 +346,7 @@ export function MedidasTable({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="w-7 rounded-lg"
+                                className="h-7 w-7 rounded-lg"
                                 onClick={() => onEditar(m)}
                                 disabled={!podeEditarMedida(m)}
                                 aria-label="Corrigir"
@@ -350,34 +358,37 @@ export function MedidasTable({
                           </Tooltip>
                         )}
 
-                        <Tooltip>
-                          <TooltipTrigger asChild>
+                        <ConfirmDialog
+                          trigger={
                             <Button
                               size="icon"
                               variant="ghost"
                               className="w-7 rounded-lg"
-                              onClick={() => onExcluir(m.id)}
                               aria-label="Excluir"
+                              title="Excluir registro"
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>Excluir registro</TooltipContent>
-                        </Tooltip>
+                          }
+                          titulo={`Excluir a ${rotuloTipoMedida(m)} de ${m.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(m.data_ocorrencia)}?`}
+                          descricao="O registro sai da lista e não pode ser recuperado."
+                          onConfirm={() => onExcluir(m.id)}
+                        />
                       </div>
                     </TableCell>
                   </motion.tr>
                 ))}
                 {data.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={9} className="text-center py-12">
-                      <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                        <AlertTriangle className="h-8 w-8 opacity-30" />
-                        <p className="font-body text-sm">Nenhuma medida disciplinar encontrada</p>
-                        <p className="text-xs">Utilize os filtros ou registre uma nova medida</p>
-                      </div>
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty
+                    colSpan={9}
+                    titulo="Nenhuma medida disciplinar encontrada"
+                    descricao={
+                      onCriar
+                        ? 'Utilize os filtros ou registre uma nova medida'
+                        : 'As medidas disciplinares registradas aparecem aqui.'
+                    }
+                    acao={onCriar ? { label: 'Nova medida', onClick: onCriar, icon: null } : undefined}
+                  />
                 )}
               </TableBody>
             </Table>
@@ -415,7 +426,7 @@ export function MedidasTable({
                       <Button
                         size="sm"
                         variant="outline"
-                        className="text-[10px] rounded-lg"
+                        className="h-6 text-[10px] rounded-lg"
                         onClick={() => onMarcarCiencia(m.id)}
                       >
                         Ciência
@@ -425,7 +436,7 @@ export function MedidasTable({
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="w-7 rounded-lg"
+                        className="h-7 w-7 rounded-lg"
                         onClick={() => onEditar(m)}
                         disabled={!podeEditarMedida(m)}
                         aria-label="Corrigir"
@@ -433,15 +444,16 @@ export function MedidasTable({
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      className="w-7 rounded-lg"
-                      onClick={() => onExcluir(m.id)}
-                      aria-label="Excluir"
-                    >
-                      <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" aria-label="Excluir">
+                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                        </Button>
+                      }
+                      titulo={`Excluir a ${rotuloTipoMedida(m)} de ${m.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(m.data_ocorrencia)}?`}
+                      descricao="O registro sai da lista e não pode ser recuperado."
+                      onConfirm={() => onExcluir(m.id)}
+                    />
                   </div>
                 </div>
               </motion.div>

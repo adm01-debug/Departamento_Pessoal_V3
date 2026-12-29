@@ -129,12 +129,12 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={blocos}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
+      className="max-w-2xl border-border sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-sm">
+          <DialogTitle className="flex items-center gap-2">
             <History className="h-4 w-4 text-primary" />
             {titulo}
           </DialogTitle>

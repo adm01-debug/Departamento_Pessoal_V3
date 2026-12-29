@@ -62,7 +62,7 @@ import { ProximaAcaoCell } from './ProximaAcaoCell';
 
 export type GestaoVisualizacao = 'tabela' | 'cards';
 
-const HEAD_CLASS = 'text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground';
+const HEAD_CLASS = 'text-overline text-muted-foreground';
 
 /** Pills de etapa (filtro rápido) — ordem real do fluxo. */
 const ETAPA_PILULAS: readonly { value: string; label: string }[] = [
@@ -106,7 +106,7 @@ function ColaboradorAvatar({ nome, className }: { nome?: string | null; classNam
   return (
     <div
       className={cn(
-        'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-destructive-vivid/10 text-[11px] font-medium text-destructive-vivid',
+        'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-destructive-vivid/10 text-caption font-medium text-destructive-vivid',
         className
       )}
     >
@@ -215,7 +215,7 @@ function EtapaPills({
               {p.label}
               <span
                 className={cn(
-                  'rounded-full px-1.5 text-[10px] tabular-nums',
+                  'rounded-full px-1.5 text-body text-numeric tabular-nums',
                   selecionada ? 'bg-primary/20' : 'bg-muted/60'
                 )}
               >
@@ -342,8 +342,11 @@ function TabelaDesligamentos({
             <TableHead className={cn(HEAD_CLASS, 'min-w-[168px]')}>Próxima Ação</TableHead>
             <TableHead className={cn(HEAD_CLASS, 'text-right')}>Valor Líquido</TableHead>
             {/* Mantida da tabela anterior desta tela: o motivo era visível na
-                lista e sair daqui seria perder informação da tela. */}
-            <TableHead className={HEAD_CLASS}>Motivo</TableHead>
+                lista e sair daqui seria perder informação da tela. Abaixo de
+                1536px a coluna sai da tabela — com ela a tabela passava 35px
+                da largura do card a 1366 — e o motivo continua no painel de
+                detalhe (DesligamentoDetalheDialog). */}
+            <TableHead className={cn(HEAD_CLASS, 'hidden 2xl:table-cell')}>Motivo</TableHead>
             <TableHead className={cn(HEAD_CLASS, 'w-[72px] text-right')}>Ações</TableHead>
           </TableRow>
         </TableHeader>
@@ -368,14 +371,27 @@ function TabelaDesligamentos({
                 <TableCell className="py-2.5">
                   <div className="flex items-center gap-2.5">
                     <ColaboradorAvatar nome={d.colaborador?.nome_completo} />
-                    <span className="text-sm font-body font-medium text-foreground">
+                    <span
+                      title={d.colaborador?.nome_completo || undefined}
+                      className="block max-w-[150px] truncate text-sm font-body font-medium text-foreground"
+                    >
                       {d.colaborador?.nome_completo || '—'}
                     </span>
                   </div>
                 </TableCell>
                 <TableCell className="py-2.5">
-                  <p className="text-xs text-foreground">{d.colaborador?.cargo || '—'}</p>
-                  <p className="text-[11px] text-muted-foreground">{d.colaborador?.departamento || '—'}</p>
+                  <p
+                    title={d.colaborador?.cargo || undefined}
+                    className="max-w-[130px] truncate text-xs text-foreground"
+                  >
+                    {d.colaborador?.cargo || '—'}
+                  </p>
+                  <p
+                    title={d.colaborador?.departamento || undefined}
+                    className="max-w-[130px] truncate text-caption text-muted-foreground"
+                  >
+                    {d.colaborador?.departamento || '—'}
+                  </p>{' '}
                 </TableCell>
                 <TableCell className="py-2.5 text-xs tabular-nums text-muted-foreground">
                   {data ? data.toLocaleDateString('pt-BR') : '—'}
@@ -392,7 +408,10 @@ function TabelaDesligamentos({
                 <TableCell className="py-2.5 text-right text-sm font-body font-medium tabular-nums">
                   {d.valor_liquido ? formatCurrencyBRL(d.valor_liquido) : '—'}
                 </TableCell>
-                <TableCell className="max-w-[200px] truncate py-2.5 text-xs text-muted-foreground">
+                <TableCell
+                  title={d.motivo || undefined}
+                  className="hidden max-w-[200px] truncate py-2.5 text-xs text-muted-foreground 2xl:table-cell"
+                >
                   {d.motivo || '—'}
                 </TableCell>
                 <TableCell className="py-2.5 text-right" onClick={(e) => e.stopPropagation()}>
@@ -469,7 +488,7 @@ function CardsDesligamentos({ itens, hojeMs, ...acoes }: { itens: DesligamentoLi
                     <p className="truncate text-sm font-body font-medium text-foreground">
                       {d.colaborador?.nome_completo || '—'}
                     </p>
-                    <p className="truncate text-[11px] text-muted-foreground">{d.colaborador?.cargo || '—'}</p>
+                    <p className="truncate text-caption text-muted-foreground">{d.colaborador?.cargo || '—'}</p>
                   </div>
                 </div>
                 <div onClick={(e) => e.stopPropagation()}>
@@ -488,7 +507,7 @@ function CardsDesligamentos({ itens, hojeMs, ...acoes }: { itens: DesligamentoLi
                   <p className="text-sm font-body font-medium tabular-nums text-foreground">
                     {d.valor_liquido ? formatCurrencyBRL(d.valor_liquido) : '—'}
                   </p>
-                  <p className="text-[11px] tabular-nums text-muted-foreground">
+                  <p className="text-body text-numeric tabular-nums text-muted-foreground">
                     {data ? data.toLocaleDateString('pt-BR') : '—'}
                   </p>
                 </div>

@@ -8,6 +8,7 @@ import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { EpiKPIs, EpiCategoryChart, EpiCatalogoTable, EpiEntregasTable } from '@/components/epis';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -20,6 +21,8 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, HardHat, Package } from 'lucide-react';
 import { addMonths, parseISO, isBefore } from 'date-fns';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const categorias = ['cabeca', 'olhos', 'auditiva', 'respiratoria', 'maos', 'pes', 'corpo', 'queda', 'outros'];
 const categoriaLabels: Record<string, string> = {
@@ -46,6 +49,7 @@ const FORM_EPI_VAZIO = {
 };
 
 export default function EPIsPage() {
+  const [aba, setAba] = useAbaNaUrl('epis', ['epis', 'entregas']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -69,7 +73,12 @@ export default function EPIsPage() {
   const [catFilter, setCatFilter] = useState('');
   const [searchEntregas, setSearchEntregas] = useState('');
 
-  const { data: epis = [], isLoading } = useQuery({
+  const {
+    data: epis = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['epis', empresaAtual?.id],
     queryFn: () => episService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -234,23 +243,23 @@ export default function EPIsPage() {
     <>
       <PageTitle title="EPIs" description="Controle de equipamentos de proteção individual" />
       <PageLayout
-        title="Equipamentos de Proteção Individual"
+        title="EPIs"
         description="Gestão de EPIs, entregas e conformidade NR-6"
         icon={<HardHat className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-accent"
       >
         <EpiKPIs stats={stats} />
 
-        <Tabs defaultValue="epis" className="space-y-4">
-          <TabsList className="rounded-xl">
-            <TabsTrigger value="epis" className="rounded-lg gap-1.5">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
+          {' '}
+          <TabsList>
+            <TabsTrigger value="epis" className="gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})
             </TabsTrigger>
-            <TabsTrigger value="entregas" className="rounded-lg gap-1.5">
+            <TabsTrigger value="entregas" className="gap-1.5">
               <Package className="h-3.5 w-3.5" /> Entregas ({entregas.length})
             </TabsTrigger>
           </TabsList>
-
           <TabsContent value="epis" className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
               <div className="lg:col-span-3 space-y-4">
@@ -282,9 +291,7 @@ export default function EPIsPage() {
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle className="font-display">
-                          {editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}
-                        </DialogTitle>
+                        <DialogTitle>{editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
@@ -377,10 +384,16 @@ export default function EPIsPage() {
 
                 {isLoading ? (
                   <TableSkeleton rows={5} columns={5} />
+                ) : isError ? (
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os EPIs"
+                    onTentarNovamente={() => void refetch()}
+                  />
                 ) : (
                   <EpiCatalogoTable
                     data={filteredEpis}
-                    onExcluir={(id) => excluirEpi.mutate(id)}
+                    onExcluir={(id) => excluirEpi.mutateAsync(id).catch(() => undefined)}
                     onEditar={abrirEdicaoEpi}
                   />
                 )}
@@ -391,7 +404,6 @@ export default function EPIsPage() {
               </div>
             </div>
           </TabsContent>
-
           <TabsContent value="entregas" className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <DataTableToolbar
@@ -410,7 +422,7 @@ export default function EPIsPage() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle className="font-display">Registrar Entrega de EPI</DialogTitle>
+                    <DialogTitle>Registrar Entrega de EPI</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
@@ -469,13 +481,15 @@ export default function EPIsPage() {
                         id={idCampo11}
                       />
                     </div>
-                    <Button
+                    <MutationButton
+                      mutation={criarEntrega}
                       className="w-full rounded-xl"
                       onClick={() => criarEntrega.mutate(formEntrega)}
                       disabled={!formEntrega.epi_id || !formEntrega.colaborador_id || !formEntrega.data_entrega}
+                      pendingLabel="Registrando…"
                     >
                       Registrar Entrega
-                    </Button>
+                    </MutationButton>
                   </div>
                 </DialogContent>
               </Dialog>

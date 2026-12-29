@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -10,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { controleAcessoService } from '@/services/controleAcessoService';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
@@ -58,10 +59,10 @@ export default function ControleAcessoPage() {
   return (
     <>
       <PageTitle title="Controle de Acesso" description="Gerenciamento de permissões e acessos" />
-      <PageLayout title="Controle de Presença & Acesso">
+      <PageLayout title="Controle de Acesso">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <Fingerprint className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{registros.length}</p>
@@ -70,7 +71,7 @@ export default function ControleAcessoPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <LogIn className="h-8 w-8 text-success" />
               <div>
                 <p className="text-2xl font-bold">{entradas}</p>
@@ -79,7 +80,7 @@ export default function ControleAcessoPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <LogOut className="h-8 w-8 text-warning" />
               <div>
                 <p className="text-2xl font-bold">{saidas}</p>
@@ -88,7 +89,7 @@ export default function ControleAcessoPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <MapPin className="h-8 w-8 text-info" />
               <div>
                 <p className="text-2xl font-bold">{new Set(registros.map((r) => r.local).filter(Boolean)).size}</p>
@@ -201,7 +202,7 @@ export default function ControleAcessoPage() {
           />
         ) : (
           <Card>
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow>
                   <TableHead>Colaborador</TableHead>
@@ -214,11 +215,7 @@ export default function ControleAcessoPage() {
               </TableHeader>
               <TableBody>
                 {registros.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                      Nenhum registro de acesso
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty colSpan={6} titulo="Nenhum registro de acesso" />
                 ) : (
                   registros.map((r) => (
                     <TableRow key={r.id}>
@@ -237,7 +234,7 @@ export default function ControleAcessoPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{r.metodo}</Badge>
+                        <Badge variant="outline">{rotulo(r.metodo)}</Badge>
                       </TableCell>
                       <TableCell>{r.local || '—'}</TableCell>
                       <TableCell>{r.area || '—'}</TableCell>

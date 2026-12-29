@@ -1,7 +1,9 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { formatDateLocalISO, addDaysLocal, dataLocal } from '@/utils/dateLocal';
 import { useEffect, useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -13,7 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
@@ -45,13 +47,8 @@ import {
   Download,
   Fingerprint,
 } from 'lucide-react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  em_andamento: 'bg-info/15 text-info border-0',
-  concluida: 'bg-success/15 text-success border-0',
-  recusada: 'bg-destructive/15 text-destructive border-0',
-};
 const tipoConsentimento: Record<string, string> = {
   dados_pessoais: 'Dados Pessoais',
   dados_sensiveis: 'Dados Sensíveis',
@@ -114,6 +111,15 @@ const MAPEAMENTO_DADOS = [
 const PAGE_SIZE = 25;
 
 export default function LGPDPage() {
+  const [aba, setAba] = useAbaNaUrl('consentimentos', [
+    'consentimentos',
+    'solicitacoes',
+    'mapeamento',
+    'conformidade',
+    'retencao',
+    'alertas',
+    'trilha',
+  ]);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { exportando, exportar: exportarDados } = useExportacaoDados();
@@ -126,12 +132,22 @@ export default function LGPDPage() {
 
   // Etapa 250: as duas listagens trazem só a página pedida (recorte e contagem
   // no servidor). Os cards usam contagens `head: true`, sem baixar linhas.
-  const { data: paginaCons, isLoading: loadCons } = useQuery({
+  const {
+    data: paginaCons,
+    isLoading: loadCons,
+    isError: erroCons,
+    refetch: recarregarCons,
+  } = useQuery({
     queryKey: ['lgpd_consentimentos', empresaAtual?.id, pageCons],
     queryFn: () => lgpdService.listarConsentimentosPagina(empresaAtual!.id, pageCons, PAGE_SIZE),
     enabled: !!empresaAtual?.id,
   });
-  const { data: paginaSol, isLoading: loadSol } = useQuery({
+  const {
+    data: paginaSol,
+    isLoading: loadSol,
+    isError: erroSol,
+    refetch: recarregarSol,
+  } = useQuery({
     queryKey: ['lgpd_solicitacoes', empresaAtual?.id, pageSol],
     queryFn: () => lgpdService.listarSolicitacoesPagina(empresaAtual!.id, pageSol, PAGE_SIZE),
     enabled: !!empresaAtual?.id,
@@ -249,21 +265,21 @@ export default function LGPDPage() {
     <>
       <PageTitle title="LGPD" description="Conformidade com Lei Geral de Proteção de Dados" />
       <PageLayout
-        title="LGPD — Proteção de Dados"
+        title="LGPD"
         description="Consentimentos, solicitações, mapeamento de dados e conformidade"
         icon={<ShieldCheck className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-info"
         actions={
           <Dialog open={openSol} onOpenChange={setOpenSol}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+              <Button className="rounded-xl font-body">
                 <Plus className="mr-2 h-4 w-4" />
                 Nova Solicitação
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">Solicitação LGPD (Art. 18)</DialogTitle>
+                <DialogTitle>Solicitação LGPD (Art. 18)</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -321,7 +337,7 @@ export default function LGPDPage() {
                   </p>
                 </div>
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                   onClick={() => criarSol.mutate()}
                   disabled={!formSol.colaborador_id || criarSol.isPending}
                 >
@@ -354,7 +370,7 @@ export default function LGPDPage() {
             >
               <Card className="rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
-                <CardContent className="p-3 flex items-center gap-3">
+                <CardContent className="flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
@@ -368,38 +384,38 @@ export default function LGPDPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="consentimentos">
-          <TabsList className="rounded-xl mb-4">
-            <TabsTrigger value="consentimentos" className="rounded-lg font-body">
+        <Tabs value={aba} onValueChange={setAba}>
+          {' '}
+          <TabsList className="mb-4">
+            <TabsTrigger value="consentimentos" className="font-body">
               <Lock className="mr-1 h-4 w-4" />
               Consentimentos
             </TabsTrigger>
-            <TabsTrigger value="solicitacoes" className="rounded-lg font-body">
+            <TabsTrigger value="solicitacoes" className="font-body">
               <FileSearch className="mr-1 h-4 w-4" />
               Solicitações
             </TabsTrigger>
-            <TabsTrigger value="mapeamento" className="rounded-lg font-body">
+            <TabsTrigger value="mapeamento" className="font-body">
               <Database className="mr-1 h-4 w-4" />
               Mapeamento
             </TabsTrigger>
-            <TabsTrigger value="conformidade" className="rounded-lg font-body">
+            <TabsTrigger value="conformidade" className="font-body">
               <Eye className="mr-1 h-4 w-4" />
               Conformidade
             </TabsTrigger>
-            <TabsTrigger value="retencao" className="rounded-lg font-body">
+            <TabsTrigger value="retencao" className="font-body">
               <Clock className="mr-1 h-4 w-4" />
               Retenção
             </TabsTrigger>
-            <TabsTrigger value="alertas" className="rounded-lg font-body">
+            <TabsTrigger value="alertas" className="font-body">
               <ShieldAlert className="mr-1 h-4 w-4" />
               Alertas de acesso
             </TabsTrigger>
-            <TabsTrigger value="trilha" className="rounded-lg font-body">
+            <TabsTrigger value="trilha" className="font-body">
               <Fingerprint className="mr-1 h-4 w-4" />
               Trilha de acesso
             </TabsTrigger>
           </TabsList>
-
           {/* Consentimentos */}
           <TabsContent value="consentimentos">
             {loadCons ? (
@@ -420,12 +436,18 @@ export default function LGPDPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {totalCons === 0 ? (
+                    {erroCons ? (
                       <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
-                          Nenhum consentimento registrado
+                        <TableCell colSpan={6} className="p-4">
+                          <EstadoErroConsulta
+                            variante="compacto"
+                            titulo="Não foi possível carregar os consentimentos"
+                            onTentarNovamente={() => void recarregarCons()}
+                          />
                         </TableCell>
                       </TableRow>
+                    ) : totalCons === 0 ? (
+                      <TableEmpty colSpan={6} titulo="Nenhum consentimento registrado" />
                     ) : (
                       consentimentos.map((c) => (
                         <TableRow key={c.id} className="hover:bg-accent/30 transition-colors">
@@ -481,7 +503,6 @@ export default function LGPDPage() {
               </Card>
             )}
           </TabsContent>
-
           {/* Solicitações */}
           <TabsContent value="solicitacoes">
             {loadSol ? (
@@ -502,12 +523,18 @@ export default function LGPDPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {totalSol === 0 ? (
+                    {erroSol ? (
                       <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
-                          Nenhuma solicitação
+                        <TableCell colSpan={6} className="p-4">
+                          <EstadoErroConsulta
+                            variante="compacto"
+                            titulo="Não foi possível carregar as solicitações"
+                            onTentarNovamente={() => void recarregarSol()}
+                          />
                         </TableCell>
                       </TableRow>
+                    ) : totalSol === 0 ? (
+                      <TableEmpty colSpan={6} titulo="Nenhuma solicitação" />
                     ) : (
                       solicitacoes.map((s) => {
                         const prazoCritico =
@@ -524,14 +551,7 @@ export default function LGPDPage() {
                             </TableCell>
                             <TableCell className="font-body text-sm">{tipoSolicitacao[s.tipo] || s.tipo}</TableCell>
                             <TableCell>
-                              <Badge
-                                className={cn(
-                                  'font-body text-xs',
-                                  (s.status && statusColors[s.status]) || statusColors.pendente
-                                )}
-                              >
-                                {s.status}
-                              </Badge>
+                              <StatusBadge status={s.status ?? 'pendente'} />
                             </TableCell>
                             <TableCell
                               className={cn('text-xs font-body', prazoCritico && 'text-destructive font-semibold')}
@@ -549,6 +569,7 @@ export default function LGPDPage() {
                                   variant="outline"
                                   className="text-xs  rounded-lg"
                                   onClick={() => concluirSol.mutate(s.id)}
+                                  disabled={concluirSol.isPending && concluirSol.variables === s.id}
                                 >
                                   Concluir
                                 </Button>
@@ -570,7 +591,6 @@ export default function LGPDPage() {
               </Card>
             )}
           </TabsContent>
-
           {/* Mapeamento de Dados - NEW */}
           <TabsContent value="mapeamento">
             <div className="space-y-4">
@@ -620,13 +640,12 @@ export default function LGPDPage() {
               ))}
             </div>
           </TabsContent>
-
           {/* Conformidade - NEW */}
           <TabsContent value="conformidade">
             <div className="space-y-4">
               <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <Eye className="h-4 w-4 text-primary" />
                     Score de Conformidade LGPD
                   </CardTitle>
@@ -707,7 +726,7 @@ export default function LGPDPage() {
               </Card>
               <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <Download className="h-4 w-4 text-primary" />
                     Exportação auditada de dados
                   </CardTitle>
@@ -764,7 +783,6 @@ export default function LGPDPage() {
               </Card>
             </div>
           </TabsContent>
-
           {/* Retenção de logs */}
           <TabsContent value="retencao">
             <div className="space-y-4">
@@ -772,12 +790,10 @@ export default function LGPDPage() {
               <RetencaoAuditoriaPanel />
             </div>
           </TabsContent>
-
           {/* Alertas de leitura em massa de dado pessoal */}
           <TabsContent value="alertas">
             <AlertasPiiPanel empresaId={empresaAtual?.id} />
           </TabsContent>
-
           {/* Trilha de acesso a PII (art. 37) */}
           <TabsContent value="trilha">
             <TrilhaAcessoPiiTab />

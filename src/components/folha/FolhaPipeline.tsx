@@ -62,9 +62,9 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
       </div>
       <Badge
         variant="outline"
-        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
+        className={cn('text-badge shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
       >
-        <span className="text-caption">{st.label}</span>
+        {st.label}
       </Badge>
     </motion.div>
   );
@@ -79,7 +79,7 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
   return (
     <Card className="border rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+        <CardTitle className="text-heading flex items-center gap-2.5 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
             <ArrowRight className="h-4 w-4 text-primary-foreground" />
           </div>

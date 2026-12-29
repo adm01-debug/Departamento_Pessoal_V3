@@ -1,3 +1,6 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
+import { formatCurrency } from '@/utils/format';
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
@@ -6,7 +9,6 @@ import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import {
   AlertDialog,
@@ -24,7 +26,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/contexts';
@@ -33,6 +35,8 @@ import { Plus, Handshake, Trash2, Pencil } from 'lucide-react';
 import { ConsignadosPanel } from '@/components/convenios/ConsignadosPanel';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function ConveniosPage() {
   const idCampo1 = useId();
@@ -46,7 +50,7 @@ export default function ConveniosPage() {
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
-  const [tab, setTab] = useState('convenios');
+  const [tab, setTab] = useAbaNaUrl('convenios', ['convenios', 'colaboradores', 'consignados']);
 
   // === Convênios ===
   const [open, setOpen] = useState(false);
@@ -63,7 +67,7 @@ export default function ConveniosPage() {
     }
   };
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['convenios', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('convenios').select('*').order('nome');
@@ -221,7 +225,7 @@ export default function ConveniosPage() {
     },
   });
 
-  const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+  const fmt = (v: number | null) => (v ? formatCurrency(v) : '-');
 
   return (
     <>
@@ -313,6 +317,14 @@ export default function ConveniosPage() {
                   <div className="p-8 flex justify-center">
                     <Spinner />
                   </div>
+                ) : isError ? (
+                  <div className="p-4">
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os convênios"
+                      onTentarNovamente={() => void refetch()}
+                    />
+                  </div>
                 ) : (
                   <Table>
                     <TableHeader>
@@ -328,10 +340,10 @@ export default function ConveniosPage() {
                       {data?.map((r) => (
                         <TableRow key={r.id}>
                           <TableCell className="font-medium">{r.nome}</TableCell>
-                          <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
+                          <TableCell>{rotulo(r.tipo)}</TableCell>
                           <TableCell>{r.limite_global ? fmt(Number(r.limite_global)) : '-'}</TableCell>
                           <TableCell>
-                            <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell>
                             {podeGerir && (
@@ -366,13 +378,7 @@ export default function ConveniosPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {!data?.length && (
-                        <TableRow>
-                          <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                            Nenhum convênio cadastrado
-                          </TableCell>
-                        </TableRow>
-                      )}
+                      {!data?.length && <TableEmpty colSpan={5} titulo="Nenhum convênio cadastrado" />}
                     </TableBody>
                   </Table>
                 )}
@@ -478,7 +484,7 @@ export default function ConveniosPage() {
                           <TableCell>{v.limite_individual ? fmt(v.limite_individual) : '-'}</TableCell>
                           <TableCell>{v.saldo_utilizado ? fmt(v.saldo_utilizado) : 'R$ 0,00'}</TableCell>
                           <TableCell>
-                            <Badge variant={v.ativo ? 'default' : 'secondary'}>{v.ativo ? 'Ativo' : 'Inativo'}</Badge>
+                            <StatusBadge status={v.ativo ? 'ativo' : 'inativo'} />
                           </TableCell>
                           <TableCell>
                             <ConfirmDialog
@@ -497,11 +503,7 @@ export default function ConveniosPage() {
                         </TableRow>
                       ))}
                       {vinculos.length === 0 && (
-                        <TableRow>
-                          <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                            Nenhum colaborador vinculado a convênios
-                          </TableCell>
-                        </TableRow>
+                        <TableEmpty colSpan={6} titulo="Nenhum colaborador vinculado a convênios" />
                       )}
                     </TableBody>
                   </Table>

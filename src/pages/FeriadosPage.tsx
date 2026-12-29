@@ -2,6 +2,7 @@
 // `feriadoService` (a folha usa a mesma), não mais no SQL desta tela.
 // Não recrie `useFeriados`: existiu sem consumidor e foi removido na QA 182.
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -22,6 +23,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function FeriadosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -33,7 +35,12 @@ export default function FeriadosPage() {
   const [tipo, setTipo] = useState('nacional');
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data: feriados, isLoading } = useQuery({
+  const {
+    data: feriados,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['feriados', empresaAtual?.id],
     queryFn: () => feriadoService.listar(empresaAtual?.id ?? null),
     enabled: !!empresaAtual?.id,
@@ -105,16 +112,14 @@ export default function FeriadosPage() {
         actions={
           <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body">
+              <Button className="rounded-xl hover:opacity-90 shadow-lg font-body">
                 <Plus className="h-4 w-4 mr-2" />
                 Novo Feriado
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">
-                  {editandoId ? 'Editar Feriado' : 'Cadastrar Feriado'}
-                </DialogTitle>
+                <DialogTitle>{editandoId ? 'Editar Feriado' : 'Cadastrar Feriado'}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -172,6 +177,8 @@ export default function FeriadosPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta titulo="Não foi possível carregar os feriados" onTentarNovamente={() => void refetch()} />
         ) : !feriados?.length ? (
           <EmptyList entityName="feriado" onCreate={() => setOpen(true)} />
         ) : (
@@ -180,13 +187,13 @@ export default function FeriadosPage() {
             animate={{ opacity: 1 }}
             className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead className="font-display font-semibold">Data</TableHead>
                   <TableHead className="font-display font-semibold">Nome</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
-                  <TableHead className="w-24" />
+                  <TableHead className="w-24 text-right font-display font-semibold">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -198,7 +205,7 @@ export default function FeriadosPage() {
                     <TableCell className="font-body font-medium">{f.descricao}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className={tipoColor[f.tipo ?? ''] || ''}>
-                        {f.tipo}
+                        {rotulo(f.tipo)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">

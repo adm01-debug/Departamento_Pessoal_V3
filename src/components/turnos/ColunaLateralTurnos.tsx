@@ -68,9 +68,8 @@ function CardLateral({
       variants={entradaConteudoGlobal}
       className={cn('overflow-hidden rounded-2xl border border-border', className)}
     >
-      <CardHeader className="flex flex-row items-center gap-1.5 space-y-0 p-3 pb-2">
-        <CardTitle className="min-w-0 flex-1 truncate text-[10px] font-semibold">{titulo}</CardTitle>
-        {badge}
+      <CardHeader className="flex flex-row items-center gap-1.5 space-y-0 p-4 pb-2">
+        <CardTitle className="min-w-0 flex-1 truncate text-xs font-semibold">{titulo}</CardTitle> {badge}
         {acao}
       </CardHeader>
       <CardContent className="p-2 pt-0">{children}</CardContent>
@@ -84,7 +83,7 @@ function AcaoVerTodos({ onClick, rotulo }: { onClick: () => void; rotulo: string
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex shrink-0 items-center gap-0.5 rounded-md px-0.5 text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-md px-0.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
     >
       {rotulo}
       <ArrowRight className="h-2.5 w-2.5" aria-hidden />
@@ -111,14 +110,14 @@ function CardTurnos({
       slotCascata={slotCascata}
       titulo="Turnos cadastrados"
       badge={
-        <Badge variant="secondary" className="h-5 min-w-5 justify-center px-0.5 text-[10px]">
+        <Badge variant="secondary" className="h-5 min-w-5 justify-center px-0.5 text-xs">
           {turnos.length}
         </Badge>
       }
       acao={<AcaoVerTodos onClick={onVerTodos} rotulo="Ver todos" />}
     >
       {turnos.length === 0 ? (
-        <p className="px-1 py-3 text-[13px] text-muted-foreground">Nenhum turno cadastrado.</p>
+        <p className="px-1 py-3 text-sm text-muted-foreground">Nenhum turno cadastrado.</p>
       ) : (
         <ul className="divide-y divide-border">
           {turnos.slice(0, 6).map((turno, indice) => (
@@ -140,8 +139,8 @@ function CardTurnos({
                   aria-hidden
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-medium leading-tight">{turno.nome}</span>
-                  <span className="block truncate text-[10px] leading-tight tabular-nums text-muted-foreground">
+                  <span className="block truncate text-sm font-medium leading-tight">{turno.nome}</span>
+                  <span className="block truncate text-xs leading-tight tabular-nums text-muted-foreground">
                     {faixaHoraria(turno)} · {formatarIntervaloMinutos(turno.intervalo_minutos)}
                   </span>
                 </span>
@@ -183,8 +182,8 @@ function CardResumo({
       onAnimationComplete={aoConcluirEntrada}
       className="overflow-hidden rounded-2xl border border-border"
     >
-      <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-3 pb-2">
-        <CardTitle className="min-w-0 flex-1 truncate text-[10px] font-semibold">{titulo}</CardTitle>
+      <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-4 pb-2">
+        <CardTitle className="min-w-0 flex-1 truncate text-xs font-semibold">{titulo}</CardTitle>{' '}
       </CardHeader>
       <CardContent className="p-2 pt-0">
         {semDados ? (
@@ -221,7 +220,7 @@ function CardResumo({
                   variants={variantesLinhaCalendario}
                   initial="oculto"
                   animate="visivel"
-                  className="flex items-center gap-1.5 py-1 text-[10px] first:pt-0 last:pb-0"
+                  className="flex items-center gap-1.5 py-1 text-xs first:pt-0 last:pb-0"
                 >
                   <span
                     className="h-2 w-2 shrink-0 rounded-full"
@@ -267,7 +266,7 @@ function CardProximas({
       className="flex-1"
     >
       {dias.length === 0 ? (
-        <p className="px-1 py-3 text-[13px] text-muted-foreground">Nenhuma escala programada.</p>
+        <p className="px-1 py-3 text-sm text-muted-foreground">Nenhuma escala programada.</p>
       ) : (
         <ul className="divide-y divide-border">
           {dias.map((dia, indice) => (
@@ -289,10 +288,10 @@ function CardProximas({
                 >
                   <CalendarDays className="h-3.5 w-3.5" />
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
+                <span className="min-w-0 flex-1 truncate text-sm font-medium">
                   {rotuloProximidade(dia.chave)}, {rotuloDiaMes(dia.chave)}
                 </span>
-                <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                   {dia.total} {dia.total === 1 ? 'escala' : 'escalas'}
                 </span>
               </button>

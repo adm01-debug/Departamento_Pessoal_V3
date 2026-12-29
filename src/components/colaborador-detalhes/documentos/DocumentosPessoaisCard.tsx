@@ -22,6 +22,7 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { FalhaConsulta } from '../FalhaConsulta';
 import { FileUploadField } from './FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+import { formatDate } from '@/utils/format';
 
 const BUCKET = 'documentos-colaboradores';
 
@@ -192,12 +193,12 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
             <FileText className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Documentos Pessoais</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-caption text-muted-foreground mt-0.5">
                 Documentos oficiais do colaborador, com status de validade e informações principais.
               </p>
             </div>
           </div>
-          <Button size="sm" className="px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
+          <Button size="sm" className="h-7 px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-3 w-3" />
             Adicionar
           </Button>
@@ -298,12 +299,12 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-8 px-2 text-[11px] font-medium">Tipo</TableHead>
-                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Número</TableHead>
-                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Emissor</TableHead>
-                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Emissão</TableHead>
-                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Validade</TableHead>
-                  <TableHead className="h-8 px-2 text-[11px] font-medium text-right">Ações</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium">Tipo</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium text-center">Número</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium text-center">Emissor</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium text-center">Emissão</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium text-center">Validade</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -325,10 +326,10 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
                     </TableCell>
                     <TableCell className="px-2 py-2.5 text-xs text-center">{d.orgao_emissor || '-'}</TableCell>
                     <TableCell className="px-2 py-2.5 text-xs text-muted-foreground text-center">
-                      {d.data_emissao || '-'}
+                      {formatDate(d.data_emissao)}
                     </TableCell>
                     <TableCell className="px-2 py-2.5 text-xs text-muted-foreground text-center">
-                      {d.data_validade || '-'}
+                      {formatDate(d.data_validade)}
                     </TableCell>
                     <TableCell className="px-2 py-2.5 text-right">
                       <div className="flex justify-end gap-0.5">
