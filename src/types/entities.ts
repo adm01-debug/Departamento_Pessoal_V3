@@ -1,3 +1,5 @@
+import type { Vinculo } from '@/constants/vinculos';
+
 export interface Cargo {
   id: string;
   nome: string;
@@ -5,6 +7,8 @@ export interface Cargo {
   cbo?: string;
   nivel_hierarquico?: number;
   salario_base?: number;
+  tipo_contrato_padrao?: Vinculo | null;
+  substituicao?: 'um' | 'juntos';
   ativo?: boolean;
   empresa_id?: string;
   version?: number;
@@ -16,6 +20,15 @@ export interface Departamento {
   nome: string;
   codigo_centro_custo?: string;
   departamento_pai_id?: string;
+  cargo_chefe_id?: string | null;
+  responsavel_id?: string | null;
+  uf?: string | null;
+  cidade?: string | null;
+  /** 0 domingo a 6 sábado. Faltando algo do horário, o ponto fica a confirmar. */
+  expediente_dias?: number[] | null;
+  expediente_entrada?: string | null;
+  expediente_saida?: string | null;
+  expediente_intervalo_minutos?: number | null;
   ativo?: boolean;
   empresa_id?: string;
   created_at?: string;

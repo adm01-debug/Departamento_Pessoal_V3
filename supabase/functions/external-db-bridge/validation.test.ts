@@ -22,7 +22,10 @@ import {
   PUBLIC_RPCS,
   isPrivilegedSupabaseKey,
   requiresAuthenticatedBridgeSession,
+  informaEndereco,
   requiresCallerScopedExternalClient,
+  RPCS_COM_ENDERECO,
+  semEnderecoDaPagina,
   resolveExternalPublicKey,
 } from './access.ts';
 import { BodySchema, ON_CONFLICT_COLUMNS_RE, toUpsertOptions } from "./request-schema.ts";
@@ -251,6 +254,30 @@ Deno.test("bridge auth: apenas RPCs públicas por token dispensam sessão", () =
   }
 });
 
+Deno.test("contrato por link: só leitura e assinatura informam o endereço, e só no próprio projeto", () => {
+  ok(RPCS_COM_ENDERECO.size === 2, "lista fechada");
+  for (const rpc of RPCS_COM_ENDERECO) {
+    ok(PUBLIC_RPCS.has(rpc), `${rpc} já é pública`);
+    ok(informaEndereco("rpc", rpc, true), `${rpc} informa o endereço`);
+    ok(!informaEndereco("rpc", rpc, false), `${rpc} não leva a chave do servidor a outro projeto`);
+  }
+  for (const action of ["select", "insert", "update", "delete", "upsert"]) {
+    ok(!informaEndereco(action, "contrato_assinar_por_token", true), `${action} nunca usa a chave do servidor`);
+  }
+  for (const rpc of PUBLIC_RPCS) {
+    ok(informaEndereco("rpc", rpc, true) === RPCS_COM_ENDERECO.has(rpc), `${rpc}: só as duas`);
+  }
+  ok(!informaEndereco("rpc", undefined, true), "sem nome, não");
+});
+
+Deno.test("contrato por link: o endereço que a página manda é descartado", () => {
+  const args = { p_token: "t", p_ip: "1.2.3.4" };
+  ok(!("p_ip" in semEnderecoDaPagina("contrato_assinar_por_token", args)), "assinatura descarta p_ip");
+  ok(semEnderecoDaPagina("contrato_assinar_por_token", args).p_token === "t", "o resto segue igual");
+  ok(semEnderecoDaPagina("contrato_verificar_autenticidade_v2", args).p_ip === "1.2.3.4", "as outras não mudam");
+  ok(Object.keys(semEnderecoDaPagina("contrato_assinar_por_token", null)).length === 0, "sem argumentos");
+});
+
 Deno.test("bridge data client: operações genéricas nunca usam credencial privilegiada", () => {
   for (const action of ["select", "insert", "update", "delete", "upsert"]) {
     ok(requiresCallerScopedExternalClient(action), `${action} deve usar o JWT do chamador no banco externo`);
@@ -365,7 +392,9 @@ Deno.test("listas: sanidade e disjunção", () => {
   // 152 -> 153: cancelar_despesa_propria (20261227182000), so a propria despesa e so enquanto pendente.
   // 153 -> 154: definir_divisor_hora (20261228092000), administrador ou RH de
   // todas as empresas, conferido por dentro, com motivo e trilha.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 154, "rpc allowlist com tamanho esperado");
+  // 154 -> 156: definir_substitutos_do_cargo (20261228100000), RH e administrador, com as politicas da tabela, e
+  // definir_numero_relogio (20261228110000), RH e administrador, que confere por dentro.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 156, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
