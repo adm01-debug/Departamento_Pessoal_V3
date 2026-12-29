@@ -127,7 +127,7 @@ export default function MovimentacoesPage() {
       const { data, error } = await supabase
         .from('transferencias')
         .select(
-          '*, colaborador:colaboradores!inner(nome_completo, empresa_id), departamento_anterior:departamentos!transferencias_departamento_anterior_id_fkey(nome), departamento_novo:departamentos!transferencias_departamento_novo_id_fkey(nome)'
+          '*, colaborador:colaboradores_publicos!inner(nome_completo, empresa_id), departamento_anterior:departamentos!transferencias_departamento_anterior_id_fkey(nome), departamento_novo:departamentos!transferencias_departamento_novo_id_fkey(nome)'
         )
         .eq('colaborador.empresa_id', empresaAtual!.id)
         .order('data_vigencia', { ascending: false });
@@ -213,7 +213,7 @@ export default function MovimentacoesPage() {
       if (id) {
         const { data: atual, error: errAtual } = await supabase
           .from('transferencias')
-          .select('*, colaborador:colaboradores!inner(empresa_id)')
+          .select('*, colaborador:colaboradores_publicos!inner(empresa_id)')
           .eq('id', id)
           .eq('colaborador.empresa_id', empresaAtual!.id)
           .maybeSingle();

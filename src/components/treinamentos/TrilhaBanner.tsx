@@ -141,7 +141,7 @@ export interface TrilhaBannerProps {
 
 export function TrilhaBanner({ tom, nivel, titulo, descricao, imagemUrl, acoes, className }: TrilhaBannerProps) {
   return (
-    <div className={cn('relative h-[142px] w-full overflow-hidden bg-[hsl(216_48%_9%)]', className)}>
+    <div className={cn('relative h-[142px] w-full overflow-hidden bg-[hsl(216_48%_9%)] dark', className)}>
       {/* A capa (quando existir) substitui a arte provisória sem alterar o
           banner aprovado: título, nível e ações continuam por cima. */}
       <TrainingCover

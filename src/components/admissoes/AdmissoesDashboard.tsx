@@ -84,6 +84,7 @@ import {
   type PrioridadeDetalhe,
   type SlaSegmento,
 } from './admissoesDashboardModais';
+import { dataLocal } from '@/utils/dateLocal';
 
 /** Registro mínimo que este dashboard lê (admissão real ou fictícia). */
 type AdmissaoLike = {
@@ -136,7 +137,7 @@ const TONE_GRADIENT: Record<Tone, string> = {
 
 function dataValida(valor?: string | null): Date | null {
   if (!valor) return null;
-  const data = new Date(valor);
+  const data = dataLocal(valor);
   return Number.isNaN(data.getTime()) ? null : data;
 }
 

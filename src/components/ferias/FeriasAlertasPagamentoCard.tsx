@@ -29,6 +29,7 @@ import {
   type AlertaPagamentoD2,
   type SeveridadePagamento,
 } from '@/hooks/ferias/useAlertasPagamentoD2';
+import { dataLocal } from '@/utils/dateLocal';
 
 const severidadeMeta: Record<
   SeveridadePagamento,
@@ -87,7 +88,7 @@ export function FeriasAlertasPagamentoCard() {
                         {meta.label}
                       </Badge>
                       <span className="text-sm text-muted-foreground">
-                        Início {new Date(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
+                        Início {dataLocal(row.data_inicio).toLocaleDateString('pt-BR')} — {row.dias_ate_inicio} dia(s)
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground truncate mt-1">Colaborador: {row.colaborador_id}</p>

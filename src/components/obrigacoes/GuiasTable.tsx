@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AlertTriangle, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 export type GuiaTabela = 'guias_fgts' | 'guias_inss';
 
@@ -37,7 +38,7 @@ interface GuiasTableProps {
 }
 
 export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasTableProps) {
-  const hoje = new Date();
+  const hoje = todayLocalISO();
 
   return (
     <Card className="rounded-2xl overflow-hidden">
@@ -61,7 +62,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
             </TableRow>
           ) : (
             guias.map((g) => {
-              const vencida = g.status !== 'paga' && g.data_vencimento && new Date(g.data_vencimento) < hoje;
+              const vencida = g.status !== 'paga' && g.data_vencimento && g.data_vencimento < hoje;
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
                   <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
@@ -71,7 +72,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                   <TableCell className="font-body text-sm">
                     {g.data_vencimento ? (
                       <span className={cn(vencida && 'text-destructive font-semibold')}>
-                        {new Date(g.data_vencimento).toLocaleDateString('pt-BR')}
+                        {dataLocal(g.data_vencimento).toLocaleDateString('pt-BR')}
                       </span>
                     ) : (
                       '—'

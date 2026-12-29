@@ -36,7 +36,7 @@ function semComentarios(src: string): string {
 
 Deno.test("Metricas Contract - empresaId e validado antes de qualquer acesso ao banco", async () => {
   const src = semComentarios(await fonte());
-  const validacao = src.indexOf("metricasSchema.safeParse");
+  const validacao = src.indexOf("validateRequest(req, metricasSchema)");
   const primeiroAcessoAoBanco = src.indexOf("user_belongs_to_empresa");
 
   assertEquals(
@@ -52,21 +52,17 @@ Deno.test("Metricas Contract - empresaId e validado antes de qualquer acesso ao 
   assertEquals(
     validacao < primeiroAcessoAoBanco,
     true,
-    "safeParse do empresaId precisa vir antes do RPC de tenant",
+    "a validacao do empresaId precisa vir antes do RPC de tenant",
   );
 });
 
 Deno.test("Metricas Contract - payload invalido responde 422 VALIDATION_ERROR", async () => {
   const src = await fonte();
 
+  // O 422 em si e conferido no handler real em `_shared/contratos/contratos.test.ts`.
   assertEquals(
-    /createErrorResponse\([^)]*422,\s*'VALIDATION_ERROR'\)/.test(src),
+    /await validateRequest\(req, metricasSchema\);\s*if \((\w+)\) return \1;/.test(src),
     true,
-    "empresaId invalido precisa sair com 422 e code VALIDATION_ERROR",
-  );
-  assertEquals(
-    /if \(!parsed\.success\)/.test(src),
-    true,
-    "o caminho de falha do safeParse precisa retornar antes do resto do handler",
+    "a falha do validateRequest precisa retornar antes do resto do handler",
   );
 });
