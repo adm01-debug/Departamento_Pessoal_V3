@@ -150,11 +150,11 @@
     --ring: 68 100% 48%;
     --radius: 0.75rem;
 
-    /* ??? LARGURAS NOMEADAS DE JANELA ??? */
-    --container-modal-sm: 28.75rem;
-    --container-modal-md: 35rem;
-    --container-modal-lg: 45rem;
-    --container-modal-xl: 60rem;
+  /* LARGURAS NOMEADAS DE JANELA */
+  --container-modal-sm: 28.75rem;
+  --container-modal-md: 35rem;
+  --container-modal-lg: 45rem;
+  --container-modal-xl: 60rem;
     /* ─── TIPOGRAFIA (E046) ───
        Fonte unica das familias. `font-display`/`.text-h*`/`.text-data` usam a
        de titulo (Outfit) e o restante da interface usa a de texto (Plus Jakarta
@@ -337,9 +337,20 @@
   }
 }
 
+@media (min-width: 768px) {
+  :root {
+    --space-page: 1.5rem;
+    --space-card: 1.5rem;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
+  }
+
+  :root {
+    color-scheme: light;
   }
 
   body {
@@ -1426,11 +1437,4 @@
   line-height: 1.5;
   font-family: var(--font-interface);
   font-weight: 500;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --space-page: 1.5rem;
-    --space-card: 1.5rem;
-  }
 }
