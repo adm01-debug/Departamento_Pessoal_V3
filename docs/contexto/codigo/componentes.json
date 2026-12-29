@@ -1475,7 +1475,7 @@
     "BancoHorasKpisProps"
    ],
    "export_default": null,
-   "linhas": 415,
+   "linhas": 416,
    "dominio": "components/banco-horas",
    "hooks_locais": [],
    "tabelas": [],
@@ -4126,7 +4126,7 @@
     "ExameTable"
    ],
    "export_default": null,
-   "linhas": 260,
+   "linhas": 255,
    "dominio": "components/exames",
    "hooks_locais": [],
    "tabelas": [],
@@ -6154,7 +6154,7 @@
     "CentralAjustesBuscaFiltros"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 183,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -9031,7 +9031,7 @@
     "DialogoNovaEscalaProps"
    ],
    "export_default": null,
-   "linhas": 357,
+   "linhas": 358,
    "dominio": "components/turnos",
    "hooks_locais": [],
    "tabelas": [],
@@ -9061,7 +9061,7 @@
     "DialogoTurnoProps"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 297,
    "dominio": "components/turnos",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2ac1af5989abf62e3935ae3786dad5aa986e5768",
+  "sha": "4717d78eadaa9f07f12e5802bc045450cb4b7138",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 18:24 UTC",
+  "generated_at": "2026-12-29 18:32 UTC",
   "files_total": 5702,
   "code_files": 4946,
-  "code_lines": 730261
+  "code_lines": 730256
  },
  "version": "1.3.2",
- "facts_hash": "94f87d2ada4fdbf2",
+ "facts_hash": "62cacf9c46b9b01b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -124381,7 +124381,7 @@
   {
    "module": "src/components",
    "files": 1347,
-   "lines": 259875,
+   "lines": 259870,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -351991,7 +351991,7 @@
   },
   "src/components/banco-horas/BancoHorasKpis.tsx": {
    "path": "src/components/banco-horas/BancoHorasKpis.tsx",
-   "lines": 415,
+   "lines": 416,
    "exports": [
     "interface BancoHorasKpisProps",
     "function BancoHorasKpis"
@@ -356952,7 +356952,7 @@
   },
   "src/components/exames/ExameTable.tsx": {
    "path": "src/components/exames/ExameTable.tsx",
-   "lines": 260,
+   "lines": 255,
    "exports": [
     "function ExameTable"
    ],
@@ -361229,7 +361229,7 @@
   },
   "src/components/ponto/CentralAjustesBuscaFiltros.tsx": {
    "path": "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
-   "lines": 186,
+   "lines": 183,
    "exports": [
     "function CentralAjustesBuscaFiltros"
    ],
@@ -369138,7 +369138,7 @@
   },
   "src/components/turnos/DialogoNovaEscala.tsx": {
    "path": "src/components/turnos/DialogoNovaEscala.tsx",
-   "lines": 357,
+   "lines": 358,
    "exports": [
     "interface DialogoNovaEscalaProps",
     "function DialogoNovaEscala"
@@ -369190,7 +369190,7 @@
   },
   "src/components/turnos/DialogoTurno.tsx": {
    "path": "src/components/turnos/DialogoTurno.tsx",
-   "lines": 296,
+   "lines": 297,
    "exports": [
     "interface DialogoTurnoProps",
     "function DialogoTurno"
@@ -430757,10 +430757,61 @@
   }
  },
  "git": {
-  "sha": "2ac1af5989abf62e3935ae3786dad5aa986e5768",
+  "sha": "4717d78eadaa9f07f12e5802bc045450cb4b7138",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4717d78",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)",
+    "files": [
+     "src/components/admissoes/AdmissoesDashboard.tsx",
+     "src/components/admissoes/ArquivosAdmissaoLista.tsx",
+     "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
+     "src/components/admissoes/OnboardingCard.tsx",
+     "src/components/admissoes/OnboardingDetalheDialog.tsx",
+     "src/components/banco-horas/BancoHorasKpis.tsx",
+     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
+     "src/components/colaborador-detalhes/desenvolvimento/FormacaoQualificacoesCard.tsx",
+     "src/components/colaborador-detalhes/desenvolvimento/TreinamentosCard.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
+     "src/components/dashboard/AnalyticsSection.tsx",
+     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+     "src/components/epis/EpiCatalogoTable.tsx",
+     "src/components/exames/ExameTable.tsx",
+     "src/components/folha/CNABDialog.tsx",
+     "src/components/horas-extras/AprovacoesPendentes.tsx",
+     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+     "src/components/medidas-disciplinares/MedidasTable.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/components/notifications/NotificationBell.tsx",
+     "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
+     "src/components/ponto/CentralAjustesPaginacao.tsx",
+     "src/components/ponto/CentralAjustesPainel.tsx",
+     "src/components/ponto/CentralAuditoriaDetalhes.tsx",
+     "src/components/ponto/CentralAuditoriaTimeline.tsx",
+     "src/components/ponto/GestaoRegistrosPonto.tsx",
+     "src/components/ponto/PontoInconsistencyPanel.tsx",
+     "src/components/portal/PortalDocumentosTab.tsx",
+     "src/components/portal/PortalOverviewTab.tsx",
+     "src/components/premiacoes/RewardsSimulator.tsx",
+     "src/components/settings/ComissaoConfigTab.tsx",
+     "src/components/settings/InlineTabs.tsx",
+     "src/components/treinamentos/TrilhaSequencia.tsx",
+     "src/components/turnos/CabecalhoTurnos.tsx",
+     "src/components/turnos/DialogoConflitos.tsx",
+     "src/components/turnos/DialogoNovaEscala.tsx",
+     "src/components/turnos/DialogoTurno.tsx",
+     "src/components/ui/notification-center.tsx",
+     "src/components/ui/search-input.tsx",
+     "src/components/workflows/WorkflowDesigner.tsx",
+     "src/pages/ColaboradorFormPage.tsx",
+     "src/pages/ColaboradoresPage.tsx"
+    ]
+   },
    {
     "sha": "2ac1af5",
     "date": "2026-12-29",
@@ -432078,41 +432129,12 @@
      "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql",
      "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.verify.sql"
     ]
-   },
-   {
-    "sha": "22b0645",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(scripts): teste pós-publicação confere o usuário comum (#2079)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".gitleaks.toml",
-     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
-     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/02-esocial-fiscal-guias.md",
-     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/05-banco-migrations-rls.md",
-     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-     "docs/auditoria/anexos-tecnica-2026-12-25/B-autenticacao-autorizacao-seguranca.md",
-     "docs/auditoria/anexos-tecnica-2026-12-25/README.md",
-     "docs/auditoria/estado/08-edge-functions.md",
-     "docs/qa/01-INVENTARIO.md",
-     "scripts/automation.config.json",
-     "scripts/healthcheck.sh",
-     "scripts/tests/healthcheck-papel.test.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
     7
-   ],
-   [
-    ".github/workflows/ci.yml",
-    5
-   ],
-   [
-    "scripts/automation.config.json",
-    5
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -432127,11 +432149,31 @@
     5
    ],
    [
+    "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    4
+   ],
+   [
+    "src/components/metabase/MetabaseEmbed.tsx",
+    4
+   ],
+   [
+    "src/components/ponto/GestaoRegistrosPonto.tsx",
+    4
+   ],
+   [
+    "src/components/turnos/CabecalhoTurnos.tsx",
+    4
+   ],
+   [
     "docs/auditoria-design/PLANO-150.md",
     4
    ],
    [
-    "scripts/healthcheck.sh",
+    ".github/workflows/ci.yml",
+    4
+   ],
+   [
+    "scripts/automation.config.json",
     4
    ],
    [
@@ -432151,35 +432193,23 @@
     4
    ],
    [
-    "src/components/beneficios/BeneficiosDashboard.tsx",
+    "src/components/admissoes/AdmissoesDashboard.tsx",
     3
    ],
    [
-    "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    "src/components/premiacoes/RewardsSimulator.tsx",
     3
    ],
    [
-    "src/components/ponto/CentralAjustesCabecalho.tsx",
+    "src/components/settings/ComissaoConfigTab.tsx",
     3
    ],
    [
-    "src/components/turnos/CabecalhoTurnos.tsx",
+    "src/components/workflows/WorkflowDesigner.tsx",
     3
    ],
    [
-    "src/pages/ProvisoesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/LoginPage.tsx",
-    3
-   ],
-   [
-    "supabase/functions/_shared/supabaseFalso.ts",
-    3
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
+    "src/pages/ColaboradorFormPage.tsx",
     3
    ]
   ]

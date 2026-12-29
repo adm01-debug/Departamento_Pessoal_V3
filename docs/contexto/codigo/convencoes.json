@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)",
    "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)",
    "fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)",
    "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)",
-   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)",
-   "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)"
+   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2ac1af5989abf62e3935ae3786dad5aa986e5768",
+  "commit": "4717d78eadaa9f07f12e5802bc045450cb4b7138",
   "branch": "main",
-  "data_commit": "2026-12-29T17:51:52Z",
+  "data_commit": "2026-12-29T18:30:44Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4717d78",
+    "data": "2026-12-29",
+    "assunto": "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)"
+   },
    {
     "sha": "2ac1af5",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "cafc940",
     "data": "2026-12-27",
     "assunto": "fix(empresas): reativar devolve os acessos e o arquivo de vínculos não se apaga (#2080)"
-   },
-   {
-    "sha": "8f84dae",
-    "data": "2026-12-27",
-    "assunto": "chore(deps): bump the docker-base group with 2 updates (#1865)"
    }
   ],
   "arquivos_mudados_7d": 1371,
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 198
+    "mudancas": 205
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 183
+    "mudancas": 188
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 182
+    "mudancas": 184
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "src/components/recrutamento",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ferias",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/turnos",
-    "mudancas": 72
+    "mudancas": 76
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -246,7 +246,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/ColaboradorFormPage.tsx",
     "mudancas": 9
    },
    {
@@ -266,11 +274,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ColaboradorFormPage.tsx",
+    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
     "mudancas": 8
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "scripts/healthcheck.sh",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5683,
   "arquivos_codigo": 3160,
-  "linhas_codigo": 605443,
+  "linhas_codigo": 605438,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1347,
-   "linhas": 259875
+   "linhas": 259870
   },
   "src/constants": {
    "arquivos": 13,
