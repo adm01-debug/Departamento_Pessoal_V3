@@ -318,7 +318,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg"
+                      className="text-[9px] px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -329,7 +329,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
+                      className="text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
@@ -362,7 +362,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <Button
                 variant="link"
                 size="sm"
-                className="h-6 text-[10px] p-0 hovre:no-underline"
+                className="text-[10px] p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa
