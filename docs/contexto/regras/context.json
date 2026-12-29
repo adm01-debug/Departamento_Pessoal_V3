@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5047891ae6c267013a102f99e34905c089416c0",
+  "sha": "f206094b0f937c34d92e52581dc6b900a98ab8e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 10:31 UTC",
-  "files_total": 5655,
-  "code_files": 4901,
-  "code_lines": 727016
+  "generated_at": "2026-12-29 11:36 UTC",
+  "files_total": 5664,
+  "code_files": 4910,
+  "code_lines": 727573
  },
  "version": "1.3.2",
- "facts_hash": "4a066bc9189d8624",
+ "facts_hash": "cb227d4378a96f3a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1754,
+   ".sql": 1763,
    ".ts": 1481,
    ".tsx": 1340,
    ".mjs": 293,
@@ -55871,6 +55871,336 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
+    "name": "empresa_da_medida",
+    "table": "medidas_disciplinares_anexos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "empresa_da_admissao",
+    "table": "documentos_admissao",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "ferias_que_a_pessoa_le",
+    "table": "ferias_aprovacoes_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "empresa_da_campanha",
+    "table": "premiacoes_pagamentos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "empresa_da_campanha",
+    "table": "premiacoes_regras",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "so_administrador",
+    "table": "automacao_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "rh_inclui",
+    "table": "beneficio_regras_elegibilidade",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "beneficio_regras_elegibilidade",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "beneficio_regras_elegibilidade",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_inclui",
+    "table": "competencias_config",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_altera",
+    "table": "competencias_config",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_exclui",
+    "table": "competencias_config",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "clinicas_partners_servicos",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "clinicas_partners_servicos",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "clinicas_partners_horarios",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "clinicas_partners_horarios",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_inclui",
+    "table": "periodos_aquisitivos",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "periodos_aquisitivos",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "periodos_aquisitivos",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "administrador_inclui",
+    "table": "bitrix24_sync_logs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "assina_em_nome_proprio",
+    "table": "sst_regimento_assinaturas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "responde_em_nome_proprio",
+    "table": "pesquisas_respostas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'gestor'::public.app_role)) OR colaborador_id IS NULL OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "proprio_entra_sem_validacao",
+    "table": "documentos",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role)) OR (validado IS NOT TRUE AND validado_por IS NULL)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "validado_so_rh_exclui",
+    "table": "documentos",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role)) OR validado IS NOT TRUE",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "proprio_entra_pendente",
+    "table": "ajustes_ponto",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'gestor'::public.app_role)) OR (status = 'pendente' AND aprovado_por IS NULL AND aprovado_em IS NULL)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_ou_propria",
+    "table": "epis_fichas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_pessoas(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "ficha_que_a_pessoa_le",
+    "table": "epis_fichas_itens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.epis_fichas f WHERE f.id = ficha_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "rh_ou_propria",
+    "table": "epis_fichas_assinaturas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.epis_fichas f WHERE f.id = ficha_id AND (public.pode_gerir_rh(f.empresa_id) OR public.sou_o_colaborador(f.colaborador_id)))",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "rh_ou_propria",
+    "table": "sst_regimento_assinaturas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "gestao_le",
+    "table": "pendencias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "processo_por_papel",
+    "table": "workflows_execucoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR solicitante_id = auth.uid() OR (entidade_tipo <> 'admissao' AND public.pode_gerir_pessoas(empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "processo_que_a_pessoa_le",
+    "table": "workflows_historico",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.workflows_execucoes e WHERE e.id = execucao_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "rh_le",
+    "table": "logs_sincronizacao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -84448,6 +84778,14 @@
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
    "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
    "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
+   "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
+   "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql",
+   "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
+   "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.verify.sql",
+   "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql",
+   "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql",
+   "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+   "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -123118,8 +123456,8 @@
   },
   {
    "module": "scripts",
-   "files": 351,
-   "lines": 60962,
+   "files": 352,
+   "lines": 61120,
    "tables": [
     "a",
     "anexos",
@@ -123468,7 +123806,7 @@
   {
    "module": "src/components",
    "files": 1347,
-   "lines": 259821,
+   "lines": 259873,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -125664,8 +126002,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1658,
-   "lines": 130381,
+   "files": 1666,
+   "lines": 130728,
    "tables": [
     "colaboradores",
     "documentos",
@@ -143351,6 +143689,14 @@
   ],
   "role_checks": [
    {
+    "file": "src/components/avaliacao/CompetenciasTab.tsx",
+    "value": "gestor"
+   },
+   {
+    "file": "src/components/avaliacao/CompetenciasTab.tsx",
+    "value": "rh"
+   },
+   {
     "file": "src/components/avaliacao/FeedbackAcoesRodape.tsx",
     "value": "admin"
    },
@@ -143372,6 +143718,10 @@
    },
    {
     "file": "src/components/ferias/FeriasTable.tsx",
+    "value": "rh"
+   },
+   {
+    "file": "src/components/ferias/GerenciamentoPeriodos.tsx",
     "value": "rh"
    },
    {
@@ -151195,6 +151545,18 @@
    {
     "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
     "text": ") <> 3 THEN 'FALHOU: regra do item da ficha de EPI' ELSE 'ok' END"
+   },
+   {
+    "file": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql",
+    "text": ") THEN 'ok' ELSE 'FALHOU: falta regra em ' || string_agg(e.tabela, ', ') FILTER (WHERE p.policyname IS NULL) END"
+   },
+   {
+    "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.verify.sql",
+    "text": ") THEN 'ok' ELSE 'FALHOU: falta regra em ' || string_agg(e.tabela, ', ') FILTER (WHERE p.policyname IS NULL) END"
+   },
+   {
+    "file": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql",
+    "text": ") THEN 'ok' ELSE 'FALHOU: falta regra em ' || string_agg(e.tabela, ', ') FILTER (WHERE p.policyname IS NULL) END"
    },
    {
     "file": "supabase/rollback/20261015090000_ninebox_finalizacao_e_potencial.rollback-seguranca.sql",
@@ -213677,6 +214039,10 @@
    },
    {
     "file": "src/components/__tests__/GerenciamentoPeriodos.test.tsx",
+    "name": "%s: botões de incluir, editar e excluir"
+   },
+   {
+    "file": "src/components/__tests__/GerenciamentoPeriodos.test.tsx",
     "name": "shows loading spinner while fetching periodos"
    },
    {
@@ -222622,6 +222988,10 @@
    {
     "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
     "name": "CompetenciasTab"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "quem não gere pessoas consulta, sem cadastrar nem excluir"
    },
    {
     "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
@@ -266248,6 +266618,336 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
+    "name": "empresa_da_medida",
+    "table": "medidas_disciplinares_anexos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "empresa_da_admissao",
+    "table": "documentos_admissao",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "ferias_que_a_pessoa_le",
+    "table": "ferias_aprovacoes_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "empresa_da_campanha",
+    "table": "premiacoes_pagamentos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "empresa_da_campanha",
+    "table": "premiacoes_regras",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "so_administrador",
+    "table": "automacao_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
+   },
+   {
+    "name": "rh_inclui",
+    "table": "beneficio_regras_elegibilidade",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "beneficio_regras_elegibilidade",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "beneficio_regras_elegibilidade",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_inclui",
+    "table": "competencias_config",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_altera",
+    "table": "competencias_config",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "check": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_exclui",
+    "table": "competencias_config",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "clinicas_partners_servicos",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "clinicas_partners_servicos",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "clinicas_partners_horarios",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "clinicas_partners_horarios",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_inclui",
+    "table": "periodos_aquisitivos",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_altera",
+    "table": "periodos_aquisitivos",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "rh_exclui",
+    "table": "periodos_aquisitivos",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "administrador_inclui",
+    "table": "bitrix24_sync_logs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin(auth.uid())",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "assina_em_nome_proprio",
+    "table": "sst_regimento_assinaturas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "responde_em_nome_proprio",
+    "table": "pesquisas_respostas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'gestor'::public.app_role)) OR colaborador_id IS NULL OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "proprio_entra_sem_validacao",
+    "table": "documentos",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role)) OR (validado IS NOT TRUE AND validado_por IS NULL)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "validado_so_rh_exclui",
+    "table": "documentos",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role)) OR validado IS NOT TRUE",
+    "check": "",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "proprio_entra_pendente",
+    "table": "ajustes_ponto",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'gestor'::public.app_role)) OR (status = 'pendente' AND aprovado_por IS NULL AND aprovado_em IS NULL)",
+    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
+   },
+   {
+    "name": "gestao_ou_propria",
+    "table": "epis_fichas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_pessoas(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "ficha_que_a_pessoa_le",
+    "table": "epis_fichas_itens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.epis_fichas f WHERE f.id = ficha_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "rh_ou_propria",
+    "table": "epis_fichas_assinaturas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.epis_fichas f WHERE f.id = ficha_id AND (public.pode_gerir_rh(f.empresa_id) OR public.sou_o_colaborador(f.colaborador_id)))",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "rh_ou_propria",
+    "table": "sst_regimento_assinaturas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "gestao_le",
+    "table": "pendencias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "processo_por_papel",
+    "table": "workflows_execucoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pode_gerir_rh(empresa_id) OR solicitante_id = auth.uid() OR (entidade_tipo <> 'admissao' AND public.pode_gerir_pessoas(empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "processo_que_a_pessoa_le",
+    "table": "workflows_historico",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.workflows_execucoes e WHERE e.id = execucao_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "rh_le",
+    "table": "logs_sincronizacao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -294373,7 +295073,8 @@
     "INSERT": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = ajustes_ponto.colaborador_id AND c.empresa_id = public.get_auth_em",
-     "authenticated: colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public."
+     "authenticated: colaborador_id IN (SELECT p.id FROM public.colaboradores_publicos p WHERE public.pode_gerir_pessoas(p.empresa_id)) OR public.",
+     "authenticated: (SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'ges"
     ],
     "UPDATE": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
@@ -294763,6 +295464,7 @@
    "automacao_logs": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: public.is_admin(auth.uid())",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
     ],
     "INSERT": [],
@@ -294934,14 +295636,17 @@
     ],
     "INSERT": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "UPDATE": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "DELETE": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ]
    },
@@ -295058,7 +295763,8 @@
      "authenticated: \"public\".\"is_admin\"(\"auth\".\"uid\"())"
     ],
     "INSERT": [
-     "authenticated: auth.uid() IS NOT NULL"
+     "authenticated: auth.uid() IS NOT NULL",
+     "authenticated: public.is_admin(auth.uid())"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -295381,10 +296087,12 @@
      "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c"
     ],
     "UPDATE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c"
+     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c",
+     "authenticated: EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))"
     ],
     "DELETE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c"
+     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c",
+     "authenticated: EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))"
     ]
    },
    "clinicas_partners_servicos": {
@@ -295396,10 +296104,12 @@
      "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c"
     ],
     "UPDATE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c"
+     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c",
+     "authenticated: EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))"
     ],
     "DELETE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c"
+     "authenticated: EXISTS ( SELECT 1 FROM public.clinicas_partners c JOIN public.user_empresas ue ON ue.empresa_id = c.empresa_id WHERE c.id = c",
+     "authenticated: EXISTS (SELECT 1 FROM public.clinicas_partners c WHERE c.id = clinica_id AND public.pode_gerir_rh(c.empresa_id))"
     ]
    },
    "cnab_configuracoes": {
@@ -295637,14 +296347,17 @@
     ],
     "INSERT": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "UPDATE": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "DELETE": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ]
    },
@@ -296334,7 +297047,8 @@
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = documentos.colaborador_id AND c.empresa_id = public.get_auth_empre",
-     "authenticated: colaborador_id IS NULL AND empresa_id IS NOT NULL AND public.pode_gerir_rh(empresa_id)"
+     "authenticated: colaborador_id IS NULL AND empresa_id IS NOT NULL AND public.pode_gerir_rh(empresa_id)",
+     "authenticated: (SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role)) OR (validado IS NOT TRUE AND valid"
     ],
     "UPDATE": [
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
@@ -296346,22 +297060,27 @@
      "authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))",
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = documentos.colaborador_id AND c.empresa_id = public.get_auth_empre",
-     "authenticated: colaborador_id IS NULL AND empresa_id IS NOT NULL AND public.pode_gerir_rh(empresa_id)"
+     "authenticated: colaborador_id IS NULL AND empresa_id IS NOT NULL AND public.pode_gerir_rh(empresa_id)",
+     "authenticated: (SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role)) OR validado IS NOT TRUE"
     ]
    },
    "documentos_admissao": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ",
      "authenticated: (\"admissao_id\" IN ( SELECT \"admissoes\".\"id\" FROM \"public\".\"admissoes\" WHERE (\"admissoes\".\"empresa_id\" IN ( SELECT \"public\".\"g"
     ],
     "INSERT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
      "authenticated: (\"admissao_id\" IN ( SELECT \"admissoes\".\"id\" FROM \"public\".\"admissoes\" WHERE (\"admissoes\".\"empresa_id\" IN ( SELECT \"public\".\"g"
     ],
     "UPDATE": [
+     "authenticated: EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
      "authenticated: (\"admissao_id\" IN ( SELECT \"admissoes\".\"id\" FROM \"public\".\"admissoes\" WHERE (\"admissoes\".\"empresa_id\" IN ( SELECT \"public\".\"g"
     ],
     "DELETE": [
+     "authenticated: EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = admissao_id AND public.pode_gerir_rh(a.empresa_id))",
      "authenticated: (\"admissao_id\" IN ( SELECT \"admissoes\".\"id\" FROM \"public\".\"admissoes\" WHERE (\"admissoes\".\"empresa_id\" IN ( SELECT \"public\".\"g"
     ]
    },
@@ -296760,6 +297479,7 @@
    "epis_fichas": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: public.pode_gerir_pessoas(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
      "authenticated: ((EXISTS ( SELECT 1 FROM \"public\".\"user_empresas\" \"ue\" WHERE ((\"ue\".\"user_id\" = \"auth\".\"uid\"()) AND (\"ue\".\"empresa_id\" = \"epi",
      "authenticated: (EXISTS ( SELECT 1 FROM \"public\".\"user_empresas\" \"ue\" WHERE ((\"ue\".\"user_id\" = \"auth\".\"uid\"()) AND (\"ue\".\"empresa_id\" = \"epis"
     ],
@@ -296776,6 +297496,7 @@
    "epis_fichas_assinaturas": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.epis_fichas f WHERE f.id = ficha_id AND (public.pode_gerir_rh(f.empresa_id) OR public.sou_o_cola",
      "authenticated: (EXISTS ( SELECT 1 FROM (\"public\".\"epis_fichas\" \"f\" JOIN \"public\".\"user_empresas\" \"ue\" ON ((\"ue\".\"empresa_id\" = \"f\".\"empresa_"
     ],
     "INSERT": [
@@ -296788,6 +297509,7 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: EXISTS (SELECT 1 FROM public.epis_fichas f JOIN public.user_empresas ue ON ue.empresa_id = f.empresa_id WHERE f.id = epis_fic",
+     "authenticated: EXISTS (SELECT 1 FROM public.epis_fichas f WHERE f.id = ficha_id)",
      "authenticated: (EXISTS ( SELECT 1 FROM (\"public\".\"epis_fichas\" \"f\" JOIN \"public\".\"user_empresas\" \"ue\" ON ((\"ue\".\"empresa_id\" = \"f\".\"empresa_"
     ],
     "INSERT": [
@@ -297190,6 +297912,7 @@
    "ferias_aprovacoes_log": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
     ],
     "INSERT": [],
@@ -298272,7 +298995,9 @@
    },
    "logs_sincronizacao": {
     "rls": "enabled",
-    "SELECT": [],
+    "SELECT": [
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)"
+    ],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -298349,15 +299074,19 @@
    "medidas_disciplinares_anexos": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
     ],
     "INSERT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
     ],
     "UPDATE": [
+     "authenticated: EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
     ],
     "DELETE": [
+     "authenticated: EXISTS (SELECT 1 FROM public.medidas_disciplinares m WHERE m.id = medida_id AND public.pode_gerir_rh(m.empresa_id))",
      "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
     ]
    },
@@ -298832,6 +299561,7 @@
    "pendencias": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "INSERT": [
@@ -298873,16 +299603,19 @@
     "INSERT": [
      "authenticated: empresa_id IN ( SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid() )",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = periodos_aquisitivos.colaborador_id AND c.empresa_id = public.get_",
+     "authenticated: EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
      "authenticated: (\"public\".\"is_admin\"(\"auth\".\"uid\"()) OR (EXISTS ( SELECT 1 FROM \"public\".\"colaboradores\" \"c\" WHERE ((\"c\".\"id\" = \"periodos_aqu"
     ],
     "UPDATE": [
      "authenticated: empresa_id IN ( SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid() )",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = periodos_aquisitivos.colaborador_id AND c.empresa_id = public.get_",
+     "authenticated: EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
      "authenticated: (\"public\".\"is_admin\"(\"auth\".\"uid\"()) OR (EXISTS ( SELECT 1 FROM \"public\".\"colaboradores\" \"c\" WHERE ((\"c\".\"id\" = \"periodos_aqu"
     ],
     "DELETE": [
      "authenticated: empresa_id IN ( SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid() )",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = periodos_aquisitivos.colaborador_id AND c.empresa_id = public.get_",
+     "authenticated: EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = colaborador_id AND public.pode_gerir_rh(c.empresa_id))",
      "authenticated: (\"public\".\"is_admin\"(\"auth\".\"uid\"()) OR (EXISTS ( SELECT 1 FROM \"public\".\"colaboradores\" \"c\" WHERE ((\"c\".\"id\" = \"periodos_aqu"
     ]
    },
@@ -299023,7 +299756,8 @@
     ],
     "INSERT": [
      "authenticated: EXISTS ( SELECT 1 FROM public.pesquisas p WHERE p.id = pesquisa_id AND p.empresa_id IN (SELECT public.get_user_empresas(auth.",
-     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e"
+     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e",
+     "authenticated: (SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'ges"
     ],
     "UPDATE": [
      "authenticated: EXISTS ( SELECT 1 FROM public.pesquisas p WHERE p.id = pesquisa_id AND p.empresa_id IN (SELECT public.get_user_empresas(auth.",
@@ -299416,18 +300150,22 @@
     "SELECT": [
      "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
      "authenticated: EXISTS ( SELECT 1 FROM public.premiacoes_campanhas pc WHERE pc.id = premiacoes_pagamentos.campanha_id AND public.pertence_a_e",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
      "authenticated: EXISTS ( SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = premiacoes_pagamentos.campanha_id AND public.pode_gerir_rh("
     ],
     "INSERT": [
      "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
      "authenticated: (\"public\".\"has_role\"(\"auth\".\"uid\"(), 'admin'::\"public\".\"app_role\") OR \"public\".\"has_role\"(\"auth\".\"uid\"(), 'rh'::\"public\".\"app"
     ],
     "UPDATE": [
      "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
      "authenticated: (\"public\".\"has_role\"(\"auth\".\"uid\"(), 'admin'::\"public\".\"app_role\") OR \"public\".\"has_role\"(\"auth\".\"uid\"(), 'rh'::\"public\".\"app"
     ],
     "DELETE": [
-     "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )"
+     "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))"
     ]
    },
    "premiacoes_regras": {
@@ -299435,18 +300173,22 @@
     "SELECT": [
      "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
      "authenticated: EXISTS ( SELECT 1 FROM public.premiacoes_campanhas pc WHERE pc.id = premiacoes_regras.campanha_id AND public.pertence_a_empre",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
      "authenticated: EXISTS ( SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = premiacoes_regras.campanha_id AND public.pode_gerir_rh(c.em"
     ],
     "INSERT": [
      "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
      "authenticated: (\"public\".\"has_role\"(\"auth\".\"uid\"(), 'admin'::\"public\".\"app_role\") OR \"public\".\"has_role\"(\"auth\".\"uid\"(), 'rh'::\"public\".\"app"
     ],
     "UPDATE": [
      "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))",
      "authenticated: (\"public\".\"has_role\"(\"auth\".\"uid\"(), 'admin'::\"public\".\"app_role\") OR \"public\".\"has_role\"(\"auth\".\"uid\"(), 'rh'::\"public\".\"app"
     ],
     "DELETE": [
-     "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )"
+     "authenticated: campanha_id IN ( SELECT id FROM public.premiacoes_campanhas WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
+     "authenticated: EXISTS (SELECT 1 FROM public.premiacoes_campanhas c WHERE c.id = campanha_id AND public.pertence_a_empresa(c.empresa_id))"
     ]
    },
    "premiacoes_roi_cenarios": {
@@ -300360,9 +301102,11 @@
    "sst_regimento_assinaturas": {
     "rls": "enabled",
     "SELECT": [
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"user_empresas\".\"empresa_id\" FROM \"public\".\"user_empresas\" WHERE (\"user_empresas\".\"user_id\" = \"auth"
     ],
     "INSERT": [
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
      "authenticated: (\"empresa_id\" IN ( SELECT \"user_empresas\".\"empresa_id\" FROM \"public\".\"user_empresas\" WHERE (\"user_empresas\".\"user_id\" = \"auth"
     ],
     "UPDATE": [],
@@ -301677,7 +302421,8 @@
     "SELECT": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: workflow_id IN ( SELECT id FROM public.workflows_definicoes WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
-     "authenticated: EXISTS ( SELECT 1 FROM public.workflows_definicoes w WHERE w.id = workflows_execucoes.workflow_id AND w.empresa_id = public.g"
+     "authenticated: EXISTS ( SELECT 1 FROM public.workflows_definicoes w WHERE w.id = workflows_execucoes.workflow_id AND w.empresa_id = public.g",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR solicitante_id = auth.uid() OR (entidade_tipo <> 'admissao' AND public.pode_gerir_pessoas"
     ],
     "INSERT": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
@@ -301699,7 +302444,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: EXISTS ( SELECT 1 FROM public.workflows_execucoes e WHERE e.id = execucao_id AND e.empresa_id IN (SELECT public.get_user_empr",
-     "authenticated: execucao_id IN ( SELECT we.id FROM public.workflows_execucoes we JOIN public.workflows_definicoes wd ON wd.id = we.workflow_i"
+     "authenticated: execucao_id IN ( SELECT we.id FROM public.workflows_execucoes we JOIN public.workflows_definicoes wd ON wd.id = we.workflow_i",
+     "authenticated: EXISTS (SELECT 1 FROM public.workflows_execucoes e WHERE e.id = execucao_id)"
     ],
     "INSERT": [
      "authenticated: EXISTS ( SELECT 1 FROM public.workflows_execucoes e WHERE e.id = execucao_id AND e.empresa_id IN (SELECT public.get_user_empr",
@@ -301853,6 +302599,7 @@
    "scripts/tests/asserts-acesso-gestor.sql",
    "scripts/tests/asserts-base-carga-unica.sql",
    "scripts/tests/asserts-gravacoes.sql",
+   "scripts/tests/asserts-regras-por-empresa.sql",
    "scripts/tests/asserts-relogio-duas-sedes.sql",
    "scripts/tests/audit-edge-authz.test.mjs",
    "scripts/tests/ensaio-preparo.sql",
@@ -302350,6 +303097,7 @@
    "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
+   "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -334231,6 +334979,12 @@
    ],
    "uses_service_role": true
   },
+  "scripts/tests/asserts-regras-por-empresa.sql": {
+   "path": "scripts/tests/asserts-regras-por-empresa.sql",
+   "lines": 158,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "scripts/tests/asserts-relogio-duas-sedes.sql": {
    "path": "scripts/tests/asserts-relogio-duas-sedes.sql",
    "lines": 125,
@@ -341098,13 +341852,14 @@
   },
   "src/components/__tests__/GerenciamentoPeriodos.test.tsx": {
    "path": "src/components/__tests__/GerenciamentoPeriodos.test.tsx",
-   "lines": 136,
+   "lines": 158,
    "is_test": true,
    "tests": [
     "GerenciamentoPeriodos",
     "renders search input for colaboradores",
     "renders Colaborador label",
     "renders Novo Período button when colaboradorId given",
+    "%s: botões de incluir, editar e excluir",
     "shows loading spinner while fetching periodos",
     "shows empty state when no periodos",
     "renders periodo numbers in table",
@@ -347120,9 +347875,13 @@
   },
   "src/components/avaliacao/CompetenciasTab.tsx": {
    "path": "src/components/avaliacao/CompetenciasTab.tsx",
-   "lines": 288,
+   "lines": 296,
    "exports": [
     "function CompetenciasTab"
+   ],
+   "role_checks": [
+    "gestor",
+    "rh"
    ],
    "calc_fns": [
     {
@@ -349836,7 +350595,7 @@
   },
   "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx": {
    "path": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
-   "lines": 136,
+   "lines": 150,
    "is_test": true,
    "params": [
     {
@@ -349846,6 +350605,7 @@
    ],
    "tests": [
     "CompetenciasTab",
+    "quem não gere pessoas consulta, sem cadastrar nem excluir",
     "lista as competências da empresa com nível e categoria",
     "cadastra com o payload que o banco espera",
     "não deixa cadastrar sem nome",
@@ -355296,7 +356056,7 @@
   },
   "src/components/ferias/GerenciamentoPeriodos.tsx": {
    "path": "src/components/ferias/GerenciamentoPeriodos.tsx",
-   "lines": 401,
+   "lines": 409,
    "exports": [
     "function GerenciamentoPeriodos"
    ],
@@ -355344,6 +356104,9 @@
      "value": "concluido",
      "kind": "compara"
     }
+   ],
+   "role_checks": [
+    "rh"
    ]
   },
   "src/components/ferias/index.ts": {
@@ -427894,6 +428657,48 @@
    "path": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
    "lines": 8
   },
+  "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql": {
+   "path": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
+   "lines": 43,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql": {
+   "path": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql",
+   "lines": 16,
+   "rule_comments": [
+    ") THEN 'ok' ELSE 'FALHOU: falta regra em ' || string_agg(e.tabela, ', ') FILTER (WHERE p.policyname IS NULL) END"
+   ]
+  },
+  "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql": {
+   "path": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
+   "lines": 106
+  },
+  "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.verify.sql": {
+   "path": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.verify.sql",
+   "lines": 29,
+   "rule_comments": [
+    ") THEN 'ok' ELSE 'FALHOU: falta regra em ' || string_agg(e.tabela, ', ') FILTER (WHERE p.policyname IS NULL) END"
+   ]
+  },
+  "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql": {
+   "path": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql",
+   "lines": 48
+  },
+  "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql": {
+   "path": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql",
+   "lines": 18,
+   "rule_comments": [
+    ") THEN 'ok' ELSE 'FALHOU: falta regra em ' || string_agg(e.tabela, ', ') FILTER (WHERE p.policyname IS NULL) END"
+   ]
+  },
+  "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql": {
+   "path": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+   "lines": 70
+  },
+  "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql": {
+   "path": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql",
+   "lines": 17
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -428349,10 +429154,35 @@
   }
  },
  "git": {
-  "sha": "b5047891ae6c267013a102f99e34905c089416c0",
+  "sha": "f206094b0f937c34d92e52581dc6b900a98ab8e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f206094",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/tests/asserts-regras-por-empresa.sql",
+     "scripts/tests/ensaio-estrutura-real.sh",
+     "src/components/__tests__/GerenciamentoPeriodos.test.tsx",
+     "src/components/avaliacao/CompetenciasTab.tsx",
+     "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+     "src/components/ferias/GerenciamentoPeriodos.tsx",
+     "src/components/ponto/ImportarAFDTDialog.tsx",
+     "src/pages/MedidasDisciplinaresPage.tsx",
+     "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
+     "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql",
+     "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
+     "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.verify.sql",
+     "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql",
+     "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql",
+     "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+     "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql"
+    ]
+   },
    {
     "sha": "b504789",
     "date": "2026-12-29",
@@ -429614,25 +430444,15 @@
      "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
      "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql"
     ]
-   },
-   {
-    "sha": "510839b",
-    "date": "2026-12-26",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#1951)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "inventario/estado/rotas.json",
-    6
+    ".github/workflows/canonical-migrations.yml",
+    7
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
+    "inventario/estado/rotas.json",
     6
    ],
    [
@@ -429658,6 +430478,10 @@
    [
     "src/schemas/tableColumns.ts",
     4
+   ],
+   [
+    "src/components/ponto/ImportarAFDTDialog.tsx",
+    3
    ],
    [
     "docs/auditoria-design/PLANO-150.md",
@@ -429701,10 +430525,6 @@
    ],
    [
     "src/pages/PontoKioskPage.tsx",
-    3
-   ],
-   [
-    ".github/workflows/ci.yml",
     3
    ]
   ]

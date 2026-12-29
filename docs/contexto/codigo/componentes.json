@@ -837,9 +837,11 @@
     "CompetenciasTab"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 296,
    "dominio": "components/avaliacao",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4431,9 +4433,10 @@
     "GerenciamentoPeriodos"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 409,
    "dominio": "components/ferias",
    "hooks_locais": [
+    "useAuth",
     "useEmpresas"
    ],
    "tabelas": [],
@@ -10305,7 +10308,7 @@
     "v_colaboradores_pii_projetada"
    ],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "orfao": false
   },
   {

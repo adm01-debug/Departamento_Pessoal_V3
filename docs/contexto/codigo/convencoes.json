@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)",
    "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)",
    "chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)",
    "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)",
-   "chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)",
-   "fix(sentry): mascara dado pessoal no envio de erro das funções (#2111)"
+   "chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

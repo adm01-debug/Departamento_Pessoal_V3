@@ -2903,11 +2903,11 @@
   {
    "arquivo": "src/components/__tests__/GerenciamentoPeriodos.test.tsx",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 158,
    "testa": [
     "src/components/ferias/GerenciamentoPeriodos.tsx"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/__tests__/GestaoCandidatos.test.tsx",
@@ -4672,11 +4672,11 @@
   {
    "arquivo": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 150,
    "testa": [
     "src/components/avaliacao/CompetenciasTab.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/banco-horas/__tests__/AlertaSaldoNegativoCard.test.tsx",

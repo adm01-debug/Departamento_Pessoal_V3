@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2821)",
-   "SQL (1754)",
+   "SQL (1763)",
    "Markdown (471)",
    "JavaScript (320)",
    "Shell (76)",
@@ -2520,7 +2520,7 @@
    },
    {
     "papel": "rh",
-    "ocorrencias": 47
+    "ocorrencias": 49
    },
    {
     "papel": "alert",
@@ -2532,7 +2532,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 31
+    "ocorrencias": 32
    },
    {
     "papel": "status",
@@ -2540,11 +2540,11 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 21
+    "ocorrencias": 23
    },
    {
     "papel": "user",
-    "ocorrencias": 21
+    "ocorrencias": 22
    },
    {
     "papel": "combobox",

@@ -1084,7 +1084,7 @@
    "modulo": "components/avaliacao",
    "arquivos": 84,
    "testes": 2,
-   "linhas": 23492,
+   "linhas": 23500,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1160,6 +1160,7 @@
     "gestor",
     "group",
     "img",
+    "rh",
     "status",
     "user"
    ],
@@ -1183,6 +1184,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "contexts",
     "hooks",
     "integrations/supabase",
     "lib",
@@ -3303,7 +3305,7 @@
    "modulo": "components/ferias",
    "arquivos": 23,
    "testes": 1,
-   "linhas": 3938,
+   "linhas": 3946,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9037,6 +9039,7 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "components/avaliacao",
     "components/ferias",
     "components/integracoes",
     "components/layout",

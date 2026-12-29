@@ -325,8 +325,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "usado_por_arquivos": [
+    "src/components/avaliacao/CompetenciasTab.tsx",
+    "src/components/ferias/GerenciamentoPeriodos.tsx",
     "src/components/layout/MainLayout.tsx",
     "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
     "src/components/lgpd/RetencaoLogsPanel.tsx",

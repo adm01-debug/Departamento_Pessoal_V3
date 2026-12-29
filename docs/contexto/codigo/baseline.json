@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b5047891ae6c267013a102f99e34905c089416c0",
+  "commit": "f206094b0f937c34d92e52581dc6b900a98ab8e1",
   "branch": "main",
-  "data_commit": "2026-12-29T10:17:57Z",
+  "data_commit": "2026-12-29T11:27:27Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f206094",
+    "data": "2026-12-29",
+    "assunto": "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)"
+   },
    {
     "sha": "b504789",
     "data": "2026-12-29",
@@ -126,22 +131,17 @@
     "sha": "75d9db0",
     "data": "2026-12-27",
     "assunto": "fix(relatorio): relatório confere o papel de quem pede (#2077)"
-   },
-   {
-    "sha": "a403acd",
-    "data": "2026-12-26",
-    "assunto": "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)"
    }
   ],
-  "arquivos_mudados_7d": 1313,
+  "arquivos_mudados_7d": 1321,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 488
+    "mudancas": 489
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 195
+    "mudancas": 196
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 153
+    "mudancas": 155
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/turnos",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5636,
+  "arquivos_total": 5645,
   "arquivos_codigo": 3149,
-  "linhas_codigo": 604283,
+  "linhas_codigo": 604335,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 161,
   "edge_functions": 80,
   "tabelas": 461,
-  "migrations": 1658,
+  "migrations": 1666,
   "cron_jobs": 45,
   "testes": 1250,
   "workflows": 23,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1347,
-   "linhas": 259821
+   "linhas": 259873
   },
   "src/constants": {
    "arquivos": 13,

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1658,
+ "migrations": 1666,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "270 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "272 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -5932,6 +5932,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "proprio_entra_pendente",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "tenant_ajustes_ponto",
      "comando": "all",
      "para": "authenticated",
@@ -8343,6 +8349,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_administrador",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -9997,6 +10009,24 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "rh_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "rh_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "rh_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -11059,6 +11089,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "administrador_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "Admins can view bitrix24_sync_logs",
      "comando": "select",
@@ -13646,6 +13682,18 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "rh_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "rh_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -13749,6 +13797,18 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "rh_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "rh_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -17468,6 +17528,24 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "gestao_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "gestao_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "gestao_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -23906,10 +23984,22 @@
      "tipo": "permissive"
     },
     {
+     "nome": "proprio_entra_sem_validacao",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "tenant_documentos",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "validado_so_rh_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -24080,6 +24170,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "empresa_da_admissao",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "Gestores veem documentos de admissão",
      "comando": "select",
@@ -27422,6 +27518,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "gestao_ou_propria",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -27552,6 +27654,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "rh_ou_propria",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -27678,6 +27786,12 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "ficha_que_a_pessoa_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -31713,6 +31827,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "ferias_que_a_pessoa_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -41240,6 +41360,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "rh_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Users can view their company sync logs",
      "comando": "select",
      "para": "authenticated",
@@ -42352,6 +42478,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "empresa_da_medida",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "Gestores e RH gerenciam anexos disciplinares",
      "comando": "all",
@@ -46368,6 +46500,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "gestao_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Pendencias scoped by empresa",
      "comando": "all",
      "para": "authenticated",
@@ -46807,6 +46945,24 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "rh_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "rh_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "rh_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Tenant isolation periodos_aquisitivos",
@@ -47798,6 +47954,12 @@
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "responde_em_nome_proprio",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -51915,6 +52077,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "empresa_da_campanha",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Premiacoes pagamentos scoped",
      "comando": "select",
      "para": "authenticated",
@@ -52053,6 +52221,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "empresa_da_campanha",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "Premiacoes regras scoped",
      "comando": "select",
@@ -60621,6 +60795,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "assina_em_nome_proprio",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Insercao por RH/Admin ou proprio",
      "comando": "insert",
      "para": "authenticated",
@@ -60631,6 +60811,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "rh_ou_propria",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -68204,6 +68390,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "processo_por_papel",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "workflows_execucoes_tenant",
      "comando": "all",
      "para": "authenticated",
@@ -68308,6 +68500,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "processo_que_a_pessoa_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "workflows_historico_delete",
      "comando": "delete",

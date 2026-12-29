@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5047891ae` · branch `main` · 2026-12-29 10:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f206094b0f` · branch `main` · 2026-12-29 11:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `provisoes_mensais` | Usuários podem ver provisões da sua empresa | SELECT | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
 | `provisoes_mensais` | Usuários podem inserir provisões na sua empresa | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |
 | `provisoes_mensais` | Usuários podem atualizar provisões da sua empresa | UPDATE | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
-| … +983 linhas — lista completa em `context.json` | | | | | | |
+| … +1016 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -6276,12 +6276,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Valor comparado | Arquivo |
 |---|---|
+| `gestor` | `src/components/avaliacao/CompetenciasTab.tsx` |
+| `rh` | `src/components/avaliacao/CompetenciasTab.tsx` |
 | `admin` | `src/components/avaliacao/FeedbackAcoesRodape.tsx` |
 | `gestor` | `src/components/avaliacao/FeedbackAcoesRodape.tsx` |
 | `user` | `src/components/avaliacao/FeedbackAcoesRodape.tsx` |
 | `rh` | `src/components/dashboard/analytics/AlertasPreditivosWidget.tsx` |
 | `rh` | `src/components/ferias/FeriasActions.tsx` |
 | `rh` | `src/components/ferias/FeriasTable.tsx` |
+| `rh` | `src/components/ferias/GerenciamentoPeriodos.tsx` |
 | `rh` | `src/components/integracoes/ConfigPanels.tsx` |
 | `rh` | `src/components/layout/MobileQuickActions.tsx` |
 | `gestor` | `src/components/ponto/GestaoRegistrosPonto.tsx` |
@@ -6359,7 +6362,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13427 testes em 1199 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13429 testes em 1199 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -7038,4 +7041,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | funções leem SOMENTE campos que já existem nas tabelas reais lidas por | `src/components/avaliacao/desempenhoComum.ts` |
 | * Progresso (%) de uma meta. Mesma regra da área: atual ÷ objetivo. Quando não | `src/components/avaliacao/desempenhoComum.ts` |
 | * Item em atraso: tem prazo vencido e ainda não está concluído. */ | `src/components/avaliacao/desempenhoComum.ts` |
-| … +1582 linhas — lista completa em `context.json` | |
+| … +1585 linhas — lista completa em `context.json` | |
