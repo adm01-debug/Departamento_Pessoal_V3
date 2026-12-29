@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 11:15 UTC
+
+- **functions** alterado (1): `public.feriados_publicar_evento()`
+- **migrations** adicionado (1): `20261227170000_editar_feriado_volta_a_gravar`
+
 ## 2026-12-29 00:39 UTC
 
 - **functions** alterado (3): `public.calendario_versao_lista(p_empresa_id uuid)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.feriados_publicar_evento()`

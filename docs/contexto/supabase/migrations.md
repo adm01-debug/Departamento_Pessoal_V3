@@ -1350,3 +1350,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227140000 | [comissao_cargo_na_data](migrations/20261227140000_comissao_cargo_na_data.sql) | 1 |
 | 20261227150000 | [avisos_exame_backup_ip_e_cargos](migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql) | 1 |
 | 20261227160000 | [gravacoes_que_falhavam](migrations/20261227160000_gravacoes_que_falhavam.sql) | 1 |
+| 20261227170000 | [editar_feriado_volta_a_gravar](migrations/20261227170000_editar_feriado_volta_a_gravar.sql) | 1 |

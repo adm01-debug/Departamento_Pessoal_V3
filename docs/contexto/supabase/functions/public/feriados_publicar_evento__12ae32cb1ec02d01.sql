@@ -25,6 +25,8 @@ BEGIN
         RETURN NULL;                                   -- nada mudou
       END IF;
       v_tipo := 'calendario.feriado.alterado';
+      -- cada alteracao e um fato novo: voltar a um valor antigo tambem precisa sair
+      v_chave := 'dp:feriado:' || NEW.id || ':alterado:' || to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDHH24MISSUS');
     END IF;
   END IF;
 

@@ -108857,7 +108857,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "3042c022cc180a9c",
+        "definition_sha": "82a92c6917583ea9",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -171368,6 +171368,12 @@
         "statements": 1,
         "statements_sha": "f4bd9368373de133",
         "version": "20261227160000"
+      },
+      {
+        "name": "editar_feriado_volta_a_gravar",
+        "statements": 1,
+        "statements_sha": "cab5ffc9e11e7ef8",
+        "version": "20261227170000"
       }
     ],
     "policies": [
