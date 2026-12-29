@@ -124,6 +124,18 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       // force: true foi removido — forçar re-otimização a cada dev start prejudica a DX
     },
+    plugins: [
+      {
+        name: 'dump-chunks',
+        generateBundle(_o, bundle) {
+          if (!process.env.DUMP_CHUNKS) return;
+          const out = {};
+          for (const [f, c] of Object.entries(bundle))
+            if (c.type === 'chunk') out[f] = { kb: Math.ceil(c.code.length / 1024), mods: c.moduleIds };
+          require('fs').writeFileSync(process.env.DUMP_CHUNKS, JSON.stringify(out, null, 1));
+        },
+      },
+    ],
     build: {
       // P3-053: source maps para Sentry — upload via @sentry/vite-plugin em CI
       sourcemap: !!process.env.VITE_SENTRY_DSN,
