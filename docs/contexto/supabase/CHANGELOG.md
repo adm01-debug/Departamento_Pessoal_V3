@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 21:11 UTC
+
+- **functions** alterado (8): `public.contrato_assinar_por_token(p_token text, p_cpf text, p_nome_completo text, p_ip inet, p_user_agent text)`, `public.contrato_consultar_por_token(p_token text)`, `public.contrato_estender_expiracao(p_token_id uuid, p_dias integer)`, `public.contrato_preview_url_por_token(p_token text)`, `public.maintenance_archive_old_audit(_days integer, _batch integer)`, `public.pode_gerir_rh(_empresa_id uuid)`, `public.sst_regimento_notificar_pendentes(p_empresa_id uuid)`, `public.sst_regimento_pendentes_lista(p_empresa_id uuid)`
+
 ## 2026-12-29 17:34 UTC
 
 - **functions** adicionado (9): `public.cancelar_despesa_propria(_despesa_id uuid)`, `public.fn_banco_horas_pessoa_da_empresa()`, `public.fn_colaborador_vinculo_protegido()`, `public.fn_despesa_decisao_protegida()`, `public.fn_hora_extra_decisao_protegida()`, `public.fn_ponto_aprovacao_vale_o_aprovado()`, `public.identidade_e_minha(_conta uuid, _cpf text, _emails text[])`, `public.quem_pediu()`, `public.sou_esta_pessoa(_colaborador_id uuid)`

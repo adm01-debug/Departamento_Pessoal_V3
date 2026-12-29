@@ -104716,9 +104716,13 @@
             {
               "file": "supabase/migrations/20261006110000_fix_contrato_assinar_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104759,9 +104763,13 @@
             {
               "file": "supabase/migrations/20260912152000_p0_pgcrypto_routine_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104802,9 +104810,13 @@
             {
               "file": "supabase/migrations/20260724130004_codex_p1_function_overload_and_auth_gap.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104970,9 +104982,17 @@
             {
               "file": "supabase/migrations/20260912152000_p0_pgcrypto_routine_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -115507,9 +115527,13 @@
             {
               "file": "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -117917,7 +117941,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 84,
+          "code_total_files": 86,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -123603,9 +123627,13 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -123642,9 +123670,13 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
