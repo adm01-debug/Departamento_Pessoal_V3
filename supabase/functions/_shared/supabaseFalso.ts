@@ -14,7 +14,7 @@ export const USUARIO: Record<Papel, string> = {
 };
 
 type Handler = (req: Request) => Response | Promise<Response>;
-export interface Acesso { metodo: string; tabela: string; filtros: URLSearchParams; corpo: unknown }
+export interface Acesso { metodo: string; tabela: string; filtros: URLSearchParams; corpo: unknown; cabecalhos: Headers }
 interface Pedido {
   papel?: Papel; // sem papel = sem sessão
   corpo?: unknown;
@@ -51,7 +51,7 @@ export async function chamar(handler: Handler, p: Pedido) {
     const url = new URL(req.url);
     if (url.origin !== BASE) return new Response(null, { status: 599 });
     if (url.pathname === "/auth/v1/user") {
-      return p.papel ? Response.json({ id: USUARIO[p.papel], aud: "authenticated" }) : Response.json({}, { status: 401 });
+      return p.papel ? Response.json({ id: USUARIO[p.papel], aud: "authenticated", email: `${p.papel}@teste.invalid` }) : Response.json({}, { status: 401 });
     }
     const corpo = ["POST", "PATCH"].includes(req.method) ? await req.json().catch(() => null) : null;
     const args = (corpo ?? {}) as Record<string, unknown>;
@@ -70,7 +70,7 @@ export async function chamar(handler: Handler, p: Pedido) {
       case "pode_gerir_pessoas_para":
         return Response.json(p.papel === "admin" || (["rh", "gestor"].includes(p.papel ?? "") && daEmpresa));
     }
-    const acesso = { metodo: req.method, tabela: url.pathname.replace("/rest/v1/", ""), filtros: url.searchParams, corpo };
+    const acesso = { metodo: req.method, tabela: url.pathname.replace("/rest/v1/", ""), filtros: url.searchParams, corpo, cabecalhos: req.headers };
     acessos.push(acesso);
     const dado = p.linhas?.(acesso) ?? [];
     if (dado instanceof Response) return dado;
