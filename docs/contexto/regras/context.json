@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b00c491c81bd0b6653b0a4c4bbaba4dc935b199a",
+  "sha": "8b73a5d4f461255909117804b6452b54604259bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-28 22:14 UTC",
-  "files_total": 5637,
-  "code_files": 4885,
-  "code_lines": 722951
+  "generated_at": "2026-12-29 00:08 UTC",
+  "files_total": 5640,
+  "code_files": 4888,
+  "code_lines": 723041
  },
  "version": "1.3.2",
- "facts_hash": "8eb37f5071c2584b",
+ "facts_hash": "dfee7aff02af8d2b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,7 +413,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1751,
+   ".sql": 1754,
    ".ts": 1469,
    ".tsx": 1340,
    ".mjs": 292,
@@ -71472,10 +71472,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207130200_calendario_feriado_eventos.sql",
+    "src": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_row public.feriados; v_tipo text; v_chave text := NULL; v_dados jsonb; BEGIN IF TG_OP = 'DELETE' THEN v_row := OLD; v_tipo := 'calendario.feriado.removido'; v_chave := 'dp:feriado:' || OLD.id || ':removido'; ELSE v_row := NEW; IF TG_OP = 'INSERT' THEN v_tipo := 'calendario.feriado.criado'; v_chave := 'dp:feriado:' || NEW.id || ':criado'; ELSE IF (NEW.data, NEW.descricao, NEW.tipo, NEW.uf, NEW.cidade, NEW.empresa_id) IS NOT DISTINCT FROM (OLD.data, OLD.descricao, OLD.tipo, OLD.uf, OLD.cidade, OLD.empresa_id) THEN RETURN NULL; END IF; v_tipo := 'calendario.feriado.alterado'; END IF; END IF; v_dados := jsonb_build_object( 'feriado_id', v_row.id, 'empresa_id', v_row.empresa_id, 'data', …",
+    "body": "DECLARE v_row public.feriados; v_tipo text; v_chave text := NULL; v_dados jsonb; BEGIN IF TG_OP = 'DELETE' THEN v_row := OLD; v_tipo := 'calendario.feriado.removido'; v_chave := 'dp:feriado:' || OLD.id || ':removido'; ELSE v_row := NEW; IF TG_OP = 'INSERT' THEN v_tipo := 'calendario.feriado.criado'; v_chave := 'dp:feriado:' || NEW.id || ':criado'; ELSE IF (NEW.data, NEW.descricao, NEW.tipo, NEW.uf, NEW.cidade, NEW.empresa_id) IS NOT DISTINCT FROM (OLD.data, OLD.descricao, OLD.tipo, OLD.uf, OLD.cidade, OLD.empresa_id) THEN RETURN NULL; END IF; v_tipo := 'calendario.feriado.alterado'; v_chave := 'dp:feriado:' || NEW.id || ':alterado:' || to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDH …",
     "raises": [],
     "tables": []
    },
@@ -84446,6 +84446,8 @@
    "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.verify.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
+   "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
+   "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -100669,6 +100671,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "feriados_publicar_evento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql"
    },
    {
     "kind": "revoke",
@@ -122928,8 +122938,8 @@
   },
   {
    "module": "scripts",
-   "files": 349,
-   "lines": 60641,
+   "files": 350,
+   "lines": 60663,
    "tables": [
     "a",
     "anexos",
@@ -125465,8 +125475,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1656,
-   "lines": 130313,
+   "files": 1658,
+   "lines": 130381,
    "tables": [
     "colaboradores",
     "documentos",
@@ -281486,10 +281496,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207130200_calendario_feriado_eventos.sql",
+    "src": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_row public.feriados; v_tipo text; v_chave text := NULL; v_dados jsonb; BEGIN IF TG_OP = 'DELETE' THEN v_row := OLD; v_tipo := 'calendario.feriado.removido'; v_chave := 'dp:feriado:' || OLD.id || ':removido'; ELSE v_row := NEW; IF TG_OP = 'INSERT' THEN v_tipo := 'calendario.feriado.criado'; v_chave := 'dp:feriado:' || NEW.id || ':criado'; ELSE IF (NEW.data, NEW.descricao, NEW.tipo, NEW.uf, NEW.cidade, NEW.empresa_id) IS NOT DISTINCT FROM (OLD.data, OLD.descricao, OLD.tipo, OLD.uf, OLD.cidade, OLD.empresa_id) THEN RETURN NULL; END IF; v_tipo := 'calendario.feriado.alterado'; END IF; END IF; v_dados := jsonb_build_object( 'feriado_id', v_row.id, 'empresa_id', v_row.empresa_id, 'data', …",
+    "body": "DECLARE v_row public.feriados; v_tipo text; v_chave text := NULL; v_dados jsonb; BEGIN IF TG_OP = 'DELETE' THEN v_row := OLD; v_tipo := 'calendario.feriado.removido'; v_chave := 'dp:feriado:' || OLD.id || ':removido'; ELSE v_row := NEW; IF TG_OP = 'INSERT' THEN v_tipo := 'calendario.feriado.criado'; v_chave := 'dp:feriado:' || NEW.id || ':criado'; ELSE IF (NEW.data, NEW.descricao, NEW.tipo, NEW.uf, NEW.cidade, NEW.empresa_id) IS NOT DISTINCT FROM (OLD.data, OLD.descricao, OLD.tipo, OLD.uf, OLD.cidade, OLD.empresa_id) THEN RETURN NULL; END IF; v_tipo := 'calendario.feriado.alterado'; v_chave := 'dp:feriado:' || NEW.id || ':alterado:' || to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYYMMDDH …",
     "raises": [],
     "tables": []
    },
@@ -318184,6 +318194,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "feriados_publicar_evento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -333821,6 +333839,11 @@
     "FROM generate_series(current_date, current_date + 120, interval '1 day') d $$;",
     "VALUES (:e,'padrao',NULL,3,now()-interval '10 days'),(:e,'padrao',3,2,now()-interval '3 days'); SELECT pg_temp.fecha();"
    ]
+  },
+  "scripts/tests/asserts-editar-feriado.sql": {
+   "path": "scripts/tests/asserts-editar-feriado.sql",
+   "lines": 22,
+   "is_test": true
   },
   "scripts/tests/asserts-gravacoes.sql": {
    "path": "scripts/tests/asserts-gravacoes.sql",
@@ -427286,6 +427309,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql": {
+   "path": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
+   "lines": 60
+  },
+  "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql": {
+   "path": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
+   "lines": 8
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -427741,10 +427772,22 @@
   }
  },
  "git": {
-  "sha": "b00c491c81bd0b6653b0a4c4bbaba4dc935b199a",
+  "sha": "8b73a5d4f461255909117804b6452b54604259bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "8b73a5d",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(feriados): editar feriado volta a gravar (#2114)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/tests/asserts-editar-feriado.sql",
+     "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
+     "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql"
+    ]
+   },
    {
     "sha": "b00c491",
     "date": "2026-12-28",
@@ -428683,28 +428726,16 @@
      "src/pages/SegurancaPage.tsx",
      "src/pages/WorkflowsPage.tsx"
     ]
-   },
-   {
-    "sha": "c95db01",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore: plano de 200 etapas do Departamento Pessoal V3 (#2022)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-     "docs/plano-execucao-2026-12-25/RESUMO_E_DECISOES.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
-    "inventario/estado/rotas.json",
+    ".github/workflows/canonical-migrations.yml",
     6
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    5
+    "inventario/estado/rotas.json",
+    6
    ],
    [
     "src/components/ponto/PontoClockRegister.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b00c491c81bd0b6653b0a4c4bbaba4dc935b199a",
+  "commit": "8b73a5d4f461255909117804b6452b54604259bc",
   "branch": "main",
-  "data_commit": "2026-12-28T16:41:12-03:00",
+  "data_commit": "2026-12-28T23:56:16Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "8b73a5d",
+    "data": "2026-12-28",
+    "assunto": "fix(feriados): editar feriado volta a gravar (#2114)"
+   },
    {
     "sha": "b00c491",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "890bda7",
     "data": "2026-12-25",
     "assunto": "fix(folha): competência do holerite deixa de travar na virada do exercício (#1890)"
-   },
-   {
-    "sha": "4ef18ef",
-    "data": "2026-12-25",
-    "assunto": "fix(design): unificar em 24px os numeros de indicador com tamanho solto (E061) (#1949)"
    }
   ],
   "arquivos_mudados_7d": 1094,
@@ -193,13 +193,13 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 58
+    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5619,
+  "arquivos_total": 5622,
   "arquivos_codigo": 3136,
   "linhas_codigo": 600308,
   "rotas": 126,
@@ -326,7 +326,7 @@
   "hooks": 159,
   "edge_functions": 80,
   "tabelas": 461,
-  "migrations": 1656,
+  "migrations": 1658,
   "cron_jobs": 45,
   "testes": 1244,
   "workflows": 23,
