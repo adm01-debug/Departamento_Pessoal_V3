@@ -13,7 +13,6 @@ import {
   Cell,
   Legend,
 } from 'recharts';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { TrendingUp, Users, PieChart as PieIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
@@ -62,7 +61,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-6">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-        <Card className="shadow-xs rounded-2xl h-full">
+        <Card className="border-border/40 shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
             <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-primary" /> Tendência de Proventos
@@ -79,19 +78,14 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
-                  <YAxis
-                    tick={EIXO_GRAFICO}
-                    tickLine={false}
-                    axisLine={false}
-                    tickFormatter={(v) => `R$${v / 1000}k`}
-                  />
+                  <XAxis dataKey="month" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => `R$${v / 1000}k`} />
                   <TooltipGrafico
                     contentStyle={{
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: 12,
+                      fontSize: '12px',
                     }}
                     formatter={(value: unknown) => [
                       new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value ?? 0)),
@@ -118,7 +112,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-        <Card className="shadow-xs rounded-2xl h-full">
+        <Card className="border-border/40 shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
             <CardTitle className="text-heading font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-info" /> Headcount vs Proventos Médios
@@ -129,12 +123,12 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="month" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
-                  <YAxis yAxisId="left" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
+                  <XAxis dataKey="month" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis yAxisId="left" fontSize={12} tickLine={false} axisLine={false} />
                   <YAxis
                     yAxisId="right"
                     orientation="right"
-                    tick={EIXO_GRAFICO}
+                    fontSize={12}
                     tickLine={false}
                     axisLine={false}
                     tickFormatter={(v) => `${v / 1000}k`}
@@ -144,7 +138,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: 12,
+                      fontSize: '12px',
                     }}
                   />
                   <Line
@@ -163,7 +157,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
-                  <Legend iconType="circle" wrapperStyle={{ ...LEGENDA_GRAFICO, paddingTop: '10px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
@@ -176,7 +170,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-        <Card className="shadow-xs rounded-2xl h-full">
+        <Card className="border-border/40 shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
             <CardTitle className="text-heading font-display flex items-center gap-2">
               <PieIcon className="h-4 w-4 text-success" /> Composição de Custos
@@ -199,8 +193,8 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: 12 }} />
-                  <Legend iconType="circle" wrapperStyle={LEGENDA_GRAFICO} />
+                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '12px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (

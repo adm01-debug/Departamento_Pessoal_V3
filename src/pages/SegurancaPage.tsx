@@ -208,7 +208,7 @@ export default function SegurancaPage() {
                     </div>
                     <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                   </div>
-                  <div className="text-data">{stat.value}</div>
+                  <div className="text-2xl font-bold font-display">{stat.value}</div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -381,11 +381,7 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend
-                          wrapperStyle={LEGENDA_GRAFICO}
-                          iconSize={8}
-                          formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                        />
+                        <Legend />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"
