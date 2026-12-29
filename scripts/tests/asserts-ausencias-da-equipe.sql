@@ -19,7 +19,7 @@ INSERT INTO ferias(id, empresa_id, colaborador_id, periodo_aquisitivo_id, data_i
 VALUES (pg_temp.u('611'), pg_temp.u('a1'), pg_temp.u('d2'), pg_temp.u('ff'), CURRENT_DATE - 3, CURRENT_DATE + 6, 10, 1, 1, 1, 1, 1, 'em_gozo', false);
 INSERT INTO afastamentos(id, empresa_id, colaborador_id, tipo, data_inicio, data_fim_prevista, cid, status, dias_total)
 VALUES (pg_temp.u('612'), pg_temp.u('a1'), pg_temp.u('d1'), 'doenca', CURRENT_DATE - 20, CURRENT_DATE + 40, 'F32', 'ativo', 61);
-UPDATE colaboradores SET supervisor_id = pg_temp.u('c3') WHERE id = pg_temp.u('d3');
+UPDATE colaboradores SET supervisor_id = pg_temp.u('c3') WHERE id IN (pg_temp.u('d2'), pg_temp.u('d3'));
 -- periodos de ferias: um normal e um perdido de quem responde ao gestor, um de quem nao responde
 INSERT INTO periodos_aquisitivos(id, empresa_id, colaborador_id, numero_periodo, data_inicio, data_fim, dias_direito, dias_descontados, status, perdeu_direito, motivo_perda)
 VALUES (pg_temp.u('621'), pg_temp.u('a1'), pg_temp.u('c4'), 1, '2024-01-01', '2024-12-31', 0, 0, 'em_aquisicao', true, 'Afastamento de saude por mais de seis meses'),
@@ -38,18 +38,22 @@ SELECT pg_temp.espera((SELECT array_agg(nome_completo || ' ' || data_inicio || '
   'Comum Ficticio 2027-03-01 2027-03-10', 'Outro Ficticio 2027-03-05 2027-04-04', 'Outro Ficticio 2027-07-01 2027-07-03'] FROM ausencias_da_equipe WHERE data_inicio > CURRENT_DATE), 've nome e datas do que esta confirmado');
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM ausencias_da_equipe a WHERE a::text ~ '98765|Z00|ferias|afast'), 'nao da para saber valor, motivo nem se e ferias ou saude');
 -- situacao e indicadores de quem nao e do RH
-SELECT pg_temp.espera((SELECT array_agg(DISTINCT status::text) = ARRAY['ausente'] FROM colaboradores_publicos WHERE id IN (pg_temp.u('d1'), pg_temp.u('d2'))), 'diretorio: os dois sao ausente');
-SELECT pg_temp.espera((SELECT array_agg(DISTINCT status::text) = ARRAY['ausente'] FROM colaboradores_visiveis() WHERE id IN (pg_temp.u('d1'), pg_temp.u('d2'))), 'cadastro visivel: os dois sao ausente');
+SELECT pg_temp.espera((SELECT array_agg(DISTINCT status::text) = ARRAY['ausente'] FROM colaboradores_publicos WHERE id IN (pg_temp.u('d1'), pg_temp.u('d2'))), 'diretorio: de ferias ou afastado, so diz ausente');
+SELECT pg_temp.espera((SELECT array_agg(DISTINCT status::text) = ARRAY['ausente'] FROM colaboradores_visiveis() WHERE id IN (pg_temp.u('d1'), pg_temp.u('d2'))), 'cadastro visivel: so diz ausente');
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM colaboradores_publicos WHERE status::text IN ('ferias', 'afastado')) AND (SELECT count(*) = 0 FROM v_colaboradores_pii_projetada WHERE status::text IN ('ferias', 'afastado')), 'filtrar pela situacao real nao devolve ninguem');
-SELECT pg_temp.espera((SELECT bool_and(x ->> 'tipo' IS NULL) AND sum((x ->> 'total')::int) = 2 FROM jsonb_array_elements(pg_temp.ind() -> 'absenteismo') x), 'indicadores: total de ausencias sem tipo, ferias e afastamento juntos');
+SELECT pg_temp.espera((SELECT bool_and(x ->> 'tipo' IS NULL) AND sum((x ->> 'total')::int) = 1 FROM jsonb_array_elements(pg_temp.ind() -> 'absenteismo') x), 'indicadores: total de ausencias da equipe, sem tipo');
 SELECT pg_temp.espera((SELECT count(*) = 0 FROM jsonb_array_elements(pg_temp.ind() -> 'cadastros_diarios') x WHERE x ->> 'status' IN ('ferias', 'afastado')), 'indicadores: cadastros por dia sem a situacao real');
 SELECT pg_temp.espera((SELECT count(*) = 2 AND bool_and(x ->> 'em_ferias' IS NULL AND x ->> 'afastados' IS NULL AND x ->> 'ausentes' = '1') FROM jsonb_array_elements(pg_temp.ind() -> 'cadastros_por_departamento') x WHERE x ->> 'departamento' IN ('Compras', 'Estoque')), 'indicadores: setor de uma pessoa so diz ausente');
 SELECT pg_temp.espera((SELECT count(*) FILTER (WHERE x ->> 'nome' IN ('Dora Ficticia', 'Eva Ficticia')) = 0 AND count(*) FILTER (WHERE x ->> 'nome' = 'Ivo Ficticio') = 1 AND bool_and(x ->> 'gozos_12m' IS NULL) FROM jsonb_array_elements(pg_temp.ind() -> 'ferias_saldo') x), 'saldo de ferias: so quem esta ativo');
 SELECT pg_temp.espera((SELECT array_agg(x ->> 'nome' ORDER BY x ->> 'nome') = ARRAY['Comum Ficticio', 'Ivo Ficticio', 'Outro Ficticio'] FROM jsonb_array_elements(pg_temp.ind() -> 'ferias_saldo') x) AND (pg_temp.ind() -> 'ferias_resumo' ->> 'colaboradores') = '3', 'saldo de ferias: so de quem responde a ele, no nome e no total');
-SELECT pg_temp.espera((SELECT array_agg(id) = ARRAY[pg_temp.u('622')] FROM periodos_aquisitivos), 'periodo de ferias: so da equipe dele, e nenhum perdido');
+SELECT pg_temp.espera((SELECT count(*) = 0 FROM periodos_aquisitivos), 'periodo de ferias: nao le direto, nem da equipe');
+SELECT pg_temp.espera((SELECT count(*) = 0 FROM registros_ponto), 'dia do ponto: nao le direto');
+SELECT pg_temp.espera((SELECT count(*) = 0 FROM ausencias_da_equipe WHERE colaborador_id = pg_temp.u('d1')) AND (SELECT count(*) = 1 FROM ausencias_da_equipe WHERE colaborador_id = pg_temp.u('d2')), 've as datas de quem responde a ele, nao as de outro setor');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 SELECT pg_temp.espera((SELECT count(*) = 1 AND bool_and(tipo_dia = 'ausente' AND hash_digital = encode(extensions.digest(colaborador_id::text || data::text || 'ausente', 'sha256'), 'hex')) FROM registros_ponto WHERE id = pg_temp.u('631')), 'dia do ponto so diz ausente, tambem no codigo do dia');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
 SELECT pg_temp.espera(pg_temp.ind()::text !~ '(doenca|F32|"afastado"|"ferias")', 'indicadores: nenhuma marca de motivo');
-SELECT pg_temp.espera((SELECT afastados IS NULL AND ausentes = 2 FROM vw_dashboard_time WHERE empresa_id = pg_temp.u('a1')), 'contagem por empresa so diz ausentes');
+SELECT pg_temp.espera((SELECT afastados IS NULL AND ausentes = 1 AND total_colaboradores = 5 FROM vw_dashboard_time WHERE empresa_id = pg_temp.u('a1')), 'contagem: so a equipe dele, e so diz ausentes');
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated"}';
 SELECT 'papel: usuario comum';
 SELECT pg_temp.espera((SELECT count(*) = 1 AND bool_and(colaborador_id = pg_temp.u('c4')) FROM ausencias_da_equipe), 've so as proprias');
