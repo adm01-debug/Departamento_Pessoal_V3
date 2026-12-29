@@ -22,6 +22,7 @@ vi.mock('@/lib/sessaoLocal', () => ({
 const { supabase, supabaseBase, SESSAO_EXPIRADA_MSG, lerRascunhoSessaoExpirada } =
   await vi.importActual<typeof import('../client')>('../client');
 const { toast } = await import('sonner');
+const { marcarSaidaPedida } = await import('@/lib/saidaPedida');
 
 const BRIDGE_URL = 'https://test.supabase.co/functions/v1/external-db-bridge';
 const EMPRESA = '11111111-1111-4111-8111-111111111111';
@@ -100,6 +101,7 @@ describe('client.ts — 401 no callBridge (etapa 218)', () => {
     expect(assignMock).not.toHaveBeenCalled();
   });
 
+  // Sessão que expira de verdade: ninguém clicou em Sair, e o aviso continua aparecendo.
   it('401 com refresh falhando encerra a sessão, guarda o payload e vai ao login com redirect', async () => {
     fetchMock.mockResolvedValue(json({ error: { code: 'UNAUTHORIZED', message: 'JWT expirado' } }, 401));
     vi.spyOn(supabaseBase.auth, 'refreshSession').mockResolvedValue({
@@ -139,6 +141,23 @@ describe('client.ts — 401 no callBridge (etapa 218)', () => {
     expect(rascunho?.action).toBe('insert');
     expect(rascunho?.target).toBe('colaboradores');
     expect(rascunho?.payload.data).toMatchObject({ empresa_id: EMPRESA, nome_completo: 'MARIA TESTE' });
+  });
+
+  it('401 depois de clicar em Sair não vira "sessão expirada"; depois de entrar de novo, volta a valer', async () => {
+    fetchMock.mockImplementation(async () => json({ error: { code: 'UNAUTHORIZED', message: 'x' } }, 401));
+    vi.spyOn(supabaseBase.auth, 'refreshSession').mockResolvedValue({ data: { session: null }, error: null } as never);
+    vi.mocked(toast.error).mockClear();
+
+    marcarSaidaPedida(true);
+    const { error } = await supabase.from('empresas').select('id');
+    expect(error?.message).toBe(SESSAO_EXPIRADA_MSG);
+    expect(assignMock).not.toHaveBeenCalled();
+    expect(toast.error).not.toHaveBeenCalled();
+
+    marcarSaidaPedida(false);
+    await supabase.from('empresas').select('id');
+    expect(assignMock).toHaveBeenCalledTimes(1);
+    expect(toast.error).toHaveBeenCalledWith(SESSAO_EXPIRADA_MSG, expect.anything());
   });
 
   it('500 mantém o comportamento anterior: só o backoff de retry, sem redirect', async () => {
