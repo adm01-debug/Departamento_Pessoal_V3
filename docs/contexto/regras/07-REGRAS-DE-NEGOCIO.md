@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ec85c95c9` · branch `main` · 2026-12-29 20:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7e2ae0b22` · branch `main` · 2026-12-29 21:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1674,6 +1674,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `integer` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `irrf` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `json` | compara | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `junto` | compara, escreve | `src/components/conferencia-cadastro/DiferencasDaPessoa.tsx`<br>`src/components/conferencia-cadastro/camposCadastro.ts` |
 | `tipo` | `justa_causa` | compara, escreve | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/components/medidas-disciplinares/MedidasGravityScale.tsx`<br>`src/hooks/useMedidasAnalytics.ts`<br>`src/pages/CalculadoraRescisaoPage.tsx`<br>`src/pages/MedidasDisciplinaresPage.tsx`<br>… +3 |
 | `tipo` | `justificada` | compara | `src/pages/FaltasPage.tsx` |
 | `tipo` | `learning_path` | compara | `src/services/trainingImages/briefing.ts`<br>`supabase/functions/_shared/trainingImages/briefing.ts` |
@@ -1693,6 +1694,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `mensalista` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `meta` | compara, escreve | `src/pages/AvaliacaoPage.tsx` |
 | `tipo` | `moeda` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
+| `tipo` | `nao` | compara, escreve | `src/components/conferencia-cadastro/DiferencasDaPessoa.tsx`<br>`src/components/conferencia-cadastro/camposCadastro.ts` |
 | `tipo` | `negativos` | compara | `src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx`<br>`src/components/banco-horas/bancoHorasComum.ts` |
 | `tipo` | `numero` | compara, escreve | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/components/premiacoes/RewardsSimulator.tsx`<br>`src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `odontologico` | escreve | `src/mocks/gestaoMock/dados.ts` |
@@ -1733,9 +1735,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/_shared/contratos/registro.ts` |
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
-| `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
-| … +324 linhas — lista completa em `context.json` | | | |
+| … +330 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3459,6 +3459,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   const qc = useQueryClient(); const [escopo, setEscopo] = useState<'cargo' | 'colaborador'>('cargo'); const [alvo, setAlvo] = useState(''); const [percentual, setPercentual] = useState(''); const [inicio, setInicio] = useState(todayLocalISO()); const [motivo, setMotivo] = useState(''); const cargos = useQuery({ queryKey: ['comissao-cargos', empresaId], queryFn: async () => { const { data, error } = await supabase // Quem é autorizado a ajustar pode não ser do RH: a lista vem sem o salário do carg …
   ```
 - **chaveComissao(parte: 'por-colaborador' | 'regras', empresaId?: string)** — `src/components/comissoes/tipos.ts`
+  ```
+  
+  ```
+- **valorLegivel(campo: string, valor: string | null | undefined, nomes: NomesPorId)** — `src/components/conferencia-cadastro/camposCadastro.ts`
+  ```
+  if (!valor) return 'Sem informação'; if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return parseDateLocalISO(valor)?.toLocaleDateString('pt-BR') ?? valor; if (campo === 'salario_base' && Number.isFinite(Number(valor))) { return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); } if (ehCodigo(campo)) return nomes[`${campo}:${valor}`] ?? nomes[valor] ?? `Código ${valor}, sem nome nas listas`; return OPCOES[campo]?.[valor] ?? valor;
+  ```
+- **valorEscolhido(d: Diferenca, e: Escolha)** — `src/components/conferencia-cadastro/camposCadastro.ts`
   ```
   
   ```
@@ -5421,6 +5429,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ROW_DURATION` | `0.28` | `src/components/colaboradores/ColaboradorTable.tsx` |
 | `ROW_MAX_STAGGER_INDEX` | `7` | `src/components/colaboradores/ColaboradorTable.tsx` |
 | `ROW_STAGGER_STEP` | `0.05` | `src/components/colaboradores/ColaboradorTable.tsx` |
+| `CAMPO_AMOSTRA` | `'amostra'` | `src/components/conferencia-cadastro/camposCadastro.ts` |
 | `SEM_CONVENIO` | `'__sem_convenio__'` | `src/components/convenios/ConsignadosPanel.tsx` |
 | `GAP_PADRAO` | `3` | `src/components/dashboard/anelDonut.tsx` |
 | `INDICE_ENTRADA_KPI` | `0` | `src/components/dashboard/entradaDashboard.ts` |
@@ -5558,8 +5567,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ENTRADA_HUB_PASSO` | `0.1` | `src/components/premiacoes/premiacoesEntrada.ts` |
 | `ENTRADA_HUB_ATRASO_INICIAL` | `0.06` | `src/components/premiacoes/premiacoesEntrada.ts` |
 | `LINHA_HUB_INICIO` | `0.46` | `src/components/premiacoes/premiacoesEntrada.ts` |
-| `LINHA_HUB_PASSO` | `0.08` | `src/components/premiacoes/premiacoesEntrada.ts` |
-| … +514 linhas — lista completa em `context.json` | | |
+| … +518 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6230,6 +6238,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Informe o início da vigência. | `src/components/comissoes/ComissaoRegrasCard.tsx` |
 | Informe um percentual entre 0 e 100. | `src/components/comissoes/ComissaoRegrasCard.tsx` |
 | Nenhuma empresa selecionada | `src/components/comissoes/ComissaoRegrasCard.tsx` |
+|  className= | `src/components/conferencia-cadastro/DiferencasDaPessoa.tsx` |
 | A taxa mensal deve ficar entre 0% e 15%. | `src/components/convenios/ConsignadosPanel.tsx` |
 | Escolha o colaborador. | `src/components/convenios/ConsignadosPanel.tsx` |
 | Informe a instituição financeira. | `src/components/convenios/ConsignadosPanel.tsx` |
@@ -6285,8 +6294,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Informe pelo menos um débito com código de receita, descrição e valor. | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | Selecione uma empresa | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | Nada a exportar — gere a matriz salarial primeiro. | `src/components/pcs/PcsEquidadeTab.tsx` |
-| Esta pesquisa é identificada e o seu login não está ligado a um colaborador. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
-| … +948 linhas — lista completa em `context.json` | |
+| … +951 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6379,7 +6387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13478 testes em 1207 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13508 testes em 1210 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6683,7 +6691,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
-| … +907 linhas — lista completa em `context.json` | | |
+| … +910 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7058,4 +7066,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | funções leem SOMENTE campos que já existem nas tabelas reais lidas por | `src/components/avaliacao/desempenhoComum.ts` |
 | * Progresso (%) de uma meta. Mesma regra da área: atual ÷ objetivo. Quando não | `src/components/avaliacao/desempenhoComum.ts` |
 | * Item em atraso: tem prazo vencido e ainda não está concluído. */ | `src/components/avaliacao/desempenhoComum.ts` |
-| … +1585 linhas — lista completa em `context.json` | |
+| … +1588 linhas — lista completa em `context.json` | |

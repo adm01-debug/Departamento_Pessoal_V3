@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (119)",
+   "src/pages (120)",
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (643)",
-   "src/pages (119)",
+   "src/components (646)",
+   "src/pages (120)",
    "src/contexts (3)"
   ],
   "hooks": [
@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (119)",
+   "src/services (120)",
    "src/utils (48)",
    "src/lib (32)"
   ],
   "testes": [
-   "co-localizado (__tests__) (1004)",
+   "co-localizado (__tests__) (1007)",
    "co-localizado (*.test) (186)",
    "e2e/ (38)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 26,
  "extensao_componentes": [
-  ".tsx (770)"
+  ".tsx (774)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)",
    "fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)",
    "fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)",
    "fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)",
-   "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)",
-   "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)"
+   "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

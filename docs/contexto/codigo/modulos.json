@@ -2204,6 +2204,63 @@
    ]
   },
   {
+   "modulo": "components/conferencia-cadastro",
+   "arquivos": 4,
+   "testes": 1,
+   "linhas": 429,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "colaboradores_conferencia",
+    "empresas",
+    "vw_colaboradores_situacao_cadastro"
+   ],
+   "rpcs": [
+    "colaborador_conferencia_resolver",
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "alert"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "services",
+    "utils"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
    "modulo": "components/contabilidade",
    "arquivos": 1,
    "testes": 1,
@@ -4402,7 +4459,7 @@
    "modulo": "components/layout",
    "arquivos": 14,
    "testes": 6,
-   "linhas": 2890,
+   "linhas": 2898,
    "itens_menu": [],
    "telas": [
     "/"
@@ -8722,6 +8779,7 @@
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/comissoes",
+    "components/conferencia-cadastro",
     "components/contabilidade",
     "components/contratacao",
     "components/contratos",
@@ -10880,9 +10938,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 125,
+   "arquivos": 126,
    "testes": 0,
-   "linhas": 56888,
+   "linhas": 57134,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10910,6 +10968,7 @@
     "Comissões",
     "Compliance Folha",
     "Comunicação Interna",
+    "Conferência de Cadastro",
     "Configurações",
     "Contabilidade",
     "Contratos Gerados",
@@ -11040,6 +11099,7 @@
     "/colaboradores/novo",
     "/comissoes",
     "/comunicacao-interna",
+    "/conferencia-cadastro",
     "/configuracoes",
     "/configuracoes/contratos-templates",
     "/contabilidade",
@@ -11122,7 +11182,7 @@
     "/workflows"
    ],
    "rotas_http": [],
-   "componentes": 119,
+   "componentes": 120,
    "hooks_locais": [
     "useASOs",
     "useAbaNaUrl",
@@ -11506,6 +11566,7 @@
     "colaborador_beneficios",
     "colaborador_lotacoes",
     "colaboradores",
+    "colaboradores_conferencia",
     "colaboradores_publicos",
     "comissao_percentual_autorizados",
     "comissao_percentual_historico",
@@ -11750,6 +11811,7 @@
     "vw_batidas_resumo",
     "vw_cadastro_incompleto",
     "vw_colaboradores_completo",
+    "vw_colaboradores_situacao_cadastro",
     "vw_dashboard_time",
     "vw_faltas_mensal",
     "vw_feedbacks_360_versao",
@@ -11797,6 +11859,7 @@
     "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "clinicas_proximas",
+    "colaborador_conferencia_resolver",
     "colaborador_usa_relogio",
     "colaborador_usa_relogio_por_id",
     "comissao_pode_ajustar",
@@ -12138,6 +12201,7 @@
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/comissoes",
+    "components/conferencia-cadastro",
     "components/contabilidade",
     "components/contratacao",
     "components/contratos",
@@ -12214,7 +12278,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 72,
+   "testes": 73,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12458,9 +12522,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 90,
+   "arquivos": 91,
    "testes": 0,
-   "linhas": 19021,
+   "linhas": 19154,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12549,6 +12613,7 @@
     "colaborador_beneficios",
     "colaborador_lotacoes",
     "colaboradores",
+    "colaboradores_conferencia",
     "colaboradores_publicos",
     "competencias_config",
     "comunicados",
@@ -12702,6 +12767,7 @@
     "vw_batidas_resumo",
     "vw_cadastro_incompleto",
     "vw_colaboradores_completo",
+    "vw_colaboradores_situacao_cadastro",
     "vw_dashboard_time",
     "vw_faltas_mensal",
     "vw_feedbacks_360_versao",
@@ -12729,6 +12795,7 @@
     "assinar_desligamento",
     "cancelar_despesa_propria",
     "claim_admission_esocial_event",
+    "colaborador_conferencia_resolver",
     "complete_admission_esocial_event",
     "contrato_estender_expiracao",
     "contrato_gerar_token_assinatura",
@@ -12880,6 +12947,7 @@
      "cnae",
      "colaborador_lotacoes",
      "colaboradores",
+     "colaboradores_conferencia",
      "colaboradores_publicos",
      "competencias_config",
      "comunicados",
@@ -13006,6 +13074,7 @@
      "vagas",
      "valores_campos_customizados",
      "verbas_rescisorias",
+     "vw_colaboradores_situacao_cadastro",
      "vw_feedbacks_360_versao",
      "webhook_logs",
      "webhooks_config",
@@ -13024,6 +13093,7 @@
      "assinar_desligamento",
      "cancelar_despesa_propria",
      "claim_admission_esocial_event",
+     "colaborador_conferencia_resolver",
      "complete_admission_esocial_event",
      "contrato_estender_expiracao",
      "contrato_gerar_token_assinatura",
@@ -13078,6 +13148,7 @@
     "components/beneficios",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/conferencia-cadastro",
     "components/contratos",
     "components/convenios",
     "components/dashboard",
@@ -13147,7 +13218,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 111,
+   "testes": 112,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13984,6 +14055,7 @@
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/comissoes",
+    "components/conferencia-cadastro",
     "components/contabilidade",
     "components/contratos",
     "components/convenios",

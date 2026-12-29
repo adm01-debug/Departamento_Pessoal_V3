@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1258,
+ "total": 1261,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1208
+  "unit": 1211
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1004
+   "arquivos": 1007
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4857,6 +4857,16 @@
    "casos": 15
   },
   {
+   "arquivo": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/conferencia-cadastro/camposCadastro.ts",
+    "src/services/conferenciaCadastroService.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/contabilidade/__tests__/ProvisoesTab.test.tsx",
    "tipo": "unit",
    "linhas": 114,
@@ -5157,11 +5167,11 @@
   {
    "arquivo": "src/components/layout/__tests__/AppSidebar.menu.test.ts",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 103,
    "testa": [
     "src/components/layout/AppSidebar.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/layout/__tests__/AppSidebar.prefetch.test.tsx",
@@ -8040,6 +8050,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 238,
+   "testa": [
+    "src/pages/ConferenciaCadastroPage.tsx"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/pages/__tests__/ContabilidadePage.test.tsx",
    "tipo": "unit",
    "linhas": 38,
@@ -8936,6 +8955,15 @@
     "src/services/comunicacaoService.ts"
    ],
    "casos": 22
+  },
+  {
+   "arquivo": "src/services/__tests__/conferenciaCadastroService.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/services/conferenciaCadastroService.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/services/__tests__/consignadoService.test.ts",
@@ -11894,6 +11922,7 @@
   "src/components/colaboradores/ColaboradorTable.tsx": 1,
   "src/components/colaboradores/ColaboradorViewSwitcher.tsx": 1,
   "src/components/colaboradores/RecontratarColaboradorDialog.tsx": 1,
+  "src/components/conferencia-cadastro/camposCadastro.ts": 1,
   "src/components/contabilidade/ProvisoesTab.tsx": 1,
   "src/components/contratacao/TokenInput.tsx": 1,
   "src/components/contratos/ContratoTokenTimelineDialog.tsx": 1,
@@ -12484,6 +12513,7 @@
   "src/pages/ColaboradoresPage.tsx": 1,
   "src/pages/ComissoesPage.tsx": 1,
   "src/pages/ComunicacaoInternaPage.tsx": 1,
+  "src/pages/ConferenciaCadastroPage.tsx": 1,
   "src/pages/ContabilidadePage.tsx": 1,
   "src/pages/ContratosGeradosPage.tsx": 1,
   "src/pages/ControleAcessoPage.tsx": 1,
@@ -12572,6 +12602,7 @@
   "src/services/colaboradorLotacaoService.ts": 1,
   "src/services/colaboradorService.ts": 2,
   "src/services/comunicacaoService.ts": 3,
+  "src/services/conferenciaCadastroService.ts": 2,
   "src/services/consignadoService.ts": 2,
   "src/services/contabilidadeService.ts": 1,
   "src/services/contratacaoService.ts": 2,

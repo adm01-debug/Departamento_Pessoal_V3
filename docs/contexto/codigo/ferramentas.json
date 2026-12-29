@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2829)",
+   "TypeScript (2838)",
    "SQL (1795)",
    "Markdown (471)",
    "JavaScript (324)",
@@ -2552,12 +2552,12 @@
     "ocorrencias": 49
    },
    {
-    "papel": "tablist",
+    "papel": "alert",
     "ocorrencias": 36
    },
    {
-    "papel": "alert",
-    "ocorrencias": 35
+    "papel": "tablist",
+    "ocorrencias": 36
    },
    {
     "papel": "admin",
@@ -2565,7 +2565,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 31
+    "ocorrencias": 32
    },
    {
     "papel": "gestor",
@@ -2805,7 +2805,7 @@
    "src/components/ProtectedRoute.tsx",
    "src/components/RouteErrorBoundary.tsx"
   ],
-  "rotas_protegidas": 117,
+  "rotas_protegidas": 118,
   "rotas_publicas": [
    "/assinar-contrato/:token",
    "/ciencia-medida/:token",

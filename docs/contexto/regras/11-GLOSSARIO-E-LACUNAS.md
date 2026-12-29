@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ec85c95c9` · branch `main` · 2026-12-29 20:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7e2ae0b22` · branch `main` · 2026-12-29 21:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -355,6 +355,7 @@
 | status | valor `concluida_validada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts`<br>`compara:src/components/avaliacao/feedbackCanonico.ts` |
 | status | valor `em_preparacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/aprovacaoGestor.ts` |
 | status | valor `devolvida` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/feedbackCanonico.ts`<br>`compara:src/pages/AvaliacaoPage.tsx` |
+| status | valor `Situação` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conferencia-cadastro/camposCadastro.ts` |
 | status | valor `recusado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/AnalyticsSection.tsx`<br>`compara:src/hooks/usePontoMelhorado.ts`<br>`escreve:src/components/dashboard/AnalyticsSection.tsx`<br>`escreve:src/components/dashboard/analytics/PendenciasDetailDialog.tsx` |
 | status | valor `excellent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/WorkforceHealthScore.tsx` |
 | status | valor `sem_colaboradores` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/analytics/AlertasPreditivosWidget.tsx`<br>`escreve:src/hooks/useAlertasPreditivos.ts`<br>`escreve:supabase/functions/alertas-preditivos/index.ts` |
@@ -646,8 +647,7 @@
 | segurança | função `check_login_lock` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `record_failed_login` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `detectar_fraude_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `cleanup_expired_rate_limits` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260719160000_security_hardening_audit_retention.sql` |
-| … +25 linhas — lista completa em `context.json` | | |
+| … +26 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

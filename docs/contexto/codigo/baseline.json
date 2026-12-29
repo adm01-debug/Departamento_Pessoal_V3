@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ec85c95c962ba32b996c4c15fcb21c4aabf6669",
+  "commit": "c7e2ae0b22c5162b4759c61cec73f35f1a0a7e36",
   "branch": "main",
-  "data_commit": "2026-12-29T17:49:47-03:00",
+  "data_commit": "2026-12-29T18:39:52-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c7e2ae0",
+    "data": "2026-12-29",
+    "assunto": "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)"
+   },
    {
     "sha": "6ec85c9",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "6f809ec",
     "data": "2026-12-27",
     "assunto": "fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)"
-   },
-   {
-    "sha": "b3fea17",
-    "data": "2026-12-27",
-    "assunto": "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)"
    }
   ],
-  "arquivos_mudados_7d": 1376,
+  "arquivos_mudados_7d": 1386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "src/components/treinamentos",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
@@ -282,6 +282,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
     "mudancas": 8
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/turnos/CabecalhoTurnos.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 8
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5691,
-  "arquivos_codigo": 3161,
-  "linhas_codigo": 605645,
-  "rotas": 126,
+  "arquivos_total": 5701,
+  "arquivos_codigo": 3170,
+  "linhas_codigo": 606889,
+  "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 111,
-  "modulos": 102,
-  "componentes": 770,
+  "itens_menu": 112,
+  "modulos": 103,
+  "componentes": 774,
   "hooks": 161,
   "edge_functions": 80,
   "tabelas": 462,
   "migrations": 1686,
   "cron_jobs": 46,
-  "testes": 1258,
+  "testes": 1261,
   "workflows": 24,
   "scripts": 310,
   "docs_md": 471
@@ -1324,7 +1324,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 937
+   "linhas": 948
   },
   "src/assets": {
    "arquivos": 1,
@@ -1335,8 +1335,8 @@
    "linhas": 3379
   },
   "src/components": {
-   "arquivos": 1347,
-   "linhas": 259870
+   "arquivos": 1352,
+   "linhas": 260399
   },
   "src/constants": {
    "arquivos": 13,
@@ -1371,8 +1371,8 @@
    "linhas": 10297
   },
   "src/pages": {
-   "arquivos": 197,
-   "linhas": 67911
+   "arquivos": 199,
+   "linhas": 68395
   },
   "src/providers": {
    "arquivos": 6,
@@ -1383,8 +1383,8 @@
    "linhas": 10775
   },
   "src/services": {
-   "arquivos": 251,
-   "linhas": 52662
+   "arquivos": 253,
+   "linhas": 52882
   },
   "src/setupTests.ts": {
    "arquivos": 1,

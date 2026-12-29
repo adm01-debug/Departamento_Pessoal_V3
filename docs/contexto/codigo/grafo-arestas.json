@@ -140,6 +140,7 @@
    "src/pages/ColaboradoresPage.tsx",
    "src/pages/ComissoesPage.tsx",
    "src/pages/ComunicacaoInternaPage.tsx",
+   "src/pages/ConferenciaCadastroPage.tsx",
    "src/pages/ConfiguracoesPage.tsx",
    "src/pages/ContabilidadePage.tsx",
    "src/pages/ContratacaoPage.tsx",
@@ -2188,6 +2189,36 @@
   "src/components/comissoes/useComissaoPorColaborador.ts": [
    "src/components/comissoes/tipos.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/components/conferencia-cadastro/CadastrosIncompletos.tsx": [
+   "src/components/conferencia-cadastro/camposCadastro.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/conferenciaCadastroService.ts"
+  ],
+  "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx": [
+   "src/components/conferencia-cadastro/camposCadastro.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/currency-input.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/radio-group.tsx",
+   "src/components/ui/select.tsx",
+   "src/services/conferenciaCadastroService.ts"
+  ],
+  "src/components/conferencia-cadastro/DiferencasResolvidas.tsx": [
+   "src/components/conferencia-cadastro/camposCadastro.ts",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/conferenciaCadastroService.ts"
+  ],
+  "src/components/conferencia-cadastro/camposCadastro.ts": [
+   "src/services/conferenciaCadastroService.ts",
+   "src/utils/dateLocal.ts"
   ],
   "src/components/contabilidade/ProvisoesTab.tsx": [
    "src/components/ui/button.tsx",
@@ -8045,6 +8076,25 @@
    "src/services/comunicacaoService.ts",
    "src/utils/safeError.ts"
   ],
+  "src/pages/ConferenciaCadastroPage.tsx": [
+   "src/components/conferencia-cadastro/CadastrosIncompletos.tsx",
+   "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+   "src/components/conferencia-cadastro/DiferencasResolvidas.tsx",
+   "src/components/conferencia-cadastro/camposCadastro.ts",
+   "src/components/layout/index.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/search-input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/stat-card.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useEmpresas.ts",
+   "src/services/conferenciaCadastroService.ts",
+   "src/services/piiAccessLogService.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/pages/ConfiguracoesPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
@@ -10072,6 +10122,10 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts"
+  ],
+  "src/services/conferenciaCadastroService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/services/consignadoService.ts": [
    "src/integrations/supabase/client.ts",

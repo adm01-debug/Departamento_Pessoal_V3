@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ec85c95c962ba32b996c4c15fcb21c4aabf6669",
+  "sha": "c7e2ae0b22c5162b4759c61cec73f35f1a0a7e36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 20:51 UTC",
-  "files_total": 5710,
-  "code_files": 4954,
-  "code_lines": 732222
+  "generated_at": "2026-12-29 21:42 UTC",
+  "files_total": 5719,
+  "code_files": 4963,
+  "code_lines": 733466
  },
  "version": "1.3.2",
- "facts_hash": "ade8f93e24c5c60f",
+ "facts_hash": "df55ed96dca31b7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1795,
-   ".ts": 1487,
-   ".tsx": 1342,
+   ".ts": 1491,
+   ".tsx": 1347,
    ".mjs": 297,
    ".js": 15,
    ".cjs": 12,
@@ -110587,6 +110587,41 @@
    },
    {
     "path": "",
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "component": "ConferenciaCadastroPage",
+    "tables_transitive": [
+     "colaboradores_conferencia",
+     "empresas",
+     "ferias",
+     "notificacoes",
+     "periodos_aquisitivos",
+     "permissions",
+     "push_subscriptions",
+     "v_colaboradores_pii_projetada",
+     "versao_banco",
+     "vw_colaboradores_situacao_cadastro"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "colaborador_conferencia_resolver",
+     "comissao_pode_ver",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "log_frontend_error",
+     "record_pii_access",
+     "rpc_colaboradores_rh",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 108
+   },
+   {
+    "path": "",
     "file": "src/pages/ConfiguracoesPage.tsx",
     "component": "ConfiguracoesPage",
     "tables_transitive": [
@@ -121845,6 +121880,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "conferencia-cadastro",
+    "component": "PermissionRoute",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "configuracoes",
     "component": "LazyPage",
     "guard": "AdminRoute",
@@ -122532,7 +122574,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1347,
+  "components_count": 1352,
   "hooks": [
    {
     "name": "useContacts",
@@ -124354,7 +124396,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 1420,
+   "lines": 1431,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -124480,8 +124522,8 @@
   },
   {
    "module": "src/components",
-   "files": 1347,
-   "lines": 259870,
+   "files": 1352,
+   "lines": 260399,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -125300,8 +125342,8 @@
   },
   {
    "module": "src/pages",
-   "files": 197,
-   "lines": 67911,
+   "files": 199,
+   "lines": 68395,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -125513,6 +125555,7 @@
     "src/pages/ColaboradoresPage.tsx",
     "src/pages/ComissoesPage.tsx",
     "src/pages/ComunicacaoInternaPage.tsx",
+    "src/pages/ConferenciaCadastroPage.tsx",
     "src/pages/ConfiguracoesPage.tsx",
     "src/pages/ContabilidadePage.tsx",
     "src/pages/ContratacaoPage.tsx",
@@ -125551,8 +125594,7 @@
     "src/pages/IntegracoesPage.tsx",
     "src/pages/JornadasPage.tsx",
     "src/pages/LGPDPage.tsx",
-    "src/pages/LocaisTrabalhoPage.tsx",
-    "src/pages/LoginPage.tsx"
+    "src/pages/LocaisTrabalhoPage.tsx"
    ]
   },
   {
@@ -125697,8 +125739,8 @@
   },
   {
    "module": "src/services",
-   "files": 251,
-   "lines": 52662,
+   "files": 253,
+   "lines": 52882,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -125737,6 +125779,7 @@
     "colaborador_beneficios",
     "colaborador_lotacoes",
     "colaboradores",
+    "colaboradores_conferencia",
     "colaboradores_publicos",
     "colaboradores_xyz",
     "competencias_config",
@@ -125912,6 +125955,7 @@
     "vw_batidas_resumo",
     "vw_cadastro_incompleto",
     "vw_colaboradores_completo",
+    "vw_colaboradores_situacao_cadastro",
     "vw_dashboard_time",
     "vw_faltas_mensal",
     "vw_feedbacks_360_versao",
@@ -125959,6 +126003,7 @@
     "colaboradorLotacaoService.ts: LotacaoCatalogo, ColaboradorLotacao, colaboradorLotacaoService",
     "colaboradorService.ts: colaboradorService",
     "comunicacaoService.ts: comunicacaoService",
+    "conferenciaCadastroService.ts: Diferenca, SituacaoCadastro, NomesPorId, conferenciaCadastroService",
     "consignadoService.ts: Consignado, ConsignadoComColaborador, ColaboradorConsignado, MARGEM_CONSIGNAVEL_PCT, STATUS_CONSIGNADO, StatusConsignado",
     "contabilidadeService.ts: LancamentoComContas, contabilidadeService, montarSpedEcd",
     "contratacaoService.ts: contratacaoService",
@@ -125972,8 +126017,7 @@
     "documentoService.ts: DocumentoListItem, documentoService",
     "dominioAlterdataService.ts: DominioConfig, AlterdataConfig, SyncResult, SyncError, dominioService, alterdataService",
     "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow",
-    "edgeFunctionsService.ts: EdgeFunctionErrorField, EdgeFunctionInvokeError, lerCamposDoErro, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult",
-    "empresaService.ts: EmpresaReativada, empresaService"
+    "edgeFunctionsService.ts: EdgeFunctionErrorField, EdgeFunctionInvokeError, lerCamposDoErro, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult"
    ],
    "docs": [
     "assistenteIAService.ts: P5-081: Assistente IA — service layer Simulação de cenários: 1. Edge function timeout (30s) → AbortController + friendly error 2. Request em andamento → cancela anterior (same-key cancellation) 3. 401 Unauthorized → refresh token + retry 4. Resposta malformada → fallback com mensagem CLT 5. Offline …",
@@ -126039,6 +126083,7 @@
     "src/services/colaboradorLotacaoService.ts",
     "src/services/colaboradorService.ts",
     "src/services/comunicacaoService.ts",
+    "src/services/conferenciaCadastroService.ts",
     "src/services/consignadoService.ts",
     "src/services/contabilidadeService.ts",
     "src/services/contratacaoService.ts",
@@ -126092,8 +126137,7 @@
     "src/services/pushNotificationService.ts",
     "src/services/recrutamentoService.ts",
     "src/services/rescisaoService.ts",
-    "src/services/securityService.ts",
-    "src/services/sstProgramaService.ts"
+    "src/services/securityService.ts"
    ]
   },
   {
@@ -127616,6 +127660,11 @@
      "supabase/migrations/20261215090000_colaboradores_publicos_view.sql"
     ]
    },
+   "colaboradores_conferencia": {
+    "select": [
+     "src/services/conferenciaCadastroService.ts"
+    ]
+   },
    "colaboradores_publicos": {
     "select": [
      "src/components/sst/SSTNRsTab.tsx",
@@ -128205,6 +128254,7 @@
      "src/integrations/supabase/__tests__/client.bridge401.test.ts",
      "src/integrations/supabase/__tests__/clientBridge.test.ts",
      "src/services/cnabService.ts",
+     "src/services/conferenciaCadastroService.ts",
      "src/services/contabilidadeService.ts",
      "src/services/esocialService.ts",
      "src/services/folhaPagamentoService.ts",
@@ -130557,6 +130607,11 @@
      "src/services/tabelas/viewsService.ts"
     ]
    },
+   "vw_colaboradores_situacao_cadastro": {
+    "select": [
+     "src/services/conferenciaCadastroService.ts"
+    ]
+   },
    "vw_dashboard_time": {
     "select": [
      "src/services/tabelas/viewsService.ts"
@@ -131087,6 +131142,9 @@
     "telefone",
     "user_id",
     "whatsapp"
+   ],
+   "colaboradores_conferencia": [
+    "empresa_id"
    ],
    "colaboradores_publicos": [
     "empresa_id",
@@ -132544,6 +132602,9 @@
    "vw_batidas_dia": [
     "data"
    ],
+   "vw_colaboradores_situacao_cadastro": [
+    "empresa_id"
+   ],
    "vw_feedbacks_360_versao": [
     "ciclo_id",
     "empresa_id",
@@ -133887,6 +133948,9 @@
    ],
    "clinicas_proximas": [
     "src/pages/AdminAgendamentoExamesPage.tsx"
+   ],
+   "colaborador_conferencia_resolver": [
+    "src/services/conferenciaCadastroService.ts"
    ],
    "colaborador_usa_relogio": [
     "src/pages/PontoPage.tsx"
@@ -135357,7 +135421,6 @@
    "ciencia_rate_limits",
    "cnab_sequencias",
    "colaborador_cargos_historico",
-   "colaboradores_conferencia",
    "colaboradores_historico",
    "colaboradores_pin",
    "colaboradores_pin_origem",
@@ -140394,6 +140457,10 @@
     "msg": "Nenhuma empresa selecionada"
    },
    {
+    "file": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/convenios/ConsignadosPanel.tsx",
     "msg": "A taxa mensal deve ficar entre 0% e 15%."
    },
@@ -141700,6 +141767,14 @@
    {
     "file": "src/pages/ComunicacaoInternaPage.tsx",
     "msg": "Erro ao registrar"
+   },
+   {
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "msg": "${nomeDoCampo(diferenca.campo)} não foi gravado: ${safeErrorMessage(erro, "
+   },
+   {
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "msg": "${soRegistradas.join("
    },
    {
     "file": "src/pages/ContabilidadePage.tsx",
@@ -146726,6 +146801,14 @@
     "text": "O prefixo 'parametros-comissao' faz o salvamento do padrão (ComissaoConfigTab)"
    },
    {
+    "file": "src/components/conferencia-cadastro/CadastrosIncompletos.tsx",
+    "text": "* Quem ainda não pode ficar ativo aparece primeiro. */"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+    "text": "Código se escolhe na ficha; a situação tem regra própria no banco. */}"
+   },
+   {
     "file": "src/components/contratos/ContratosVencendoPanel.tsx",
     "text": "Prorrogar só o que tem prazo legal e ainda não foi prorrogado (CLT art. 451)."
    },
@@ -149640,6 +149723,10 @@
    {
     "file": "src/services/colaboradorService.ts",
     "text": "versão anterior (`pageSize: 1000`) devolvia no máximo 100 linhas e nenhum"
+   },
+   {
+    "file": "src/services/conferenciaCadastroService.ts",
+    "text": "* Lê todas as páginas: passar do teto não pode esconder pessoa da conferência. */"
    },
    {
     "file": "src/services/contabilidadeService.ts",
@@ -178782,6 +178869,11 @@
     "value": "0.05"
    },
    {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "name": "CAMPO_AMOSTRA",
+    "value": "'amostra'"
+   },
+   {
     "file": "src/components/convenios/ConsignadosPanel.tsx",
     "name": "SEM_CONVENIO",
     "value": "'__sem_convenio__'"
@@ -180452,6 +180544,16 @@
     "value": "'shrink-0 px-3 data-[state=active]:text-foreground'"
    },
    {
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "name": "POR_VEZ",
+    "value": "20"
+   },
+   {
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "name": "TODOS",
+    "value": "'todos'"
+   },
+   {
     "file": "src/pages/ContratosGeradosPage.tsx",
     "name": "PAGE_SIZE",
     "value": "25"
@@ -180720,6 +180822,11 @@
     "file": "src/services/colaboradorService.ts",
     "name": "LIMITE_OR_BRIDGE",
     "value": "500"
+   },
+   {
+    "file": "src/services/conferenciaCadastroService.ts",
+    "name": "PAGINA",
+    "value": "1000"
    },
    {
     "file": "src/services/consignadoService.ts",
@@ -183702,6 +183809,66 @@
     "file": "src/components/comissoes/tipos.ts",
     "field": "situacao",
     "value": "vigente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+    "field": "tipo",
+    "value": "nao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+    "field": "tipo",
+    "value": "junto",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+    "field": "tipo",
+    "value": "sem_data",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "status",
+    "value": "Situação",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "tipo",
+    "value": "nao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "tipo",
+    "value": "junto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "tipo",
+    "value": "sem_data",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "tipo",
+    "value": "nao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "tipo",
+    "value": "junto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "field": "tipo",
+    "value": "sem_data",
     "kind": "escreve"
    },
    {
@@ -192153,6 +192320,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "field": "situacao",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ConferenciaCadastroPage.tsx",
+    "field": "situacao",
+    "value": "resolvida",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/ContratacaoPage.tsx",
     "field": "status",
     "value": "uploading",
@@ -198404,6 +198583,18 @@
     "file": "src/components/comissoes/tipos.ts",
     "name": "chaveComissao",
     "params": "parte: 'por-colaborador' | 'regras', empresaId?: string",
+    "body": ""
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "name": "valorLegivel",
+    "params": "campo: string, valor: string | null | undefined, nomes: NomesPorId",
+    "body": "if (!valor) return 'Sem informação'; if (/^\\d{4}-\\d{2}-\\d{2}$/.test(valor)) return parseDateLocalISO(valor)?.toLocaleDateString('pt-BR') ?? valor; if (campo === 'salario_base' && Number.isFinite(Number(valor))) { return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); } if (ehCodigo(campo)) return nomes[`${campo}:${valor}`] ?? nomes[valor] ?? `Código ${valor}, sem nome nas listas`; return OPCOES[campo]?.[valor] ?? valor;"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/camposCadastro.ts",
+    "name": "valorEscolhido",
+    "params": "d: Diferenca, e: Escolha",
     "body": ""
    },
    {
@@ -224515,6 +224706,42 @@
     "name": "não envia nada enquanto a recontratação está em andamento"
    },
    {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "nomes e valores da conferência"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "campo e origem conhecidos têm nome; o desconhecido aparece legível, e não some"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "data, dinheiro, lista e código viram texto que o RH lê"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "toda data abre calendário e toda quantidade abre número"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "o cadastro atual vem primeiro"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "escolhasEmOrdem"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "a situação vai antes da data, e a data não é enviada quando já vai junto"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "desligado sem data na origem não é enviado: o banco usaria uma data antiga do cadastro"
+   },
+   {
+    "file": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+    "name": "mantendo a pessoa ativa, a data é uma escolha à parte"
+   },
+   {
     "file": "src/components/contabilidade/__tests__/ProvisoesTab.test.tsx",
     "name": "ProvisoesTab"
    },
@@ -225649,6 +225876,10 @@
    {
     "file": "src/components/layout/__tests__/AppSidebar.menu.test.ts",
     "name": "AppSidebar — menu por papel"
+   },
+   {
+    "file": "src/components/layout/__tests__/AppSidebar.menu.test.ts",
+    "name": "Conferência de Cadastro: RH vê, gestor (que só altera cadastro) não"
    },
    {
     "file": "src/components/layout/__tests__/AppSidebar.menu.test.ts",
@@ -237935,6 +238166,58 @@
     "name": "colaborador sem papel RH/admin não vê Novo Comunicado, Editar nem Excluir"
    },
    {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "Conferência de Cadastro"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "a rota pede a permissão do RH e o segundo fator"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "mostra o valor de cada origem, por pessoa, e registra quem abriu"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "grava as escolhas da pessoa de uma vez, inclusive um valor digitado"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "salário digitado vai em número: 2.750,50 não vira 2,75"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "desligado: mostra a data da mesma origem e avisa quando ela não existe"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "origem sem valor não pode ser escolhida"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "recusa do banco aparece com o nome do campo, e não vira sucesso"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "escolha que não muda o cadastro avisa onde acertar; manter o atual não avisa"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "cadastro sorteado pede só o "
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "cadastro incompleto diz o que falta e leva à ficha"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "já resolvidas mostra o valor, quem escolheu e quando"
+   },
+   {
+    "file": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+    "name": "falha de leitura mostra o erro, e não "
+   },
+   {
     "file": "src/pages/__tests__/ContabilidadePage.test.tsx",
     "name": "carrega os lançamentos pedindo as folhas da empresa atual"
    },
@@ -243745,6 +244028,34 @@
    {
     "file": "src/services/__tests__/comunicacaoService.test.ts",
     "name": "throws when data is null"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "conferenciaCadastroService"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "lê todas as páginas: passar de mil diferenças não esconde ninguém"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "erro de leitura não vira lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "só consulta as listas que aparecem nas diferenças"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "código igual em listas diferentes não se mistura"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "diz quando a escolha ficou só registrada"
+   },
+   {
+    "file": "src/services/__tests__/conferenciaCadastroService.test.ts",
+    "name": "manda a escolha pela função do banco e repassa a recusa"
    },
    {
     "file": "src/services/__tests__/consignadoService.test.ts",
@@ -293454,6 +293765,18 @@
       "escreve:src/hooks/useProximosEventos.ts",
       "escreve:src/mocks/desempenhoMock.ts"
      ],
+     "nao": [
+      "compara:src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+      "escreve:src/components/conferencia-cadastro/camposCadastro.ts"
+     ],
+     "junto": [
+      "compara:src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+      "escreve:src/components/conferencia-cadastro/camposCadastro.ts"
+     ],
+     "sem_data": [
+      "compara:src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+      "escreve:src/components/conferencia-cadastro/camposCadastro.ts"
+     ],
      "ponto": [
       "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
       "compara:supabase/functions/relatorio/index.ts",
@@ -294807,6 +295130,9 @@
       "filtra:src/services/relogio/espelhosPapelService.ts",
       "filtra:src/services/sst/documentosTecnicosService.ts"
      ],
+     "Situação": [
+      "escreve:src/components/conferencia-cadastro/camposCadastro.ts"
+     ],
      "assinado": [
       "compara:src/components/contratos/ContratosVencendoPanel.tsx",
       "compara:src/hooks/useAssinaturas.ts",
@@ -295765,6 +296091,12 @@
      ],
      "divergente": [
       "compara:src/mocks/layoutMock/dados.ts"
+     ],
+     "pendente": [
+      "compara:src/pages/ConferenciaCadastroPage.tsx"
+     ],
+     "resolvida": [
+      "compara:src/pages/ConferenciaCadastroPage.tsx"
      ],
      "sem_folha": [
       "escreve:src/pages/ObrigacoesFiscaisPage.tsx"
@@ -326978,6 +327310,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `Situação` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/components/conferencia-cadastro/camposCadastro.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `recusado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/dashboard/AnalyticsSection.tsx",
@@ -337518,7 +337857,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 937,
+   "lines": 948,
    "exports": [
     "function App"
    ],
@@ -337942,6 +338281,12 @@
     },
     {
      "path": "calculadora-rescisao",
+     "component": "PermissionRoute",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "conferencia-cadastro",
      "component": "PermissionRoute",
      "guard": "",
      "roles": []
@@ -354357,6 +354702,144 @@
     "useComissaoPorColaborador"
    ]
   },
+  "src/components/conferencia-cadastro/CadastrosIncompletos.tsx": {
+   "path": "src/components/conferencia-cadastro/CadastrosIncompletos.tsx",
+   "lines": 63,
+   "exports": [
+    "function CadastrosIncompletos"
+   ],
+   "rule_comments": [
+    "* Quem ainda não pode ficar ativo aparece primeiro. */"
+   ]
+  },
+  "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx": {
+   "path": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+   "lines": 167,
+   "exports": [
+    "function DiferencasDaPessoa"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "nao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "junto",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_data",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Código se escolhe na ficha; a situação tem regra própria no banco. */}"
+   ]
+  },
+  "src/components/conferencia-cadastro/DiferencasResolvidas.tsx": {
+   "path": "src/components/conferencia-cadastro/DiferencasResolvidas.tsx",
+   "lines": 43,
+   "exports": [
+    "function DiferencasResolvidas"
+   ]
+  },
+  "src/components/conferencia-cadastro/camposCadastro.ts": {
+   "path": "src/components/conferencia-cadastro/camposCadastro.ts",
+   "lines": 156,
+   "exports": [
+    "const CAMPO_AMOSTRA",
+    "const OPCOES",
+    "const nomeDoCampo",
+    "const nomeDaOrigem",
+    "const ehData",
+    "const ehNumero",
+    "const ehCodigo",
+    "function valorLegivel",
+    "function origensDe",
+    "interface Escolha",
+    "const escolhaCompleta",
+    "type SaidaJunto",
+    "function saidaJunto",
+    "function escolhasEmOrdem"
+   ],
+   "params": [
+    {
+     "name": "CAMPO_AMOSTRA",
+     "value": "'amostra'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "Situação",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "nao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "junto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_data",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "nao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "junto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_data",
+     "kind": "escreve"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valorLegivel",
+     "params": "campo: string, valor: string | null | undefined, nomes: NomesPorId",
+     "body": "if (!valor) return 'Sem informação'; if (/^\\d{4}-\\d{2}-\\d{2}$/.test(valor)) return parseDateLocalISO(valor)?.toLocaleDateString('pt-BR') ?? valor; if (campo === 'salario_base' && Number.isFinite(Number(valor))) { return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); } if (ehCodigo(campo)) return nomes[`${campo}:${valor}`] ?? nomes[valor] ?? `Código ${valor}, sem nome nas listas`; return OPCOES[campo]?.[valor] ?? valor;"
+    },
+    {
+     "name": "valorEscolhido",
+     "params": "d: Diferenca, e: Escolha",
+     "body": ""
+    }
+   ]
+  },
+  "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts": {
+   "path": "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "nomes e valores da conferência",
+    "campo e origem conhecidos têm nome; o desconhecido aparece legível, e não some",
+    "data, dinheiro, lista e código viram texto que o RH lê",
+    "toda data abre calendário e toda quantidade abre número",
+    "o cadastro atual vem primeiro",
+    "escolhasEmOrdem",
+    "a situação vai antes da data, e a data não é enviada quando já vai junto",
+    "desligado sem data na origem não é enviado: o banco usaria uma data antiga do cadastro",
+    "mantendo a pessoa ativa, a data é uma escolha à parte"
+   ]
+  },
   "src/components/contabilidade/ProvisoesTab.tsx": {
    "path": "src/components/contabilidade/ProvisoesTab.tsx",
    "lines": 137,
@@ -359542,7 +360025,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 1000,
+   "lines": 1008,
    "exports": [
     "const menuGroups",
     "function filtrarMenu",
@@ -359774,13 +360257,14 @@
   },
   "src/components/layout/__tests__/AppSidebar.menu.test.ts": {
    "path": "src/components/layout/__tests__/AppSidebar.menu.test.ts",
-   "lines": 98,
+   "lines": 103,
    "is_test": true,
    "tests": [
     "AppSidebar — config do menu",
     "não introduz rota repetida no menu",
     "todo item tem label e rota absoluta não vazias",
     "AppSidebar — menu por papel",
+    "Conferência de Cadastro: RH vê, gestor (que só altera cadastro) não",
     "usuário comum não vê folha, banco, rescisão nem auditoria",
     "RH vê folha e auditoria, mas não os itens só de admin",
     "gestor vê a equipe e o ponto, e nada de folha, banco, comissão ou rescisão",
@@ -385749,6 +386233,39 @@
     "transition={{ delay: i * 0.05 }}"
    ]
   },
+  "src/pages/ConferenciaCadastroPage.tsx": {
+   "path": "src/pages/ConferenciaCadastroPage.tsx",
+   "lines": 246,
+   "exports": [
+    "function ConferenciaCadastroPage"
+   ],
+   "errors": [
+    "${nomeDoCampo(diferenca.campo)} não foi gravado: ${safeErrorMessage(erro, ",
+    "${soRegistradas.join("
+   ],
+   "params": [
+    {
+     "name": "POR_VEZ",
+     "value": "20"
+    },
+    {
+     "name": "TODOS",
+     "value": "'todos'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "resolvida",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/pages/ConfiguracoesPage.tsx": {
    "path": "src/pages/ConfiguracoesPage.tsx",
    "lines": 147,
@@ -390397,6 +390914,29 @@
     "não salva a edição sem a confirmação de ciência",
     "admin também vê Editar e Excluir",
     "colaborador sem papel RH/admin não vê Novo Comunicado, Editar nem Excluir"
+   ]
+  },
+  "src/pages/__tests__/ConferenciaCadastroPage.test.tsx": {
+   "path": "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+   "lines": 238,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(/não informa a data de saída/);\n    expect(within(ana).getByRole("
+   ],
+   "tests": [
+    "Conferência de Cadastro",
+    "a rota pede a permissão do RH e o segundo fator",
+    "mostra o valor de cada origem, por pessoa, e registra quem abriu",
+    "grava as escolhas da pessoa de uma vez, inclusive um valor digitado",
+    "salário digitado vai em número: 2.750,50 não vira 2,75",
+    "desligado: mostra a data da mesma origem e avisa quando ela não existe",
+    "origem sem valor não pode ser escolhida",
+    "recusa do banco aparece com o nome do campo, e não vira sucesso",
+    "escolha que não muda o cadastro avisa onde acertar; manter o atual não avisa",
+    "cadastro sorteado pede só o ",
+    "cadastro incompleto diz o que falta e leva à ficha",
+    "já resolvidas mostra o valor, quem escolheu e quando",
+    "falha de leitura mostra o erro, e não "
    ]
   },
   "src/pages/__tests__/ContabilidadePage.test.tsx": {
@@ -395498,6 +396038,55 @@
     "Nenhum registro de denúncia foi retornado.",
     "Nenhum registro de leitura foi retornado.",
     "empresa_id obrigatório para isolamento de tenant"
+   ]
+  },
+  "src/services/conferenciaCadastroService.ts": {
+   "path": "src/services/conferenciaCadastroService.ts",
+   "lines": 133,
+   "exports": [
+    "type Diferenca",
+    "interface SituacaoCadastro",
+    "type NomesPorId",
+    "const conferenciaCadastroService"
+   ],
+   "tables": [
+    {
+     "table": "colaboradores_conferencia",
+     "op": "select"
+    },
+    {
+     "table": "vw_colaboradores_situacao_cadastro",
+     "op": "select"
+    },
+    {
+     "table": "empresas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "colaboradores_conferencia": [
+     "empresa_id"
+    ],
+    "vw_colaboradores_situacao_cadastro": [
+     "empresa_id"
+    ],
+    "empresas": [
+     "cnpj",
+     "id",
+     "razao_social"
+    ]
+   },
+   "rpc": [
+    "colaborador_conferencia_resolver"
+   ],
+   "params": [
+    {
+     "name": "PAGINA",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* Lê todas as páginas: passar do teto não pode esconder pessoa da conferência. */"
    ]
   },
   "src/services/consignadoService.ts": {
@@ -400717,6 +401306,20 @@
     "comunicacaoService.atualizarDenuncia",
     "updates and returns denuncia",
     "throws when data is null"
+   ]
+  },
+  "src/services/__tests__/conferenciaCadastroService.test.ts": {
+   "path": "src/services/__tests__/conferenciaCadastroService.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "conferenciaCadastroService",
+    "lê todas as páginas: passar de mil diferenças não esconde ninguém",
+    "erro de leitura não vira lista vazia",
+    "só consulta as listas que aparecem nas diferenças",
+    "código igual em listas diferentes não se mistura",
+    "diz quando a escolha ficou só registrada",
+    "manda a escolha pela função do banco e repassa a recusa"
    ]
   },
   "src/services/__tests__/consignadoService.test.ts": {
@@ -431040,10 +431643,33 @@
   }
  },
  "git": {
-  "sha": "6ec85c95c962ba32b996c4c15fcb21c4aabf6669",
+  "sha": "c7e2ae0b22c5162b4759c61cec73f35f1a0a7e36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c7e2ae0",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)",
+    "files": [
+     "docs/evidencias/e231-conferencia-cadastro.png",
+     "inventario/estado/rotas.json",
+     "src/App.tsx",
+     "src/components/colaboradores/ColaboradorTable.tsx",
+     "src/components/conferencia-cadastro/CadastrosIncompletos.tsx",
+     "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+     "src/components/conferencia-cadastro/DiferencasResolvidas.tsx",
+     "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
+     "src/components/conferencia-cadastro/camposCadastro.ts",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/__tests__/AppSidebar.menu.test.ts",
+     "src/pages/ConferenciaCadastroPage.tsx",
+     "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
+     "src/services/__tests__/conferenciaCadastroService.test.ts",
+     "src/services/conferenciaCadastroService.ts"
+    ]
+   },
    {
     "sha": "6ec85c9",
     "date": "2026-12-29",
@@ -432377,26 +433003,6 @@
      "Dockerfile.dev",
      "Dockerfile.prod"
     ]
-   },
-   {
-    "sha": "6012f20",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "inventario/estado/rotas.json",
-     "src/components/layout/EmpresaSelector.tsx",
-     "src/components/layout/Header.tsx",
-     "src/components/ponto/PontoClockRegister.tsx",
-     "src/components/treinamentos/TrainingCover.tsx",
-     "src/components/treinamentos/TrilhaBanner.tsx",
-     "src/components/treinamentos/TurmaCard.tsx",
-     "src/components/ui/user-profile-menu.tsx",
-     "src/index.css",
-     "src/pages/LoginPage.tsx",
-     "tailwind.config.js"
-    ]
    }
   ],
   "hot_files": [
@@ -432417,6 +433023,10 @@
     5
    ],
    [
+    "inventario/estado/rotas.json",
+    4
+   ],
+   [
     "src/schemas/tableColumns.ts",
     4
    ],
@@ -432426,14 +433036,6 @@
    ],
    [
     "src/components/layout/MobileQuickActions.tsx",
-    4
-   ],
-   [
-    "src/index.css",
-    4
-   ],
-   [
-    "tailwind.config.js",
     4
    ],
    [
@@ -432469,16 +433071,20 @@
     4
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    4
-   ],
-   [
     ".github/workflows/ci.yml",
     4
    ],
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "package-lock.json",
+    4
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    3
    ]
   ]
  }

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 770,
+ "total": 774,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -94,7 +94,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 937,
+   "linhas": 948,
    "dominio": null,
    "hooks_locais": [
     "useEmpresaTabSync",
@@ -2876,6 +2876,48 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/conferencia-cadastro/CadastrosIncompletos.tsx",
+   "exports": [
+    "CadastrosIncompletos"
+   ],
+   "export_default": null,
+   "linhas": 63,
+   "dominio": "components/conferencia-cadastro",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
+   "exports": [
+    "DiferencasDaPessoa"
+   ],
+   "export_default": null,
+   "linhas": 167,
+   "dominio": "components/conferencia-cadastro",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/conferencia-cadastro/DiferencasResolvidas.tsx",
+   "exports": [
+    "DiferencasResolvidas"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "dominio": "components/conferencia-cadastro",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contabilidade/ProvisoesTab.tsx",
    "exports": [
     "ProvisoesTab"
@@ -5105,7 +5147,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 1000,
+   "linhas": 1008,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -9252,7 +9294,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 265,
    "orfao": false
   },
   {
@@ -9267,7 +9309,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 455,
+   "usado_por": 458,
    "orfao": false
   },
   {
@@ -9302,7 +9344,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 338,
+   "usado_por": 341,
    "orfao": false
   },
   {
@@ -9488,7 +9530,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -9597,7 +9639,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -9628,7 +9670,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -9690,7 +9732,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 216,
+   "usado_por": 217,
    "orfao": false
   },
   {
@@ -9704,7 +9746,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 197,
+   "usado_por": 198,
    "orfao": false
   },
   {
@@ -9817,7 +9859,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -9865,7 +9907,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -9884,7 +9926,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 166,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -10011,7 +10053,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 149,
+   "usado_por": 150,
    "orfao": false
   },
   {
@@ -10025,7 +10067,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -10091,7 +10133,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 148,
    "orfao": false
   },
   {
@@ -10108,7 +10150,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -11075,6 +11117,22 @@
    "tabelas": [
     "comunicados_leituras"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ConferenciaCadastroPage.tsx",
+   "exports": [
+    "ConferenciaCadastroPage"
+   ],
+   "export_default": "ConferenciaCadastroPage",
+   "linhas": 246,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useEmpresas"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

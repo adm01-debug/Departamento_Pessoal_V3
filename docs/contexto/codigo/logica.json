@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 243,
+ "total": 244,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 119,
+  "services": 120,
   "utils": 48
  },
  "arquivos": [
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 305,
+   "usado_por": 306,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -523,7 +523,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -3390,6 +3390,39 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/conferenciaCadastroService.ts",
+   "camada": "services",
+   "exports": [
+    "Diferenca",
+    "NomesPorId",
+    "SituacaoCadastro",
+    "conferenciaCadastroService"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "tabelas": [
+    "colaboradores_conferencia",
+    "empresas",
+    "vw_colaboradores_situacao_cadastro"
+   ],
+   "rpcs": [
+    "colaborador_conferencia_resolver"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/conferencia-cadastro",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/consignadoService.ts",
    "camada": "services",
    "exports": [
@@ -4982,7 +5015,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/colaborador-detalhes",
     "components/dashboard",
@@ -6863,7 +6896,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 133,
+   "usado_por": 134,
    "usado_por_modulos": [
     "calculators",
     "components/admin",
@@ -6875,6 +6908,7 @@
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/comissoes",
+    "components/conferencia-cadastro",
     "components/contabilidade",
     "components/contratos",
     "components/descontos",
@@ -7883,7 +7917,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 189,
+   "usado_por": 190,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",
