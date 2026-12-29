@@ -5,7 +5,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { notificarAjustePonto } from '@/services/notificacoesService';
 import { sha256Hex } from '@/utils/hashSeguro';
 import { validateTablePayload } from '@/schemas/validate';
-import { QUEM_DECIDE } from '@/utils/quemDecide';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 export interface SolicitacaoAjuste {
   id: string;
@@ -93,7 +93,9 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
         .single();
 
       if (error?.code === 'PGRST116')
-        throw new Error(`Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`);
+        throw new Error(
+          await motivoDeNaoDecidir(`Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`)
+        );
       if (error) throw error;
       return data;
     },
