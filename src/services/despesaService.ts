@@ -2,6 +2,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { validateUploadFile } from '@/utils/uploadValidation';
 import type { Database, Insertable, Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { QUEM_DECIDE } from '@/utils/quemDecide';
 
 export type DespesaStatus =
   'rascunho' | 'pendente' | 'aprovado' | 'rejeitado' | 'integrado_folha' | 'pago' | 'cancelado';
@@ -14,15 +15,15 @@ export type DespesaComColaborador = Tables<'despesas'> & {
 
 type AprovarDespesaResult = Database['public']['Functions']['aprovar_despesa']['Returns'];
 type RejeitarDespesaResult = Database['public']['Functions']['rejeitar_despesa']['Returns'];
+type CancelarDespesaResult = Database['public']['Functions']['cancelar_despesa_propria']['Returns'];
 
 /** Status de folha que ainda aceitam lançamento de reembolso. */
 export const STATUS_FOLHA_ACEITA_DESPESA = ['aberta', 'calculada'] as const;
 export type StatusFolhaAceita = (typeof STATUS_FOLHA_ACEITA_DESPESA)[number];
 
-// O banco responde igual para despesa já decidida e para a da própria pessoa: a tela diz as duas possibilidades.
 const motivoDaRecusa = (mensagem: string | undefined, padrao: string) =>
   mensagem?.includes('Despesa não encontrada ou não pode ser')
-    ? 'Esta despesa não pode ser decidida por você: já foi decidida ou é a sua. A sua quem decide é o RH.'
+    ? `Você não pode decidir esta despesa: ela já foi decidida, ${QUEM_DECIDE}`
     : mensagem || padrao;
 
 export const despesaService = {
@@ -89,6 +90,13 @@ export const despesaService = {
     const { data, error } = await supabase.rpc('rejeitar_despesa', { _despesa_id: id, _motivo: motivo });
     if (error) throw new Error(motivoDaRecusa(error.message, 'Falha ao rejeitar despesa'));
     return data as RejeitarDespesaResult;
+  },
+
+  /** A própria pessoa cancela a despesa que ainda não foi decidida. A linha continua guardada como cancelada. */
+  async cancelarPropria(id: string): Promise<CancelarDespesaResult> {
+    const { data, error } = await supabase.rpc('cancelar_despesa_propria', { _despesa_id: id });
+    if (error) throw new Error(error.message || 'Falha ao cancelar a despesa');
+    return data as CancelarDespesaResult;
   },
 
   async marcarPago(id: string, empresaId: string): Promise<Tables<'despesas'> | null> {

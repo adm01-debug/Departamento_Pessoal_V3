@@ -63,6 +63,15 @@ describe('despesaService — escritas e storage', () => {
     vi.clearAllMocks();
   });
 
+  it('cancelarPropria chama a função do banco e repassa o motivo da recusa', async () => {
+    mockRpc.mockResolvedValueOnce({ data: { id: 'd1', status: 'cancelado' }, error: null });
+    await expect(despesaService.cancelarPropria('d1')).resolves.toMatchObject({ status: 'cancelado' });
+    expect(mockRpc).toHaveBeenCalledWith('cancelar_despesa_propria', { _despesa_id: 'd1' });
+
+    mockRpc.mockResolvedValueOnce({ data: null, error: { message: 'Só dá para cancelar a própria despesa.' } });
+    await expect(despesaService.cancelarPropria('d1')).rejects.toThrow('Só dá para cancelar a própria despesa.');
+  });
+
   it('criar: aplica defaults de status/tipo e retorna o registro', async () => {
     from().mockReturnValue(makeChain({ data: { id: 'd1' }, error: null }));
     const d = await despesaService.criar({ empresa_id: 'e1', valor: 10 } as never);
@@ -104,7 +113,7 @@ describe('despesaService — escritas e storage', () => {
   ])('%s: recusa do banco vira explicação', async (_acao, message, decidir) => {
     from().mockReturnValue(makeChain({ data: { id: 'd1' }, error: null }));
     mockRpc.mockResolvedValue({ data: null, error: { message } });
-    await expect(decidir()).rejects.toThrow('A sua quem decide é o RH');
+    await expect(decidir()).rejects.toThrow('login ainda não está ligado');
   });
 
   it('rejeitar: exige motivo com 3+ caracteres', async () => {

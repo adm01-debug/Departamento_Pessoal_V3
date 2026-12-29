@@ -1,14 +1,13 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables, Insertable } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { QUEM_DECIDE } from '@/utils/quemDecide';
 
 type SolicitacaoComColaborador = Tables<'solicitacoes_hora_extra'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
 };
 
-// O banco não muda a linha quando quem decide é a própria pessoa: a regra é a do ajuste de ponto.
-const SEM_DECISAO =
-  'Esta hora extra não pode ser decidida por você: já foi decidida ou é a sua. A sua quem decide é o RH.';
+const SEM_DECISAO = `Você não pode decidir esta hora extra: ela já foi decidida, ${QUEM_DECIDE}`;
 
 export const horaExtraService = {
   async listar(empresaId: string): Promise<SolicitacaoComColaborador[]> {
@@ -103,6 +102,6 @@ export const horaExtraService = {
       .eq('id', id)
       .eq('empresa_id', empresaId);
     if (error) throw error;
-    if (count === 0) throw new Error('Nada foi excluído: quem exclui a sua hora extra é o RH.');
+    if (count === 0) throw new Error(`Nada foi excluído: a hora extra não existe mais, ${QUEM_DECIDE}`);
   },
 };

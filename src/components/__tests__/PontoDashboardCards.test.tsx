@@ -178,8 +178,39 @@ describe('PontoPendenciasCard', () => {
     expect(screen.getByText('Solicitações de ajuste')).toBeInTheDocument();
     expect(screen.getByText('Sem batida hoje')).toBeInTheDocument();
 
+    expect(screen.getByText('Solicitações de ajuste')).toBeInTheDocument();
+  });
+
+  // E092: cada pendencia aponta para a aba que a trata. O botao geral escolhe
+  // Ajustes quando existe pedido aguardando analise e Registros caso contrario.
+  it('chama o atalho com o destino de cada pendência', () => {
+    const onRevisar = vi.fn();
+    render(
+      <PontoPendenciasCard
+        jornadasAbertas={2}
+        ajustesPendentes={1}
+        colaboradoresSemRegistro={3}
+        onRevisar={onRevisar}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Solicitações de ajuste/i }));
+    expect(onRevisar).toHaveBeenLastCalledWith('ajustes');
+
+    fireEvent.click(screen.getByRole('button', { name: /Sem batida hoje/i }));
+    expect(onRevisar).toHaveBeenLastCalledWith('registros');
+
     fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
-    expect(onRevisar).toHaveBeenCalledTimes(1);
+    expect(onRevisar).toHaveBeenLastCalledWith('ajustes');
+    expect(onRevisar).toHaveBeenCalledTimes(3);
+  });
+
+  it('o atalho geral cai em Registros quando não há ajuste pendente', () => {
+    const onRevisar = vi.fn();
+    render(<PontoPendenciasCard jornadasAbertas={2} onRevisar={onRevisar} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
+    expect(onRevisar).toHaveBeenCalledWith('registros');
   });
 });
 

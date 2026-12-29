@@ -78,7 +78,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                <div className="flex gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity shrink-0">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
@@ -120,9 +120,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                 <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 <span className="font-body font-medium text-foreground truncate">{c.cargo || '—'}</span>
                 {c.departamento && (
-                  <span className="text-[10px] text-primary font-medium uppercase tracking-wider truncate">
-                    · {c.departamento}
-                  </span>
+                  <span className="text-overline text-primary font-medium r truncate">· {c.departamento}</span>
                 )}
               </div>
 
@@ -131,7 +129,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                   <Calendar className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{formatAdmissao(c.data_admissao)}</span>
                   {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
-                    <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal shrink-0">
+                    <Badge variant="secondary" className="text-badge px-1.5 font-normal shrink-0">
                       {passagensPorId![c.id].quantidadePassagens}ª passagem
                     </Badge>
                   )}

@@ -76,10 +76,48 @@ DO $$ BEGIN PERFORM aprovar_despesa(pg_temp.u('92c9')); END $$;
 SELECT pg_temp.confere(NOT pg_temp.grava(format('UPDATE despesas SET valor = 999 WHERE id = %L', pg_temp.u('92c9'))), 'valor decidido nao muda');
 SELECT pg_temp.confere(pg_temp.grava(format('UPDATE despesas SET status = ''integrado_folha'', integrado_folha_em = now() WHERE id = %L', pg_temp.u('92c9'))) AND pg_temp.grava(format('UPDATE despesas SET status = ''pago'' WHERE id = %L', pg_temp.u('92c9'))), 'despesa aprovada: integra a folha e marca paga');
 
+-- a ligacao do login: f1 e um cadastro vazio, sem login; b2 e o cadastro do proprio RH na empresa B, ainda sem login
+RESET ROLE; SET LOCAL session_replication_role = replica;
+INSERT INTO user_empresas(user_id, empresa_id) VALUES (pg_temp.u('2'), pg_temp.u('b1'));
+INSERT INTO colaboradores(id, empresa_id, nome_completo, cpf, nome_mae, data_admissao, cargo, departamento, salario_base, status)
+VALUES (pg_temp.u('f1'), pg_temp.u('a1'), 'Cadastro Vazio', '12121212121', 'Mae', '2020-01-01', 'Analista', 'RH', 1, 'ativo'),
+       (pg_temp.u('b2'), pg_temp.u('b1'), 'RH Ficticio', '777.777.777-77', 'Mae', '2020-01-01', 'Analista', 'RH', 1, 'ativo');
+UPDATE auth.users SET email_confirmed_at = now() WHERE id IN (pg_temp.u('6'), pg_temp.u('7'));
+SET LOCAL session_replication_role = origin; SET LOCAL ROLE authenticated;
+CREATE FUNCTION pg_temp.cadastro(i text, c text, v text) RETURNS text LANGUAGE sql AS $$ SELECT format('UPDATE colaboradores SET %I = %L WHERE id = %L', c, v, pg_temp.u(i)) $$;
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.cadastro('c2', 'user_id', NULL)) OR pg_temp.grava(pg_temp.cadastro('c2', 'user_id', pg_temp.u('6')::text)) OR pg_temp.grava(pg_temp.cadastro('b2', 'user_id', pg_temp.u('2')::text))), 'nao solta, nao troca e nao escolhe a ligacao do proprio login');
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.cadastro('c2', 'cpf', '13131313131')) OR pg_temp.grava(pg_temp.cadastro('b2', 'cpf', '13131313131'))), 'nao muda o proprio CPF, nem no cadastro da outra empresa');
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.cadastro('f1', 'user_id', pg_temp.u('6')::text)) AND pg_temp.grava(pg_temp.cadastro('f1', 'cpf', '13131313131')) AND pg_temp.grava(pg_temp.cadastro('c2', 'cargo', 'Outro')), 'liga o login de outra pessoa, corrige o CPF de outra pessoa e o resto do proprio cadastro');
+
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000006","role":"authenticated"}';
+SELECT 'papel: RH sem login ligado, escolhendo o cadastro';
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.cadastro('f1', 'user_id', pg_temp.u('6')::text)), 'nao se liga a um cadastro vazio');
+SELECT pg_temp.confere(NOT pg_temp.grava(format('INSERT INTO colaboradores(empresa_id, user_id, nome_completo, cpf, nome_mae, data_admissao, cargo, departamento, salario_base) VALUES (%L, %L, ''X'', ''14141414141'', ''M'', ''2020-01-01'', ''X'', ''X'', 1)', pg_temp.u('a1'), pg_temp.u('6'))), 'nao cria cadastro ja ligado a si');
+DO $$ DECLARE n integer; BEGIN
+  -- o e-mail do login foi trocado acima: ninguem o tem ate a propria conta escrever no cadastro vazio
+  UPDATE colaboradores SET email_corporativo = 'outro@teste.invalid' WHERE id = pg_temp.u('f1');
+  SELECT count(*) INTO n FROM vincular_colaborador_ao_usuario();
+  PERFORM pg_temp.confere(n = 0, 'nao liga pelo e-mail que a propria conta escreveu');
+END $$;
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.aprova('c6')), 'escrever o proprio e-mail num cadastro vazio nao liga nem abre a propria despesa');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000007","role":"authenticated"}';
+SELECT pg_temp.confere((SELECT count(*) = 1 FROM vincular_colaborador_ao_usuario()), 'e-mail escrito por outra pessoa: a ligacao automatica continua');
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c3')) AND NOT pg_temp.grava(pg_temp.aprova('c7')), 'depois de ligado decide pelos outros, nao por si');
+
+-- cancelar a propria despesa
+CREATE FUNCTION pg_temp.cancela(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('SELECT cancelar_despesa_propria(%L)', pg_temp.u('92' || p)) $$;
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.cancela('c7')) AND NOT pg_temp.grava(pg_temp.cancela('c3')), 'gestor cancela a propria despesa pendente, nao a de outro por este caminho');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated"}';
+SELECT 'papel: usuario comum, cancelar';
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.cancela('c3')) OR pg_temp.grava(pg_temp.cancela('c9'))), 'nao cancela a de outra pessoa');
+DO $$ BEGIN PERFORM cancelar_despesa_propria(pg_temp.u('92c4')); END $$;
+SELECT pg_temp.confere((SELECT status = 'cancelado' AND valor = 10 AND aprovado_por IS NULL FROM despesas WHERE id = pg_temp.u('92c4')), 'cancela a propria pendente; a linha fica guardada');
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.cancela('c4')) OR pg_temp.grava(pg_temp.despesa('c4', 'pendente')) OR pg_temp.grava(format('UPDATE despesas SET valor = 1 WHERE id = %L', pg_temp.u('92c4')))), 'cancelada nao volta nem muda');
+
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000005","role":"authenticated"}';
 SELECT 'papel: RH de outra empresa';
 SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.banco('c4')) OR pg_temp.grava(pg_temp.aprova('c4')) OR pg_temp.grava(pg_temp.extra('c4'))), 'nao grava nada desta empresa');
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 SELECT 'papel: administrador';
-SELECT pg_temp.confere(pg_temp.grava(pg_temp.banco('c4')) AND pg_temp.grava(pg_temp.aprova('c4')), 'decide por todos');
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.banco('c4')) AND pg_temp.grava(pg_temp.aprova('c3')) AND pg_temp.grava(pg_temp.cadastro('c4', 'cpf', '15151515151')), 'decide por todos e corrige qualquer cadastro');
 RESET ROLE;

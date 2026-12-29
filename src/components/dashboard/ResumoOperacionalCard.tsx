@@ -122,20 +122,20 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
   return (
     <Card className="flex h-[280px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-2 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="text-heading flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
             <ClipboardList className="h-4 w-4" />
           </div>
           Resumo Operacional
         </CardTitle>
-        <p className="text-overline text-muted-foreground/60 mt-0.5 normal-case tracking-normal">
+        <p className="text-overline text-muted-foreground mt-0.5 normal-case tracking-normal">
           Hoje é um bom dia para manter o foco!
         </p>
       </CardHeader>
       {/* Divisória de cabeçalho — mesma barrinha arredondada da cruz abaixo,
           separando o bloco título/subtítulo da área de dados. */}
       <div className="mx-3 mb-2 h-1 shrink-0 rounded-full bg-border/60" />
-      <CardContent className="flex min-h-0 flex-1 flex-col p-3 pt-0">{grid}</CardContent>
+      <CardContent className="flex min-h-0 flex-1 flex-col p-4 pt-0">{grid}</CardContent>
     </Card>
   );
 }

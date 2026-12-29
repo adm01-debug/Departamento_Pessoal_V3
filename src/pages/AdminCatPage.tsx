@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { rotulo } from '@/constants/rotulos';
 import { useQuery } from '@tanstack/react-query';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,9 +17,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { AlertTriangle, FileText, Plus, Send, ShieldAlert, Clock, Skull, Pencil } from 'lucide-react';
+import { AlertTriangle, Clock, FileText, FileWarning, Pencil, Plus, Send, ShieldAlert, Skull } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { validateTablePayload } from '@/schemas/validate';
 import { catParaForm, opcaoValida, podeEditarCat, prazoLimiteCat, vazioParaNull } from './adminCatEdicao';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const CAT_FORM_COLUMNS =
   'colaborador_id,data_acidente,hora_acidente,tipo_acidente,tipo_cat,cid_principal,parte_corpo_atingida,agente_causador,local_acidente,tipo_local,situacao_geradora,minutos_trabalhados_antes,houve_afastamento,dias_afastamento_estimado,houve_obito,houve_internacao,ultimo_dia_trabalhado,observacoes';
@@ -241,7 +246,7 @@ export default function AdminCatPage() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
         <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
-        <Icon className={`h-4 w-4 ${tone}`} />
+        <Icon className={`h-4 w-4 shrink-0 ${tone}`} />
       </CardHeader>
       <CardContent>
         <div className="text-data">{String(value ?? 0)}</div>
@@ -250,17 +255,12 @@ export default function AdminCatPage() {
   );
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <ShieldAlert className="w-7 text-destructive" />
-            CAT Eletrônica (S-2210)
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal.
-          </p>
-        </div>
+    <PageLayout
+      title="CAT Eletrônica (S-2210)"
+      description="Comunicação de Acidente de Trabalho — envio ao eSocial dentro do prazo legal."
+      icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
+      backTo="/sst"
+      actions={
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>
             <Button>
@@ -268,7 +268,7 @@ export default function AdminCatPage() {
               Nova CAT
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingId ? 'Corrigir CAT (antes da transmissão)' : 'Registrar CAT'}</DialogTitle>
             </DialogHeader>
@@ -409,8 +409,8 @@ export default function AdminCatPage() {
             </form>
           </DialogContent>
         </Dialog>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {kpi('Total', dashboard.total_cats, FileText, 'text-primary')}
         {kpi('Pendentes envio', dashboard.pendentes_envio, Clock, 'text-warning')}
@@ -426,9 +426,19 @@ export default function AdminCatPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-muted-foreground">Carregando…</p>
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
+          ) : catsQuery.isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as CATs"
+              onTentarNovamente={() => void catsQuery.refetch()}
+            />
           ) : cats.length === 0 ? (
-            <p className="text-muted-foreground text-sm">Nenhuma CAT registrada.</p>
+            <EmptyState className="py-12" icon={FileWarning} title="Nenhuma CAT registrada" />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -454,7 +464,7 @@ export default function AdminCatPage() {
                         <td>{c.colaborador_id ? (nomeColab.get(c.colaborador_id) ?? '—') : '—'}</td>
                         <td>{new Date(c.data_acidente).toLocaleString('pt-BR')}</td>
                         <td>
-                          <Badge variant="outline">{c.tipo_acidente}</Badge>
+                          <Badge variant="outline">{rotulo(c.tipo_acidente)}</Badge>
                         </td>
                         <td className="font-mono text-xs">{c.cid_principal ?? '—'}</td>
                         <td className={atrasada ? 'text-destructive font-medium' : ''}>
@@ -491,6 +501,6 @@ export default function AdminCatPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 }

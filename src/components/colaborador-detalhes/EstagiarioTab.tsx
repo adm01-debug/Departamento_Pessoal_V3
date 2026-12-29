@@ -8,6 +8,7 @@ import { Edit2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDadosEstagiario, useSalvarDadosEstagiario } from '@/hooks/useTabelasReferencia';
 import { useSyncedState } from '@/hooks/useSyncedState';
+import { formatDate } from '@/utils/format';
 
 interface EstagiarioData {
   instituicao_nome?: string;
@@ -84,7 +85,7 @@ export function EstagiarioTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Dados de Estagiário</CardTitle>
+        <CardTitle className="text-heading">Dados de Estagiário</CardTitle>
         {data && !editing && (
           <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
             <Edit2 className="mr-1 h-4 w-4" />
@@ -118,7 +119,8 @@ export function EstagiarioTab({ colaboradorId }: { colaboradorId: string }) {
             <div>
               <p className="text-xs text-muted-foreground">Período</p>
               <p className="font-medium">
-                {(data as EstagiarioData).data_inicio} a {(data as EstagiarioData).data_fim || '...'}
+                {formatDate((data as EstagiarioData).data_inicio)} a{' '}
+                {(data as EstagiarioData).data_fim ? formatDate((data as EstagiarioData).data_fim) : '...'}
               </p>
             </div>
             <div>

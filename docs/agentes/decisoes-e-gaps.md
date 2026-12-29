@@ -123,8 +123,8 @@ confirme no repo/GitHub antes de agir.
   `environment: production`); W78 (`canonical-sql-diag`: `statement_timeout` + `SET LOCAL ROLE`, W23 pendente);
   W66/W72/W80/W92 (canônicos + dependência do E2E + relatório semanal).
 - **Dados mock no canônico** (W58/W59/W60, sessão 9): seed de empresa + colaboradores + folha aplicado ao vivo na
-  empresa sintética do canônico (CNPJ `00000000000191`), com aval do dono para validação de design; limpeza via
-  `e2e/cleanup/seed-cleanup.spec.ts`. Não tratar como dado real.
+  empresa sintética do canônico (CNPJ `00000000000191`), com aval do dono para validação de design. Não tratar como dado real.
+  Desde 27/12/2026 nada disso é apagado: o passo de limpeza saiu do E2E e `ensure-fixtures.mjs` só cria o que falta.
 - **Secrets obsoletos** (W29, PR #247): os identificadores públicos `VITE_SUPABASE_*` (URL + chave anon, 12
   ocorrências) migraram de `secrets` para `vars`; o dono deve apagar os secrets de repositório antigos.
 

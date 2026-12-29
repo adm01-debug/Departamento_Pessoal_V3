@@ -284,5 +284,5 @@ UPDATE public.colaboradores SET nome_social='Nome Social', supervisor_id='000000
 UPDATE public.colaboradores SET status='desligado', data_desligamento=current_date WHERE id='00000000-0000-4000-8000-0000000000c9';
 SELECT pg_temp.confere('diretorio: '||n||' nao le', r LIKE 'permission denied%', r) FROM (SELECT n, pg_temp.tenta(n,'SELECT * FROM public.promo_colaboradores_publicos()') r FROM unnest(ARRAY['4','3','2','1']) n) t;
 SET LOCAL ROLE service_role;
-SELECT CASE WHEN count(*)=2 AND bool_or(nome='Nome Social' AND gestor_nome='Gestor Ficticio' AND email='comum@promobrindes.com.br' AND status='ativo') AND bool_and(email IS NULL OR email LIKE '%@promobrindes.com.br') THEN 'ok: diretorio: servico le quem trabalha, com nome social, gestor e so e-mail da empresa' ELSE 'FALHOU: diretorio' END FROM public.promo_colaboradores_publicos();
+SELECT CASE WHEN count(*)=2 AND bool_or(nome='Nome Social' AND gestor_nome='Gestor Ficticio' AND email='comum@promobrindes.com.br' AND status='ativo') AND bool_and(email IS NULL OR email LIKE '%@promobrindes.com.br') THEN 'ok: diretorio: servico le quem trabalha, com nome social, gestor e so e-mail da empresa' ELSE 'FALHOU: diretorio' END FROM public.promo_colaboradores_publicos() WHERE nome<>'RH Ficticio';
 RESET ROLE;

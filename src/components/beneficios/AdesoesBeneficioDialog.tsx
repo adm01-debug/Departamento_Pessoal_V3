@@ -75,6 +75,8 @@ export function AdesoesBeneficioDialog({
   const [novoColaborador, setNovoColaborador] = useState('');
   const [inicio, setInicio] = useState('');
   const [valor, setValor] = useState('');
+  /** Adesão escolhida para encerrar: o diálogo só abre com clique explícito. */
+  const [adesaoParaEncerrar, setAdesaoParaEncerrar] = useState<AdesaoRow | null>(null);
 
   const { data: adesoes = [], isLoading } = useQuery({
     queryKey: ['beneficio-adesoes', beneficioId],
@@ -185,9 +187,9 @@ export function AdesoesBeneficioDialog({
         onOpenChange(aberto);
       }}
     >
-      <DialogContent className="max-w-3xl">
+      <DialogContent size="lg">
         <DialogHeader>
-          <DialogTitle className="font-display">Adesões — {beneficio?.nome ?? ''}</DialogTitle>
+          <DialogTitle>Adesões — {beneficio?.nome ?? ''}</DialogTitle>
           <DialogDescription className="font-body">
             Quem recebe este plano. Valor do plano: {formatCurrency(beneficio?.valor ?? null)} — a adesão pode ter valor
             próprio.
@@ -301,8 +303,7 @@ export function AdesoesBeneficioDialog({
                               size="sm"
                               className="rounded-xl font-body h-8 text-xs"
                               aria-label={`Encerrar adesão de ${nome}`}
-                              disabled={encerrar.isPending}
-                              onClick={() => encerrar.mutate(a)}
+                              onClick={() => setAdesaoParaEncerrar(a)}
                             >
                               Encerrar
                             </Button>
@@ -333,6 +334,31 @@ export function AdesoesBeneficioDialog({
           </div>
         )}
       </DialogContent>
+
+      <ConfirmDialog
+        abertoExterno={!!adesaoParaEncerrar}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setAdesaoParaEncerrar(null);
+        }}
+        titulo={`Encerrar a adesão de ${adesaoParaEncerrar?.colaborador?.nome_completo ?? adesaoParaEncerrar?.colaborador_id ?? ''}?`}
+        descricao={
+          adesaoParaEncerrar?.data_fim
+            ? `O histórico fica guardado, com ${formatData(adesaoParaEncerrar.data_fim)} como fim.`
+            : 'O histórico fica guardado, com a data de hoje como fim.'
+        }
+        textoConfirmar="Encerrar"
+        pendente={!!adesaoParaEncerrar && encerrar.isPending}
+        onConfirm={async () => {
+          if (!adesaoParaEncerrar) return;
+          try {
+            await encerrar.mutateAsync(adesaoParaEncerrar);
+          } catch {
+            /* toast no onError da mutation */
+          } finally {
+            setAdesaoParaEncerrar(null);
+          }
+        }}
+      />
     </Dialog>
   );
 }

@@ -277,7 +277,7 @@ export function PagamentosTabela({
                   <span className="inline-flex min-w-0 items-center gap-0.5">
                     {coluna.label}
                     {coluna.ordenavel && (
-                      <ArrowUpDown className="h-2.5 w-2.5 shrink-0 text-muted-foreground/40" aria-hidden />
+                      <ArrowUpDown className="h-2.5 w-2.5 shrink-0 text-muted-foreground" aria-hidden />
                     )}
                   </span>
                 </div>

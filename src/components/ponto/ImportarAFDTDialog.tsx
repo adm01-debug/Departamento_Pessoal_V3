@@ -1,4 +1,5 @@
-import { useState, useRef } from 'react';
+import { Label } from '@/components/ui/label';
+import { useState, useRef, useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { ACAO_IMPORTAR_AFDT } from './acoesCabecalhoPonto';
 import {
@@ -16,6 +17,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { formatDate } from '@/utils/format';
 
 type Tipo = 'AFDT' | 'ACJEF' | 'AEJ';
 
@@ -30,6 +32,8 @@ interface Resultado {
 }
 
 export function ImportarAFDTDialog() {
+  const idTipo = useId();
+  const idArquivo = useId();
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
   const [tipo, setTipo] = useState<Tipo>('AFDT');
@@ -143,7 +147,7 @@ export function ImportarAFDTDialog() {
           Importar AFDT/ACJEF
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>
@@ -153,9 +157,11 @@ export function ImportarAFDTDialog() {
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-muted-foreground">Tipo de arquivo</label>
+            <Label htmlFor={idTipo} className="text-xs font-bold uppercase text-muted-foreground">
+              Tipo de arquivo
+            </Label>
             <Select value={tipo} onValueChange={(v) => setTipo(v as Tipo)}>
-              <SelectTrigger>
+              <SelectTrigger id={idTipo}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -167,9 +173,12 @@ export function ImportarAFDTDialog() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-muted-foreground">Arquivo (.txt)</label>
+            <Label htmlFor={idArquivo} className="text-xs font-bold uppercase text-muted-foreground">
+              Arquivo (.txt)
+            </Label>
             <input
               ref={fileRef}
+              id={idArquivo}
               type="file"
               accept=".txt,text/plain"
               className="block w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
@@ -207,7 +216,7 @@ export function ImportarAFDTDialog() {
                   <>
                     <dt className="text-muted-foreground">Período</dt>
                     <dd className="tabular-nums">
-                      {resultado.periodo.inicio} → {resultado.periodo.fim}
+                      {formatDate(resultado.periodo.inicio)} → {formatDate(resultado.periodo.fim)}
                     </dd>
                   </>
                 )}
