@@ -9,7 +9,7 @@
 DO $antes$
 BEGIN
   IF to_regprocedure('public.sou_gestor_direto(uuid)') IS NULL
-     OR (SELECT prosrc FROM pg_proc WHERE oid = 'public.pode_decidir_ajuste_ponto(uuid,uuid)'::regprocedure) NOT LIKE '%eu.user_id = auth.uid()%' THEN
+     OR (SELECT prosrc FROM pg_proc WHERE oid = 'public.pode_decidir_ajuste_ponto(uuid,uuid)'::regprocedure) NOT LIKE '%public.sou_esta_pessoa(%' THEN
     RAISE EXCEPTION 'aplique antes a 20261227182000 e a 20261229120000';
   END IF;
 END
@@ -35,6 +35,7 @@ BEGIN
       ('registros_ponto',           'false',                                       'false'),
       ('batidas_ponto',             'false',                                       'false'),
       ('banco_horas',               'false',                                       'false'),
+      ('controle_acesso',           'false',                                       'false'),
       ('ajustes_ponto',             'status::text = ''pendente'' AND aprovado_por IS NULL AND aprovado_em IS NULL', 'false'),
       ('solicitacoes_ajuste_ponto', 'status::text = ''pendente''',                 'status::text IN (''pendente'', ''cancelada'')'),
       ('solicitacoes_hora_extra',   'status::text = ''pendente''',                 'false')
@@ -74,8 +75,21 @@ DROP POLICY IF EXISTS porta_da_equipe_le ON public.fila_processamento;
 CREATE POLICY porta_da_equipe_le ON public.fila_processamento AS RESTRICTIVE FOR SELECT TO authenticated
   USING ((SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR usuario_id = auth.uid());
 
--- 3. QUEM ESTA FORA: o gestor, so de quem responde a ele ---------------------------------------------
--- O diretorio (colaboradores_publicos) continua dizendo "ausente" para a empresa; as datas, so para a equipe.
+-- 3. LISTA DE PESSOAS E QUEM ESTA FORA: o gestor, so de quem responde a ele ---------------------------------
+-- As regras das outras tabelas que listam a equipe por colaboradores_publicos acompanham.
+CREATE OR REPLACE VIEW public.colaboradores_publicos
+WITH (security_invoker = false, security_barrier = true) AS
+SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento,
+       CASE WHEN c.status::text IN ('ferias', 'afastado') AND current_user = 'authenticated'
+                 AND c.user_id IS DISTINCT FROM auth.uid() AND NOT COALESCE(public.pode_gerir_rh(c.empresa_id), false)
+            THEN ('ausente'::text)::public.status_colaborador ELSE c.status END AS status,
+       c.foto_url, c.matricula
+  FROM public.colaboradores c
+ WHERE current_user IN ('postgres', 'service_role', 'supabase_admin')
+    OR (current_user = 'authenticated' AND (c.user_id = auth.uid() OR public.pode_gerir_rh(c.empresa_id) OR public.sou_gestor_direto(c.id)));
+COMMENT ON VIEW public.colaboradores_publicos IS
+  'Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH ve a empresa; gestor, quem responde a ele; os demais, a si mesmos. Para quem nao e do RH, ferias e afastado aparecem como ausente. Nao acrescentar dado pessoal.';
+
 CREATE OR REPLACE VIEW public.ausencias_da_equipe
 WITH (security_invoker = false, security_barrier = true) AS
 SELECT p.id AS colaborador_id, p.empresa_id, p.nome_completo, a.data_inicio, a.data_fim
@@ -102,12 +116,7 @@ AS $$
   SELECT COALESCE(public.is_admin(auth.uid()), false)
       OR ((COALESCE(public.pode_gerir_rh(_empresa_id), false) OR COALESCE(public.sou_gestor_direto(_colaborador_id), false))
           AND EXISTS (SELECT 1 FROM public.colaboradores eu WHERE eu.user_id = auth.uid() AND eu.status::text <> 'desligado')
-          -- a mesma pessoa pode ter cadastro em mais de uma empresa: compara tambem o CPF
-          AND NOT EXISTS (
-            SELECT 1 FROM public.colaboradores eu JOIN public.colaboradores p ON p.id = _colaborador_id
-             WHERE eu.user_id = auth.uid()
-               AND (p.id = eu.id OR p.user_id = eu.user_id
-                    OR NULLIF(regexp_replace(p.cpf, '\D', '', 'g'), '') = NULLIF(regexp_replace(eu.cpf, '\D', '', 'g'), ''))));
+          AND NOT public.sou_esta_pessoa(_colaborador_id));
 $$;
 COMMENT ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) IS
   'Decisao sobre ponto, banco de horas, hora extra e despesa de uma pessoa: administrador; RH da empresa e gestor direto, com login ligado a um cadastro, nunca pela propria pessoa.';
@@ -127,7 +136,8 @@ BEGIN
        '(COALESCE(public.sou_gestor_direto(r.colaborador_id), false) AND r.status::text IN (''rascunho'', ''sugerido_gestor''))'),
       ('public.programacao_ferias_rejeitar(uuid,text)', 'public.has_role(auth.uid(),''gestor'')',
        '(COALESCE(public.sou_gestor_direto(r.colaborador_id), false) AND r.status::text IN (''rascunho'', ''sugerido_gestor''))'),
-      ('public.get_colaborador_banco_horas(uuid)', 'public.pode_gerir_pessoas(v_empresa_id)', 'COALESCE(public.sou_gestor_direto(p_colaborador_id), false)')
+      ('public.get_colaborador_banco_horas(uuid)', 'public.pode_gerir_pessoas(v_empresa_id)', 'COALESCE(public.sou_gestor_direto(p_colaborador_id), false)'),
+      ('public.colaboradores_visiveis()', 'public.pode_gerir_pessoas(c.empresa_id)', 'public.sou_gestor_direto(c.id)')
     ) t(funcao, de, para)
   LOOP
     v_def := pg_get_functiondef(f.funcao::regprocedure);

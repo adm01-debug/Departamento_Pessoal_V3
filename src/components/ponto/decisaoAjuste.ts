@@ -4,7 +4,7 @@
  */
 import { supabase } from '@/integrations/supabase/client';
 import { validateTablePayload } from '@/schemas/validate';
-import { QUEM_DECIDE } from '@/utils/quemDecide';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 /**
  * A solicitação já havia sido decidida quando o UPDATE chegou ao banco (etapa
@@ -12,8 +12,8 @@ import { QUEM_DECIDE } from '@/utils/quemDecide';
  * uma falha de infraestrutura, por isso tem tipo próprio.
  */
 export class AjusteJaDecididoError extends Error {
-  constructor() {
-    super(`Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`);
+  constructor(motivo = `Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`) {
+    super(motivo);
     this.name = 'AjusteJaDecididoError';
   }
 }
@@ -63,7 +63,8 @@ export async function decidirSolicitacaoAjuste(
     .select('id');
 
   if (updateError) throw updateError;
-  if (!atualizadas || atualizadas.length === 0) throw new AjusteJaDecididoError();
+  if (!atualizadas || atualizadas.length === 0)
+    throw new AjusteJaDecididoError(await motivoDeNaoDecidir(new AjusteJaDecididoError().message));
 
   if (finalStatus === 'aprovada') {
     const { error: applyError } = await client.rpc('processar_ajuste_aprovado', {

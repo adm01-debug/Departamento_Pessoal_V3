@@ -370,9 +370,11 @@ export default function FeriasPage() {
             <TabsTrigger value="calendario" className="gap-2 font-display">
               <CalendarDays className="h-4 w-4" /> Calendário
             </TabsTrigger>
-            <TabsTrigger value="periodos" className="gap-2 font-display">
-              <History className="h-4 w-4" /> Períodos Aquisitivos
-            </TabsTrigger>
+            {!soGestor && (
+              <TabsTrigger value="periodos" className="gap-2 font-display">
+                <History className="h-4 w-4" /> Períodos Aquisitivos
+              </TabsTrigger>
+            )}
             <TabsTrigger value="coletivas" className="gap-2 font-display">
               <FileDown className="h-4 w-4" /> Coletivas
             </TabsTrigger>

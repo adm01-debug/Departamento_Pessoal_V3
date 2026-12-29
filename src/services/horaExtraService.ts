@@ -1,7 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables, Insertable } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
-import { QUEM_DECIDE } from '@/utils/quemDecide';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 type SolicitacaoComColaborador = Tables<'solicitacoes_hora_extra'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
@@ -60,7 +60,7 @@ export const horaExtraService = {
       .select()
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error(SEM_DECISAO);
+    if (!data) throw new Error(await motivoDeNaoDecidir(SEM_DECISAO));
     return data;
   },
 
@@ -90,7 +90,7 @@ export const horaExtraService = {
       .select()
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error(SEM_DECISAO);
+    if (!data) throw new Error(await motivoDeNaoDecidir(SEM_DECISAO));
     return data;
   },
 
@@ -102,6 +102,7 @@ export const horaExtraService = {
       .eq('id', id)
       .eq('empresa_id', empresaId);
     if (error) throw error;
-    if (count === 0) throw new Error(`Nada foi excluído: a hora extra não existe mais, ${QUEM_DECIDE}`);
+    if (count === 0)
+      throw new Error(await motivoDeNaoDecidir(`Nada foi excluído: a hora extra não existe mais, ${QUEM_DECIDE}`));
   },
 };
