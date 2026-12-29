@@ -110,7 +110,7 @@ export interface CalcularRescisaoParams {
   /** Art. 480 CLT: perdas reais apuradas do empregador (teto = art. 479). */
   indenizacao_art_480_prejuizo?: number;
   /** 13º do ano da saída já pago. Sem resposta, o cálculo é recusado. */
-  decimo_terceiro_pago?: { valor: number; quitado: boolean };
+  decimo_terceiro_pago?: { primeira: number; segunda: number };
 }
 
 export const rescisaoService = {

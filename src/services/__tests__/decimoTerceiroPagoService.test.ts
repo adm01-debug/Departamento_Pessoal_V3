@@ -54,7 +54,7 @@ describe('lerDecimoTerceiroPago', () => {
       error: null,
     };
     const r = await ler();
-    expect(r).toMatchObject({ valor: 3600, quitado: true });
+    expect(r).toMatchObject({ primeira: 1800, segunda: 1800 });
     expect(semEspacoFixo(r?.origem)).toEqual([
       '1ª parcela, folha de 11/2026: R$ 1.800,00',
       '2ª parcela, folha de 12/2026: R$ 1.800,00',
@@ -71,7 +71,7 @@ describe('lerDecimoTerceiroPago', () => {
       error: null,
     };
     const r = await ler();
-    expect(r).toMatchObject({ valor: 1500, quitado: false });
+    expect(r).toMatchObject({ primeira: 1500, segunda: 0 });
     expect(r?.aConferir).toBeUndefined();
   });
 
@@ -82,7 +82,7 @@ describe('lerDecimoTerceiroPago', () => {
       ],
       error: null,
     };
-    expect(await ler()).toMatchObject({ valor: 0, aConferir: expect.stringMatching(/férias de 07\/2026/) });
+    expect(await ler()).toMatchObject({ primeira: 0, aConferir: expect.stringMatching(/férias de 07\/2026/) });
   });
 
   it('2ª parcela com o 13º cheio e a 1ª em desconto: vale o cheio, sem somar duas vezes', async () => {
@@ -103,12 +103,20 @@ describe('lerDecimoTerceiroPago', () => {
       error: null,
     };
     const r = await ler();
-    expect(r).toMatchObject({ valor: 3600, quitado: true });
+    expect(r).toMatchObject({ primeira: 1800, segunda: 1800 });
     expect(r?.aConferir).toBeUndefined();
 
     // Sem a 1ª registrada, não dá para saber se falta metade.
     h.tabelas.ferias = { data: [], error: null };
     expect((await ler())?.aConferir).toMatch(/não tem a 1ª/);
+  });
+
+  it('13º inteiro pago em novembro é adiantamento, mesmo na folha da 2ª parcela', async () => {
+    h.tabelas.folhas_pagamento = { data: [{ id: 'f2', tipo: '13_segunda', competencia: '2026-11' }], error: null };
+    h.tabelas.holerites = { data: [{ folha_id: 'f2', total_proventos: 3600, liquido: 3600 }], error: null };
+    const r = await ler();
+    expect(r).toMatchObject({ primeira: 3600, segunda: 0 });
+    expect(r?.aConferir).toBeUndefined();
   });
 
   it('erro de leitura não vira "nada pago"', async () => {

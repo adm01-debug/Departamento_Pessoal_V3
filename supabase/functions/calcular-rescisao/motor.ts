@@ -170,8 +170,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   }
 
   // 6. FGTS + multa (Art. 18 Lei 8.036/90) — multa FORA do líquido (GRRF).
-  // A 1ª parcela do 13º já teve o depósito quando foi paga.
-  const fgtsRescisao = trunc2(Math.max(0, saldoSalario + avisoIndenizado + decimoTerceiro - decimo.adiantamento) * 0.08);
+  const fgtsRescisao = trunc2(Math.max(0, saldoSalario + avisoIndenizado + decimo.baseFgts) * 0.08);
   let multaFGTS = 0;
   // A multa de 40% só existe em dispensa sem justa causa: o término no prazo
   // natural (ou o pedido do empregado) não é dispensa — saque sem multa.
@@ -239,6 +238,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     decimoTerceiro,
     decimoTerceiroAnoSeguinte: decimo.valorAnoSeguinte,
     adiantamentoDecimoTerceiro: decimo.adiantamento,
+    decimoTerceiroPagoAMais: decimo.pagoAMais,
     indenizacaoArt479,
     indenizacaoArt480,
     multa477,

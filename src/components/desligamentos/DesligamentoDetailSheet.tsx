@@ -46,6 +46,7 @@ import { gerarPDFRescisao, mapearResultadoDeDesligamento } from '@/utils/rescisa
 import { safeErrorMessage } from '@/utils/safeError';
 import { normalizarTipoRescisao } from '@/utils/rescisaoCalc';
 import { cn } from '@/lib/utils';
+import { avisoPagoAMais } from '@/utils/rescisaoVerbas';
 import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
 import { AssinaturaRescisao } from './AssinaturaRescisao';
@@ -88,7 +89,7 @@ interface ParametrosCalculo {
   data_fim_contrato?: string;
   termino_iniciativa?: 'empregador' | 'empregado' | 'natural';
   indenizacao_art_480_prejuizo?: number;
-  decimo_terceiro_pago?: { valor: number; quitado: boolean; ano?: number };
+  decimo_terceiro_pago?: { primeira: number; segunda: number; ano?: number };
 }
 
 type Icone = ComponentType<{ className?: string }>;
@@ -758,6 +759,12 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   </div>
                 )}
               </SecaoCard>
+
+              {avisoPagoAMais(d.detalhes_calculo) ? (
+                <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
+                  {avisoPagoAMais(d.detalhes_calculo)}
+                </p>
+              ) : null}
 
               <div className="grid grid-cols-3 gap-2">
                 <KpiCard

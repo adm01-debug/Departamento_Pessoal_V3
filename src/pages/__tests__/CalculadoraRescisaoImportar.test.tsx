@@ -29,7 +29,7 @@ vi.mock('@/hooks/useDataAccessLog', () => ({ useDataAccessLog: () => undefined }
 vi.mock('@/services/piiAccessLogService', () => ({ registrarAcessoPII: vi.fn(async () => undefined) }));
 vi.mock('@/services/edgeFunctionsService', () => ({ edgeFunctionsService: { calcularRescisao: vi.fn() } }));
 /** 13º que a folha registrou para a pessoa importada; nulo = sem registro. */
-let pagoNaFolha: { valor: number; quitado: boolean; origem: string[] } | null = null;
+let pagoNaFolha: { primeira: number; segunda: number; origem: string[] } | null = null;
 vi.mock('@/services/decimoTerceiroPagoService', () => ({ lerDecimoTerceiroPago: async () => pagoNaFolha }));
 vi.mock('@/utils/rescisaoPDF', () => ({
   gerarPDFRescisao: vi.fn(),
@@ -115,7 +115,7 @@ beforeEach(() => {
   buildersDesligamentos.length = 0;
   colaboradorImportado = null;
   erroNoImport = false;
-  pagoNaFolha = { valor: 500, quitado: false, origem: ['1ª parcela'] };
+  pagoNaFolha = { primeira: 500, segunda: 0, origem: ['1ª parcela'] };
 });
 
 beforeAll(() => {

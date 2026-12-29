@@ -166,7 +166,7 @@ describe('rescisaoService', () => {
           salario_base: 3000,
           data_desligamento: '2026-06-01',
           tipo: 'sem_justa_causa',
-          decimo_terceiro_pago: { valor: 1000, quitado: false },
+          decimo_terceiro_pago: { primeira: 1000, segunda: 0 },
         },
         'empresa-uuid-1'
       );
@@ -181,7 +181,7 @@ describe('rescisaoService', () => {
       // A resposta fica gravada com o ano, para o recálculo.
       expect(payload.detalhes_calculo).toMatchObject({
         adiantamentoDecimoTerceiro: 1000,
-        _parametros: { decimo_terceiro_pago: { valor: 1000, quitado: false, ano: 2026 } },
+        _parametros: { decimo_terceiro_pago: { primeira: 1000, segunda: 0, ano: 2026 } },
       });
       // O embed de colaborador não pode voltar a pedir `nome` (é
       // `nome_completo`) nem `dependentes_irrf` (é `dependentes.para_irrf`).

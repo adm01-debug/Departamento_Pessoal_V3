@@ -225,13 +225,10 @@ export interface LinhaBaseCalculo {
  */
 export function montarBaseCalculo(result: RescisaoResult, saldoFGTS: number): LinhaBaseCalculo[] {
   const base13 = Math.round((result.saldoSalario + result.decimoTerceiro) * 100) / 100;
-  const baseFGTS =
-    Math.round(
-      Math.max(
-        0,
-        result.saldoSalario + result.avisoIndenizado + result.decimoTerceiro - (result.adiantamentoDecimoTerceiro ?? 0)
-      ) * 100
-    ) / 100;
+  // A 1ª parcela do 13º já teve o depósito; a 2ª ainda não.
+  const baseFgtsDo13 =
+    result.decimoTerceiro - (result.adiantamentoDecimoTerceiro ?? 0) + (result.decimoTerceiroPago?.segunda ?? 0);
+  const baseFGTS = Math.round(Math.max(0, result.saldoSalario + result.avisoIndenizado + baseFgtsDo13) * 100) / 100;
 
   return [
     { descricao: 'INSS (saldo + 13º)', base: base13, encargo: result.inss },
