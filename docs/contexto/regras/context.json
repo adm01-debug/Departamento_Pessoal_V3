@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6a8a944c0100c3da07a9cf865c60c7f06fc21a3",
+  "sha": "e009ca26289d13766321438a060854db36480502",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 07:35 UTC",
+  "generated_at": "2026-12-29 08:02 UTC",
   "files_total": 5655,
   "code_files": 4901,
   "code_lines": 727025
  },
  "version": "1.3.2",
- "facts_hash": "b7c55e45310f296f",
+ "facts_hash": "08b0dcd4d1816322",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "1.65.2",
+    "version": "1.66.0",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -428349,10 +428349,20 @@
   }
  },
  "git": {
-  "sha": "f6a8a944c0100c3da07a9cf865c60c7f06fc21a3",
+  "sha": "e009ca26289d13766321438a060854db36480502",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e009ca2",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "f6a8a94",
     "date": "2026-12-29",
@@ -429583,209 +429593,27 @@
      "src/services/edgeFunctionsService.ts",
      "supabase/functions/_shared/money.ts"
     ]
-   },
-   {
-    "sha": "a159bac",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)",
-    "files": [
-     ".env.example",
-     "docs/agentes/decisoes-e-gaps.md",
-     "e2e/authenticated/esocial.spec.ts",
-     "e2e/authenticated/post-cutover-smoke.spec.ts",
-     "inventario/estado/rotas.json",
-     "scripts/autofix/regras/catalogo.mjs",
-     "scripts/training-images-local/edge-http-test.mjs",
-     "src/App.tsx",
-     "src/calculators/__tests__/beneficios.test.ts",
-     "src/calculators/__tests__/exercicio-2027.test.ts",
-     "src/calculators/__tests__/ferias-dobra-137.test.ts",
-     "src/calculators/__tests__/ferias-paridade-115.test.ts",
-     "src/calculators/__tests__/folhaCompleta.test.ts",
-     "src/calculators/__tests__/impostos.test.ts",
-     "src/calculators/__tests__/passivoTrabalhista.test.ts",
-     "src/calculators/__tests__/scenarios.test.ts",
-     "src/calculators/beneficios.ts",
-     "src/calculators/folhaCompleta.ts",
-     "src/calculators/impostos.ts",
-     "src/calculators/passivoTrabalhista.ts",
-     "src/calculators/rescisao.ts",
-     "src/calculators/tabelas.ts",
-     "src/components/__tests__/FeriasInsights.test.tsx",
-     "src/components/admissoes/AdmissoesDashboard.tsx",
-     "src/components/admissoes/admissoesDerivacoes.ts",
-     "src/components/afastamentos/AfastamentoTable.tsx",
-     "src/components/afastamentos/AfastamentoTimeline.tsx",
-     "src/components/avaliacao/FeedbacksTab.tsx",
-     "src/components/avaliacao/desempenhoComum.ts",
-     "src/components/colaborador-detalhes/BeneficiosTab.tsx",
-     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-     "src/components/colaborador-detalhes/historico/JourneySummary.tsx",
-     "src/components/contratos/ContratosVencendoPanel.tsx",
-     "src/components/contratos/ProrrogarContratoDialog.tsx",
-     "src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
-     "src/components/descontos/AdiantamentosTable.tsx",
-     "src/components/desligamentos/DesligamentoKPIs.tsx",
-     "src/components/epis/EpiEntregasTable.tsx",
-     "src/components/ferias/CalendarioFerias.tsx",
-     "src/components/ferias/FeriasAlertasPagamentoCard.tsx",
-     "src/components/ferias/FeriasColetivasTab.tsx",
-     "src/components/ferias/FeriasDashboard.tsx",
-     "src/components/ferias/FeriasForm.tsx",
-     "src/components/ferias/FeriasInsights.tsx",
-     "src/components/ferias/FeriasReconciliacaoCard.tsx",
-     "src/components/ferias/FeriasRelatorioDialog.tsx",
-     "src/components/ferias/FeriasTable.tsx",
-     "src/components/ferias/GerenciamentoPeriodos.tsx",
-     "src/components/ferias/programacao/CardProgramacao.tsx",
-     "src/components/folha/Simulador13Dialog.tsx",
-     "src/components/medidas-disciplinares/MedidasKanban.tsx",
-     "src/components/medidas-disciplinares/MedidasTimeline.tsx",
-     "src/components/obrigacoes/FgtsDigitalTable.tsx",
-     "src/components/obrigacoes/GuiasTable.tsx",
-     "src/components/pesquisas/pesquisasComum.ts",
-     "src/components/recrutamento/analyticsComum.ts",
-     "src/components/sst/GerarPgrButton.tsx",
-     "src/components/sst/SSTDocumentosTecnicosTab.tsx",
-     "src/components/sst/SSTEPIsTab.tsx",
-     "src/components/sst/SSTProgramasTab.tsx",
-     "src/contexts/AuthContext.tsx",
-     "src/contexts/__tests__/AuthContext.test.tsx",
-     "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
-     "src/hooks/__tests__/useCalculoFolha.test.ts",
-     "src/hooks/__tests__/useDocumentos.test.ts",
-     "src/hooks/__tests__/useSecurityMonitor.test.ts",
-     "src/hooks/__tests__/useSessionTimeout.test.ts",
-     "src/hooks/useCalculoFeriasPreview.ts",
-     "src/hooks/useCalculoFolha.ts",
-     "src/hooks/useDocumentos.ts",
-     "src/hooks/usePontoDashboard.ts",
-     "src/hooks/useSecurityMonitor.ts",
-     "src/hooks/useSessionTimeout.ts",
-     "src/hooks/useTranslation.ts",
-     "src/lib/__tests__/sessaoLocal.test.ts",
-     "src/lib/regrasTrabalhistas.ts",
-     "src/lib/sessaoLocal.ts",
-     "src/pages/AdminAsoWorkflowPage.tsx",
-     "src/pages/AdminExtintoresPage.tsx",
-     "src/pages/AfastamentosPage.tsx",
-     "src/pages/AssinarContratoPage.tsx",
-     "src/pages/ContabilidadePage.tsx",
-     "src/pages/DashboardExecutivoPage.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/ESocialPage.tsx",
-     "src/pages/FaltasPage.tsx",
-     "src/pages/FeriasPage.tsx",
-     "src/pages/GeradorDocumentosPage.tsx",
-     "src/pages/LGPDPage.tsx",
-     "src/pages/MedidasDisciplinaresPage.tsx",
-     "src/pages/ObrigacoesFiscaisPage.tsx",
-     "src/pages/PassivoTrabalhistaPage.tsx",
-     "src/pages/SSTPage.tsx",
-     "src/pages/SegurosVidaPage.tsx",
-     "src/pages/ValesPage.tsx",
-     "src/pages/__tests__/ContabilidadePage.test.tsx",
-     "src/pages/__tests__/PassivoTrabalhistaComposicao.test.tsx",
-     "src/schemas/__tests__/piso-idade-140.test.ts",
-     "src/schemas/colaborador.ts",
-     "src/schemas/common.ts",
-     "src/services/__tests__/desligamentoService.test.ts",
-     "src/services/__tests__/documentoService.test.ts",
-     "src/services/__tests__/folhaService.test.ts",
-     "src/services/assistenteIAService.ts",
-     "src/services/contratacaoService.ts",
-     "src/services/desligamentoService.ts",
-     "src/services/documentoService.ts",
-     "src/services/exportService.ts",
-     "src/services/folhaService.ts",
-     "src/services/pontoOfflineService.ts",
-     "src/utils/__tests__/calculoFerias.test.ts",
-     "src/utils/__tests__/dataLocal.fuso.test.tsx",
-     "src/utils/__tests__/folhaCalc.test.ts",
-     "src/utils/__tests__/rescisaoCalc.test.ts",
-     "src/utils/avisoFeriasPDF.ts",
-     "src/utils/calculoFerias.ts",
-     "src/utils/comunicadoFeriasColetivasPDF.ts",
-     "src/utils/dateLocal.ts",
-     "src/utils/desligamentoExcel.ts",
-     "src/utils/evaluationPDF.ts",
-     "src/utils/feriasPDF.ts",
-     "src/utils/folha/__tests__/validadorFolha.test.ts",
-     "src/utils/folha/validadorFolha.ts",
-     "src/utils/folhaCalc.ts",
-     "src/utils/rescisaoCalc.ts",
-     "src/utils/rescisaoPDF.ts",
-     "supabase/functions/OCR/index.ts",
-     "supabase/functions/_shared/contract.ts",
-     "supabase/functions/_shared/contratos/arnes.ts",
-     "supabase/functions/_shared/contratos/contratos.test.ts",
-     "supabase/functions/_shared/contratos/registro.ts",
-     "supabase/functions/_shared/schemas/common.ts",
-     "supabase/functions/_shared/trainingImages/supabaseDeps.ts",
-     "supabase/functions/admissao-publica/index.ts",
-     "supabase/functions/alertas-dp/index.ts",
-     "supabase/functions/alertas-preditivos/index.ts",
-     "supabase/functions/assinaturaDigital/index.ts",
-     "supabase/functions/assistente-ia/index.ts",
-     "supabase/functions/auditoria/index.ts",
-     "supabase/functions/auth-gov-br/index.ts",
-     "supabase/functions/auth-login/index.ts",
-     "supabase/functions/backup-automatico/index.ts",
-     "supabase/functions/calcular-13-salario/index.ts",
-     "supabase/functions/calcular-provisoes/index.ts",
-     "supabase/functions/calcular-rescisao/index.ts",
-     "supabase/functions/criptografia/index.ts",
-     "supabase/functions/disparo-webhooks/index.ts",
-     "supabase/functions/enviar-esocial/index.ts",
-     "supabase/functions/enviar-relatorio/index.ts",
-     "supabase/functions/exportacao/index.ts",
-     "supabase/functions/external-db-bridge/index.ts",
-     "supabase/functions/folha-metrics/index.ts",
-     "supabase/functions/gerar-aej/index.ts",
-     "supabase/functions/gerar-afd/index.ts",
-     "supabase/functions/gerar-contrato-pdf/index.ts",
-     "supabase/functions/gerar-guias/index.ts",
-     "supabase/functions/gerar-ltcat-os/index.ts",
-     "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
-     "supabase/functions/gerar-pgr/index.ts",
-     "supabase/functions/importacao/index.ts",
-     "supabase/functions/integracao/index.ts",
-     "supabase/functions/metabase-embed/index.ts",
-     "supabase/functions/metricas/contract_test.ts",
-     "supabase/functions/metricas/index.ts",
-     "supabase/functions/parse-afdt/index.ts",
-     "supabase/functions/process-document-ocr/index.ts",
-     "supabase/functions/processar-ponto-offline/index.ts",
-     "supabase/functions/processar-ponto-offline/schemaBatida.ts",
-     "supabase/functions/processar-ponto/index.ts",
-     "supabase/functions/tabelas-dominio/index.ts",
-     "supabase/functions/training-image-dispatch/index.ts",
-     "supabase/functions/training-image-generate/index.ts",
-     "supabase/functions/upload-certificado/index.ts",
-     "supabase/functions/validar-biometria/index.ts",
-     "supabase/functions/webhook/index.ts",
-     "supabase/functions/webhook/versionamento.ts",
-     "supabase/functions/zapp-sync-identidades/index.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "inventario/estado/rotas.json",
-    7
+    6
    ],
    [
     ".github/workflows/canonical-migrations.yml",
     6
    ],
    [
+    "package.json",
+    5
+   ],
+   [
     "src/integrations/supabase/types.ts",
     5
    ],
    [
-    "package.json",
+    "package-lock.json",
     4
    ],
    [
@@ -429801,15 +429629,7 @@
     4
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
     ".gitleaksignore",
-    3
-   ],
-   [
-    "docs/agentes/decisoes-e-gaps.md",
     3
    ],
    [
@@ -429821,27 +429641,11 @@
     3
    ],
    [
-    "src/pages/SSTPage.tsx",
-    3
-   ],
-   [
-    "vite.config.ts",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     3
    ],
    [
-    "src/App.tsx",
-    3
-   ],
-   [
     "src/services/edgeFunctionsService.ts",
-    3
-   ],
-   [
-    "src/services/pontoOfflineService.ts",
     3
    ],
    [
@@ -429851,6 +429655,26 @@
    [
     "supabase/functions/external-db-bridge/validation.ts",
     3
+   ],
+   [
+    ".prettierignore",
+    2
+   ],
+   [
+    "docs/agentes/decisoes-e-gaps.md",
+    2
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
+   ],
+   [
+    "src/components/ProtectedRoute.tsx",
+    2
+   ],
+   [
+    "src/components/admin/BackupHealthSection.tsx",
+    2
    ]
   ]
  }
