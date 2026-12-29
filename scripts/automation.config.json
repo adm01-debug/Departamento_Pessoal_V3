@@ -3638,7 +3638,39 @@
       "files": ["scripts/tests/healthcheck-pausado.test.mjs"],
       "manual": ["node", "--test", "scripts/tests/healthcheck-pausado.test.mjs"],
       "triggers": ["manual"],
-      "reason": "Roda scripts/healthcheck.sh contra um site de mentira e trava a regra do site pausado: só a pausa avisada é aceita; executado pelo CI ao lado do teste de papel."
+      "reason": "Roda scripts/healthcheck.sh contra um site de mentira e trava a regra do site pausado: só a pausa da Vercel é aceita; executado pelo CI ao lado do teste de papel."
+    },
+    {
+      "id": "legacy-psql-lote",
+      "kind": "legacy",
+      "files": ["scripts/db/psql-lote.sh"],
+      "manual": ["bash", "scripts/db/psql-lote.sh"],
+      "triggers": ["manual"],
+      "reason": "Usado por .github/workflows/canonical-migrations.yml para simular e aplicar o lote, repetindo a transação em deadlock ou espera de trava. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-psql-lote-test",
+      "kind": "legacy",
+      "files": ["scripts/tests/psql-lote.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/psql-lote.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Regras do psql-lote.sh com um psql de mentira; executado pelo CI ao lado dos outros testes de verificação."
+    },
+    {
+      "id": "legacy-banco-pendente",
+      "kind": "legacy",
+      "files": ["scripts/ci/banco-pendente.mjs"],
+      "manual": ["node", "scripts/ci/banco-pendente.mjs"],
+      "triggers": ["manual"],
+      "reason": "Leitura agendada por .github/workflows/banco-pendente.yml: reprova migration na main e fora do banco além do prazo. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-banco-pendente-test",
+      "kind": "legacy",
+      "files": ["scripts/tests/banco-pendente.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/banco-pendente.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Regras e saída do banco-pendente com psql e gh de mentira; executado pelo CI ao lado dos outros testes de verificação."
     },
     {
       "id": "legacy-healthcheck-bridge-cors",
