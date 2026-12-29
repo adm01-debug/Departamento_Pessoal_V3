@@ -8,7 +8,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
-import { Activity, Database, CheckCircle, XCircle, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
+import { Activity, Database, CheckCircle, XCircle, Trash2, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
 
 // P2-051 (batch 2026-07-26): tipos explícitos substituem useState untyped em todos
 // os estados do SystemHealthTab. Antes, qualquer typo em `result.foo` passava
@@ -29,6 +29,11 @@ export interface HealthcheckResult {
   total_latency_ms: number;
 }
 
+export interface CleanupResult {
+  total_cleaned: number;
+  results: Record<string, number>;
+}
+
 export interface BackupResult {
   counts: Record<string, number>;
   path: string | null;
@@ -41,6 +46,7 @@ export function SystemHealthTab() {
   const empresaAtualId = useEmpresaStore((state) => state.empresaAtualId);
   const [healthData, setHealthData] = useState<HealthcheckResult | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
+  const [cleanupResult, setCleanupResult] = useState<CleanupResult | null>(null);
   const [backupResult, setBackupResult] = useState<BackupResult | null>(null);
   const backupTotal = Object.values(backupResult?.counts ?? {}).reduce((acc, n) => acc + (n || 0), 0);
 
@@ -50,6 +56,20 @@ export function SystemHealthTab() {
       const result = (await edgeFunctionsService.healthcheck()) as HealthcheckResult;
       setHealthData(result);
       toast.success(`Sistema: ${result.status}`);
+    } catch (err: unknown) {
+      const error = err instanceof Error ? err : new Error(String(err));
+      toast.error(safeErrorMessage(error, 'Erro na operação.'));
+    } finally {
+      setLoading(null);
+    }
+  };
+
+  const runCleanup = async () => {
+    setLoading('cleanup');
+    try {
+      const result = (await edgeFunctionsService.limpezaDados()) as CleanupResult;
+      setCleanupResult(result);
+      toast.success(`${result.total_cleaned} registros limpos!`);
     } catch (err: unknown) {
       const error = err instanceof Error ? err : new Error(String(err));
       toast.error(safeErrorMessage(error, 'Erro na operação.'));
@@ -148,6 +168,7 @@ export function SystemHealthTab() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {[
               { id: 'health', label: 'Health Check', icon: Activity, action: runHealthcheck, color: 'text-primary' },
+              { id: 'cleanup', label: 'Limpeza de DB', icon: Trash2, action: runCleanup, color: 'text-orange-500' },
               { id: 'backup', label: 'Gerar Backup', icon: Download, action: runBackup, color: 'text-blue-500' },
               { id: 'alertas', label: 'Disparar Alertas', icon: Bell, action: runAlertasDP, color: 'text-warning' },
               {
@@ -231,6 +252,33 @@ export function SystemHealthTab() {
           </Card>
         )}
 
+        {/* Cleanup Results */}
+        {cleanupResult && (
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
+            <div className="h-[2px] bg-gradient-to-r from-orange-500 to-red-500" />
+            <CardHeader className="pb-4">
+              <CardTitle className="font-display flex items-center gap-2">
+                <Trash2 className="h-5 w-5 text-orange-500" /> Resumo de Higienização
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-1">
+              {Object.entries(cleanupResult.results || {}).map(([key, val]: [string, number]) => (
+                <div
+                  key={key}
+                  className="flex justify-between py-2 border-b border-border last:border-0 text-sm font-body px-2"
+                >
+                  <span className="text-muted-foreground capitalize">{key.replace(/_/g, ' ')}</span>
+                  <span className="font-bold text-orange-600">-{val}</span>
+                </div>
+              ))}
+              <div className="pt-4 mt-2 flex justify-between items-center border-t border-border">
+                <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Total Removido</span>
+                <span className="text-2xl font-display font-bold text-primary">{cleanupResult.total_cleaned}</span>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Backup Results */}
         {backupResult && (
           <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
@@ -275,7 +323,7 @@ export function SystemHealthTab() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest">Registros Totais</p>
-                  <p className="text-data">{backupTotal}</p>
+                  <p className="text-3xl font-display font-bold text-blue-600">{backupTotal}</p>
                 </div>
               </div>
             </CardContent>
@@ -283,7 +331,7 @@ export function SystemHealthTab() {
         )}
       </div>
 
-      {!healthData && !backupResult && (
+      {!healthData && !cleanupResult && !backupResult && (
         <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border">
           <Activity className="h-16 w-16 mb-4" />
           <p className="font-display text-xl font-bold uppercase tracking-widest">Aguardando Execução</p>

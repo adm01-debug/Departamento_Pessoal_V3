@@ -60,7 +60,7 @@ export function GestaoRegistrosPonto() {
       const { data, error } = await supabase
         .from('registros_ponto')
         .select(
-          '*, colaborador:colaboradores_publicos!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
+          '*, colaborador:colaboradores!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
         )
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
@@ -78,7 +78,7 @@ export function GestaoRegistrosPonto() {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
         .from('batidas_ponto')
-        .select('*, colaborador:colaboradores_publicos(nome_completo)')
+        .select('*, colaborador:colaboradores(nome_completo)')
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
         .lte('data', filtroFim);

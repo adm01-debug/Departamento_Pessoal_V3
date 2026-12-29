@@ -68,8 +68,6 @@ import { TipoVinculoCard } from '@/components/dashboard/TipoVinculoCard';
 import { supabase } from '@/integrations/supabase/client';
 // Entrada da tooltip: `CLASSE_ENTRADA_TOOLTIP` — aplicada pelo próprio `TooltipGrafico`.
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
-import { dataLocal } from '@/utils/dateLocal';
 // Tooltip dos gráficos sem `content` próprio (default do Recharts) — mesma régua.
 const TooltipUI = TooltipGrafico;
 
@@ -320,7 +318,7 @@ export default function DashboardExecutivoPage() {
                   variants={entradaKpiGlobal}
                   initial="hidden"
                   animate="visible"
-                  className="border border-border rounded-2xl overflow-hidden h-full"
+                  className="border border-border/30 rounded-2xl overflow-hidden h-full"
                 >
                   <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-4">
@@ -330,7 +328,7 @@ export default function DashboardExecutivoPage() {
                       </div>
                       {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                     </div>
-                    <p className="text-data">{formatValue(kpi.value, kpi.format)}</p>
+                    <p className="text-xl font-display font-bold">{formatValue(kpi.value, kpi.format)}</p>
                     <div className="flex items-center justify-between">
                       <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                       {kpi.delta !== undefined && (
@@ -384,7 +382,7 @@ export default function DashboardExecutivoPage() {
 
             <TabsContent value="evolucao">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="border rounded-2xl">
+                <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-heading font-display">Admissões vs Desligamentos</CardTitle>
                   </CardHeader>
@@ -395,8 +393,8 @@ export default function DashboardExecutivoPage() {
                       <ResponsiveContainer width="100%" height={300}>
                         <ComposedChart data={data?.evolucao || []}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                          <YAxis tick={EIXO_GRAFICO} />
+                          <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
+                          <YAxis tick={{ fontSize: 11 }} />
                           <TooltipUI
                             contentStyle={{
                               backgroundColor: 'hsl(var(--card))',
@@ -404,11 +402,7 @@ export default function DashboardExecutivoPage() {
                               borderRadius: '12px',
                             }}
                           />
-                          <Legend
-                            wrapperStyle={LEGENDA_GRAFICO}
-                            iconSize={8}
-                            formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                          />
+                          <Legend />
                           <Bar dataKey="admissoes" name="Admissões" fill="hsl(var(--success))" radius={[4, 4, 0, 0]} />
                           <Bar
                             dataKey="demissoes"
@@ -429,7 +423,7 @@ export default function DashboardExecutivoPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border rounded-2xl">
+                <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-heading font-display">Turnover Mensal (%)</CardTitle>
                   </CardHeader>
@@ -444,8 +438,8 @@ export default function DashboardExecutivoPage() {
                         }
                       >
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                        <YAxis tick={EIXO_GRAFICO} />
+                        <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
+                        <YAxis tick={{ fontSize: 11 }} />
                         <TooltipUI
                           contentStyle={{
                             backgroundColor: 'hsl(var(--card))',
@@ -469,7 +463,7 @@ export default function DashboardExecutivoPage() {
             </TabsContent>
 
             <TabsContent value="custos">
-              <Card className="border rounded-2xl">
+              <Card className="border border-border/30 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="text-heading font-display">Evolução de Custos com Pessoal</CardTitle>
                 </CardHeader>
@@ -477,8 +471,8 @@ export default function DashboardExecutivoPage() {
                   <ResponsiveContainer width="100%" height={350}>
                     <ComposedChart data={data?.custosMensal || []}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                      <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`} />
+                      <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
+                      <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`} />
                       <TooltipUI
                         contentStyle={{
                           backgroundColor: 'hsl(var(--card))',
@@ -489,11 +483,7 @@ export default function DashboardExecutivoPage() {
                           Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                         }
                       />
-                      <Legend
-                        wrapperStyle={LEGENDA_GRAFICO}
-                        iconSize={8}
-                        formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                      />
+                      <Legend />
                       <Area
                         type="monotone"
                         dataKey="bruto"
@@ -543,7 +533,7 @@ export default function DashboardExecutivoPage() {
                 />
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="border rounded-2xl">
+                <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-heading font-display">Distribuição por Departamento</CardTitle>
                   </CardHeader>
@@ -569,7 +559,7 @@ export default function DashboardExecutivoPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border rounded-2xl">
+                <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-heading font-display">Headcount por Departamento</CardTitle>
                   </CardHeader>
@@ -577,8 +567,8 @@ export default function DashboardExecutivoPage() {
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={data?.departamentos || []} layout="vertical">
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis type="number" tick={EIXO_GRAFICO} />
-                        <YAxis dataKey="nome" type="category" tick={EIXO_GRAFICO} width={120} />
+                        <XAxis type="number" tick={{ fontSize: 11 }} />
+                        <YAxis dataKey="nome" type="category" tick={{ fontSize: 11 }} width={120} />
                         <TooltipGrafico
                           contentStyle={{
                             backgroundColor: 'hsl(var(--card))',
@@ -597,7 +587,7 @@ export default function DashboardExecutivoPage() {
             <TabsContent value="estrategia" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Personnel Cost Projection */}
-                <Card className="border rounded-2xl overflow-hidden shadow-xs">
+                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
                     <CardTitle className="text-heading font-display flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-primary" /> Projeção de Fluxo de Caixa (Pessoal)
@@ -616,10 +606,10 @@ export default function DashboardExecutivoPage() {
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                           <XAxis
                             dataKey="mes_ref"
-                            tickFormatter={(v) => format(dataLocal(v), 'MMM/yy', { locale: ptBR })}
-                            tick={EIXO_GRAFICO}
+                            tickFormatter={(v) => format(new Date(v), 'MMM/yy', { locale: ptBR })}
+                            fontSize={10}
                           />
-                          <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
+                          <YAxis fontSize={10} tickFormatter={(v) => `R$${v / 1000}k`} />
                           <TooltipGrafico
                             formatter={(v: unknown) =>
                               Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -649,7 +639,7 @@ export default function DashboardExecutivoPage() {
                 </Card>
 
                 {/* Budget vs Actual */}
-                <Card className="border rounded-2xl overflow-hidden shadow-xs">
+                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
                     <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Landmark className="h-4 w-4 text-warning" /> Aderência Orçamentária por Depto.
@@ -668,21 +658,15 @@ export default function DashboardExecutivoPage() {
                           }
                         >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                          <XAxis dataKey="nome" tick={EIXO_GRAFICO} />
-                          <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
+                          <XAxis dataKey="nome" fontSize={10} />
+                          <YAxis fontSize={10} tickFormatter={(v) => `R$${v / 1000}k`} />
                           <TooltipGrafico
                             formatter={(v: unknown) =>
                               Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                             }
                             contentStyle={{ backgroundColor: 'hsl(var(--background))', borderRadius: '12px' }}
                           />
-                          <Legend
-                            verticalAlign="top"
-                            height={36}
-                            wrapperStyle={LEGENDA_GRAFICO}
-                            iconSize={8}
-                            formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                          />
+                          <Legend verticalAlign="top" height={36} />
                           <Bar
                             dataKey="budget"
                             name="Orçado"
@@ -799,7 +783,7 @@ export default function DashboardExecutivoPage() {
                 empresaId={empresaAtualId ?? undefined}
               />
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="lg:col-span-2 border rounded-2xl">
+                <Card className="lg:col-span-2 border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Clock className="h-4 w-4" /> Timeline de Auditoria (Real-time)
@@ -809,7 +793,7 @@ export default function DashboardExecutivoPage() {
                     <EventTimeline empresaId={empresaAtualId ?? undefined} />
                   </CardContent>
                 </Card>
-                <Card className="border rounded-2xl">
+                <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-heading font-display">Ações Rápidas</CardTitle>
                   </CardHeader>
