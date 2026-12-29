@@ -159,6 +159,10 @@ SECURITY DEFINER
 SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $$
 BEGIN
+  -- antes de conferir a pessoa e o documento, para nao dizer a quem nao e do RH o que existe na empresa
+  IF auth.uid() IS NOT NULL AND NOT COALESCE(public.pode_gerir_rh(NEW.empresa_id), false) THEN
+    RAISE EXCEPTION 'Só o RH registra o regimento assinado em papel.' USING ERRCODE = '42501';
+  END IF;
   -- quem registrou e quando saem do banco, nao da tela
   NEW.registrado_por := COALESCE(auth.uid(), NEW.registrado_por);
   NEW.registrado_em := now();

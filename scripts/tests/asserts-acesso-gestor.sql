@@ -120,5 +120,6 @@ RESET ROLE;
 SET LOCAL request.jwt.claims='{"sub":"00000000-0000-4000-8000-000000000001","role":"service_role"}';
 GRANT SELECT ON public.colaboradores_publicos TO dp_mcp_role; GRANT USAGE ON SCHEMA public TO dp_mcp_role;
 SET LOCAL ROLE dp_mcp_role;
-SELECT pg_temp.espera((SELECT count(*)=0 FROM public.colaboradores_publicos), 'outro usuario do banco nao le o diretorio, nem fingindo a sessao');
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM public.colaboradores_publicos) THEN RAISE EXCEPTION 'FALHOU: outro usuario do banco leu o diretorio'; END IF; EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
+SELECT 'ok: outro usuario do banco nao le o diretorio, nem fingindo a sessao';
 RESET ROLE;

@@ -178,14 +178,13 @@ SET LOCAL request.headers = '';
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000007","role":"authenticated"}';
 SELECT pg_temp.confere((SELECT count(*) = 1 FROM vincular_colaborador_ao_usuario()), 'e-mail escrito por outra pessoa: a ligacao automatica continua');
-SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c3')) AND NOT pg_temp.grava(pg_temp.aprova('c7')), 'depois de ligado decide por quem responde a ele, nao por si');
 -- o gestor, ligado na empresa A, tem na B um cadastro sem CPF, so com o e-mail dele
 RESET ROLE; SET LOCAL session_replication_role = replica;
 INSERT INTO user_empresas(user_id, empresa_id) VALUES (pg_temp.u('7'), pg_temp.u('b1'));
 INSERT INTO colaboradores(id, empresa_id, nome_completo, nome_mae, data_admissao, cargo, departamento, salario_base, status, email_pessoal, cadastro_incompleto) VALUES (pg_temp.u('b7'), pg_temp.u('b1'), 'Gestor na B', 'Mae', '2020-01-01', 'X', 'X', 1, 'pendente', 'Gestor2@teste.invalid', true);
 SET LOCAL session_replication_role = origin; SET LOCAL ROLE authenticated;
-SELECT pg_temp.confere(NOT pode_decidir_ajuste_ponto(pg_temp.u('b1'), pg_temp.u('b7')) AND NOT pode_decidir_ajuste_ponto(pg_temp.u('a1'), pg_temp.u('c7')) AND pode_decidir_ajuste_ponto(pg_temp.u('a1'), pg_temp.u('c9')), 'reconhece a si mesmo tambem pelo e-mail, na outra empresa');
-SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c3')) AND NOT pg_temp.grava(pg_temp.aprova('c7')), 'depois de ligado decide pelos outros, nao por si');
+SELECT pg_temp.confere(NOT pode_decidir_ajuste_ponto(pg_temp.u('b1'), pg_temp.u('b7')) AND NOT pode_decidir_ajuste_ponto(pg_temp.u('a1'), pg_temp.u('c7')) AND pode_decidir_ajuste_ponto(pg_temp.u('a1'), pg_temp.u('c3')), 'reconhece a si mesmo tambem pelo e-mail, na outra empresa');
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c3')) AND NOT pg_temp.grava(pg_temp.aprova('c7')), 'depois de ligado decide por quem responde a ele, nao por si');
 
 -- cancelar a propria despesa
 CREATE FUNCTION pg_temp.cancela(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('SELECT cancelar_despesa_propria(%L)', pg_temp.u('92' || p)) $$;
