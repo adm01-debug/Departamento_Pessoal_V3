@@ -198,7 +198,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-sm font-bold text-blue-900">
+                      <p className="text-sm font-bold text-info">
                         {format(dataLocal(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
                       </p>
                       <div className="flex flex-wrap gap-2 mt-1.5">
