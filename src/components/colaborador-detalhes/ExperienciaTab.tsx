@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { usePeriodoExperiencia, useSalvarPeriodoExperiencia } from '@/hooks/useColaboradorDetalhes';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { safeErrorMessage } from '@/utils/safeError';
+import { formatDate } from '@/utils/format';
 
 export function ExperienciaTab({
   colaboradorId,
@@ -75,7 +76,7 @@ export function ExperienciaTab({
   return (
     <Card className={hideHeader ? 'border-0 bg-transparent shadow-none' : undefined}>
       <CardHeader className={`flex flex-row items-center ${hideHeader ? 'justify-end px-0 pt-0' : 'justify-between'}`}>
-        {!hideHeader && <CardTitle className="text-lg">Período de Experiência</CardTitle>}
+        {!hideHeader && <CardTitle className="text-heading">Período de Experiência</CardTitle>}
         {data && !editing && (
           <Button variant="outline" size="sm" onClick={() => startEdit(data)}>
             <Edit2 className="mr-1 h-4 w-4" />
@@ -91,7 +92,7 @@ export function ExperienciaTab({
                 Início
               </Label>
               <p className="font-medium" id={`in-cio-label-${uid}`}>
-                {data.data_inicio}
+                {formatDate(data.data_inicio)}
               </p>
             </div>
             <div>

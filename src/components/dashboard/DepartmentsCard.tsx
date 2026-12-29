@@ -33,7 +33,7 @@ export function DepartmentsCard({ departamentos, isLoading }: DepartmentsCardPro
   return (
     <Card className="flex h-[250px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-1.5 space-y-0">
-        <CardTitle className="flex items-center gap-2.5 text-base">
+        <CardTitle className="text-heading flex items-center gap-2.5">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
             <PieChart className="h-4 w-4" />
           </div>
@@ -45,7 +45,7 @@ export function DepartmentsCard({ departamentos, isLoading }: DepartmentsCardPro
       {/* `items-center`: rosca+lista centralizadas verticalmente no espaço
           restante do card (abaixo do header), em vez de coladas no topo,
           logo depois do subtítulo "Distribuição da equipe". */}
-      <CardContent className="flex min-h-0 flex-1 items-center gap-3 p-3 pt-0">
+      <CardContent className="flex min-h-0 flex-1 items-center gap-3 p-4 pt-0">
         {isLoading ? (
           <CardSkeleton className="h-full w-full border-0 p-0" />
         ) : dadosProntos ? (

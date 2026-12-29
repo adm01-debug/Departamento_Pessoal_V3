@@ -1,27 +1,21 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * Etapa 286 (TS-22) — trava por teste as barreiras que confinam o E2E
- * autenticado no banco de produção.
+ * Etapa 286 (TS-22) — trava por teste as barreiras do E2E autenticado, que roda no projeto Supabase de
+ * produção porque não existe projeto de teste.
  *
- * `e2e/cleanup/seed-cleanup.spec.ts` APAGA registros no projeto Supabase
- * canônico (`frjbfeamybqsejlvmqbl`), porque não existe projeto de teste. O que
- * impede isso de virar acidente não é o Playwright, é um conjunto de cinco
- * convenções escritas em comentário: CNPJ reservado, todo delete filtrado por
- * `empresa_id`, client anon sob RLS (nunca service_role), no-op quando a
- * empresa sintética não existe e o prefixo `[E2E-SEED]` nos colaboradores.
+ * Até 27/12/2026 um passo de limpeza apagava a folha e os colaboradores da empresa sintética a cada execução
+ * na main, e o passo seguinte os criava de novo. Regra do dono: nada se apaga em produção, nem dado de teste.
+ * `ensure-fixtures.mjs` só cria o que falta, então os mesmos registros servem a todas as execuções.
  *
- * Até aqui, remover qualquer uma delas passava verde em todo gate. Este teste
- * lê os dois arquivos como texto e reprova a remoção — é o único jeito de
- * checar isso num PR, já que executar o cleanup de verdade exige justamente o
- * banco de produção que não se quer no CI.
+ * Este teste lê os arquivos como texto e reprova a volta de qualquer exclusão, do service_role ou de outra
+ * empresa que não a sintética.
  */
 
 const RAIZ = process.cwd();
 const CNPJ_RESERVADO = '00000000000191';
-const CLEANUP = 'e2e/cleanup/seed-cleanup.spec.ts';
 const FIXTURES = 'scripts/e2e/ensure-fixtures.mjs';
 
 function ler(relativo: string): string {
@@ -33,16 +27,21 @@ function semComentarios(fonte: string): string {
   return fonte.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 }
 
+/** Tudo o que o E2E executa contra o banco: os specs e o passo que prepara os dados. */
+function arquivosDoE2E(): string[] {
+  const specs = readdirSync(path.join(RAIZ, 'e2e'), { recursive: true, encoding: 'utf8' })
+    .filter((nome) => /\.(ts|mjs|js)$/.test(nome))
+    .map((nome) => `e2e/${nome}`);
+  return [...specs, FIXTURES];
+}
+
 describe('barreiras do seed E2E', () => {
-  it('mantém o CNPJ reservado da empresa sintética nos dois arquivos', () => {
-    for (const arquivo of [CLEANUP, FIXTURES]) {
-      const codigo = semComentarios(ler(arquivo));
-      expect(codigo, `${arquivo} precisa declarar o CNPJ reservado`).toContain(`'${CNPJ_RESERVADO}'`);
-    }
+  it('mantém o CNPJ reservado da empresa sintética', () => {
+    expect(semComentarios(ler(FIXTURES))).toContain(`'${CNPJ_RESERVADO}'`);
   });
 
-  it('nunca usa service_role: o cleanup roda anon sob RLS', () => {
-    for (const arquivo of [CLEANUP, FIXTURES]) {
+  it('nunca usa service_role: tudo roda anon sob RLS', () => {
+    for (const arquivo of arquivosDoE2E()) {
       const codigo = semComentarios(ler(arquivo));
       expect(codigo, `${arquivo} não pode ler SUPABASE_SERVICE_ROLE_KEY`).not.toMatch(
         /process\.env\.SUPABASE_SERVICE_ROLE_KEY/
@@ -51,27 +50,13 @@ describe('barreiras do seed E2E', () => {
     }
   });
 
-  it('filtra todo delete do cleanup por empresa_id da empresa sintética', () => {
-    const codigo = semComentarios(ler(CLEANUP));
-    const deletes = [...codigo.matchAll(/\.delete\(\)/g)];
-    expect(
-      deletes.length,
-      'o cleanup precisa deletar folhas/colaboradores (senão o spec deixou de limpar)'
-    ).toBeGreaterThan(0);
-
-    for (const ocorrencia of deletes) {
-      const inicio = ocorrencia.index ?? 0;
-      const fim = codigo.indexOf(';', inicio);
-      const cadeia = codigo.slice(inicio, fim === -1 ? codigo.length : fim);
-      expect(cadeia, `delete sem .eq('empresa_id', ...): ${cadeia.trim()}`).toContain(".eq('empresa_id'");
+  it('nada do E2E apaga linha do banco de produção', () => {
+    const arquivos = arquivosDoE2E();
+    expect(arquivos.length).toBeGreaterThan(10);
+    for (const arquivo of arquivos) {
+      const codigo = semComentarios(ler(arquivo));
+      const consultas = codigo.match(/\.from\([^)]*\)[\s\S]{0,200}?\.delete\(|\bDELETE\s+FROM\b|\bTRUNCATE\b/g);
+      expect(consultas, `${arquivo} apaga dado em produção`).toBeNull();
     }
-  });
-
-  it('só deleta depois de resolver a empresa pelo CNPJ reservado', () => {
-    const codigo = semComentarios(ler(CLEANUP));
-    const posCnpj = codigo.indexOf(`'${CNPJ_RESERVADO}'`);
-    const posDelete = codigo.indexOf('.delete()');
-    expect(posCnpj).toBeGreaterThan(-1);
-    expect(posDelete, 'o CNPJ reservado precisa ser resolvido antes de qualquer delete').toBeGreaterThan(posCnpj);
   });
 });

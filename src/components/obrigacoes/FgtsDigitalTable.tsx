@@ -1,5 +1,6 @@
 ﻿import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { competenciaTexto } from '@/utils/format';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { CheckCircle, Copy } from 'lucide-react';
@@ -21,19 +22,7 @@ export type FgtsDigitalLinha = {
 // `transmitida` saiu: nenhum código grava esse status (não há transmissão ao
 // FGTS Digital). `gerada` é o vocabulário antigo e continua sendo lido para não
 // sumir com guia já existente; novas guias nascem `calculada`.
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  calculada: 'bg-info/15 text-info border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  vencida: 'bg-destructive/15 text-destructive border-0',
-  cancelada: 'bg-muted text-muted-foreground border-0',
-};
-
-const statusLabels: Record<string, string> = {
-  calculada: 'Calculada (não transmitida)',
-  gerada: 'Calculada (não transmitida)',
-};
+const ROTULO_NAO_TRANSMITIDA = 'Calculada (não transmitida)';
 
 /** Iniciais/bitmap de PIX: só as 8 primeiras para não estourar a célula. */
 function resumoProtocolo(protocolo: string | null): string {
@@ -66,11 +55,11 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
           <TableRow className="bg-muted/30">
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Tipo</TableHead>
-            <TableHead className="font-display">Valor</TableHead>
+            <TableHead className="font-display text-right">Valor</TableHead>
             <TableHead className="font-display">Vencimento</TableHead>
             <TableHead className="font-display">Identificador interno</TableHead>
             <TableHead className="font-display">Status</TableHead>
-            <TableHead className="font-display">Ações</TableHead>
+            <TableHead className="font-display text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -85,9 +74,9 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
               const vencida = g.status !== 'paga' && g.vencimento && g.vencimento < hoje;
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
-                  <TableCell className="font-body font-medium">{g.competencia}</TableCell>
+                  <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
                   <TableCell className="font-body text-sm capitalize">{g.tipo}</TableCell>
-                  <TableCell className="font-body font-semibold">
+                  <TableCell className="font-body font-semibold text-right tabular-nums">
                     {g.valor_total ? formatCurrency(Number(g.valor_total)) : '—'}
                   </TableCell>
                   <TableCell className="font-body text-sm">
@@ -111,30 +100,31 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                     </button>
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      className={cn(
-                        'font-body text-xs',
-                        (vencida ? statusColors.vencida : g.status && statusColors[g.status]) || statusColors.pendente
-                      )}
-                    >
-                      {vencida
-                        ? 'Vencida'
-                        : g.status
-                          ? (statusLabels[g.status] ?? g.status.charAt(0).toUpperCase() + g.status.slice(1))
-                          : '—'}
-                    </Badge>
+                    {vencida || g.status ? (
+                      <StatusBadge
+                        status={vencida ? 'vencida' : (g.status as string)}
+                        label={
+                          !vencida && (g.status === 'calculada' || g.status === 'gerada')
+                            ? ROTULO_NAO_TRANSMITIDA
+                            : undefined
+                        }
+                      />
+                    ) : (
+                      '—'
+                    )}
                   </TableCell>
                   <TableCell>
-                    <div className="flex gap-1">
+                    <div className="flex justify-end gap-1">
                       {g.status !== 'paga' && (
                         <Button
                           size="sm"
                           variant="outline"
                           className="rounded-lg text-xs "
+                          aria-label={`Marcar a guia de ${competenciaTexto(g.competencia)} como paga`}
                           onClick={() => onMarcarPaga(g.id)}
                         >
                           <CheckCircle className="h-3 w-3 mr-1" />
-                          Paga
+                          Marcar como paga
                         </Button>
                       )}
                     </div>

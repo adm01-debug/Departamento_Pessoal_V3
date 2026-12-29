@@ -667,7 +667,7 @@ export function FeriasResumoTab({
                 ? `${formatDMY(periodoInicio)} → ${formatDMY(periodoFim)}`
                 : 'Nenhum período aquisitivo em aberto'
             }
-            subClassName="text-[11px]"
+            subClassName="text-caption"
             footer={
               diasDecorridos !== null ? (
                 <div className="mt-0.5 space-y-0.5">
@@ -683,7 +683,7 @@ export function FeriasResumoTab({
                         className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                       />
                     </div>
-                    <span className="text-[10px] leading-none text-muted-foreground shrink-0">
+                    <span className="text-caption leading-none text-muted-foreground shrink-0">
                       {percentualPeriodo}%
                     </span>
                   </div>
@@ -692,7 +692,7 @@ export function FeriasResumoTab({
                       {PERIODO_STATUS_LABEL.vencido}
                     </Badge>
                   ) : periodoVencimento ? (
-                    <p className="text-[10px] leading-none text-muted-foreground truncate">
+                    <p className="text-caption leading-none text-muted-foreground truncate">
                       Vence em {formatDMY(periodoVencimento)}
                     </p>
                   ) : null}
@@ -737,7 +737,7 @@ export function FeriasResumoTab({
                 <p className="text-sm text-muted-foreground">Nenhuma férias concluída até o momento.</p>
               ) : (
                 <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-1">
-                  <div className="hidden sm:flex items-center gap-3 text-[11px] text-muted-foreground font-medium px-1 pb-1">
+                  <div className="hidden sm:flex items-center gap-3 text-caption text-muted-foreground font-medium px-1 pb-1">
                     <span className="flex-1">Período</span>
                     <span className="w-24 text-center">Tipo</span>
                     <span className="w-16 text-center">Duração</span>
@@ -841,7 +841,7 @@ export function FeriasResumoTab({
             variants={cardVariants}
             className="border border-border rounded-2xl shadow-elevated self-start h-[188px]"
           >
-            <CardContent className="p-3 h-full flex gap-3">
+            <CardContent className="h-full flex gap-3">
               <div className="flex-1 min-w-0">
                 <SecaoHeader
                   icon={Calendar}
@@ -850,7 +850,7 @@ export function FeriasResumoTab({
                 />
                 <div className="grid grid-cols-7 gap-0.5 text-center">
                   {DIA_SEMANA.map((d) => (
-                    <div key={d} className="text-[10px] font-medium text-muted-foreground uppercase">
+                    <div key={d} className="text-overline font-medium text-muted-foreground ">
                       {d}
                     </div>
                   ))}
@@ -865,7 +865,7 @@ export function FeriasResumoTab({
                       <div
                         key={key}
                         className={cn(
-                          'h-5 flex items-center justify-center rounded text-[10px]',
+                          'h-5 flex items-center justify-center rounded text-caption',
                           categoria ? CATEGORIA_CLASSE[categoria] : 'text-foreground',
                           ehHoje && 'ring-1 ring-primary font-semibold'
                         )}
@@ -887,7 +887,7 @@ export function FeriasResumoTab({
                   >
                     <ChevronLeft className="h-3 w-3" />
                   </Button>
-                  <span className="text-[11px] font-medium min-w-[80px] text-center">
+                  <span className="text-caption font-medium min-w-[80px] text-center">
                     {MES_NOME[mesAtual.getMonth()]} {mesAtual.getFullYear()}
                   </span>
                   <Button
@@ -900,7 +900,7 @@ export function FeriasResumoTab({
                     <ChevronRight className="h-3 w-3" />
                   </Button>
                 </div>
-                <div className="flex-1 flex flex-col justify-between py-1 text-[11px] text-muted-foreground">
+                <div className="flex-1 flex flex-col justify-between py-1 text-caption text-muted-foreground">
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <span className="h-2 w-2 rounded-full bg-success shrink-0" /> Férias
                   </span>

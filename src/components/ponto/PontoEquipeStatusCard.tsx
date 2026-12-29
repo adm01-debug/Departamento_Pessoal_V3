@@ -177,11 +177,9 @@ export function PontoEquipeStatusCard({
               <div className="flex min-w-0 items-baseline justify-between gap-2">
                 <p className="flex min-w-0 items-baseline gap-1">
                   <span className="font-display text-[13px] font-semibold leading-none tabular-nums">{emJornada}</span>
-                  <span className="truncate text-[8px] uppercase tracking-wider text-muted-foreground">
-                    em jornada agora
-                  </span>
+                  <span className="truncate text-overline text-muted-foreground">em jornada agora</span>
                 </p>
-                <span className="shrink-0 text-[8px] tabular-nums text-muted-foreground">
+                <span className="shrink-0 text-body text-numeric tabular-nums text-muted-foreground">
                   <span>
                     {comBatida}/{totalAtivos}
                   </span>{' '}
@@ -243,7 +241,7 @@ export function PontoEquipeStatusCard({
                     </div>
 
                     {/* Percentual independente, no canto superior direito. */}
-                    <span className="absolute right-2.5 top-2 text-[9px] font-medium leading-none tabular-nums text-muted-foreground">
+                    <span className="absolute right-2.5 top-2 text-body text-numeric font-medium leading-none tabular-nums text-muted-foreground">
                       {pct}%
                     </span>
                   </motion.div>
@@ -254,7 +252,7 @@ export function PontoEquipeStatusCard({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
+                  className="w-full h-8 rounded-lg gap-1.5 font-body text-caption"
                   onClick={onVerEquipe}
                 >
                   Ver equipe completa

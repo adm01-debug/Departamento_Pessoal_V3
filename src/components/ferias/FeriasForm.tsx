@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { formatDate } from '@/utils/format';
 import { useQuery } from '@tanstack/react-query';
 import { addDays, format, parseISO } from 'date-fns';
 import { Loader2 } from 'lucide-react';
@@ -42,9 +43,9 @@ function calcularDataFimFerias(dataInicio: string, diasGozo: number): string {
 export function FeriasForm({ open, onOpenChange, onSubmit, isSubmitting = false }: FeriasFormProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg rounded-2xl">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-display">Solicitar férias</DialogTitle>
+          <DialogTitle>Solicitar férias</DialogTitle>
         </DialogHeader>
         {open && (
           <FeriasFormBody onCancel={() => onOpenChange(false)} onSubmit={onSubmit} isSubmitting={isSubmitting} />
@@ -265,7 +266,7 @@ function FeriasFormBody({
               <SelectContent>
                 {periodosDisponiveis.map((p) => (
                   <SelectItem key={p.id} value={p.id}>
-                    {`${p.data_inicio} — ${p.data_fim} (saldo ${Math.max(saldoDe(p), 0)} de ${p.dias_direito} dias, ${p.status})`}
+                    {`${formatDate(p.data_inicio)} — ${formatDate(p.data_fim)} (saldo ${Math.max(saldoDe(p), 0)} de ${p.dias_direito} dias, ${p.status})`}
                   </SelectItem>
                 ))}
               </SelectContent>

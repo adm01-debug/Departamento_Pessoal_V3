@@ -57,7 +57,7 @@ describe('AquisitivosTab', () => {
   it('renders periodo aquisitivo dates', () => {
     vi.mocked(usePeriodosAquisitivos).mockReturnValue({ data: MOCK_PERIODOS, isLoading: false } as never);
     render(<AquisitivosTab colaboradorId="col-1" />);
-    expect(screen.getAllByText(/2023-01-01 a 2023-12-31/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/01\/01\/2023 a 31\/12\/2023/).length).toBeGreaterThanOrEqual(1);
   });
 
   it('renders saldo in dias', () => {
@@ -69,8 +69,8 @@ describe('AquisitivosTab', () => {
   it('renders status badges', () => {
     vi.mocked(usePeriodosAquisitivos).mockReturnValue({ data: MOCK_PERIODOS, isLoading: false } as never);
     render(<AquisitivosTab colaboradorId="col-1" />);
-    expect(screen.getByText('vigente')).toBeInTheDocument();
-    expect(screen.getByText('vencido')).toBeInTheDocument();
+    expect(screen.getByText('Vigente')).toBeInTheDocument();
+    expect(screen.getByText('Vencido')).toBeInTheDocument();
   });
 
   it('renders faltas_periodo', () => {
