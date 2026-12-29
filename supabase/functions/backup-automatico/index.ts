@@ -21,7 +21,7 @@ const BodySchema = z.object({
   action: z.enum(['run', 'status', 'list']),
   empresaId: z.string().uuid().optional(),
   tables: z.array(z.string().min(1).max(64)).max(50).optional(),
-  destino: z.enum(['storage']).optional().default('storage'),
+  destino: z.enum(['storage', 'inline']).optional().default('storage'),
 });
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
@@ -194,6 +194,10 @@ serve(async (req: Request): Promise<Response> => {
 
     const parts: BackupPart[] = [];
     const counts: Record<string, number> = {};
+    // `inline` devolve os dados no corpo da resposta, entao para ele o snapshot
+    // em memoria continua necessario. `storage` (caminho de producao) grava uma
+    // parte por tabela e nao acumula nada.
+    const inlineData: Record<string, unknown> | null = destino === 'inline' ? {} : null;
     let bytesTotal = 0;
     let concluido = true;
     let proximaTabela: string | null = null;
@@ -228,6 +232,7 @@ serve(async (req: Request): Promise<Response> => {
           return { data, count: afterId ? null : count, error };
         });
         counts[table] = complete.count;
+        if (inlineData) inlineData[table] = complete.data;
 
         // Etapa 242: o SHA-256 sai da string que vai ser gravada, e a tabela
         // deixa de existir na memoria antes da proxima paginacao.
@@ -296,6 +301,7 @@ serve(async (req: Request): Promise<Response> => {
 
     const path = `${backupId}/manifest.json`;
 
+    let signedUrl: string | null = null;
     let integrityVerified = false;
     if (destino === 'storage') {
       const { error: upErr } = await admin.storage
@@ -351,6 +357,11 @@ serve(async (req: Request): Promise<Response> => {
         });
         return createErrorResponse('Falha ao verificar integridade do backup', 500, 'INTEGRITY_ERROR', undefined, req);
       }
+
+      const { data: signed } = await admin.storage
+        .from('backups')
+        .createSignedUrl(path, 60 * 60 * 24); // 24h TTL
+      signedUrl = signed?.signedUrl ?? null;
     }
 
     // 7) Audit log com hash de integridade
@@ -393,6 +404,7 @@ serve(async (req: Request): Promise<Response> => {
       empresa_id: empresaId,
       counts,
       path: destino === 'storage' ? path : null,
+      signed_url: signedUrl,
       sha256: manifestHash,
       bytes: manifestBytes,
       bytes_backup: bytesTotal,
@@ -400,6 +412,7 @@ serve(async (req: Request): Promise<Response> => {
       concluido,
       proxima_tabela: proximaTabela,
       integrity_verified: integrityVerified,
+      inline: inlineData ?? undefined,
     }), {
       status: 200,
       headers: { ...corsHeaders, 'Cache-Control': 'no-store', 'Content-Type': 'application/json' },

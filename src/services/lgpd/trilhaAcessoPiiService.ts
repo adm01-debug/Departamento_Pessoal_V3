@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
+import { toCsv } from '@/utils/csv';
 
 /** Um evento da trilha de acesso a PII (LGPD art. 37), gravado pela RPC
  * `record_pii_access` (ver `src/services/piiAccessLogService.ts`). */
@@ -133,4 +134,25 @@ export const ROTULO_ACAO: Record<string, string> = {
  * fiscalização do que uma consulta em tela. */
 export function acaoEhSaidaDeDados(acao: string | null): boolean {
   return acao === 'export' || acao === 'download';
+}
+
+const COLUNAS_CSV = ['data_hora', 'operador', 'operador_id', 'acao', 'tabela', 'registros', 'registro_id', 'ip'];
+
+/** CSV da trilha para anexar em resposta à ANPD ou a um titular. Usa `toCsv`,
+ * que neutraliza injeção de fórmula nas células. */
+export function trilhaParaCsv(eventos: AcessoPii[], nomePorUsuario: Map<string, string>): string {
+  return toCsv(
+    eventos.map((e) => ({
+      data_hora: e.created_at,
+      operador: nomePorUsuario.get(e.user_id) ?? '',
+      operador_id: e.user_id,
+      acao: ROTULO_ACAO[e.acao] ?? e.acao,
+      tabela: e.tabela,
+      registros: e.registro_count,
+      registro_id: e.registro_id ?? '',
+      ip: e.ip ?? '',
+    })),
+    COLUNAS_CSV,
+    { delimiter: ';' }
+  );
 }

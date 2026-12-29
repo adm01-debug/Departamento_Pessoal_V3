@@ -13,10 +13,11 @@
  * + do prazo legal (ver `desligamentosDerivacoes`).
  * ============================================================================
  */
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { EmptyList, EmptySearch } from '@/components/ui/empty-state';
 import { Table, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -34,6 +35,7 @@ import {
   Calculator,
   Clock,
   Eye,
+  FileSpreadsheet,
   LayoutGrid,
   List,
   MoreHorizontal,
@@ -304,18 +306,34 @@ interface AcoesLinha {
 function TabelaDesligamentos({
   itens,
   hojeMs,
+  selecionados,
+  onToggleTodos,
+  onToggleLinha,
   chaveCascata,
   ...acoes
 }: {
   itens: DesligamentoLike[];
   hojeMs: number;
+  selecionados: Set<string>;
+  onToggleTodos: (marcar: boolean) => void;
+  onToggleLinha: (id: string) => void;
   chaveCascata: string;
 } & AcoesLinha) {
+  const idsPagina = itens.map((d) => String(d.id));
+  const todosMarcados = idsPagina.length > 0 && idsPagina.every((id) => selecionados.has(id));
+
   return (
     <div className="overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
+            <TableHead className="w-10 pr-0">
+              <Checkbox
+                checked={todosMarcados}
+                onCheckedChange={(v) => onToggleTodos(v === true)}
+                aria-label="Selecionar página"
+              />
+            </TableHead>
             <TableHead className={HEAD_CLASS}>Colaborador</TableHead>
             <TableHead className={HEAD_CLASS}>Cargo / Departamento</TableHead>
             <TableHead className={HEAD_CLASS}>Data</TableHead>
@@ -343,6 +361,13 @@ function TabelaDesligamentos({
                 className="group cursor-pointer border-b border-border transition-colors hover:bg-muted/20"
                 onClick={() => acoes.onOpenDetalhes(d)}
               >
+                <TableCell className="py-2.5 pr-0" onClick={(e) => e.stopPropagation()}>
+                  <Checkbox
+                    checked={selecionados.has(id)}
+                    onCheckedChange={() => onToggleLinha(id)}
+                    aria-label={`Selecionar ${d.colaborador?.nome_completo ?? ''}`}
+                  />
+                </TableCell>
                 <TableCell className="py-2.5">
                   <div className="flex items-center gap-2.5">
                     <ColaboradorAvatar nome={d.colaborador?.nome_completo} />
@@ -507,6 +532,17 @@ interface GestaoDesligamentosProps {
   /** Vem da faixa de atenção: filtra só os processos que precisam de att. */
   atencaoAtiva?: boolean;
   onLimparAtencao?: () => void;
+  /**
+   * IDs da lista como ela está na tela (todos os filtros aplicados, antes da
+   * paginação). O botão "Exportar Excel" do cabeçalho da página exporta o que
+   * o RH está vendo — não a base inteira —, e o filtro agora vive aqui dentro,
+   * então o pai precisa receber o recorte de volta. Só IDs: o pai já tem a
+   * lista tipada e refiltra por eles, sem cast nem tipo genérico.
+   */
+  onFiltradosChange?: (ids: string[]) => void;
+  /** Ação das linhas marcadas no checkbox (obrigatória: caixa sem ação é
+   * controle morto). Recebe os IDs selecionados. */
+  onExportarSelecionados: (ids: string[]) => void;
 }
 
 export function GestaoDesligamentos({
@@ -518,6 +554,8 @@ export function GestaoDesligamentos({
   onCalcular,
   atencaoAtiva,
   onLimparAtencao,
+  onFiltradosChange,
+  onExportarSelecionados,
 }: GestaoDesligamentosProps) {
   const agora = useMemo(() => new Date(), []);
   const hojeMs = useMemo(() => new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime(), [agora]);
@@ -533,6 +571,7 @@ export function GestaoDesligamentos({
   const [ordenacao, setOrdenacao] = useState('recentes');
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState(5);
+  const [selecionados, setSelecionados] = useState<Set<string>>(new Set());
   const [, startTransition] = useTransition();
 
   const opcoesDepartamento = useMemo(
@@ -599,6 +638,13 @@ export function GestaoDesligamentos({
   const inicioIdx = (paginaAtual - 1) * porPagina;
   const visiveis = useMemo(() => ordenados.slice(inicioIdx, inicioIdx + porPagina), [ordenados, inicioIdx, porPagina]);
 
+  // Identidade de `idsFiltrados` só muda quando `ordenados` muda, então o efeito
+  // não dispara a cada render (o pai guarda o valor em estado).
+  const idsFiltrados = useMemo(() => ordenados.map((d) => String(d.id)), [ordenados]);
+  useEffect(() => {
+    onFiltradosChange?.(idsFiltrados);
+  }, [idsFiltrados, onFiltradosChange]);
+
   /**
    * Chave da CASCATA de entrada da tabela: muda quando a LISTA muda de
    * identidade — página, ordenação e filtros. É o `key` do `<tbody>` (via
@@ -610,6 +656,27 @@ export function GestaoDesligamentos({
    * filtrada normalmente — só a cascata não reinicia).
    */
   const chaveCascata = `${paginaAtual}|${ordenacao}|${etapa}|${status}|${tipo}|${departamento}|${periodo}`;
+
+  const toggleLinha = (id: string) => {
+    setSelecionados((prev) => {
+      const proximo = new Set(prev);
+      if (proximo.has(id)) proximo.delete(id);
+      else proximo.add(id);
+      return proximo;
+    });
+  };
+
+  const toggleTodos = (marcar: boolean) => {
+    setSelecionados((prev) => {
+      const proximo = new Set(prev);
+      visiveis.forEach((d) => {
+        const id = String(d.id);
+        if (marcar) proximo.add(id);
+        else proximo.delete(id);
+      });
+      return proximo;
+    });
+  };
 
   const limparFiltros = () => {
     setBusca('');
@@ -636,6 +703,9 @@ export function GestaoDesligamentos({
       setVisualizacao(v);
       setPorPagina(v === 'tabela' ? 5 : 6);
       setPagina(1);
+      // A grade de cards não tem checkbox: manter marcação invisível deixaria a
+      // barra de ação falando de linhas que ninguém vê.
+      setSelecionados(new Set());
     });
   };
 
@@ -737,6 +807,36 @@ export function GestaoDesligamentos({
             </DropdownMenu>
           </div>
 
+          {/* Barra das linhas marcadas: a coluna de checkbox veio da reconstrução
+            original sem nenhuma ação ligada a ela. A ação aqui é a exportação
+            que a página já oferece — aplicada só ao recorte marcado. */}
+          {selecionados.size > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-primary/5 px-4 py-2">
+              <span className="text-xs font-body text-muted-foreground">
+                <span className="font-semibold text-foreground">{selecionados.size}</span>{' '}
+                {selecionados.size === 1 ? 'processo selecionado' : 'processos selecionados'}
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 gap-2 rounded-lg border-border font-body text-xs"
+                  onClick={() => onExportarSelecionados(Array.from(selecionados))}
+                >
+                  <FileSpreadsheet className="h-3.5 w-3.5" />
+                  Exportar selecionados
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setSelecionados(new Set())}
+                  className="text-xs text-muted-foreground underline-offset-2 hover:underline"
+                >
+                  limpar seleção
+                </button>
+              </div>
+            </div>
+          )}
+
           {isLoading ? (
             <div className="flex justify-center py-16">
               <Spinner size="lg" />
@@ -765,6 +865,9 @@ export function GestaoDesligamentos({
                     <TabelaDesligamentos
                       itens={visiveis}
                       hojeMs={hojeMs}
+                      selecionados={selecionados}
+                      onToggleTodos={toggleTodos}
+                      onToggleLinha={toggleLinha}
                       chaveCascata={chaveCascata}
                       onOpenDetalhes={onOpenDetalhes}
                       onCalcular={onCalcular}

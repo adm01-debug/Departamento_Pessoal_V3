@@ -1,13 +1,20 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { RefreshCw, ShieldOff } from 'lucide-react';
+import { Download, RefreshCw, ShieldOff } from 'lucide-react';
+import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { chaveRegressao, listarRegressoesRls, montarPanorama } from '@/services/seguranca/regressoesRlsService';
+import {
+  chaveRegressao,
+  gerarCsvRegressoes,
+  listarRegressoesRls,
+  montarPanorama,
+  type RegressaoRls,
+} from '@/services/seguranca/regressoesRlsService';
 import { formatDateTime } from '@/utils/format';
 
 const ROTULO_MOTIVO: Record<string, string> = {
@@ -17,6 +24,21 @@ const ROTULO_MOTIVO: Record<string, string> = {
 
 function rotuloMotivo(motivo: string): string {
   return ROTULO_MOTIVO[motivo] ?? motivo;
+}
+
+function baixarCsv(achados: RegressaoRls[]) {
+  if (!achados.length) {
+    toast.info('Nada a exportar.');
+    return;
+  }
+  const blob = new Blob([gerarCsvRegressoes(achados)], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'regressoes-rls.csv';
+  link.click();
+  URL.revokeObjectURL(url);
+  toast.success('CSV exportado.');
 }
 
 export function RegressoesRlsPanel() {
@@ -65,6 +87,15 @@ export function RegressoesRlsPanel() {
           </CardDescription>
         </div>
         <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => baixarCsv(panorama.achados)}
+            data-testid="exportar-regressoes-rls"
+          >
+            <Download className="mr-1 h-4 w-4" aria-hidden />
+            CSV
+          </Button>
           <Button
             variant="outline"
             size="sm"

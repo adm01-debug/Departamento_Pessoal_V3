@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { todayLocalISO } from '@/utils/dateLocal';
+import { csvEscapeCell } from '@/utils/csv';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
@@ -23,6 +25,7 @@ import {
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
+import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import {
   Loader2,
   FileText,
@@ -33,6 +36,7 @@ import {
   Send,
   Bell,
   UserX,
+  Download,
   Pencil,
   Archive,
 } from 'lucide-react';
@@ -397,6 +401,43 @@ const AdminRegimentoInternoPage = () => {
           <CardTitle className="flex items-center gap-2">
             <UserX className="h-4 w-4 text-destructive" /> Colaboradores Pendentes ({pendentes.length})
           </CardTitle>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1"
+            disabled={pendentes.length === 0}
+            onClick={() => {
+              const header = 'Nome;Email;Cargo;Departamento;Tem Usuário;Última Notificação\n';
+              const rows = pendentes
+                .map((p) =>
+                  [
+                    p.nome ?? '',
+                    p.email ?? '',
+                    p.cargo ?? '',
+                    p.departamento ?? '',
+                    p.tem_usuario ? 'Sim' : 'Não',
+                    p.ultima_notificacao ? new Date(p.ultima_notificacao).toLocaleString('pt-BR') : '—',
+                  ]
+                    .map((celula) => csvEscapeCell(celula, ';'))
+                    .join(';')
+                )
+                .join('\n');
+              const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `regimento-pendentes-${todayLocalISO()}.csv`;
+              a.click();
+              URL.revokeObjectURL(url);
+              // Trilha LGPD — o CSV carrega nome/e-mail dos colaboradores.
+              void registrarAcessoPII('regimento_pendentes', 'export', {
+                empresaId,
+                registroCount: pendentes.length || 1,
+              });
+            }}
+          >
+            <Download className="h-3 w-3" /> Exportar CSV
+          </Button>
         </CardHeader>
         <CardContent>
           {!dash?.documento ? (

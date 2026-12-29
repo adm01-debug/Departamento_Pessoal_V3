@@ -26,6 +26,8 @@ import { useEffect, useState } from 'react';
 import {
   Braces,
   CalendarClock,
+  Check,
+  Copy,
   FileText,
   Fingerprint,
   ShieldAlert,
@@ -35,6 +37,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -185,6 +188,16 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
   const json = jsonDoEvento(evento);
   const { data, hora } = dataHoraDoEvento(evento.criadoEm);
 
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(json);
+      setCopiado(true);
+      toast.success('Dados do evento copiados.');
+    } catch {
+      toast.error('O navegador bloqueou a cópia. Selecione o texto manualmente.');
+    }
+  };
+
   return (
     <Card className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border">
       <div className="flex items-center gap-2 border-b border-border px-3.5 py-2.5">
@@ -239,7 +252,15 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
               <Braces className="h-3 w-3" aria-hidden="true" />
               Dados do registro
             </h4>
+            <Button
+              variant="ghost"
+              size="sm"
               className="h-6 gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+              onClick={copiar}
+            >
+              {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
+              {copiado ? 'Copiado' : 'Copiar'}
+            </Button>
           </div>
           <pre className="max-h-[132px] overflow-auto rounded-lg border border-border bg-background/70 p-2.5 font-mono text-[10.5px] leading-relaxed break-words whitespace-pre-wrap text-foreground/90">
             {json}

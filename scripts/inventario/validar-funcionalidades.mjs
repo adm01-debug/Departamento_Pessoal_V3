@@ -39,6 +39,7 @@ const FUNCIONALIDADES = [
   { id: 'F-17', nome: 'Rotinas Agendadas', tabelas: [], edges: ['processar-agendamentos', 'backup-automatico'] },
   { id: 'F-18', nome: 'Recrutamento e Selecao', tabelas: ['vagas', 'candidatos', 'candidaturas', 'vaga_etapas'], edges: [] },
   { id: 'F-19', nome: 'Nine-Box / Desempenho', tabelas: ['ciclos_avaliacao', 'feedbacks_360', 'feedbacks_360_consolidacoes', 'feedbacks_360_aprovacoes_gestor'], edges: [] },
+  { id: 'F-20', nome: 'Exportacao de Dados', tabelas: [], edges: ['exportacao'] },
 ];
 
 function lerJSON(caminho) {

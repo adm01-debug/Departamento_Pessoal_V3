@@ -15,6 +15,8 @@ import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { conferirTabelas, divisorDaHora } from '../_shared/tabelasLegais.ts';
+import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -116,6 +118,11 @@ Deno.serve(async (req) => {
     }
     }
 
+    // Competência das férias define a tabela INSS; sem ela, usa o mês corrente
+    // (o cálculo é sempre para um gozo próximo, nunca histórico).
+    const inssRef = competencia ?? new Date().toISOString().slice(0, 7);
+    const tabelasProvisorias = conferirTabelas(inssRef, ['INSS', 'IRRF']);
+
     // ==== Art. 130 CLT + médias de variáveis (só com colaborador) ====
     // dias_direito do período aquisitivo vigente limita os dias de férias
     // (redução automática por faltas injustificadas). Médias: HE apuradas
@@ -158,7 +165,7 @@ Deno.serve(async (req) => {
           .lte('data', (pa as Record<string, unknown>).data_fim as string);
         const rows = (regs ?? []) as { horas_extras_50: number | null; horas_extras_100: number | null; horas_noturnas: number | null }[];
         if (rows.length > 0) {
-          const valorHora = salario_base / 220; // divisor mensal CLT
+          const valorHora = salario_base / divisorDaHora(inssRef);
           const meses = Math.max(1, Math.ceil(rows.length / 30));
           const soma = rows.reduce(
             (acc, r) =>
@@ -191,9 +198,6 @@ Deno.serve(async (req) => {
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
     // Com a dobra, a base tributável é o valor dobrado.
     const baseTributavel = round2(vf + tc + dobraFerias + dobraTerco);
-    // Competência das férias define a tabela INSS; sem ela, usa o mês corrente
-    // (o cálculo é sempre para um gozo próximo, nunca histórico).
-    const inssRef = competencia ?? new Date().toISOString().slice(0, 7);
     const inss = calcularINSS(baseTributavel, inssRef);
     const irrf = calcIRRF(baseTributavel, dependentes_irrf, inssRef);
     const liquido = round2(bruto - inss - irrf);
@@ -257,12 +261,15 @@ Deno.serve(async (req) => {
         em_dobra: emDobra,
         dobra_ferias: dobraFerias,
         dobra_terco: dobraTerco,
+        ...(tabelasProvisorias.length > 0 ? { tabelas_provisorias: tabelasProvisorias } : {}),
         persistido: Boolean(ferias_id),
         auditoria_registrada: auditoria.ok,
       }),
       { status: 200, headers: noStore },
     );
   } catch (err) {
+    const semTabela = respostaTabelaAusente(err, req);
+    if (semTabela) return semTabela;
     try { captureException(err, { fn: 'calcular-ferias' }); } catch { /* noop */ }
     return createErrorResponse('Erro interno no cálculo de férias', 500, 'INTERNAL_SERVER_ERROR');
   }

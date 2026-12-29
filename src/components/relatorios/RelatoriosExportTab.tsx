@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Eye, Loader2, type LucideIcon } from 'lucide-react';
+import { Download, Loader2, Mail, type LucideIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -10,18 +10,27 @@ export interface ReportDef {
   description: string;
   icon: LucideIcon;
   gradient: string;
+  emailEnabled: boolean;
 }
 
-interface RelatoriosListaTabProps {
+interface RelatoriosExportTabProps {
   relatorios: ReportDef[];
+  exportFormat: string;
   generating: string | null;
-  onVer: (id: string) => void;
+  onExport: (id: string) => void;
+  onEmailOpen: (id: string) => void;
 }
 
-export function RelatoriosListaTab({ relatorios, generating, onVer }: RelatoriosListaTabProps) {
+export function RelatoriosExportTab({
+  relatorios,
+  exportFormat,
+  generating,
+  onExport,
+  onEmailOpen,
+}: RelatoriosExportTabProps) {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {relatorios.map(({ id, title, description, icon: Icon, gradient }, i) => (
+      {relatorios.map(({ id, title, description, icon: Icon, gradient, emailEnabled }, i) => (
         <motion.div
           key={id}
           initial={{ opacity: 0, y: 15 }}
@@ -52,16 +61,33 @@ export function RelatoriosListaTab({ relatorios, generating, onVer }: Relatorios
                   variant="outline"
                   size="sm"
                   className="flex-1 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 font-body"
-                  onClick={() => onVer(id)}
+                  onClick={() => onExport(id)}
                   disabled={generating === id}
                 >
                   {generating === id ? (
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                   ) : (
-                    <Eye className="h-4 w-4 mr-2" />
+                    <Download className="h-4 w-4 mr-2" />
                   )}
-                  {generating === id ? 'Carregando...' : 'Ver na tela'}
+                  {generating === id
+                    ? 'Gerando...'
+                    : exportFormat === 'excel'
+                      ? 'Excel'
+                      : exportFormat === 'pdf'
+                        ? 'PDF'
+                        : 'CSV'}
                 </Button>
+                {emailEnabled && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 font-body"
+                    onClick={() => onEmailOpen(id)}
+                    aria-label={`Enviar ${title} por e-mail`}
+                  >
+                    <Mail className="h-4 w-4" />
+                  </Button>
+                )}
               </div>
             </CardContent>
           </Card>

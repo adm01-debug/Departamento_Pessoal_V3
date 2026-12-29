@@ -150,6 +150,7 @@ const routeOrder = [
   '/assinaturas',
   '/usuarios',
   '/integracoes',
+  '/backup',
   '/configuracoes',
   '/controle-acesso',
   '/lgpd',

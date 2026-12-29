@@ -29,6 +29,7 @@ vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }),
 }));
 vi.mock('@/hooks/usePiiMask', () => ({ usePiiMask: () => ({ maskPii: (v: string) => v, shouldMask: false }) }));
+vi.mock('@/hooks/useExcelExport', () => ({ useExcelExport: () => ({ exportarExcel: vi.fn() }) }));
 vi.mock('@/services/piiAccessLogService', () => ({ registrarAcessoPII: vi.fn() }));
 vi.mock('@/services/auditoriaService', () => ({ auditoriaService: { listar: (...a: unknown[]) => listarMock(...a) } }));
 vi.mock('@/components/layout', () => ({

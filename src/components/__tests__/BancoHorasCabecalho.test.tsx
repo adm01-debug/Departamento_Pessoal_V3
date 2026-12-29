@@ -88,9 +88,10 @@ beforeAll(() => {
  * ============================================================================
  * Barra de ações do Banco de Horas.
  *
- * Cobre os dois ajustes de UI/UX: (1) período no
+ * Cobre os três ajustes de UI/UX: (1) "Exportar" em lime (único preenchido,
+ * hover com brilho + halo, pressão com escala, foco acessível); (2) período no
  * `Select` padronizado do DS (calendário · texto · chevron, menu com os
- * atalhos, opção marcada, "Personalizado" preservando as datas); (2) "Mais
+ * atalhos, opção marcada, "Personalizado" preservando as datas); (3) "Mais
  * filtros" escuro no repouso com halo lime SÓ no hover e estado padronizado de
  * filtro ativo. A lógica de filtragem continua sendo a da página — os testes
  * conferem o `periodo`/`filtros` que o cabeçalho devolve, não uma cópia.
@@ -99,9 +100,11 @@ beforeAll(() => {
 function Harness({
   periodoInicial = PERIODO_EXTRATO_PADRAO,
   filtrosIniciais = FILTROS_EXTRATO_PADRAO,
+  onExportar = () => {},
 }: {
   periodoInicial?: PeriodoExtrato;
   filtrosIniciais?: FiltrosExtrato;
+  onExportar?: () => void;
 }) {
   const [periodo, setPeriodo] = useState<PeriodoExtrato>(periodoInicial);
   const [filtros, setFiltros] = useState<FiltrosExtrato>(filtrosIniciais);
@@ -117,6 +120,7 @@ function Harness({
           setPeriodo(PERIODO_EXTRATO_PADRAO);
           setFiltros(FILTROS_EXTRATO_PADRAO);
         }}
+        onExportar={onExportar}
       />
       <p data-testid="periodo-atual">{JSON.stringify(periodo)}</p>
     </>
@@ -125,6 +129,39 @@ function Harness({
 
 const gatilhoPeriodo = () => screen.getByRole('combobox');
 const botaoMaisFiltros = () => screen.getByRole('button', { name: /mais filtros/i });
+const botaoExportar = () => screen.getByRole('button', { name: /exportar/i });
+
+describe('cabeçalho de Banco de Horas — Exportar neutro', () => {
+  it('não é preenchido: borda, fundo transparente e texto do tema', () => {
+    render(<Harness />);
+    const botao = botaoExportar();
+
+    // O único preenchido da tela é "Lançar horas" (E093).
+    expect(botao).not.toHaveClass('bg-primary');
+    expect(botao).toHaveClass('border', 'border-border', 'bg-transparent', 'text-foreground');
+    expect(botao).toHaveClass('h-9', 'rounded-lg', 'text-control');
+  });
+
+  it('hover escurece o fundo; pressão reduz 2% e o foco usa o anel do DS', () => {
+    render(<Harness />);
+    const botao = botaoExportar();
+
+    expect(botao).toHaveClass('hover:bg-muted');
+    expect(botao).not.toHaveClass('hover:shadow-glow');
+    expect(botao).toHaveClass('active:scale-[0.98]');
+    expect(botao).toHaveClass('duration-fast');
+    expect(botao).toHaveClass('focus-visible:ring-ring');
+    // Nada de animação contínua: nenhum `animate-*`.
+    expect(botao.className).not.toMatch(/\banimate-/);
+  });
+
+  it('continua chamando a exportação da página', async () => {
+    const onExportar = vi.fn();
+    render(<Harness onExportar={onExportar} />);
+    await userEvent.click(botaoExportar());
+    expect(onExportar).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe('cabeçalho de Banco de Horas — período no Select padronizado', () => {
   it('nasce em "Todo o período" com o calendário à esquerda', () => {

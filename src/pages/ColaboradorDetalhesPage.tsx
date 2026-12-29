@@ -5,6 +5,7 @@ import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { usePDFExport } from '@/hooks/usePDFExport';
 import { useProximosEventos } from '@/hooks/useProximosEventos';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -96,6 +97,7 @@ import {
 
 export default function ColaboradorDetalhesPage() {
   const pii = usePiiMask();
+  const { exportarPDF } = usePDFExport();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { empresaAtual, loadingEmpresas } = useEmpresas();
@@ -272,26 +274,57 @@ export default function ColaboradorDetalhesPage() {
             >
               <Edit className="h-4 w-4 mr-1.5" /> Editar Perfil
             </Button>
-            {colaborador.status === 'desligado' && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    aria-label="Mais ações do colaborador"
-                    title="Mais ações do colaborador"
-                    className="rounded-xl"
-                  >
-                    <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="rounded-xl">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label="Mais ações do colaborador"
+                  title="Mais ações do colaborador"
+                  className="rounded-xl"
+                >
+                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="rounded-xl">
+                <DropdownMenuItem
+                  className="gap-2 cursor-pointer"
+                  onSelect={() =>
+                    void exportarPDF(
+                      `Ficha - ${colaborador.nome_completo}`,
+                      [
+                        { Campo: 'Nome', Valor: colaborador.nome_completo },
+                        { Campo: 'CPF', Valor: colaborador.cpf ? pii.cpf(colaborador.cpf) : '—' },
+                        { Campo: 'Cargo', Valor: colaborador.cargo || '—' },
+                        { Campo: 'Departamento', Valor: colaborador.departamento || '—' },
+                        { Campo: 'Status', Valor: colaborador.status || '—' },
+                        { Campo: 'Admissão', Valor: colaborador.data_admissao || '—' },
+                        {
+                          Campo: 'Salário Base',
+                          Valor: Number(colaborador.salario_base).toLocaleString('pt-BR', {
+                            style: 'currency',
+                            currency: 'BRL',
+                          }),
+                        },
+                        { Campo: 'E-mail', Valor: colaborador.email ? pii.email(colaborador.email) : '—' },
+                        {
+                          Campo: 'Cidade/UF',
+                          Valor: colaborador.cidade ? `${colaborador.cidade} - ${colaborador.uf ?? ''}` : '—',
+                        },
+                      ],
+                      ['Campo', 'Valor']
+                    )
+                  }
+                >
+                  <FileText className="h-4 w-4" /> Exportar Ficha (PDF)
+                </DropdownMenuItem>
+                {colaborador.status === 'desligado' && (
                   <DropdownMenuItem className="gap-2 cursor-pointer" onSelect={() => setRecontratarAberto(true)}>
                     <UserPlus className="h-4 w-4" /> Recontratar Colaborador
                   </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         }
       >

@@ -355,10 +355,7 @@ export default function CalculadoraRescisaoPage() {
       });
     } catch (err) {
       toast.error(
-        safeErrorMessage(
-          err,
-          'Não foi possível calcular: falta a tabela de INSS/IRRF homologada para o ano do desligamento.'
-        )
+        safeErrorMessage(err, 'Não foi possível calcular: falta a tabela oficial de INSS/IRRF da data do desligamento.')
       );
       return;
     }

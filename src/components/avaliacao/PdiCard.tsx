@@ -5,7 +5,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ArrowRight, BookOpen, Calendar, MoreHorizontal, Target, Trash2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, FileDown, MoreHorizontal, Target, Trash2 } from 'lucide-react';
+import { gerarPDIPDF } from '@/utils/evaluationPDF';
 import { cn } from '@/lib/utils';
 import { iniciais } from './desempenhoComum';
 import { BarraProgresso } from './barraProgresso';
@@ -270,42 +271,54 @@ export function PdiCard({
               </Button>
             )}
 
-            {((onFiltrarColaborador && item.colaboradorId) ||
-              (onFiltrarCompetencia && item.competencia) ||
-              podeExcluir) && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Mais ações do PDI"
-                    className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground group-hover:text-foreground"
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Mais ações do PDI"
+                  className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground group-hover:text-foreground"
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                {/* Exportação em PDF que existia no botão da página antiga
+                        (`gerarPDIPDF`) — mesmos campos, mesma função. */}
+                <DropdownMenuItem
+                  className="text-xs"
+                  onClick={() =>
+                    void gerarPDIPDF(item.colaborador || 'Colaborador', {
+                      titulo: item.titulo,
+                      competencia: item.competencia,
+                      acao: item.acao,
+                      prazo: (item.pdi as { prazo?: string | null })?.prazo ?? null,
+                      status: (item.pdi as { status?: string | null })?.status ?? null,
+                    })
+                  }
+                >
+                  <FileDown className="mr-2 h-3.5 w-3.5" /> Exportar PDF
+                </DropdownMenuItem>
+                {onFiltrarColaborador && item.colaboradorId && (
+                  <DropdownMenuItem className="text-xs" onClick={() => onFiltrarColaborador(item)}>
+                    Filtrar por este colaborador
+                  </DropdownMenuItem>
+                )}
+                {onFiltrarCompetencia && item.competencia && (
+                  <DropdownMenuItem className="text-xs" onClick={() => onFiltrarCompetencia(item)}>
+                    Filtrar por esta competência
+                  </DropdownMenuItem>
+                )}
+                {podeExcluir && (
+                  <DropdownMenuItem
+                    className="text-xs text-destructive focus:text-destructive"
+                    onClick={() => onExcluir?.(item)}
                   >
-                    <MoreHorizontal className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  {onFiltrarColaborador && item.colaboradorId && (
-                    <DropdownMenuItem className="text-xs" onClick={() => onFiltrarColaborador(item)}>
-                      Filtrar por este colaborador
-                    </DropdownMenuItem>
-                  )}
-                  {onFiltrarCompetencia && item.competencia && (
-                    <DropdownMenuItem className="text-xs" onClick={() => onFiltrarCompetencia(item)}>
-                      Filtrar por esta competência
-                    </DropdownMenuItem>
-                  )}
-                  {podeExcluir && (
-                    <DropdownMenuItem
-                      className="text-xs text-destructive focus:text-destructive"
-                      onClick={() => onExcluir?.(item)}
-                    >
-                      <Trash2 className="mr-2 h-3.5 w-3.5" /> Excluir PDI
-                    </DropdownMenuItem>
-                  )}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
+                    <Trash2 className="mr-2 h-3.5 w-3.5" /> Excluir PDI
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>

@@ -63,6 +63,8 @@ import {
   Building2,
   CalendarDays,
   ChevronDown,
+  Copy,
+  Download,
   Fingerprint,
   History,
   Inbox,
@@ -71,6 +73,7 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { MotionCard, entradaCard, EntradaPresenca } from './entradaCards';
@@ -84,7 +87,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { AnimatedCascadeDialog } from '@/components/ui/animated-cascade-dialog';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { cn } from '@/lib/utils';
+import { exportPontoCSV } from '@/services/exportService';
 import { auditoriaService, type TrilhaAuditoriaRegistro } from '@/services/auditoriaService';
+import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { SyncErrorState } from '@/components/ui/sync-error-state';
 import {
   acaoTrilhaMeta,
@@ -114,6 +119,7 @@ import {
   resultadoDoEvento,
   resumoTrilha,
   responsavelDoEvento,
+  textoDoEvento,
   tituloDoEvento,
   usuariosDaTrilha,
   type EventoTrilha,
@@ -384,6 +390,53 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     setAte('');
   };
 
+  /** Exportação real da trilha FILTRADA (CSV, reusando o exportador do produto). */
+  const handleExportar = () => {
+    if (filtrados.length === 0) {
+      toast.info('Nada para exportar: nenhum evento com os filtros atuais.');
+      return;
+    }
+    try {
+      // O CSV leva nome, e-mail e identificadores do autor de cada evento: o
+      // mesmo acesso a PII que a exportacao Excel desta pagina ja registra
+      // (DesligamentosPage.tsx:105). Sem isto a trilha seria um caminho para
+      // extrair esses dados sem deixar registro.
+      void registrarAcessoPII('desligamentos', 'export', {
+        empresaId,
+        registroCount: filtrados.length,
+      });
+      exportPontoCSV(
+        filtrados.map((evento) => {
+          const responsavel = responsavelDoEvento(evento, nomePorId);
+          return {
+            data_hora: formatarDataHora(evento.criadoEm),
+            evento: tituloDoEvento(evento),
+            categoria: CATEGORIA_POR_CHAVE[categoriaDoEvento(evento)].label,
+            nivel: nivelDoEvento(evento),
+            usuario: responsavel.nome,
+            email: evento.userEmail ?? '',
+            acao: evento.acao ?? '',
+            entidade: evento.tabela ?? '',
+            registro_id: evento.registroId ?? '',
+          };
+        }),
+        'trilha-auditoria-desligamentos.csv'
+      );
+      toast.success(`${filtrados.length} evento(s) exportado(s).`);
+    } catch (erro) {
+      toast.error(erro instanceof Error ? erro.message : 'Falha ao exportar a trilha.');
+    }
+  };
+
+  const copiarEvento = async (evento: EventoTrilha) => {
+    try {
+      await navigator.clipboard.writeText(textoDoEvento(evento));
+      toast.success('Dados do evento copiados.');
+    } catch {
+      toast.error('Não foi possível copiar os dados do evento.');
+    }
+  };
+
   /* ─── Sem empresa: a trilha é sempre de um escopo ───────────────────────── */
   if (!empresaId) {
     return (
@@ -418,8 +471,9 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
 
           {/* 1. FAIXA 1 — CABEÇALHO EM DOIS BLOCOS:
               A) INFORMAÇÕES — ícone + título + descrição + métricas (esquerda);
-              B) CONTROLES   — período (De/Até), e busca na
-                 MESMA linha. "Mais filtros" NÃO mora aqui: ele fecha a faixa de
+              B) CONTROLES   — período (De/Até), busca e "Exportar Trilha" na
+                 MESMA linha, com "Exportar Trilha" imediatamente à direita da
+                 busca (8px). "Mais filtros" NÃO mora aqui: ele fecha a faixa de
                  filtros da FAIXA 2, depois de "Todos os níveis".
             O botão "Limpar" fica FORA do cabeçalho, como no modelo.
 
@@ -428,7 +482,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
             fica bem mais estreito que a tela). A coluna do texto tem PISO
             (`minmax(430px,1fr)`) para a descrição nunca quebrar; não cabendo os
             controles ao lado, o grupo INTEIRO desce para uma segunda linha —
-            período e busca viajam juntos. */}
+            período e o par busca + "Exportar Trilha" viajam juntos. */}
           <div className="grid grid-cols-1 gap-3 border-b border-border px-4 py-3 @min-[1120px]:grid-cols-[minmax(430px,1fr)_auto] @min-[1120px]:items-center @min-[1120px]:gap-3">
             {/* BLOCO A — ícone + título + descrição + métricas */}
             <div className="flex min-w-0 items-start gap-2.5">
@@ -466,7 +520,9 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               </div>
             </div>
 
-            {/* BLOCO B — período (De/Até) + busca, na MESMA linha. */}
+            {/* BLOCO B — período (De/Até) + busca + "Exportar Trilha", tudo na
+              MESMA linha. O par busca + "Exportar Trilha" é um sub-grupo
+              inseparável: em telas estreitas eles descem JUNTOS. */}
             <div className="flex min-w-0 flex-wrap items-center gap-2.5 @min-[1120px]:flex-nowrap @min-[1120px]:justify-end">
               {/* Período (De/Até) */}
               <div className="flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2">
@@ -490,6 +546,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 />
               </div>
 
+              {/* Par INSEPARÁVEL: busca + "Exportar Trilha" (8px entre eles). */}
               <div className="flex min-w-0 items-center gap-2">
                 <div className="relative min-w-[150px] flex-1 @min-[1120px]:w-[220px] @min-[1120px]:flex-none">
                   <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -501,6 +558,15 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                     className="w-full rounded-xl border-border bg-background/70 pl-8 text-xs"
                   />
                 </div>
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleExportar}
+                  className="h-9  shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
+                >
+                  <Download className="h-3.5 w-3.5" /> Exportar Trilha
+                </Button>
               </div>
             </div>
           </div>
@@ -776,6 +842,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
         onOpenChange={(aberto) => {
           if (!aberto) setDetalhe(null);
         }}
+        onCopiar={copiarEvento}
       />
     </>
   );
@@ -1089,6 +1156,7 @@ interface DetalheTrilhaProps {
   evento: EventoTrilha | null;
   nomePorId: Map<string, string>;
   onOpenChange: (aberto: boolean) => void;
+  onCopiar: (evento: EventoTrilha) => void;
 }
 
 /**
@@ -1099,7 +1167,7 @@ interface DetalheTrilhaProps {
  * ("Antes" × "Depois") e o payload bruto como evidência. Na timeline ele não
  * aparece — lá o que vale é o resumo legível.
  */
-function DetalheEventoTrilha({ evento, nomePorId, onOpenChange }: DetalheTrilhaProps) {
+function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: DetalheTrilhaProps) {
   const itens: React.ReactNode[] = [];
 
   if (evento) {
@@ -1189,6 +1257,14 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange }: DetalheTrilhaP
 
     itens.push(
       <BlocoTrilha key="tecnico" titulo="Dados técnicos" icone={Braces}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onCopiar(evento)}
+          className="h-8 gap-1.5 rounded-xl border-border text-[11px]"
+        >
+          <Copy className="h-3.5 w-3.5" /> Copiar dados do evento
+        </Button>
         <div className="mt-3 space-y-3">
           <JsonTrilha titulo="Payload anterior" valor={evento.antes} />
           <JsonTrilha titulo="Payload novo" valor={evento.depois} />

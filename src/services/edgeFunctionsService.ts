@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import { genericBreaker } from '@/lib/circuitBreaker';
+import { resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
 import { retryWithIdempotency } from '@/lib/retry';
 import { CSRF_HEADER_NAME, getCsrfToken } from '@/lib/csrf';
 import { loggerService } from '@/services/loggerService';
@@ -438,6 +438,37 @@ export const edgeFunctionsService = {
       alertas_processados: number;
     }>('alertas-dp', { body: { empresaId } }),
 
+  /**
+   * Envia um relatório compatível com o contrato canônico da Edge Function.
+   *
+   * A função deliberadamente aceita um único destinatário: o backend valida
+   * que ele pertence ao tenant, o que não é possível manter com uma lista de
+   * strings sem multiplicar as verificações de autorização.
+   */
+  enviarRelatorioEmail: async (params: {
+    tipoRelatorio:
+      'lista_colaboradores' | 'folha_resumo' | 'ferias_proximas' | 'afastamentos_ativos' | 'indicadores_dp';
+    formato: 'csv' | 'json';
+    emailDestinatario: string;
+    empresaId: string;
+    competencia?: string;
+  }) =>
+    handleInvoke(
+      'enviar-relatorio',
+      {
+        body: {
+          tipoRelatorio: params.tipoRelatorio,
+          formato: params.formato,
+          emailDestinatario: params.emailDestinatario,
+          parametros: {
+            empresaId: params.empresaId,
+            ...(params.competencia ? { competencia: params.competencia } : {}),
+          },
+        },
+      },
+      resendBreaker
+    ),
+
   /** Gera guias DARF/GPS/FGTS via edge function — retry com idempotência. */
   gerarGuias: async (params: {
     empresaId: string;
@@ -616,6 +647,18 @@ export const edgeFunctionsService = {
     /** Art. 480 CLT: perdas reais apuradas do empregador (teto = art. 479). */
     indenizacao_art_480_prejuizo?: number;
   }) => handleInvoke<{ resultado?: RescisaoResult }>('calcular-rescisao', { body: params }),
+
+  /**
+   * Exportação server-side. O contrato da edge é `{ action, format, empresaId,
+   * filters }` (supabase/functions/exportacao/index.ts:14-23); o payload antigo
+   * em português era rejeitado com 400 e nenhuma tela chegava a chamar.
+   */
+  exportarDados: async (params: {
+    action: 'colaboradores' | 'folha';
+    format?: 'csv' | 'json';
+    empresaId?: string;
+    filters?: { status?: string; competencia?: string };
+  }) => handleInvoke('exportacao', { body: params }),
 
   /**
    * Health check do sistema. A edge `healthcheck` responde **somente GET**

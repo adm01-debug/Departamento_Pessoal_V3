@@ -110,4 +110,21 @@ describe('RegressoesRlsPanel', () => {
 
     expect(await screen.findByTestId('regressoes-rls-vazio')).toBeInTheDocument();
   });
+
+  it('exporta o CSV da varredura atual', async () => {
+    vi.mocked(listarRegressoesRls).mockResolvedValue([linha({ id: '1', scan_at: HOJE })]);
+    const criarUrl = vi.fn().mockReturnValue('blob:csv');
+    const revogar = vi.fn();
+    Object.assign(URL, { createObjectURL: criarUrl, revokeObjectURL: revogar });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    renderPanel();
+    await screen.findByTestId('tabela-regressoes-rls');
+
+    await userEvent.click(screen.getByTestId('exportar-regressoes-rls'));
+
+    expect(criarUrl).toHaveBeenCalledTimes(1);
+    expect(click).toHaveBeenCalledTimes(1);
+    click.mockRestore();
+  });
 });

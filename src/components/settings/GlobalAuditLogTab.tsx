@@ -4,12 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { ScrollText, Search, Calendar, User, Tag, Filter } from 'lucide-react';
+import { ScrollText, Search, Download, Calendar, User, Tag, Filter } from 'lucide-react';
 import { auditoriaService } from '@/services/auditoriaService';
 import { format } from 'date-fns';
 import { motion } from 'framer-motion';
+import { exportPontoCSV } from '@/services/exportService';
 import { usePiiMask } from '@/hooks/usePiiMask';
 
 export function GlobalAuditLogTab() {
@@ -44,6 +46,18 @@ export function GlobalAuditLogTab() {
         .includes(search.toLowerCase())
   );
 
+  const handleExport = () => {
+    const data = filtered.map((l) => ({
+      data: format(new Date(l.created_at), 'dd/MM/yyyy HH:mm:ss'),
+      usuario: l.user_email || 'Sistema',
+      acao: l.acao,
+      tabela: l.tabela,
+      id_registro: l.registro_id,
+      dados: JSON.stringify(pii.deep(l.dados_novos)),
+    }));
+    exportPontoCSV(data, 'auditoria-global-dp.csv');
+  };
+
   const getTabelas = () => {
     const set = new Set(logs.map((l) => l.tabela));
     return Array.from(set);
@@ -62,6 +76,11 @@ export function GlobalAuditLogTab() {
               <CardDescription className="font-body">
                 Trilha completa de alterações e execuções em todo o sistema
               </CardDescription>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm" className="rounded-xl gap-2" onClick={handleExport}>
+                <Download className="h-4 w-4" /> Exportar CSV
+              </Button>
             </div>
           </div>
         </CardHeader>

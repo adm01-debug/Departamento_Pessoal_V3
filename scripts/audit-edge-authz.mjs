@@ -32,7 +32,7 @@ const SENSIVEIS = new Set([
   'calcular-folha', 'calcular-13-salario', 'calcular-ferias', 'calcular-provisoes',
   'calcular-rescisao', 'fechar-folha', 'reabrir-folha', 'folha-metrics',
   'gerar-holerite', 'distribuir-holerites', 'gerar-guias', 'gerar-aej',
-  'importacao', 'enviar-esocial',
+  'exportacao', 'importacao', 'enviar-relatorio', 'enviar-esocial',
   'cnab-remessa', 'pix-lote', 'adiantamento-salarial', 'emprestimo-consignado',
   'dctfweb', 'fgts-digital', 'gerar-contrato-pdf', 'gerar-medida-disciplinar-pdf',
   'auditoria', 'backup', 'backup-automatico', 'pagar-desligamento',

@@ -141,7 +141,15 @@ const AUDITORIA: AuditoriaHub[] = [
 ];
 
 function renderTab(over: Partial<ComponentProps<typeof AuditoriaTab>> = {}) {
-  return render(<AuditoriaTab auditoria={AUDITORIA} pagamentos={[PAGAMENTO]} campanhas={[CAMPANHA]} {...over} />);
+  return render(
+    <AuditoriaTab
+      auditoria={AUDITORIA}
+      pagamentos={[PAGAMENTO]}
+      campanhas={[CAMPANHA]}
+      onExportar={vi.fn()}
+      {...over}
+    />
+  );
 }
 
 const eventoRows = () => [...document.querySelectorAll<HTMLElement>('[data-testid="auditoria-evento"]')];
@@ -150,7 +158,7 @@ const porTestId = (id: string) => document.querySelector<HTMLElement>(`[data-tes
 const entradaDe = (el: Element | null) => el?.closest<HTMLElement>('[data-custom]') ?? null;
 
 describe('Auditoria — entrada padrão do sistema', () => {
-  it('os 8 controles dos filtros entram em cascata com o variant dos KPI Cards', () => {
+  it('os 10 controles dos filtros entram em cascata com o variant dos KPI Cards', () => {
     renderTab();
 
     const unidades = [
@@ -163,6 +171,8 @@ describe('Auditoria — entrada padrão do sistema', () => {
       entradaDe(screen.getByRole('button', { name: /Todas\s*\d+/ })),
       entradaDe(screen.getByLabelText('Ordenar por')),
       screen.getByRole('button', { name: /Limpar filtros/ }),
+      screen.getByRole('button', { name: 'Pagamentos CSV' }),
+      screen.getByRole('button', { name: 'Pagamentos PDF' }),
     ].map((el) => el as HTMLElement);
 
     unidades.forEach((el, i) => {
@@ -184,7 +194,7 @@ describe('Auditoria — entrada padrão do sistema', () => {
     const noPainel = [
       ...screen.getByLabelText('Filtros da auditoria').querySelectorAll<HTMLElement>('[data-custom]'),
     ].map((el) => Number(el.getAttribute('data-custom')));
-    expect(noPainel).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(noPainel).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
   });
 
   it('cabeçalho e eventos entram em sequência (0,55s · 0,11s · easeOutCubic), sem movimento duplicado', () => {

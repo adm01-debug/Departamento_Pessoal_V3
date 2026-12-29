@@ -52,6 +52,14 @@ vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }),
 }));
 
+vi.mock('@/hooks/useExcelExport', () => ({
+  useExcelExport: () => ({ exportarExcel: vi.fn() }),
+}));
+
+vi.mock('@/hooks/usePDFExport', () => ({
+  usePDFExport: () => ({ exportarPDF: vi.fn() }),
+}));
+
 vi.mock('@/hooks/useVinculos', () => ({
   useVinculosResumo: () => ({ data: {} }),
 }));

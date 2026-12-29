@@ -68,4 +68,9 @@ describe('SSTIncidentesTab', () => {
     render(<SSTIncidentesTab />);
     expect(screen.getByText('Tipo')).toBeInTheDocument();
   });
+
+  it('renders Exportar CSV button', () => {
+    render(<SSTIncidentesTab />);
+    expect(screen.getByRole('button', { name: /Exportar CSV/i })).toBeInTheDocument();
+  });
 });

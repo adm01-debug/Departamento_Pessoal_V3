@@ -15,6 +15,7 @@ import {
   horasComSinal,
   horasDoRegistro,
   lerIntervalo,
+  linhasParaExportacao,
   miniBarras,
   ordenarExtrato,
   recortarPorPeriodo,
@@ -399,5 +400,19 @@ describe('micro-séries dos KPI Cards', () => {
     expect(miniBarras(BASE, 'debito')).toEqual([1]);
     expect(miniBarras([], 'credito')).toEqual([]);
     expect(miniBarras([registro({ data: null })], 'credito')).toEqual([]);
+  });
+});
+
+describe('exportação do extrato', () => {
+  it('entrega colaborador/data obrigatórios e horas no formato da tela', () => {
+    const [linha] = linhasParaExportacao([
+      registro({ tipo: 'debito', horas: '02:30:00', saldo_anterior: null, saldo_atual: null }),
+    ]);
+    expect(linha.colaborador).toBe('Maria Silva');
+    expect(linha.data).toBe('02/03/2026');
+    expect(linha.tipo).toBe('Débito');
+    expect(linha.horas).toBe('2h30');
+    expect(linha.saldo_anterior).toBe('—');
+    expect(linha.saldo_atual).toBe('—');
   });
 });

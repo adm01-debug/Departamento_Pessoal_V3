@@ -5,6 +5,8 @@
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { conferirTabelas } from '../_shared/tabelasLegais.ts';
+import { OBSERVACAO_SEGURO, parcelaSeguroDesemprego, SEGURO_SEM_TABELA } from '../_shared/seguroDesemprego.ts';
 
 // Etapa 117: mesma politica do motor do front (src/utils/rescisaoCalc.ts).
 // Verba de pagamento arredonda half-up; encargo (FGTS, multa do FGTS, INSS,
@@ -13,6 +15,7 @@ export const round2 = roundCents;
 export const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
+<<<<<<< HEAD
 // Salário mínimo por exercício — piso do seguro-desemprego (art. 5º da Lei
 // 7.998/1990). Antes era uma constante única de 2026 aplicada a qualquer
 // competência: quando o mínimo mudasse, o piso do cálculo continuaria o valor
@@ -45,6 +48,40 @@ const SEGURO_DESEMPREGO = {
   teto: 2313.74,
 };
 
+||||||| parent of 73365cf364 (feat(folha): tabelas legais numa fonte só, por competência, e recusa sem tabela oficial)
+// Salário mínimo por exercício — piso do seguro-desemprego (art. 5º da Lei
+// 7.998/1990). Antes era uma constante única de 2026 aplicada a qualquer
+// competência: quando o mínimo mudasse, o piso do cálculo continuaria o valor
+// velho, em silêncio. Fail-closed como _shared/inss.ts: ano sem valor
+// homologado é erro explícito, nunca o piso do exercício errado.
+const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
+  '2024': 1412.00,
+  '2025': 1518.00,
+  '2026': 1621.00,
+};
+
+export function salarioMinimoDe(referencia: string): number {
+  const valor = SALARIO_MINIMO_POR_ANO[referencia.slice(0, 4)];
+  if (!valor) {
+    throw new Error(`Salário mínimo não homologado para a referência ${referencia}`);
+  }
+  return valor;
+}
+
+// Seguro-desemprego 2026 — espelha FAIXAS_SEGURO_DESEMPREGO_2026 de
+// src/calculators/tabelas.ts (as faixas em si seguem anuais: ver
+// docs/qa/04-PLANO.md etapa 112).
+const SEGURO_DESEMPREGO = {
+  faixa1Limite: 2041.39,
+  faixa1Mult: 0.8,
+  faixa2Limite: 3402.65,
+  faixa2Base: 1633.10,
+  faixa2Mult: 0.5,
+  teto: 2313.74,
+};
+
+=======
+>>>>>>> 73365cf364 (feat(folha): tabelas legais numa fonte só, por competência, e recusa sem tabela oficial)
 // Avos proporcionais (CLT): fração >= 15 dias conta como mês integral.
 // Portado de src/utils/rescisaoCalc.ts::calcularAvos (motor canônico).
 export function calcularAvos(inicio: Date, fim: Date): number {
@@ -239,6 +276,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
       saldoSalario + avisoIndenizado + feriasVencidasValor + feriasProporcionais + tercoFerias + decimoTerceiro + indenizacaoArt479 + multa477,
     ]),
   );
+  const tabelasProvisorias = conferirTabelas(referencia, ['INSS', 'IRRF']);
   const inssA = calcularINSS(saldoSalario, referencia);
   const inssB = calcularINSS(decimoTerceiro, referencia);
   const inss = somaCents([inssA, inssB]);
@@ -267,15 +305,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     tipo === 'culpa_reciproca' ||
     (tipo === 'termino_contrato' && terminoIniciativa !== 'empregado');
   const seguroElegivel = dispensaInvoluntaria && avosServico >= 12;
-  const media = salarioBase;
-  let valorParcela = 0;
-  if (seguroElegivel) {
-    let v: number;
-    if (media <= SEGURO_DESEMPREGO.faixa1Limite) v = media * SEGURO_DESEMPREGO.faixa1Mult;
-    else if (media <= SEGURO_DESEMPREGO.faixa2Limite) v = SEGURO_DESEMPREGO.faixa2Base + (media - SEGURO_DESEMPREGO.faixa1Limite) * SEGURO_DESEMPREGO.faixa2Mult;
-    else v = SEGURO_DESEMPREGO.teto;
-    valorParcela = Math.max(salarioMinimoDe(referencia), trunc2(v));
-  }
+  const valorParcela = seguroElegivel ? parcelaSeguroDesemprego(salarioBase, referencia) : 0;
 
   return {
     saldoSalario,
@@ -295,9 +325,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
       elegivel: seguroElegivel,
       parcelas: seguroElegivel ? (avosServico >= 24 ? 5 : 4) : 0,
       valorParcela,
-      observacao:
-        'Estimativa para 1ª solicitação (≥12 meses de vínculo nos últimos 36). ' +
-        'Solicitações seguintes têm requisitos de vínculo menores — confirme no gov.br.',
+      observacao: (valorParcela === null ? SEGURO_SEM_TABELA : '') + OBSERVACAO_SEGURO,
     },
     totalProventos,
     inss,
@@ -310,6 +338,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     meses13,
     diasAviso,
     diasAvisoNaoCumpridos,
+    ...(tabelasProvisorias.length > 0 ? { tabelasProvisorias } : {}),
     timestamp: new Date().toISOString(),
   };
 }

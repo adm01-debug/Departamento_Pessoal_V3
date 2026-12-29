@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { SearchInput } from '@/components/ui/search-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { FilterX, ListFilter, SlidersHorizontal } from 'lucide-react';
+import { Download, FilterX, ListFilter, SlidersHorizontal } from 'lucide-react';
 import { MODULOS_AUDITORIA, PERIODOS_AUDITORIA, type FiltrosAuditoria } from './auditoriaComum';
 import { entradaCard } from './entradaCards';
 
@@ -13,9 +13,10 @@ import { entradaCard } from './entradaCards';
  * AUDITORIA — BARRA DE FILTROS (topo da aba).
  *
  * Ordem da referência: busca · Módulo · Ação · Responsável · Período ·
- * Mais filtros. TODAS as opções nascem dos registros REAIS carregados
+ * Mais filtros · Exportar. TODAS as opções nascem dos registros REAIS carregados
  * pela consulta de `audit_log` (módulos = tabelas cobertas, ações = valores
- * presentes, responsáveis = e-mails distintos). Nada é decorativo: "Mais filtros" traz dois
+ * presentes, responsáveis = e-mails distintos). Nada é decorativo: "Exportar"
+ * grava o CSV pelo serviço de exportação do projeto e "Mais filtros" traz dois
  * recortes que o dado sustenta (registro e campo alterado).
  * ============================================================================
  */
@@ -26,6 +27,22 @@ const TODOS = '__todos';
 const CLASSE_BOTAO_BARRA =
   'h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground transition-colors hover:text-foreground';
 
+/**
+ * "Exportar" — veste a MESMA pele do botão "+ Novo Ciclo" da própria tela
+ * (`NovoCicloDialog`): fundo verde-lima fluorescente com o gradiente
+ * `from-primary to-primary-glow`, texto/ícone no escuro de `--primary-foreground`
+ * e `shadow-glow`. Nenhuma cor é escolhida "à mão" — são os MESMOS tokens do
+ * Design System, sem alterar o botão de origem. A borda visível (azul/ciano)
+ * sai de cena: fica só uma `border border-transparent`, que não pinta nada e
+ * preserva a largura exata que a borda de 1px ocupava. A geometria continua a
+ * dos filtros (`h-9`/`rounded-lg`/`px-3`), então tamanho, raio e alinhamento não
+ * mudam; o hover e o feedback de clique vêm do `variant="default"` — o mesmo do
+ * Novo Ciclo —, sem `scale` e sem deslocamento.
+ */
+const CLASSE_BOTAO_EXPORTAR =
+  'h-9 shrink-0 gap-1.5 rounded-lg border border-transparent px-3 text-[13px] font-medium ' +
+  'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow';
+
 interface AuditoriaFiltrosProps {
   indice?: number;
   filtros: FiltrosAuditoria;
@@ -34,6 +51,7 @@ interface AuditoriaFiltrosProps {
   responsaveis: { valor: string; rotulo: string }[];
   ativos: number;
   onLimpar: () => void;
+  onExportar: () => void;
   exportando?: boolean;
 }
 
@@ -45,6 +63,8 @@ export function AuditoriaFiltros({
   responsaveis,
   ativos,
   onLimpar,
+  onExportar,
+  exportando = false,
 }: AuditoriaFiltrosProps) {
   const temFiltro = filtros.busca.trim() !== '' || ativos > 0;
 
@@ -155,6 +175,11 @@ export function AuditoriaFiltros({
           </button>
         </PopoverContent>
       </Popover>
+
+      <Button type="button" size="sm" onClick={onExportar} disabled={exportando} className={CLASSE_BOTAO_EXPORTAR}>
+        <Download className="h-3.5 w-3.5 shrink-0" />
+        Exportar
+      </Button>
 
       {temFiltro && (
         <Button

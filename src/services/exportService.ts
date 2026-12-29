@@ -1,7 +1,10 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import Papa from 'papaparse';
 import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { loggerService } from './loggerService';
+import { toError } from '@/utils/toError';
 import { dataLocal } from '@/utils/dateLocal';
 
 /**
@@ -12,6 +15,161 @@ import { dataLocal } from '@/utils/dateLocal';
 type JsPdfWithAutoTable = jsPDF & {
   lastAutoTable: { finalY: number };
   internal: jsPDF['internal'] & { getNumberOfPages: () => number };
+};
+
+export const validateExportData = (data: Record<string, unknown>[]) => {
+  if (!data || data.length === 0) {
+    throw new Error('Nenhum dado disponível para exportação');
+  }
+
+  // Verificação de integridade básica: garantir que todos os campos essenciais existem
+  const sample = data[0];
+  const requiredKeys = ['colaborador', 'data'];
+  const missingKeys = requiredKeys.filter((key) => !Object.keys(sample).includes(key));
+
+  if (missingKeys.length > 0) {
+    loggerService.warn(`Aviso de integridade: Campos faltando no primeiro registro: ${missingKeys.join(', ')}`);
+  }
+
+  return true;
+};
+
+export const exportPontoCSV = (data: Record<string, unknown>[], filename = 'registros-ponto.csv') => {
+  try {
+    validateExportData(data);
+    const csv = Papa.unparse(data, { escapeFormulae: true });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    return true;
+  } catch (error) {
+    loggerService.error('Erro na exportação CSV', { filename }, toError(error));
+    throw error;
+  }
+};
+
+export interface PontoPdfLabels {
+  /** Selo do canto superior direito (ex.: 'SISTEMA DE PONTO ELETRÔNICO v2.0') */
+  seloSistema?: string;
+  /** Texto do cartão de status geral (ex.: 'CONFORME (MTP 671)') */
+  statusGeral?: string;
+  /** Nota do rodapé (ex.: conformidade MP 2.200-2/2001) */
+  notaRodape?: string;
+}
+
+export const exportPontoPDF = (
+  data: Record<string, unknown>[],
+  title = 'Relatório de Ponto',
+  columns: string[],
+  labels: PontoPdfLabels = {}
+) => {
+  try {
+    validateExportData(data);
+    const doc = new jsPDF() as JsPdfWithAutoTable;
+    const now = new Date();
+    // ponto-jorn-0454: o PDF não pode afirmar sozinho que o relatório é
+    // "CONFORME (MTP 671)" nem que foi "assinado digitalmente" — o sistema não
+    // assina o documento nem certifica a conformidade. Só imprime o que o
+    // chamador declarar de fato.
+    const seloSistema = labels.seloSistema ?? 'SISTEMA DE PONTO ELETRÔNICO v2.0';
+    const statusGeral = labels.statusGeral ?? null;
+    const notaRodape = labels.notaRodape ?? null;
+
+    // Header Styling
+    doc.setFillColor(34, 197, 94); // Primary Green
+    doc.rect(0, 0, 210, 40, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.setTextColor(255, 255, 255);
+    doc.text('RECURSOS HUMANOS', 14, 20);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.text(title.toUpperCase(), 14, 30);
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9);
+    doc.text(`EMISSÃO: ${format(now, 'dd/MM/yyyy HH:mm', { locale: ptBR })}`, 160, 20);
+    doc.text(seloSistema, 160, 25);
+
+    // Statistics Summary (Cards in PDF)
+    doc.setFillColor(248, 250, 252);
+    doc.roundedRect(14, 45, 58, 20, 3, 3, 'F');
+    doc.roundedRect(76, 45, 58, 20, 3, 3, 'F');
+    doc.roundedRect(138, 45, 58, 20, 3, 3, 'F');
+
+    doc.setFontSize(8);
+    doc.setTextColor(100, 116, 139);
+    doc.text('TOTAL REGISTROS', 18, 52);
+    doc.text('COLABORADORES', 80, 52);
+    doc.text('STATUS GERAL', 142, 52);
+
+    const uniqueColabs = new Set(data.map((d) => d.colaborador)).size;
+
+    doc.setFontSize(12);
+    doc.setTextColor(30, 41, 59);
+    doc.text(String(data.length), 18, 60);
+    doc.text(String(uniqueColabs), 80, 60);
+    if (statusGeral) doc.text(statusGeral, 142, 60);
+
+    const body: string[][] = data.map((item) =>
+      columns.map((col) => {
+        const val = item[col];
+        if (val === '00:00' || val === null || val === undefined || val === '') return '-';
+        return String(val);
+      })
+    );
+
+    autoTable(doc, {
+      startY: 75,
+      head: [columns.map((c) => c.replace('_', ' ').toUpperCase())],
+      body,
+      theme: 'striped',
+      headStyles: {
+        fillColor: [30, 41, 59],
+        textColor: 255,
+        fontSize: 9,
+        fontStyle: 'bold',
+        halign: 'center',
+      },
+      styles: {
+        fontSize: 8,
+        cellPadding: 3,
+        valign: 'middle',
+        halign: 'center',
+      },
+      columnStyles: {
+        0: { halign: 'left', fontStyle: 'bold', fontSize: 9 },
+      },
+      alternateRowStyles: { fillColor: [250, 250, 250] },
+      margin: { top: 75 },
+    });
+
+    // Footer
+    const totalPages = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= totalPages; i++) {
+      doc.setPage(i);
+      doc.setFontSize(8);
+      doc.setTextColor(150);
+      const rodape = notaRodape ? `Página ${i} de ${totalPages} - ${notaRodape}` : `Página ${i} de ${totalPages}`;
+      doc.text(rodape, 105, 285, {
+        align: 'center',
+      });
+    }
+
+    doc.save(`${title.toLowerCase().replace(/\s+/g, '-')}-${format(now, 'yyyyMMdd')}.pdf`);
+    return true;
+  } catch (error) {
+    loggerService.error('Erro na exportação PDF', { title }, toError(error));
+    throw error;
+  }
 };
 
 export interface Portaria671Solicitacao {

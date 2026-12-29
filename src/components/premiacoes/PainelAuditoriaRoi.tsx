@@ -5,7 +5,8 @@
  * Implementação PRESERVADA, realocada: este painel nasceu dentro da aba
  * Pagamentos (como uma `<Card>` solta no fim do `TabsContent`) e agora mora na
  * aba AUDITORIA, que é o lugar dele — junto da trilha de auditoria. Nada foi
- * reescrito: mesmos três filtros (período/campanha/status) e
+ * reescrito: mesmos três filtros (período/campanha/status), mesmos botões de
+ * exportação (CSV/PDF, via `onExportar` → `premiacoesService.exportarRelatorio`),
  * mesma tabela consolidada sobre os pagamentos reais (colaborador, campanha,
  * valor aprovado, folha real, status/conciliação e o atalho de histórico).
  *
@@ -14,10 +15,12 @@
  * ÚNICA (sem duplicar marcadores em duas abas) e permite que a aba Pagamentos
  * fique exclusivamente com a nova arquitetura aprovada.
  *
- * OS FILTROS SÃO CONTROLADOS PELA PÁGINA.
+ * OS FILTROS SÃO CONTROLADOS PELA PÁGINA: o mesmo estado alimenta a exportação
+ * (`handleExport`) também usada pela tabela de Campanhas — comportamento
+ * idêntico ao de antes, sem estado novo.
  * ============================================================================
  */
-import { FileText, Filter, History } from 'lucide-react';
+import { Download, FileText, Filter, History } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -33,6 +36,7 @@ interface PainelAuditoriaRoiProps {
   onCampanhaFiltroChange: (valor: string) => void;
   onStatusFiltroChange: (valor: string) => void;
   /** Exportação real (CSV/PDF) — o mesmo `handleExport` do módulo. */
+  onExportar: (formato: 'csv' | 'pdf') => void;
   /** Períodos REAIS disponíveis (`data_pagamento`, 'AAAA-MM') — sem isto o
    *  seletor listaria meses inventados e exportaria outro período. */
   periodos: { valor: string; label: string }[];
@@ -54,6 +58,7 @@ export function PainelAuditoriaRoi({
   onPeriodoFiltroChange,
   onCampanhaFiltroChange,
   onStatusFiltroChange,
+  onExportar,
   periodos,
   campanhas,
   statusOpcoes,
@@ -119,6 +124,22 @@ export function PainelAuditoriaRoi({
                 ))}
               </select>
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-[10px] font-medium uppercase rounded-xl"
+              onClick={() => onExportar('csv')}
+            >
+              <Download className="mr-1 h-3 w-3" /> CSV
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-[10px] font-medium uppercase rounded-xl"
+              onClick={() => onExportar('pdf')}
+            >
+              <FileText className="mr-1 h-3 w-3" /> PDF
+            </Button>
           </div>
         </div>
       </CardHeader>

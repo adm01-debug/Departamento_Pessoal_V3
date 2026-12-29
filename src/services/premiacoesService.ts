@@ -418,6 +418,11 @@ export const premiacoesService = {
     });
   },
 
+  async exportarRelatorio(filtros: { empresaId?: string; periodo?: string }) {
+    if (!filtros.empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    return this.buscarPagamentosTodos(undefined, filtros.empresaId, filtros.periodo);
+  },
+
   async salvarCenarioROI(cenario: CenarioROIInput, empresaId: string) {
     if (!empresaId) throw new Error('empresaId é obrigatório');
     validateInput(cenarioRoiInputSchema, cenario, 'premiacoes.salvarCenarioROI');

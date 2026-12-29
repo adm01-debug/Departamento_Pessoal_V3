@@ -59,6 +59,10 @@ vi.mock('@/integrations/supabase/client.base', () => ({
   },
 }));
 
+vi.mock('@/services/exportService', () => ({
+  exportPontoCSV: vi.fn(),
+}));
+
 import { PontoAuditTimeline } from '../ponto/PontoAuditTimeline';
 
 const MOCK_LOGS = [
@@ -98,6 +102,11 @@ describe('PontoAuditTimeline', () => {
     render(<PontoAuditTimeline />);
     expect(screen.getByText(/Não foi possível carregar a trilha de auditoria/i)).toBeInTheDocument();
     expect(screen.queryByText(/Nenhum registro de auditoria encontrado/i)).not.toBeInTheDocument();
+  });
+
+  it('renders Exportar CSV button', () => {
+    render(<PontoAuditTimeline />);
+    expect(screen.getByRole('button', { name: /Exportar Trilha/i })).toBeInTheDocument();
   });
 
   it('renders log acao badge when logs provided', async () => {

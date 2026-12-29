@@ -4,6 +4,7 @@ import {
   listarAcessosPii,
   listarOperadores,
   listarSuspeitosPii,
+  trilhaParaCsv,
   LIMITE_TRILHA,
 } from '../lgpd/trilhaAcessoPiiService';
 
@@ -140,5 +141,24 @@ describe('trilhaAcessoPiiService', () => {
     expect(acaoEhSaidaDeDados('download')).toBe(true);
     expect(acaoEhSaidaDeDados('select')).toBe(false);
     expect(acaoEhSaidaDeDados(null)).toBe(false);
+  });
+
+  describe('trilhaParaCsv', () => {
+    it('gera CSV com nome do operador e rótulo em PT-BR', () => {
+      const csv = trilhaParaCsv([EVENTO], new Map([['user-1', 'Ana Souza']]));
+      const [cab, linha] = csv.split('\n');
+      expect(cab).toBe('data_hora;operador;operador_id;acao;tabela;registros;registro_id;ip');
+      expect(linha).toBe('2026-12-01T13:00:00.000Z;Ana Souza;user-1;Exportação;colaboradores;120;colab-9;203.0.113.7');
+    });
+
+    it('neutraliza injeção de fórmula vinda do nome do operador', () => {
+      const csv = trilhaParaCsv([EVENTO], new Map([['user-1', '=HYPERLINK("http://x")']]));
+      expect(csv.split('\n')[1]).toContain(`"'=HYPERLINK(""http://x"")"`);
+    });
+
+    it('evento sem registro_id e sem ip exporta célula vazia', () => {
+      const csv = trilhaParaCsv([{ ...EVENTO, registro_id: null, ip: null }], new Map());
+      expect(csv.split('\n')[1]).toBe('2026-12-01T13:00:00.000Z;;user-1;Exportação;colaboradores;120;;');
+    });
   });
 });

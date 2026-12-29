@@ -13,15 +13,19 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ShieldCheck, Loader2, FileSearch } from 'lucide-react';
+import { Download, ShieldCheck, Loader2, FileSearch } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
+import { todayLocalISO } from '@/utils/dateLocal';
+import { csvEscapeCell } from '@/utils/csv';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type ComplianceRow = {
@@ -56,6 +60,32 @@ const fmtDate = (iso: string | null) =>
 
 const fmtMoney = (n: number | null | undefined) =>
   n === null || n === undefined ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+function toCSV(rows: ComplianceRow[]): string {
+  const header = [
+    'audit_id',
+    'event_at',
+    'acao',
+    'folha_id',
+    'empresa_id',
+    'competencia',
+    'version_anterior',
+    'version_nova',
+    'integrity_hash',
+    'total_proventos',
+    'total_descontos',
+    'total_liquido',
+    'total_fgts',
+    'holerites_count',
+    'itens_count',
+    'motivo',
+    'override_esocial',
+    'user_email',
+  ];
+  const escape = (v: unknown) => csvEscapeCell(v);
+  const lines = rows.map((r) => header.map((h) => escape((r as Record<string, unknown>)[h])).join(','));
+  return [header.join(','), ...lines].join('\n');
+}
 
 export default function FolhaCompliancePage() {
   const { empresaAtualId } = useEmpresas();
@@ -97,6 +127,26 @@ export default function FolhaCompliancePage() {
       );
     });
   }, [data, competencia, acao, q]);
+
+  const handleExport = () => {
+    if (!filtered.length) {
+      toast.warning('Nenhum evento para exportar');
+      return;
+    }
+    void registrarAcessoPII('folha_auditoria', 'export', {
+      empresaId: empresaAtualId,
+      registroCount: filtered.length,
+    });
+    const masked = filtered.map((r) => ({ ...r, user_email: r.user_email ? pii.email(r.user_email) : r.user_email }));
+    const blob = new Blob([toCSV(masked)], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `folha-compliance-${todayLocalISO()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`${filtered.length} evento(s) exportado(s)`);
+  };
 
   return (
     <PageLayout
@@ -150,6 +200,9 @@ export default function FolhaCompliancePage() {
             </Select>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
               {isRefetching ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Atualizar'}
+            </Button>
+            <Button size="sm" onClick={handleExport}>
+              <Download className="mr-2 h-4 w-4" /> CSV
             </Button>
           </div>
         </CardHeader>

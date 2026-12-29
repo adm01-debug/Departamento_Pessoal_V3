@@ -85,6 +85,7 @@ vi.mock('@/services/tabelasComplementaresService', () => ({
 
 vi.mock('@/services/exportService', () => ({
   exportPortaria671PDF: vi.fn(),
+  exportPontoCSV: vi.fn(),
 }));
 
 vi.mock('@/components/dashboard/analytics/widgets', () => ({

@@ -3,11 +3,13 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { History, Search, User, Calendar, Tag, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
+import { History, Search, Download, User, Calendar, Tag, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { auditoriaService } from '@/services/auditoriaService';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { exportPontoCSV } from '@/services/exportService';
 import { motion } from 'framer-motion';
 import { useEmpresas } from '@/hooks/useEmpresas';
 
@@ -44,6 +46,17 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
       (log.user_email || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const handleExportAudit = () => {
+    const exportData = filteredLogs.map((log) => ({
+      data: format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss'),
+      usuario: log.user_email || 'Sistema',
+      acao: log.acao,
+      tabela: log.tabela,
+      registro_id: log.registro_id,
+    }));
+    exportPontoCSV(exportData, 'trilha-auditoria-ponto.csv');
+  };
+
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden mt-6">
       <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
@@ -62,6 +75,9 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
               disabled={!empresaAtual?.id}
             />
           </div>
+          <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs" onClick={handleExportAudit}>
+            <Download className="h-3 w-3" /> Exportar Trilha
+          </Button>
         </div>
       </CardHeader>
       <CardContent>

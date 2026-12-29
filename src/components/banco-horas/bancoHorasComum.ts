@@ -826,6 +826,25 @@ export function chaveCascataExtrato(
   return [pagina, porPagina, filtros.tipo, ordem].join('|');
 }
 
+/**
+ * Linhas do CSV. As chaves `colaborador` e `data` são obrigatórias para o
+ * exportador do sistema (`services/exportService.ts` → `validateExportData`,
+ * que avisa quando elas faltam), e as horas saem já no formato `2h30` — o mesmo
+ * que o usuário vê na tela.
+ */
+export function linhasParaExportacao(registros: readonly RegistroBancoHoras[]): Array<Record<string, string>> {
+  return registros.map((registro) => ({
+    colaborador: nomeDoColaborador(registro),
+    departamento: registro.colaborador?.departamento?.trim() || '',
+    data: dataDoRegistro(registro),
+    tipo: rotuloTipo(tipoDoRegistro(registro)),
+    horas: formatarHoras(horasDoRegistro(registro)),
+    saldo_anterior: formatarIntervaloBanco(registro.saldo_anterior),
+    saldo_atual: formatarIntervaloBanco(registro.saldo_atual),
+    motivo: (registro.motivo ?? '').trim(),
+  }));
+}
+
 /** `1 registro` / `N registros` — o contador discreto do cabeçalho. */
 export function pluralRegistros(quantidade: number): string {
   return quantidade === 1 ? '1 registro' : `${quantidade} registros`;

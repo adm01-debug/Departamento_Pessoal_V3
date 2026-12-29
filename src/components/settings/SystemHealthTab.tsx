@@ -32,6 +32,7 @@ export interface HealthcheckResult {
 export interface BackupResult {
   counts: Record<string, number>;
   path: string | null;
+  signed_url?: string | null;
   sha256: string;
   integrity_verified: boolean;
 }
@@ -261,6 +262,16 @@ export function SystemHealthTab() {
                   <p className="text-[10px] text-muted-foreground font-mono">
                     SHA-256: {backupResult.sha256.slice(0, 16)}… · {backupResult.path}
                   </p>
+                  {backupResult.signed_url && (
+                    <a
+                      href={backupResult.signed_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] text-primary underline"
+                    >
+                      Baixar arquivo (link válido por 24h)
+                    </a>
+                  )}
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest">Registros Totais</p>
