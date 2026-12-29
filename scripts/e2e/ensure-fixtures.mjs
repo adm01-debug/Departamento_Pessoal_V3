@@ -1,16 +1,13 @@
 #!/usr/bin/env node
 /**
- * Codex review (P2, PR #238): o projeto `cleanup` do Playwright
- * (e2e/cleanup/seed-cleanup.spec.ts, W60) roda em TODO E2E autenticado
- * completo e apaga colaboradores/folha da empresa sintética criada por
- * scripts/e2e/seed.mjs (W59) — sem um passo que os recrie antes da suíte
- * seguinte, o primeiro run consome o fixture e os runs seguintes testam
- * contra uma empresa vazia (0 colaboradores, nenhuma folha).
+ * Garante os dados da empresa sintética criada por scripts/e2e/seed.mjs (W59) antes do E2E autenticado.
+ * Só cria o que falta: nada é apagado, nem no fim da execução (regra do dono de 27/12/2026; ver
+ * src/tests/e2e-seed-guards.test.ts). Os mesmos registros servem a todas as execuções.
  *
  * Diferente de seed.mjs, este script NÃO precisa de
- * SUPABASE_SERVICE_ROLE_KEY: o vínculo usuário↔empresa (user_roles,
+ * SUPABASE_SERVICE_ROLE_KEY: o vínculo usuário→empresa (user_roles,
  * user_empresas) já foi criado uma vez (W58/W59) e é permanente — só
- * colaboradores/folhas_pagamento são recriados aqui, a cada run, usando
+ * colaboradores/folhas_pagamento são conferidos aqui, a cada run, usando
  * só a sessão autenticada do próprio admin E2E (RLS real, igual
  * seed.mjs). Roda com as mesmas secrets que o job `playwright` (e2e.yml)
  * já tem disponíveis hoje — nenhuma secret nova precisa ser provisionada.
