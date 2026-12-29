@@ -9,7 +9,7 @@
 DO $antes$
 BEGIN
   IF to_regprocedure('public.sou_gestor_direto(uuid)') IS NULL
-     OR (SELECT prosrc FROM pg_proc WHERE oid = 'public.pode_decidir_ajuste_ponto(uuid,uuid)'::regprocedure) NOT LIKE '%eu.user_id = auth.uid()%' THEN
+     OR (SELECT prosrc FROM pg_proc WHERE oid = 'public.pode_decidir_ajuste_ponto(uuid,uuid)'::regprocedure) NOT LIKE '%public.sou_esta_pessoa(%' THEN
     RAISE EXCEPTION 'aplique antes a 20261227182000 e a 20261229120000';
   END IF;
 END
@@ -116,12 +116,7 @@ AS $$
   SELECT COALESCE(public.is_admin(auth.uid()), false)
       OR ((COALESCE(public.pode_gerir_rh(_empresa_id), false) OR COALESCE(public.sou_gestor_direto(_colaborador_id), false))
           AND EXISTS (SELECT 1 FROM public.colaboradores eu WHERE eu.user_id = auth.uid() AND eu.status::text <> 'desligado')
-          -- a mesma pessoa pode ter cadastro em mais de uma empresa: compara tambem o CPF
-          AND NOT EXISTS (
-            SELECT 1 FROM public.colaboradores eu JOIN public.colaboradores p ON p.id = _colaborador_id
-             WHERE eu.user_id = auth.uid()
-               AND (p.id = eu.id OR p.user_id = eu.user_id
-                    OR NULLIF(regexp_replace(p.cpf, '\D', '', 'g'), '') = NULLIF(regexp_replace(eu.cpf, '\D', '', 'g'), ''))));
+          AND NOT public.sou_esta_pessoa(_colaborador_id));
 $$;
 COMMENT ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) IS
   'Decisao sobre ponto, banco de horas, hora extra e despesa de uma pessoa: administrador; RH da empresa e gestor direto, com login ligado a um cadastro, nunca pela propria pessoa.';
