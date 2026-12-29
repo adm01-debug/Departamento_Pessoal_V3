@@ -192,7 +192,7 @@ export default function HoleritesPage() {
                         <span className="text-muted-foreground">—</span>
                       ) : (
                         <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
-                      )}
+                      )}{' '}
                     </p>
                   </CardContent>
                 </Card>

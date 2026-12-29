@@ -174,11 +174,11 @@ export default function AdministracaoPapeisPage() {
         )}
 
         <Tabs value={aba} onValueChange={setAba} className="space-y-4">
+          {' '}
           <TabsList className="p-1">
             <TabsTrigger value="papeis">Papéis de acesso</TabsTrigger>
             <TabsTrigger value="gateway">Gateway MCP</TabsTrigger>
           </TabsList>
-
           <TabsContent value="papeis" className="mt-0 space-y-4">
             {papeis.tabelaVazia && (
               <Alert variant="destructive" data-testid="aviso-tabela-vazia">
@@ -391,7 +391,6 @@ export default function AdministracaoPapeisPage() {
               </CardContent>
             </Card>
           </TabsContent>
-
           <TabsContent value="gateway" className="mt-0 space-y-4">
             <Card className={CORES_CONEXAO[gateway.conexao.estado]}>
               <CardHeader>

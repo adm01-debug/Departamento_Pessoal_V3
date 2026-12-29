@@ -60,6 +60,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
                   <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
                   <TableCell className="font-body font-semibold text-right tabular-nums">
+                    {' '}
                     {g.valor_total ? formatCurrency(Number(g.valor_total)) : '—'}
                   </TableCell>
                   <TableCell className="font-body text-sm">

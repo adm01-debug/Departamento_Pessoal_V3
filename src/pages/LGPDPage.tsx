@@ -385,6 +385,7 @@ export default function LGPDPage() {
         </div>
 
         <Tabs value={aba} onValueChange={setAba}>
+          {' '}
           <TabsList className="mb-4">
             <TabsTrigger value="consentimentos" className="font-body">
               <Lock className="mr-1 h-4 w-4" />
@@ -415,7 +416,6 @@ export default function LGPDPage() {
               Trilha de acesso
             </TabsTrigger>
           </TabsList>
-
           {/* Consentimentos */}
           <TabsContent value="consentimentos">
             {loadCons ? (
@@ -503,7 +503,6 @@ export default function LGPDPage() {
               </Card>
             )}
           </TabsContent>
-
           {/* Solicitações */}
           <TabsContent value="solicitacoes">
             {loadSol ? (
@@ -592,7 +591,6 @@ export default function LGPDPage() {
               </Card>
             )}
           </TabsContent>
-
           {/* Mapeamento de Dados - NEW */}
           <TabsContent value="mapeamento">
             <div className="space-y-4">
@@ -642,7 +640,6 @@ export default function LGPDPage() {
               ))}
             </div>
           </TabsContent>
-
           {/* Conformidade - NEW */}
           <TabsContent value="conformidade">
             <div className="space-y-4">
@@ -786,7 +783,6 @@ export default function LGPDPage() {
               </Card>
             </div>
           </TabsContent>
-
           {/* Retenção de logs */}
           <TabsContent value="retencao">
             <div className="space-y-4">
@@ -794,12 +790,10 @@ export default function LGPDPage() {
               <RetencaoAuditoriaPanel />
             </div>
           </TabsContent>
-
           {/* Alertas de leitura em massa de dado pessoal */}
           <TabsContent value="alertas">
             <AlertasPiiPanel empresaId={empresaAtual?.id} />
           </TabsContent>
-
           {/* Trilha de acesso a PII (art. 37) */}
           <TabsContent value="trilha">
             <TrilhaAcessoPiiTab />

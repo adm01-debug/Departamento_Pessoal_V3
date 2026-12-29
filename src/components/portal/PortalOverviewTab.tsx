@@ -169,6 +169,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
             <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
             <CardContent className="flex flex-1 flex-col p-4">
               <div className="mb-3 flex items-center gap-3">
+                {' '}
                 <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
                   <Clock className="h-4 w-4 text-primary-foreground" />
                 </div>
@@ -220,6 +221,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
             <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
             <CardContent className="flex flex-1 flex-col p-4">
               <div className="mb-3 flex items-center gap-3">
+                {' '}
                 <div className="p-2 rounded-xl bg-gradient-to-br from-warning to-warning/70">
                   <Bell className="h-4 w-4 text-primary-foreground" />
                 </div>
@@ -263,6 +265,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
             <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
             <CardContent className="flex flex-1 flex-col p-4">
               <div className="mb-3 flex items-center gap-3">
+                {' '}
                 <div className="p-2 rounded-xl bg-gradient-to-br from-success to-success/70">
                   <Calendar className="h-4 w-4 text-primary-foreground" />
                 </div>

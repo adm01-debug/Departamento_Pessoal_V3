@@ -868,8 +868,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E057
 - **Status:** [x]
-
-[x] [ ]
+  [x] [ ]
 
 ### E060 — Reduzir para 24 px os números de 30 e 48 px dos indicadores
 
@@ -2226,8 +2225,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E050, E120
 - **Status:** [x]
-
-[x] [ ]
+  [x] [ ]
 
 [x] [ ]
 

@@ -492,6 +492,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               <div className="min-w-0">
                 <h2 className="text-heading text-foreground">Trilha de Auditoria</h2>
                 <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
+                  {' '}
                   Histórico completo de ações realizadas no módulo de desligamentos.
                 </p>
                 {/* `flex-wrap` (e não `truncate`): com pouca largura a linha de
@@ -1140,7 +1141,7 @@ function AcaoEvento({
       <button
         type="button"
         onClick={onVerDetalhes}
-        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
+        className="h-9 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
       >
         Ver detalhes
         <ArrowRight className="h-3.5 w-3.5" />

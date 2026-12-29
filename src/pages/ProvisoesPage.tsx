@@ -1,16 +1,14 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { competenciaTexto } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { PageLayout } from '@/components/layout';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { provisaoService } from '@/services';
 import {
   Calculator,
@@ -26,15 +24,14 @@ import {
   ShieldCheck,
   Activity,
   AlertCircle,
-  Eye,
   X,
 } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Tooltip as TooltipUI, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -46,14 +43,12 @@ import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
 
 export default function ProvisoesPage() {
   const [competencia, setCompetencia] = useState(currentCompetenciaLocal());
-  const [aba, setAba] = useAbaNaUrl('relatorio', ['relatorio', 'auditoria']);
   const [selectedLog, setSelectedLog] = useState<Tables<'provisao_logs'> | null>(null);
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
@@ -62,7 +57,6 @@ export default function ProvisoesPage() {
     data: provisoes,
     isLoading,
     isError,
-    refetch,
   } = useQuery({
     queryKey: ['provisoes', empresaAtual?.id, competencia],
     queryFn: () => provisaoService.list(empresaAtual!.id, `${competencia}-01`),
@@ -204,49 +198,11 @@ export default function ProvisoesPage() {
           </Button>
         }
       >
-        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <TabsList className="p-1">
-              <TabsTrigger value="relatorio">Relatório Consolidado</TabsTrigger>
-              <TabsTrigger value="auditoria">Logs e Auditoria</TabsTrigger>
-            </TabsList>
-
-            {aba === 'relatorio' && (
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="provisoes-referencia" className="whitespace-nowrap text-sm text-muted-foreground">
-                    Referência
-                  </Label>
-                  <Input
-                    type="month"
-                    id="provisoes-referencia"
-                    className="h-9 w-40"
-                    value={competencia}
-                    onChange={(e) => setCompetencia(e.target.value)}
-                  />
-                </div>
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('csv')}>
-                  <FileSpreadsheet className="h-4 w-4" /> CSV
-                </Button>
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('pdf')}>
-                  <FileText className="h-4 w-4" /> PDF
-                </Button>
-                <TooltipProvider>
-                  <TooltipUI>
-                    <TooltipTrigger asChild>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border">
-                        <Info className="h-3.5 w-3.5" />
-                        <span className="hidden sm:inline">Base 1/12</span>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-xs">
-                      <p>O provisionamento inclui 1/3 de férias. Encargos: INSS (27,8%) e FGTS (8%).</p>
-                    </TooltipContent>
-                  </TooltipUI>
-                </TooltipProvider>
-              </div>
-            )}
-          </div>
+        <Tabs defaultValue="relatorio" className="space-y-6">
+          <TabsList className="p-1">
+            <TabsTrigger value="relatorio">Relatório Consolidado</TabsTrigger>
+            <TabsTrigger value="auditoria">Logs e Auditoria</TabsTrigger>
+          </TabsList>
 
           <TabsContent value="relatorio" className="space-y-6">
             {inconsistencias && inconsistencias.length > 0 && (
@@ -307,22 +263,57 @@ export default function ProvisoesPage() {
                   >
                     <Card className="border rounded-2xl overflow-hidden">
                       <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
-                      <CardContent className="flex items-center gap-3 p-4">
-                        <div className={cn('p-2 rounded-lg bg-gradient-to-br shrink-0', kpi.gradient)}>
-                          <kpi.icon className="h-4 w-4 text-primary-foreground" />
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-1">
+                          <div className={cn('p-1.5 rounded-lg bg-gradient-to-br', kpi.gradient)}>
+                            <kpi.icon className="h-3 w-3 text-primary-foreground" />
+                          </div>
                         </div>
-                        <div className="min-w-0">
-                          <p className="text-data">
-                            <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
-                          </p>
-                          <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
-                        </div>
+                        <p className="text-data">
+                          <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
+                        </p>
+                        <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
                       </CardContent>
                     </Card>
                   </motion.div>
                 ))}
               </div>
             )}
+
+            <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/20 p-4 rounded-2xl border border-border">
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-body font-medium text-muted-foreground whitespace-nowrap">
+                  Referência:
+                </span>
+                <input
+                  type="month"
+                  value={competencia}
+                  onChange={(e) => setCompetencia(e.target.value)}
+                  className="bg-background border border-border rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-primary/20 outline-hidden transition-all"
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('csv')}>
+                  <FileSpreadsheet className="h-4 w-4" /> CSV
+                </Button>
+                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('pdf')}>
+                  <FileText className="h-4 w-4" /> PDF
+                </Button>
+                <TooltipProvider>
+                  <TooltipUI>
+                    <TooltipTrigger asChild>
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border">
+                        <Info className="h-3.5 w-3.5" />
+                        <span className="hidden sm:inline">Base 1/12</span>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      <p>O provisionamento inclui 1/3 de férias. Encargos: INSS (27,8%) e FGTS (8%).</p>
+                    </TooltipContent>
+                  </TooltipUI>
+                </TooltipProvider>
+              </div>
+            </div>
 
             {trendData && trendData.length > 1 && (
               <Card className="border rounded-2xl overflow-hidden shadow-xs bg-muted/10">
@@ -368,10 +359,7 @@ export default function ProvisoesPage() {
                 <Spinner size="lg" />
               </div>
             ) : isError ? (
-              <EstadoErroConsulta
-                titulo="Não foi possível carregar as provisões"
-                onTentarNovamente={() => void refetch()}
-              />
+              <EstadoErroConsulta titulo="Não foi possível carregar as provisões" />
             ) : !provisoes?.length ? (
               <EmptyState
                 icon={Wallet}
@@ -400,31 +388,26 @@ export default function ProvisoesPage() {
                     {provisoes.map((p) => (
                       <TableRow key={p.id} className="hover:bg-accent/30 transition-colors group">
                         <TableCell>
-                          <div className="flex items-baseline gap-2">
-                            <span
-                              className="max-w-[220px] truncate font-body font-semibold"
-                              title={p.colaborador?.nome_completo || 'N/A'}
-                            >
-                              {p.colaborador?.nome_completo || 'N/A'}
-                            </span>
-                            <span className="text-caption whitespace-nowrap text-muted-foreground">
-                              {formatCurrency(p.colaborador?.salario_base || 0)}
+                          <div className="flex flex-col">
+                            <span className="font-body font-semibold">{p.colaborador?.nome_completo || 'N/A'}</span>
+                            <span className="text-overline text-muted-foreground ">
+                              Salário: {formatCurrency(p.colaborador?.salario_base || 0)}
                             </span>
                           </div>
                         </TableCell>
                         <TableCell className="capitalize font-body text-xs text-muted-foreground">
                           {p.tipo === 'ferias' ? 'Férias + 1/3' : '13º Salário'}
                         </TableCell>
-                        <TableCell className="text-right font-body tabular-nums text-body">
+                        <TableCell className="text-right font-body tabular-nums text-xs">
                           {formatCurrency(p.valor_principal)}
                         </TableCell>
-                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body">
+                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body text-numeric">
                           {formatCurrency(p.encargos_inss)}
                         </TableCell>
-                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body">
+                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body text-numeric">
                           {formatCurrency(p.encargos_fgts)}
                         </TableCell>
-                        <TableCell className="text-right font-body font-semibold tabular-nums text-foreground text-body">
+                        <TableCell className="text-right font-display font-bold tabular-nums text-primary">
                           {formatCurrency(p.total || 0)}
                         </TableCell>
                       </TableRow>
@@ -452,18 +435,15 @@ export default function ProvisoesPage() {
                       <TableHead className="text-xs">Duração</TableHead>
                       <TableHead className="text-xs">Colaboradores</TableHead>
                       <TableHead className="text-xs text-right">Valor Total</TableHead>
-                      <TableHead className="w-10">
-                        <span className="sr-only">Ações</span>
-                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {!auditLogs?.length ? (
-                      <TableEmpty
-                        colSpan={7}
-                        titulo="Nenhum log disponível"
-                        descricao="O log registra cada recálculo de provisão."
-                      />
+                      <TableRow>
+                        <TableCell colSpan={4} className="text-center py-8 text-xs text-muted-foreground">
+                          Nenhum log disponível
+                        </TableCell>
+                      </TableRow>
                     ) : (
                       auditLogs.map((log) => (
                         <TableRow
@@ -476,22 +456,25 @@ export default function ProvisoesPage() {
                           </TableCell>
                           <TableCell>{competenciaTexto(log.competencia)}</TableCell>
                           <TableCell>
-                            <span className="inline-flex items-center gap-1">
+                            <Badge
+                              variant={
+                                log.status === 'CONCLUIDO'
+                                  ? 'success'
+                                  : log.status === 'ERRO'
+                                    ? 'destructive'
+                                    : 'secondary'
+                              }
+                              className="text-badge px-1.5"
+                            >
                               {log.status === 'CONCLUIDO' ? (
-                                <ShieldCheck className="h-3 w-3 text-success" />
+                                <ShieldCheck className="h-3 w-3 mr-1" />
                               ) : log.status === 'PROCESSANDO' ? (
-                                <Activity className="h-3 w-3 text-info animate-spin" />
+                                <Activity className="h-3 w-3 mr-1 animate-spin" />
                               ) : (
-                                <AlertCircle className="h-3 w-3 text-destructive" />
+                                <AlertCircle className="h-3 w-3 mr-1" />
                               )}
-                              <StatusBadge
-                                status={log.status}
-                                tom={
-                                  log.status === 'CONCLUIDO' ? 'success' : log.status === 'ERRO' ? 'error' : 'warning'
-                                }
-                                className="text-badge px-1.5"
-                              />
-                            </span>
+                              {log.status}
+                            </Badge>
                           </TableCell>
                           <TableCell className="text-muted-foreground">
                             {log.duracao_ms ? `${log.duracao_ms}ms` : '-'}
@@ -499,20 +482,6 @@ export default function ProvisoesPage() {
                           <TableCell className="font-medium">{log.total_colaboradores || 0}</TableCell>
                           <TableCell className="text-right text-numeric font-bold text-primary">
                             {formatCurrency(log.valor_total_provisionado || 0)}
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              variant="ghost"
-                              size="icon-sm"
-                              title="Ver detalhes"
-                              aria-label={`Ver detalhes da execução de ${competenciaTexto(log.competencia)}`}
-                              onClick={(ev) => {
-                                ev.stopPropagation();
-                                setSelectedLog(log);
-                              }}
-                            >
-                              <Eye className="h-4 w-4" />
-                            </Button>
                           </TableCell>
                         </TableRow>
                       ))
@@ -526,14 +495,8 @@ export default function ProvisoesPage() {
 
         {selectedLog && (
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Detalhes da Auditoria"
             className="fixed inset-0 bg-background/80 backdrop-blur-xs z-50 flex items-center justify-center p-4"
             onClick={() => setSelectedLog(null)}
-            onKeyDown={(ev) => {
-              if (ev.key === 'Escape') setSelectedLog(null);
-            }}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -548,7 +511,6 @@ export default function ProvisoesPage() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  autoFocus
                   className="h-8 w-8 rounded-full"
                   onClick={() => setSelectedLog(null)}
                   aria-label="Fechar"
@@ -560,10 +522,12 @@ export default function ProvisoesPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-3 bg-muted/20 rounded-xl border border-border">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</p>
-                    <StatusBadge
-                      status={selectedLog.status}
-                      tom={selectedLog.status === 'CONCLUIDO' ? 'success' : 'error'}
-                    />
+                    <Badge
+                      variant={selectedLog.status === 'CONCLUIDO' ? 'success' : 'destructive'}
+                      className="text-caption"
+                    >
+                      {selectedLog.status}
+                    </Badge>
                   </div>
                   <div className="p-3 bg-muted/20 rounded-xl border border-border">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Duração</p>

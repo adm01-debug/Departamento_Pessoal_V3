@@ -32,12 +32,14 @@ vi.mock('@/integrations/supabase/client', () => {
   const tabelas: Record<string, unknown[]> = {
     folhas_pagamento: [{ competencia: '2026-05-01' }],
     v_colaboradores_pii_projetada: [
-      // Últimas férias terminadas há 12 meses: um período aquisitivo completo
-      // -> férias 18.500,00 + 1/3 6.166,67, 13º de 12/12 18.500,00, FGTS 8%,
+      // Últimas férias terminaram em 30/11/2025: o período aquisitivo seguinte
+      // (01/12/2025 a 30/11/2026) já está vencido há 31 dias no "hoje" fixado em
+      // 31/12/2026, e o teto de 30 dias de férias vencidas faz o valor cheio ->
+      // férias 18.500,00 + 1/3 6.166,67, 13º de 12/12 18.500,00, FGTS 8%,
       // multa 40% e INSS patronal 20% sobre férias + 13º.
       { id: 'colab-1', nome_completo: 'Colaborador Demonstração', salario_proj: 18500, data_admissao: '2019-01-01' },
     ],
-    ferias: [{ colaborador_id: 'colab-1', data_fim: '2025-12-30', status: 'concluida' }],
+    ferias: [{ colaborador_id: 'colab-1', data_fim: '2025-11-30', status: 'concluida' }],
     provisoes_mensais: [],
   };
   const construtor = (nome: string) => {

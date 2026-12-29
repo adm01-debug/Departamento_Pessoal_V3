@@ -98,6 +98,7 @@ export function FGTSDigitalDashboard({
     <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-success to-primary" />
       <CardHeader className="flex flex-row items-center justify-between py-3 gap-3 flex-wrap">
+        {' '}
         <CardTitle className="text-heading font-display flex items-center gap-2">
           <Landmark className="h-5 w-5 text-success" />
           FGTS Digital

@@ -225,6 +225,7 @@ export default function WorkflowsPage() {
         </div>
 
         <Tabs value={aba} onValueChange={setAba}>
+          {' '}
           <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
@@ -364,7 +365,6 @@ export default function WorkflowsPage() {
               </DialogContent>
             </Dialog>
           </div>
-
           <TabsContent value="definicoes">
             {loadDef ? (
               <div className="flex justify-center p-8">
@@ -437,7 +437,6 @@ export default function WorkflowsPage() {
               </div>
             )}
           </TabsContent>
-
           <TabsContent value="execucoes">
             {loadExec ? (
               <div className="flex justify-center p-8">
@@ -568,7 +567,7 @@ export default function WorkflowsPage() {
                                     </Button>
                                   </>
                                 )}
-                              </div>
+                              </div>{' '}
                             </TableCell>
                           </TableRow>
                         );
@@ -579,7 +578,6 @@ export default function WorkflowsPage() {
               </Card>
             )}
           </TabsContent>
-
           <TabsContent value="pipeline">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[

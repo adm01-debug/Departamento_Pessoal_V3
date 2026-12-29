@@ -228,7 +228,7 @@ export function AlertasRHWidget() {
             className="flex-1 truncate text-body font-body text-xs font-medium outline-hidden after:absolute after:inset-0"
           >
             {a.titulo || a.mensagem || 'Alerta de sistema'}
-          </Link>
+          </Link>{' '}
           <Badge variant="outline" className="text-overline tracking-tight opacity-70">
             {a.tipo || 'Normal'}
           </Badge>
@@ -276,7 +276,7 @@ export function CadastroIncompletoWidget() {
               className="block truncate text-xs font-semibold font-display outline-hidden after:absolute after:inset-0"
             >
               {c.nome_completo || 'Colaborador'}
-            </Link>
+            </Link>{' '}
             <p className="text-caption text-muted-foreground truncate">
               {Array.isArray(c.campos_faltantes) ? c.campos_faltantes.join(', ') : 'Dados pendentes'}
             </p>

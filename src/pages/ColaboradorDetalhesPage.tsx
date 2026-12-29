@@ -354,7 +354,7 @@ export default function ColaboradorDetalhesPage() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-overline st text-muted-foreground">Admissão</p>
-                  <p className="font-display font-semibold">{formatDate(colaborador.data_admissao)}</p>
+                  <p className="font-display font-semibold">{formatDate(colaborador.data_admissao)}</p>{' '}
                 </div>
                 <div className="space-y-1">
                   <p className="text-overline st text-muted-foreground">Salário Atual</p>

@@ -185,6 +185,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
               title={crumb.label}
               className="max-w-48 truncate text-muted-foreground hover:text-foreground transition-colors"
             >
+              {' '}
               {crumb.label}
             </Link>
           ) : (

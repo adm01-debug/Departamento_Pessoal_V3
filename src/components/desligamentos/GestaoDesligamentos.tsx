@@ -391,7 +391,7 @@ function TabelaDesligamentos({
                     className="max-w-[130px] truncate text-caption text-muted-foreground"
                   >
                     {d.colaborador?.departamento || '—'}
-                  </p>
+                  </p>{' '}
                 </TableCell>
                 <TableCell className="py-2.5 text-xs tabular-nums text-muted-foreground">
                   {data ? data.toLocaleDateString('pt-BR') : '—'}

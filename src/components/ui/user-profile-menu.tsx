@@ -75,7 +75,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
               title={user?.email || ''}
               className="text-[11px] text-muted-foreground font-body leading-tight max-w-full truncate"
             >
-              {user?.email || ''}
+              {user?.email || ''}{' '}
             </span>
           </div>
         </Button>

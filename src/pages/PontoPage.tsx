@@ -95,7 +95,7 @@ export default function PontoPage() {
   // Mesmo handler nos tr?s atalhos de card ("Ver detalhes", "Ver relatório",
   // "Ver todas"): os ids vêm de `ACOES_CARDS_PONTO` e as três ações levam à
   // aba de gestão, onde está a tabela completa.
-  const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
+  const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), [setAbaPrincipal]);
   const [abaAtiva, setAbaAtiva] = useState('overview');
   // E092: cada pendencia leva a aba que de fato a trata.
   const irParaPendencia = useCallback(
@@ -552,6 +552,7 @@ export default function PontoPage() {
         {/* Aviso em uma linha: como caixa de 70px ele era a primeira coisa que
             quem abre a tela para bater o ponto via. Sem fundo, borda nem padding. */}
         <div className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+          {' '}
           <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <p>ambiente certificado MTP 671/21</p>
           <p className="hidden md:inline">
@@ -584,7 +585,12 @@ export default function PontoPage() {
             onTentarNovamente={recarregarPonto}
           />
         ) : (
-          <Tabs value={abaPrincipal} onValueChange={setAbaPrincipal} className="space-y-6">
+          <Tabs
+            value={abaPrincipal}
+            onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
+            className="space-y-6"
+          >
+            {' '}
             <TabsList className="p-1">
               <TabsTrigger
                 value="meu-ponto"
@@ -607,7 +613,6 @@ export default function PontoPage() {
                 )}
               </TabsTrigger>
             </TabsList>
-
             <TabsContent value="meu-ponto" className="data-[state=active]:flex flex-col gap-6">
               {/* Indicadores pessoais dos últimos 7 dias (pontualidade, média
                 diária, saldo da semana, dias com registro). */}
@@ -676,7 +681,6 @@ export default function PontoPage() {
               <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
-
             <TabsContent value="gestao" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <Card className="bg-primary/5 border-primary/20">

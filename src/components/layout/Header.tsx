@@ -62,7 +62,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
         >
           <Search className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
           <span className="text-body font-body text-muted-foreground/60 min-w-0 max-w-72 flex-1 text-left truncate">
-            Buscar telas e colaboradores
+            Buscar telas e colaboradores{' '}
           </span>
           <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border border-border bg-muted px-1.5 text-overline font-mono text-muted-foreground">
             ⌘K

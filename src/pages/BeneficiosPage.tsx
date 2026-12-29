@@ -110,6 +110,7 @@ export default function BeneficiosPage() {
         }
       >
         <Tabs value={aba} onValueChange={setAba} className="space-y-6">
+          {' '}
           <TabsList className="p-1">
             <TabsTrigger value="dashboard" className="gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
@@ -121,7 +122,6 @@ export default function BeneficiosPage() {
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>
-
           <TabsContent value="dashboard" className="space-y-6">
             {isLoading ? (
               <div className="flex justify-center p-12">
@@ -137,7 +137,6 @@ export default function BeneficiosPage() {
               </>
             )}
           </TabsContent>
-
           <TabsContent value="gestao" className="space-y-6">
             <DataTableToolbar search={search} onSearchChange={setSearch} searchPlaceholder="Buscar benefício..." />
 
@@ -272,7 +271,6 @@ export default function BeneficiosPage() {
               </motion.div>
             )}
           </TabsContent>
-
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">

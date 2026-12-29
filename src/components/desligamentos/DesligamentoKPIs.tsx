@@ -91,9 +91,7 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
               </motion.div>
               <div className="min-w-0">
                 <p className="text-caption text-muted-foreground font-body truncate">{kpi.label}</p>
-                <p title={String(kpi.value)} className="text-lg font-display font-bold whitespace-nowrap tabular-nums">
-                  {kpi.value}
-                </p>
+                <p className="text-lg font-display font-bold truncate">{kpi.value}</p>{' '}
               </div>
             </CardContent>
           </Card>

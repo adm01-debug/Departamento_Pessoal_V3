@@ -258,7 +258,7 @@ export function TrilhaCard({ trilha, index, animar, inscricoes, onExplorar, onEx
               )}
             </div>
           ) : (
-            <span className="flex w-7 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
+            <span className="h-7 flex w-7 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground/70">
               <Users className="h-3.5 w-3.5" aria-hidden />
             </span>
           )}

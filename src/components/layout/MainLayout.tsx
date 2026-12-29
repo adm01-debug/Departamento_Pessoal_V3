@@ -113,7 +113,6 @@ export function MainLayout({ children }: MainLayoutProps) {
           />
         </SheetContent>
       </Sheet>
-
       <div className="flex-1 flex flex-col min-w-0">
         <MemoizedHeader onMenuClick={() => alternarGaveta(true)} user={headerUser} />
         <main role="main" className="flex-1 overflow-auto p-page pb-20 lg:pb-page">

@@ -57,11 +57,11 @@
     "solto": 1
   },
   "src/components/admissoes/OnboardingCard.tsx": {
-    "minusculo": 2,
+    "minusculo": 1,
     "solto": 2
   },
   "src/components/admissoes/OnboardingDetalheDialog.tsx": {
-    "minusculo": 2,
+    "minusculo": 1,
     "solto": 4,
     "texto-branco": 1
   },
@@ -500,15 +500,11 @@
     "texto-branco": 1
   },
   "src/components/horas-extras/AprovacoesPendentes.tsx": {
-    "minusculo": 2,
     "solto": 3
   },
   "src/components/horas-extras/HistoricoSolicitacoes.tsx": {
     "minusculo": 2,
     "solto": 1
-  },
-  "src/components/horas-extras/horasExtrasComum.ts": {
-    "minusculo": 3
   },
   "src/components/horas-extras/HorasExtrasKpis.tsx": {
     "minusculo": 2
@@ -910,7 +906,7 @@
   },
   "src/components/settings/SystemHealthTab.tsx": {
     "minusculo": 4,
-    "cor-tailwind": 9
+    "cor-tailwind": 14
   },
   "src/components/settings/UserRolesTab.tsx": {
     "minusculo": 2

@@ -529,7 +529,7 @@ export default function PlanosSaudePage() {
                         <TableCell className="font-medium">{p.operadora || '—'}</TableCell>
                         <TableCell>{p.numero_carteirinha || '—'}</TableCell>
                         <TableCell>
-                          <Badge variant="outline">{rotulo(p.tipo_plano)}</Badge>
+                          <Badge variant="outline">{rotulo(p.tipo_plano)}</Badge>{' '}
                         </TableCell>
                         <TableCell>{formatCurrency(p.valor_mensal)}</TableCell>
                         <TableCell>

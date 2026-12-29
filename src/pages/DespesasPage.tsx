@@ -389,14 +389,12 @@ export default function DespesasPage() {
                       <TableCell>
                         <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || rotulo(d.tipo)}</Badge>
                       </TableCell>
-                      <TableCell className="font-body text-sm">{rotulo(d.categoria)}</TableCell>
+                      <TableCell className="font-body text-sm">{rotulo(d.categoria)}</TableCell>{' '}
                       <TableCell className="max-w-[120px] truncate" title={d.descricao}>
                         {d.descricao}
                       </TableCell>
                       <TableCell className="font-medium whitespace-nowrap">{formatCurrency(Number(d.valor))}</TableCell>
-                      <TableCell className="text-xs whitespace-nowrap tabular-nums">
-                        {formatDate(d.data_despesa)}
-                      </TableCell>
+                      <TableCell className="text-xs whitespace-nowrap">{d.data_despesa}</TableCell>{' '}
                       <TableCell>
                         <StatusBadge
                           status={d.status ?? 'pendente'}

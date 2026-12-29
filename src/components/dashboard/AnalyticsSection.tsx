@@ -300,7 +300,7 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               Workflows
-            </Link>
+            </Link>{' '}
             <p className="text-caption text-muted-foreground">Otimização de processos</p>
           </div>
         </MotionCard>
@@ -319,7 +319,7 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               BI e Metas
-            </Link>
+            </Link>{' '}
             <p className="text-caption text-muted-foreground">Indicadores estratégicos</p>
           </div>
         </MotionCard>
@@ -338,7 +338,7 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               Auditoria
-            </Link>
+            </Link>{' '}
             <p className="text-caption text-muted-foreground">Conformidade de dados</p>
           </div>
         </MotionCard>
@@ -357,7 +357,7 @@ export function AnalyticsSection({
               className="text-sm font-bold font-display outline-hidden after:absolute after:inset-0"
             >
               IA Insights
-            </Link>
+            </Link>{' '}
             <p className="text-caption text-muted-foreground">Análise preditiva</p>
           </div>
         </MotionCard>
@@ -435,7 +435,7 @@ export function AnalyticsSection({
                   variant="ghost"
                   size="sm"
                   onClick={markAllRead}
-                  className="text-[10px]  px-2 text-primary hover:bg-primary/5"
+                  className="h-7 text-[10px]  px-2 text-primary hover:bg-primary/5"
                 >
                   Lidas
                 </Button>

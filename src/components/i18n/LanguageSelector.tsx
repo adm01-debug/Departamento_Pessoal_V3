@@ -35,7 +35,7 @@ export function LanguageSelector() {
         >
           <Globe className="h-4 w-4" />
           <span className="hidden 2xl:inline">
-            {currentConfig.flag} {currentConfig.label.split(' ')[0]}
+            {currentConfig.flag} {currentConfig.label.split(' ')[0]}{' '}
           </span>
         </Button>
       </DropdownMenuTrigger>

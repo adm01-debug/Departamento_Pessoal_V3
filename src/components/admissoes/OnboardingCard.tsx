@@ -301,10 +301,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
 
       {/* 3. PRÓXIMA AÇÃO (ou estado concluído) */}
       <div className="mt-2.5">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          {concluido || !proxima ? 'Status' : 'Próxima ação'}
-        </p>
-
+        <p className="text-overline text-muted-foreground/70">{concluido || !proxima ? 'Status' : 'Próxima ação'}</p>
         {concluido ? (
           <div className="mt-1 min-w-0 space-y-1.5">
             <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium leading-snug text-success">
@@ -414,7 +411,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
           <Button
             variant="outline"
             size="sm"
-            className="gap-1.5 rounded-lg px-2.5 text-[11px]"
+            className="h-7 gap-1.5 rounded-lg px-2.5 text-[11px]"
             onClick={() => acoes.onVerOnboarding(colaborador)}
           >
             <Zap className="h-3.5 w-3.5" /> Ver onboarding

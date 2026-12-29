@@ -125,7 +125,8 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                           <TooltipTrigger asChild>
                             <ConfirmDialog
                               trigger={
-                                <Button size="icon" variant="ghost" aria-label="Excluir" className="w-7 rounded-lg">
+                                <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 rounded-lg">
+                                  {' '}
                                   <Trash2 className="h-3.5 w-3.5 text-destructive" />
                                 </Button>
                               }
@@ -205,7 +206,8 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                     )}
                     <ConfirmDialog
                       trigger={
-                        <Button size="icon" variant="ghost" aria-label="Excluir" className="w-7">
+                        <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7">
+                          {' '}
                           <Trash2 className="h-3.5 w-3.5 text-destructive" />
                         </Button>
                       }
