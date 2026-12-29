@@ -6,6 +6,11 @@ CREATE FUNCTION pg_temp.dia(_c uuid, _d date) RETURNS text LANGUAGE sql AS
   $$ SELECT string_agg(ordem || left(tipo,1) || to_char(hora,'HH24:MI'), ' ' ORDER BY ordem) FROM batidas_ponto WHERE colaborador_id=_c AND data=_d $$;
 CREATE FUNCTION pg_temp.marca(VARIADIC p text[]) RETURNS jsonb LANGUAGE sql AS
   $$ SELECT jsonb_agg(jsonb_build_object('pos', split_part(x,'=',1), 'hora', split_part(x,'=',2)||':00', 'data', NULL)) FROM unnest(p) x $$;
+-- quem lanca pelos outros precisa do login ligado ao proprio cadastro (20261227182000)
+SET LOCAL session_replication_role=replica;
+INSERT INTO colaboradores(id,empresa_id,user_id,nome_completo,cpf,nome_mae,data_admissao,cargo,departamento,salario_base,status) VALUES
+ ('00000000-0000-4000-8000-0000000000c2','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000002','Rita do RH','77777777777','Mae','2020-01-01','Analista','RH',5000,'ativo') ON CONFLICT (id) DO NOTHING;
+SET LOCAL session_replication_role=origin;
 SET LOCAL request.jwt.claims='{"role":"service_role"}';
 INSERT INTO ponto_rep_dispositivos(id,empresa_id,nome,unidade,token_hash,token_prefixo) VALUES
  ('00000000-0000-4000-8000-0000000000f1','00000000-0000-4000-8000-0000000000a1','RV','RV',repeat('a',64),'a'),
