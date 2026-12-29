@@ -142,7 +142,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '/70/70|destructive-glow|warning-glow' src -g '!**/__tests__/**'` = 0 (hoje 7). Em /ponto, a 1366x768, nos temas claro e escuro, o botão Saída fica vermelho até a borda direita e o texto tem contraste de 4,5:1 ou mais (calculado: 4,80 no claro e 7,27 no escuro). Em /faltas e /passivo-trabalhista, o ícone do título aparece sobre fundo vermelho inteiro.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
 
@@ -156,7 +156,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'text-(success|warning|info)-foreground' src/pages/ProvisoesPage.tsx src/components/ponto/PontoInconsistencyPanel.tsx src/components/colaborador-detalhes/BeneficiosTab.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/portal/PortalRegimentoCard.tsx src/components/afastamentos/AfastamentoForm.tsx` = 1 linha, só PortalRegimentoCard 193 (hoje 11). `rg -n 'bg-slate-100' src/pages/RecrutamentoPage.tsx` = 0 (hoje 1). Em 1366x768, nos dois temas, os avisos de /ponto, /provisoes e /beneficios têm contraste de 4,5:1 ou mais.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E006 — Corrigir nomes e valores da lista de holerites que somem no tema escuro
 
@@ -196,7 +196,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'slate-|bg-white|text-white|amber-' src/pages/ContratacaoPage.tsx src/components/contratacao` = 0 (hoje 42 linhas). Em /contratacao, a 1366x768 e a 375 px, no tema escuro, a página, o topo e o cartão ficam escuros e os títulos das 4 etapas têm contraste de 4,5:1 ou mais. No tema claro a tela continua clara. A área de assinatura é branca nos dois temas e o traço aparece. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E008 — Mostrar os ícones de relógio e calendário dos campos de hora e mês no tema escuro
 
@@ -487,7 +487,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "md:grid-cols-5|text-\[10px\]" src/components/obrigacoes/ObrigacoesKPIs.tsx` retorna 0 linhas (hoje 2). Em 375, 'R$ 65.937,00' aparece inteiro e nenhum cartão fica sozinho com espaço vazio ao lado. Em 768 e 1024 os 5 valores cabem. Em 1366, 'R$ 123.456.789,00' cabe em uma linha e os 5 cartões têm a mesma altura. `npx vitest run src/components/__tests__/ObrigacoesKPIs.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E027 — Impedir que Bancário e Contabilidade passem da largura do celular
 
@@ -597,7 +597,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "'Integ\.|'BD'|Campos Custom|Saúde/Sync|no-scrollbar" src/pages/ConfiguracoesPage.tsx` sem resultado (hoje 6). Em /configuracoes como administrador, 1366x768 e 375: as 18 abas visíveis sem rolar para o lado, nenhuma cortada, e o conteúdo começa abaixo da última linha de abas. Em 1920 as abas também cabem inteiras. Clicar em cada aba abre o mesmo conteúdo de hoje.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E040 — Fazer os botões do rodapé da contratação caberem em 375
 
@@ -655,7 +655,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c -- '--(primary|success|warning|info|destructive|coins|streak|xp)-text:' src/index.css` = 16 (hoje sem resultado). `rg -c 'textColor' tailwind.config.js` = 1 (hoje sem resultado). `rg -c 'text-primary/20' src/components/ponto/PontoClockRegister.tsx` sem resultado (hoje 1). Em 1366x768, nos temas claro e escuro, em /dashboard, /colaboradores e /ponto: texto com text-primary, text-success, text-warning, text-info e text-destructive mede 4,5:1 ou mais sobre o fundo do cartão. O botão limão continua com a cor de hoje. No tema claro, "Departamento Pessoal" no painel escuro do /login e os selos sobre capas em /treinamentos seguem claros. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
 
