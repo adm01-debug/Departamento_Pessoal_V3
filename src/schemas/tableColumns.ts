@@ -1228,6 +1228,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'created_at',
     'created_by',
     'email_destinatario',
+    'erros_cpf',
     'empresa_id',
     'expira_em',
     'id',

@@ -5,6 +5,9 @@ export default {
   theme: {
     container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
     extend: {
+      // E048: camadas nomeadas de z-index. Antes havia z-[10..201] escritos a mao
+      // e a barra inferior do celular usava z-sticky, que nao gerava CSS.
+      zIndex: { sticky: '10', nav: '40', modal: '50', toast: '100', tour: '200' },
       padding: { page: 'var(--space-page)' },
       // Escala de texto colorido (etapa E043): `text-primary` pinta com a cor
       // legivel sobre fundo claro/escuro, sem mexer no `bg-primary` do botao.
@@ -17,7 +20,8 @@ export default {
         coins: { DEFAULT: 'hsl(var(--coins-text))' },
         streak: { DEFAULT: 'hsl(var(--streak-text))' },
         xp: { DEFAULT: 'hsl(var(--xp-text))' },
-      },      fontFamily: {
+      },
+      fontFamily: {
         // E046: `display` e `body` entregavam a familia um do outro. Agora cada
         // classe le o token do src/index.css, entao o nome da classe (usado em
         // ~1.700 lugares) segue intacto e o papel visual e o correto: `display`
