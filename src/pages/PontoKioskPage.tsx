@@ -9,6 +9,7 @@ import { pontoService } from '@/services/pontoService';
 import {
   avisoRecusaRelogioQuiosque,
   avisoBatidaForaDaJanelaQuiosque,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativaQuiosque,
   pontoOfflineService,
 } from '@/services/pontoOfflineService';
@@ -70,6 +71,9 @@ export default function PontoKioskPage() {
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanelaQuiosque(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativaQuiosque(result.retroativas));
@@ -343,9 +347,7 @@ export default function PontoKioskPage() {
                 />
               ))}
             </div>
-            <span className="text-[10px] font-bold text-primary uppercase tracking-widest">
-              Assistente de Voz Ativo
-            </span>
+            <span className="text-overline text-primary">Assistente de Voz Ativo</span>
           </motion.div>
         )}
       </AnimatePresence>

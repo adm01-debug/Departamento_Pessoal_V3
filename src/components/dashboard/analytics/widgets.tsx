@@ -25,7 +25,7 @@ import {
   Clock,
   ExternalLink,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { CardSkeleton } from '@/components/ui/module-skeleton';
 import { viewsService } from '@/services/tabelasComplementaresService';
@@ -36,7 +36,7 @@ export const MotionCard = motion.create(Card);
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const donutColors = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--info))',
   'hsl(var(--success))',
   'hsl(var(--warning))',
@@ -103,7 +103,7 @@ export function QuickStat({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="flex items-center gap-3.5 p-3.5 rounded-xl glass hover:border-border transition-all group"
+      className="flex items-center gap-3.5 p-3.5 rounded-xl glass hover:border-border/60 transition-all group"
     >
       <div
         className={cn(
@@ -114,7 +114,7 @@ export function QuickStat({
         <Icon className="h-4 w-4 text-primary-foreground" />
       </div>
       <div>
-        <p className="text-h2 font-display font-bold">
+        <p className="text-data">
           <AnimatedNumber value={value} />
         </p>
         <p className="text-caption text-muted-foreground font-body">{label}</p>
@@ -158,12 +158,13 @@ export function PendenciaItem({
   const Icon = iconMap[pendencia.icone] || AlertCircle;
 
   return (
-    <motion.div
+    <motion.button
+      type="button"
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.1 }}
       onClick={onClick}
-      className="flex items-center gap-3 p-3 rounded-xl glass hover:border-primary/20 transition-all cursor-pointer group"
+      className="flex w-full items-center gap-3 p-3 rounded-xl glass hover:border-primary/20 transition-all cursor-pointer group text-left focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <div className={cn('p-2.5 rounded-xl bg-gradient-to-br', gradientMap[pendencia.icone])}>
         <Icon className="h-4 w-4 text-primary-foreground" />
@@ -177,13 +178,12 @@ export function PendenciaItem({
         </span>
         <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
       </div>
-    </motion.div>
+    </motion.button>
   );
 }
 
 /** Widget de alertas de RH (view materializada). */
 export function AlertasRHWidget() {
-  const navigate = useNavigate();
   const { data: alertas = [], isLoading } = useQuery({
     queryKey: ['vw-alertas-rh'],
     queryFn: () => viewsService.alertasRH(),
@@ -209,8 +209,7 @@ export function AlertasRHWidget() {
           initial={{ opacity: 0, x: -5 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: i * 0.05 }}
-          onClick={() => navigate('/relatorios')}
-          className="flex items-center gap-3 p-2.5 rounded-xl glass text-sm hover:border-primary/20 cursor-pointer group transition-all"
+          className="relative flex items-center gap-3 p-2.5 rounded-xl glass text-sm hover:border-primary/20 cursor-pointer group transition-all focus-within:ring-2 focus-within:ring-inset focus-within:ring-ring"
         >
           <div
             className={cn(
@@ -224,10 +223,13 @@ export function AlertasRHWidget() {
           >
             <AlertTriangle className="h-3.5 w-3.5" />
           </div>
-          <span className="flex-1 truncate text-body font-body text-xs font-medium">
+          <Link
+            to="/relatorios"
+            className="flex-1 truncate text-body font-body text-xs font-medium outline-hidden after:absolute after:inset-0"
+          >
             {a.titulo || a.mensagem || 'Alerta de sistema'}
-          </span>
-          <Badge variant="outline" className="text-[9px] uppercase font-bold tracking-tight opacity-70">
+          </Link>{' '}
+          <Badge variant="outline" className="text-overline tracking-tight opacity-70">
             {a.tipo || 'Normal'}
           </Badge>
         </motion.div>
@@ -238,7 +240,6 @@ export function AlertasRHWidget() {
 
 /** Widget de cadastros incompletos (view materializada). */
 export function CadastroIncompletoWidget() {
-  const navigate = useNavigate();
   const { data: incompletos = [], isLoading } = useQuery({
     queryKey: ['vw-cadastro-incompleto'],
     queryFn: () => viewsService.cadastroIncompleto(),
@@ -264,15 +265,19 @@ export function CadastroIncompletoWidget() {
           initial={{ opacity: 0, x: -5 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: i * 0.05 }}
-          onClick={() => navigate(`/colaboradores/editar/${c.id}`)}
-          className="flex items-center gap-3 p-2.5 rounded-xl glass text-sm hover:border-destructive/20 cursor-pointer group transition-all"
+          className="relative flex items-center gap-3 p-2.5 rounded-xl glass text-sm hover:border-destructive/20 cursor-pointer group transition-all focus-within:ring-2 focus-within:ring-inset focus-within:ring-ring"
         >
           <div className="p-1.5 rounded-lg bg-destructive/10 text-destructive shrink-0 group-hover:bg-destructive group-hover:text-white transition-colors">
             <AlertCircle className="h-3.5 w-3.5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="truncate text-xs font-semibold font-display">{c.nome_completo || 'Colaborador'}</p>
-            <p className="text-[10px] text-muted-foreground truncate">
+            <Link
+              to={`/colaboradores/editar/${c.id}`}
+              className="block truncate text-xs font-semibold font-display outline-hidden after:absolute after:inset-0"
+            >
+              {c.nome_completo || 'Colaborador'}
+            </Link>{' '}
+            <p className="text-caption text-muted-foreground truncate">
               {Array.isArray(c.campos_faltantes) ? c.campos_faltantes.join(', ') : 'Dados pendentes'}
             </p>
           </div>
@@ -293,12 +298,12 @@ export function ESocialMonitorWidget() {
           <ShieldCheck className="h-4 w-4 text-success" />
           <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Compliance eSocial</span>
         </div>
-        <Badge variant="outline" className="text-[10px] bg-success/5 text-success border-success/20">
+        <Badge variant="outline" className="text-badge bg-success/5 text-success border-success/20">
           98% Aceitação
         </Badge>
       </div>
 
-      <div className="p-3 rounded-xl bg-muted/20 border border-border space-y-2">
+      <div className="p-3 rounded-xl bg-muted/20 border border-border/30 space-y-2">
         <div className="flex justify-between text-[11px]">
           <span>Eventos S-1200</span>
           <span className="font-bold">148/150</span>
@@ -309,11 +314,11 @@ export function ESocialMonitorWidget() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="p-2 rounded-lg border border-border bg-background/50 text-[10px]">
+        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-[10px]">
           <p className="text-muted-foreground">Certificado</p>
           <p className="font-bold text-success">Válido (224d)</p>
         </div>
-        <div className="p-2 rounded-lg border border-border bg-background/50 text-[10px]">
+        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-[10px]">
           <p className="text-muted-foreground">Último Envio</p>
           <p className="font-bold">Hoje, 14:30</p>
         </div>
@@ -322,7 +327,7 @@ export function ESocialMonitorWidget() {
       <Button
         variant="outline"
         size="sm"
-        className="w-full rounded-xl text-[10px] h-8 gap-1.5"
+        className="w-full rounded-xl text-caption h-8 gap-1.5"
         onClick={() => navigate('/esocial')}
       >
         <ExternalLink className="h-3 w-3" />

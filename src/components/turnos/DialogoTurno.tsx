@@ -141,7 +141,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-heading">
+          <DialogTitle className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-primary" aria-hidden />
             {turno ? 'Editar turno' : 'Novo turno'}
           </DialogTitle>

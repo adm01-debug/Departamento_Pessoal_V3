@@ -13,6 +13,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { criarNotificacao } from '@/services/notificacoesService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { useAuth } from '@/contexts';
+import { formatDate } from '@/utils/format';
 
 interface Inconsistency {
   id: string;
@@ -190,7 +191,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         throw new Error(`${inc.colaborador} não tem login vinculado; não é possível enviar a cobrança.`);
       await criarNotificacao({
         titulo: 'Justificativa de ponto pendente',
-        mensagem: `Há uma saída não registrada no seu ponto de ${inc.data}. Envie a justificativa ou solicite o ajuste.`,
+        mensagem: `Há uma saída não registrada no seu ponto de ${formatDate(inc.data)}. Envie a justificativa ou solicite o ajuste.`,
         tipo: 'alerta',
         user_id: colab.user_id,
         empresa_id: inc.empresa_id,
@@ -248,7 +249,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     </p>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" className="text-[10px]" onClick={() => setResolvedIds(tratadosIds)}>
+                <Button variant="ghost" size="sm" className="text-control" onClick={() => setResolvedIds(tratadosIds)}>
                   Mostrar ocultas
                 </Button>
               </CardContent>
@@ -304,11 +305,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       <p className="text-xs font-bold truncate group-hover:text-primary transition-colors">
                         {inc.colaborador}
                       </p>
-                      <span className="text-[9px] text-muted-foreground font-mono bg-muted/50 px-1 rounded">
+                      <span className="text-caption text-muted-foreground font-mono bg-muted/50 px-1 rounded">
                         {inc.data}
                       </span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
+                    <p className="text-caption text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
                   </div>
                 </div>
 
@@ -317,7 +318,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="text-[9px] px-2 gap-1 rounded-lg"
+                      className="h-7 text-[9px] px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -355,13 +356,13 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               layout
               className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-muted/5"
             >
-              <p className="text-[11px] text-muted-foreground font-bold mb-1">
+              <p className="text-caption text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
               <Button
                 variant="link"
                 size="sm"
-                className="text-[10px] p-0 hovre:no-underline"
+                className="h-6 text-[10px] p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa

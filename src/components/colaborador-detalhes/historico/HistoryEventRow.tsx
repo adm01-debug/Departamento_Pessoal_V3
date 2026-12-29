@@ -103,7 +103,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
           custom={dateDelay}
         >
           <p className="text-[13px] font-semibold leading-tight tabular-nums">{diaMes}</p>
-          <p className="text-[10px] text-muted-foreground tabular-nums">{ano}</p>
+          <p className="text-body text-numeric text-muted-foreground tabular-nums">{ano}</p>
         </motion.div>
       </AnimatePresence>
 
@@ -140,7 +140,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
             </Badge>
           </div>
           {event.description && <p className="text-xs text-muted-foreground mt-1">{event.description}</p>}
-          {event.secondary && <p className="text-[11px] text-muted-foreground/70 mt-0.5">{event.secondary}</p>}
+          {event.secondary && <p className="text-caption text-muted-foreground/70 mt-0.5">{event.secondary}</p>}
         </motion.div>
       </AnimatePresence>
 

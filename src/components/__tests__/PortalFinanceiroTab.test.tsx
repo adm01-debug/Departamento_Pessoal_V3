@@ -43,7 +43,7 @@ describe('PortalFinanceiroTab', () => {
 
   it('renders holerite competencia when data provided', () => {
     render(<PortalFinanceiroTab holerites={MOCK_HOLERITES} beneficios={[]} />);
-    expect(screen.getByText('2026-06')).toBeInTheDocument();
+    expect(screen.getByText('06/2026')).toBeInTheDocument();
   });
 
   it('renders Líquido label for holerite', () => {

@@ -19,7 +19,7 @@ import { todayLocalISO } from '@/utils/dateLocal';
 import { useComissaoPorColaborador } from './useComissaoPorColaborador';
 import { chaveComissao, formatarData, formatarTaxa, type ComissaoRegra } from './tipos';
 
-export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
+export function ComissaoRegrasCard({ empresaId, podeAjustar }: { empresaId?: string; podeAjustar: boolean }) {
   const qc = useQueryClient();
   const [escopo, setEscopo] = useState<'cargo' | 'colaborador'>('cargo');
   const [alvo, setAlvo] = useState('');
@@ -31,9 +31,11 @@ export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
     queryKey: ['comissao-cargos', empresaId],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('cargos')
+        // Quem é autorizado a ajustar pode não ser do RH: a lista vem sem o salário do cargo.
+        .from('cargos_publicos')
         .select('id, nome')
         .eq('empresa_id', empresaId!)
+        .eq('ativo', true)
         .order('nome');
       if (error) throw error;
       return (data || []) as { id: string; nome: string }[];
@@ -68,6 +70,9 @@ export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
         throw new Error('Informe um percentual entre 0 e 100.');
       }
       if (!inicio) throw new Error('Informe o início da vigência.');
+      if (inicio.slice(0, 7) < todayLocalISO().slice(0, 7)) {
+        throw new Error('A regra não pode começar antes do primeiro dia deste mês.');
+      }
       const { error } = await supabase.rpc('salvar_comissao_regra', {
         _empresa_id: empresaId,
         _escopo: escopo,
@@ -115,68 +120,71 @@ export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        <form
-          className="grid gap-4 md:grid-cols-5 md:items-end"
-          onSubmit={(e) => {
-            e.preventDefault();
-            salvar.mutate();
-          }}
-        >
-          <div className="space-y-2">
-            <Label htmlFor="comissao-escopo">Regra</Label>
-            <Select
-              value={escopo}
-              onValueChange={(v) => {
-                setEscopo(v as 'cargo' | 'colaborador');
-                setAlvo('');
-              }}
-            >
-              <SelectTrigger id="comissao-escopo">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="cargo">Por cargo</SelectItem>
-                <SelectItem value="colaborador">Por pessoa</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="comissao-alvo">{escopo === 'cargo' ? 'Cargo' : 'Pessoa'}</Label>
-            <Select value={alvo} onValueChange={setAlvo}>
-              <SelectTrigger id="comissao-alvo">
-                <SelectValue placeholder="Escolha" />
-              </SelectTrigger>
-              <SelectContent>
-                {opcoes.map((o) => (
-                  <SelectItem key={o.id} value={o.id}>
-                    {o.nome}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <FormField
-            label="Comissão (%)"
-            inputMode="decimal"
-            value={percentual}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPercentual(e.target.value)}
-          />
-          <div className="space-y-2">
-            <Label htmlFor="comissao-inicio">Vale a partir de</Label>
-            <DatePicker id="comissao-inicio" value={inicio} onChange={setInicio} />
-          </div>
-          <FormField
-            label="Motivo (opcional)"
-            maxLength={500}
-            value={motivo}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMotivo(e.target.value)}
-          />
-          <Button type="submit" disabled={salvar.isPending || !empresaId} className="md:col-span-5 md:w-fit">
-            {salvar.isPending && <Spinner size="sm" className="mr-2" />}
-            Salvar regra
-          </Button>
-        </form>
-        {erroOpcoes && (
+        {podeAjustar && (
+          <form
+            className="grid gap-4 md:grid-cols-5 md:items-end"
+            onSubmit={(e) => {
+              e.preventDefault();
+              salvar.mutate();
+            }}
+          >
+            <div className="space-y-2">
+              <Label htmlFor="comissao-escopo">Regra</Label>
+              <Select
+                value={escopo}
+                onValueChange={(v) => {
+                  setEscopo(v as 'cargo' | 'colaborador');
+                  setAlvo('');
+                }}
+              >
+                <SelectTrigger id="comissao-escopo">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="cargo">Por cargo</SelectItem>
+                  <SelectItem value="colaborador">Por pessoa</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="comissao-alvo">{escopo === 'cargo' ? 'Cargo' : 'Pessoa'}</Label>
+              <Select value={alvo} onValueChange={setAlvo}>
+                <SelectTrigger id="comissao-alvo">
+                  <SelectValue placeholder="Escolha" />
+                </SelectTrigger>
+                <SelectContent>
+                  {opcoes.map((o) => (
+                    <SelectItem key={o.id} value={o.id}>
+                      {o.nome}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <FormField
+              label="Comissão (%)"
+              inputMode="decimal"
+              value={percentual}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPercentual(e.target.value)}
+            />
+            <div className="space-y-2">
+              <Label htmlFor="comissao-inicio">Vale a partir de</Label>
+              <DatePicker id="comissao-inicio" value={inicio} onChange={setInicio} />
+              <p className="text-xs text-muted-foreground">A partir do primeiro dia deste mês.</p>
+            </div>
+            <FormField
+              label="Motivo (opcional)"
+              maxLength={500}
+              value={motivo}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMotivo(e.target.value)}
+            />
+            <Button type="submit" disabled={salvar.isPending || !empresaId} className="md:col-span-5 md:w-fit">
+              {salvar.isPending && <Spinner size="sm" className="mr-2" />}
+              Salvar regra
+            </Button>
+          </form>
+        )}
+        {podeAjustar && erroOpcoes && (
           <p role="alert" className="text-sm text-destructive">
             Não foi possível carregar a lista de {escopo === 'cargo' ? 'cargos' : 'pessoas'}.
           </p>
@@ -197,7 +205,7 @@ export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
                 <TableHead>Vigência</TableHead>
                 <TableHead>Situação</TableHead>
                 <TableHead>Registro</TableHead>
-                <TableHead>Ação</TableHead>
+                {podeAjustar && <TableHead>Ação</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -227,28 +235,30 @@ export function ComissaoRegrasCard({ empresaId }: { empresaId?: string }) {
                       {r.encerrado_por_email ? ` · encerrada por ${r.encerrado_por_email}` : ''}
                       {r.arquivado_por_email ? ` · cancelada por ${r.arquivado_por_email}` : ''}
                     </TableCell>
-                    <TableCell>
-                      {(cancelavel || encerravel) && (
-                        <ConfirmDialog
-                          reversivel
-                          titulo={`${cancelavel ? 'Cancelar' : 'Encerrar'} a regra de ${nome}?`}
-                          descricao={
-                            cancelavel
-                              ? 'A regra fica no histórico como cancelada e a anterior volta a valer.'
-                              : 'A regra vale até hoje e continua no histórico.'
-                          }
-                          textoConfirmar={cancelavel ? 'Cancelar regra' : 'Encerrar regra'}
-                          textoCancelar="Voltar"
-                          pendente={finalizar.isPending}
-                          onConfirm={() => finalizar.mutate({ id: r.id, acao: cancelavel ? 'cancelar' : 'encerrar' })}
-                          trigger={
-                            <Button variant="outline" size="sm">
-                              {cancelavel ? 'Cancelar' : 'Encerrar'}
-                            </Button>
-                          }
-                        />
-                      )}
-                    </TableCell>
+                    {podeAjustar && (
+                      <TableCell>
+                        {(cancelavel || encerravel) && (
+                          <ConfirmDialog
+                            reversivel
+                            titulo={`${cancelavel ? 'Cancelar' : 'Encerrar'} a regra de ${nome}?`}
+                            descricao={
+                              cancelavel
+                                ? 'A regra fica no histórico como cancelada e a anterior volta a valer.'
+                                : 'A regra vale até hoje e continua no histórico.'
+                            }
+                            textoConfirmar={cancelavel ? 'Cancelar regra' : 'Encerrar regra'}
+                            textoCancelar="Voltar"
+                            pendente={finalizar.isPending}
+                            onConfirm={() => finalizar.mutate({ id: r.id, acao: cancelavel ? 'cancelar' : 'encerrar' })}
+                            trigger={
+                              <Button variant="outline" size="sm">
+                                {cancelavel ? 'Cancelar' : 'Encerrar'}
+                              </Button>
+                            }
+                          />
+                        )}
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}

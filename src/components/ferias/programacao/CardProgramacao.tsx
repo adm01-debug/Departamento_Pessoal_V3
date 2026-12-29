@@ -113,7 +113,7 @@ export function CardProgramacao({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="w-6 opacity-0 transition-opacity group-hover:opacity-100"
+                  className="w-6 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100"
                   onPointerDown={(e) => e.stopPropagation()}
                   aria-label="Ações da programação"
                 >

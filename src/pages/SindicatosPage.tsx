@@ -9,13 +9,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { formatDate } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function SindicatosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -25,7 +27,12 @@ export default function SindicatosPage() {
   const [form, setForm] = useState({ nome: '', cnpj: '', telefone: '', email: '', data_base: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data: sindicatos = [], isLoading } = useQuery({
+  const {
+    data: sindicatos = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['sindicatos', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase.from('sindicatos').select('*').order('nome');
@@ -97,6 +104,13 @@ export default function SindicatosPage() {
   };
 
   if (isLoading)
+    return (
+      <PageLayout title="Sindicatos">
+        <Spinner />
+      </PageLayout>
+    );
+
+  if (isError)
     return (
       <PageLayout title="Sindicatos">
         <Spinner />
@@ -193,7 +207,9 @@ export default function SindicatosPage() {
                     <TableCell className="font-medium">{s.nome}</TableCell>
                     <TableCell>{s.cnpj || '—'}</TableCell>
                     <TableCell>{s.email || s.telefone || '—'}</TableCell>
-                    <TableCell>{s.data_base || '—'}</TableCell>
+                    <TableCell className="whitespace-nowrap tabular-nums">
+                      {s.data_base ? formatDate(s.data_base, s.data_base) : '—'}
+                    </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         <Button
@@ -229,13 +245,7 @@ export default function SindicatosPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {sindicatos.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
-                      Nenhum sindicato cadastrado
-                    </TableCell>
-                  </TableRow>
-                )}
+                {sindicatos.length === 0 && <TableEmpty colSpan={5} titulo="Nenhum sindicato cadastrado" />}
               </TableBody>
             </Table>
           </CardContent>

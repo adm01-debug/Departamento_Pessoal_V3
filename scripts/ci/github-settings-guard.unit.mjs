@@ -25,7 +25,7 @@ const BP_404 = "send({ message: 'Branch not protected' }, 404)";
 const REPO_OK =
   "send({ allow_auto_merge: true, allow_squash_merge: true, allow_merge_commit: false, allow_rebase_merge: false, delete_branch_on_merge: true, squash_merge_commit_message: 'COMMIT_MESSAGES', squash_merge_commit_title: 'COMMIT_OR_PR_TITLE', security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })";
 
-// regressao: allow_auto_merge=false (auto-restaurável pelo guard)
+// regressao: allow_auto_merge=false
 const REPO_REGRESSAO =
   "send({ allow_auto_merge: false, allow_squash_merge: true, allow_merge_commit: false, allow_rebase_merge: false, delete_branch_on_merge: true, squash_merge_commit_message: 'COMMIT_MESSAGES', squash_merge_commit_title: 'COMMIT_OR_PR_TITLE', security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })";
 
@@ -41,13 +41,14 @@ const SELECTED_API = SELECTED_OK;
 const ENVS_OK =
   "send({ environments: [{ name: 'copilot' },{ name: 'Preview' },{ name: 'Production' }] })";
 
-/** A trava de banco como a API devolve no detalhe da regra, conforme o baseline. */
-function travaOk(extra = {}) {
-  const [exigida] = BASELINE.rulesets_obrigatorios;
+/** Uma regra do baseline como a API devolve no detalhe. */
+function comoNaApi(exigida, id, extra = {}) {
   return {
-    id: 7,
+    id,
     name: exigida.nome,
-    enforcement: 'active',
+    target: 'branch',
+    enforcement: exigida.situacao,
+    bypass_actors: [],
     conditions: { ref_name: { include: exigida.ramos, exclude: [] } },
     rules: [
       {
@@ -58,11 +59,15 @@ function travaOk(extra = {}) {
     ...extra,
   };
 }
+const REGRAS = BASELINE.rulesets.map((r, i) => comoNaApi(r, i + 1));
+const TRAVA = REGRAS.find((r) => r.name.startsWith('NAO DESLIGAR'));
+/** As regras vivas com a trava alterada. */
+const comTrava = (extra) => REGRAS.map((r) => (r === TRAVA ? { ...TRAVA, ...extra } : r));
 
 /**
  * Stub de `fetch`. `modo`:
  *   ok        — tudo conforme o baseline (branch protection sempre 404 em DP V3)
- *   regressao — allow_auto_merge=false (auto-restaurável)
+ *   regressao — allow_auto_merge=false
  *   tokenReal — GITHUB_TOKEN: 403 em actions/workflow; GET /repos sem campos de merge
  *   parcial   — GET /repos com PARTE dos campos de merge
  *   injecao   — valores com \n vindos da API
@@ -75,10 +80,8 @@ function stub(
     idadeMs = 0,
     comentarioDepois = false,
     autorMarcador = 'github-actions[bot]',
-    patchStatus = 200,
     selected = SELECTED_OK,
-    regras = [{ id: 1 }, { id: 7, name: travaOk().name }],
-    trava = travaOk(),
+    regras = REGRAS,
   } = {},
 ) {
   // DP V3: branch protection clássica sempre 404
@@ -134,11 +137,11 @@ function stub(
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
     "  if (method === 'GET' && p.endsWith('/rulesets')) return send(" + JSON.stringify(regras) + ');',
-    "  if (method === 'GET' && p.endsWith('/rulesets/7')) return send(" + JSON.stringify(trava) + ');',
+    "  if (method === 'GET' && p.indexOf('/rulesets/') !== -1) return send(" + JSON.stringify(regras) + ".find((r) => p.endsWith('/' + r.id)));",
     "  if (p.indexOf('/environments') !== -1) return " + ENVS_OK + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
-    `  if (method === 'PATCH') return send({ message: 'patch' }, ${Number(patchStatus)});`,
+    "  if (method === 'PATCH') return send({ message: 'patch' });",
     "  if (method === 'POST' && p.indexOf('/comments') !== -1) return send({ id: 7 });",
     "  if (method === 'POST' && p.indexOf('/issues') !== -1) return send({ number: '999\\n::error::forged2' });",
     '  return send({});',
@@ -194,23 +197,40 @@ describe('settings-guard DP V3: perimetro conforme o baseline', () => {
     assert.ok(!r.out.includes('selected_actions.patterns_allowed'), `divergencia falsa:\n${r.out}`);
   });
 
-  it('trava de banco: acusa quando some, e desligada, troca de ramo ou perde a verificacao', () => {
-    const casos = [
-      ['apagada', { regras: [{ id: 1 }, { id: 2, name: 'outra' }] }, ']'],
-      ['desligada', { trava: travaOk({ enforcement: 'disabled' }) }, '].situacao'],
-      ['outro ramo', { trava: travaOk({ conditions: { ref_name: { include: ['refs/heads/x'] } } }) }, '].ramos'],
-      ['sem a verificacao', { trava: travaOk({ rules: [] }) }, '].verificacoes'],
-    ];
-    for (const [nome, opts, fim] of casos) {
-      const r = rodarGuard('ok', opts);
+  it('trava de banco: acusa cada jeito de afrouxar a regra', () => {
+    const APP = [{ type: 'required_status_checks', parameters: { required_status_checks: [{ context: 'Liberacao de banco', integration_id: 15368 }] } }];
+    const casos = {
+      'desligada': { enforcement: 'disabled' },
+      'outro ramo': { conditions: { ref_name: { include: ['refs/heads/x'] } } },
+      'exclui a main': { conditions: { ref_name: { include: ['~DEFAULT_BRANCH'], exclude: ['refs/heads/main'] } } },
+      'vale para etiqueta, nao para ramo': { target: 'tag' },
+      'alguem pode pular': { bypass_actors: [{ actor_type: 'RepositoryRole', actor_id: 5 }] },
+      'sem a verificacao': { rules: [] },
+      'verificacao presa a um app': { rules: APP },
+    };
+    const acusa = (nome, regras) => {
+      const r = rodarGuard('ok', { regras });
       assert.equal(r.code, 1, `${nome}\n${r.out}`);
-      assert.ok(r.out.includes(`rulesets["${travaOk().name}"${fim}`), `${nome}\n${r.out}`);
-    }
+      assert.ok(r.out.includes(`divergencia: rulesets.${TRAVA.name} `), `${nome}\n${r.out}`);
+    };
+    for (const [nome, extra] of Object.entries(casos)) acusa(nome, comTrava(extra));
+    acusa('apagada', REGRAS.filter((r) => r !== TRAVA));
+    acusa('duas regras com o mesmo nome', [...REGRAS, { ...TRAVA, id: 99, enforcement: 'disabled' }]);
   });
 
-  it('trava de banco: detalhe ilegivel nao conta como conferida', () => {
-    const r = rodarGuard('ok', { trava: {} });
-    assert.ok(!r.out.includes('rulesets: OK'), r.out);
+  it('regra que protege a main: perder uma verificacao e divergencia', () => {
+    const outra = REGRAS.find((r) => r !== TRAVA);
+    const menos = structuredClone(outra);
+    menos.rules[0].parameters.required_status_checks.pop();
+    const r = rodarGuard('ok', { regras: [menos, TRAVA] });
+    assert.ok(r.out.includes(`divergencia: rulesets.${outra.name} `), r.out);
+  });
+
+  it('trava de banco: sem ver quem pode pular, avisa ponto cego', () => {
+    const regras = comTrava({}).map(({ bypass_actors, ...r }) => r);
+    const r = rodarGuard('ok', { regras });
+    assert.ok(r.out.includes('rulesets: PARCIALMENTE VERIFICAVEL'), r.out);
+    assert.ok(!r.out.includes('divergencia:'), r.out);
   });
 
   it('acao a mais em selected-actions e divergencia', () => {
@@ -226,11 +246,11 @@ describe('settings-guard DP V3: perimetro conforme o baseline', () => {
     assert.ok(r.out.includes('selected_actions.patterns_allowed'), `nao apontou o campo:\n${r.out}`);
   });
 
-  it('allow_auto_merge=false e detectado como divergencia e restaurado', () => {
+  it('allow_auto_merge=false e detectado, e o guard so acusa', () => {
     const r = rodarGuard('regressao');
     assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
     assert.ok(r.out.includes('merge.allow_auto_merge'), `nao apontou o campo divergente:\n${r.out}`);
-    assert.ok(r.out.includes('Restaurado'), `nao tentou restaurar o que sabe restaurar:\n${r.out}`);
+    assert.ok(!r.out.includes('Restaurado'), `o guard nunca escreve em configuracao:\n${r.out}`);
   });
 });
 
@@ -301,18 +321,10 @@ describe('settings-guard DP V3: ponto cego (E95, W04, W05)', () => {
     assert.ok(r.out.includes('Issue #42 atualizada com novo comentario'), `causa nova sem comentario:\n${r.out}`);
   });
 
-  it('W05: divergencia real com restauracao EFETIVA sempre comenta (mesmo com dedupe)', () => {
+  it('W05: divergencia real com a MESMA causa ha menos de 6 h nao comenta de novo', () => {
     const r = rodarGuard('regressao', { issue: true, ultimoMarcador: MARCADOR_REGRESSAO, idadeMs: 60_000 });
     assert.equal(r.code, 1, r.out);
-    assert.ok(r.out.includes('Restaurado:'), `a restauracao precisa ter acontecido:\n${r.out}`);
-    assert.ok(r.out.includes('Issue #42 atualizada com novo comentario'), `restauracao sem registro:\n${r.out}`);
-  });
-
-  it('W05: restauracao que FALHOU nao forca comentario — o dedupe de 6 h vale', () => {
-    const r = rodarGuard('regressao', { issue: true, ultimoMarcador: MARCADOR_REGRESSAO, idadeMs: 60_000, patchStatus: 403 });
-    assert.equal(r.code, 1, r.out);
-    assert.ok(!r.out.includes('Restaurado:'), `declarou restaurado um PATCH que falhou:\n${r.out}`);
-    assert.ok(r.out.includes('Dedupe'), `tentativa falha forcou comentario repetido:\n${r.out}`);
+    assert.ok(r.out.includes('Dedupe'), `comentario repetido:\n${r.out}`);
   });
 });
 

@@ -117,7 +117,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                         <div className="flex items-center gap-2">
                           <Badge
                             variant="outline"
-                            className="text-[10px] h-5 bg-primary/5 text-primary border-primary/20 font-bold uppercase tracking-wider"
+                            className="text-overline h-5 bg-primary/5 text-primary border-primary/20"
                           >
                             {log.acao}
                           </Badge>
@@ -128,7 +128,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                           {log.tabela === 'batidas_ponto' && (
                             <Badge
                               variant="outline"
-                              className="text-[9px] h-4 bg-success/5 text-success border-success/20 gap-1 px-1"
+                              className="text-badge py-0.5 bg-success/5 text-success border-success/20 gap-1 px-1"
                             >
                               <ShieldCheck className="h-2 w-2" /> 99.8% Confiança Biometria
                             </Badge>
@@ -138,7 +138,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                           <span className="text-[10px] font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded border border-border">
                             REF: {(log.registro_id || '—').slice(0, 8)}
                           </span>
-                          <div className="flex items-center gap-1 text-[8px] text-success font-bold">
+                          <div className="flex items-center gap-1 text-caption text-success font-bold">
                             <ShieldCheck className="h-2 w-2" /> PROVA SHA256
                           </div>
                         </div>
@@ -157,7 +157,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                         {log.dados_novos && log.acao === 'UPDATE' && (
                           <div className="relative overflow-hidden mb-3">
                             <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/20 rounded-full" />
-                            <div className="text-[10px] text-muted-foreground bg-primary/5 p-2.5 rounded-r-lg border border-l-0 border-primary/10">
+                            <div className="text-caption text-muted-foreground bg-primary/5 p-2.5 rounded-r-lg border border-l-0 border-primary/10">
                               <p className="font-bold mb-1">Alteração Detectada:</p>
                               <pre className="whitespace-pre-wrap">{JSON.stringify(log.dados_novos, null, 2)}</pre>
                             </div>
