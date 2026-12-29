@@ -4,7 +4,7 @@
   "resumo": {
     "urls": 126,
     "telas": 119,
-    "itens_de_menu": 99,
+    "itens_de_menu": 106,
     "urls_admin": 25,
     "urls_publicas": 10,
     "hooks_distintos": 214,
@@ -1199,6 +1199,11 @@
     },
     {
       "grupo": "Gestão de Pessoas",
+      "rotulo": "Admissões",
+      "caminho": "/admissoes"
+    },
+    {
+      "grupo": "Gestão de Pessoas",
       "rotulo": "Avaliação & Performance",
       "caminho": "/avaliacao"
     },
@@ -1220,6 +1225,11 @@
     {
       "grupo": "Gestão de Pessoas",
       "rotulo": "Pesquisas de Clima",
+      "caminho": "/pesquisas-clima"
+    },
+    {
+      "grupo": "Gestão de Pessoas",
+      "rotulo": "Pesquisas Clima",
       "caminho": "/pesquisas-clima"
     },
     {
@@ -1322,6 +1332,11 @@
     },
     {
       "grupo": "Remuneração",
+      "rotulo": "Folha de Pagamento",
+      "caminho": "/folha"
+    },
+    {
+      "grupo": "Remuneração",
       "rotulo": "Benefícios",
       "caminho": "/beneficios"
     },
@@ -1375,6 +1390,16 @@
       "grupo": "Remuneração",
       "rotulo": "Compliance Folha",
       "caminho": "/folha/compliance"
+    },
+    {
+      "grupo": "Remuneração",
+      "rotulo": "Rubricas",
+      "caminho": "/rubricas"
+    },
+    {
+      "grupo": "Remuneração",
+      "rotulo": "Provisões",
+      "caminho": "/provisoes"
     },
     {
       "grupo": "Remuneração",
@@ -1460,6 +1485,11 @@
       "grupo": "Documentos & Compliance",
       "rotulo": "Auditoria",
       "caminho": "/auditoria"
+    },
+    {
+      "grupo": "Documentos & Compliance",
+      "rotulo": "eSocial",
+      "caminho": "/esocial"
     },
     {
       "grupo": "Documentos & Compliance",
@@ -1581,6 +1611,11 @@
     {
       "grupo": "Administração",
       "rotulo": "Comunicação Interna",
+      "caminho": "/comunicacao-interna"
+    },
+    {
+      "grupo": "Administração",
+      "rotulo": "Comunicação",
       "caminho": "/comunicacao-interna"
     },
     {
@@ -3331,6 +3366,10 @@
         "/admissoes"
       ],
       "menu": [
+        {
+          "grupo": "Gestão de Pessoas",
+          "rotulo": "Admissões"
+        },
         {
           "grupo": "Gestão de Pessoas",
           "rotulo": "Admissões"
@@ -7786,6 +7825,10 @@
         {
           "grupo": "Administração",
           "rotulo": "Comunicação Interna"
+        },
+        {
+          "grupo": "Administração",
+          "rotulo": "Comunicação"
         }
       ],
       "arquivos_lidos": 176,
@@ -11863,6 +11906,10 @@
         {
           "grupo": "Documentos & Compliance",
           "rotulo": "eSocial"
+        },
+        {
+          "grupo": "Documentos & Compliance",
+          "rotulo": "eSocial"
         }
       ],
       "arquivos_lidos": 52,
@@ -13814,6 +13861,10 @@
         "/folha"
       ],
       "menu": [
+        {
+          "grupo": "Remuneração",
+          "rotulo": "Folha de Pagamento"
+        },
         {
           "grupo": "Remuneração",
           "rotulo": "Folha de Pagamento"
@@ -17808,6 +17859,10 @@
         {
           "grupo": "Gestão de Pessoas",
           "rotulo": "Pesquisas de Clima"
+        },
+        {
+          "grupo": "Gestão de Pessoas",
+          "rotulo": "Pesquisas Clima"
         }
       ],
       "arquivos_lidos": 185,
@@ -19866,6 +19921,10 @@
         {
           "grupo": "Remuneração",
           "rotulo": "Provisões"
+        },
+        {
+          "grupo": "Remuneração",
+          "rotulo": "Provisões"
         }
       ],
       "arquivos_lidos": 106,
@@ -20560,6 +20619,10 @@
         "/rubricas"
       ],
       "menu": [
+        {
+          "grupo": "Remuneração",
+          "rotulo": "Rubricas"
+        },
         {
           "grupo": "Remuneração",
           "rotulo": "Rubricas"
