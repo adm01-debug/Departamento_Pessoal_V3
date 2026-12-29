@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef62908b29b9e37c438f25ffb6dc7fa927e641f4",
+  "commit": "796d70b7dfb902242acc57019497299900a43eba",
   "branch": "main",
-  "data_commit": "2026-12-29T16:29:01Z",
+  "data_commit": "2026-12-29T17:03:38Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "796d70b",
+    "data": "2026-12-29",
+    "assunto": "fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)"
+   },
    {
     "sha": "ef62908",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "6012f20",
     "data": "2026-12-27",
     "assunto": "fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)"
-   },
-   {
-    "sha": "9b80d9c",
-    "data": "2026-12-27",
-    "assunto": "fix: contrato e medida disciplinar saem com a data certa (#2086)"
    }
   ],
   "arquivos_mudados_7d": 1374,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5682,
-  "arquivos_codigo": 3159,
-  "linhas_codigo": 605358,
+  "arquivos_total": 5683,
+  "arquivos_codigo": 3160,
+  "linhas_codigo": 605445,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1288,7 +1288,7 @@
   },
   "scripts/tests": {
    "arquivos": 33,
-   "linhas": 3809
+   "linhas": 3830
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1344,7 +1344,7 @@
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 1164
+   "linhas": 1194
   },
   "src/errors": {
    "arquivos": 4,
@@ -1356,11 +1356,11 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29364
+   "linhas": 29384
   },
   "src/lib": {
-   "arquivos": 54,
-   "linhas": 5585
+   "arquivos": 55,
+   "linhas": 5601
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1547,7 +1547,7 @@
  ],
  "qualidade": {
   "any": 285,
-  "console_log": 728,
+  "console_log": 729,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,

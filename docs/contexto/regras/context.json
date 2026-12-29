@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ef62908b29b9e37c438f25ffb6dc7fa927e641f4",
+  "sha": "796d70b7dfb902242acc57019497299900a43eba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 16:32 UTC",
-  "files_total": 5701,
-  "code_files": 4945,
-  "code_lines": 730176
+  "generated_at": "2026-12-29 17:10 UTC",
+  "files_total": 5702,
+  "code_files": 4946,
+  "code_lines": 730263
  },
  "version": "1.3.2",
- "facts_hash": "2d5de11e7e9ab550",
+ "facts_hash": "512b900015721bf5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1788,
-   ".ts": 1486,
+   ".ts": 1487,
    ".tsx": 1341,
    ".mjs": 297,
    ".js": 15,
@@ -107441,7 +107441,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -107472,7 +107472,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -107502,7 +107502,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -107535,7 +107535,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -107567,7 +107567,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -107594,7 +107594,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -107625,7 +107625,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -107656,7 +107656,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -107690,7 +107690,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -107724,7 +107724,7 @@
      "search_audit_unified",
      "set_own_default_empresa"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -107754,7 +107754,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -107786,7 +107786,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -107818,7 +107818,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -107849,7 +107849,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -107881,7 +107881,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -107915,7 +107915,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -108153,7 +108153,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 290
+    "deps_count": 291
    },
    {
     "path": "",
@@ -108191,7 +108191,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 137
+    "deps_count": 138
    },
    {
     "path": "",
@@ -108227,7 +108227,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -108238,7 +108238,7 @@
     "rpc_transitive": [
      "log_frontend_error"
     ],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -108441,7 +108441,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 166
+    "deps_count": 167
    },
    {
     "path": "",
@@ -108472,7 +108472,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -108508,7 +108508,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -108707,7 +108707,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 346
+    "deps_count": 347
    },
    {
     "path": "",
@@ -108739,7 +108739,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -108938,7 +108938,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 268
+    "deps_count": 269
    },
    {
     "path": "",
@@ -108971,7 +108971,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -109160,7 +109160,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 199
+    "deps_count": 200
    },
    {
     "path": "",
@@ -109194,7 +109194,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -109396,7 +109396,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "",
@@ -109594,7 +109594,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -109624,7 +109624,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -109822,7 +109822,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "",
@@ -110027,7 +110027,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 359
+    "deps_count": 360
    },
    {
     "path": "",
@@ -110228,7 +110228,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 258
+    "deps_count": 259
    },
    {
     "path": "",
@@ -110260,7 +110260,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "",
@@ -110303,7 +110303,7 @@
      "salvar_comissao_regra",
      "set_own_default_empresa"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -110501,7 +110501,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 237
+    "deps_count": 238
    },
    {
     "path": "",
@@ -110682,7 +110682,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -110829,7 +110829,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 181
+    "deps_count": 182
    },
    {
     "path": "",
@@ -110861,7 +110861,7 @@
      "log_frontend_error",
      "registrar_auditoria"
     ],
-    "deps_count": 53
+    "deps_count": 54
    },
    {
     "path": "",
@@ -110903,7 +110903,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -110941,7 +110941,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -111140,7 +111140,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 243
+    "deps_count": 244
    },
    {
     "path": "",
@@ -111339,7 +111339,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 246
+    "deps_count": 247
    },
    {
     "path": "",
@@ -111386,7 +111386,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 165
+    "deps_count": 166
    },
    {
     "path": "",
@@ -111421,7 +111421,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -111452,7 +111452,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -111650,7 +111650,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "",
@@ -111700,7 +111700,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 171
+    "deps_count": 172
    },
    {
     "path": "",
@@ -111900,7 +111900,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "",
@@ -112047,7 +112047,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 189
+    "deps_count": 190
    },
    {
     "path": "",
@@ -112246,7 +112246,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 248
+    "deps_count": 249
    },
    {
     "path": "",
@@ -112292,7 +112292,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -112440,7 +112440,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -112470,7 +112470,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -112669,7 +112669,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "",
@@ -112868,7 +112868,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 252
+    "deps_count": 253
    },
    {
     "path": "",
@@ -113067,7 +113067,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 247
+    "deps_count": 248
    },
    {
     "path": "",
@@ -113099,7 +113099,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -113256,7 +113256,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 242
+    "deps_count": 243
    },
    {
     "path": "",
@@ -113295,7 +113295,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -113441,7 +113441,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 178
+    "deps_count": 179
    },
    {
     "path": "",
@@ -113473,7 +113473,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -113553,7 +113553,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 215
+    "deps_count": 216
    },
    {
     "path": "",
@@ -113614,7 +113614,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 143
+    "deps_count": 144
    },
    {
     "path": "",
@@ -113645,7 +113645,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -113679,7 +113679,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -113845,7 +113845,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 196
+    "deps_count": 197
    },
    {
     "path": "",
@@ -113880,7 +113880,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -113912,7 +113912,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -113944,7 +113944,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -113995,7 +113995,7 @@
      "vincular_funcionario_relogio",
      "whatsapp_config_publica"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -114056,7 +114056,7 @@
      "set_own_default_empresa",
      "sugerir_proxima_medida"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -114259,7 +114259,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 260
+    "deps_count": 261
    },
    {
     "path": "",
@@ -114287,7 +114287,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -114486,7 +114486,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -114520,7 +114520,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -114720,7 +114720,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 273
+    "deps_count": 274
    },
    {
     "path": "",
@@ -114917,7 +114917,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 247
+    "deps_count": 248
    },
    {
     "path": "",
@@ -114954,7 +114954,7 @@
      "pode_gerir_avaliacoes",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -114993,7 +114993,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -115190,7 +115190,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "",
@@ -115226,7 +115226,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -115258,7 +115258,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -115288,7 +115288,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -115487,7 +115487,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "",
@@ -115518,7 +115518,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -115717,7 +115717,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 252
+    "deps_count": 253
    },
    {
     "path": "",
@@ -115758,7 +115758,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -115987,7 +115987,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 248
+    "deps_count": 249
    },
    {
     "path": "",
@@ -116014,7 +116014,7 @@
      "registrar_batida_ponto",
      "set_own_default_empresa"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -116225,7 +116225,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 352
+    "deps_count": 353
    },
    {
     "path": "",
@@ -116372,7 +116372,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 198
+    "deps_count": 199
    },
    {
     "path": "",
@@ -116576,7 +116576,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 289
+    "deps_count": 290
    },
    {
     "path": "",
@@ -116775,7 +116775,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -116920,7 +116920,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 178
+    "deps_count": 179
    },
    {
     "path": "",
@@ -117125,7 +117125,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 310
+    "deps_count": 311
    },
    {
     "path": "",
@@ -117160,7 +117160,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -117359,7 +117359,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -117400,7 +117400,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -117440,7 +117440,7 @@
      "sec_verify_seals_admin",
      "set_own_default_empresa"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -117669,7 +117669,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "",
@@ -117868,7 +117868,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -118073,7 +118073,7 @@
      "validar_potencial_avaliacao",
      "whatsapp_config_publica"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -118272,7 +118272,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 319
+    "deps_count": 320
    },
    {
     "path": "",
@@ -118436,7 +118436,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 221
+    "deps_count": 222
    },
    {
     "path": "",
@@ -118468,7 +118468,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -118665,7 +118665,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "",
@@ -118674,7 +118674,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -118705,7 +118705,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -118904,7 +118904,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "/auth/callback",
@@ -118913,7 +118913,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "/ciencia-medida/:token",
@@ -118922,7 +118922,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "/login",
@@ -118940,7 +118940,7 @@
      "get_user_roles",
      "log_frontend_error"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/redefinir-senha",
@@ -118949,7 +118949,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/verificar-ciencia, /verificar-ciencia/:hash",
@@ -118958,7 +118958,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    }
   ],
   "edge_functions": [
@@ -124032,7 +124032,7 @@
   {
    "module": "scripts",
    "files": 357,
-   "lines": 61746,
+   "lines": 61767,
    "tables": [
     "a",
     "anexos",
@@ -124670,7 +124670,7 @@
   {
    "module": "src/contexts",
    "files": 7,
-   "lines": 1164,
+   "lines": 1194,
    "tables": [
     "empresas",
     "v_colaboradores_pii_projetada"
@@ -124964,7 +124964,7 @@
   {
    "module": "src/integrations",
    "files": 11,
-   "lines": 1498,
+   "lines": 1518,
    "tables": [
     "colaboradores",
     "empresas",
@@ -125012,8 +125012,8 @@
   },
   {
    "module": "src/lib",
-   "files": 54,
-   "lines": 5585,
+   "files": 55,
+   "lines": 5601,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -125038,6 +125038,7 @@
     "reciboAssinaturaPdf.ts: ReciboAssinaturaData, gerarReciboAssinaturaPDF",
     "regrasTrabalhistas.ts: IDADE_MINIMA_TRABALHO, IDADE_MINIMA_SEM_APRENDIZ, FaixaIdade, idadeNaAdmissao, faixaIdade",
     "retry.ts: RetryOptions, RetryResult, retryWithIdempotency, retryEdgeFunction",
+    "saidaPedida.ts: marcarSaidaPedida, saidaPedida",
     "sentryPrivacidade.ts: mascararTexto, mascararValor, semQueryString, limparSpan, TETO_EVENTOS_POR_JANELA, TETO_REPETICAO_POR_ABA",
     "sessaoLocal.ts: IDLE_ACTIVITY_KEY, SESSION_FP_KEY, comPrazo, enviarOuGuardarBatidas, limparArmazenamentoExcetoBatidas, limparSessaoLocalComSync",
     "supabaseResult.ts: RespostaSupabase, RespostaSupabaseContagem, SupabaseErro, ErroConsultaSupabase, unwrap, unwrapNullable",
@@ -125100,6 +125101,7 @@
     "src/lib/reciboAssinaturaPdf.ts",
     "src/lib/regrasTrabalhistas.ts",
     "src/lib/retry.ts",
+    "src/lib/saidaPedida.ts",
     "src/lib/sentryPrivacidade.test.ts",
     "src/lib/sentryPrivacidade.ts",
     "src/lib/sessaoLocal.ts",
@@ -128098,6 +128100,7 @@
      "src/hooks/ferias/useGerarComunicadoColetivas.ts",
      "src/hooks/useEmpresas.ts",
      "src/hooks/useGrupo.ts",
+     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
      "src/integrations/supabase/__tests__/clientBridge.test.ts",
      "src/services/cnabService.ts",
      "src/services/contabilidadeService.ts",
@@ -229726,6 +229729,14 @@
    },
    {
     "file": "src/contexts/__tests__/AuthContext.test.tsx",
+    "name": "a marca de saída vale até o próximo login"
+   },
+   {
+    "file": "src/contexts/__tests__/AuthContext.test.tsx",
+    "name": "saída que falha não deixa a marca ligada"
+   },
+   {
+    "file": "src/contexts/__tests__/AuthContext.test.tsx",
     "name": "signOut desativa o push do usuario logado (closure nao pode congelar user)"
    },
    {
@@ -235455,6 +235466,10 @@
    {
     "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
     "name": "401 com refresh falhando encerra a sessão, guarda o payload e vai ao login com redirect"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+    "name": "401 depois de clicar em Sair não vira "
    },
    {
     "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
@@ -336991,13 +337006,14 @@
   },
   "scripts/tests/workflows-contract.test.mjs": {
    "path": "scripts/tests/workflows-contract.test.mjs",
-   "lines": 291,
+   "lines": 312,
    "is_test": true,
    "rule_comments": [
     "W97c: carrega required checks do baseline para detectar jobs que podem ficar skipped",
     "6. SHA pins: (a) comentário coerente + (b) check reverso — todo SHA usado deve estar no JSON",
     "12. W97c: jobs required pelo ruleset baseline não podem ter if: de nível de job",
-    "Job é required — verifica if: de nível (4 espaços), coletando blocos multi-linha"
+    "Job é required — verifica if: de nível (4 espaços), coletando blocos multi-linha",
+    "Programa .sh chamado direto (sem `bash` na frente) para com \"Permission denied\" (126) se não tiver permissão de"
    ],
    "doc": "E96/W97 — Contrato dos workflows GitHub Actions. Roda em security-config. Valida invariantes que, se violados, causam falhas silenciosas ou custos ocultos."
   },
@@ -371695,7 +371711,7 @@
   },
   "src/contexts/AuthContext.tsx": {
    "path": "src/contexts/AuthContext.tsx",
-   "lines": 486,
+   "lines": 491,
    "exports": [
     "type AppRole",
     "interface User",
@@ -371839,7 +371855,7 @@
   },
   "src/contexts/__tests__/AuthContext.test.tsx": {
    "path": "src/contexts/__tests__/AuthContext.test.tsx",
-   "lines": 330,
+   "lines": 355,
    "is_test": true,
    "role_checks": [
     "admin"
@@ -371861,6 +371877,8 @@
     "signIn exibe mensagem estruturada da proteção de login, sem mascará-la como credencial inválida",
     "signIn exige MFA quando o nextLevel é aal2",
     "signOut calls supabase.auth.signOut",
+    "a marca de saída vale até o próximo login",
+    "saída que falha não deixa a marca ligada",
     "signOut desativa o push do usuario logado (closure nao pode congelar user)",
     "signOut envia as batidas antes de revogar o token e preserva as que sobraram",
     "signOut deixa o cache do react-query vazio (mesma aba, outro usuario)",
@@ -379142,7 +379160,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 582,
+   "lines": 583,
    "exports": [
     "const supabaseBase",
     "function fetchWithRetry",
@@ -379245,7 +379263,7 @@
   },
   "src/integrations/supabase/__tests__/client.bridge401.test.ts": {
    "path": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
-   "lines": 183,
+   "lines": 202,
    "is_test": true,
    "tables": [
     {
@@ -379257,20 +379275,37 @@
      "op": "insert,select"
     },
     {
+     "table": "empresas",
+     "op": "select"
+    },
+    {
+     "table": "empresas",
+     "op": "select"
+    },
+    {
      "table": "colaboradores",
      "op": "insert,select"
     }
    ],
+   "table_cols": {
+    "empresas": [
+     "id"
+    ]
+   },
    "params": [
     {
      "name": "EMPRESA",
      "value": "'11111111-1111-4111-8111-111111111111'"
     }
    ],
+   "rule_comments": [
+    "Sessão que expira de verdade: ninguém clicou em Sair, e o aviso continua aparecendo."
+   ],
    "tests": [
     "client.ts — 401 no callBridge (etapa 218)",
     "401 com refresh válido repete a escrita uma vez com o token novo",
     "401 com refresh falhando encerra a sessão, guarda o payload e vai ao login com redirect",
+    "401 depois de clicar em Sair não vira ",
     "500 mantém o comportamento anterior: só o backoff de retry, sem redirect"
    ]
   },
@@ -380134,6 +380169,15 @@
    "side_effects": [
     "invoke("
    ]
+  },
+  "src/lib/saidaPedida.ts": {
+   "path": "src/lib/saidaPedida.ts",
+   "lines": 16,
+   "exports": [
+    "function marcarSaidaPedida",
+    "function saidaPedida"
+   ],
+   "doc": "Quem clicou em \"Sair\" não teve a sessão expirada. Buscas que ainda estavam no ar voltam com 401 depois da saída; sem esta marca, `client.ts` recarregava a tela de entrada com \"Sua sessão expirou\". Volta a `false` no próximo login e quando a saída falha."
   },
   "src/lib/sentryPrivacidade.test.ts": {
    "path": "src/lib/sentryPrivacidade.test.ts",
@@ -430713,10 +430757,25 @@
   }
  },
  "git": {
-  "sha": "ef62908b29b9e37c438f25ffb6dc7fa927e641f4",
+  "sha": "796d70b7dfb902242acc57019497299900a43eba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "796d70b",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)",
+    "files": [
+     "scripts/db/psql-lote.sh",
+     "scripts/tests/workflows-contract.test.mjs",
+     "src/contexts/AuthContext.tsx",
+     "src/contexts/__tests__/AuthContext.test.tsx",
+     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+     "src/integrations/supabase/client.ts",
+     "src/lib/saidaPedida.ts"
+    ]
+   },
    {
     "sha": "ef62908",
     "date": "2026-12-29",
@@ -432046,41 +432105,12 @@
      "supabase/functions/relatorio/index.test.ts",
      "supabase/functions/relatorio/index.ts"
     ]
-   },
-   {
-    "sha": "a403acd",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(comissao): tela de comissões por cargo e por pessoa, e aviso de exame só para quem tem conta (#2072)",
-    "files": [
-     "inventario/estado/rotas.json",
-     "src/App.tsx",
-     "src/components/comissoes/ComissaoPorColaboradorCard.tsx",
-     "src/components/comissoes/ComissaoRegrasCard.tsx",
-     "src/components/comissoes/tipos.ts",
-     "src/components/comissoes/useComissaoPorColaborador.ts",
-     "src/components/layout/AppSidebar.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/pages/ComissoesPage.tsx",
-     "src/pages/__tests__/ComissoesPage.test.tsx",
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts",
-     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
     7
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    6
-   ],
-   [
-    "inventario/estado/rotas.json",
-    6
    ],
    [
     ".github/workflows/ci.yml",
@@ -432091,19 +432121,19 @@
     5
    ],
    [
+    "src/integrations/supabase/types.ts",
+    5
+   ],
+   [
     "package.json",
     5
    ],
    [
+    "inventario/estado/rotas.json",
+    5
+   ],
+   [
     "scripts/healthcheck.sh",
-    4
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
-    4
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
     4
    ],
    [
@@ -432128,6 +432158,14 @@
    ],
    [
     "supabase/functions/_shared/supabaseFalso.ts",
+    3
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
     3
    ],
    [

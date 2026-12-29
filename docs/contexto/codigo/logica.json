@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 242,
+ "total": 243,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
-  "lib": 31,
+  "lib": 32,
   "providers": 1,
   "python": 5,
   "schemas": 30,
@@ -337,7 +337,7 @@
     "supabaseBase"
    ],
    "export_default": null,
-   "linhas": 582,
+   "linhas": 583,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1245,6 +1245,31 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/saidaPedida.ts",
+   "camada": "lib",
+   "exports": [
+    "marcarSaidaPedida",
+    "saidaPedida"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "contexts",
+    "integrations/supabase"
    ],
    "coberto_por_testes": 2,
    "orfao": false

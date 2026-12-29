@@ -306,7 +306,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 486,
+   "linhas": 491,
    "dominio": "contexts",
    "tabelas": [
     "empresas",

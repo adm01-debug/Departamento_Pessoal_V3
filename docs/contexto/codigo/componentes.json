@@ -10298,7 +10298,7 @@
     "User"
    ],
    "export_default": null,
-   "linhas": 486,
+   "linhas": 491,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth"

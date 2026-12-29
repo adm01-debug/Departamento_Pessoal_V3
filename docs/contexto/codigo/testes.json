@@ -755,9 +755,9 @@
   {
    "arquivo": "scripts/tests/workflows-contract.test.mjs",
    "tipo": "contrato",
-   "linhas": 291,
+   "linhas": 312,
    "testa": [],
-   "casos": 20
+   "casos": 21
   },
   {
    "arquivo": "src/calculators/__tests__/adicionalNoturno.test.ts",
@@ -6250,13 +6250,14 @@
   {
    "arquivo": "src/contexts/__tests__/AuthContext.test.tsx",
    "tipo": "unit",
-   "linhas": 330,
+   "linhas": 355,
    "testa": [
     "src/contexts/AuthContext.tsx",
     "src/lib/queryClient.ts",
+    "src/lib/saidaPedida.ts",
     "src/services/pontoOfflineService.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/contexts/__tests__/EmpresaContext.test.tsx",
@@ -7494,11 +7495,12 @@
   {
    "arquivo": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 202,
    "testa": [
-    "src/integrations/supabase/client.ts"
+    "src/integrations/supabase/client.ts",
+    "src/lib/saidaPedida.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/integrations/supabase/__tests__/clientBridge.test.ts",
@@ -12437,6 +12439,7 @@
   "src/lib/reciboAssinaturaPdf.ts": 1,
   "src/lib/regrasTrabalhistas.ts": 1,
   "src/lib/retry.ts": 2,
+  "src/lib/saidaPedida.ts": 2,
   "src/lib/sentryPrivacidade.ts": 1,
   "src/lib/sessaoLocal.ts": 1,
   "src/lib/supabaseResult.ts": 1,
