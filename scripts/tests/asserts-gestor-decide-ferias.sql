@@ -10,6 +10,7 @@ CREATE FUNCTION pg_temp.recusa(_sql text, _estado text, _msg text) RETURNS text 
 
 SET LOCAL session_replication_role = replica;
 UPDATE colaboradores SET supervisor_id = pg_temp.u('c3') WHERE id = pg_temp.u('c4');
+UPDATE colaboradores SET supervisor_id = NULL WHERE id = pg_temp.u('c9');
 -- outro gestor da mesma empresa, sem ninguem na equipe
 INSERT INTO auth.users(id, email) VALUES (pg_temp.u('7'), 'gestor2@teste.invalid');
 INSERT INTO user_roles(user_id, role) VALUES (pg_temp.u('7'), 'gestor');

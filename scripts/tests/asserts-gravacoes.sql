@@ -19,7 +19,7 @@ INSERT INTO public.periodos_aquisitivos(id,colaborador_id,data_inicio,data_fim,d
 VALUES ('00000000-0000-4000-8000-0000000000f0','00000000-0000-4000-8000-0000000000c9','2025-01-01','2025-12-31','2026-12-31','00000000-0000-4000-8000-0000000000a1');
 INSERT INTO public.ferias_programacao(id,empresa_id,colaborador_id,periodo_aquisitivo_id,ano,mes_previsto,dias_previstos) VALUES
  ('00000000-0000-4000-8000-0000000000e1','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9','00000000-0000-4000-8000-0000000000f0',2027,3,30),
- ('00000000-0000-4000-8000-0000000000e2','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c3',NULL,2027,5,30);
+ ('00000000-0000-4000-8000-0000000000e2','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-0000000000c9',NULL,2027,5,30);
 INSERT INTO public.ferias_coletivas(id,empresa_id,data_inicio,data_fim,dias) VALUES ('00000000-0000-4000-8000-0000000000fc','00000000-0000-4000-8000-0000000000a1','2027-12-20','2028-01-03',15);
 
 -- mover
@@ -115,7 +115,9 @@ CREATE FUNCTION pg_temp.pede(n text, pedido text, pessoa text, h text, tipo text
   SELECT pg_temp.tenta(n, format('INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_sugerida,tipo_ponto,motivo,status) VALUES (%L,%L,''00000000-0000-4000-8000-0000000000a1'',''2026-12-15'',%L,%L,''esqueci'',%L)','00000000-0000-4000-8000-0000000000'||pedido,'00000000-0000-4000-8000-0000000000'||pessoa,h,tipo,situacao)) $$;
 CREATE FUNCTION pg_temp.decide(n text, pedido text, situacao text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE k int; r text; BEGIN PERFORM pg_temp.eu(n); SET LOCAL ROLE authenticated;
-  UPDATE public.solicitacoes_ajuste_ponto s SET status=situacao WHERE s.id=('00000000-0000-4000-8000-0000000000'||pedido)::uuid; GET DIAGNOSTICS k=ROW_COUNT; RESET ROLE; RETURN k||' linha';
+  -- o gestor nao le nem grava a tabela: decide pela porta da equipe
+  IF n='3' THEN PERFORM public.decidir_pedido_da_equipe('ajuste_ponto',('00000000-0000-4000-8000-0000000000'||pedido)::uuid,situacao='aprovada','motivo da recusa'); k:=1; ELSE
+  UPDATE public.solicitacoes_ajuste_ponto s SET status=situacao WHERE s.id=('00000000-0000-4000-8000-0000000000'||pedido)::uuid; GET DIAGNOSTICS k=ROW_COUNT; END IF; RESET ROLE; RETURN k||' linha';
 EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
 CREATE FUNCTION pg_temp.batidas_de(pedido text) RETURNS bigint LANGUAGE sql AS $$ SELECT count(*) FROM public.batidas_ponto WHERE device_metadata->>'solicitacao_ajuste_id'='00000000-0000-4000-8000-0000000000'||pedido $$;
 SELECT pg_temp.confere('ajuste: a pessoa pede o proprio', r='feito', r) FROM (SELECT pg_temp.pede('4','a7','c4','12:05','saida') r) t;
@@ -131,7 +133,7 @@ SELECT pg_temp.confere('ajuste: o pedido guarda quem e quando, e a trilha a muda
   AND EXISTS (SELECT 1 FROM public.audit_log WHERE tabela='solicitacoes_ajuste_ponto' AND registro_id::text='00000000-0000-4000-8000-0000000000a7' AND dados_anteriores->>'status'='pendente' AND dados_novos->>'status'='aprovada' AND right(user_id::text,1)='3'), NULL);
 SELECT pg_temp.confere('ajuste: aprovar duas vezes nao cria outra batida', pg_temp.batidas_de('a7')=1, r) FROM (SELECT pg_temp.decide('3','a7','aprovada') r) t;
 SELECT pg_temp.confere('ajuste: a tela chamar de novo nao duplica nem falha', r='feito' AND pg_temp.batidas_de('a7')=1, r) FROM (SELECT pg_temp.tenta('3','SELECT public.processar_ajuste_aprovado(''00000000-0000-4000-8000-0000000000a7'')') r) t;
-SELECT pg_temp.confere('ajuste: gestor pede o proprio, mas nao decide', p='feito' AND r ~ 'row-level security' AND pg_temp.batidas_de('a8')=0, p||' / '||r) FROM (SELECT pg_temp.pede('3','a8','c3','08:10','entrada') p) x, LATERAL (SELECT pg_temp.decide('3','a8','rejeitada') r WHERE p IS NOT NULL) t;
+SELECT pg_temp.confere('ajuste: gestor pede o proprio, mas nao decide', p='feito' AND r ~ 'não espera a sua decisão' AND pg_temp.batidas_de('a8')=0, p||' / '||r) FROM (SELECT pg_temp.pede('3','a8','c3','08:10','entrada') p) x, LATERAL (SELECT pg_temp.decide('3','a8','rejeitada') r WHERE p IS NOT NULL) t;
 SELECT pg_temp.confere('ajuste: RH decide o do gestor', r='1 linha' AND pg_temp.batidas_de('a8')=1, r) FROM (SELECT pg_temp.decide('2','a8','aprovada') r) t;
 SELECT pg_temp.pede('4','a5','c4','12:05','saida') IS NOT NULL;
 SELECT pg_temp.confere('ajuste: batida repetida desfaz a aprovacao', r ~ 'Já existe saída às 12:05' AND (SELECT status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a5'), r) FROM (SELECT pg_temp.decide('2','a5','aprovada') r) t;
@@ -139,12 +141,12 @@ SELECT pg_temp.confere('ajuste: a pessoa cancela o proprio pendente', r='1 linha
 
 -- tentativas de burlar
 SELECT pg_temp.pede('4','a4','c4','17:00','saida') IS NOT NULL;
-SELECT pg_temp.confere('ajuste: '||t, r ~ e AND pg_temp.batidas_de('a4')=0, r) FROM (VALUES
-  ('gestor nao troca a pessoa do pedido pela dele','UPDATE public.solicitacoes_ajuste_ponto SET colaborador_id=''00000000-0000-4000-8000-0000000000c3'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','row-level|nao muda de pessoa'),
-  ('gestor nao muda a hora pedida ao aprovar','UPDATE public.solicitacoes_ajuste_ponto SET hora_sugerida=''06:00'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','So a pessoa muda')) x(t,c,e), LATERAL (SELECT pg_temp.tenta('3',c) r) y;
+SELECT pg_temp.confere('ajuste: '||t, r ~ e AND pg_temp.batidas_de('a4')=0 AND (SELECT status='pendente' AND hora_sugerida='17:00' AND right(colaborador_id::text,2)='c4' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a4'), r) FROM (VALUES
+  ('gestor nao troca a pessoa do pedido pela dele','UPDATE public.solicitacoes_ajuste_ponto SET colaborador_id=''00000000-0000-4000-8000-0000000000c3'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','row-level|nao muda de pessoa|^feito$'),
+  ('gestor nao muda a hora pedida ao aprovar','UPDATE public.solicitacoes_ajuste_ponto SET hora_sugerida=''06:00'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','So a pessoa muda|^feito$')) x(t,c,e), LATERAL (SELECT pg_temp.tenta('3',c) r) y;
 UPDATE public.colaboradores SET user_id=NULL, email='gestor@teste.invalid' WHERE id='00000000-0000-4000-8000-0000000000c3';
 INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_sugerida,tipo_ponto,motivo,status) VALUES ('00000000-0000-4000-8000-0000000000a3','00000000-0000-4000-8000-0000000000c3','00000000-0000-4000-8000-0000000000a1','2026-12-15','18:00','saida','x','pendente');
-SELECT pg_temp.confere('ajuste: gestor sem cadastro ligado ao login tambem nao decide o proprio', r='0 linha', r) FROM (SELECT pg_temp.decide('3','a3','aprovada') r) t;
+SELECT pg_temp.confere('ajuste: gestor sem cadastro ligado ao login tambem nao decide o proprio', r ~ 'não espera a sua decisão', r) FROM (SELECT pg_temp.decide('3','a3','aprovada') r) t;
 UPDATE public.colaboradores SET user_id='00000000-0000-4000-8000-000000000003' WHERE id='00000000-0000-4000-8000-0000000000c3';
 SELECT pg_temp.confere('ajuste: a pessoa nao se carimba como aprovada', r='feito' AND (SELECT aprovado_por IS NULL AND status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a4'), r) FROM (SELECT pg_temp.tenta('4','UPDATE public.solicitacoes_ajuste_ponto SET aprovado_por=auth.uid(), hora_sugerida=''17:05'' WHERE id=''00000000-0000-4000-8000-0000000000a4''') r) t;
 
@@ -163,8 +165,8 @@ CREATE FUNCTION pg_temp.aprova_dia(n text, pessoa text) RETURNS text LANGUAGE pl
 DECLARE k int; BEGIN PERFORM pg_temp.eu(n); SET LOCAL ROLE authenticated;
   UPDATE public.registros_ponto SET aprovado=true, aprovado_por='00000000-0000-4000-8000-000000000001', aprovado_em='2020-01-01' WHERE colaborador_id=('00000000-0000-4000-8000-0000000000'||pessoa)::uuid AND data='2026-12-15'; GET DIAGNOSTICS k=ROW_COUNT; RESET ROLE; RETURN k||' linha';
 EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
-SELECT pg_temp.confere('resumo do dia: '||t, pg_temp.aprova_dia(n,p)=e, NULL) FROM (VALUES (1,'comum nao aprova o proprio','4','c4','0 linha'),(2,'gestor nao aprova o proprio','3','c3','0 linha'),(3,'RH de outra empresa nao aprova','5','c4','0 linha'),(4,'gestor aprova o da equipe','3','c4','1 linha'),(5,'RH aprova o do gestor','2','c3','1 linha')) x(i,t,n,p,e) ORDER BY i;
-SELECT pg_temp.confere('resumo do dia: quem aprovou e quando saem do banco', aprovado AND right(aprovado_por::text,1)='3' AND aprovado_em>now()-interval '1 hour', aprovado_por::text) FROM public.registros_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c4' AND data='2026-12-15';
+SELECT pg_temp.confere('resumo do dia: '||t, pg_temp.aprova_dia(n,p)=e, NULL) FROM (VALUES (1,'comum nao aprova o proprio','4','c4','0 linha'),(2,'gestor nao aprova o proprio','3','c3','0 linha'),(3,'RH de outra empresa nao aprova','5','c4','0 linha'),(4,'gestor nao aprova direto na tabela','3','c4','0 linha'),(6,'RH aprova o da equipe','2','c4','1 linha'),(5,'RH aprova o do gestor','2','c3','1 linha')) x(i,t,n,p,e) ORDER BY i;
+SELECT pg_temp.confere('resumo do dia: quem aprovou e quando saem do banco', aprovado AND right(aprovado_por::text,1)='2' AND aprovado_em>now()-interval '1 hour', aprovado_por::text) FROM public.registros_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c4' AND data='2026-12-15';
 
 -- corrigir batida: 08:40 vira 08:00, a original fica guardada e o dia passa a contar 8 horas
 SELECT pg_temp.tenta('2', replace(pg_temp.bate('c9',h,t,'lancamento'),'2026-12-15','2026-12-16')) IS NOT NULL FROM (VALUES ('08:40','entrada'),('12:00','saida'),('13:00','entrada'),('17:00','saida')) x(h,t);

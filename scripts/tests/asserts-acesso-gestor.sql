@@ -54,8 +54,8 @@ SELECT pg_temp.espera((SELECT cpf_proj='***.***.**-****' AND pis_proj='*********
 SELECT pg_temp.espera((SELECT array_agg(k ORDER BY k) <@ ARRAY['id','empresa_id','user_id','nome_completo','nome_social','foto_url','matricula','email_corporativo','status','cargo','cargo_id','departamento','supervisor_id','gestor_ferias_id','time_id','unidade','local_trabalho','local_trabalho_id','data_admissao','data_desligamento','jornada_id','jornada_semanal','jornada_horas_mensais','horario_entrada','horario_saida','intervalo_minutos','created_at','updated_at','version']
    FROM colaboradores_visiveis() c, jsonb_each(to_jsonb(c)) e(k,v) WHERE c.id='00000000-0000-4000-8000-0000000000c9' AND v<>'null'), 'nenhuma outra coluna sai preenchida');
 SELECT pg_temp.espera((SELECT cpf_proj='11111111111' FROM v_colaboradores_pii_projetada WHERE user_id=auth.uid()), 've o proprio cadastro inteiro');
-SELECT pg_temp.espera((SELECT count(*)=2 FROM registros_ponto) AND (SELECT count(*)=1 FROM batidas_ponto) AND (SELECT count(*)=1 FROM ajustes_ponto), 've o ponto e os ajustes da equipe');
-SELECT pg_temp.espera((SELECT nome_completo='Outro Ficticio' FROM vw_batidas_dia) AND (SELECT count(*)=2 FROM vw_folha_ponto_mensal) AND (SELECT total_colaboradores=3 FROM vw_dashboard_time), 'visoes do ponto com o nome da equipe');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM registros_ponto) AND (SELECT count(*)=0 FROM batidas_ponto) AND (SELECT count(*)=0 FROM ajustes_ponto), 'nao le direto o ponto nem os ajustes da equipe');
+SELECT pg_temp.espera((SELECT count(*)=0 FROM vw_batidas_dia) AND (SELECT count(*)=0 FROM vw_folha_ponto_mensal) AND (SELECT total_colaboradores=3 FROM vw_dashboard_time), 'visoes do ponto: nada da equipe; o total de pessoas continua');
 SELECT pg_temp.espera((SELECT count(*)=0 FROM faltas), 'nao ve atestado');
 SELECT pg_temp.espera((SELECT count(*)=0 FROM cargos) AND (SELECT count(*)=1 FROM cargos_publicos), 'nome do cargo sim, salario de referencia nao');
 SELECT pg_temp.espera((SELECT array_agg(bucket_id ORDER BY bucket_id)=ARRAY['comprovantes-despesas','sst-programas'] FROM storage.objects), 'nao abre arquivo de pessoa; abre comprovante que aprova');

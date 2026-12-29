@@ -17,6 +17,7 @@ CREATE FUNCTION pg_temp.banco(p text) RETURNS text LANGUAGE sql AS $$ SELECT for
 CREATE FUNCTION pg_temp.banco_novo(p text, e text) RETURNS text LANGUAGE sql AS $$ SELECT format('INSERT INTO banco_horas(empresa_id, colaborador_id, data, tipo, horas) VALUES (%s, %L, current_date, ''credito'', ''2 hours'')', CASE WHEN e IS NULL THEN 'NULL' ELSE quote_literal(pg_temp.u(e)) END, pg_temp.u(p)) $$;
 CREATE FUNCTION pg_temp.despesa(p text, s text) RETURNS text LANGUAGE sql AS $$ SELECT format('UPDATE despesas SET status = %L, valor = 20 WHERE id = %L', s, pg_temp.u('92' || p)) $$;
 CREATE FUNCTION pg_temp.aprova(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('SELECT aprovar_despesa(%L)', pg_temp.u('92' || p)) $$;
+CREATE FUNCTION pg_temp.extra_porta(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('SELECT decidir_pedido_da_equipe(''hora_extra'', %L, true)', pg_temp.u('94' || p)) $$;
 CREATE FUNCTION pg_temp.extra(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('UPDATE solicitacoes_hora_extra SET status = ''aprovada'' WHERE id = %L', pg_temp.u('94' || p)) $$;
 
 SET LOCAL session_replication_role = replica;
@@ -43,10 +44,10 @@ SELECT pg_temp.confere(pg_temp.grava(format('UPDATE despesas SET comprovante_url
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
 SELECT 'papel: gestor';
-SELECT pg_temp.confere(pg_temp.grava(pg_temp.banco('c9')) AND pg_temp.grava(pg_temp.banco_novo('c9', 'a1')) AND pg_temp.grava(pg_temp.apaga('banco_horas', '91c9')), 'banco de horas: lanca pelos outros');
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.banco('c9')) OR pg_temp.grava(pg_temp.banco_novo('c9', 'a1')) OR pg_temp.grava(pg_temp.apaga('banco_horas', '91c9'))), 'banco de horas: e do RH, nem pela equipe ele lanca');
 SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.banco('c3')) OR pg_temp.grava(pg_temp.banco_novo('c3', 'a1')) OR pg_temp.grava(pg_temp.banco_novo('c3', NULL)) OR pg_temp.grava(pg_temp.apaga('banco_horas', '91c3'))), 'banco de horas: nao lanca para si');
 SELECT pg_temp.confere(NOT pg_temp.grava(format('UPDATE banco_horas SET colaborador_id = %L WHERE id = %L', pg_temp.u('c3'), pg_temp.u('91c9'))), 'banco de horas: nao passa a linha de outro para si');
-SELECT pg_temp.confere(pg_temp.grava(pg_temp.extra('c9')) AND NOT pg_temp.grava(pg_temp.extra('c3')), 'hora extra: decide pelos outros, nao pela propria');
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.extra_porta('c9')) AND NOT pg_temp.grava(pg_temp.extra_porta('c3')) AND NOT (pg_temp.grava(pg_temp.extra('c9')) OR pg_temp.grava(pg_temp.extra('c3'))), 'hora extra: decide pela equipe na porta, nao pela propria nem direto na tabela');
 SELECT pg_temp.confere(pg_temp.grava(format('INSERT INTO solicitacoes_hora_extra(empresa_id, colaborador_id, data, horas_solicitadas, motivo, status) VALUES (%L, %L, current_date, 2, ''x'', ''pendente'')', pg_temp.u('a1'), pg_temp.u('c3')))
   AND NOT pg_temp.grava(format('INSERT INTO solicitacoes_hora_extra(empresa_id, colaborador_id, data, horas_solicitadas, motivo, status) VALUES (%L, %L, current_date, 2, ''x'', ''aprovada'')', pg_temp.u('a1'), pg_temp.u('c3'))), 'hora extra: pede para si, sempre pendente');
 SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c9')) AND NOT pg_temp.grava(pg_temp.aprova('c3')), 'despesa: aprova a de outro, nao a propria');
@@ -54,8 +55,10 @@ SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.despesa('c9', 'aprovado')) OR 
 SELECT pg_temp.confere(NOT (pg_temp.grava(format('UPDATE despesas SET aprovado_por = %L WHERE id = %L', pg_temp.u('1'), pg_temp.u('92c9'))) OR pg_temp.grava(format('UPDATE despesas SET integrado_folha_em = now() WHERE id = %L', pg_temp.u('92c9')))), 'despesa: nao escreve quem aprovou nem a integracao');
 SELECT pg_temp.confere(NOT (pg_temp.grava(format('UPDATE despesas SET colaborador_id = %L WHERE id = %L', pg_temp.u('c4'), pg_temp.u('92c9'))) OR pg_temp.grava(format('UPDATE solicitacoes_hora_extra SET colaborador_id = %L WHERE id = %L', pg_temp.u('c4'), pg_temp.u('94c9')))), 'despesa e hora extra nao trocam de pessoa');
 SELECT pg_temp.confere(NOT pg_temp.grava(format('UPDATE solicitacoes_hora_extra SET aprovado_por = %L WHERE id = %L', pg_temp.u('1'), pg_temp.u('94c9'))), 'hora extra: nao escreve quem aprovou');
-UPDATE solicitacoes_hora_extra SET status = 'aprovada', aprovado_por = pg_temp.u('1') WHERE id = pg_temp.u('94c9');
-SELECT pg_temp.confere((SELECT aprovado_por = pg_temp.u('3') AND aprovado_em IS NOT NULL FROM solicitacoes_hora_extra WHERE id = pg_temp.u('94c9')), 'hora extra: quem aprovou e quem esta logado, mesmo que a tela mande outro');
+DO $$ BEGIN PERFORM decidir_pedido_da_equipe('hora_extra', pg_temp.u('94c9'), true); END $$;
+RESET ROLE;
+SELECT pg_temp.confere((SELECT aprovado_por = pg_temp.u('3') AND aprovado_em IS NOT NULL FROM solicitacoes_hora_extra WHERE id = pg_temp.u('94c9')), 'hora extra: quem aprovou e quem esta logado');
+SET LOCAL ROLE authenticated;
 SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.banco_novo('c9', 'b1')) AND NOT pg_temp.grava(pg_temp.banco_novo('b3', 'a1')), 'banco de horas: a pessoa tem de ser da empresa informada');
 SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.banco('b3')) AND NOT pg_temp.grava(pg_temp.banco_novo('b3', 'b1')), 'banco de horas: o proprio cadastro em outra empresa tambem e dele');
 
@@ -83,6 +86,7 @@ INSERT INTO colaboradores(id, empresa_id, nome_completo, cpf, nome_mae, data_adm
 VALUES (pg_temp.u('f1'), pg_temp.u('a1'), 'Cadastro Vazio', '12121212121', 'Mae', '2020-01-01', 'Analista', 'RH', 1, 'ativo'),
        (pg_temp.u('b2'), pg_temp.u('b1'), 'RH Ficticio', '777.777.777-77', 'Mae', '2020-01-01', 'Analista', 'RH', 1, 'ativo');
 UPDATE auth.users SET email_confirmed_at = now() WHERE id IN (pg_temp.u('6'), pg_temp.u('7'));
+UPDATE colaboradores SET supervisor_id = pg_temp.u('c7') WHERE id = pg_temp.u('c3');
 SET LOCAL session_replication_role = origin; SET LOCAL ROLE authenticated;
 CREATE FUNCTION pg_temp.cadastro(i text, c text, v text) RETURNS text LANGUAGE sql AS $$ SELECT format('UPDATE colaboradores SET %I = %L WHERE id = %L', c, v, pg_temp.u(i)) $$;
 SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.cadastro('c2', 'user_id', NULL)) OR pg_temp.grava(pg_temp.cadastro('c2', 'user_id', pg_temp.u('6')::text)) OR pg_temp.grava(pg_temp.cadastro('b2', 'user_id', pg_temp.u('2')::text))), 'nao solta, nao troca e nao escolhe a ligacao do proprio login');
@@ -102,7 +106,7 @@ END $$;
 SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.aprova('c6')), 'escrever o proprio e-mail num cadastro vazio nao liga nem abre a propria despesa');
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000007","role":"authenticated"}';
 SELECT pg_temp.confere((SELECT count(*) = 1 FROM vincular_colaborador_ao_usuario()), 'e-mail escrito por outra pessoa: a ligacao automatica continua');
-SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c3')) AND NOT pg_temp.grava(pg_temp.aprova('c7')), 'depois de ligado decide pelos outros, nao por si');
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('c3')) AND NOT pg_temp.grava(pg_temp.aprova('c7')), 'depois de ligado decide por quem responde a ele, nao por si');
 
 -- cancelar a propria despesa
 CREATE FUNCTION pg_temp.cancela(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('SELECT cancelar_despesa_propria(%L)', pg_temp.u('92' || p)) $$;
