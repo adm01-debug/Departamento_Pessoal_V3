@@ -1,5 +1,5 @@
 // src/components/layout/MainLayout.tsx
-import { useState, useEffect, type ReactNode, memo, useMemo, useCallback } from 'react';
+import { useState, useEffect, type ReactNode, memo, useMemo, useCallback, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 // Item outros-0451: importar de './index' criava ciclo (index reexporta
@@ -13,6 +13,14 @@ import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { GuidedTour } from '@/components/onboarding/GuidedTour';
 import { useAuth } from '@/contexts/AuthContext';
 import { useBackGesture } from '@/hooks/useBackGesture';
+
+// O CommandPalette é a única coisa do shell que puxa `react-day-picker` e o
+// `date-fns` inteiro (98 + 79 módulos). Montado sempre, ele levava esses
+// módulos para o chunk do layout: 1182 KB no CI (limite 908), medido 29/12.
+// Ele só aparece quando aberto, então carrega sob demanda.
+const CommandPaletteLazy = lazy(() =>
+  import('@/components/ui/command-palette').then((m) => ({ default: m.CommandPalette }))
+);
 
 interface MainLayoutProps {
   children?: ReactNode;
@@ -84,7 +92,11 @@ export function MainLayout({ children }: MainLayoutProps) {
   return (
     <div className="flex h-screen bg-background">
       {/* Command Palette (global) */}
-      <CommandPalette open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
+      {commandPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPaletteLazy open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
+        </Suspense>
+      )}
 
       {/* Guided Tour (first visit) */}
       <GuidedTour />
