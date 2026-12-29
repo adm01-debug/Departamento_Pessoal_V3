@@ -142,9 +142,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '/70/70|destructive-glow|warning-glow' src -g '!**/__tests__/**'` = 0 (hoje 7). Em /ponto, a 1366x768, nos temas claro e escuro, o botão Saída fica vermelho até a borda direita e o texto tem contraste de 4,5:1 ou mais (calculado: 4,80 no claro e 7,27 no escuro). Em /faltas e /passivo-trabalhista, o ícone do título aparece sobre fundo vermelho inteiro.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
-
-### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
+- **Status:** [x]### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
 
 - **Onda:** 1 Quebras de design
 - **Tipo:** Correção
@@ -655,9 +653,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c -- '--(primary|success|warning|info|destructive|coins|streak|xp)-text:' src/index.css` = 16 (hoje sem resultado). `rg -c 'textColor' tailwind.config.js` = 1 (hoje sem resultado). `rg -c 'text-primary/20' src/components/ponto/PontoClockRegister.tsx` sem resultado (hoje 1). Em 1366x768, nos temas claro e escuro, em /dashboard, /colaboradores e /ponto: texto com text-primary, text-success, text-warning, text-info e text-destructive mede 4,5:1 ou mais sobre o fundo do cartão. O botão limão continua com a cor de hoje. No tema claro, "Departamento Pessoal" no painel escuro do /login e os selos sobre capas em /treinamentos seguem claros. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
-
-### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
+- **Status:** [x]### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
 
 - **Onda:** 2 Fundação
 - **Tipo:** Padronização
@@ -711,9 +707,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "^\s+card: '0 1px" tailwind.config.js` = 1 (hoje sem resultado). Em /dashboard no tema claro, 1366x768 e 1920: um Card padrão tem box-shadow calculado de 0 1px 2px com preto a 6%, e o contorno se destaca do fundo. No Card clicável, passar o mouse aumenta a sombra em tom escuro. No tema escuro o visual segue igual ao de hoje a olho nu. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
-
-### E048 — Trocar as classes que não geram estilo por tokens que existem
+- **Status:** [x]### E048 — Trocar as classes que não geram estilo por tokens que existem
 
 - **Onda:** 2 Fundação
 - **Tipo:** Correção
@@ -781,9 +775,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--muted-foreground: 240 10% 44%' src/index.css = 1 (hoje nenhuma). Em /colaboradores a 1366x768, tema claro, um texto secundário sobre fundo muted mede 4,5:1 ou mais. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
-
-### E053 — Usar texto escuro sobre verde, azul e laranja de premiação
+- **Status:** [x]### E053 — Usar texto escuro sobre verde, azul e laranja de premiação
 
 - **Onda:** 2 Fundação
 - **Tipo:** Correção
@@ -882,9 +874,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-(3xl|5xl)' src/pages/Admin{SstDashboard,AgendamentoExames,ClinicasPartners,AsoWorkflow,EpisFichas,RegimentoInterno,Operacao,Security}Page.tsx src/pages/{Seguranca,ContratosGerados,ESocial}Page.tsx src/components/settings/SystemHealthTab.tsx src/components/esocial/ESocialComplianceScore.tsx src/components/esocial/ESocialAuditDialog.tsx src/components/folha/SimuladorWhatIf.tsx | rg -v '<h1' = 0 (hoje 34). rg -n 'text-2xl font-bold' src/pages/Admin{Extintores,Cat,PontoDivergencias}Page.tsx = 0 (hoje 3). Em /admin/sst/dashboard e /esocial a 1366x768, nenhum número passa de 24px e a cor de alerta continua. Vitest de SystemHealthTab passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E058
-- **Status:** [ ]
-
-### E061 — Unificar em 24 px os números de indicador com tamanho solto
+- **Status:** [x]### E061 — Unificar em 24 px os números de indicador com tamanho solto
 
 - **Onda:** 3 Fontes e proporções globais
 - **Tipo:** Padronização
@@ -924,9 +914,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg "fontSize(=\{|: ?)['\"]?(9|10|11)" src/components src/pages -g '!**/_.test._' | wc -l → 0 (hoje 79). rg '<Legend\b' src -g '!**/_.test._' | rg -v wrapperStyle | wc -l → 0 (hoje 13). Em 1366x768 e em 375, abrir /dashboard-executivo, /ponto, /folha e /banco-horas: eixos e legendas medem 12 px, sem rótulo sobreposto nem cortado. npm run lint:ci, npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E034, E042, E044
-- **Status:** [ ]
-
-### E064 — Eliminar texto abaixo de 12 px nos componentes base, na moldura e nas notificações
+- **Status:** [x]### E064 — Eliminar texto abaixo de 12 px nos componentes base, na moldura e nas notificações
 
 - **Onda:** 3 Fontes e proporções globais
 - **Tipo:** Padronização
@@ -1433,9 +1421,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-4|lg:col-span-[13]|"rounded-xl h-11' src/pages/HoleritesPage.tsx | wc -l` dá 0 (hoje 5). Em 1366x768, em /holerites: o quadro da tabela mede cerca de 1062px e os 2 filtros ficam em uma linha, com campos de 36px. Clicar no rótulo leva ao campo. Em 375 os filtros empilham em largura total, com 44px de altura.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E006, E072, E075, E078, E081
-- **Status:** [ ]
-
-### E090 — Compactar os 3 cartões e destacar uma só ação na Gestão Bancária
+- **Status:** [x]### E090 — Compactar os 3 cartões e destacar uma só ação na Gestão Bancária
 
 - **Onda:** 5 Telas das tarefas frequentes
 - **Tipo:** Ajuste
