@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ae05a7a8dae0a72623859c6ec56354fcd2f266e5` (2026-12-29T19:35:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e765afcd0a866ec16d937e21159ce626e54b5ca3` (2026-12-29T20:06:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5701 |
 | arquivos_codigo | 3170 |
-| linhas_codigo | 606892 |
+| linhas_codigo | 606946 |
 | rotas | 127 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -437,8 +437,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40135 nós · 89480 arestas · 3629 comunidades · grafo do commit `ae05a7a8`
-- comunidades maiores: vitest (812), cn (654), card.tsx (594), client.ts (503), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (456), ref_node_fs (396), App.tsx (358), createErrorResponse (344), RewardsSimulator.tsx (289), deepChain.ts (243)
+- 40135 nós · 89499 arestas · 3625 comunidades · grafo do commit `e765afcd`
+- comunidades maiores: vitest (812), cn (742), react (522), client.ts (503), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (456), card.tsx (426), ref_node_fs (396), App.tsx (356), createErrorResponse (344), PremiacoesPage.tsx (283)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -455,9 +455,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/schemas/tableColumns.ts (12)
 - supabase/functions/external-db-bridge/validation.test.ts (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
+- src/components/metabase/MetabaseEmbed.tsx (10)
 - src/components/ponto/PontoClockRegister.tsx (10)
 - src/components/admissoes/AdmissoesDashboard.tsx (9)
-- src/components/horas-extras/CabecalhoSolicitacoes.tsx (9)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -723,6 +723,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-29 `e765afc` fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)
 - 2026-12-29 `ae05a7a` fix(design): conclui E027, E034, E040 e E049 do PLANO-150 (era #2175) (#2180)
 - 2026-12-29 `e7cd874` fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)
 - 2026-12-29 `c7e2ae0` feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)
@@ -737,7 +738,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `451674a` fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)
 - 2026-12-29 `5eb96d8` feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)
 - 2026-12-29 `f206094` feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)
-- 2026-12-29 `b504789` feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

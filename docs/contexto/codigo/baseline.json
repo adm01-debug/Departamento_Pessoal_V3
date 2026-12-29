@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae05a7a8dae0a72623859c6ec56354fcd2f266e5",
+  "commit": "e765afcd0a866ec16d937e21159ce626e54b5ca3",
   "branch": "main",
-  "data_commit": "2026-12-29T19:35:11-03:00",
+  "data_commit": "2026-12-29T20:06:58-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e765afc",
+    "data": "2026-12-29",
+    "assunto": "fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)"
+   },
    {
     "sha": "ae05a7a",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "b00c491",
     "data": "2026-12-28",
     "assunto": "chore(deps): bump the radix-ui group with 19 updates (#2131)"
-   },
-   {
-    "sha": "9128fb5",
-    "data": "2026-12-28",
-    "assunto": "chore: inventario do estado real [auto] (#2130)"
    }
   ],
   "arquivos_mudados_7d": 1386,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 211
+    "mudancas": 212
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/turnos",
@@ -246,6 +246,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
     "mudancas": 10
    },
@@ -258,7 +262,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
+    "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
     "mudancas": 9
    },
    {
@@ -267,6 +271,14 @@
    },
    {
     "arquivo": "src/pages/ContabilidadePage.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/PassivoTrabalhistaPage.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/SegurancaPage.tsx",
     "mudancas": 9
    },
    {
@@ -283,18 +295,6 @@
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
     "mudancas": 8
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5701,
   "arquivos_codigo": 3170,
-  "linhas_codigo": 606892,
+  "linhas_codigo": 606946,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1352,
-   "linhas": 260404
+   "linhas": 260437
   },
   "src/constants": {
    "arquivos": 13,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 68393
+   "linhas": 68414
   },
   "src/providers": {
    "arquivos": 6,
@@ -1551,7 +1551,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
-  "arquivos_acima_500_linhas": 167
+  "arquivos_acima_500_linhas": 168
  },
  "todos": [
   {

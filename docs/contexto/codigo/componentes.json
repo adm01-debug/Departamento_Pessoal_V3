@@ -1657,7 +1657,7 @@
     "BeneficiosDashboard"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 159,
    "dominio": "components/beneficios",
    "hooks_locais": [],
    "tabelas": [],
@@ -4320,7 +4320,7 @@
     "FeriasDashboard"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 163,
    "dominio": "components/ferias",
    "hooks_locais": [],
    "tabelas": [],
@@ -5615,7 +5615,7 @@
     "MetabaseEmbed"
    ],
    "export_default": null,
-   "linhas": 499,
+   "linhas": 516,
    "dominio": "components/metabase",
    "hooks_locais": [],
    "tabelas": [],
@@ -6472,7 +6472,7 @@
     "GestaoPontoAnalytics"
    ],
    "export_default": null,
-   "linhas": 517,
+   "linhas": 522,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useCrescimentoBarras",
@@ -11266,7 +11266,7 @@
     "DashboardExecutivoPage"
    ],
    "export_default": "DashboardExecutivoPage",
-   "linhas": 833,
+   "linhas": 848,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",
@@ -11777,7 +11777,7 @@
     "IndicadoresPessoalPage"
    ],
    "export_default": "IndicadoresPessoalPage",
-   "linhas": 464,
+   "linhas": 469,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -12304,7 +12304,7 @@
     "ProvisoesPage"
    ],
    "export_default": "ProvisoesPage",
-   "linhas": 575,
+   "linhas": 572,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12400,7 +12400,7 @@
     "SegurancaPage"
    ],
    "export_default": "SegurancaPage",
-   "linhas": 693,
+   "linhas": 697,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",
