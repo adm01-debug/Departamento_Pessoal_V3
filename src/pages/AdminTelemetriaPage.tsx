@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { telemetriaService, type LinhaTelemetria } from '@/services/telemetriaService';
-import { Activity, RefreshCw, Trash2 } from 'lucide-react';
+import { Activity, RefreshCw } from 'lucide-react';
 import { TelemetryCharts } from '@/components/admin/telemetry/TelemetryCharts';
 import { TelemetryStatsCards } from '@/components/admin/telemetry/TelemetryStatsCards';
 import { TelemetryTopOffenders } from '@/components/admin/telemetry/TelemetryTopOffenders';
