@@ -26,5 +26,8 @@ SELECT CASE WHEN count(*) = 6 AND bool_and(tgenabled = 'O') THEN 'ok' ELSE 'FALH
     ('public.solicitacoes_hora_extra'::regclass, 'audit_solicitacoes_hora_extra'), ('public.despesas'::regclass, 'audit_despesas'), ('public.banco_horas'::regclass, 'audit_banco_horas'),
     ('public.ajustes_ponto'::regclass, 'audit_ajustes_ponto'));
 
+SELECT CASE WHEN count(*) = 2 AND bool_and(prosrc LIKE '%não aprova. Decide outra pessoa%') THEN 'ok' ELSE 'FALHOU: quem lanca nao aprova' END
+  FROM pg_proc WHERE oid IN ('public.fn_despesa_decisao_protegida()'::regprocedure, 'public.fn_hora_extra_decisao_protegida()'::regprocedure);
+
 SELECT CASE WHEN prosrc LIKE '%current_user_id := public.quem_pediu();%' THEN 'ok' ELSE 'FALHOU: autor na trilha' END
   FROM pg_proc WHERE oid = 'public.log_audit_change()'::regprocedure;

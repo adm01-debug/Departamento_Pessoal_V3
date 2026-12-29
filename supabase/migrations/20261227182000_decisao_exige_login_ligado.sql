@@ -87,6 +87,14 @@ BEGIN
     NEW.aprovado_em := NULL;
     RETURN NEW;
   END IF;
+  -- quem lancou, ou escreveu por ultimo o valor ou a data, segundo a trilha, nao aprova
+  IF TG_OP = 'UPDATE' AND NEW.status = 'aprovado' AND OLD.status IS DISTINCT FROM 'aprovado' AND NOT COALESCE(public.is_admin(auth.uid()), false)
+     AND EXISTS (WITH escrita AS (SELECT a.user_id, a.created_at FROM public.audit_log a
+                                   WHERE a.tabela = 'despesas' AND a.registro_id = NEW.id
+                                     AND (a.acao = 'INSERT' OR a.campos_alterados && ARRAY['valor', 'data_despesa']))
+                 SELECT 1 FROM escrita e WHERE e.created_at = (SELECT max(created_at) FROM escrita) AND e.user_id = auth.uid()) THEN
+    RAISE EXCEPTION 'Quem lançou a despesa não aprova. Decide outra pessoa do RH ou o administrador.' USING ERRCODE = '42501';
+  END IF;
   -- as funcoes de decisao rodam com o dono, e as rotinas com a conta de servico
   IF current_user <> 'authenticated' THEN RETURN NEW; END IF;
 
@@ -131,8 +139,10 @@ BEGIN
   IF TG_OP = 'UPDATE' AND (NEW.colaborador_id IS DISTINCT FROM OLD.colaborador_id OR NEW.empresa_id IS DISTINCT FROM OLD.empresa_id) THEN
     RAISE EXCEPTION 'A hora extra não troca de pessoa nem de empresa. Exclua esta e faça outra.' USING ERRCODE = '22023';
   END IF;
+  -- quem escreveu as horas e o dia que valem e quem lancou; o anterior fica na trilha
   IF auth.uid() IS NOT NULL THEN
-    NEW.created_by := CASE WHEN TG_OP = 'INSERT' THEN auth.uid() ELSE OLD.created_by END;
+    NEW.created_by := CASE WHEN TG_OP = 'INSERT' OR (NEW.horas_solicitadas, NEW.data) IS DISTINCT FROM (OLD.horas_solicitadas, OLD.data)
+                           THEN auth.uid() ELSE OLD.created_by END;
   END IF;
   IF TG_OP = 'UPDATE' AND OLD.status <> 'pendente' AND (NEW.horas_solicitadas, NEW.data) IS DISTINCT FROM (OLD.horas_solicitadas, OLD.data) THEN
     -- a decisao vale para as horas e o dia que foram decididos; a anterior fica na trilha
@@ -142,7 +152,7 @@ BEGIN
     RETURN NEW;
   END IF;
   IF TG_OP = 'UPDATE' AND NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('aprovada', 'aprovado')
-     AND OLD.created_by = auth.uid() AND NOT COALESCE(public.is_admin(auth.uid()), false) THEN
+     AND NEW.created_by = auth.uid() AND NOT COALESCE(public.is_admin(auth.uid()), false) THEN
     RAISE EXCEPTION 'Quem lançou a hora extra não aprova. Decide outra pessoa do RH ou o administrador.' USING ERRCODE = '42501';
   END IF;
   IF current_user <> 'authenticated' THEN RETURN NEW; END IF;

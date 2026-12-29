@@ -80,9 +80,16 @@ DO $$ BEGIN UPDATE despesas SET valor = 999 WHERE id = pg_temp.u('92c9'); END $$
 SELECT pg_temp.confere((SELECT status = 'pendente' AND aprovado_por IS NULL AND aprovado_em IS NULL AND valor = 999 FROM despesas WHERE id = pg_temp.u('92c9'))
   AND (SELECT count(*) = 1 FROM audit_log WHERE tabela = 'despesas' AND registro_id = pg_temp.u('92c9') AND dados_anteriores ->> 'status' = 'aprovado' AND dados_anteriores ->> 'aprovado_por' = pg_temp.u('2')::text AND dados_novos ->> 'status' = 'pendente'),
   'despesa: mudou o valor aprovado, volta a pendente sem assinatura, e a trilha guarda a aprovacao');
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.aprova('c9')), 'despesa: quem escreveu o valor nao aprova');
+INSERT INTO despesas(id, empresa_id, colaborador_id, categoria, descricao, valor, data_despesa, status) VALUES (pg_temp.u('9200'), pg_temp.u('a1'), pg_temp.u('c9'), 'outros', 'x', 10, current_date, 'pendente');
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.aprova('00')) AND pg_temp.grava(format('SELECT rejeitar_despesa(%L, ''sem nota'')', pg_temp.u('9200'))), 'despesa: quem lancou para outra pessoa nao aprova');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
+SELECT pg_temp.confere(pg_temp.grava(pg_temp.aprova('00')) AND pg_temp.grava(pg_temp.aprova('c9')), 'despesa: outra pessoa aprova');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
 DO $$ BEGIN PERFORM aprovar_despesa(pg_temp.u('92c9')); UPDATE despesas SET status = 'pendente' WHERE id = pg_temp.u('92c9'); END $$;
 SELECT pg_temp.confere((SELECT aprovado_por IS NULL AND aprovado_em IS NULL FROM despesas WHERE id = pg_temp.u('92c9')), 'despesa: devolvida a pendente perde a assinatura');
 DO $$ BEGIN PERFORM aprovar_despesa(pg_temp.u('92c9')); END $$;
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 SELECT pg_temp.confere(pg_temp.grava(format('UPDATE despesas SET status = ''integrado_folha'', integrado_folha_em = now() WHERE id = %L', pg_temp.u('92c9'))) AND pg_temp.grava(format('UPDATE despesas SET status = ''pago'' WHERE id = %L', pg_temp.u('92c9'))), 'despesa aprovada: integra a folha e marca paga');
 DO $$ BEGIN UPDATE despesas SET status = 'pago' WHERE id = pg_temp.u('92c9'); END $$;
 SELECT pg_temp.confere(NOT pg_temp.grava(format('UPDATE despesas SET valor = 5 WHERE id = %L', pg_temp.u('92c9'))) AND NOT pg_temp.grava(format('UPDATE despesas SET data_despesa = data_despesa - 1 WHERE id = %L', pg_temp.u('92c9'))), 'despesa paga: valor e data nao mudam');
@@ -92,6 +99,7 @@ DO $$ BEGIN UPDATE solicitacoes_hora_extra SET status = 'aprovada' WHERE id = pg
 SELECT pg_temp.confere((SELECT status = 'pendente' AND aprovado_por IS NULL AND horas_solicitadas = 99 FROM solicitacoes_hora_extra WHERE id = pg_temp.u('94c3'))
   AND (SELECT count(*) = 1 FROM audit_log WHERE tabela = 'solicitacoes_hora_extra' AND registro_id = pg_temp.u('94c3') AND dados_anteriores ->> 'aprovado_por' = pg_temp.u('2')::text AND dados_novos ->> 'status' = 'pendente'),
   'hora extra: mudou as horas aprovadas, volta a pendente e a trilha guarda a aprovacao');
+SELECT pg_temp.confere((SELECT created_by = pg_temp.u('2') FROM solicitacoes_hora_extra WHERE id = pg_temp.u('94c3')) AND NOT pg_temp.grava(pg_temp.extra('c3')), 'hora extra: quem mudou as horas passa a ser quem lancou, e nao aprova');
 INSERT INTO solicitacoes_hora_extra(id, empresa_id, colaborador_id, data, horas_solicitadas, motivo, status, created_by) VALUES (pg_temp.u('9400'), pg_temp.u('a1'), pg_temp.u('c9'), current_date, 1, 'x', 'pendente', pg_temp.u('1'));
 SELECT pg_temp.confere((SELECT created_by = pg_temp.u('2') FROM solicitacoes_hora_extra WHERE id = pg_temp.u('9400')) AND NOT pg_temp.grava(pg_temp.extra('00')) AND pg_temp.grava(format('UPDATE solicitacoes_hora_extra SET status = ''rejeitada'' WHERE id = %L', pg_temp.u('9400'))), 'hora extra: quem lanca fica gravado e nao aprova');
 INSERT INTO banco_horas(id, empresa_id, colaborador_id, data, tipo, horas, created_by) VALUES (pg_temp.u('9100'), pg_temp.u('a1'), pg_temp.u('c9'), current_date, 'credito', '1 hour', pg_temp.u('1'));
