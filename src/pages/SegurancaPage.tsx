@@ -381,7 +381,11 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                        <Legend
+                          wrapperStyle={LEGENDA_GRAFICO}
+                          iconSize={8}
+                          formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                        />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"

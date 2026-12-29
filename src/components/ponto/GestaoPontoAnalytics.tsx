@@ -366,7 +366,11 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                     strokeLinecap="butt"
                   />
                   <TooltipGrafico content={<ConteudoTooltipRosca />} />
-                  <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                  <Legend
+                    wrapperStyle={LEGENDA_GRAFICO}
+                    iconSize={8}
+                    formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                  />
                 </PieChart>
               </ResponsiveContainer>
               <div ref={refBarras} className="mt-2 h-28">

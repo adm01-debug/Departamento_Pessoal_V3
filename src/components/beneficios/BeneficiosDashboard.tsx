@@ -106,7 +106,11 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     ))}
                   </Pie>
                   <TooltipGrafico formatter={(v) => [`${v} adisões`, 'Total']} />
-                  <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                  <Legend
+                    wrapperStyle={LEGENDA_GRAFICO}
+                    iconSize={8}
+                    formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>

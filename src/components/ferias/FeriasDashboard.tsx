@@ -100,7 +100,13 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
               <TooltipGrafico
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
-              <Legend verticalAlign="bottom" height={36} wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+              <Legend
+                verticalAlign="bottom"
+                height={36}
+                wrapperStyle={LEGENDA_GRAFICO}
+                iconSize={8}
+                formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+              />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>

@@ -338,10 +338,7 @@ export default function ProvisoesPage() {
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                         <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
-                        <YAxis
-                          tick={EIXO_GRAFICO}
-                          tickFormatter={(v) => `R$${v / 1000}k`}
-                        />
+                        <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
                         <TooltipGrafico
                           formatter={(v) => formatCurrency(Number(v))}
                           contentStyle={{

@@ -268,7 +268,11 @@ export default function IndicadoresPessoalPage() {
                     <YAxis yAxisId="pessoas" tick={{ fontSize: 12 }} />
                     <YAxis yAxisId="fluxo" orientation="right" tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                    <Legend
+                      wrapperStyle={LEGENDA_GRAFICO}
+                      iconSize={8}
+                      formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                    />
                     <Bar
                       yAxisId="fluxo"
                       dataKey="admissoes"

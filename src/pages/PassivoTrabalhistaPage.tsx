@@ -541,7 +541,13 @@ export default function PassivoTrabalhistaPage() {
                       ))}
                     </Pie>
                     <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
-                    <Legend verticalAlign="bottom" height={36} wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                    <Legend
+                      verticalAlign="bottom"
+                      height={36}
+                      wrapperStyle={LEGENDA_GRAFICO}
+                      iconSize={8}
+                      formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                    />
                   </RePieChart>
                 </ResponsiveContainer>
               </div>

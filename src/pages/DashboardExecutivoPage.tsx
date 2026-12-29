@@ -403,7 +403,11 @@ export default function DashboardExecutivoPage() {
                               borderRadius: '12px',
                             }}
                           />
-                          <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                          <Legend
+                            wrapperStyle={LEGENDA_GRAFICO}
+                            iconSize={8}
+                            formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                          />
                           <Bar dataKey="admissoes" name="Admissões" fill="hsl(var(--success))" radius={[4, 4, 0, 0]} />
                           <Bar
                             dataKey="demissoes"
@@ -484,7 +488,11 @@ export default function DashboardExecutivoPage() {
                           Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                         }
                       />
-                      <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                      <Legend
+                        wrapperStyle={LEGENDA_GRAFICO}
+                        iconSize={8}
+                        formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                      />
                       <Area
                         type="monotone"
                         dataKey="bruto"
@@ -667,7 +675,13 @@ export default function DashboardExecutivoPage() {
                             }
                             contentStyle={{ backgroundColor: 'hsl(var(--background))', borderRadius: '12px' }}
                           />
-                          <Legend verticalAlign="top" height={36} wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
+                          <Legend
+                            verticalAlign="top"
+                            height={36}
+                            wrapperStyle={LEGENDA_GRAFICO}
+                            iconSize={8}
+                            formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                          />
                           <Bar
                             dataKey="budget"
                             name="Orçado"
