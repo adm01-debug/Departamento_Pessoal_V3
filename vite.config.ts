@@ -156,6 +156,13 @@ export default defineConfig(({ mode }) => {
                 test: /[\\/]src[\\/]components[\\/]layout[\\/]/,
                 priority: 2,
               },
+              // Fica ACIMA do `layout`: no Linux o rolldown colava o exceljs dentro do
+              // chunk do shell e o maior chunk ia a 1191 KB (medido 29/12).
+              {
+                name: 'excelDownload',
+                test: /[\\/]node_modules[\\/]exceljs[\\/]/,
+                priority: 3,
+              },
               {
                 name: 'vendor-react',
                 test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
