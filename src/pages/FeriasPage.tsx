@@ -52,11 +52,11 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AusenciasDaEquipe } from '@/components/ferias/AusenciasDaEquipe';
 import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView, type CalculoFeriasResult } from '@/utils/calculoFerias';
-import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { UiRecord } from '@/types/uiRecord';
 import type { Ferias } from '@/types/entities';
 import { format } from 'date-fns';
@@ -147,7 +147,7 @@ export default function FeriasPage() {
         salarioBase: parseFloat(calcForm.salario) || 0,
         diasFerias: parseInt(calcForm.diasFerias) || 30,
         diasAbono: parseInt(calcForm.diasAbono) || 0,
-        competencia: currentCompetenciaLocal(),
+        ano: new Date().getFullYear(),
       });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Não foi possível calcular as férias');
@@ -529,7 +529,8 @@ export default function FeriasPage() {
             )}
           </TabsContent>
           <TabsContent value="calendario">
-            <CalendarioFerias />
+            {/* O gestor não lê a tabela de férias: vê só quem está fora e quando. */}
+            {!podeSolicitar && hasRole('gestor') ? <AusenciasDaEquipe /> : <CalendarioFerias />}
           </TabsContent>
           <TabsContent value="periodos">
             <div className="grid gap-6">

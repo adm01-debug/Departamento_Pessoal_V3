@@ -23566,6 +23566,16 @@ export type Database = {
       }
     }
     Views: {
+      ausencias_da_equipe: {
+        Row: {
+          colaborador_id: string | null
+          data_fim: string | null
+          data_inicio: string | null
+          empresa_id: string | null
+          nome_completo: string | null
+        }
+        Relationships: []
+      }
       cargos_publicos: {
         Row: {
           ativo: boolean | null

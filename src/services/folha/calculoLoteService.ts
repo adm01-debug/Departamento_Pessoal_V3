@@ -1,7 +1,7 @@
 import { supabase, type QueryBuilderType } from '@/integrations/supabase/client';
 import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
-import { conferirTabelas, divisorDaHora, tabelaSalarioFamilia } from '@/calculators/tabelas';
+import { SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR } from '@/calculators/tabelas';
 import { calcularInsalubridade, calcularPericulosidade } from '@/calculators/beneficios';
 import type { GrauInsalubridade } from '@/calculators/beneficios';
 // Etapa 116: mesma pol?tica de arredondamento do motor da folha.
@@ -17,7 +17,6 @@ import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { feriadoService } from '@/services/feriadoService';
 import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
-import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
 
 export interface BatchProgress {
   total: number;
@@ -128,11 +127,6 @@ export const calculoLoteService = {
    */
   processarLote: async (empresaId: string, competencia: string, onProgress?: (progress: BatchProgress) => void) => {
     try {
-      // Antes de gravar qualquer coisa: competência sem tabela oficial não é
-      // calculada (ou sai marcada como provisória, conforme a chave da fonte única).
-      const tabelasProvisorias = conferirTabelas(competencia);
-      const salarioFamiliaVigente = tabelaSalarioFamilia(competencia);
-
       const [ano, mes] = competencia.split('-');
       const dataInicio = `${ano}-${mes}-01`;
       const dataFim = formatDateLocalISO(new Date(Number(ano), Number(mes), 0));
@@ -365,7 +359,8 @@ export const calculoLoteService = {
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
           const eventosVariaveis = eventosPorColaborador.get(colab.id) ?? [];
-          const jornada = divisorDaHora(competencia, colab.jornada_horas_mensais);
+          const jornadaInformada = Number(colab.jornada_horas_mensais);
+          const jornada = Number.isFinite(jornadaInformada) && jornadaInformada > 0 ? jornadaInformada : 220;
 
           // 3.1 Integrar dados de PONTO ELETRÔNICO (Horas Extras e Faltas Aprovadas)
           const registrosPonto = pontoPorColaborador.get(colab.id) ?? [];
@@ -539,8 +534,8 @@ export const calculoLoteService = {
           }
           const salFamiliaDeps = colab.dependentes?.filter((d) => d.para_salario_familia === true).length || 0;
           const salarioFamilia =
-            salFamiliaDeps > 0 && salarioBase <= salarioFamiliaVigente.limite
-              ? roundCents(salarioFamiliaVigente.cota * salFamiliaDeps)
+            salFamiliaDeps > 0 && salarioBase <= SALARIO_FAMILIA_TETO
+              ? roundCents(SALARIO_FAMILIA_VALOR * salFamiliaDeps)
               : 0;
           if (salarioFamilia > 0) {
             cadastroEventos.push({
@@ -576,7 +571,7 @@ export const calculoLoteService = {
           }
           const grauInsalubridade = GRAU_INSALUBRIDADE[String(colab.insalubridade_grau ?? '')];
           if (grauInsalubridade) {
-            const valor = calcularInsalubridade(grauInsalubridade, competencia);
+            const valor = calcularInsalubridade(grauInsalubridade, Number(ano));
             if (valor > 0) {
               eventosRisco.push({
                 codigo: '1013',
@@ -600,7 +595,7 @@ export const calculoLoteService = {
             jornada,
             descontosExtras: 0,
             deducoesIrrf: pensaoValor,
-            competencia,
+            ano: Number(ano),
           });
 
           // Salva o item da folha
@@ -614,7 +609,7 @@ export const calculoLoteService = {
             inss_mes: res.inss,
             irrf_mes: res.irrf,
             fgts_mes: res.fgts,
-            detalhes: comMarcaProvisoria(res, tabelasProvisorias) as unknown as Json,
+            detalhes: res as unknown as Json,
           };
 
           const { error: itemUpsertError } = await supabase

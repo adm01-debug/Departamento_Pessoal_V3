@@ -9,12 +9,7 @@
 // caminho de saída na própria tela (recalcular a folha).
 
 export type CodigoFechamento =
-  | 'FOLHA_EMPTY'
-  | 'ITENS_MISSING'
-  | 'INTEGRITY_MISMATCH_HEADER'
-  | 'INTEGRITY_MISMATCH_CROSS'
-  | 'PAYROLL_ITEM_PAID'
-  | 'FOLHA_PROVISORIA';
+  'FOLHA_EMPTY' | 'ITENS_MISSING' | 'INTEGRITY_MISMATCH_HEADER' | 'INTEGRITY_MISMATCH_CROSS' | 'PAYROLL_ITEM_PAID';
 
 interface OrientacaoFechamento {
   mensagem: string;
@@ -44,11 +39,6 @@ const ORIENTACOES: Record<CodigoFechamento, OrientacaoFechamento> = {
     mensagem: 'Há itens já pagos nesta competência: reabra a folha antes de recalcular.',
     // Recalcular não resolve — o caminho é reabrir, que a tela já expõe.
     recalcular: false,
-  },
-  FOLHA_PROVISORIA: {
-    mensagem:
-      'Esta folha é provisória: foi calculada antes de sair a tabela oficial. Recalcule com a tabela publicada e feche de novo.',
-    recalcular: true,
   },
 };
 

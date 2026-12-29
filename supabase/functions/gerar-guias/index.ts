@@ -17,7 +17,6 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody, createValidationErrorResponse, createFieldErrorResponse } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
-import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { baseDaDarf, competenciaTemFolha } from './baseDarf.ts';
 import { gerarArrecadacao } from './arrecadacao.ts';
 import { aliquotasPatronaisBp, type EmpresaEncargos } from './aliquotasPatronais.ts';
@@ -412,8 +411,6 @@ serve(async (req: Request): Promise<Response> => {
       gerado_em: new Date().toISOString(),
     });
   } catch (error: unknown) {
-    const semTabela = respostaTabelaAusente(error, req);
-    if (semTabela) return semTabela;
     try { captureException(error, { fn: 'gerar-guias' }); } catch { /* noop */ }
     return json({ success: false, error: 'Erro interno ao gerar guias', code: 'INTERNAL_SERVER_ERROR' }, 500);
   }

@@ -10,7 +10,6 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
-import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { corsHeaders, parseJsonBody, enforceOrigin, handlePreflight, createValidationErrorResponse, createFieldErrorResponse } from '../_shared/contract.ts';
@@ -185,8 +184,6 @@ Deno.serve(async (req) => {
       auditoria_registrada: auditoria.ok,
     });
   } catch (error) {
-    const semTabela = respostaTabelaAusente(error, req);
-    if (semTabela) return semTabela;
     try { captureException(error, { fn: 'calcular-rescisao' }); } catch { /* noop */ }
     return json({ error: 'Erro interno no cálculo de rescisão', code: 'INTERNAL_SERVER_ERROR' }, 500);
   }

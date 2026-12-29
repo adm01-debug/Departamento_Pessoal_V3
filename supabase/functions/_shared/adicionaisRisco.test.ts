@@ -16,8 +16,6 @@ Deno.test('insalubridade incide sobre o salário mínimo do exercício', () => {
   assertEquals(calcularInsalubridade('20', 2024), 282.4);
   assertEquals(calcularInsalubridade('40', 2024), 564.8);
   assertEquals(calcularInsalubridade('40', 2026), 648.4);
-  // Decreto 13.219/2026: 40% de R$ 1.743,00.
-  assertEquals(calcularInsalubridade('40', '2027-01'), 697.2);
 });
 
 Deno.test('grau ausente ou inválido não gera adicional', () => {
@@ -26,6 +24,6 @@ Deno.test('grau ausente ou inválido não gera adicional', () => {
   assertEquals(normalizarGrauInsalubridade('  '), null);
 });
 
-Deno.test('competência sem salário mínimo oficial falha em vez de usar o valor errado', () => {
-  assertThrows(() => calcularInsalubridade('20', 2030), Error, 'falta a tabela oficial de salário mínimo');
+Deno.test('exercício sem mínimo homologado falha em vez de usar o valor errado', () => {
+  assertThrows(() => calcularInsalubridade('20', 2030), Error, 'não homologado');
 });

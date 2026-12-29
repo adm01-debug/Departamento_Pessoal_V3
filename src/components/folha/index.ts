@@ -12,4 +12,3 @@ export { PagamentoBancarioWizard } from './PagamentoBancarioWizard';
 export { FolhaAuditTimeline } from './FolhaAuditTimeline';
 export { FolhaDashboard } from './FolhaDashboard';
 export { FolhaESocialSync } from './FolhaESocialSync';
-export { RecalculoProvisorioCard } from './RecalculoProvisorioCard';

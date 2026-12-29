@@ -313,8 +313,9 @@ if (import.meta.env.DEV) {
     });
 }
 
-// Confere se as faixas de INSS/IRRF do banco batem com a fonte única do cálculo
-// (supabase/functions/_shared/tabelasLegais.ts). Só avisa; não muda o cálculo.
+// Faixas de INSS/IRRF publicadas pelo RH (faixas_inss/faixas_irrf) alimentam o
+// cálculo em vez das constantes compiladas. O serviço existia sem chamador:
+// um exercício novo entrava no banco e a folha continuava no ano do build.
 instalarFaixasTributarias();
 // E131: a preferencia de movimento reduzido vale para o app inteiro.
 sincronizarModoMovimentoDocumento();

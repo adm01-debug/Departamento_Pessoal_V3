@@ -32,7 +32,7 @@ Deno.test('calcularINSSCents devolve os mesmos valores em centavos', () => {
   assertEquals(calcularINSSCents(-10_000n, '2026-01'), 0n);
 });
 
-Deno.test('período sem tabela oficial falha fechado', () => {
-  assertThrows(() => calcularINSS(5000, '2024-01'), Error, 'falta a tabela oficial de INSS');
-  assertThrows(() => calcularINSSCents(500_000n, '2030-01'), Error, 'falta a tabela oficial de INSS');
+Deno.test('ano sem tabela homologada falha fechado', () => {
+  assertThrows(() => calcularINSS(5000, '2024-01'), Error, 'não homologada');
+  assertThrows(() => calcularINSSCents(500_000n, '2030-01'), Error, 'não homologada');
 });

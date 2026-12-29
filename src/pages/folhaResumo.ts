@@ -1,6 +1,5 @@
 import { aliquotasPatronais, type EncargosEmpresa } from '@/lib/encargosPatronais';
 import { parseAlertaCalculo, type AlertaCalculoFolha } from '@/components/folha/alertaCalculoFolha';
-import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
 
 export interface FolhaItemResumo {
   folha_id: string;
@@ -9,7 +8,6 @@ export interface FolhaItemResumo {
   inss_mes: number | null;
   fgts_mes: number | null;
   irrf_mes: number | null;
-  detalhes?: unknown;
 }
 
 export interface FolhaCabecalhoResumo {
@@ -32,8 +30,6 @@ export interface FolhaResumo {
   custoTotalEmpresa: number;
   status: Record<string, string>;
   alertaCalculo: AlertaCalculoFolha | null;
-  /** Tabelas que faltavam no cálculo: enquanto houver alguma, a folha não fecha. */
-  tabelasProvisorias: string[];
 }
 
 const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
@@ -78,7 +74,6 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
       fechamento: folha?.status ?? 'aberto',
     },
     alertaCalculo: parseAlertaCalculo(folha?.alerta_calculo),
-    tabelasProvisorias: [...new Set(items.flatMap((i) => tabelasProvisoriasDe(i.detalhes)))],
   };
 }
 

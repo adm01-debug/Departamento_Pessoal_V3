@@ -297,25 +297,25 @@ describe('Simulação — Férias', () => {
 
 describe('Simulação — 13º salário (parcelas)', () => {
   it('menos de 1 mês retorna mensagem e zeros', () => {
-    const r = calcularDecimo13({ competencia: '2026-12', salarioBase: 2000, mesesTrabalhados: 0, parcela: 1 });
+    const r = calcularDecimo13({ ano: 2026, salarioBase: 2000, mesesTrabalhados: 0, parcela: 1 });
     expect(r.bruto).toBe(0);
     expect(r.mensagem).toBeTruthy();
   });
   it('1ª parcela: sem INSS/IRRF, com FGTS', () => {
-    const r = calcularDecimo13({ competencia: '2026-12', salarioBase: 2400, mesesTrabalhados: 12, parcela: 1 });
+    const r = calcularDecimo13({ ano: 2026, salarioBase: 2400, mesesTrabalhados: 12, parcela: 1 });
     expect(r.inss).toBe(0);
     expect(r.irrf).toBe(0);
     expect(r.bruto).toBeCloseTo(1200, 2);
     expect(r.fgts).toBeCloseTo(96, 2);
   });
   it('2ª parcela: aplica INSS/IRRF e desconta a 1ª parcela', () => {
-    const r = calcularDecimo13({ competencia: '2026-12', salarioBase: 2400, mesesTrabalhados: 12, parcela: 2 });
+    const r = calcularDecimo13({ ano: 2026, salarioBase: 2400, mesesTrabalhados: 12, parcela: 2 });
     expect(r.inss).toBeGreaterThan(0);
     expect(r.liquido).toBeLessThan(r.bruto + 0.01);
   });
   it('meses acima de 12 são limitados a 12', () => {
-    const r12 = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 12, parcela: 2 });
-    const r20 = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 20, parcela: 2 });
+    const r12 = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 12, parcela: 2 });
+    const r20 = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 20, parcela: 2 });
     expect(r20.bruto).toBeCloseTo(r12.bruto, 2);
   });
 });
@@ -359,10 +359,10 @@ describe('Simulação — Benefícios e descontos', () => {
 
 describe('Simulação — Seguro-desemprego, encargos, PLR', () => {
   it('seguro-desemprego respeita piso (salário mínimo) e número de parcelas', () => {
-    const baixo = calcularSeguroDesemprego([1200, 1200, 1200], 0, '2026-06-30');
+    const baixo = calcularSeguroDesemprego([1200, 1200, 1200]);
     expect(baixo.valorParcela).toBeGreaterThanOrEqual(1518);
     expect(baixo.parcelas).toBe(3);
-    const longo = calcularSeguroDesemprego(new Array(24).fill(3000), 0, '2026-06-30');
+    const longo = calcularSeguroDesemprego(new Array(24).fill(3000));
     expect(longo.parcelas).toBe(5);
   });
   it('encargos patronais: custo total > salário base', () => {
@@ -371,8 +371,8 @@ describe('Simulação — Seguro-desemprego, encargos, PLR', () => {
     expect(e.totalEncargosPatronais).toBeGreaterThan(0);
   });
   it('PLR: isento até o limite, tributado acima, líquido <= bruto', () => {
-    expect(calcularPLR(5000, '2026-06').irrf).toBe(0);
-    const alto = calcularPLR(20000, '2026-06');
+    expect(calcularPLR(5000).irrf).toBe(0);
+    const alto = calcularPLR(20000);
     expect(alto.irrf).toBeGreaterThan(0);
     expect(alto.liquido).toBeLessThanOrEqual(alto.bruto);
   });

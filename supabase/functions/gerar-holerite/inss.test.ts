@@ -15,16 +15,8 @@ Deno.test('INSS uses the official 2026 progressive table and ceiling', () => {
 });
 
 Deno.test('INSS fails closed for a competence without a homologated table', () => {
-<<<<<<< HEAD
   assertThrows(() => calcularInssEmpregado(3000, '2028-01'), Error, 'Tabela INSS não homologada');
   assertThrows(() => calcularInssEmpregado(3000, '2026-13'), Error, 'Tabela INSS não homologada');
-||||||| parent of 73365cf364 (feat(folha): tabelas legais numa fonte só, por competência, e recusa sem tabela oficial)
-  assertThrows(() => calcularInssEmpregado(3000, '2027-01'), Error, 'Tabela INSS não homologada');
-  assertThrows(() => calcularInssEmpregado(3000, '2026-13'), Error, 'Tabela INSS não homologada');
-=======
-  assertThrows(() => calcularInssEmpregado(3000, '2027-01'), Error, 'falta a tabela oficial de INSS');
-  assertThrows(() => calcularInssEmpregado(3000, '2026-13'), Error, 'Competência inválida');
->>>>>>> 73365cf364 (feat(folha): tabelas legais numa fonte só, por competência, e recusa sem tabela oficial)
   // Base não positiva não tributa — retorna 0 antes de avaliar a tabela.
   assertEquals(calcularInssEmpregado(0, '2028-01'), 0);
 });

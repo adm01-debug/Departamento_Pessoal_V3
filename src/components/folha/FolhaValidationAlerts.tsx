@@ -2,7 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertTriangle, CheckCircle, Info, Shield, AlertCircle, Percent, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { avisoProvisorio } from '@/calculators/tabelas';
 import { descreverAlertaCalculo, type AlertaCalculoFolha } from './alertaCalculoFolha';
 import { avaliarVariacaoProventos, LIMITE_VARIACAO_PROVENTOS } from './variacaoProventos';
 
@@ -16,7 +15,6 @@ interface FolhaResumo {
   irrf: number;
   /** Alerta gravado pelo banco em folhas_pagamento.alerta_calculo. */
   alertaCalculo?: AlertaCalculoFolha | null;
-  tabelasProvisorias?: string[];
 }
 
 export function FolhaValidationAlerts({
@@ -39,11 +37,6 @@ export function FolhaValidationAlerts({
   if (resumo.alertaCalculo) {
     alerts.push({ type: 'warning', msg: descreverAlertaCalculo(resumo.alertaCalculo), icon: AlertCircle });
     score -= 30;
-  }
-
-  if (resumo.tabelasProvisorias?.length) {
-    alerts.push({ type: 'critical', msg: avisoProvisorio(resumo.tabelasProvisorias), icon: AlertCircle });
-    score -= 40;
   }
 
   if (resumo.colaboradores === 0) {

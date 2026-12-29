@@ -130,11 +130,7 @@ describe('useCalculoFolha', () => {
     });
 
     // Percentual informado no params vence a leitura da configuração.
-    expect(mockProcessar).toHaveBeenCalledWith(3000, {
-      horasNoturnas: 10,
-      percentualNoturno: 40,
-      competencia: '2026-12',
-    });
+    expect(mockProcessar).toHaveBeenCalledWith(3000, { horasNoturnas: 10, percentualNoturno: 40, ano: 2026 });
   });
 
   it('cai em 20% quando não há percentual configurado nem nos params', async () => {
@@ -150,7 +146,7 @@ describe('useCalculoFolha', () => {
     });
 
     // Sem params, o hook injeta o piso legal em vez de deixar o motor decidir.
-    expect(mockProcessar).toHaveBeenCalledWith(3000, { percentualNoturno: 20, competencia: '2026-12' });
+    expect(mockProcessar).toHaveBeenCalledWith(3000, { percentualNoturno: 20, ano: 2026 });
   });
 
   it('sets resultado after successful calculation', async () => {

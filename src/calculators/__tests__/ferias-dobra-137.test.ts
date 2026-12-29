@@ -46,7 +46,7 @@ describe('férias em dobra — art. 137 da CLT', () => {
   });
 
   it('o wrapper da tela repassa a flag do período aquisitivo', () => {
-    const r = calculoFerias.calcular({ competencia: '2026-12', salarioBase: 3000, diasFerias: 30, emDobra: true });
+    const r = calculoFerias.calcular({ ano: 2026, salarioBase: 3000, diasFerias: 30, emDobra: true });
     expect(r.emDobra).toBe(true);
     expect(r.bruto).toBe(8000);
     expect(r.feriasPagas).toBe(6000);

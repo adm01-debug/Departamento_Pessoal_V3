@@ -7,7 +7,6 @@ import { captureException } from '../_shared/sentry.ts';
 import { requireSelfOrRh } from '../_shared/authz.ts';
 import { montarHolerite, type EspelhoHolerite, type ItemFolhaPersistido } from './montar.ts';
 import { contarDiasComMarcacao } from './diasTrabalhados.ts';
-import { avisoProvisorio } from '../_shared/tabelasLegais.ts';
 
 serve(async (req: Request): Promise<Response> => {
   const __pf = handlePreflight(req); if (__pf) return __pf;
@@ -154,9 +153,7 @@ serve(async (req: Request): Promise<Response> => {
 
     const documento = montarHolerite(itemFolha, espelho, diasComMarcacao);
 
-    const tabelasProvisorias = itemFolha.detalhes?.tabelas_provisorias ?? [];
     const holerite = {
-      ...(tabelasProvisorias.length > 0 ? { avisoProvisorio: avisoProvisorio(tabelasProvisorias) } : {}),
       colaborador: {
         // Nome/CPF/cargo/departamento do retrato do cálculo: o holerite é
         // documento histórico e não pode mudar porque o cadastro mudou depois.

@@ -1,5 +1,4 @@
 import jsPDF from 'jspdf';
-import { avisoProvisorio } from '@/calculators/tabelas';
 
 interface HoleriteData {
   colaborador_nome: string;
@@ -20,8 +19,6 @@ interface HoleriteData {
   plano_saude?: number;
   outros_proventos?: number;
   outros_descontos?: number;
-  /** Tabelas ainda não publicadas quando a folha foi calculada (`folhaProvisoria.ts`). */
-  tabelas_provisorias?: string[];
 }
 
 function fmt(v: number): string {
@@ -45,15 +42,6 @@ export function gerarPDFHolerite(h: HoleriteData) {
   doc.text(`Competência: ${h.competencia || 'N/A'}`, pw / 2, 22, { align: 'center' });
 
   y = 40;
-  if (h.tabelas_provisorias?.length) {
-    doc.setFillColor(255, 243, 205);
-    doc.rect(10, 32, pw - 20, 12, 'F');
-    doc.setTextColor(133, 77, 14);
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'bold');
-    doc.text(doc.splitTextToSize(avisoProvisorio(h.tabelas_provisorias), pw - 30), pw / 2, 37, { align: 'center' });
-    y = 48;
-  }
   doc.setTextColor(0, 0, 0);
 
   // Employee info

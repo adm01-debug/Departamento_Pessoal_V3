@@ -24,7 +24,7 @@ import {
 
 describe('calcularDecimo13', () => {
   it('parcela 1 returns half the proportional value with no deductions', () => {
-    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 12, parcela: 1 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 12, parcela: 1 });
     expect(result.bruto).toBeCloseTo(1500, 1);
     expect(result.inss).toBe(0);
     expect(result.irrf).toBe(0);
@@ -32,18 +32,18 @@ describe('calcularDecimo13', () => {
   });
 
   it('parcela 2 deducts INSS and IRRF', () => {
-    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 5000, mesesTrabalhados: 12, parcela: 2 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 5000, mesesTrabalhados: 12, parcela: 2 });
     expect(result.inss).toBeGreaterThan(0);
     expect(result.liquido).toBeLessThan(result.bruto);
   });
 
   it('proportional: 6 months = 50% of salary', () => {
-    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 6, parcela: 1 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 6, parcela: 1 });
     expect(result.bruto).toBeCloseTo(750, 1);
   });
 
   it('returns zero values when meses < 1', () => {
-    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 0, parcela: 1 });
+    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 0, parcela: 1 });
     expect(result.bruto).toBe(0);
     expect(result.mensagem).toBeTruthy();
   });
@@ -163,12 +163,12 @@ describe('calcularSalarioMaternidade', () => {
 
 describe('calcularAuxilioDoenca', () => {
   it('is 91% of average salary', () => {
-    const result = calcularAuxilioDoenca(5000, '2026-06');
+    const result = calcularAuxilioDoenca(5000);
     expect(result).toBeCloseTo(5000 * 0.91, 1);
   });
 
   it('never goes below salario minimo', () => {
-    const result = calcularAuxilioDoenca(100, '2026-06');
+    const result = calcularAuxilioDoenca(100);
     expect(result).toBeGreaterThan(0);
   });
 });

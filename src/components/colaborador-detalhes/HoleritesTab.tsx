@@ -50,14 +50,7 @@ export function HoleritesTab({ colaboradorId }: { colaboradorId: string }) {
             <TableBody>
               {data.map((h) => (
                 <TableRow key={h.id}>
-                  <TableCell className="font-medium">
-                    {formatCompetencia(h.competencia)}
-                    {h.tabelas_provisorias.length > 0 && (
-                      <Badge variant="warning" className="ml-2">
-                        Provisório
-                      </Badge>
-                    )}
-                  </TableCell>
+                  <TableCell className="font-medium">{formatCompetencia(h.competencia)}</TableCell>
                   <TableCell>{formatCurrency(h.total_proventos)}</TableCell>
                   <TableCell className="text-destructive">{formatCurrency(h.total_descontos)}</TableCell>
                   <TableCell className="font-semibold text-success">{formatCurrency(h.total_liquido)}</TableCell>

@@ -7,7 +7,7 @@ import {
   tabelaIRRF,
 } from '@/calculators/impostos';
 import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
-import { divisorDaHora, type Referencia } from '@/calculators/tabelas';
+import { DEDUCAO_DEPENDENTE_IRRF } from '@/calculators/tabelas';
 
 // Configure Decimal for financial precision
 Decimal.set({ precision: 20, rounding: Decimal.ROUND_HALF_UP });
@@ -57,8 +57,8 @@ export interface CalculoParams {
   // Deduções adicionais da base legal do IRRF que NÃO viram linha de desconto
   // genérica (ex.: pensão alimentícia — já aparece como evento próprio).
   deducoesIrrf?: number;
-  // Competência ('AAAA-MM') — seleciona a tabela de INSS/IRRF e o divisor da hora.
-  competencia: Referencia;
+  // Ano-calendário da competência — seleciona a tabela INSS/IRRF correta.
+  ano: number;
   // Etapa 129/130/131 (rubricas_folha.incide_*): a rubrica declara em qual base
   // o provento entra. Ausente = incide (comportamento historico), para que
   // evento sem rubrica cadastrada nao mude de resultado.
@@ -75,16 +75,16 @@ export interface EventoCalculoFolha {
   incideFgts?: boolean;
 }
 
-function descreverFaixaInss(salarioBruto: number, competencia: Referencia): string {
-  const { faixas, teto } = tabelaINSS(competencia);
+function descreverFaixaInss(salarioBruto: number, ano: number): string {
+  const { faixas, teto } = tabelaINSS(ano);
   if (salarioBruto >= teto) return 'Teto (14%)';
   const faixa = faixas.find((f) => salarioBruto <= f.limite) || faixas[faixas.length - 1];
 
   return `${(faixa.aliquota * 100).toFixed(1).replace('.0', '')}%`;
 }
 
-function descreverFaixaIrrf(base: number, competencia: Referencia): string {
-  const { faixas } = tabelaIRRF(competencia);
+function descreverFaixaIrrf(base: number, ano: number): string {
+  const { faixas } = tabelaIRRF(ano);
   if (base <= faixas[0].limite) return 'Isento';
   for (const f of faixas) {
     if (base <= f.limite) return `${(f.aliquota * 100).toFixed(1).replace('.0', '')}%`;
@@ -93,9 +93,9 @@ function descreverFaixaIrrf(base: number, competencia: Referencia): string {
 }
 
 export const folhaCalc = {
-  calcularINSS: (salarioBruto: number, competencia: Referencia): { valor: number; faixa: string } => ({
-    valor: _inss(salarioBruto, competencia),
-    faixa: descreverFaixaInss(salarioBruto, competencia),
+  calcularINSS: (salarioBruto: number, ano: number): { valor: number; faixa: string } => ({
+    valor: _inss(salarioBruto, ano),
+    faixa: descreverFaixaInss(salarioBruto, ano),
   }),
 
   calcularIRRF: (
@@ -103,11 +103,11 @@ export const folhaCalc = {
     inss: number,
     dependentes = 0,
     outrasDeducoes = 0,
-    competencia: Referencia
+    ano: number
   ): { valor: number; faixa: string } => {
-    const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, competencia);
-    const base = salarioBruto - inss - dependentes * tabelaIRRF(competencia).dependente - outrasDeducoes;
-    return { valor, faixa: descreverFaixaIrrf(base, competencia) };
+    const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, ano);
+    const base = salarioBruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes;
+    return { valor, faixa: descreverFaixaIrrf(base, ano) };
   },
 
   calcularFGTS: (salarioBruto: number): number => _fgts(salarioBruto),
@@ -127,14 +127,14 @@ export const folhaCalc = {
       percentualNoturno = 20,
       meses13 = 0,
       parcela13,
+      jornada = 220,
       horasFalta = 0,
       diasUteis = 26,
       domingosFeriados = 4,
       deducoesIrrf = 0,
-      competencia,
+      ano,
       eventos = [],
     } = params;
-    const jornada = params.jornada ?? divisorDaHora(competencia);
 
     const detalheEventos: EventoCalculoFolha[] = [];
 
@@ -217,7 +217,7 @@ export const folhaCalc = {
     const baseIrrf = somaBase('incideIrrf');
     const baseFgts = somaBase('incideFgts');
 
-    const { valor: inss, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, competencia);
+    const { valor: inss, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, ano);
     detalheEventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
 
     const { valor: irrf, faixa: faixaIrrf } = folhaCalc.calcularIRRF(
@@ -225,7 +225,7 @@ export const folhaCalc = {
       inss,
       dependentes,
       descontosExtras + deducoesIrrf,
-      competencia
+      ano
     );
     if (irrf > 0) detalheEventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
 

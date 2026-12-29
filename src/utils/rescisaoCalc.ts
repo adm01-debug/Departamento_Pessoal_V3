@@ -32,12 +32,7 @@
  */
 
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
-import {
-  OBSERVACAO_SEGURO,
-  parcelaSeguroDesemprego,
-  SEGURO_SEM_TABELA,
-} from '../../supabase/functions/_shared/seguroDesemprego';
-import { conferirTabelas } from '@/calculators/tabelas';
+import { salarioMinimo, FAIXAS_SEGURO_DESEMPREGO_2026 } from '@/calculators/tabelas';
 import { signCalculation } from '@/calculators/auditHelper';
 import { roundCents, somaCents, truncCents } from '@/lib/money';
 
@@ -109,8 +104,7 @@ export function normalizarTipoRescisao(tipo: string): string {
 export interface SeguroDesempregoInfo {
   elegivel: boolean;
   parcelas: number;
-  /** Nulo = a tabela oficial da data ainda não foi publicada. */
-  valorParcela: number | null;
+  valorParcela: number;
   /** Estimativa baseada na 1ª solicitação (≥12 meses de vínculo em 36).
    *  Solicitações seguintes têm requisitos menores — resultado orientativo. */
   observacao: string;
@@ -158,8 +152,6 @@ export interface RescisaoResult {
    * (seria adivinhar).
    */
   basesCalculo?: LinhaBaseCalculo[];
-  /** Tabelas ainda não publicadas na data do desligamento: o valor é provisório e precisa ser recalculado. */
-  tabelasProvisorias?: string[];
   assinaturaDigital?: string;
   timestamp: string;
 }
@@ -202,6 +194,19 @@ export interface RescisaoParams {
    *  pelo empregado é o menor entre este valor e o teto legal (50% dos dias
    *  restantes, art. 479). Omitido: presume-se o teto (cenário conservador). */
   indenizacaoArt480Prejuizo?: number;
+}
+
+/**
+ * Estimativa da parcela de seguro-desemprego (Resolução CODEFAT — tabela
+ * FAIXAS_SEGURO_DESEMPREGO_2026, mínimo = salário mínimo do ano do desligamento).
+ */
+function estimarParcelaSeguro(salarioMedio: number, ano: number): number {
+  const sd = FAIXAS_SEGURO_DESEMPREGO_2026;
+  let valor: number;
+  if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult;
+  else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult;
+  else valor = sd.teto;
+  return Math.max(salarioMinimo(ano), round2(valor));
 }
 
 /**
@@ -380,16 +385,17 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     ])
   );
 
-  // Tabela vigente na data do desligamento, nunca a de hoje.
-  const tabelasProvisorias = conferirTabelas(dataDesligamento, ['INSS', 'IRRF']);
-  const inssSaldo = calcularINSS(saldoSalario, dataDesligamento);
-  const inss13 = calcularINSS(decimoTerceiro, dataDesligamento);
+  // Tabela do ano do desligamento — rescisão de ano anterior divergia da
+  // edge (que é year-aware) quando a tabela mudava.
+  const anoDesligamento = desligamento.getFullYear();
+  const inssSaldo = calcularINSS(saldoSalario, anoDesligamento);
+  const inss13 = calcularINSS(decimoTerceiro, anoDesligamento);
   // Etapa 117: soma em centavos inteiros pelo helper (antes era um Math.round
   // solto em cada parcela deste ponto do arquivo).
   const inss = somaCents([inssSaldo, inss13]);
 
-  const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, dataDesligamento);
-  const irrf13 = calcularIRRF(decimoTerceiro, 0, 0, false, dataDesligamento);
+  const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, anoDesligamento);
+  const irrf13 = calcularIRRF(decimoTerceiro, 0, 0, false, anoDesligamento);
   const irrf = somaCents([irrfSaldo, irrf13]);
 
   // Memória de cálculo: cada parcela com a base que ela realmente usou acima.
@@ -433,12 +439,13 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     tipo === 'culpa_reciproca' ||
     (tipo === 'termino_contrato' && terminoIniciativa !== 'empregado');
   const seguroElegivel = dispensaInvoluntaria && avosServico >= 12;
-  const parcelaSeguro = seguroElegivel ? parcelaSeguroDesemprego(salario, dataDesligamento) : 0;
   const seguroDesemprego: SeguroDesempregoInfo = {
     elegivel: seguroElegivel,
     parcelas: seguroElegivel ? (avosServico >= 24 ? 5 : 4) : 0,
-    valorParcela: parcelaSeguro,
-    observacao: (parcelaSeguro === null ? SEGURO_SEM_TABELA : '') + OBSERVACAO_SEGURO,
+    valorParcela: seguroElegivel ? estimarParcelaSeguro(salario, anoDesligamento) : 0,
+    observacao:
+      'Estimativa para 1ª solicitação (≥12 meses de vínculo nos últimos 36). ' +
+      'Solicitações seguintes têm requisitos de vínculo menores — confirme no gov.br.',
   };
 
   return {
@@ -468,7 +475,6 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     diasAviso,
     diasAvisoNaoCumpridos,
     basesCalculo,
-    ...(tabelasProvisorias.length > 0 ? { tabelasProvisorias } : {}),
     timestamp: new Date().toISOString(),
   };
 }
