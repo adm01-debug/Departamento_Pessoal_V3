@@ -2,6 +2,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { validateUploadFile } from '@/utils/uploadValidation';
 import type { Database, Insertable, Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 export type DespesaStatus =
   'rascunho' | 'pendente' | 'aprovado' | 'rejeitado' | 'integrado_folha' | 'pago' | 'cancelado';
@@ -14,10 +15,16 @@ export type DespesaComColaborador = Tables<'despesas'> & {
 
 type AprovarDespesaResult = Database['public']['Functions']['aprovar_despesa']['Returns'];
 type RejeitarDespesaResult = Database['public']['Functions']['rejeitar_despesa']['Returns'];
+type CancelarDespesaResult = Database['public']['Functions']['cancelar_despesa_propria']['Returns'];
 
 /** Status de folha que ainda aceitam lançamento de reembolso. */
 export const STATUS_FOLHA_ACEITA_DESPESA = ['aberta', 'calculada'] as const;
 export type StatusFolhaAceita = (typeof STATUS_FOLHA_ACEITA_DESPESA)[number];
+
+const motivoDaRecusa = async (mensagem: string | undefined, padrao: string) =>
+  mensagem?.includes('Despesa não encontrada ou não pode ser')
+    ? motivoDeNaoDecidir(`Você não pode decidir esta despesa: ela já foi decidida, ${QUEM_DECIDE}`)
+    : mensagem || padrao;
 
 export const despesaService = {
   async listar(
@@ -65,7 +72,7 @@ export const despesaService = {
       _despesa_id: id,
       _observacoes: observacoes ?? null,
     });
-    if (error) throw new Error(error.message || 'Falha ao aprovar despesa');
+    if (error) throw new Error(await motivoDaRecusa(error.message, 'Falha ao aprovar despesa'));
     return data as AprovarDespesaResult;
   },
 
@@ -81,8 +88,15 @@ export const despesaService = {
     if (checkErr) throw checkErr;
     if (!check) throw new Error('Despesa não encontrada ou sem permissão');
     const { data, error } = await supabase.rpc('rejeitar_despesa', { _despesa_id: id, _motivo: motivo });
-    if (error) throw new Error(error.message || 'Falha ao rejeitar despesa');
+    if (error) throw new Error(await motivoDaRecusa(error.message, 'Falha ao rejeitar despesa'));
     return data as RejeitarDespesaResult;
+  },
+
+  /** A própria pessoa cancela a despesa que ainda não foi decidida. A linha continua guardada como cancelada. */
+  async cancelarPropria(id: string): Promise<CancelarDespesaResult> {
+    const { data, error } = await supabase.rpc('cancelar_despesa_propria', { _despesa_id: id });
+    if (error) throw new Error(error.message || 'Falha ao cancelar a despesa');
+    return data as CancelarDespesaResult;
   },
 
   async marcarPago(id: string, empresaId: string): Promise<Tables<'despesas'> | null> {
