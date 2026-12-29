@@ -63,7 +63,7 @@ export function SelosIntegridadePanel() {
   return (
     <Card className="">
       <CardHeader>
-        <CardTitle className="text-lg font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           {intacto ? (
             <ShieldCheck className="h-5 w-5 text-success" aria-hidden />
           ) : (

@@ -24869,6 +24869,7 @@ export type Database = {
         Row: {
           afastados: number | null
           ativos: number | null
+          ausentes: number | null
           empresa_id: string | null
           total_colaboradores: number | null
         }
@@ -25596,7 +25597,7 @@ export type Database = {
           dias: number
           ferias_id: string
           nome_completo: string
-          saldo_depois: number
+          saldo_basta: boolean
         }[]
       }
       fn_arquivar_people_hub: {
@@ -25988,6 +25989,36 @@ export type Database = {
       calculate_lockout_duration: {
         Args: { attempts: number }
         Returns: string
+      }
+      cancelar_despesa_propria: {
+        Args: { _despesa_id: string }
+        Returns: {
+          aprovado_em: string | null
+          aprovado_por: string | null
+          categoria: string
+          colaborador_id: string
+          comprovante_url: string | null
+          created_at: string | null
+          data_despesa: string
+          descricao: string
+          empresa_id: string | null
+          folha_id: string | null
+          id: string
+          integrado_folha_em: string | null
+          observacoes: string | null
+          observacoes_aprovador: string | null
+          rejeitado_motivo: string | null
+          status: string | null
+          tipo: string
+          updated_at: string | null
+          valor: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "despesas"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       candidatura_na_minha_empresa: {
         Args: { _candidatura_id: string }
@@ -27574,6 +27605,7 @@ export type Database = {
         | "afastado"
         | "desligado"
         | "pendente"
+        | "ausente"
       status_folha: "aberta" | "calculada" | "fechada" | "paga"
       tipo_afastamento:
         | "doenca"
@@ -27786,6 +27818,7 @@ export const Constants = {
         "afastado",
         "desligado",
         "pendente",
+        "ausente",
       ],
       status_folha: ["aberta", "calculada", "fechada", "paga"],
       tipo_afastamento: [

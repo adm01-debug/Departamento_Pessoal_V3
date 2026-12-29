@@ -12,6 +12,7 @@ describe('ColaboradorStatus', () => {
     ['desligado', 'Desligado'],
     ['ferias', 'Férias'],
     ['afastado', 'Afastado'],
+    ['ausente', 'Ausente'],
   ])('renders a known label for status "%s"', (status, expectedLabel) => {
     render(<ColaboradorStatus status={status} />);
     expect(screen.getByText(expectedLabel)).toBeInTheDocument();

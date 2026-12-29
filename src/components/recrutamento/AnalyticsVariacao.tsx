@@ -46,7 +46,7 @@ export function VariacaoKpi({ tendencia }: { tendencia: TendenciaKpi | null }) {
         <Icone className="h-3 w-3 shrink-0" aria-hidden />
         {tendencia.texto}
       </p>
-      <p className="hidden whitespace-nowrap text-[8.5px] leading-none text-muted-foreground/80 2xl:block">
+      <p className="hidden whitespace-nowrap text-[8.5px] leading-none text-muted-foreground 2xl:block">
         vs. período anterior
       </p>
     </div>

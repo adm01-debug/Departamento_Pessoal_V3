@@ -122,7 +122,7 @@ export function ArquivosFiscaisPanel({ empresaId }: { empresaId: string }) {
 
       <CardContent>
         <Tabs defaultValue="afd" className="w-full">
-          <TabsList className="bg-muted/30 p-1 mb-4">
+          <TabsList className="p-1 mb-4">
             <TabsTrigger value="afd" className="gap-2" data-testid="aba-afd">
               <FileDigit className="h-4 w-4" /> AFD emitidos
             </TabsTrigger>

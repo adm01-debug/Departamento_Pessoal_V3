@@ -22,7 +22,6 @@ import {
   TrendingDown,
   Users,
 } from 'lucide-react';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import {
   Bar,
   BarChart,
@@ -84,16 +83,19 @@ export default function IndicadoresPessoalPage() {
   const totalAfastamentos = afastamentos.reduce((soma, item) => soma + item.total, 0);
   const diasAfastamento = afastamentos.reduce((soma, item) => soma + (item.dias_totais ?? 0), 0);
 
-  const afastamentosPorTipo = useMemo(() => {
-    const mapa = new Map<string, { tipo: string; total: number; dias: number }>();
+  // O banco só manda o tipo ao RH. Sem tipo, o número soma férias e afastamentos, e o gráfico é por mês.
+  const semTipo = afastamentos.some((item) => item.tipo == null);
+  const afastamentosAgrupados = useMemo(() => {
+    const mapa = new Map<string, { grupo: string; total: number }>();
     (data?.absenteismo ?? []).forEach((item) => {
-      const atual = mapa.get(item.tipo) ?? { tipo: item.tipo, total: 0, dias: 0 };
+      const grupo = item.tipo ?? item.mes.split('-').reverse().join('/');
+      const atual = mapa.get(grupo) ?? { grupo, total: 0 };
       atual.total += item.total;
-      atual.dias += item.dias_totais ?? 0;
-      mapa.set(item.tipo, atual);
+      mapa.set(grupo, atual);
     });
-    return Array.from(mapa.values()).sort((a, b) => b.total - a.total);
-  }, [data?.absenteismo]);
+    const grupos = Array.from(mapa.values());
+    return semTipo ? grupos : grupos.sort((a, b) => b.total - a.total);
+  }, [data?.absenteismo, semTipo]);
 
   const maiorDepartamento = departamentos.reduce((maior, item) => Math.max(maior, item.total), 0);
   const ultimaAtualizacao = formatarDataHora(data?.atualizacao?.ultima_execucao);
@@ -135,7 +137,7 @@ export default function IndicadoresPessoalPage() {
       alert: (ferias?.acima_30_dias ?? 0) > 0,
     },
     {
-      label: 'Afastamentos (12 meses)',
+      label: semTipo ? 'Ausências (12 meses)' : 'Afastamentos (12 meses)',
       value: String(totalAfastamentos),
       detalhe: `${diasAfastamento.toLocaleString('pt-BR')} dias corridos`,
       icon: Clock,
@@ -165,7 +167,7 @@ export default function IndicadoresPessoalPage() {
         icon={<Activity className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select value={janela} onValueChange={(valor) => setJanela(valor as Janela)}>
               <SelectTrigger className="w-[140px] rounded-xl" aria-label="Janela de análise">
                 <SelectValue />
@@ -220,7 +222,7 @@ export default function IndicadoresPessoalPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Card className="border rounded-2xl overflow-hidden h-full">
+                  <Card className="border border-border/30 rounded-2xl overflow-hidden h-full">
                     <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-2">
@@ -229,11 +231,11 @@ export default function IndicadoresPessoalPage() {
                         </div>
                         {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                       </div>
-                      <p className="text-data">{kpi.value}</p>
+                      <p className="text-xl font-display font-bold">{kpi.value}</p>
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
+                        <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                         {kpi.delta !== undefined && (
-                          <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-[9px] px-1.5">
+                          <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-badge px-1.5">
                             {kpi.delta >= 0 ? (
                               <ArrowUpRight className="h-3 w-3" />
                             ) : (
@@ -243,7 +245,7 @@ export default function IndicadoresPessoalPage() {
                           </Badge>
                         )}
                       </div>
-                      <p className="text-[10px] text-muted-foreground mt-1 truncate">{kpi.detalhe}</p>
+                      <p className="text-caption text-muted-foreground mt-1 truncate">{kpi.detalhe}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -251,9 +253,9 @@ export default function IndicadoresPessoalPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="border rounded-2xl">
+          <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Efetivo e movimentação</CardTitle>
+              <CardTitle className="text-heading font-display">Efetivo e movimentação</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -264,15 +266,11 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={serie}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                    <YAxis yAxisId="pessoas" tick={EIXO_GRAFICO} />
-                    <YAxis yAxisId="fluxo" orientation="right" tick={EIXO_GRAFICO} />
+                    <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                    <YAxis yAxisId="pessoas" tick={{ fontSize: 12 }} />
+                    <YAxis yAxisId="fluxo" orientation="right" tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend
-                      wrapperStyle={LEGENDA_GRAFICO}
-                      iconSize={8}
-                      formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                    />
+                    <Legend />
                     <Bar
                       yAxisId="fluxo"
                       dataKey="admissoes"
@@ -284,14 +282,14 @@ export default function IndicadoresPessoalPage() {
                       yAxisId="fluxo"
                       dataKey="desligamentos"
                       name="Desligamentos"
-                      fill="hsl(var(--destructive))"
+                      fill="hsl(var(--destructive-vivid))"
                       radius={[4, 4, 0, 0]}
                     />
                     <Line
                       yAxisId="pessoas"
                       dataKey="efetivo_fim"
                       name="Efetivo no fim do mês"
-                      stroke="hsl(var(--primary))"
+                      stroke="hsl(var(--chart-1))"
                       strokeWidth={2}
                       dot={{ r: 3 }}
                     />
@@ -301,9 +299,9 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border rounded-2xl">
+          <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Turnover mensal (%)</CardTitle>
+              <CardTitle className="text-heading font-display">Turnover mensal (%)</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -314,8 +312,8 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={serie}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
-                    <YAxis tick={EIXO_GRAFICO} unit="%" />
+                    <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                    <YAxis tick={{ fontSize: 12 }} unit="%" />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
                     <Bar dataKey="turnover_pct" name="Turnover (%)" fill="hsl(var(--warning))" radius={[4, 4, 0, 0]} />
                   </ComposedChart>
@@ -324,34 +322,41 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border rounded-2xl">
+          <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Afastamentos por tipo (12 meses)</CardTitle>
+              <CardTitle className="text-heading font-display">
+                {semTipo ? "Ausências por mês (12 meses)" : "Afastamentos por tipo (12 meses)"}
+              </CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
                 <ChartSkeleton />
-              ) : afastamentosPorTipo.length === 0 ? (
+              ) : afastamentosAgrupados.length === 0 ? (
                 <p className="text-xs text-muted-foreground py-12 text-center">
                   Nenhum afastamento registrado nos últimos 12 meses.
                 </p>
               ) : (
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={afastamentosPorTipo} layout="vertical" margin={{ left: 8, right: 16 }}>
+                  <BarChart data={afastamentosAgrupados} layout="vertical" margin={{ left: 8, right: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
-                    <YAxis type="category" dataKey="tipo" width={120} tick={EIXO_GRAFICO} />
+                    <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+                    <YAxis type="category" dataKey="grupo" width={120} tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Bar dataKey="total" name="Afastamentos" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
+                    <Bar
+                      dataKey="total"
+                      name={semTipo ? 'Ausências' : 'Afastamentos'}
+                      fill="hsl(var(--info))"
+                      radius={[0, 4, 4, 0]}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               )}
             </CardContent>
           </Card>
 
-          <Card className="border rounded-2xl">
+          <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Cadastros por departamento</CardTitle>
+              <CardTitle className="text-heading font-display">Cadastros por departamento</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -377,21 +382,26 @@ export default function IndicadoresPessoalPage() {
                         />
                       </div>
                       <div className="flex gap-1.5 mt-1">
-                        <Badge variant="secondary" className="text-[9px] px-1.5">
+                        <Badge variant="secondary" className="text-badge px-1.5">
                           {item.ativos} ativos
                         </Badge>
-                        {item.em_ferias > 0 && (
-                          <Badge variant="outline" className="text-[9px] px-1.5">
+                        {(item.ausentes ?? 0) > 0 && (
+                          <Badge variant="outline" className="text-badge px-1.5">
+                            {item.ausentes} ausentes
+                          </Badge>
+                        )}
+                        {(item.em_ferias ?? 0) > 0 && (
+                          <Badge variant="outline" className="text-badge px-1.5">
                             {item.em_ferias} férias
                           </Badge>
                         )}
-                        {item.afastados > 0 && (
-                          <Badge variant="outline" className="text-[9px] px-1.5">
+                        {(item.afastados ?? 0) > 0 && (
+                          <Badge variant="outline" className="text-badge px-1.5">
                             {item.afastados} afastados
                           </Badge>
                         )}
                         {item.desligados > 0 && (
-                          <Badge variant="outline" className="text-[9px] px-1.5">
+                          <Badge variant="outline" className="text-badge px-1.5">
                             {item.desligados} desligados
                           </Badge>
                         )}
@@ -403,9 +413,9 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
 
-          <Card className="border rounded-2xl lg:col-span-2">
+          <Card className="border border-border/30 rounded-2xl lg:col-span-2">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Maiores saldos de férias</CardTitle>
+              <CardTitle className="text-heading font-display">Maiores saldos de férias</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -415,19 +425,19 @@ export default function IndicadoresPessoalPage() {
                   Nenhum colaborador ativo com saldo apurado.
                 </p>
               ) : (
-                <div className="divide-y divide-border" data-testid="ferias-lista">
+                <div className="divide-y divide-border/40" data-testid="ferias-lista">
                   {topFerias.map((colaborador) => (
                     <div key={colaborador.colaborador_id} className="flex items-center justify-between py-2 gap-3">
                       <div className="min-w-0">
                         <p className="text-xs font-body truncate">{colaborador.nome}</p>
-                        <p className="text-[10px] text-muted-foreground truncate">
-                          {colaborador.departamento} · {Number(colaborador.anos_trabalhados)} ano(s) de casa ·{' '}
-                          {colaborador.gozos_12m} gozo(s) em 12 meses
+                        <p className="text-caption text-muted-foreground truncate">
+                          {colaborador.departamento} · {Number(colaborador.anos_trabalhados)} ano(s) de casa
+                          {colaborador.gozos_12m != null && ` · ${colaborador.gozos_12m} gozo(s) em 12 meses`}
                         </p>
                       </div>
                       <Badge
                         variant={colaborador.saldo_dias > 30 ? 'destructive' : 'secondary'}
-                        className="text-[10px] shrink-0"
+                        className="text-caption shrink-0"
                       >
                         {Number(colaborador.saldo_dias).toFixed(0)} dias
                       </Badge>
@@ -456,7 +466,7 @@ export default function IndicadoresPessoalPage() {
           </div>
         )}
 
-        <p className="text-[11px] text-muted-foreground mt-4" data-testid="atualizacao">
+        <p className="text-caption text-muted-foreground mt-4" data-testid="atualizacao">
           {ultimaAtualizacao
             ? `Recálculo automático executado em ${ultimaAtualizacao} · agenda ${data?.atualizacao?.agenda ?? 'diária'}`
             : 'Recálculo automático diário às 05:00 (última execução não registrada).'}

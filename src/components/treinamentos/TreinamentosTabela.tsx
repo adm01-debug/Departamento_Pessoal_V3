@@ -67,7 +67,7 @@ function LinhaTreinamento({ treinamento, index, participantes, onExcluir, animar
                 {treinamento.descricao}
               </p>
             ) : (
-              <p className="mt-1 text-[11.5px] leading-snug text-muted-foreground/70">Sem descrição</p>
+              <p className="mt-1 text-[11.5px] leading-snug text-muted-foreground">Sem descrição</p>
             )}
           </div>
         </div>
@@ -149,7 +149,7 @@ function CartaoTreinamento({ treinamento, index, participantes, onExcluir, anima
 }
 
 const HEAD_CLASS =
-  'h-11 px-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-muted-foreground/80 first:pl-5 last:pr-4';
+  'h-11 px-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-muted-foreground first:pl-5 last:pr-4';
 
 export interface TreinamentosTabelaProps {
   pagina: PaginaTreinamentos<TreinamentoRegistro>;

@@ -52,14 +52,14 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
   const IconeModalidade = chaveModalidade(exibida.modalidade) === 'online' ? Monitor : MapPin;
 
   return (
-    <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4} className="max-w-[540px]">
+    <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4} size="md">
       <TreinamentosCascadeItem>
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-1.5">
             <TreinamentoCategoriaBadge categoria={exibida.categoria} />
             <TreinamentoStatusBadge status={exibida.status} />
           </div>
-          <DialogTitle className="mt-1 pr-6 text-left text-base leading-snug">{exibida.cursoNome}</DialogTitle>
+          <DialogTitle className="mt-1 pr-6 text-left leading-snug">{exibida.cursoNome}</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">
             {exibida.descricao?.trim() || 'Este curso não possui descrição cadastrada.'}
           </DialogDescription>

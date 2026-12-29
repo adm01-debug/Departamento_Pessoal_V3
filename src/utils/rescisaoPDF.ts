@@ -1,6 +1,7 @@
 import { toast } from 'sonner';
 import type { RescisaoResult } from './rescisaoCalc';
 import { fmt } from './rescisaoCalc';
+import { formatarCpfDigitacao } from '@/lib/masks';
 import { auditoriaService, type TrilhaAuditoriaRegistro } from '@/services/auditoriaService';
 import { dataLocal } from '@/utils/dateLocal';
 
@@ -165,7 +166,7 @@ export async function gerarPDFRescisao(
   doc.setFont('helvetica', 'normal');
   doc.text(`Colaborador: ${form.nomeColaborador || '—'}`, 14, y);
   y += 6;
-  doc.text(`CPF: ${form.cpf || '—'}`, 14, y);
+  doc.text(`CPF: ${form.cpf ? formatarCpfDigitacao(form.cpf) : '—'}`, 14, y);
   y += 6;
   doc.text(`Cargo: ${form.cargo || '—'}`, 14, y);
   y += 6;

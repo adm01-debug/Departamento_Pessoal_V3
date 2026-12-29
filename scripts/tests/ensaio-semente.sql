@@ -9,6 +9,8 @@ insert into public.colaboradores(id,empresa_id,user_id,nome_completo,cpf,nome_ma
  ('00000000-0000-4000-8000-0000000000c3','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000003','Gestor Ficticio','11111111111','Mae','2020-01-01','Gerente','Vendas',9000,'11111111111','111','1','1','a','ativo'),
  ('00000000-0000-4000-8000-0000000000c4','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000004','Comum Ficticio','22222222222','Mae','2020-01-01','Vendedor','Vendas',2000,'22222222222','222','2','2','b','ativo'),
  ('00000000-0000-4000-8000-0000000000c9','00000000-0000-4000-8000-0000000000a1',null,'Outro Ficticio','33333333333','Mae','2020-01-01','Vendedor','Vendas',3000,'33333333333','333','3','3','c','ativo') on conflict do nothing;
+-- o Comum e o Outro respondem ao Gestor: sem isso ele nao le nem decide nada
+update public.colaboradores set supervisor_id='00000000-0000-4000-8000-0000000000c3' where id in ('00000000-0000-4000-8000-0000000000c4','00000000-0000-4000-8000-0000000000c9');
 set session_replication_role=origin;
 -- a semente entra com os gatilhos desligados: o historico de cargo e feito aqui
 do $$ begin if to_regclass('public.colaborador_cargos_historico') is not null then

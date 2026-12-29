@@ -82,7 +82,7 @@ export default function IntegracoesPage() {
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">👥</span>
-                    <CardTitle className="font-display text-base">Cadastro Interno de Pessoas</CardTitle>
+                    <CardTitle className="text-heading font-display">Cadastro Interno de Pessoas</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1 bg-success/10 text-success">
                     <CheckCircle className="h-3 w-3" />
@@ -116,7 +116,7 @@ export default function IntegracoesPage() {
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">💬</span>
-                    <CardTitle className="font-display text-base">WhatsApp (Evolution)</CardTitle>
+                    <CardTitle className="text-heading font-display">WhatsApp (Evolution)</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1 bg-muted text-muted-foreground">
                     <Settings className="h-3 w-3" />
@@ -155,7 +155,7 @@ export default function IntegracoesPage() {
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">🏦</span>
-                    <CardTitle className="font-display text-base">Bancos (CNAB)</CardTitle>
+                    <CardTitle className="text-heading font-display">Bancos (CNAB)</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1 bg-success/10 text-success">
                     <CheckCircle className="h-3 w-3" />
@@ -178,7 +178,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Bancos (CNAB) — Configuração & Remessas</DialogTitle>
                     </DialogHeader>
@@ -196,7 +196,7 @@ export default function IntegracoesPage() {
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">🔔</span>
-                    <CardTitle className="font-display text-base">Webhooks</CardTitle>
+                    <CardTitle className="text-heading font-display">Webhooks</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1" data-testid="webhooks-selo">
                     <Zap className="h-3 w-3" />
@@ -219,7 +219,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Webhooks — Notificações Externas</DialogTitle>
                     </DialogHeader>
@@ -246,7 +246,7 @@ export default function IntegracoesPage() {
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{integ.icon}</span>
-                        <CardTitle className="font-display text-base">{integ.nome}</CardTitle>
+                        <CardTitle className="text-heading font-display">{integ.nome}</CardTitle>
                       </div>
                       <Badge variant="outline" className={cn('text-[10px] gap-1', statusInfo.color)}>
                         <StatusIcon className="h-3 w-3" />

@@ -16,7 +16,7 @@ const PEDIDO = {
   data_inicio: '2027-03-01',
   data_fim: '2027-03-14',
   dias: 14,
-  saldo_depois: 16,
+  saldo_basta: true,
 };
 let lista: { data: unknown; error: unknown };
 let decisao: { data: unknown; error: unknown };
@@ -37,12 +37,12 @@ describe('FeriasParaDecidir', () => {
     rpc.mockImplementation(async (nome: string) => (nome === 'decidir_ferias_da_equipe' ? decisao : lista));
   });
 
-  it('mostra nome, datas, dias e saldo', async () => {
+  it('mostra nome, datas, dias e se o saldo cobre, sem o número', async () => {
+    lista = { data: [PEDIDO, { ...PEDIDO, ferias_id: 'f2', saldo_basta: false }], error: null };
     abrir();
-    expect(await screen.findByText('Ana Fictícia')).toBeInTheDocument();
-    expect(
-      screen.getByText(/01\/03\/2027 até 14\/03\/2027, 14 dias\. Depois sobram 16 dias de saldo/)
-    ).toBeInTheDocument();
+    expect(await screen.findAllByText('Ana Fictícia')).toHaveLength(2);
+    expect(screen.getByText('01/03/2027 até 14/03/2027, 14 dias. O saldo cobre o pedido')).toBeInTheDocument();
+    expect(screen.getByText('01/03/2027 até 14/03/2027, 14 dias. O saldo não cobre o pedido')).toBeInTheDocument();
   });
 
   it('aprova com um clique', async () => {
