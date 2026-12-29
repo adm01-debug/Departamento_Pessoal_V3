@@ -28,7 +28,8 @@ test.describe('Admin — Painel de Operação', () => {
     await expect(page.getByText(/Dead-Letter Queue/i)).toBeVisible();
     await expect(page.getByText(/Conflitos de Concorr[êe]ncia/i)).toBeVisible();
     await expect(page.getByText(/Top 10 Queries/i)).toBeVisible();
-    await expect(page.getByText(/Sa[úu]de de Idempot[êe]ncia/i)).toBeVisible();
+    // O subtítulo da página também cita a saúde de idempotência: o que vale é o título da seção.
+    await expect(page.getByRole('heading', { name: /Sa[úu]de de Idempot[êe]ncia/i })).toBeVisible();
     await expect(page.getByText(/Cron Jobs/i)).toBeVisible();
     await expect(page.getByText(/Alertas de Seguran[çc]a Ativos/i)).toBeVisible();
 

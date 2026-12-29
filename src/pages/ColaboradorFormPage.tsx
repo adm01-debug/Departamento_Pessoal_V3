@@ -44,7 +44,13 @@ export default function ColaboradorFormPage() {
   const queryClient = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<FormInput>();
-  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral']);
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', [
+    'geral',
+    'profissional',
+    'endereco',
+    'bancario',
+    'documentos',
+  ]);
   const isEditing = !!id;
 
   // pageSize 100 (teto do BaseService): os selects do formulario precisam da
