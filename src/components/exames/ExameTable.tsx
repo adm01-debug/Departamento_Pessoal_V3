@@ -137,7 +137,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                               </span>
                             </TooltipTrigger>
                             <TooltipContent className="text-xs">
-                              {r.crm ? `CRM: ${r.crm}` : 'CRM não informado'}
+                              {r.crm ? `${r.medico}, CRM ${r.crm}` : `${r.medico}, CRM não informado`}
                             </TooltipContent>
                           </Tooltip>
                         ) : (
