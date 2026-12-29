@@ -12079,7 +12079,7 @@
     "PassivoTrabalhistaPage"
    ],
    "export_default": "PassivoTrabalhistaPage",
-   "linhas": 657,
+   "linhas": 655,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

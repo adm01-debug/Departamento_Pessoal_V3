@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7cd874e98fd40d055b91f98103c2ef434e533c3",
+  "commit": "ae05a7a8dae0a72623859c6ec56354fcd2f266e5",
   "branch": "main",
-  "data_commit": "2026-12-29T22:11:44Z",
+  "data_commit": "2026-12-29T19:35:11-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ae05a7a",
+    "data": "2026-12-29",
+    "assunto": "fix(design): conclui E027, E034, E040 e E049 do PLANO-150 (era #2175) (#2180)"
+   },
    {
     "sha": "e7cd874",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "9128fb5",
     "data": "2026-12-28",
     "assunto": "chore: inventario do estado real [auto] (#2130)"
-   },
-   {
-    "sha": "16770fb",
-    "data": "2026-12-28",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#2089)"
    }
   ],
   "arquivos_mudados_7d": 1386,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 210
+    "mudancas": 211
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -214,15 +214,15 @@
     "mudancas": 17
    },
    {
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 16
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 15
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/ContabilidadePage.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 9
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/turnos/CabecalhoTurnos.tsx",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5701,
   "arquivos_codigo": 3170,
-  "linhas_codigo": 606894,
+  "linhas_codigo": 606892,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 68395
+   "linhas": 68393
   },
   "src/providers": {
    "arquivos": 6,
