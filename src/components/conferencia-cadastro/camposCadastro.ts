@@ -116,11 +116,15 @@ export const escolhaCompleta = (e: Escolha | undefined): e is Escolha =>
 const valorEscolhido = (d: Diferenca, e: Escolha) =>
   e.origem === 'outro' ? e.valor?.trim() : origensDe(d).find((o) => o.origem === e.origem)?.valor;
 
-/** A situação virou "desligado": o banco grava a data de saída da mesma origem, na mesma ação. */
-export function dataVaiComASituacao(diferencas: Diferenca[], escolhas: Record<string, Escolha | undefined>): boolean {
+/**
+ * A situação virou "desligado": o banco grava a data de saída da mesma origem, na mesma
+ * ação. Devolve essa origem, ou nada quando a data segue como escolha à parte.
+ */
+export function origemDaSaida(diferencas: Diferenca[], escolhas: Record<string, Escolha | undefined>) {
   const situacao = diferencas.find((d) => d.campo === 'status');
   const escolha = situacao && escolhas[situacao.id];
-  return !!situacao && !!escolha && escolha.origem !== 'dp' && valorEscolhido(situacao, escolha) === 'desligado';
+  if (!situacao || !escolha || escolha.origem === 'dp') return undefined;
+  return valorEscolhido(situacao, escolha) === 'desligado' ? escolha.origem : undefined;
 }
 
 /**
@@ -128,7 +132,7 @@ export function dataVaiComASituacao(diferencas: Diferenca[], escolhas: Record<st
  * desligamento. Quando a data já vai com a situação, ela não é enviada de novo.
  */
 export function escolhasEmOrdem(diferencas: Diferenca[], escolhas: Record<string, Escolha | undefined>) {
-  const semData = dataVaiComASituacao(diferencas, escolhas);
+  const semData = origemDaSaida(diferencas, escolhas) !== undefined;
   return diferencas
     .filter((d) => escolhaCompleta(escolhas[d.id]) && !(semData && d.campo === 'data_desligamento'))
     .sort((a, b) => Number(b.campo === 'status') - Number(a.campo === 'status'))

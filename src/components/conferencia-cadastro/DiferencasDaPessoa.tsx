@@ -4,6 +4,7 @@ import { Check, Loader2, UserRound } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CurrencyInput } from '@/components/ui/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -11,13 +12,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { Diferenca, NomesPorId } from '@/services/conferenciaCadastroService';
 import {
   CAMPO_AMOSTRA,
-  dataVaiComASituacao,
   ehCodigo,
   ehData,
   escolhasEmOrdem,
   nomeDaOrigem,
   nomeDoCampo,
   OPCOES,
+  origemDaSaida,
   origensDe,
   valorLegivel,
   type Escolha,
@@ -36,7 +37,7 @@ interface Props {
 export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, salvando, onConfirmar }: Props) {
   const [escolhas, setEscolhas] = useState<Record<string, Escolha | undefined>>({});
   const prontas = escolhasEmOrdem(diferencas, escolhas);
-  const dataJunto = dataVaiComASituacao(diferencas, escolhas);
+  const saida = origemDaSaida(diferencas, escolhas);
   const marcar = (id: string, escolha: Escolha) => setEscolhas((atual) => ({ ...atual, [id]: escolha }));
 
   return (
@@ -56,13 +57,18 @@ export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, sal
       <CardContent className="space-y-4">
         {diferencas.map((d) => {
           const escolha = escolhas[d.id];
-          const vaiJunto = dataJunto && d.campo === 'data_desligamento';
+          const vaiJunto = saida !== undefined && d.campo === 'data_desligamento';
+          const dataDaSaida = origensDe(d).find((o) => o.origem === saida)?.valor;
           const amostra = d.campo === CAMPO_AMOSTRA;
           return (
             <fieldset key={d.id} disabled={salvando || vaiJunto} className="rounded-xl border border-border p-3">
               <legend className="px-1 text-sm font-medium">{nomeDoCampo(d.campo)}</legend>
               {vaiJunto ? (
-                <p className="text-sm text-muted-foreground">A data de saída será gravada junto com a situação.</p>
+                <p className="text-sm text-muted-foreground">
+                  {dataDaSaida
+                    ? `A saída em ${valorLegivel(d.campo, dataDaSaida, nomes)} será gravada junto com a situação.`
+                    : 'Esta origem não informa a data de saída. Use a tela de Desligamentos.'}
+                </p>
               ) : (
                 <RadioGroup
                   value={escolha?.origem ?? ''}
@@ -110,6 +116,19 @@ export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, sal
                               ))}
                             </SelectContent>
                           </Select>
+                        ) : d.campo === 'salario_base' ? (
+                          // Digitado como texto, "2.750" entraria no banco como 2,75.
+                          <>
+                            <Label htmlFor={`${d.id}-valor`} className="sr-only">
+                              Outro valor de {nomeDoCampo(d.campo)}
+                            </Label>
+                            <CurrencyInput
+                              id={`${d.id}-valor`}
+                              className="h-8"
+                              value={escolha?.origem === 'outro' && escolha.valor ? Number(escolha.valor) : undefined}
+                              onChange={(valor) => marcar(d.id, { origem: 'outro', valor: valor ? String(valor) : '' })}
+                            />
+                          </>
                         ) : (
                           <Input
                             type={ehData(d.campo) ? 'date' : 'text'}

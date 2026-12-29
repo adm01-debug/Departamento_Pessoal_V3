@@ -97,6 +97,30 @@ describe('Conferência de Cadastro', () => {
     expect(s.listarDiferencas).toHaveBeenCalledTimes(2); // relê do banco
   });
 
+  it('salário digitado vai em número: 2.750,50 não vira 2,75', async () => {
+    s.listarDiferencas.mockResolvedValue([dif('s1', 'p2', 'salario_base', { dp: '2500', carga: '2700' })]);
+    const usuario = userEvent.setup();
+    abrir();
+    const bia = await screen.findByTestId('pessoa-p2');
+    await usuario.type(within(bia).getByLabelText('Outro valor de Salário'), '275050');
+    await usuario.click(within(bia).getByRole('button', { name: 'Confirmar 1 escolha' }));
+    await waitFor(() => expect(s.resolver).toHaveBeenCalledWith({ id: 's1', origem: 'outro', valor: '2750.5' }));
+  });
+
+  it('desligado: mostra a data da mesma origem e avisa quando ela não existe', async () => {
+    s.listarDiferencas.mockResolvedValue([
+      dif('t1', 'p1', 'status', { dp: 'ativo', bitrix: 'desligado', carga: 'desligado' }),
+      dif('t2', 'p1', 'data_desligamento', { dp: null, bitrix: '2025-10-01' }),
+    ]);
+    const usuario = userEvent.setup();
+    abrir();
+    const ana = await screen.findByTestId('pessoa-p1');
+    await usuario.click(within(ana).getByRole('radio', { name: /Bitrix.*Desligado/ }));
+    expect(within(ana).getByText(/A saída em 01\/10\/2025 será gravada junto/)).toBeInTheDocument();
+    await usuario.click(within(ana).getByRole('radio', { name: /Dado novo da carga.*Desligado/ }));
+    expect(within(ana).getByText(/não informa a data de saída/)).toBeInTheDocument();
+  });
+
   it('origem sem valor não pode ser escolhida', async () => {
     abrir();
     const bia = await screen.findByTestId('pessoa-p2');
