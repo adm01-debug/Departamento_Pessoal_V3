@@ -23566,16 +23566,6 @@ export type Database = {
       }
     }
     Views: {
-      ausencias_da_equipe: {
-        Row: {
-          colaborador_id: string | null
-          data_fim: string | null
-          data_inicio: string | null
-          empresa_id: string | null
-          nome_completo: string | null
-        }
-        Relationships: []
-      }
       cargos_publicos: {
         Row: {
           ativo: boolean | null
@@ -25337,6 +25327,7 @@ export type Database = {
       }
     }
     Functions: {
+<<<<<<< HEAD
       arquivar_comissao_regra: {
         Args: { _regra_id: string }
         Returns: undefined
@@ -25606,6 +25597,33 @@ export type Database = {
         Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
         Returns: string
       }
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+=======
+      arquivar_comissao_regra: {
+        Args: { _regra_id: string }
+        Returns: undefined
+      }
+      comissao_percentual_efetivo: {
+        Args: { _empresa_id: string; _colaborador_id: string; _data?: string | null }
+        Returns: Json
+      }
+      comissao_por_colaborador: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      comissao_regras_listar: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      encerrar_comissao_regra: {
+        Args: { _regra_id: string; _fim: string }
+        Returns: undefined
+      }
+      salvar_comissao_regra: {
+        Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
+        Returns: string
+      }
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       dp_telemetria_listar: {
         Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
         Returns: {

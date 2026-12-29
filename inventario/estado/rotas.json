@@ -7,7 +7,13 @@
     "itens_de_menu": 99,
     "urls_admin": 25,
     "urls_publicas": 10,
+<<<<<<< HEAD
     "hooks_distintos": 214,
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+    "hooks_distintos": 211,
+=======
+    "hooks_distintos": 212,
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
     "problemas": 0
   },
   "urls": [
@@ -2315,6 +2321,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
+<<<<<<< HEAD
         "rateLimit"
       ],
       "rpcs": [
@@ -2538,6 +2545,12 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit"
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+        "rateLimit",
+        "sincronizar-bitrix"
+=======
+        "rateLimit"
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -7660,6 +7673,7 @@
       "imports_quebrados": []
     },
     {
+<<<<<<< HEAD
       "arquivo": "src/pages/ComissoesPage.tsx",
       "componente": "ComissoesPage",
       "urls": [
@@ -7777,6 +7791,116 @@
       "imports_quebrados": []
     },
     {
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+=======
+      "arquivo": "src/pages/ComissoesPage.tsx",
+      "componente": "ComissoesPage",
+      "urls": [
+        "/comissoes"
+      ],
+      "menu": [
+        {
+          "grupo": "Remuneração",
+          "rotulo": "Comissões"
+        }
+      ],
+      "arquivos_lidos": 34,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useComissaoPorColaborador",
+          "arquivo": "src/components/comissoes/useComissaoPorColaborador.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-retencao-auditoria",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "arquivar_comissao_regra",
+        "autorizar_comissao_percentual",
+        "comissao_pode_ajustar",
+        "comissao_por_colaborador",
+        "comissao_regras_listar",
+        "encerrar_comissao_regra",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "salvar_comissao_percentual",
+        "salvar_comissao_regra",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "cargos",
+        "comissao_percentual_autorizados",
+        "comissao_percentual_historico",
+        "empresas",
+        "parametros_sistema",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       "arquivo": "src/pages/ComunicacaoInternaPage.tsx",
       "componente": "ComunicacaoInternaPage",
       "urls": [
@@ -8091,7 +8215,13 @@
           "rotulo": "Configurações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 197,
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+      "arquivos_lidos": 202,
+=======
+      "arquivos_lidos": 194,
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9259,7 +9389,13 @@
           "rotulo": "Convênios"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 179,
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+      "arquivos_lidos": 175,
+=======
+      "arquivos_lidos": 176,
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -14853,7 +14989,13 @@
           "rotulo": "Integrações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 37,
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+      "arquivos_lidos": 47,
+=======
+      "arquivos_lidos": 35,
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14963,7 +15105,25 @@
         "cnab_configuracoes",
         "cnab_remessas",
         "empresas",
+<<<<<<< HEAD
         "permissions",
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+        "esocial_lotes",
+        "eventos_variaveis",
+        "ferias_solicitacoes",
+        "historico_cargo",
+        "historico_ferias",
+        "lancamentos_folha",
+        "linhas_transporte",
+        "log_envio_relatorios",
+        "notificacoes_admissao",
+        "onboarding_colaborador",
+        "onboarding_tarefas",
+        "onboarding_template_tarefas",
+        "onboarding_templates",
+        "periodos_ponto",
+=======
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
         "ponto_rep_dispositivos",
         "ponto_rep_funcionarios",
         "ponto_rep_justificativas",

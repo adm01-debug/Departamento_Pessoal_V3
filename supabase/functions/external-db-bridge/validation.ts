@@ -175,12 +175,20 @@ export const RPC_ALLOWLIST = new Set<string>([
   // 20261215140000_comissao_percentual_parametro.sql.
   "comissao_pode_ajustar", "comissao_pode_ver", "comissao_percentual_vigente",
   "salvar_comissao_percentual", "autorizar_comissao_percentual",
+<<<<<<< HEAD
   // Comissao por cargo e por pessoa (20261225110000): todas checam
   // comissao_pode_ajustar() por dentro.
   "comissao_por_colaborador", "comissao_regras_listar",
   "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
   // Conferencia de cadastro (20261227090000): so o RH da empresa, checado por dentro.
   "colaborador_conferencia_resolver",
+||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+=======
+  // Comissao por cargo e por pessoa (20261225110000): todas checam
+  // comissao_pode_ajustar() por dentro.
+  "comissao_por_colaborador", "comissao_regras_listar",
+  "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
+>>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
