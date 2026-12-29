@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5eb96d89ad75a1ea50a7c076b3a42dc7268f857f",
+  "sha": "451674af61f73bf893801ef2adf8ca820792f61a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 12:43 UTC",
+  "generated_at": "2026-12-29 14:24 UTC",
   "files_total": 5684,
   "code_files": 4930,
   "code_lines": 728616
@@ -429846,10 +429846,17 @@
   }
  },
  "git": {
-  "sha": "5eb96d89ad75a1ea50a7c076b3a42dc7268f857f",
+  "sha": "451674af61f73bf893801ef2adf8ca820792f61a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "451674a",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)",
+    "files": []
+   },
    {
     "sha": "5eb96d8",
     "date": "2026-12-29",
@@ -431147,18 +431154,6 @@
     "subject": "fix: liga a correção das rotinas de ASO e backup no lote de migrations (#2050)",
     "files": [
      ".github/workflows/canonical-migrations.yml"
-    ]
-   },
-   {
-    "sha": "3f335f4",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)",
-    "files": [
-     "src/lib/sentryPrivacidade.test.ts",
-     "src/lib/sentryPrivacidade.ts",
-     "src/main.tsx",
-     "vite.config.ts"
     ]
    }
   ],

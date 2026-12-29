@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5eb96d89ad75a1ea50a7c076b3a42dc7268f857f",
+  "commit": "451674af61f73bf893801ef2adf8ca820792f61a",
   "branch": "main",
-  "data_commit": "2026-12-29T12:36:14Z",
+  "data_commit": "2026-12-29T13:28:49Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "451674a",
+    "data": "2026-12-29",
+    "assunto": "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)"
+   },
    {
     "sha": "5eb96d8",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "1830b46",
     "data": "2026-12-27",
     "assunto": "fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)"
-   },
-   {
-    "sha": "22b0645",
-    "data": "2026-12-27",
-    "assunto": "feat(scripts): teste pós-publicação confere o usuário comum (#2079)"
    }
   ],
   "arquivos_mudados_7d": 1350,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
