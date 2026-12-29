@@ -28,7 +28,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.auth_gov_br_sessions](tables/public/auth_gov_br_sessions.md) | table | sim | 1 | 9 | não |  |
 | [public.automacao_logs](tables/public/automacao_logs.md) | table | sim | 2 | 7 | não |  |
 | [public.backup_logs](tables/public/backup_logs.md) | table | sim | 5 | 13 | não | Log de execucao de backup. RLS por empresa; backup global (empresa_id NULL) visivel apenas para service_role. |
-| [public.banco_horas](tables/public/banco_horas.md) | table | sim | 6 | 13 | não |  |
+| [public.banco_horas](tables/public/banco_horas.md) | table | sim | 9 | 13 | não |  |
 | [public.banco_horas_config](tables/public/banco_horas_config.md) | table | sim | 5 | 9 | não |  |
 | [public.batidas_ponto](tables/public/batidas_ponto.md) | table | sim | 3 | 41 | não |  |
 | [public.beneficiarios_plano](tables/public/beneficiarios_plano.md) | table | sim | 1 | 12 | não |  |
@@ -114,7 +114,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dependentes_beneficios](tables/public/dependentes_beneficios.md) | table | sim | 5 | 7 | não |  |
 | [public.descricoes_logradouro](tables/public/descricoes_logradouro.md) | table | sim | 1 | 3 | não |  |
 | [public.desligamentos](tables/public/desligamentos.md) | table | sim | 2 | 49 | sim |  |
-| [public.despesas](tables/public/despesas.md) | table | sim | 5 | 19 | não |  |
+| [public.despesas](tables/public/despesas.md) | table | sim | 8 | 19 | não |  |
 | [public.despesas_aprovacoes_log](tables/public/despesas_aprovacoes_log.md) | table | sim | 5 | 9 | não |  |
 | [public.documento_templates](tables/public/documento_templates.md) | table | sim | 5 | 11 | não |  |
 | [public.documentos](tables/public/documentos.md) | table | sim | 8 | 16 | não |  |
@@ -354,7 +354,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sindicatos](tables/public/sindicatos.md) | table | sim | 4 | 8 | não |  |
 | [public.sinistros_seguro](tables/public/sinistros_seguro.md) | table | sim | 5 | 8 | não |  |
 | [public.solicitacoes_ajuste_ponto](tables/public/solicitacoes_ajuste_ponto.md) | table | sim | 8 | 17 | sim |  |
-| [public.solicitacoes_hora_extra](tables/public/solicitacoes_hora_extra.md) | table | sim | 5 | 13 | não |  |
+| [public.solicitacoes_hora_extra](tables/public/solicitacoes_hora_extra.md) | table | sim | 8 | 13 | não |  |
 | [public.sst_cat](tables/public/sst_cat.md) | table | sim | 7 | 39 | não |  |
 | [public.sst_cat_anexos](tables/public/sst_cat_anexos.md) | table | sim | 5 | 8 | não |  |
 | [public.sst_cat_testemunhas](tables/public/sst_cat_testemunhas.md) | table | sim | 5 | 8 | não |  |

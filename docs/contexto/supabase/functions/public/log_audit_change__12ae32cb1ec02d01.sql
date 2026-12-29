@@ -12,7 +12,7 @@ DECLARE
   current_user_email TEXT;
   v_empresa_id UUID;
 BEGIN
-  current_user_id := auth.uid();
+  current_user_id := public.quem_pediu();
   current_user_email := (SELECT email FROM auth.users WHERE id = current_user_id);
 
   IF (TG_OP = 'DELETE') THEN

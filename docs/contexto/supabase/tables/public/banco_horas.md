@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 9 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -108,6 +108,36 @@
 | USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))` |
 | WITH CHECK |  |
 
+### `decide_por_outro_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id    FROM colaboradores_publicos p   WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)` |
+| WITH CHECK | `pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id    FROM colaboradores_publicos p   WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)` |
+
+### `decide_por_outro_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id    FROM colaboradores_publicos p   WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)` |
+| WITH CHECK |  |
+
+### `decide_por_outro_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id    FROM colaboradores_publicos p   WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)` |
+
 ### `empresa_banco_horas`
 
 | campo | valor |
@@ -121,7 +151,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| audit_banco_horas | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
+| trg_banco_horas_pessoa_da_empresa | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_banco_horas_pessoa_da_empresa |
 
 
 ## Grants

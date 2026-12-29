@@ -124,7 +124,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| audit_ajustes_ponto | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
+| trg_zz_ponto_aprovacao_vale_o_aprovado | BEFORE | UPDATE | ROW | enabled | public.fn_ponto_aprovacao_vale_o_aprovado |
 
 
 ## Grants

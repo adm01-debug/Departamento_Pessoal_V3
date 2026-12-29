@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.vincular_colaborador_ao_usuario()
  RETURNS TABLE(colaborador_id uuid, empresa_id uuid)
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $function$
 DECLARE
   v_uid       uuid := auth.uid();
@@ -41,6 +41,14 @@ BEGIN
    WHERE c.id = cand.id
      AND cand.n = 1
      AND c.user_id IS NULL
+     -- a trilha do cadastro (audit_log, que ninguem altera nem apaga) diz quem escreveu cada e-mail por ultimo
+     AND (COALESCE(public.is_admin(v_uid), false) OR NOT EXISTS (
+           SELECT 1 FROM unnest(ARRAY['email', 'email_corporativo', 'email_pessoal']) campo
+            WHERE lower(trim(to_jsonb(c) ->> campo)) = v_email
+              AND v_uid = (SELECT a.user_id FROM public.audit_log a
+                            WHERE a.tabela = 'colaboradores' AND a.registro_id = c.id
+                              AND (a.acao = 'INSERT' OR campo = ANY (a.campos_alterados))
+                            ORDER BY a.created_at DESC LIMIT 1)))
    RETURNING c.id, c.empresa_id;
 END;
 $function$

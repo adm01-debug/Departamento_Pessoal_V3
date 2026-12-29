@@ -101673,9 +101673,13 @@
             {
               "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -101686,7 +101690,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7ab62afccc20a279",
+        "definition_sha": "a29b05595efaec29",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -102965,6 +102969,45 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "_despesa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/despesaService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "A pessoa cancela a propria despesa ainda pendente. A linha fica guardada como cancelada e no historico.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "dbd1c3da7efc0619",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "cancelar_despesa_propria",
+        "owner": "postgres",
+        "returns": "despesas",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "_tabela regclass, _campo text, _valor text",
@@ -109979,6 +110022,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.banco_horas.trg_banco_horas_pessoa_da_empresa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "10362c56ceea7eb0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_banco_horas_pessoa_da_empresa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_colaborador_id uuid, _empresa_id uuid, _data date, _hora time without time zone, _tipo text, _motivo text, _detalhe jsonb",
         "callers": {
           "code": [
@@ -110336,6 +110416,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.colaboradores.trg_colaborador_vinculo_protegido"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d9595c2b0a05a554",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_colaborador_vinculo_protegido",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -110731,6 +110848,47 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.despesas.trg_despesa_decisao_protegida"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "06e7e903b1538b1c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_despesa_decisao_protegida",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
               "hits": 1
             }
@@ -110748,7 +110906,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "47eb53294f3c21d3",
+        "definition_sha": "0dc43d16adadc0f3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -111081,6 +111239,47 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.solicitacoes_hora_extra.trg_hora_extra_decisao_protegida"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "c1a3645260713eb2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_hora_extra_decisao_protegida",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_empresa uuid, p_linhas jsonb, p_arquivar uuid[]",
         "callers": {
           "code": [
@@ -111273,6 +111472,44 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.ajustes_ponto.trg_zz_ponto_aprovacao_vale_o_aprovado",
+            "public.registros_ponto.trg_zz_ponto_aprovacao_vale_o_aprovado"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e5a1da1c38102fc4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_ponto_aprovacao_vale_o_aprovado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -113571,6 +113808,10 @@
               "hits": 1
             },
             {
+              "file": "src/utils/quemDecide.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
               "hits": 1
             },
@@ -113579,7 +113820,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113957,6 +114198,48 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "has_role",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_conta uuid, _cpf text, _emails text[]",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.fn_colaborador_vinculo_protegido",
+            "public.sou_esta_pessoa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "294867e7f6327728",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "identidade_e_minha",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -114674,7 +114957,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 111,
+          "code_total_files": 112,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -114691,6 +114974,9 @@
             "public.definir_jornada_padrao",
             "public.dp_telemetria_listar",
             "public.dp_telemetria_purgar",
+            "public.fn_colaborador_vinculo_protegido",
+            "public.fn_despesa_decisao_protegida",
+            "public.fn_hora_extra_decisao_protegida",
             "public.get_audit_trail",
             "public.get_empresa_admin_ids",
             "public.get_user_empresas",
@@ -114698,6 +114984,7 @@
             "public.listar_auditoria",
             "public.next_cnab_sequencial",
             "public.pcs_pode_ver_plano",
+            "public.pode_decidir_ajuste_ponto",
             "public.pode_gerir_pessoas_para",
             "public.pode_gerir_rh_para",
             "public.qa154_encerrar_empresa",
@@ -114708,7 +114995,8 @@
             "public.report_destination_is_allowed",
             "public.resolve_security_alert",
             "public.rls_tenant_or_admin",
-            "public.sec_audit_policies"
+            "public.sec_audit_policies",
+            "public.vincular_colaborador_ao_usuario"
           ],
           "triggers": [],
           "views": [
@@ -115025,16 +115313,26 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 12,
           "cron": [],
           "db": [],
           "triggers": [
             "public.admissoes.audit_admissoes",
             "public.afastamentos.audit_afastamentos",
+            "public.ajustes_ponto.audit_ajustes_ponto",
+            "public.banco_horas.audit_banco_horas",
             "public.beneficios.audit_beneficios",
             "public.beneficios_colaborador.audit_beneficios_colaborador",
             "public.blocked_ips.audit_blocked_ips",
@@ -115042,11 +115340,13 @@
             "public.colaboradores.audit_colaboradores",
             "public.departamentos.audit_departamentos",
             "public.desligamentos.audit_desligamentos",
+            "public.despesas.audit_despesas",
             "public.ferias.audit_ferias",
             "public.folhas_pagamento.audit_folhas_pagamento",
             "public.holerites.audit_holerites",
             "public.parametros_fiscais.audit_parametros_fiscais",
             "public.registros_ponto.audit_registros_ponto",
+            "public.solicitacoes_hora_extra.audit_solicitacoes_hora_extra",
             "public.tarefas_onboarding.audit_tarefas_onboarding"
           ],
           "views": []
@@ -115056,7 +115356,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "93628bf924cbc2ff",
+        "definition_sha": "7328980e80ade5ec",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -116959,24 +117259,38 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+              "hits": 14
+            },
+            {
+              "file": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.verify.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.aprovar_despesa",
             "public.corrigir_batida_ponto",
             "public.processar_ajuste_aprovado",
-            "public.registrar_batida_ponto"
+            "public.registrar_batida_ponto",
+            "public.rejeitar_despesa"
           ],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Decisao sobre ponto, banco de horas, hora extra e despesa de uma pessoa: administrador; RH e gestor da empresa com login ligado a um cadastro, nunca pela propria pessoa.",
         "config": [
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "db0395b6d524a9ba",
+        "definition_sha": "05dc048fdec60623",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -117362,19 +117676,23 @@
               "hits": 7
             },
             {
+              "file": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
               "hits": 4
-            },
-            {
-              "file": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql",
-              "hits": 3
             }
           ],
-          "code_total_files": 29,
+          "code_total_files": 31,
           "cron": [],
           "db": [
             "public.aprovar_despesa",
@@ -117599,7 +117917,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 83,
+          "code_total_files": 84,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -117626,6 +117944,7 @@
             "public.enforce_report_schedule_authorship",
             "public.fail_admission_esocial_event",
             "public.ferias_bloquear_aprovacao_rh_sem_rh",
+            "public.fn_despesa_decisao_protegida",
             "public.folha_liquidos_negativos",
             "public.garantir_rubrica_suspensao",
             "public.gerar_canonical_espelho_ponto",
@@ -120334,6 +120653,49 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.fn_colaborador_vinculo_protegido",
+            "public.identidade_e_minha",
+            "public.log_audit_change"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "A pessoa por tras do comando: quem esta logado ou, na conta de servico, quem a funcao informou em x-solicitante.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "cebcea880687f1ab",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "quem_pediu",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261122090000_recibos_ferias_criar_tabela_ausente.sql",
               "hits": 1
             }
@@ -121297,9 +121659,13 @@
             {
               "file": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -121310,7 +121676,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8438574cc89f7b8a",
+        "definition_sha": "ffcf90ef71670655",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -122765,6 +123131,48 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.fn_colaborador_vinculo_protegido",
+            "public.pode_decidir_ajuste_ponto"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Este cadastro e de quem consulta: pela ligacao da conta, pelo CPF ou pelo e-mail, em qualquer empresa.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d668c6c1c9b76296",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "sou_esta_pessoa",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_colaborador_id uuid",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260729151433_50fe31f1-d6f8-48fb-8015-3a90e7c6da74.sql",
               "hits": 5
             },
@@ -122853,6 +123261,10 @@
               "hits": 10
             },
             {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
               "hits": 2
             },
@@ -122861,14 +123273,14 @@
               "hits": 3
             }
           ],
-          "code_total_files": 24,
+          "code_total_files": 25,
           "cron": [],
           "db": [
+            "public.cancelar_despesa_propria",
             "public.colaborador_usa_relogio_por_id",
             "public.fn_ajuste_ponto_decisao",
             "public.gerar_canonical_espelho_ponto",
             "public.get_colaborador_banco_horas",
-            "public.pode_decidir_ajuste_ponto",
             "public.pode_ver_arquivo_de_pessoa",
             "public.registrar_batida_ponto",
             "public.sst_regimento_assinar"
@@ -126136,9 +126548,13 @@
             {
               "file": "supabase/migrations/20261018120000_onda4d_review243.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -126146,10 +126562,10 @@
         },
         "comment": "Vincula a conta logada aos cadastros de colaborador com o mesmo e-mail. E-mail derivado de auth.uid(), nunca de parâmetro.",
         "config": [
-          "search_path=public"
+          "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "037d06c0c7688229",
+        "definition_sha": "1fe4948735ee17c2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -127461,7 +127877,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
+          "privileges": "DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "audit_log"
         },
@@ -172178,6 +172594,18 @@
         "version": "20261227170000"
       },
       {
+        "name": "decisao_so_por_outra_pessoa",
+        "statements": 1,
+        "statements_sha": "320c6511133f0c04",
+        "version": "20261227181000"
+      },
+      {
+        "name": "decisao_exige_login_ligado",
+        "statements": 1,
+        "statements_sha": "ede17d0b02cc2dab",
+        "version": "20261227182000"
+      },
+      {
         "name": "folha_provisoria_nao_fecha",
         "statements": 1,
         "statements_sha": "1f5b6c18c50206d5",
@@ -173537,6 +173965,42 @@
         "table": "banco_horas",
         "using": "((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "decide_por_outro_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": "pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id\n   FROM colaboradores_publicos p\n  WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)",
+        "with_check": "pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id\n   FROM colaboradores_publicos p\n  WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "decide_por_outro_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": "pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id\n   FROM colaboradores_publicos p\n  WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "decide_por_outro_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "banco_horas",
+        "using": null,
+        "with_check": "pode_decidir_ajuste_ponto(COALESCE(empresa_id, ( SELECT p.empresa_id\n   FROM colaboradores_publicos p\n  WHERE (p.id = banco_horas.colaborador_id))), colaborador_id)"
       },
       {
         "cmd": "ALL",
@@ -177244,6 +177708,42 @@
         "table": "despesas",
         "using": "(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text)))",
         "with_check": "(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text)))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "decide_por_outro_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "despesas",
+        "using": "(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))",
+        "with_check": "(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "decide_por_outro_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "despesas",
+        "using": "pode_decidir_ajuste_ponto(empresa_id, colaborador_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "decide_por_outro_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "despesas",
+        "using": null,
+        "with_check": "(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))"
       },
       {
         "cmd": "ALL",
@@ -186634,6 +187134,42 @@
         "table": "solicitacoes_hora_extra",
         "using": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))",
         "with_check": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "decide_por_outro_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_hora_extra",
+        "using": "pode_decidir_ajuste_ponto(empresa_id, colaborador_id)",
+        "with_check": "pode_decidir_ajuste_ponto(empresa_id, colaborador_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "decide_por_outro_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_hora_extra",
+        "using": "pode_decidir_ajuste_ponto(empresa_id, colaborador_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "decide_por_outro_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_hora_extra",
+        "using": null,
+        "with_check": "(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))"
       },
       {
         "cmd": "ALL",
@@ -197828,6 +198364,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER audit_ajustes_ponto AFTER INSERT OR DELETE OR UPDATE ON ajustes_ponto FOR EACH ROW EXECUTE FUNCTION log_audit_change()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.log_audit_change",
+        "level": "ROW",
+        "name": "audit_ajustes_ponto",
+        "schema": "public",
+        "status": "enabled",
+        "table": "ajustes_ponto",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_zz_ponto_aprovacao_vale_o_aprovado BEFORE UPDATE ON ajustes_ponto FOR EACH ROW EXECUTE FUNCTION fn_ponto_aprovacao_vale_o_aprovado()",
+        "events": "UPDATE",
+        "function": "public.fn_ponto_aprovacao_vale_o_aprovado",
+        "level": "ROW",
+        "name": "trg_zz_ponto_aprovacao_vale_o_aprovado",
+        "schema": "public",
+        "status": "enabled",
+        "table": "ajustes_ponto",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_anotacoes_colaborador_updated_at BEFORE UPDATE ON anotacoes_colaborador FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -198232,6 +198790,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "automacao_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER audit_banco_horas AFTER INSERT OR DELETE OR UPDATE ON banco_horas FOR EACH ROW EXECUTE FUNCTION log_audit_change()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.log_audit_change",
+        "level": "ROW",
+        "name": "audit_banco_horas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "banco_horas",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_banco_horas_pessoa_da_empresa BEFORE INSERT OR UPDATE ON banco_horas FOR EACH ROW EXECUTE FUNCTION fn_banco_horas_pessoa_da_empresa()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_banco_horas_pessoa_da_empresa",
+        "level": "ROW",
+        "name": "trg_banco_horas_pessoa_da_empresa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "banco_horas",
         "timing": "BEFORE"
       },
       {
@@ -198983,6 +199563,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_colaborador_vinculo_protegido BEFORE INSERT OR UPDATE OF user_id, cpf, email, email_corporativo, email_pessoal ON colaboradores FOR EACH ROW EXECUTE FUNCTION fn_colaborador_vinculo_protegido()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_colaborador_vinculo_protegido",
+        "level": "ROW",
+        "name": "trg_colaborador_vinculo_protegido",
+        "schema": "public",
+        "status": "enabled",
+        "table": "colaboradores",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_colaboradores_publicar_evento AFTER INSERT OR DELETE OR UPDATE ON colaboradores FOR EACH ROW EXECUTE FUNCTION colaboradores_publicar_evento()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.colaboradores_publicar_evento",
@@ -199522,11 +200113,33 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER audit_despesas AFTER INSERT OR DELETE OR UPDATE ON despesas FOR EACH ROW EXECUTE FUNCTION log_audit_change()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.log_audit_change",
+        "level": "ROW",
+        "name": "audit_despesas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "despesas",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_delete_despesas BEFORE DELETE ON despesas FOR EACH ROW EXECUTE FUNCTION audit_delete_operation()",
         "events": "DELETE",
         "function": "public.audit_delete_operation",
         "level": "ROW",
         "name": "trg_audit_delete_despesas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "despesas",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_despesa_decisao_protegida BEFORE INSERT OR UPDATE ON despesas FOR EACH ROW EXECUTE FUNCTION fn_despesa_decisao_protegida()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_despesa_decisao_protegida",
+        "level": "ROW",
+        "name": "trg_despesa_decisao_protegida",
         "schema": "public",
         "status": "enabled",
         "table": "despesas",
@@ -202547,6 +203160,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_zz_ponto_aprovacao_vale_o_aprovado BEFORE UPDATE ON registros_ponto FOR EACH ROW EXECUTE FUNCTION fn_ponto_aprovacao_vale_o_aprovado()",
+        "events": "UPDATE",
+        "function": "public.fn_ponto_aprovacao_vale_o_aprovado",
+        "level": "ROW",
+        "name": "trg_zz_ponto_aprovacao_vale_o_aprovado",
+        "schema": "public",
+        "status": "enabled",
+        "table": "registros_ponto",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_registros_ponto_updated_at BEFORE UPDATE ON registros_ponto FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -202676,6 +203300,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "solicitacoes_ajuste_ponto",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER audit_solicitacoes_hora_extra AFTER INSERT OR DELETE OR UPDATE ON solicitacoes_hora_extra FOR EACH ROW EXECUTE FUNCTION log_audit_change()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.log_audit_change",
+        "level": "ROW",
+        "name": "audit_solicitacoes_hora_extra",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes_hora_extra",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_hora_extra_decisao_protegida BEFORE INSERT OR UPDATE ON solicitacoes_hora_extra FOR EACH ROW EXECUTE FUNCTION fn_hora_extra_decisao_protegida()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_hora_extra_decisao_protegida",
+        "level": "ROW",
+        "name": "trg_hora_extra_decisao_protegida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes_hora_extra",
         "timing": "BEFORE"
       },
       {

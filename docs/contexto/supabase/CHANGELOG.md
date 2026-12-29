@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 17:34 UTC
+
+- **functions** adicionado (9): `public.cancelar_despesa_propria(_despesa_id uuid)`, `public.fn_banco_horas_pessoa_da_empresa()`, `public.fn_colaborador_vinculo_protegido()`, `public.fn_despesa_decisao_protegida()`, `public.fn_hora_extra_decisao_protegida()`, `public.fn_ponto_aprovacao_vale_o_aprovado()`, `public.identidade_e_minha(_conta uuid, _cpf text, _emails text[])`, `public.quem_pediu()`, `public.sou_esta_pessoa(_colaborador_id uuid)`
+- **functions** alterado (11): `public.aprovar_despesa(_despesa_id uuid, _observacoes text)`, `public.fn_despesa_propria_so_comprovante()`, `public.get_user_roles(_user_id uuid)`, `public.is_admin(_user_id uuid)`, `public.log_audit_change()`, `public.pode_decidir_ajuste_ponto(_empresa_id uuid, _colaborador_id uuid)`, `public.pode_gerir_pessoas(_empresa_id uuid)`, `public.pode_gerir_rh(_empresa_id uuid)`, `public.rejeitar_despesa(_despesa_id uuid, _motivo text)`, `public.sou_o_colaborador(_colaborador_id uuid)`, `public.vincular_colaborador_ao_usuario()`
+- **grants** alterado (1): `public.audit_log:authenticated`
+- **migrations** adicionado (2): `20261227181000_decisao_so_por_outra_pessoa`, `20261227182000_decisao_exige_login_ligado`
+- **policies (RLS)** adicionado (9): `public.banco_horas.decide_por_outro_altera`, `public.banco_horas.decide_por_outro_exclui`, `public.banco_horas.decide_por_outro_inclui`, `public.despesas.decide_por_outro_altera`, `public.despesas.decide_por_outro_exclui`, `public.despesas.decide_por_outro_inclui`, `public.solicitacoes_hora_extra.decide_por_outro_altera`, `public.solicitacoes_hora_extra.decide_por_outro_exclui`, `public.solicitacoes_hora_extra.decide_por_outro_inclui`
+- **triggers** adicionado (10): `public.ajustes_ponto.audit_ajustes_ponto`, `public.ajustes_ponto.trg_zz_ponto_aprovacao_vale_o_aprovado`, `public.banco_horas.audit_banco_horas`, `public.banco_horas.trg_banco_horas_pessoa_da_empresa`, `public.colaboradores.trg_colaborador_vinculo_protegido`, `public.despesas.audit_despesas`, `public.despesas.trg_despesa_decisao_protegida`, `public.registros_ponto.trg_zz_ponto_aprovacao_vale_o_aprovado`, `public.solicitacoes_hora_extra.audit_solicitacoes_hora_extra`, `public.solicitacoes_hora_extra.trg_hora_extra_decisao_protegida`
+
 ## 2026-12-29 13:26 UTC
 
 - **colunas** adicionado (10): `public.folha_liquido_negativo.causas`, `public.folha_liquido_negativo.colaborador_id`, `public.folha_liquido_negativo.decidido_em`, `public.folha_liquido_negativo.decidido_por`, `public.folha_liquido_negativo.decisao`, `public.folha_liquido_negativo.empresa_id`, `public.folha_liquido_negativo.folha_id`, `public.folha_liquido_negativo.id`, `public.folha_liquido_negativo.valor_liquido`, `public.parametros_fiscais.motivo`

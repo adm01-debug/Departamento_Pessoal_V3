@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -91,6 +91,36 @@
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 
+### `decide_por_outro_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_decidir_ajuste_ponto(empresa_id, colaborador_id)` |
+| WITH CHECK | `pode_decidir_ajuste_ponto(empresa_id, colaborador_id)` |
+
+### `decide_por_outro_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_decidir_ajuste_ponto(empresa_id, colaborador_id)` |
+| WITH CHECK |  |
+
+### `decide_por_outro_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))` |
+
 ### `tenant_solicitacoes_hora_extra`
 
 | campo | valor |
@@ -106,6 +136,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| audit_solicitacoes_hora_extra | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
+| trg_hora_extra_decisao_protegida | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_hora_extra_decisao_protegida |
 | update_solicitacoes_hora_extra_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

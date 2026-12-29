@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -110,6 +110,36 @@
 | USING | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text)))` |
 | WITH CHECK | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (sou_o_colaborador(colaborador_id) AND (status = 'pendente'::text)))` |
 
+### `decide_por_outro_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))` |
+| WITH CHECK | `(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))` |
+
+### `decide_por_outro_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pode_decidir_ajuste_ponto(empresa_id, colaborador_id)` |
+| WITH CHECK |  |
+
+### `decide_por_outro_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(pode_decidir_ajuste_ponto(empresa_id, colaborador_id) OR (status = 'pendente'::text))` |
+
 ### `empresa_despesas`
 
 | campo | valor |
@@ -125,7 +155,9 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| audit_despesas | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 | trg_audit_delete_despesas | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
+| trg_despesa_decisao_protegida | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_despesa_decisao_protegida |
 | trg_despesa_propria_so_comprovante | BEFORE | UPDATE | ROW | enabled | public.fn_despesa_propria_so_comprovante |
 | trg_despesas_log | AFTER | INSERT OR UPDATE | ROW | enabled | public.log_despesa_status_change |
 | trg_prevent_empty_empresa_despesas | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |

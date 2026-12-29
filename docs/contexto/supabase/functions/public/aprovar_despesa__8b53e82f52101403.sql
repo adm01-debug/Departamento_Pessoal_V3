@@ -15,7 +15,7 @@ BEGIN
         updated_at = now()
     WHERE id = _despesa_id
       AND status = 'pendente'
-      AND public.pode_gerir_pessoas(empresa_id)
+      AND public.pode_gerir_pessoas(empresa_id) AND public.pode_decidir_ajuste_ponto(empresa_id, colaborador_id)
     RETURNING * INTO _row;
 
   IF _row.id IS NULL THEN

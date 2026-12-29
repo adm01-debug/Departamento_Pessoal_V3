@@ -421,6 +421,7 @@
 | trg_colaborador_cargo_historico | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_cargo_historico |
 | trg_colaborador_conclui_cadastro | BEFORE | UPDATE | ROW | enabled | public.fn_colaborador_conclui_cadastro |
 | trg_colaborador_liga_cargo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_liga_cargo |
+| trg_colaborador_vinculo_protegido | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_vinculo_protegido |
 | trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |
 | trg_comissao_colaborador_publicar | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_comissao_colaborador_publicar |
 | trg_prevent_empty_empresa_colaboradores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |

@@ -1351,6 +1351,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227150000 | [avisos_exame_backup_ip_e_cargos](migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql) | 1 |
 | 20261227160000 | [gravacoes_que_falhavam](migrations/20261227160000_gravacoes_que_falhavam.sql) | 1 |
 | 20261227170000 | [editar_feriado_volta_a_gravar](migrations/20261227170000_editar_feriado_volta_a_gravar.sql) | 1 |
+| 20261227181000 | [decisao_so_por_outra_pessoa](migrations/20261227181000_decisao_so_por_outra_pessoa.sql) | 1 |
+| 20261227182000 | [decisao_exige_login_ligado](migrations/20261227182000_decisao_exige_login_ligado.sql) | 1 |
 | 20261228090000 | [folha_provisoria_nao_fecha](migrations/20261228090000_folha_provisoria_nao_fecha.sql) | 1 |
 | 20261228091000 | [adiantamento_13_ferias_metade_do_salario](migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql) | 1 |
 | 20261228092000 | [divisor_da_hora_por_data](migrations/20261228092000_divisor_da_hora_por_data.sql) | 1 |
