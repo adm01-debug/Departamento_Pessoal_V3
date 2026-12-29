@@ -25585,6 +25585,10 @@ export type Database = {
         Args: { p_aprovar: boolean; p_ferias_id: string; p_motivo?: string }
         Returns: undefined
       }
+      decidir_pedido_da_equipe: {
+        Args: { p_aprovar: boolean; p_id: string; p_motivo?: string; p_tipo: string }
+        Returns: undefined
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
@@ -25617,6 +25621,16 @@ export type Database = {
           p_pessoas: Json
         }
         Returns: Json
+      }
+      pedidos_da_equipe: {
+        Args: never
+        Returns: {
+          data: string
+          detalhe: string
+          nome_completo: string
+          pedido_id: string
+          tipo: string
+        }[]
       }
       salvar_comissao_regra: {
         Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
