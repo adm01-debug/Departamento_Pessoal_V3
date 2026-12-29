@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa5165fac52908b1e5fa057c3cf277a367503bc2",
+  "commit": "33cca2e501812013e27c0daccd33ccacf35a92f5",
   "branch": "main",
-  "data_commit": "2026-12-29T19:07:07Z",
+  "data_commit": "2026-12-29T20:06:48Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "33cca2e",
+    "data": "2026-12-29",
+    "assunto": "fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)"
+   },
    {
     "sha": "aa5165f",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "25ac9dc",
     "data": "2026-12-27",
     "assunto": "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)"
-   },
-   {
-    "sha": "dbad9b3",
-    "data": "2026-12-27",
-    "assunto": "chore(banco): devolve duas migrations superadas para a pasta de SQL preservado (#2092)"
    }
   ],
-  "arquivos_mudados_7d": 1371,
+  "arquivos_mudados_7d": 1367,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 184
+    "mudancas": 185
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -294,7 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/SegurancaPage.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 8
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5683,
   "arquivos_codigo": 3160,
-  "linhas_codigo": 605435,
+  "linhas_codigo": 605439,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1420,7 +1420,7 @@
   },
   "tailwind.config.js": {
    "arquivos": 1,
-   "linhas": 209
+   "linhas": 213
   },
   "tools/coletor-ponto-atecsoft": {
    "arquivos": 4,
