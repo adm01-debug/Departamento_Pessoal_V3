@@ -28,16 +28,21 @@ const FERIAS = {
 };
 const pessoa = { id: PESSOA, nome_completo: 'Pessoa Ficticia', salario_base: 3000, cargo: 'X', jornada_horas_mensais: null };
 
-async function calcular(ferias: unknown) {
+const LINHA_DAS_FERIAS = {
+  colaborador_id: PESSOA,
+  valor: 3000,
+  origem_ferias_id: 'x',
+  rubrica: { codigo: '1050', descricao: 'Férias', tipo: 'provento' },
+};
+
+async function calcular(ferias: unknown, lancamentos: unknown[] = [LINHA_DAS_FERIAS]) {
   return await chamar(handler, {
     papel: 'rh',
     corpo: { empresa_id: EMPRESA, competencia: '2027-01' },
     linhas: (a: Acesso) => {
       if (a.tabela === 'colaboradores') return [pessoa];
       if (a.tabela === 'ferias') return [ferias];
-      if (a.tabela === 'eventos_variaveis') {
-        return [{ colaborador_id: PESSOA, valor: 3000, origem_ferias_id: 'x', rubrica: { codigo: '1050', descricao: 'Férias', tipo: 'provento' } }];
-      }
+      if (a.tabela === 'eventos_variaveis') return lancamentos;
       if (a.tabela.endsWith('qa198_folha_cabecalho')) return { id: 'folha-1' };
       return [];
     },
@@ -66,4 +71,35 @@ Deno.test('calcular-folha: férias sem recibo calculado responde 422 e não grav
   const { status, json, acessos } = await calcular({ ...FERIAS, valor_ferias: 0 });
   assertEquals([status, json.error?.code], [422, 'FERIAS_SEM_RECIBO']);
   assertEquals(acessos.filter((a) => a.tabela.includes('qa198')), []);
+});
+
+// A 20261228093000 vai gravar estas linhas para a contabilidade, em entrega posterior. A folha já lê as
+// férias pelo recibo: se somasse as linhas também, a pessoa receberia as férias em dobro.
+Deno.test('calcular-folha: quem está de férias recebe uma vez só, com ou sem as linhas da contabilidade', async () => {
+  const linha = (codigo: string, valor: number, tipo = 'provento', origem_ferias_id: string | null = 'x') => ({
+    colaborador_id: PESSOA,
+    valor,
+    origem_ferias_id,
+    rubrica: { codigo, descricao: codigo, tipo },
+  });
+  const item = async (lancamentos: unknown[]) => {
+    const { acessos } = await calcular(FERIAS, lancamentos);
+    const { p_itens } = acessos.find((a) => a.tabela.endsWith('qa198_folha_itens'))!.corpo as {
+      p_itens: Record<string, unknown>[];
+    };
+    return p_itens[0];
+  };
+  const semLinhas = await item([]);
+  // Um dia de salário (100), férias (3.000), 1/3 (1.000) e 1ª parcela do 13º (1.500).
+  assertEquals(semLinhas.total_proventos, 5600);
+  // As linhas que a migration grava para estas férias, uma por valor do recibo.
+  const daContabilidade = [
+    linha('1050', 3000),
+    linha('1051', 1000),
+    linha('1054', 368.58, 'desconto'),
+    linha('1056', 1500),
+  ];
+  assertEquals(await item(daContabilidade), semLinhas);
+  // Lançamento feito à mão, sem origem nas férias, continua somando.
+  assertEquals((await item([...daContabilidade, linha('1200', 50, 'provento', null)])).total_proventos, 5650);
 });
