@@ -242,42 +242,6 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
-<<<<<<< HEAD
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10"
-                    onClick={() => exportData('csv')}
-                  >
-                    <Download className="h-3 w-3" /> CSV
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
-                    onClick={() => exportData('pdf')}
-                  >
-                    <FileText className="h-3 w-3" /> PDF
-                  </Button>
-||||||| 3f335f4bb8
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-info/10"
-                    onClick={() => exportData('csv')}
-                  >
-                    <Download className="h-3 w-3" /> CSV
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-[10px] gap-1 rounded-none hover:bg-destructive/10"
-                    onClick={() => exportData('pdf')}
-                  >
-                    <FileText className="h-3 w-3" /> PDF
-                  </Button>
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
                 </div>
               </div>
             </div>

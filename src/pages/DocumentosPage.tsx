@@ -449,30 +449,6 @@ export default function DocumentosPage() {
                         >
                           <History className="h-4 w-4" />
                         </Button>
-<<<<<<< HEAD
-                        <Button
-                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
-                          variant="ghost"
-                          size="icon-sm"
-                          className="rounded-xl hover:bg-success/10"
-                          onClick={() => handleDownload(doc)}
-                          title="Download"
-                        >
-                          <Download className="h-4 w-4" />
-                        </Button>
-||||||| 3f335f4bb8
-                        <Button
-                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-xl hover:bg-success/10"
-                          onClick={() => handleDownload(doc)}
-                          title="Download"
-                        >
-                          <Download className="h-4 w-4" />
-                        </Button>
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
                         <ConfirmDialog
                           trigger={
                             <Button

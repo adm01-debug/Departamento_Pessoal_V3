@@ -18,25 +18,13 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-<<<<<<< HEAD
-import { Download, ShieldCheck, Loader2, FileSearch } from 'lucide-react';
-import { EmptyState } from '@/components/ui/empty-state';
-||||||| 3f335f4bb8
-import { Download, ShieldCheck, Loader2, FileSearch } from 'lucide-react';
-=======
 import { ShieldCheck, Loader2, FileSearch } from 'lucide-react';
->>>>>>> origin/claude/fix-sem-exportacao-261226
 import { cn } from '@/lib/utils';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
-<<<<<<< HEAD
 import { todayLocalISO } from '@/utils/dateLocal';
 import { csvEscapeCell } from '@/utils/csv';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-||||||| 3f335f4bb8
-import { todayLocalISO } from '@/utils/dateLocal';
-import { csvEscapeCell } from '@/utils/csv';
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
+import { EmptyState } from '@/components/ui/empty-state';
 
 type ComplianceRow = {
   audit_id: string | null;

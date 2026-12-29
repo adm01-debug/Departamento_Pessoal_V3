@@ -17,15 +17,9 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-<<<<<<< HEAD
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { csvEscapeCell } from '@/utils/csv';
 import { PageLayout } from '@/components/layout';
-||||||| 3f335f4bb8
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { csvEscapeCell } from '@/utils/csv';
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
 
 type EventoContrato = {
   id: string;

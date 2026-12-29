@@ -132,19 +132,7 @@ export function SSTIncidentesTab() {
 
       <Card className="rounded-2xl overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-<<<<<<< HEAD
-          <CardTitle className="text-heading font-display">Histórico de Ocorrências</CardTitle>
-          <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
-            Exportar CSV
-          </Button>
-||||||| 3f335f4bb8
           <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
-          <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
-            Exportar CSV
-          </Button>
-=======
-          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
->>>>>>> origin/claude/fix-sem-exportacao-261226
         </CardHeader>
         <Table>
           <TableHeader>

@@ -25,17 +25,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
-<<<<<<< HEAD
-  const { exportarExcel } = useExcelExport();
-  const { exportarPDF } = usePDFExport();
   const { folhas, isLoading, isError, refetch } = useFolha(competencia || undefined);
-||||||| 3f335f4bb8
-  const { exportarExcel } = useExcelExport();
-  const { exportarPDF } = usePDFExport();
-  const { folhas, isLoading } = useFolha(competencia || undefined);
-=======
-  const { folhas, isLoading } = useFolha(competencia || undefined);
->>>>>>> origin/claude/fix-sem-exportacao-261226
 
   // Summary KPIs from loaded data
   const totais = (folhas || []).reduce(
@@ -57,59 +47,7 @@ export default function FolhaPage() {
         icon={<Banknote className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-<<<<<<< HEAD
-          <div className="flex flex-wrap items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl font-body flex gap-1.5"
-                  disabled={!folhas?.length}
-                >
-                  <Download className="h-4 w-4" />
-                  Exportar
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl">
-                <DropdownMenuItem onClick={handleExportExcel} className="gap-2 cursor-pointer">
-                  <FileSpreadsheet className="h-4 w-4 text-success" />
-                  Excel (.xlsx)
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleExportPDF} className="gap-2 cursor-pointer">
-                  <FileText className="h-4 w-4 text-destructive" />
-                  PDF (.pdf)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-||||||| 3f335f4bb8
           <div className="flex items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl font-body hidden sm:flex gap-1.5"
-                  disabled={!folhas?.length}
-                >
-                  <Download className="h-4 w-4" />
-                  Exportar
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl">
-                <DropdownMenuItem onClick={handleExportExcel} className="gap-2 cursor-pointer">
-                  <FileSpreadsheet className="h-4 w-4 text-success" />
-                  Excel (.xlsx)
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleExportPDF} className="gap-2 cursor-pointer">
-                  <FileText className="h-4 w-4 text-destructive" />
-                  PDF (.pdf)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-=======
-          <div className="flex items-center gap-2">
->>>>>>> origin/claude/fix-sem-exportacao-261226
             <CalculoFolhaWizard competencia={currentCompetenciaLocal()} />
           </div>
         }

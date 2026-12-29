@@ -159,34 +159,6 @@ export function DataTableToolbar({
               </Button>
             )}
 
-<<<<<<< HEAD
-            {onExport && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onExport}
-                className="h-11 h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
-              >
-                <Download className="h-4 w-4" />
-                <span className="hidden lg:inline">Exportar</span>
-              </Button>
-            )}
-
-||||||| 3f335f4bb8
-            {onExport && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onExport}
-                className="h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
-              >
-                <Download className="h-4 w-4" />
-                <span className="hidden lg:inline">Exportar</span>
-              </Button>
-            )}
-
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
             {onAdd && (
               <Button
                 size="sm"

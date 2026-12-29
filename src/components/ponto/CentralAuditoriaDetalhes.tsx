@@ -239,28 +239,6 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
               <Braces className="h-3 w-3" aria-hidden="true" />
               Dados do registro
             </h4>
-<<<<<<< HEAD
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-6 gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
-              onClick={copiar}
-            >
-              {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
-              {copiado ? 'Copiado' : 'Copiar'}
-            </Button>
-||||||| 3f335f4bb8
-            <Button
-              variant="ghost"
-              size="sm"
-              className="gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
-              onClick={copiar}
-            >
-              {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
-              {copiado ? 'Copiado' : 'Copiar'}
-            </Button>
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
           </div>
           <pre className="max-h-[132px] overflow-auto rounded-lg border border-border bg-background/70 p-2.5 font-mono text-[10.5px] leading-relaxed break-words whitespace-pre-wrap text-foreground/90">
             {json}

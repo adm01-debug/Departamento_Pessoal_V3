@@ -188,30 +188,6 @@ export function CentralAuditoriaCabecalho({
             </Button>
           </PopoverContent>
         </Popover>
-<<<<<<< HEAD
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onExportar}
-          className="h-9 gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
-        >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
-          Exportar Trilha
-        </Button>
-||||||| 3f335f4bb8
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onExportar}
-          className="gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
-        >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
-          Exportar Trilha
-        </Button>
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
       </div>
     </header>
   );

@@ -449,52 +449,6 @@ export function PendenciasDetailDialog({
                             >
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
                             </Button>
-<<<<<<< HEAD
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-8 text-caption gap-2 rounded-lg"
-                              onClick={() => {
-                                void registrarAcessoPII('ponto_registros', 'export', {
-                                  empresaId: empresaAtual?.id,
-                                  registroId: item.id,
-                                });
-                                void import('@/services/exportService')
-                                  .then(({ exportPontoCSV }) =>
-                                    exportPontoCSV(
-                                      [item.raw as unknown as Record<string, unknown>],
-                                      `conformidade-${item.id.slice(0, 8)}.csv`
-                                    )
-                                  )
-                                  .catch(() => toast.error('Não foi possível gerar o CSV. Tente de novo.'));
-                              }}
-                            >
-                              <FileJson className="h-3 w-3" /> Exportar CSV
-                            </Button>
-||||||| 3f335f4bb8
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-8 text-[10px] gap-2 rounded-lg"
-                              onClick={() => {
-                                void registrarAcessoPII('ponto_registros', 'export', {
-                                  empresaId: empresaAtual?.id,
-                                  registroId: item.id,
-                                });
-                                void import('@/services/exportService')
-                                  .then(({ exportPontoCSV }) =>
-                                    exportPontoCSV(
-                                      [item.raw as unknown as Record<string, unknown>],
-                                      `conformidade-${item.id.slice(0, 8)}.csv`
-                                    )
-                                  )
-                                  .catch(() => toast.error('Não foi possível gerar o CSV. Tente de novo.'));
-                              }}
-                            >
-                              <FileJson className="h-3 w-3" /> Exportar CSV
-                            </Button>
-=======
->>>>>>> origin/claude/fix-sem-exportacao-261226
                           </div>
                         </div>
                       )}
