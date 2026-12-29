@@ -147,6 +147,15 @@ export default defineConfig(({ mode }) => {
           // `vendor-charts`, obrigando o login a baixar os gráficos.
           codeSplitting: {
             groups: [
+              // Shell autenticado (sidebar/header). Sem grupo próprio, os módulos que
+              // o layout e as páginas usam em comum (useEmpresas, dropdown-menu,
+              // tooltip, retry) saem do chunk de entrada e viram vários chunks
+              // pequenos, cada um contado como 1 KB inteiro pelo orçamento.
+              {
+                name: 'layout',
+                test: /[\\/]src[\\/]components[\\/]layout[\\/]/,
+                priority: 2,
+              },
               {
                 name: 'vendor-react',
                 test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
