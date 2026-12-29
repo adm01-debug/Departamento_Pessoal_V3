@@ -328,7 +328,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-interface);
     font-variant-numeric: tabular-nums;
   }
 
@@ -338,7 +338,7 @@
   h4,
   h5,
   h6 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     letter-spacing: -0.025em;
   }
 
@@ -346,33 +346,33 @@
   .text-display-xl {
     font-size: var(--text-display-xl);
     line-height: 1.1;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
     letter-spacing: -0.03em;
   }
   .text-display {
     font-size: var(--text-display);
     line-height: 1.2;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
     letter-spacing: -0.025em;
   }
   .text-h1 {
     font-size: var(--text-h1);
     line-height: 1.3;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
   }
   .text-h2 {
     font-size: var(--text-h2);
     line-height: 1.35;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
   }
   .text-h3 {
     font-size: var(--text-h3);
     line-height: 1.4;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 500;
   }
   .text-body {
