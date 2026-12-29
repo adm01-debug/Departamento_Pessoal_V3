@@ -43,7 +43,6 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
@@ -165,7 +164,7 @@ export default function SegurancaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="border overflow-hidden relative group hover:shadow-elevated transition-all">
+              <Card className="border border-border/30 overflow-hidden relative group hover:shadow-elevated transition-all">
                 <div className={`absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity`}>
                   <stat.icon className="h-12 w-12" />
                 </div>
@@ -176,7 +175,7 @@ export default function SegurancaPage() {
                     </div>
                     <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                   </div>
-                  <div className="text-data">{stat.value}</div>
+                  <div className="text-3xl font-bold font-display">{stat.value}</div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -184,7 +183,7 @@ export default function SegurancaPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 border border-border rounded-xl overflow-x-auto h-auto">
+          <TabsList className="bg-muted/50 p-1 border border-border/20 rounded-xl overflow-x-auto h-auto">
             <TabsTrigger value="overview" className="rounded-lg py-2">
               Visão Geral
             </TabsTrigger>
@@ -212,7 +211,7 @@ export default function SegurancaPage() {
 
           <TabsContent value="overview">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="shadow-none">
+              <Card className="border-border/30 shadow-none">
                 <CardHeader>
                   <CardTitle className="text-lg font-display flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-destructive" />
@@ -227,7 +226,7 @@ export default function SegurancaPage() {
                       alerts?.slice(0, 5).map((alert) => (
                         <div
                           key={alert.id}
-                          className="flex items-start justify-between p-3 rounded-xl border border-border bg-muted/20 hover:bg-muted/30 transition-colors"
+                          className="flex items-start justify-between p-3 rounded-xl border border-border/20 bg-muted/20 hover:bg-muted/30 transition-colors"
                         >
                           <div className="flex gap-3">
                             <div
@@ -246,7 +245,7 @@ export default function SegurancaPage() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-xs rounded-lg"
+                              className="h-7 text-xs rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
                             >
                               Resolver
@@ -261,7 +260,7 @@ export default function SegurancaPage() {
 
               {/* seguranca--0056: encerrar as sessões abertas em outros
                   dispositivos sem precisar trocar a senha. */}
-              <Card className="shadow-none">
+              <Card className="border-border/30 shadow-none">
                 <CardHeader>
                   <CardTitle className="text-lg font-display flex items-center gap-2">
                     <LogOut className="h-5 w-5 text-primary" />
@@ -299,7 +298,7 @@ export default function SegurancaPage() {
                       {sessoesAtivas.map((sessao) => (
                         <li
                           key={sessao.id}
-                          className="flex flex-col gap-1 rounded-lg border border-border px-3 py-2 text-xs font-body sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col gap-1 rounded-lg border border-border/20 px-3 py-2 text-xs font-body sm:flex-row sm:items-center sm:justify-between"
                         >
                           <span className="truncate text-muted-foreground">
                             {sessao.user_agent || 'Dispositivo desconhecido'}
@@ -317,7 +316,7 @@ export default function SegurancaPage() {
                 )}
               </Card>
 
-              <Card className="shadow-none">
+              <Card className="border-border/30 shadow-none">
                 <CardHeader>
                   <CardTitle className="text-lg font-display flex items-center gap-2">
                     <History className="h-5 w-5 text-primary" />
@@ -330,7 +329,7 @@ export default function SegurancaPage() {
                       <Spinner />
                     </div>
                   ) : tentativasPorDia.length === 0 ? (
-                    <div className="h-[300px] w-full flex items-center justify-center bg-muted/10 rounded-xl border border-dashed border-border">
+                    <div className="h-[300px] w-full flex items-center justify-center bg-muted/10 rounded-xl border border-dashed border-border/30">
                       <p className="text-sm text-muted-foreground text-center px-8">
                         Nenhuma tentativa de login registrada no período
                       </p>
@@ -342,11 +341,7 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend
-                          wrapperStyle={LEGENDA_GRAFICO}
-                          iconSize={8}
-                          formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                        />
+                        <Legend />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"
@@ -358,7 +353,7 @@ export default function SegurancaPage() {
                           dataKey="falha"
                           name="Falha"
                           stackId="a"
-                          fill="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid))"
                           radius={[4, 4, 0, 0]}
                         />
                       </BarChart>
@@ -374,7 +369,7 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="alerts">
-            <Card className="">
+            <Card className="border-border/30">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30">
@@ -444,7 +439,7 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="logins">
-            <Card className="">
+            <Card className="border-border/30">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30">
@@ -493,8 +488,8 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="firewall">
-            <Card className="">
-              <div className="p-4 flex justify-between items-center border-b border-border">
+            <Card className="border-border/30">
+              <div className="p-4 flex justify-between items-center border-b border-border/20">
                 <div>
                   <h3 className="text-sm font-semibold">Lista de IPs Bloqueados</h3>
                   <p className="text-xs text-muted-foreground">Bloqueios automáticos por detecção de brute-force</p>
@@ -562,7 +557,7 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="geo">
-            <Card className="">
+            <Card className="border-border/30">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30">
