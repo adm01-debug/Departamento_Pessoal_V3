@@ -1,5 +1,5 @@
 // src/components/layout/MainLayout.tsx
-import { useState, useEffect, type ReactNode, memo, useMemo, useCallback } from 'react';
+import { useState, useEffect, type ReactNode, memo, useMemo, useCallback, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 // Item outros-0451: importar de './index' criava ciclo (index reexporta
@@ -92,7 +92,11 @@ export function MainLayout({ children }: MainLayoutProps) {
   return (
     <div className="flex h-screen bg-background">
       {/* Command Palette (global) */}
-      <CommandPalette open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
+      {commandPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPaletteLazy open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
+        </Suspense>
+      )}
 
       {/* Guided Tour (first visit) */}
       <GuidedTour />
