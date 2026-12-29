@@ -93,6 +93,20 @@ SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","r
 SELECT pg_temp.confere(pg_temp.grava(format('UPDATE despesas SET status = ''integrado_folha'', integrado_folha_em = now() WHERE id = %L', pg_temp.u('92c9'))) AND pg_temp.grava(format('UPDATE despesas SET status = ''pago'' WHERE id = %L', pg_temp.u('92c9'))), 'despesa aprovada: integra a folha e marca paga');
 DO $$ BEGIN UPDATE despesas SET status = 'pago' WHERE id = pg_temp.u('92c9'); END $$;
 SELECT pg_temp.confere(NOT pg_temp.grava(format('UPDATE despesas SET valor = 5 WHERE id = %L', pg_temp.u('92c9'))) AND NOT pg_temp.grava(format('UPDATE despesas SET data_despesa = data_despesa - 1 WHERE id = %L', pg_temp.u('92c9'))), 'despesa paga: valor e data nao mudam');
+CREATE FUNCTION pg_temp.situacao(s text) RETURNS text LANGUAGE sql AS $$ SELECT format('UPDATE despesas SET status = %L WHERE id = %L', s, pg_temp.u('92c9')) $$;
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.situacao('pendente')) OR pg_temp.grava(pg_temp.situacao('aprovado')) OR pg_temp.grava(pg_temp.situacao('integrado_folha')) OR pg_temp.grava(pg_temp.situacao('cancelado'))), 'despesa paga: nao volta atras');
+RESET ROLE; SET LOCAL session_replication_role = replica; UPDATE despesas SET status = 'integrado_folha' WHERE id = pg_temp.u('92c9'); SET LOCAL session_replication_role = origin; SET LOCAL ROLE authenticated;
+SELECT pg_temp.confere(NOT (pg_temp.grava(pg_temp.situacao('pendente')) OR pg_temp.grava(pg_temp.situacao('aprovado')) OR pg_temp.grava(pg_temp.situacao('cancelado'))) AND pg_temp.grava(pg_temp.situacao('pago')), 'despesa na folha: so vira paga');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.situacao('pendente')), 'despesa na folha: nem o administrador devolve');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
+
+-- a trilha diz quem escreveu: ninguem inclui linha nela por fora
+CREATE FUNCTION pg_temp.trilha(p text) RETURNS text LANGUAGE sql AS $$ SELECT format('INSERT INTO audit_log(tabela, registro_id, acao, campos_alterados, user_id, created_at) VALUES (''despesas'', %L, ''UPDATE'', ''{valor}'', %L, now() + interval ''1 hour'')', pg_temp.u('92c3'), pg_temp.u(p)) $$;
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.trilha('2')) AND pg_temp.grava(format('SELECT registrar_auditoria(''despesas'', %L, ''VISUALIZACAO'', NULL, NULL, %L)', pg_temp.u('92c3'), pg_temp.u('a1'))), 'trilha: RH nao inclui linha direto, e o registro da tela segue');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}';
+SELECT pg_temp.confere(NOT pg_temp.grava(pg_temp.trilha('1')), 'trilha: nem o administrador inclui linha direto');
+SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated"}';
 
 -- hora extra: a decisao vale para as horas e o dia decididos; quem lanca fica gravado e nao aprova
 DO $$ BEGIN UPDATE solicitacoes_hora_extra SET status = 'aprovada' WHERE id = pg_temp.u('94c3'); UPDATE solicitacoes_hora_extra SET horas_solicitadas = 99 WHERE id = pg_temp.u('94c3'); END $$;

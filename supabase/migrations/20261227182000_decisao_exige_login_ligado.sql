@@ -79,6 +79,11 @@ BEGIN
   IF TG_OP = 'UPDATE' AND (NEW.colaborador_id IS DISTINCT FROM OLD.colaborador_id OR NEW.empresa_id IS DISTINCT FROM OLD.empresa_id) THEN
     RAISE EXCEPTION 'A despesa não troca de pessoa nem de empresa. Cancele esta e lance outra.' USING ERRCODE = '22023';
   END IF;
+  -- paga ou na folha nao volta atras: voltaria a ser aprovada, e paga duas vezes
+  IF TG_OP = 'UPDATE' AND NEW.status IS DISTINCT FROM OLD.status
+     AND (OLD.status = 'pago' OR (OLD.status = 'integrado_folha' AND NEW.status IS DISTINCT FROM 'pago')) THEN
+    RAISE EXCEPTION 'Despesa paga ou já na folha não volta atrás. Para corrigir, lance outra.' USING ERRCODE = '22023';
+  END IF;
   -- a decisao vale para o valor e a data que foram decididos, e a que volta a esperar perde a assinatura; a anterior fica na trilha
   IF TG_OP = 'UPDATE' AND OLD.status IN ('aprovado', 'rejeitado')
      AND ((NEW.valor, NEW.data_despesa) IS DISTINCT FROM (OLD.valor, OLD.data_despesa) OR NEW.status IN ('rascunho', 'pendente')) THEN
@@ -242,6 +247,9 @@ DROP TRIGGER IF EXISTS audit_banco_horas ON public.banco_horas;
 CREATE TRIGGER audit_banco_horas AFTER INSERT OR UPDATE OR DELETE ON public.banco_horas FOR EACH ROW EXECUTE FUNCTION public.log_audit_change();
 DROP TRIGGER IF EXISTS audit_ajustes_ponto ON public.ajustes_ponto;
 CREATE TRIGGER audit_ajustes_ponto AFTER INSERT OR UPDATE OR DELETE ON public.ajustes_ponto FOR EACH ROW EXECUTE FUNCTION public.log_audit_change();
+-- As travas acima e a ligacao da conta perguntam a trilha quem escreveu: so o banco e as funcoes escrevem nela.
+-- A tela registra por registrar_auditoria, que grava em audit_log_unified e segue igual.
+REVOKE INSERT ON public.audit_log FROM PUBLIC, anon, authenticated;
 
 -- 5. A LIGACAO DA CONTA AO CADASTRO: so o administrador, ou a automatica do portal ---------------------------------
 -- Vale tambem para a conta de servico quando ela diz em nome de quem grava. Carga e rotina, sem pessoa, seguem iguais.

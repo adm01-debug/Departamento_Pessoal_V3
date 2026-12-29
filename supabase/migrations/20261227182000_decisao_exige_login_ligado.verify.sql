@@ -31,3 +31,10 @@ SELECT CASE WHEN count(*) = 2 AND bool_and(prosrc LIKE '%não aprova. Decide out
 
 SELECT CASE WHEN prosrc LIKE '%current_user_id := public.quem_pediu();%' THEN 'ok' ELSE 'FALHOU: autor na trilha' END
   FROM pg_proc WHERE oid = 'public.log_audit_change()'::regprocedure;
+
+SELECT CASE WHEN NOT has_table_privilege('authenticated', 'public.audit_log', 'INSERT') AND NOT has_any_column_privilege('authenticated', 'public.audit_log', 'INSERT')
+             AND NOT has_table_privilege('anon', 'public.audit_log', 'INSERT') AND has_table_privilege('service_role', 'public.audit_log', 'INSERT')
+            THEN 'ok' ELSE 'FALHOU: a trilha aceita linha de conta logada' END;
+
+SELECT CASE WHEN prosrc LIKE '%não volta atrás%' THEN 'ok' ELSE 'FALHOU: despesa paga volta a esperar' END
+  FROM pg_proc WHERE oid = 'public.fn_despesa_decisao_protegida()'::regprocedure;
