@@ -170,7 +170,7 @@ const nomeDoCenario = (s: CenarioROI) => s.nome || 'Cenário';
 /* ─── Peças visuais ───────────────────────────────────────────────────────── */
 
 /** Cartão-base de cada região (mesmo raio/borda/fundo dos cards do Hub). */
-const CARTAO = 'flex min-w-0 flex-col rounded-2xl border border-border/50 bg-card/60 p-4 sm:p-5';
+const CARTAO = 'flex min-w-0 flex-col rounded-2xl border border-border bg-card/60 p-4 sm:p-5';
 
 interface DefinicaoParametro {
   chave: ParametroChave;
@@ -283,7 +283,7 @@ function KpiResultado({
     <motion.div
       {...entradaSimulador(indice)}
       data-testid="kpi-resultado"
-      className="flex min-w-0 flex-col rounded-xl border border-border/40 bg-background/40 p-3"
+      className="flex min-w-0 flex-col rounded-xl border border-border bg-background/40 p-3"
     >
       <div className="flex items-center gap-2">
         <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', caixa)}>
@@ -357,7 +357,7 @@ function TooltipPayout({
   if (!active || !payload?.length) return null;
   const [titulo] = String(label ?? '').split('|');
   return (
-    <div className="rounded-lg border border-border/60 bg-popover px-3 py-2 shadow-lg">
+    <div className="rounded-lg border border-border bg-popover px-3 py-2 shadow-lg">
       <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{titulo}</p>
       <p className="text-numeric text-sm font-semibold text-foreground">{formato(Number(payload[0].value ?? 0))}</p>
     </div>
@@ -376,7 +376,7 @@ function TooltipSerie({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className={`rounded-lg border border-border/60 bg-popover px-3 py-2 shadow-lg ${CLASSE_ENTRADA_TOOLTIP}`}>
+    <div className={`rounded-lg border border-border bg-popover px-3 py-2 shadow-lg ${CLASSE_ENTRADA_TOOLTIP}`}>
       <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
       {payload.map((p) => (
         <p key={String(p.dataKey)} className="text-numeric text-[11px] font-medium" style={{ color: p.color }}>
@@ -803,7 +803,7 @@ export function RewardsSimulator() {
                 >
                   <SelectTrigger
                     aria-label="Cenário de simulação"
-                    className="h-9 w-[180px] rounded-lg border-border/50 bg-background text-label"
+                    className="h-9 w-[180px] rounded-lg border-border bg-background text-label"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -953,7 +953,7 @@ export function RewardsSimulator() {
                 <Select value={visao} onValueChange={(v) => setVisao(v as VisaoImpacto)}>
                   <SelectTrigger
                     aria-label="Visão do impacto"
-                    className="h-9 w-[168px] rounded-lg border-border/50 bg-background text-label"
+                    className="h-9 w-[168px] rounded-lg border-border bg-background text-label"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -978,7 +978,7 @@ export function RewardsSimulator() {
             <div className="mt-4 grid min-w-0 flex-1 grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <motion.div
                 {...entradaSimulador(2)}
-                className="flex min-w-0 flex-col rounded-xl border border-border/30 bg-background/30 p-2.5"
+                className="flex min-w-0 flex-col rounded-xl border border-border bg-background/30 p-2.5"
               >
                 <div key={visao} ref={refCrescimento} className="relative min-h-[250px] w-full min-w-0 flex-1">
                   {visao === 'temporal' && !temHistorico ? (
@@ -1105,7 +1105,7 @@ export function RewardsSimulator() {
 
               <motion.div
                 {...entradaSimulador(3)}
-                className="flex min-w-0 flex-col rounded-xl border border-border/40 bg-muted/10 p-3.5"
+                className="flex min-w-0 flex-col rounded-xl border border-border bg-muted/10 p-3.5"
               >
                 <p className="text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
                   {resumoVisao.titulo}
@@ -1148,7 +1148,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 w-fit shrink-0 gap-1 rounded-lg border-border/50 bg-background px-2 text-[11px]"
+                      className="h-9 w-fit shrink-0 gap-1 rounded-lg border-border bg-background px-2 text-[11px]"
                     >
                       <Scale className="h-3.5 w-3.5" />
                       Selecionar cenários ({selecionados.length})
@@ -1209,7 +1209,7 @@ export function RewardsSimulator() {
             {cenariosSelecionados.length === 0 ? (
               <motion.div
                 {...entradaSimulador(2)}
-                className="mt-4 flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/50 bg-muted/10 p-6 text-center"
+                className="mt-4 flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-muted/10 p-6 text-center"
               >
                 <Scale className="h-4 w-4 text-muted-foreground" />
                 <p className="text-[11.5px] font-medium">Nenhum cenário selecionado</p>
@@ -1244,7 +1244,7 @@ export function RewardsSimulator() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-9 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
+                    className="h-9 gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
                     onClick={() => setVerTodos((v) => !v)}
                   >
                     <Eye className="h-3.5 w-3.5" />
@@ -1294,7 +1294,7 @@ export function RewardsSimulator() {
               <motion.div
                 key={s.id}
                 {...entradaSimulador(4 + indice)}
-                className="relative flex flex-col rounded-xl border border-border/40 bg-background/40 p-3 transition-colors hover:border-primary/30"
+                className="relative flex flex-col rounded-xl border border-border bg-background/40 p-3 transition-colors hover:border-primary/30"
               >
                 <button
                   type="button"
@@ -1359,7 +1359,7 @@ export function RewardsSimulator() {
             {scenarios.length === 0 && (
               <motion.div
                 {...entradaSimulador(3)}
-                className="flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border/50 bg-muted/10 p-3 text-center sm:col-span-1 xl:col-span-2"
+                className="flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-muted/10 p-3 text-center sm:col-span-1 xl:col-span-2"
               >
                 {semLeitura ? (
                   <>
@@ -1367,7 +1367,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="mt-1 h-7 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
+                      className="mt-1 h-7 gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
                       onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente
