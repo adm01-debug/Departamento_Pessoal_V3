@@ -494,6 +494,7 @@ jobs:
           node --test scripts/tests/healthcheck-papel.test.mjs
           node --test scripts/tests/healthcheck-pausado.test.mjs
           node --test scripts/tests/banco-pendente.test.mjs
+          node --test scripts/tests/psql-lote.test.mjs
           node --test scripts/tests/audit-branch-resgate.test.mjs
       - name: Contexto e inventário para agentes de IA (offline)
         # Suítes dos scripts autônomos portados do Zapp Web V2 (sem banco, rede ou credencial):
