@@ -346,7 +346,7 @@ async function fetchReportData(id: string, empresaId?: string) {
 
 export default function RelatoriosPage() {
   const { empresaAtual } = useEmpresas();
-  const [aba, setAba] = useState<'analytics' | 'relatorios'>('analytics');
+  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'relatorios']);
   const [generating, setGenerating] = useState<string | null>(null);
   const pii = usePiiMask();
   const [aberto, setAberto] = useState<RelatorioAberto | null>(null);
@@ -479,7 +479,7 @@ export default function RelatoriosPage() {
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <Tabs value={aba} onValueChange={(v) => setAba(v as 'analytics' | 'relatorios')}>
+        <Tabs value={aba} onValueChange={setAba}>
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
             <TabsList>
               <TabsTrigger value="analytics" className="font-body">

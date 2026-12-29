@@ -72,23 +72,7 @@ export default function AdminTelemetriaPage() {
     staleTime: 10000,
   });
 
-  const handleCleanup = async () => {
-    const threshold = new Date(Date.now() - 604800000).toISOString();
-    try {
-      const removidas = await telemetriaService.purgar(threshold);
-      toast.success(
-        removidas === 0
-          ? 'Nenhum registro com mais de 7 dias para remover'
-          : `${removidas} registro(s) com mais de 7 dias removido(s)`
-      );
-      refetch();
-    } catch (erro) {
-      // A RPC recusa corte mais novo que 24h e quem nao e admin, e devolve o
-      // motivo na mensagem: mostrar o motivo e mais util que "erro ao limpar".
-      const motivo = erro instanceof Error ? erro.message : String(erro);
-      toast.error(`Erro ao limpar dados antigos: ${motivo}`);
-    }
-  };
+
 
   // Stats
   const verySlow = rows.filter((r) => r.severity === 'very_slow').length;
@@ -122,10 +106,6 @@ export default function AdminTelemetriaPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleCleanup}>
-              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-              Limpar +7d
-            </Button>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
               <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
               Atualizar

@@ -51,11 +51,4 @@ export const telemetriaService = {
     if (error) throw error;
     return (data ?? []) as LinhaTelemetria[];
   },
-
-  /** Remove linhas anteriores a `antes`; o servidor exige admin e recusa corte menor que 24h. */
-  async purgar(antes: string): Promise<number> {
-    const { data, error } = await supabase.rpc('dp_telemetria_purgar', { _antes: antes });
-    if (error) throw error;
-    return Number(data ?? 0);
-  },
 };
