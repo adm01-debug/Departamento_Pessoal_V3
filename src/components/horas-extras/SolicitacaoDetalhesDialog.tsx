@@ -134,6 +134,11 @@ export function SolicitacaoDetalhesDialog({
       // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima), a largura
       // (`sm:max-w-[560px]`) e a cor da borda são os do antigo `DialogContent`.
       className="border-border sm:max-w-[560px] sm:rounded-lg"
+      // Raio (`rounded-none` no mobile, `sm:rounded-lg` da? para cima) e a cor da
+      // borda s?o os do antigo `DialogContent`; a largura `sm:max-w-[560px]`
+      // virou a faixa nomeada `md`.
+      size="md"
+      className="border-border rounded-none sm:rounded-lg"
       // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
       contentClassName="grid gap-3 p-5"
     >
@@ -191,6 +196,8 @@ export function SolicitacaoDetalhesDialog({
             <motion.div variants={cascadeItemVariants}>
               <div className="rounded-xl border border-border bg-muted/20 px-3 py-2.5">
                 <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Decisão</p>
+              <div className="rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
+                <p className="text-overline text-muted-foreground">Decisão</p>
                 {registro.observacoes_aprovador?.trim() && (
                   <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-foreground">
                     {registro.observacoes_aprovador.trim()}

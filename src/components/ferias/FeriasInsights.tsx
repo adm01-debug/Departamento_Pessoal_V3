@@ -41,7 +41,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         type: 'warning',
         title: 'Gargalo no Workflow',
         description: `Volume alto de solicitações pendentes (${stats.pendentes}). Verifique se há atrasos nas aprovações dos gestores.`,
-        justification: `Média de aprovação acima do SLA esperado (48h). Volume atual (${stats.pendentes}) representa 40% do total de solicitações ativas.`,
+        justification: `${stats.pendentes} solicitações aguardam aprovação${stats.total > 0 ? `, ${((stats.pendentes / stats.total) * 100).toFixed(0)}% do total` : ''}.`,
         action: 'Ver Solicitações',
         link: 'solicitacoes',
         icon: TrendingDown,
@@ -97,7 +97,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
         <CardTitle className="text-heading font-display flex items-center justify-between text-primary uppercase tracking-widest">
           <div className="flex items-center gap-2">
-            <BrainCircuit className="h-4 w-4" /> Insights IA & Analytics
+            <BrainCircuit className="h-4 w-4" /> Resumo automático
           </div>
           <Badge variant="outline" className="text-[9px] bg-background/50 border-primary/20 text-primary">
             Beta
@@ -108,7 +108,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         {insights.length === 0 ? (
           <div className="text-center py-10 space-y-2">
             <Info className="h-8 w-8 text-muted-foreground mx-auto opacity-20" />
-            <p className="text-xs text-muted-foreground font-body">Inicie a gestão para gerar novos insights.</p>
+            <p className="text-xs text-muted-foreground font-body">Inicie a gestão para gerar o resumo.</p>
           </div>
         ) : (
           insights.map((insight, i) => (
@@ -136,6 +136,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     Evidências e Justificativa IA
                   </span>
                 </div>
+                  </span>
                 <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
                   {insight.justification}
                 </p>
@@ -166,6 +167,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 </div>
               </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1 pt-2 border-t border-current/5">
+                  </Badge>
+              </div>
               <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
                 <TooltipProvider>
                   <Tooltip>
@@ -192,6 +196,14 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   variant="ghost"
                   size="sm"
                   className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`h-7 px-2 text-caption gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => handleLink(insight.link)}
                 >
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
@@ -199,6 +211,83 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
               </div>
             </motion.div>
           ))
+                <div className="bg-background/40 rounded-lg p-3 space-y-2 border border-current/5">
+                  <div className="flex items-center gap-1.5">
+                    <Info className="h-3 w-3 text-muted-foreground" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Evidências e Justificativa IA
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
+                    {insight.justification}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <Badge
+                      variant="outline"
+                      className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                    >
+                      KPI Base:{' '}
+                      {insight.type === 'critical'
+                        ? 'Taxa de Vencimento'
+                        : insight.type === 'warning'
+                          ? 'SLA de Aprovação'
+                          : 'Adesão ao Abono'}
+                    </Badge>
+                    <Badge
+                      variant="outline"
+                      className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                    >
+                      Fonte: Sincronização Hub
+                    </Badge>
+                    <Badge
+                      variant="outline"
+                      className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                    >
+                      Status: Validado
+                    </Badge>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                          onClick={() => {
+                            handleLink('solicitacoes');
+                            toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');
+                          }}
+                        >
+                          <History className="h-3 w-3" /> Ver Trilha e Auditoria
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p className="text-[10px]">Rastrear ciclo de vida e auditoria</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+                    onClick={() => handleLink(insight.link)}
+                  >
+                    {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                  </Button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+                </div>
+                  >
+                          : 'Adesão ao Abono'}
+                </div>
+
+
         )}
       </CardContent>
     </Card>

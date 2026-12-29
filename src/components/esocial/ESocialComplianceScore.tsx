@@ -71,10 +71,16 @@ export function ESocialComplianceScore({
           <div className="grid grid-cols-2 gap-2 w-full">
             <div className="p-2 rounded-xl bg-background border border-border text-center">
               <p className="text-[9px] text-muted-foreground uppercase font-bold">Eventos S-1200</p>
-              <p className="text-sm font-bold">{enviados}</p>
-            </div>
             <div className="p-2 rounded-xl bg-background border border-border text-center">
               <p className="text-[9px] text-muted-foreground uppercase font-bold">Erros Retornados</p>
+            <div className="p-2 rounded-xl bg-background border border-border/40 text-center">
+              <p className="text-overline text-muted-foreground">Eventos S-1200</p>
+              <p className="text-sm font-bold">{enviados}</p>
+            </div>
+            <div className="p-2 rounded-xl bg-background border border-border/40 text-center">
+              <p className="text-overline text-muted-foreground">Erros Retornados</p>
+              <p className="text-sm font-bold">{enviados}</p>
+            </div>
               <p className="text-sm font-bold text-destructive">{erros}</p>
             </div>
           </div>

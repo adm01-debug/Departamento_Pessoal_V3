@@ -10,9 +10,11 @@
 // `empresa_id` no corpo; sem ele, sincroniza as empresas do usuario.
 // Segredo do canal: `ZAPP_MENSAGENS_URL` e `ZAPP_MENSAGENS_SECRET` (env).
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createFieldErrorResponse, handlePreflight, validateRequest } from '../_shared/contract.ts';
+import { uuidPg } from '../_shared/schemas/common.ts';
 import { safePost } from '../_shared/safe-fetch.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { sanitizarErro } from '../_shared/sanitize.ts';
@@ -26,6 +28,9 @@ import {
   type ColaboradorOrigem,
   type GrupoOrigem,
 } from './payload.ts';
+
+/** Sem `empresa_id`, sincroniza todas as empresas do usuário. */
+const BodySchema = z.object({ empresa_id: uuidPg('empresa_id deve ser um UUID').nullish() });
 
 const COLUNAS_COLABORADOR =
   'id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone, status, data_desligamento';
@@ -110,7 +115,7 @@ async function sincronizarEmpresa(
   return resultado;
 }
 
-serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return handlePreflight(req) ?? new Response('ok', { headers: corsHeaders });
 
   const authHeader = req.headers.get('Authorization') ?? '';
@@ -149,8 +154,9 @@ serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const corpo = await req.json().catch(() => ({})) as { empresa_id?: unknown };
-  const empresaPedida = typeof corpo.empresa_id === 'string' ? corpo.empresa_id : null;
+  const { data: entrada, errorResponse } = await validateRequest(req, BodySchema);
+  if (errorResponse) return errorResponse;
+  const empresaPedida = entrada!.empresa_id ?? null;
 
   let empresas: string[];
   if (empresaPedida) {
@@ -158,14 +164,20 @@ serve(async (req) => {
     if (authz.denied) return authz.denied;
     empresas = [empresaPedida];
   } else {
-    const { data, error } = await admin.rpc('get_user_scope_empresas', { p_user_id: userId });
+    const { data, error } = await admin.rpc('get_user_scope_empresas', { _user_id: userId });
     if (error) throw error;
-    empresas = ((data ?? []) as Array<{ empresa_id?: string } | string>)
-      .map((r) => (typeof r === 'string' ? r : r.empresa_id ?? ''))
+    const doUsuario = ((data ?? []) as Array<{ get_user_scope_empresas?: string } | string>)
+      .map((r) => (typeof r === 'string' ? r : r.get_user_scope_empresas ?? ''))
       .filter((id) => id.length > 0);
-    if (empresas.length === 0) {
-      return createErrorResponse('Informe a empresa: usuario sem empresa vinculada', 400, 'EMPRESA_OBRIGATORIA', undefined, req);
+    if (doUsuario.length === 0) {
+      return createFieldErrorResponse('empresa_id', 'Informe a empresa: usuario sem empresa vinculada', req);
     }
+    // Todas as empresas dele, nunca uma em que ele nao e RH.
+    for (const empresaId of doUsuario) {
+      const authz = await requireRh(admin, userId, empresaId, req);
+      if (authz.denied) return authz.denied;
+    }
+    empresas = doUsuario;
   }
 
   const resultados: EmpresaResultado[] = [];
@@ -177,4 +189,6 @@ serve(async (req) => {
     (r) => r.colaboradores.falhas.length > 0 || r.grupos.falhas.length > 0,
   );
   return json({ ok: !comFalha, project: PROJETO_NO_ZAPP, empresas: resultados }, comFalha ? 207 : 200, req);
-});
+}
+
+if (import.meta.main) serve(handler);

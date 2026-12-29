@@ -327,7 +327,7 @@ async function principal() {
 
   const corpoVazio = await chamar('POST', { autenticado: true, body: {} });
   afirmar(corpoVazio.status === 422, 'corpo sem identificadores retorna 422', `status ${corpoVazio.status}`);
-  afirmar(corpoVazio.json?.error?.code === 'DADOS_INVALIDOS', 'código DADOS_INVALIDOS no 422');
+  afirmar(corpoVazio.json?.error?.code === 'VALIDATION_ERROR', 'código VALIDATION_ERROR no 422');
 
   const tipoInvalido = await chamar('POST', {
     autenticado: true,

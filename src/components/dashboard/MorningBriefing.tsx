@@ -14,7 +14,6 @@ import {
   Database,
   Zap,
   Loader2,
-  Trash2,
   Bell,
   ShieldAlert,
 } from 'lucide-react';
@@ -270,6 +269,8 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-3">
             Manutenção do Sistema
           </p>
+        <div className="pt-4 border-t border-border/20">
+          <p className="text-overline text-muted-foreground st mb-3">Manutenção do Sistema</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <Button
               variant="outline"

@@ -643,6 +643,19 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Depende de:** —
 - **Status:** [x]
 
+### E043 — Criar as 8 cores próprias para texto, legíveis nos dois temas
+
+- **Onda:** 2 Fundação
+- **Tipo:** Correção
+- **Problema:** Texto em limão tem contraste de 1,25:1 no tema claro e texto em vermelho tem 1,99:1 no escuro, quando o mínimo é 4,5:1.
+- **Usuário percebe:** Links, valores e avisos coloridos quase somem: o limão no fundo branco e o vermelho no fundo escuro.
+- **Evidência:** `tailwind.config.js:23`; `tailwind.config.js:26`; `src/index.css:85`; `src/index.css:241`; `src/index.css:112`; `src/pages/LoginPage.tsx:248` (trecho da primeira: `primary: { DEFAULT: 'hsl(var(--primary))', foreground:`). Contagem: Usos em src, fora dos testes e contando hover: primary 872, destructive 544, success 505, warning 364, info 298, xp 26, streak 1, coins 0
+- **Mudança:** 1) src/index.css, no `:root`: `--primary-text: 68 100% 22%; --success-text: 142 71% 27%; --warning-text: 38 92% 29%; --info-text: 199 89% 33%; --destructive-text: 0 72% 46%; --coins-text: 45 93% 26%; --streak-text: 24 95% 35%; --xp-text: 262 83% 58%;`. 2) No `.dark` (L219): `--destructive-text: 0 84% 63%; --xp-text: 262 83% 69%;` e as outras 6 apontando para a cor base, ex.: `--primary-text: var(--primary);`. 3) tailwind.config.js, em `theme.extend`, ao lado da L8: `textColor` com as 8 chaves no formato `primary: { DEFAULT: 'hsl(var(--primary-text))' }`. As classes `text-*` das telas não mudam. `bg-*`, `border-*`, `text-*-foreground`, `text-primary-glow` e `text-destructive-vivid` continuam iguais (conferido em compilação isolada). 4) Fundos sempre escuros precisam da cor clara mesmo no tema claro: acrescentar a classe `dark` em src/pages/LoginPage.tsx L214 (painel esquerdo), src/components/treinamentos/TurmaCard.tsx L122 (selo sobre a capa), src/components/treinamentos/TrainingCover.tsx L233 e src/components/treinamentos/TrilhaBanner.tsx L144. Em src/components/ponto/PontoClockRegister.tsx L466: `text-primary/20` → `text-primary-glow/20`. Não editar arquivo de /avaliacao: muda só pelo token.
+- **Arquivos:** src/index.css; tailwind.config.js; src/pages/LoginPage.tsx; src/components/treinamentos/TurmaCard.tsx; src/components/treinamentos/TrainingCover.tsx; src/components/treinamentos/TrilhaBanner.tsx; src/components/ponto/PontoClockRegister.tsx
+- **Aceite:** `rg -c -- '--(primary|success|warning|info|destructive|coins|streak|xp)-text:' src/index.css` = 16 (hoje sem resultado). `rg -c 'textColor' tailwind.config.js` = 1 (hoje sem resultado). `rg -c 'text-primary/20' src/components/ponto/PontoClockRegister.tsx` sem resultado (hoje 1). Em 1366x768, nos temas claro e escuro, em /dashboard, /colaboradores e /ponto: texto com text-primary, text-success, text-warning, text-info e text-destructive mede 4,5:1 ou mais sobre o fundo do cartão. O botão limão continua com a cor de hoje. No tema claro, "Departamento Pessoal" no painel escuro do /login e os selos sobre capas em /treinamentos seguem claros. npm run verificar:layout e npm run verificar:tipografia passam.
+- **Impacto:** A · **Esforço:** M · **Risco:** M
+- **Depende de:** —
+- **Status:** [x]
 [x] [ ]
 
 ### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
@@ -797,7 +810,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -nU '(<(p|span|TableCell|td|label|Label|h[1-6])\b[^>]_|placeholder:)text-muted-foreground/[0-9]' src -g '_.tsx' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' -g '!**/**tests**/**' = 0 (hoje 76 trechos). rg -n 'text-muted-foreground/[0-9]' src/components/recrutamento/PipelineColumn.tsx src/components/admissoes/KanbanColumn.tsx = 0 (hoje 5). Em /recrutamento e /admissoes a 1366x768, o texto de coluna vazia mede 4,5:1 ou mais nos dois temas. Vitest de LoginPageAjustesVisuais passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E052
-- **Status:** [x]
+- **Status:** [ ]
 
 ### E055 — Criar a paleta única de gráficos e tirar as cores que somem
 

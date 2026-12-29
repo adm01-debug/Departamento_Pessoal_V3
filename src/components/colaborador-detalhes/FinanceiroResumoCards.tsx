@@ -348,10 +348,15 @@ function HoleriteLinhaPreview({
       </TableCell>
       <TableCell className="px-3 py-2.5 text-[11px] text-right tabular-nums">{formatCurrency(bruto)}</TableCell>
       <TableCell className="px-3 py-2.5 text-[11px] text-destructive text-right tabular-nums">
-        {formatCurrency(descontos)}
-      </TableCell>
       <TableCell className="px-3 py-2.5 text-[11px] text-success font-semibold text-right tabular-nums">
         {formatCurrency(liquido)}
+      <TableCell className="px-3 py-2.5 text-body text-numeric text-center">{formatCurrency(bruto)}</TableCell>
+      <TableCell className="px-3 py-2.5 text-caption text-destructive text-center">
+        {formatCurrency(descontos)}
+      </TableCell>
+      <TableCell className="px-3 py-2.5 text-caption text-success text-center">{formatCurrency(liquido)}</TableCell>
+        {formatCurrency(descontos)}
+      </TableCell>
       </TableCell>
       <TableCell className="px-3 py-2.5 text-center">
         <Badge variant={h.assinado ? 'success' : 'destructive'} size="sm" className="text-badge px-1.5">
@@ -442,10 +447,28 @@ export function HoleritesPreviewCard({
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
+                  <TableHead className="h-6 px-3 text-[10px]">Competência</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Bruto</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Descontos</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Líquido</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-center">Status</TableHead>
+                  <TableHead className="h-6 px-3 text-[10px] text-center">Ações</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Bruto</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Descontos</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Líquido</TableHead>
+                  <TableHead className="h-6 px-3 text-overline">Competência</TableHead>
+                  <TableHead className="h-6 px-3 text-overline text-center">Bruto</TableHead>
+                  <TableHead className="h-6 px-3 text-overline text-center">Descontos</TableHead>
+                  <TableHead className="h-6 px-3 text-overline text-center">Líquido</TableHead>
+                  <TableHead className="h-6 px-3 text-overline text-center">Status</TableHead>
+                  <TableHead className="h-6 px-3 text-overline text-center">Ações</TableHead>
                   <TableHead className="px-3 text-[10px]">Competência</TableHead>
                   <TableHead className="px-3 text-[10px] text-right tabular-nums">Bruto</TableHead>
                   <TableHead className="px-3 text-[10px] text-right tabular-nums">Descontos</TableHead>
                   <TableHead className="px-3 text-[10px] text-right tabular-nums">Líquido</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Status</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Ações</TableHead>
+                  <TableHead className="px-3 text-[10px]">Competência</TableHead>
                   <TableHead className="px-3 text-[10px] text-center">Status</TableHead>
                   <TableHead className="px-3 text-[10px] text-center">Ações</TableHead>
                 </TableRow>

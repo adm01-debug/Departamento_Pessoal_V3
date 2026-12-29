@@ -1,12 +1,11 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { queryClient } from '@/lib/queryClient';
-import { IDLE_ACTIVITY_KEY, limparSessaoLocalComSync } from '@/lib/sessaoLocal';
+import { IDLE_ACTIVITY_KEY, comPrazo, enviarOuGuardarBatidas, limparSessaoLocal } from '@/lib/sessaoLocal';
 
 const INACTIVITY_LIMIT_MS = 30 * 60 * 1000; // 30 minutes
 const CHECK_INTERVAL_MS = 60 * 1000; // check every minute
 const ACTIVITY_PERSIST_INTERVAL_MS = 2_000;
-const SIGN_OUT_TIMEOUT_MS = 3_000;
 const ACTIVITY_EVENTS = ['mousedown', 'keydown', 'touchstart', 'scroll'] as const;
 
 function lerAtividadePersistida(): number {
@@ -81,17 +80,14 @@ export function useSessionTimeout() {
       await queryClient.removeQueries();
       queryClient.clear();
 
+      // Antes do signOut: sem o token o servidor recusa as batidas pendentes.
+      await enviarOuGuardarBatidas();
+
       // Tenta revogar a sessão no servidor, mas não deixa uma falha de rede
       // impedir a saída local: após 3s segue com a limpeza local.
-      await Promise.race([
-        supabase.auth.signOut().catch(() => undefined),
-        new Promise<void>((resolve) => window.setTimeout(resolve, SIGN_OUT_TIMEOUT_MS)),
-      ]);
+      await comPrazo(supabase.auth.signOut());
 
-      // Remove token/verifier do Supabase, fingerprint e a fila offline do
-      // ponto (GPS e foto de rosto do colaborador anterior no quiosque).
-      // Sincroniza antes, com prazo curto, para não perder batida pendente.
-      await limparSessaoLocalComSync();
+      limparSessaoLocal();
       window.location.replace('/login?reason=idle_timeout');
     }, CHECK_INTERVAL_MS);
 

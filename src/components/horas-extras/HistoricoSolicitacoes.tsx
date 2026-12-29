@@ -160,6 +160,7 @@ const OPCOES_POR_PAGINA = [10, 25, 50] as const;
  * outras tabelas do sistema. Fica no fluxo: rola com as linhas, sem fixar.
  */
 const CLASSE_CABECALHO = 'h-10 px-3 text-overline text-muted-foreground';
+const CLASSE_CABECALHO = 'h-[32px] px-[10px] text-overline text-muted-foreground';
 
 /** Célula padrão: `py-1` com a linha em `h-12` — 48 px por solicitação. */
 const CLASSE_CELULA = 'px-3 py-1';
@@ -494,12 +495,14 @@ export function HistoricoSolicitacoes({
                           className={cn(
                             CLASSE_CELULA,
                             'whitespace-nowrap text-right text-[11px] font-semibold tabular-nums text-foreground'
+                            'whitespace-nowrap text-body text-numeric tabular-nums text-foreground'
                           )}
                         >
                           {formatarHoras(s.horas_solicitadas)}
                         </TableCell>
                         <TableCell className={CLASSE_CELULA}>
                           <p className="max-w-[200px] truncate text-[11px] text-muted-foreground" title={motivo}>
+                          <p className="max-w-[260px] truncate text-caption text-muted-foreground" title={motivo}>
                             {motivo}
                           </p>
                         </TableCell>

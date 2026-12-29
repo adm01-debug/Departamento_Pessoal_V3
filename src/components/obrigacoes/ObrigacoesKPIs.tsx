@@ -53,22 +53,24 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
   return (
     <div className="grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)] gap-3 mb-6">
       {items.map(({ label, value, icon: Icon, gradient, span }, i) => (
+    <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+      {items.map(({ label, value, icon: Icon, gradient }, i) => (
         <motion.div
           key={label}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
-          className={cn('h-full', span)}
         >
-          <Card className="h-full border-border rounded-2xl overflow-hidden">
+          <Card className="border-border/30 rounded-2xl overflow-hidden">
             <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
+            <CardContent className="flex items-center gap-3">
             <CardContent className="p-3 flex items-center gap-3">
-              <div className={cn('p-2 rounded-xl bg-gradient-to-br shrink-0', gradient)}>
+              <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                 <Icon className="h-4 w-4 text-primary-foreground" />
               </div>
-              <div className="min-w-0">
-                <p className="text-lg font-bold font-display whitespace-nowrap tabular-nums">{value}</p>
-                <p className="text-caption text-muted-foreground font-body">{label}</p>
+              <div>
+                <p className="text-lg font-bold font-display">{value}</p>
+                <p className="text-[10px] text-muted-foreground font-body">{label}</p>
               </div>
             </CardContent>
           </Card>

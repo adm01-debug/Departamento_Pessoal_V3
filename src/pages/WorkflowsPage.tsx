@@ -197,8 +197,8 @@ export default function WorkflowsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="rounded-2xl">
-                <CardContent className="p-3 flex items-center gap-3">
+              <Card className="border-border/30 rounded-2xl">
+                <CardContent className="flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
@@ -216,6 +216,9 @@ export default function WorkflowsPage() {
           <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
+          <div className="flex justify-between items-center mb-4">
+            <TabsList>
+              <TabsTrigger value="definicoes" className="font-body">
                 Workflows
               </TabsTrigger>
               <TabsTrigger value="execucoes" className="font-body">
@@ -232,11 +235,13 @@ export default function WorkflowsPage() {
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
                 <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body sm:w-auto">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Novo Workflow
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-lg">
+              <DialogContent size="md" className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle>Novo Workflow de Aprovação</DialogTitle>
                 </DialogHeader>
@@ -577,8 +582,8 @@ export default function WorkflowsPage() {
                       ) : (
                         items.map((e) => (
                           <motion.div key={e.id} layout>
-                            <Card className="rounded-xl hover:shadow-elevated transition-all">
-                              <CardContent className="p-3">
+                            <Card className="border-border/30 rounded-xl hover:shadow-elevated transition-all">
+                              <CardContent className="">
                                 <p className="text-xs font-body font-medium">{e.workflow?.nome || 'Workflow'}</p>
                                 <div className="flex items-center justify-between mt-1">
                                   <Badge variant="outline" className="text-[10px] font-body">
@@ -664,6 +669,9 @@ export default function WorkflowsPage() {
         <Dialog open={showLog} onOpenChange={setShowLog}>
           <DialogContent className="max-w-2xl rounded-2xl overflow-hidden p-0 gap-0 border-border">
             <div className="bg-muted/30 p-6 border-b border-border">
+          <DialogContent className="max-w-2xl overflow-hidden p-0 gap-0 border-border/40">
+          <DialogContent size="lg" className="rounded-2xl overflow-hidden p-0 gap-0 border-border/40">
+            <div className="bg-muted/30 p-6 border-b border-border/40">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-display font-bold flex items-center gap-2">

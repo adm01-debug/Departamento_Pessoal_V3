@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { FileWarning, Ban, Gavel, MessageSquare, CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { dataLocal } from '@/utils/dateLocal';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Adv. Verbal',
@@ -35,7 +36,7 @@ interface MedidasTimelineProps {
 
 export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelineProps) {
   const sorted = [...medidas]
-    .sort((a, b) => new Date(b.data_ocorrencia).getTime() - new Date(a.data_ocorrencia).getTime())
+    .sort((a, b) => dataLocal(b.data_ocorrencia).getTime() - dataLocal(a.data_ocorrencia).getTime())
     .slice(0, 10);
 
   if (sorted.length === 0) return null;
@@ -112,7 +113,7 @@ export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelinePro
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5 truncate font-body">{m.descricao}</p>
-                      <span className="text-[10px] text-muted-foreground font-body">
+                      <span className="text-[10px] text-muted-foreground/70 font-body">
                         {formattedDate}
                         {m.artigo_clt && ` · ${m.artigo_clt.replace('_', ' ').replace('art ', 'Art. ')}`}
                       </span>

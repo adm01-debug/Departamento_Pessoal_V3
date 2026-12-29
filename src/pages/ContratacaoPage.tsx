@@ -281,6 +281,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
             <span className="font-display font-bold text-foreground">Contratação Digital</span>
           </div>
           <Badge variant="secondary" className="font-mono text-[10px] tracking-widest bg-muted">
+          <Badge variant="secondary" className="font-mono text-badge tracking-widest bg-slate-100">
             #{token.slice(0, 8).toUpperCase()}
           </Badge>
         </div>
@@ -317,6 +318,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       className={cn(
                         'text-[10px] font-bold uppercase tracking-tight hidden sm:block',
                         i <= step ? 'text-foreground' : 'text-muted-foreground'
+                        'text-overline tracking-tight hidden sm:block',
+                        i <= step ? 'text-slate-800' : 'text-slate-400'
                       )}
                     >
                       {s.label}
@@ -472,7 +475,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       <Button
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
-                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="h-14 w-full rounded-2xl px-6 font-bold shadow-glow sm:w-auto sm:px-10"
                       >
                         {saveDados.isPending ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
                         Próxima Etapa <ArrowRight className="w-5 h-5 ml-2" />
@@ -551,6 +555,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                       variant="secondary"
                                       className="text-[10px] uppercase bg-muted text-muted-foreground"
                                     >
+                                    <Badge variant="secondary" className="text-overline bg-slate-100 text-slate-500">
                                       Obrigatório
                                     </Badge>
                                   )}
@@ -562,6 +567,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                       className={cn(
                                         'text-[10px] font-bold uppercase',
                                         status.result?.valid ? 'text-success' : 'text-warning'
+                                        'text-overline',
+                                        status.result?.valid ? 'text-success' : 'text-amber-600'
                                       )}
                                     >
                                       {status.result?.valid ? 'Validado' : 'Enviado'}
@@ -602,12 +609,15 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                     <div className="flex justify-between pt-6 border-t border-border">
                       <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
+                    <div className="flex flex-col-reverse gap-3 pt-6 border-t border-slate-100 sm:flex-row sm:justify-between">
+                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 w-full rounded-xl sm:w-auto">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
                         onClick={() => markDocsUploaded.mutate()}
                         disabled={markDocsUploaded.isPending}
-                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="h-14 w-full rounded-2xl px-6 font-bold shadow-glow sm:w-auto sm:px-10"
                       >
                         Tudo Pronto <ArrowRight className="w-5 h-5 ml-2" />
                       </Button>
@@ -656,6 +666,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                     <div className="flex justify-between pt-6 border-t border-border">
                       <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
+                    <div className="flex flex-col-reverse gap-3 pt-6 border-t border-slate-100 sm:flex-row sm:justify-between">
+                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 w-full rounded-xl sm:w-auto">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
@@ -663,9 +675,12 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         disabled={signContract.isPending || !signature}
                         className={cn(
                           ' px-10 rounded-2xl text-lg font-bold transition-all',
+                          'h-14 w-full rounded-2xl px-6 font-bold transition-all sm:w-auto sm:px-10',
                           signature
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
                             : 'bg-muted text-muted-foreground'
+                          'h-14 px-10 rounded-2xl text-lg font-bold transition-all',
+                          !signature && 'bg-slate-200 text-slate-400'
                         )}
                       >
                         {signContract.isPending ? (
@@ -712,12 +727,14 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         </div>
                         <div className="flex gap-3 items-center opacity-50">
                           <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">
+                          <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-caption font-bold">
                             2
                           </div>
                           <p className="text-xs font-medium">Envio ao eSocial</p>
                         </div>
                         <div className="flex gap-3 items-center opacity-50">
                           <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">
+                          <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-caption font-bold">
                             3
                           </div>
                           <p className="text-xs font-medium">Liberação de acessos aos sistemas</p>

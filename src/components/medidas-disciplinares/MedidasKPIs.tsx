@@ -25,7 +25,10 @@ const kpis = [
     icon: AlertTriangle,
     color: 'text-foreground',
     bgColor: 'bg-muted/50',
-    borderColor:'border-border', tooltip:'Total de medidas disciplinares registradas', }, {
+    borderColor: 'border-border/40',
+    tooltip: 'Total de medidas disciplinares registradas',
+  },
+  {
     key: 'advertenciasVerbais' as const,
     label: 'Adv. Verbais',
     icon: FileWarning,
@@ -90,6 +93,7 @@ export function MedidasKPIs({ stats }: MedidasKPIsProps) {
                   <Card
                     className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}
                   >
+                    <CardContent className="p-4">
                     <CardContent className="pt-4 pb-3 px-4">
                       <div className="flex items-center justify-between mb-2">
                         <Icon className={`h-4 w-4 ${kpi.color}`} />

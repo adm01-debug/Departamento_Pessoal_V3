@@ -82,11 +82,13 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
     >
       <DialogTrigger asChild>
         <Button size="sm" variant="outline" className="rounded-xl gap-1.5 font-body" disabled={!folhaId}>
+        <Button size="sm" className="rounded-xl gap-1.5 font-body" disabled={!folhaId}>
           <Landmark className="h-4 w-4" />
           Pagar Salários
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-xl overflow-hidden p-0 gap-0 border-border">
+      <DialogContent size="md" className="overflow-hidden p-0 gap-0 border-border/40">
         <div className="bg-gradient-to-r from-success to-primary p-6 text-white">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs">

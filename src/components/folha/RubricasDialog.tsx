@@ -186,6 +186,7 @@ export function RubricasDialog() {
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto shadow-elevated">
+      <DialogContent size="xl" className="max-h-[80vh] overflow-y-auto rounded-2xl shadow-elevated">
         <DialogHeader>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <DialogTitle className="flex items-center gap-2">
@@ -349,21 +350,21 @@ export function RubricasDialog() {
                       {rubrica.incide_inss ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
                       )}
                     </TableCell>
                     <TableCell className="text-center">
                       {rubrica.incide_fgts ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
                       )}
                     </TableCell>
                     <TableCell className="text-center">
                       {rubrica.incide_irrf ? (
                         <Check className="h-3.5 w-3.5 mx-auto text-success" />
                       ) : (
-                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground" />
+                        <X className="h-3.5 w-3.5 mx-auto text-muted-foreground/30" />
                       )}
                     </TableCell>
                     <TableCell className="text-right">

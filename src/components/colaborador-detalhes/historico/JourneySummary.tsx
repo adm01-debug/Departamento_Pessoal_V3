@@ -3,6 +3,7 @@ import { BarChart3 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { dataLocalDoEvento } from './eventDate';
+import { dataLocal } from '@/utils/dateLocal';
 
 const TIPO_CONTRATO_LABEL: Record<string, string> = {
   clt: 'CLT',
@@ -17,7 +18,7 @@ const TIPO_CONTRATO_LABEL: Record<string, string> = {
 // (ColaboradorDetalhesPage.tsx) — derivado da data de admissão real.
 function formatTempoCasa(dataAdmissao?: string | null): string | null {
   if (!dataAdmissao) return null;
-  const inicio = new Date(dataAdmissao);
+  const inicio = dataLocal(dataAdmissao);
   if (Number.isNaN(inicio.getTime())) return null;
   const hoje = new Date();
   let anos = hoje.getFullYear() - inicio.getFullYear();
@@ -68,7 +69,9 @@ export function JourneySummary({ colaborador, totalEventos, ultimaMovimentacao }
     : null;
 
   return (
-    <Card className="rounded-xl">
+    <Card className="rounded-xl border-border/30">
+      <CardHeader className="p-4 pb-1.5">
+        <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
       <CardHeader className="pt-4 pb-1.5">
         <CardTitle className="text-heading flex items-center gap-2.5">
           <BarChart3 className="h-5 w-5 text-primary" /> Resumo da Jornada

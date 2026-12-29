@@ -59,7 +59,7 @@ export function GestaoRegistrosPonto() {
       const { data, error } = await supabase
         .from('registros_ponto')
         .select(
-          '*, colaborador:colaboradores!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
+          '*, colaborador:colaboradores_publicos!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
         )
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
@@ -77,7 +77,7 @@ export function GestaoRegistrosPonto() {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
         .from('batidas_ponto')
-        .select('*, colaborador:colaboradores(nome_completo)')
+        .select('*, colaborador:colaboradores_publicos(nome_completo)')
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
         .lte('data', filtroFim);
@@ -251,6 +251,7 @@ export function GestaoRegistrosPonto() {
                           value={tipoExcecao}
                           onChange={(e) => setTipoExcecao(e.target.value)}
                           className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-ring"
+                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-caption shadow-xs focus:ring-1 focus:ring-primary"
                         >
                           <option value="todas">Todas as Batidas</option>
                           <option value="atrasos">Apenas Atrasos</option>
@@ -265,6 +266,7 @@ export function GestaoRegistrosPonto() {
                           value={filtroOrigem}
                           onChange={(e) => setFiltroOrigem(e.target.value as 'todas' | 'relogio' | 'outras')}
                           className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-ring"
+                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-caption shadow-xs focus:ring-1 focus:ring-primary"
                         >
                           <option value="todas">Todas as origens</option>
                           <option value="relogio">Relógio</option>
@@ -335,7 +337,8 @@ export function GestaoRegistrosPonto() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
+                      className="px-2 text-[10px] text-primary hover:bg-primary/20"
+                      className="h-7 px-2 text-caption text-primary hover:bg-primary/20"
                       disabled={aprovarLote.isPending}
                       onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >

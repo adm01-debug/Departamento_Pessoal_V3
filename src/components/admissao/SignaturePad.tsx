@@ -92,7 +92,7 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
           onTouchEnd={stopDrawing}
         />
         {isEmpty && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-muted-foreground text-sm font-medium">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-muted-foreground/40 text-sm font-medium">
             Assine aqui
           </div>
         )}
@@ -107,6 +107,7 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
           <Eraser className="w-4 h-4 mr-2" /> Limpar
         </Button>
         <div className="flex-1 text-[10px] text-muted-foreground bg-muted/20 p-2 rounded-lg border border-border leading-tight">
+        <div className="flex-1 text-caption text-muted-foreground bg-muted/20 p-2 rounded-lg border border-border/10 leading-tight">
           Certificado digitalmente via Lovable Cloud com validade jurídica (MP 2.200-2/2001).
         </div>
         {!isEmpty && (

@@ -26,13 +26,10 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { DIAS_MAXIMO, formatarPrazo, validarRegraRetencao, type RegraRetencaoValores } from './retencaoRegra';
 
 /**
- * RETENÇÃO DE LOGS — a única tela sobre o que a limpeza do sistema apaga.
+ * RETENÇÃO DE LOGS — prazos de referência de `lgpd_retencao_logs`.
  *
- * As regras de `lgpd_retencao_logs` já valiam em produção sem nenhuma tela:
- * `run_lgpd_purge` as lê e a edge `limpeza` a dispara pelo botão do Morning
- * Briefing (src/components/dashboard/MorningBriefing.tsx:298). Ninguém
- * conseguia ver quais tabelas seriam apagadas, nem esticar um prazo exigido por
- * lei, nem desligar uma regra antes de clicar. Escrita é de admin pela policy
+ * O expurgo está desligado (guardar tudo, para sempre): `run_lgpd_purge` recusa
+ * e só simula, então nada aqui apaga registro. Escrita é de admin pela policy
  * `Admins gerenciam retencao de logs`.
  */
 export function RetencaoLogsPanel() {
@@ -115,6 +112,7 @@ export function RetencaoLogsPanel() {
       <Card className="rounded-2xl">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="text-heading flex items-center gap-2 font-heading">
             <Clock className="h-4 w-4" />
             Prazos de expurgo de log
           </CardTitle>
@@ -123,8 +121,8 @@ export function RetencaoLogsPanel() {
           <div className="flex items-start gap-3 rounded-xl border border-warning/40 bg-warning/5 p-3">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
             <p className="text-sm font-body text-muted-foreground" data-testid="aviso-retencao-logs">
-              Cada regra ligada apaga em definitivo os registros mais antigos que o prazo, na próxima limpeza do
-              sistema. Não há desfazer nem lixeira.
+              O expurgo está desligado: os registros do sistema são guardados para sempre. Os prazos abaixo são só
+              referência e não apagam nada.
             </p>
           </div>
 
@@ -136,13 +134,13 @@ export function RetencaoLogsPanel() {
             <EstadoErroConsulta
               variante="compacto"
               titulo="Não foi possível carregar os prazos de retenção"
-              descricao="Sem a lista, não é possível afirmar o que a limpeza do sistema apagaria."
+              descricao="Nenhum registro é apagado enquanto isso: o expurgo está desligado."
               onTentarNovamente={() => refetch()}
               data-testid="erro-retencao-logs"
             />
           ) : (regras ?? []).length === 0 ? (
             <p className="p-6 text-center text-sm font-body text-muted-foreground" data-testid="retencao-logs-vazio">
-              Nenhuma regra cadastrada — a limpeza do sistema não apaga log nenhum por prazo.
+              Nenhum prazo cadastrado. O sistema não apaga log nenhum por prazo.
             </p>
           ) : (
             <>
@@ -209,7 +207,7 @@ export function RetencaoLogsPanel() {
           <DialogHeader>
             <DialogTitle>Prazo de {emEdicao?.tabela}</DialogTitle>
             <DialogDescription>
-              Registros com {emEdicao?.coluna_data} mais antigo que o prazo são apagados na próxima limpeza do sistema.
+              Referência contada por {emEdicao?.coluna_data}. Nenhum registro é apagado: o expurgo está desligado.
             </DialogDescription>
           </DialogHeader>
 

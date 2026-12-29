@@ -53,7 +53,8 @@ function FiltroSelect({
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger
           aria-label={label}
-          className="h-9 h-11 w-full rounded-xl border-border bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-xl border-border bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 sm:h-9 w-full rounded-lg border-border/60 bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <div className="flex min-w-0 flex-col items-start gap-0.5 text-left">
             <span className="text-[9.5px] uppercase leading-none tracking-[0.08em] text-muted-foreground">{label}</span>
@@ -109,7 +110,8 @@ export function TrilhasFiltros({
             onChange={(event) => onBusca(event.target.value)}
             placeholder="Buscar trilhas por nome, categoria ou palavra-chave..."
             aria-label="Buscar trilhas"
-            className="h-9 h-11 rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
+            className="rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
+            className="h-11 sm:h-9 rounded-lg border-border/60 bg-card pl-10 pr-9 text-[12.5px]"
           />
           {busca && (
             <button

@@ -20,6 +20,7 @@ import { loggerService } from '@/services/loggerService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 const BUCKET = 'documentos';
 
@@ -150,6 +151,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
+          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <DialogTitle>Adicionar Novo Documento</DialogTitle>
             </DialogHeader>
@@ -246,6 +248,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
               documentos.map((doc) => (
                 <TableRow key={doc.id} className="group transition-colors hover:bg-muted/10">
                   <TableCell className="pl-6">
+                  <TableCell className=" pl-6">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-primary/10 rounded-lg">
                         <FileText className="h-5 w-5 text-primary" />
@@ -265,12 +268,10 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                     {doc.data_validade ? (
                       <span
                         className={
-                          new Date(doc.data_validade) < new Date()
-                            ? 'text-destructive font-bold'
-                            : 'text-success font-bold'
+                          doc.data_validade < todayLocalISO() ? 'text-destructive font-bold' : 'text-success font-bold'
                         }
                       >
-                        {format(new Date(doc.data_validade), 'dd/MM/yyyy', { locale: ptBR })}
+                        {format(dataLocal(doc.data_validade), 'dd/MM/yyyy', { locale: ptBR })}
                       </span>
                     ) : (
                       <span className="text-muted-foreground opacity-50">—</span>

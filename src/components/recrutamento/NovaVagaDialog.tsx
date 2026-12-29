@@ -131,7 +131,8 @@ const ETAPAS: { id: EtapaNovaVaga; titulo: string; resumo: string; tom: Tom; ico
 ];
 
 /** Skin comum dos campos de texto (altura/padding/raio; cor herda do tema). */
-const CAMPO ='h-10 rounded-xl border-border bg-background/60 text-control focus-visible:ring-primary/30';
+const CAMPO = 'h-10 rounded-xl border-border bg-background/60 text-control focus-visible:ring-primary/30';
+const CAMPO = 'h-10 rounded-xl border-border/60 bg-background/60 text-control focus-visible:ring-ring';
 
 /** Ícones de cada modalidade (o mesmo trio no seletor e na prévia). */
 const ICONE_MODALIDADE: Record<string, LucideIcon> = {
@@ -421,7 +422,7 @@ function CampoLista({
           disabled={limiteAtingido}
           maxLength={LIMITES.lista.item}
           autoComplete="off"
-          className="h-6 min-w-[140px] flex-1 bg-transparent text-[12px] text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          className="h-6 min-w-[140px] flex-1 bg-transparent text-[12px] text-foreground outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed"
         />
       </div>
     </div>
@@ -492,7 +493,7 @@ function PassosAssistente({
               <span
                 className={cn(
                   'hidden shrink-0 text-[10px] font-semibold uppercase tabular-nums tracking-[0.08em] sm:block',
-                  ativa ? 'text-primary' : 'text-muted-foreground'
+                  ativa ? 'text-primary' : 'text-muted-foreground/60'
                 )}
               >
                 {passo.id}/3
@@ -735,7 +736,7 @@ function PassoInformacoes({
                 type="button"
                 onClick={() => setCampo('localizacao', '')}
                 aria-label="Limpar localização"
-                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground/70 transition-colors hover:bg-muted/60 hover:text-foreground"
               >
                 <X aria-hidden className="h-3 w-3" />
               </button>
@@ -826,7 +827,9 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           aria-invalid={erros.descricao ? true : undefined}
           aria-describedby={erros.descricao ? 'vaga-descricao-erro' : undefined}
           className={cn(
-'min-h-[110px] resize-y rounded-xl border-border bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',             erros.descricao && 'border-destructive/60'
+            'min-h-[110px] resize-y rounded-xl border-border bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',
+            'min-h-[110px] resize-y rounded-xl border-border/60 bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-ring',
+            erros.descricao && 'border-destructive/60'
           )}
         />
         <div className="flex items-center justify-between gap-2">
@@ -1189,6 +1192,9 @@ export function NovaVagaDialog({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col rounded-3xl border-border bg-card shadow-2xl"
+      className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col border-border/40 bg-card shadow-2xl"
+      size="lg"
+      className="flex max-h-[88dvh] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       {/* 1 · CABEÇALHO — identidade da janela + etapa atual. */}

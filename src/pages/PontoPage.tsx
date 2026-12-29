@@ -547,13 +547,32 @@ export default function PontoPage() {
       >
         {/* Aviso em uma linha: como caixa de 70px ele era a primeira coisa que
             quem abre a tela para bater o ponto via. Sem fundo, borda nem padding. */}
-        <div className="h-5 flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
           <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <p>ambiente certificado MTP 671/21</p>
           <p className="hidden md:inline">
             — integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
           </p>
           <div className="hidden items-center gap-2 md:flex">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6 bg-primary/5 border border-primary/20 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-primary/20 rounded-xl text-primary">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                Ambiente Certificado MTP 671/21
+              </p>
+              <p className="text-caption text-muted-foreground">
+                Integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
             <Badge
               variant="outline"
               className="text-caption font-bold bg-success/10 text-success border-success/30 px-2 py-1"

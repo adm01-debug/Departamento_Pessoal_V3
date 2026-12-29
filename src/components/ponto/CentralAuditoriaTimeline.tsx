@@ -205,6 +205,8 @@ export function CentralAuditoriaTimeline({
 
       <footer className="mt-auto flex flex-col gap-1.5 border-t border-border px-3.5 py-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11px] text-muted-foreground tabular-nums">
+      <footer className="mt-auto flex flex-col gap-1.5 border-t border-border/50 px-3.5 py-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-body text-numeric text-muted-foreground tabular-nums">
           {total === 0 ? '0 evento' : `${faixa.inicio}–${faixa.fim} de ${total} evento${total === 1 ? '' : 's'}`}
         </p>
 
@@ -233,7 +235,9 @@ export function CentralAuditoriaTimeline({
                 aria-current={numero === paginaAtual ? 'page' : undefined}
                 aria-label={`Página ${numero}`}
                 className={cn(
-'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',                   numero === paginaAtual
+                  'h-7 w-7 rounded-lg text-[11.5px] font-semibold tabular-nums transition-colors duration-base',
+                  'h-7 w-7 rounded-lg text-body text-numeric font-semibold tabular-nums transition-colors duration-fast',
+                  numero === paginaAtual
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                 )}
@@ -336,6 +340,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
 
         <span className="flex shrink-0 items-center gap-2">
           <span className="hidden items-center gap-1 rounded-full border border-border bg-muted/30 px-2 py-0.5 text-[10px] text-muted-foreground @min-[760px]:inline-flex">
+          <span className="hidden items-center gap-1 rounded-full border border-border/40 bg-muted/30 px-2 py-0.5 text-caption text-muted-foreground @min-[760px]:inline-flex">
             <Layers className="h-2.5 w-2.5" aria-hidden="true" />
             {rotuloDoRecurso(evento.tabela)}
           </span>
@@ -381,7 +386,8 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
       <p className="text-xs font-medium">{titulo}</p>
       <p className="max-w-[300px] text-caption leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="h-7 mt-1  text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="mt-1  text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="mt-1 h-7 text-control" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}

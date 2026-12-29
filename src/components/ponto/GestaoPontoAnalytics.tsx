@@ -459,6 +459,8 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                 </div>
                 <div className="bg-background/50 p-3 rounded-xl border border-border">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
+                <div className="bg-background/50 p-3 rounded-xl border border-border/50">
+                  <p className="text-caption text-muted-foreground leading-relaxed">
                     A CLT exige 11h consecutivas de descanso entre jornadas. O sistema detectou possíveis violações que
                     podem gerar horas extras a 100%.
                   </p>
@@ -482,6 +484,8 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                 </div>
                 <div className="bg-background/50 p-3 rounded-xl border border-border">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
+                <div className="bg-background/50 p-3 rounded-xl border border-border/50">
+                  <p className="text-caption text-muted-foreground leading-relaxed">
                     Jornadas acima de 10h diárias são proibidas por lei, salvo exceções específicas. Mantenha o
                     monitoramento ativo.
                   </p>
@@ -502,6 +506,8 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                 </div>
                 <div className="bg-background/50 p-3 rounded-xl border border-border">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
+                <div className="bg-background/50 p-3 rounded-xl border border-border/50">
+                  <p className="text-caption text-muted-foreground leading-relaxed">
                     Intervalos inferiores a 1h (para jornadas acima de 6h) são passíveis de indenização. Automatize
                     alertas para os gestores.
                   </p>

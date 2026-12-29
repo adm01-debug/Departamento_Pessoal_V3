@@ -140,6 +140,8 @@ export function TotaisHorasCard({ resumo, periodoAtivo, index = 0 }: TotaisHoras
 
           <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border pt-[6px]">
             <p className="text-[11px] text-muted-foreground">Saldo do período</p>
+          <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border/40 pt-[6px]">
+            <p className="text-caption text-muted-foreground">Saldo do período</p>
             <p
               className={cn(
                 'text-[13px] font-semibold tabular-nums',

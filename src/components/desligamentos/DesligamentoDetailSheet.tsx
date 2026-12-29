@@ -415,6 +415,8 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   {nome}
                 </SheetTitle>
                 <p className="mt-1 flex items-center gap-1.5 truncate text-caption text-muted-foreground">
+                <SheetTitle className="truncate leading-tight text-foreground">{nome}</SheetTitle>
+                <p className="mt-1 flex items-center gap-1.5 truncate text-[11px] text-muted-foreground">
                   <Briefcase className="h-3 w-3 shrink-0" />
                   <span className="truncate">{cargo}</span>
                   <span className="shrink-0 text-border">•</span>
@@ -437,6 +439,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
         <Tabs defaultValue="detalhes" className="flex min-h-0 flex-1 flex-col">
           <div className="shrink-0 px-5 pt-4">
             <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border bg-card/40 p-1">
+            <TabsList className="grid w-full grid-cols-3 gap-1 border border-border/40 p-1">
               <TabsTrigger
                 value="detalhes"
                 className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
@@ -690,7 +693,8 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     size="sm"
                     variant="ghost"
                     onClick={() => setMostrarBaseCalculo((v) => !v)}
-                    className="h-7 shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
+                    className="shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
+                    className="h-7 shrink-0 gap-1 px-2 font-body text-caption text-muted-foreground hover:text-foreground"
                   >
                     <Info className="h-3 w-3" />
                     {mostrarBaseCalculo ? 'Ocultar base' : 'Ver base de cálculo'}
@@ -699,6 +703,8 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
               >
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card/40 p-2.5">
                   <span className="flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-border/40 bg-card/40 p-2.5">
+                  <span className="flex min-w-0 items-center gap-1.5 text-caption text-muted-foreground">
                     <History className="h-3 w-3 shrink-0" />
                     <span className="truncate">
                       {d.updated_at
@@ -898,6 +904,8 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 {homologacaoFinalizada && !pagamentoRegistrado && d.assinado_empresa && d.assinado_colaborador && (
                   <div className="space-y-2 rounded-md border border-border p-2.5">
                     <Label htmlFor="comprovante-pagamento" className="text-[11px] font-body">
+                  <div className="space-y-2 rounded-md border border-border/60 p-2.5">
+                    <Label htmlFor="comprovante-pagamento" className="text-control font-body">
                       Comprovante do pagamento (opcional)
                     </Label>
                     <Input
@@ -1062,6 +1070,8 @@ function MetaCard({
     <EntradaPresenca>
       <motion.div {...entradaCard(index)} className="min-w-0 rounded-xl border border-border bg-card/40 p-2.5">
         <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-wide text-muted-foreground">
+      <motion.div {...entradaCard(index)} className="min-w-0 rounded-xl border border-border/40 bg-card/40 p-2.5">
+        <span className="flex items-center gap-1.5 text-overline text-muted-foreground">
           <Icon className="h-3 w-3 shrink-0" />
           {label}
         </span>

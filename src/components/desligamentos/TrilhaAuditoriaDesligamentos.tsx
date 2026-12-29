@@ -494,6 +494,8 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   Trilha de Auditoria
                 </h2>
                 <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
+                <h2 className="text-heading text-foreground">Trilha de Auditoria</h2>
+                <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
                   Histórico completo de ações realizadas no módulo de desligamentos.
                 </p>
                 {/* `flex-wrap` (e não `truncate`): com pouca largura a linha de
@@ -535,7 +537,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   className="h-10 w-[102px] border-0 bg-transparent px-1 text-xs"
                   aria-label="Data inicial do período"
                 />
-                <span className="text-muted-foreground" aria-hidden>
+                <span className="text-muted-foreground/60" aria-hidden>
                   –
                 </span>
                 <DatePicker
@@ -1062,7 +1064,7 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
           {meta.transicao ? (
             <p className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[12px]">
               <span className="text-muted-foreground">{meta.de}</span>
-              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
+              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
               <span
                 className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-badge font-medium', meta.badge)}
               >
@@ -1076,8 +1078,10 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
                 meta.destaque
                   ? 'text-[14px] font-semibold tabular-nums leading-snug text-foreground'
                   : meta.tecnico
-                    ?'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
-                    :'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
+                    ? 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
+                    : 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
+                    ? 'inline-flex max-w-full items-center rounded-full border border-border/40 bg-muted/40 px-2 py-0.5 font-mono text-caption text-foreground [overflow-wrap:anywhere]'
+                    : 'inline-flex max-w-full items-center rounded-full border border-border/40 bg-muted/40 px-2 py-0.5 text-caption font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
               )}
               title={meta.valor}
             >
@@ -1142,7 +1146,8 @@ function AcaoEvento({
       <button
         type="button"
         onClick={onVerDetalhes}
-        className="h-9 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
+        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-[11.5px] font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
+        className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-info/35 bg-background/60 px-3 text-caption font-medium text-info transition-colors duration-200 hover:border-info/55 hover:bg-info/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring group-hover:border-info/45 group-hover:bg-info/10"
       >
         Ver detalhes
         <ArrowRight className="h-3.5 w-3.5" />
@@ -1235,6 +1240,8 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
         <BlocoTrilha key="alteracoes" titulo={`Alterações (${alteracoes.length})`} icone={ArrowRightLeft}>
           <div className="overflow-hidden rounded-xl border border-border">
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 border-b border-border bg-muted/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="overflow-hidden rounded-xl border border-border/40">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 border-b border-border/40 bg-muted/30 px-3 py-1.5 text-overline text-muted-foreground">
               <span>Campo</span>
               <span>Antes</span>
               <span>Depois</span>
@@ -1263,6 +1270,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
           size="sm"
           onClick={() => onCopiar(evento)}
           className="h-8 gap-1.5 rounded-xl border-border text-[11px]"
+          className="h-8 gap-1.5 rounded-xl border-border/40 text-caption"
         >
           <Copy className="h-3.5 w-3.5" /> Copiar dados do evento
         </Button>
@@ -1300,6 +1308,8 @@ function BlocoTrilha({
   return (
     <section className="rounded-xl border border-border bg-muted/10 p-3">
       <h4 className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+    <section className="rounded-xl border border-border/40 bg-muted/10 p-3">
+      <h4 className="mb-2 flex items-center gap-1.5 text-overline text-muted-foreground">
         <Icone className="h-3 w-3" /> {titulo}
       </h4>
       {children}
@@ -1324,6 +1334,7 @@ function JsonTrilha({ titulo, valor }: { titulo: string; valor: Record<string, u
       <span className="mb-1 block text-overline text-muted-foreground">{titulo}</span>
       {valor ? (
         <pre className="max-h-[180px] overflow-auto rounded-lg border border-border bg-muted/40 p-2 font-mono text-[10px] leading-relaxed text-foreground/80">
+        <pre className="max-h-[180px] overflow-auto rounded-lg border border-border/30 bg-muted/40 p-2 font-mono text-caption leading-relaxed text-foreground/80">
           {JSON.stringify(valor, null, 2)}
         </pre>
       ) : (

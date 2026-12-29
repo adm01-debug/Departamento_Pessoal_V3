@@ -4,18 +4,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import {
-  Activity,
-  Database,
-  Server,
-  ShieldCheck,
-  AlertTriangle,
-  Bell,
-  Zap,
-  Trash2,
-  Loader2,
-  ChevronRight,
-} from 'lucide-react';
+import { Activity, Database, Server, ShieldCheck, AlertTriangle, Bell, Zap, Loader2, ChevronRight } from 'lucide-react';
 import { useSystemHealth } from '@/hooks/useSystemHealth';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -136,14 +125,6 @@ export function SystemStatusCard() {
       tooltip: dashboardTooltips.systemStatus.acoes.limparCache,
     },
     {
-      id: 'limpeza',
-      icon: Trash2,
-      label: 'Limpeza',
-      run: () => edgeFunctionsService.limpezaDados(),
-      msg: 'Limpeza concluída!',
-      tooltip: dashboardTooltips.systemStatus.acoes.limpeza,
-    },
-    {
       id: 'health',
       icon: Database,
       label: 'Saúde',
@@ -154,8 +135,8 @@ export function SystemStatusCard() {
   ];
 
   return (
-    <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border rounded-xl">
-      <CardHeader className="p-3 pb-1.5 space-y-0">
+    <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border border-border/60 rounded-xl">
+      <CardHeader className="p-4 pb-1.5 space-y-0">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-heading flex items-center gap-1.5 whitespace-nowrap">
             <Activity

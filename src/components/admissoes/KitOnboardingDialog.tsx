@@ -120,6 +120,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   IDÊNTICOS aos de antes. */}
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-[520px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-elevated"
+                className="fixed left-[50%] top-[50%] z-50 w-full max-w-modal-md -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-lg sm:rounded-lg"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"

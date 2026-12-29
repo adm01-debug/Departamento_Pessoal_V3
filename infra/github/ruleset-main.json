@@ -43,7 +43,8 @@
           { "context": "CodeQL & Audit" },
           { "context": "Playwright público (PR)" },
           { "context": "Build" },
-          { "context": "Revisão de dependências (PR)" }
+          { "context": "Revisão de dependências (PR)" },
+          { "context": "Mudanças de caminho (paths-filter)" }
         ]
       }
     }

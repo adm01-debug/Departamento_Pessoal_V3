@@ -203,6 +203,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
       <table className="w-full border-collapse text-xs font-body">
         <thead>
           <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+          <tr className="border-b border-border/30 bg-muted/20 text-overline text-muted-foreground">
             <th scope="col" className="px-3 py-2 text-left font-medium">
               Descrição
             </th>
@@ -462,6 +463,7 @@ export function ResultadoRescisao({
 
             <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
               <p className="border-b border-border bg-muted/20 px-3 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="border-b border-border/30 bg-muted/20 px-3 py-2 text-overline text-muted-foreground">
                 Memória de cálculo
               </p>
               <dl className="divide-y divide-border">
@@ -483,6 +485,7 @@ export function ResultadoRescisao({
               <table className="w-full border-collapse text-xs font-body">
                 <thead>
                   <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border/30 bg-muted/20 text-overline text-muted-foreground">
                     <th scope="col" className="px-3 py-1.5 text-left font-medium">
                       Base
                     </th>
@@ -527,7 +530,7 @@ export function ResultadoRescisao({
           <TabsContent value="historico" className="mt-0">
             {historico.length === 0 ? (
               <div className={cn(SUBCARD_INTERNO, 'border-dashed px-4 py-6 text-center')}>
-                <History className="mx-auto h-5 w-5 text-muted-foreground" />
+                <History className="mx-auto h-5 w-5 text-muted-foreground/60" />
                 <p className="mt-2 text-xs font-body text-muted-foreground">
                   Nenhum cálculo nesta sessão ainda. Cada simulação aparece aqui com o líquido apurado.
                 </p>
@@ -537,6 +540,7 @@ export function ResultadoRescisao({
                 <table className="w-full border-collapse text-xs font-body">
                   <thead>
                     <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                    <tr className="border-b border-border/30 bg-muted/20 text-overline text-muted-foreground">
                       <th scope="col" className="px-3 py-1.5 text-left font-medium">
                         Colaborador
                       </th>
@@ -606,7 +610,7 @@ export function ResultadoRescisao({
               <p className="text-pretty text-caption font-body leading-snug text-muted-foreground">
                 Cálculo realizado com base nos dados informados ({labelTipoRescisao(form.tipo)}). Confira as informações
                 antes de gerar o TRCT.
-                <span className="mt-0.5 block text-muted-foreground">
+                <span className="mt-0.5 block text-muted-foreground/80">
                   {dataCalculo}
                   {assinatura && ` · ${assinatura}`}
                 </span>

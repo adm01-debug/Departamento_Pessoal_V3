@@ -282,10 +282,16 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-3 bg-card rounded-xl border border-border">
                       <p className="text-[10px] uppercase font-bold text-muted-foreground">Horas Extras (Estimadas)</p>
-                      <p className="text-lg font-display font-bold text-success">Calculado</p>
-                    </div>
                     <div className="p-3 bg-card rounded-xl border border-border">
                       <p className="text-[10px] uppercase font-bold text-muted-foreground">DSR sobre Variáveis</p>
+                    <div className="p-3 bg-card rounded-xl border border-border/30">
+                      <p className="text-overline text-muted-foreground">Horas Extras (Estimadas)</p>
+                      <p className="text-lg font-display font-bold text-success">Calculado</p>
+                    </div>
+                    <div className="p-3 bg-card rounded-xl border border-border/30">
+                      <p className="text-overline text-muted-foreground">DSR sobre Variáveis</p>
+                      <p className="text-lg font-display font-bold text-success">Calculado</p>
+                    </div>
                       <p className="text-lg font-display font-bold text-success">Automático</p>
                     </div>
                   </div>

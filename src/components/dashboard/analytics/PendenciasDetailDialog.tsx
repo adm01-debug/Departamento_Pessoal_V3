@@ -44,7 +44,8 @@ import {
   ShieldCheck,
   Briefcase,
 } from 'lucide-react';
-import { exportPortaria671PDF, exportPontoCSV, type Portaria671Solicitacao } from '@/services/exportService';
+import { toast } from 'sonner';
+import type { Portaria671Solicitacao } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Pendencia } from '@/hooks/usePendencias';
@@ -114,6 +115,12 @@ export function PendenciasDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 rounded-2xl border-border shadow-2xl glass">
         <DialogHeader className="p-6 pb-4 border-b border-border bg-gradient-to-r from-primary/5 via-transparent to-transparent">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 border-border/40 shadow-2xl glass">
+      <DialogContent
+        size="xl"
+        className="max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 rounded-2xl border-border/40 shadow-2xl glass"
+      >
+        <DialogHeader className="p-6 pb-4 border-b border-border/10 bg-gradient-to-r from-primary/5 via-transparent to-transparent">
           <div className="flex items-center justify-between">
             <div>
               <DialogTitle className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
@@ -342,6 +349,8 @@ export function PendenciasDetailDialog({
                           <Tabs defaultValue="highlights" className="w-full">
                             <TabsList className="grid grid-cols-2 h-8 mb-3 bg-muted/50 p-1">
                               <TabsTrigger value="highlights" className="text-control py-1">
+                            <TabsList className="grid grid-cols-2 mb-3 p-1">
+                              <TabsTrigger value="highlights" className="text-[10px] py-1">
                                 Destaques Críticos
                               </TabsTrigger>
                               <TabsTrigger value="history" className="text-control py-1">
@@ -393,6 +402,8 @@ export function PendenciasDetailDialog({
                             <TabsContent value="history" className="mt-0">
                               <div className="p-4 rounded-xl bg-muted/20 border border-border">
                                 <div className="flex items-center justify-between text-[10px] mb-3 pb-2 border-b border-border">
+                              <div className="p-4 rounded-xl bg-muted/20 border border-border/10">
+                                <div className="flex items-center justify-between text-caption mb-3 pb-2 border-b border-border/5">
                                   <span className="font-bold text-muted-foreground uppercase">Campo</span>
                                   <span className="font-bold text-muted-foreground uppercase text-right">
                                     Comparação (De → Para)
@@ -441,7 +452,9 @@ export function PendenciasDetailDialog({
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
                                 });
-                                exportPortaria671PDF(item.raw!);
+                                void import('@/services/exportService')
+                                  .then(({ exportPortaria671PDF }) => exportPortaria671PDF(item.raw!))
+                                  .catch(() => toast.error('Não foi possível gerar o PDF. Tente de novo.'));
                               }}
                             >
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
@@ -455,10 +468,14 @@ export function PendenciasDetailDialog({
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
                                 });
-                                exportPontoCSV(
-                                  [item.raw as unknown as Record<string, unknown>],
-                                  `conformidade-${item.id.slice(0, 8)}.csv`
-                                );
+                                void import('@/services/exportService')
+                                  .then(({ exportPontoCSV }) =>
+                                    exportPontoCSV(
+                                      [item.raw as unknown as Record<string, unknown>],
+                                      `conformidade-${item.id.slice(0, 8)}.csv`
+                                    )
+                                  )
+                                  .catch(() => toast.error('Não foi possível gerar o CSV. Tente de novo.'));
                               }}
                             >
                               <FileJson className="h-3 w-3" /> Exportar CSV

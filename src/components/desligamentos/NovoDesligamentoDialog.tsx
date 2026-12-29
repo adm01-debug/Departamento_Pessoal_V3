@@ -136,6 +136,8 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
       onOpenChange={handleOpenChange}
       blocks={3}
       className="max-w-lg"
+      size="md"
+      className="rounded-2xl"
       contentClassName="p-5 space-y-3"
     >
       <motion.div variants={cascadeItemVariants}>

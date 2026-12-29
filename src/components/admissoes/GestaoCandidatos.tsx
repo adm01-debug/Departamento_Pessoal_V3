@@ -292,6 +292,8 @@ function CandidatoAvatar({ nome, className }: { nome?: string | null; className?
   return (
     <Avatar className={cn('h-8 w-8 border border-border', className)}>
       <AvatarFallback className="bg-primary/10 text-[11px] font-medium text-primary">{iniciais(nome)}</AvatarFallback>
+    <Avatar className={cn('h-8 w-8 border border-border/40', className)}>
+      <AvatarFallback className="bg-primary/10 text-caption font-medium text-primary">{iniciais(nome)}</AvatarFallback>
     </Avatar>
   );
 }
@@ -363,6 +365,8 @@ function ResponsavelCell({ nome }: { nome: string }) {
     <div className="flex items-center gap-2">
       <Avatar className="h-6 w-6 border border-border">
         <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
+      <Avatar className="h-6 w-6 border border-border/40">
+        <AvatarFallback className="bg-muted text-caption font-medium text-muted-foreground">
           {iniciais(nome)}
         </AvatarFallback>
       </Avatar>
@@ -1028,6 +1032,8 @@ function CardsCandidatos({
               <div className="flex flex-1 items-center gap-2">
                 <Avatar className="h-6 w-6 shrink-0 border border-border">
                   <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
+                <Avatar className="h-6 w-6 shrink-0 border border-border/40">
+                  <AvatarFallback className="bg-muted text-caption font-medium text-muted-foreground">
                     {iniciais(responsavel)}
                   </AvatarFallback>
                 </Avatar>

@@ -162,6 +162,8 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
       {apuracoes.length > 0 && (
         <div className="mt-[7px] border-t border-border pt-[6px]">
           <p className="mb-[4px] text-[10px] font-medium text-muted-foreground">Vencido ou acima do teto (a pagar)</p>
+        <div className="mt-[7px] border-t border-border/40 pt-[6px]">
+          <p className="mb-[4px] text-caption font-medium text-muted-foreground">Vencido ou acima do teto (a pagar)</p>
           <ul className="flex flex-col">
             {apuracoes.slice(0, LIMITE_VISIVEL).map((apuracao) => (
               <li key={apuracao.id} className="flex min-w-0 items-center gap-[7px] py-[3px] first:pt-0">
@@ -193,6 +195,8 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
       {restantes > 0 && (
         <div className="mt-[7px] flex items-center justify-between gap-[8px] border-t border-border pt-[6px]">
           <p className="text-[10px] text-muted-foreground">
+        <div className="mt-[7px] flex items-center justify-between gap-[8px] border-t border-border/40 pt-[6px]">
+          <p className="text-caption text-muted-foreground">
             + {restantes} {restantes === 1 ? 'outro colaborador' : 'outros colaboradores'}
           </p>
 

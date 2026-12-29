@@ -175,6 +175,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
           </Button>
           <Button
             variant="outline"
+            variant="default"
             className="flex-1 rounded-xl gap-2 font-body text-xs h-9"
             onClick={() => setShowConciliation(!showConciliation)}
           >

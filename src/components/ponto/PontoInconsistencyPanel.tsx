@@ -244,6 +244,8 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                   <div>
                     <p className="text-sm font-bold text-foreground">Tudo em conformidade!</p>
                     <p className="text-[10px] text-muted-foreground">
+                    <p className="text-sm font-bold text-success-foreground">Tudo em conformidade!</p>
+                    <p className="text-caption text-muted-foreground">
                       {resolvedIds.length} inconsistência(s) tratada(s) ou ocultada(s) nesta tela.
                     </p>
                   </div>
@@ -264,9 +266,15 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
       <CardHeader className="py-3 px-4 flex flex-row items-center justify-between space-y-0">
         <CardTitle className="text-sm font-display flex items-center gap-2 text-foreground">
           <Zap className="h-4 w-4 fill-warning text-warning" />
+        <CardTitle className="text-heading font-display flex items-center gap-2 text-warning-foreground">
+          <Zap className="h-4 w-4 fill-warning" />
           Insights de Inteligência: {inconsistencies.length} Conflitos Identificados
         </CardTitle>
         <Badge variant="outline" className="text-[10px] bg-warning/20 border-warning/30 text-foreground animate-pulse">
+        <Badge
+          variant="outline"
+          className="text-caption bg-warning/20 border-warning/30 text-warning-foreground animate-pulse"
+        >
           Resolução Assistida Ativa
         </Badge>
       </CardHeader>
@@ -317,7 +325,8 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg"
+                      className="text-[9px] px-2 gap-1 rounded-lg"
+                      className="h-7 text-caption px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -329,6 +338,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       size="sm"
                       variant="outline"
                       className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
+                      className="h-7 text-caption px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
@@ -361,7 +371,8 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <Button
                 variant="link"
                 size="sm"
-                className="h-6 text-[10px] p-0 hovre:no-underline"
+                className="text-[10px] p-0 hovre:no-underline"
+                className="h-6 text-caption p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa

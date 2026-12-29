@@ -101,8 +101,8 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
   // página que cabe quase inteira num viewport) — 400px deixava o
   // gráfico com muito espaço morto acima/abaixo da linha de dados.
   return (
-    <Card className="flex h-[250px] flex-col overflow-hidden border rounded-xl">
-      <CardHeader className="flex flex-row items-start justify-between gap-3 p-3 pb-1.5 space-y-0">
+    <Card className="flex h-[250px] flex-col overflow-hidden border border-border/60 rounded-xl">
+      <CardHeader className="flex flex-row items-start justify-between gap-3 p-4 pb-1.5 space-y-0">
         <div className="min-w-0">
           {/* `text-base` (não `.text-heading`): `CardTitle` já injeta `text-2xl`
               na própria base (`cn()`), e uma classe customizada nossa perde

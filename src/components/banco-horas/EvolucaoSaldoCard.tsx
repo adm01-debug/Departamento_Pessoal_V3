@@ -208,6 +208,8 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
 
           <div className="mt-[7px] flex shrink-0 items-center justify-between gap-[10px] border-t border-border pt-[6px]">
             <p className="text-[11px] text-muted-foreground">Saldo no fim do recorte</p>
+          <div className="mt-[7px] flex shrink-0 items-center justify-between gap-[10px] border-t border-border/40 pt-[6px]">
+            <p className="text-caption text-muted-foreground">Saldo no fim do recorte</p>
             <p
               className={cn(
                 'text-[13px] font-semibold tabular-nums',
@@ -221,6 +223,8 @@ export function EvolucaoSaldoCard({ pontos, index = 0 }: EvolucaoSaldoCardProps)
       ) : (
         <div className="flex min-h-[96px] flex-1 items-center justify-center rounded-[9px] border border-dashed border-border">
           <p className="text-[11px] text-muted-foreground">Sem movimento no recorte selecionado.</p>
+        <div className="flex min-h-[96px] flex-1 items-center justify-center rounded-[9px] border border-dashed border-border/60">
+          <p className="text-caption text-muted-foreground">Sem movimento no recorte selecionado.</p>
         </div>
       )}
     </CartaoSecaoBancoHoras>

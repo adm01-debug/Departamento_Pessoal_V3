@@ -136,6 +136,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                         </div>
                         <div className="flex flex-col items-end gap-1">
                           <span className="text-[10px] font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded border border-border">
+                          <span className="text-caption font-mono text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded border border-border/30">
                             REF: {(log.registro_id || '—').slice(0, 8)}
                           </span>
                           <div className="flex items-center gap-1 text-caption text-success font-bold">
@@ -167,6 +168,8 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
                         <div className="flex items-center justify-between">
                           <div className="flex flex-wrap gap-2 text-[10px]">
                             <span className="flex items-center gap-1 text-muted-foreground bg-muted/40 px-2 py-0.5 rounded-full border border-border">
+                          <div className="flex flex-wrap gap-2 text-caption">
+                            <span className="flex items-center gap-1 text-muted-foreground bg-muted/40 px-2 py-0.5 rounded-full border border-border/20">
                               <Tag className="h-3 w-3" /> Entidade: {log.tabela}
                             </span>
                           </div>

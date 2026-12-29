@@ -229,8 +229,8 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
       onAnimationComplete={aoConcluirEntrada}
       className="h-full"
     >
-      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
-        <CardContent className="p-3 flex flex-1 flex-col gap-1">
+      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+        <CardContent className="flex flex-1 flex-col gap-1">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
               <BarChart3 className="h-3.5 w-3.5" />
@@ -314,6 +314,8 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
           ) : (
             <div className="mt-1 flex h-[145px] items-center justify-center rounded-lg border border-dashed border-border">
               <p className="text-[11px] text-muted-foreground font-body">Sem registros nos últimos 7 dias.</p>
+            <div className="mt-1 flex h-[145px] items-center justify-center rounded-lg border border-dashed border-border/60">
+              <p className="text-caption text-muted-foreground font-body">Sem registros nos últimos 7 dias.</p>
             </div>
           )}
         </CardContent>

@@ -21,8 +21,9 @@ export interface BackupRunRow {
 export interface StaleBackupRow {
   empresa_id: string | null;
   empresa_nome: string | null;
-  last_backup_at: string;
-  hours_since: number;
+  /** Nulo: nunca houve backup desta empresa. */
+  last_backup_at: string | null;
+  hours_since: number | null;
   records_backup: number | null;
   tables_backup: number | null;
 }
@@ -79,7 +80,8 @@ export function BackupHealthSection() {
               <p className="font-medium">Backup atrasado (mais de 24h)</p>
               {stale.data.map((s) => (
                 <p key={s.empresa_id ?? 'global'} className="text-muted-foreground">
-                  {s.empresa_nome ?? 'Sem empresa vinculada'} — último backup há {s.hours_since}h
+                  {s.empresa_nome ?? 'Sem empresa vinculada'} —{' '}
+                  {s.last_backup_at === null ? 'nunca houve backup registrado' : `último backup há ${s.hours_since}h`}
                 </p>
               ))}
             </div>

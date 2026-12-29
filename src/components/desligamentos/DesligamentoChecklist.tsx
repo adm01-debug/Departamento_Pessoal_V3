@@ -203,6 +203,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
 
           {!mostrarPendentes && !mostrarConcluidas && (
             <p className="rounded-xl border border-border bg-card/40 p-4 text-center text-[11px] text-muted-foreground">
+            <p className="rounded-xl border border-border/40 bg-card/40 p-4 text-center text-caption text-muted-foreground">
               Nenhuma tarefa neste filtro.
             </p>
           )}

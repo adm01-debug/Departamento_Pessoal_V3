@@ -161,6 +161,7 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
 
         {ultimaAtualizacao && (
           <p className="text-[10px] text-muted-foreground mt-3 pt-2 border-t border-border">
+          <p className="text-caption text-muted-foreground mt-3 pt-2 border-t border-border/20">
             Última atualização desta seção: {formatDate(ultimaAtualizacao)}
           </p>
         )}

@@ -1,3 +1,4 @@
+import { currentCompetenciaLocal, todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { formatCurrency } from '@/utils/format';
 import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
@@ -716,7 +717,7 @@ export default function ValesPage() {
                           <TableCell>{fmt(r.valor)}</TableCell>
                           <TableCell>{r.mes_referencia || '-'}</TableCell>
                           <TableCell>
-                            {r.data_recarga ? new Date(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
+                            {r.data_recarga ? dataLocal(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
                           </TableCell>
                           <TableCell>
                             <Badge variant={r.status === 'processado' ? 'default' : 'secondary'}>

@@ -563,7 +563,7 @@ export function CommandPalette({
       <>
         <p className="text-overline text-muted-foreground px-3 py-2 font-body">
           {title}
-          <span className="ml-1.5 text-muted-foreground">{items.length}</span>
+          <span className="ml-1.5 text-muted-foreground/40">{items.length}</span>
         </p>
         {items.map((item) => {
           globalIndex++;
@@ -605,6 +605,7 @@ export function CommandPalette({
                 )}
                 {item.shortcut && (
                   <kbd className="h-5 min-w-[20px] inline-flex items-center justify-center rounded border border-border bg-muted px-1.5 text-[10px] font-mono text-muted-foreground">
+                  <kbd className="h-5 min-w-[20px] inline-flex items-center justify-center rounded border border-border/50 bg-muted px-1.5 text-caption font-mono text-muted-foreground">
                     {item.shortcut}
                   </kbd>
                 )}
@@ -625,6 +626,8 @@ export function CommandPalette({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-[560px] p-0 gap-0 glass border-border overflow-hidden rounded-2xl">
+      <DialogContent className="sm:max-w-[560px] p-0 gap-0 glass border-border/50 overflow-hidden">
+      <DialogContent size="md" className="p-0 gap-0 glass border-border/50 overflow-hidden rounded-2xl">
         {/* Search input */}
         <div className="flex items-center gap-3 px-4 border-b border-border">
           <Search className="h-5 w-5 text-muted-foreground shrink-0" />
@@ -634,9 +637,10 @@ export function CommandPalette({
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
             placeholder="Buscar por nome, CPF, CNPJ, páginas..."
-            className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground"
+            className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground/50"
           />
           <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border bg-muted px-2 text-[11px] font-mono text-muted-foreground">
+          <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border/50 bg-muted px-2 text-caption font-mono text-muted-foreground">
             ESC
           </kbd>
         </div>
@@ -654,13 +658,13 @@ export function CommandPalette({
                       onClick={() => updateQuery(term)}
                       className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left hover:bg-accent/40 group transition-all"
                     >
-                      <Clock className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <Clock className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary transition-colors" />
                       <span className="text-sm font-body">{term}</span>
                     </button>
                   ))
                 ) : (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <Zap className="h-10 w-10 text-muted-foreground mb-3" />
+                    <Zap className="h-10 w-10 text-muted-foreground/20 mb-3" />
                     <p className="text-xs text-muted-foreground font-body">
                       Use ⌘K para encontrar pessoas e ferramentas rapidamente
                     </p>
@@ -679,7 +683,7 @@ export function CommandPalette({
                 <p className="text-sm text-muted-foreground font-body">
                   Nenhum resultado para "<span className="text-foreground font-medium">{query}</span>"
                 </p>
-                <p className="text-xs text-muted-foreground font-body mt-1">Tente buscar por nome, CPF ou CNPJ</p>
+                <p className="text-xs text-muted-foreground/60 font-body mt-1">Tente buscar por nome, CPF ou CNPJ</p>
               </motion.div>
             ) : (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-1">
@@ -695,11 +699,18 @@ export function CommandPalette({
         {/* Footer */}
         <div className="flex items-center justify-between px-4 py-2.5 border-t border-border bg-muted/30">
           <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-body">
-            <span className="flex items-center gap-1">
               <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↑↓</kbd> navegar
+              <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↵</kbd> selecionar
+        <div className="flex items-center justify-between px-4 py-2.5 border-t border-border/30 bg-muted/30">
+          <div className="flex items-center gap-3 text-caption text-muted-foreground font-body">
+            <span className="flex items-center gap-1">
+              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-caption">↑↓</kbd> navegar
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-[10px]">↵</kbd> selecionar
+              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-caption">↵</kbd> selecionar
+            <span className="flex items-center gap-1">
+            </span>
+            <span className="flex items-center gap-1">
             </span>
           </div>
           <div className="flex items-center gap-1.5 text-caption text-muted-foreground">

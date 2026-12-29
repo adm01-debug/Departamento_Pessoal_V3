@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { createErrorResponse, getCorsHeaders, handlePreflight, enforceOrigin } from '../_shared/contract.ts';
+import { createErrorResponse, createValidationErrorResponse, getCorsHeaders, handlePreflight, enforceOrigin } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
@@ -30,6 +31,23 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 const ALLOWED_EXT = new Set(['pdf', 'jpg', 'jpeg', 'png', 'webp']);
 const ALLOWED_TIPO = /^[a-z0-9_]{1,40}$/;
 
+const extensao = (file: File) => (file.name.split('.').pop() ?? '').toLowerCase();
+
+const FormSchema = z
+  .object({
+    tipo: z.string().regex(ALLOWED_TIPO, 'Tipo de documento inválido'),
+    file: z
+      .instanceof(File, { message: 'Arquivo ausente' })
+      .refine((f) => f.size > 0, 'Arquivo ausente')
+      .refine((f) => ALLOWED_EXT.has(extensao(f)), 'Extensão não permitida (pdf, jpg, png, webp)'),
+    ocr: z.string().optional(),
+    doc_type: z.string().optional(),
+  })
+  .refine((f) => f.ocr !== 'true' || isOcrDocType(f.doc_type ?? ''), {
+    message: 'Tipo de documento inválido para OCR',
+    path: ['doc_type'],
+  });
+
 export async function handler(req: Request): Promise<Response> {
   const preflight = handlePreflight(req);
   if (preflight) return preflight;
@@ -57,39 +75,28 @@ export async function handler(req: Request): Promise<Response> {
     if (!form) return createErrorResponse('Payload inválido (esperado multipart/form-data)', 400, 'BAD_REQUEST', undefined, req);
 
     const token = String(form.get('token') ?? '');
-    const tipo = String(form.get('tipo') ?? '');
-    const file = form.get('file');
 
     if (token.length < 16) {
       return createErrorResponse('Token inválido', 401, 'INVALID_TOKEN', undefined, req);
     }
-    if (!ALLOWED_TIPO.test(tipo)) {
-      return createErrorResponse('Tipo de documento inválido', 400, 'BAD_REQUEST', undefined, req);
-    }
-    if (!(file instanceof File) || file.size === 0) {
-      return createErrorResponse('Arquivo ausente', 400, 'BAD_REQUEST', undefined, req);
-    }
+    const entrada = FormSchema.safeParse({
+      tipo: form.get('tipo') ?? undefined,
+      file: form.get('file') ?? undefined,
+      ocr: form.get('ocr') ?? undefined,
+      doc_type: form.get('doc_type') ?? undefined,
+    });
+    if (!entrada.success) return createValidationErrorResponse(entrada.error, req);
+    const { tipo, file } = entrada.data;
     if (file.size > MAX_FILE_BYTES) {
       return createErrorResponse('Arquivo excede 10MB', 413, 'PAYLOAD_TOO_LARGE', undefined, req);
     }
 
-    const ext = (file.name.split('.').pop() ?? '').toLowerCase();
-    if (!ALLOWED_EXT.has(ext)) {
-      return createErrorResponse('Extensão não permitida (pdf, jpg, png, webp)', 400, 'BAD_REQUEST', undefined, req);
-    }
+    const ext = extensao(file);
 
     // OCR opcional, pedido junto do upload: o candidato não tem sessão e não
     // conseguiria ler o próprio arquivo depois (nenhuma policy concede SELECT a
     // `anon`). Só os tipos que a UI mapeia entram aqui.
-    const wantOcr = String(form.get('ocr') ?? '') === 'true';
-    let ocrDocType: OcrDocType | null = null;
-    if (wantOcr) {
-      const docType = String(form.get('doc_type') ?? '');
-      if (!isOcrDocType(docType)) {
-        return createErrorResponse('Tipo de documento inválido para OCR', 400, 'BAD_REQUEST', undefined, req);
-      }
-      ocrDocType = docType;
-    }
+    const ocrDocType = entrada.data.ocr === 'true' ? (entrada.data.doc_type as OcrDocType) : null;
 
     // Valida o token pelo hash (QA-038): a coluna em claro só existe nas linhas
     // legadas, que o backfill da migration 20261203280000 já cobriu. Consultar

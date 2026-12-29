@@ -131,18 +131,26 @@ export function FGTSDigitalDashboard({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Status Guia GFD</p>
+          <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
+            <p className="text-overline text-muted-foreground font-medium r">Status Guia GFD</p>
             <p className="font-semibold text-sm mt-1">
               {guiaAtual ? (STATUS_LABEL[guiaAtual.status ?? ''] ?? guiaAtual.status ?? 'Pendente') : 'Não registrada'}
             </p>
           </div>
           <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">Vencimento</p>
-            <p className="font-semibold text-sm mt-1">{formatarData(guiaAtual?.vencimento ?? null)}</p>
-          </div>
           <div className="p-3 rounded-xl bg-muted/20 border border-border">
             <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider">
               Registrado no FGTS Digital
             </p>
+          <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
+            <p className="text-overline text-muted-foreground font-medium r">Vencimento</p>
+            <p className="font-semibold text-sm mt-1">{formatarData(guiaAtual?.vencimento ?? null)}</p>
+          </div>
+          <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
+            <p className="text-overline text-muted-foreground font-medium r">Registrado no FGTS Digital</p>
+            <p className="font-semibold text-sm mt-1">{formatarData(guiaAtual?.vencimento ?? null)}</p>
+          </div>
             <p className="font-semibold text-sm mt-1 text-primary">
               {totalDigital > 0 ? formatCurrency(totalDigital) : '—'}
             </p>

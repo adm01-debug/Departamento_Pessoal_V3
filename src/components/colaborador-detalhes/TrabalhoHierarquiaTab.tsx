@@ -141,7 +141,8 @@ function CabecalhoCard({
       <Button
         variant="outline"
         size="sm"
-        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="h-7 px-3 text-control rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
         onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
@@ -204,7 +205,7 @@ function LinhaVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-center gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
+      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">{label}</span>
       <span
         title={typeof valor === 'string' ? valor : undefined}
@@ -230,7 +231,7 @@ function CampoVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-start gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0 mt-0.5" />
       <div className="min-w-0 space-y-0.5">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p
@@ -315,7 +316,7 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
 
   return (
     <div className="flex items-center gap-2">
-      <Network className="h-4 w-4 text-muted-foreground shrink-0" />
+      <Network className="h-4 w-4 text-muted-foreground/60 shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">Lotação</span>
       {isLoading ? (
         <Spinner size="sm" />
@@ -532,7 +533,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <UserIcon className="h-5 w-5 text-muted-foreground" />
+                        <UserIcon className="h-5 w-5 text-muted-foreground/40" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -607,7 +608,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 <p className="text-caption text-muted-foreground mb-2">Subordinados diretos</p>
                 {qtdSubordinados === 0 ? (
                   <div className="flex flex-col items-center gap-1.5 min-w-0">
-                    <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                    <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
                       <Users className="h-4 w-4 text-muted-foreground/60" />
                     </div>
                     <p className="text-sm font-semibold break-words">
@@ -624,7 +625,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                         type="button"
                         className="flex flex-col items-center gap-1.5 min-w-0 w-full rounded-lg -m-1 p-1 hover:bg-muted/40 transition-colors"
                       >
-                        <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                        <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
                           <Users className="h-4 w-4 text-muted-foreground/60" />
                         </div>
                         <p className="text-sm font-semibold break-words">
@@ -647,7 +648,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                               {s.foto_url ? (
                                 <img src={s.foto_url} alt={s.nome_completo} className="h-full w-full object-cover" />
                               ) : (
-                                <UserIcon className="h-4 w-4 text-muted-foreground" />
+                                <UserIcon className="h-4 w-4 text-muted-foreground/40" />
                               )}
                             </div>
                             <div className="min-w-0">
@@ -684,6 +685,8 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground pb-1 border-b border-border">
                   Vínculo
                 </p>
+              <div className="space-y-2.5 sm:pr-6 sm:border-r sm:border-border/20">
+                <p className="text-overline text-muted-foreground pb-1 border-b border-border/20">Vínculo</p>
                 <CampoVinculo
                   icon={UserIcon}
                   label="Tipo de vínculo"
@@ -695,6 +698,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground pb-1 border-b border-border">
                   Alocação
                 </p>
+                <p className="text-overline text-muted-foreground pb-1 border-b border-border/20">Alocação</p>
                 <LinhaVinculo
                   icon={Building2}
                   label="Centro de custo"
