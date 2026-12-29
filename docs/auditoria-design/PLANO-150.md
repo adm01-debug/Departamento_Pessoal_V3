@@ -194,7 +194,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'slate-|bg-white|text-white|amber-' src/pages/ContratacaoPage.tsx src/components/contratacao` = 0 (hoje 42 linhas). Em /contratacao, a 1366x768 e a 375 px, no tema escuro, a página, o topo e o cartão ficam escuros e os títulos das 4 etapas têm contraste de 4,5:1 ou mais. No tema claro a tela continua clara. A área de assinatura é branca nos dois temas e o traço aparece. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E008 — Mostrar os ícones de relógio e calendário dos campos de hora e mês no tema escuro
 
@@ -513,7 +513,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP '(?<!2)xl:(grid-cols-\[minmax|contain-size|min-h-0|overflow-y-auto|pr-1)' src/pages/PremiacoesPage.tsx src/components/premiacoes/PagamentosTab.tsx src/components/premiacoes/CampanhaLateral.tsx src/components/premiacoes/PagamentosLateral.tsx` retorna 0 linhas (hoje 8, contando o comentário da L782). Em 1366x768 as tabelas de Campanhas e Pagamentos não têm rolagem horizontal e todos os botões da coluna Ações aparecem inteiros, com o menu de reticências na linha de rascunho. Em 1366 a lateral aparece inteira abaixo da tabela, sem sobreposição. Em 1536 e 1920 ela continua ao lado e as tabelas não rolam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
@@ -581,7 +581,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'px-12|rounded-xl px-8' src/pages/EmpresaFormPage.tsx` sem resultado (hoje 2). Em /empresas/novo e /empresas/editar/mock-empresa-1, 375: os 2 botões inteiros, empilhados, com 12px entre eles e "Finalizar Cadastro" em cima. Em 1366x768: lado a lado, alinhados à direita, com o principal à direita.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E039 — Mostrar todas as 18 abas de Configurações, com nomes por extenso
 
