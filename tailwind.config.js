@@ -20,7 +20,8 @@ export default {
         coins: { DEFAULT: 'hsl(var(--coins-text))' },
         streak: { DEFAULT: 'hsl(var(--streak-text))' },
         xp: { DEFAULT: 'hsl(var(--xp-text))' },
-      },      fontFamily: {
+      },
+      fontFamily: {
         // E046: `display` e `body` entregavam a familia um do outro. Agora cada
         // classe le o token do src/index.css, entao o nome da classe (usado em
         // ~1.700 lugares) segue intacto e o papel visual e o correto: `display`
