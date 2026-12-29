@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4bd3ae3ee32b54955bab5316b52e20e2fd41cccf",
+  "sha": "5ccf3a5f0b98c2e5da84441d1eec718813a8b5e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 04:54 UTC",
+  "generated_at": "2026-12-29 05:22 UTC",
   "files_total": 5653,
   "code_files": 4899,
   "code_lines": 726890
@@ -428272,10 +428272,19 @@
   }
  },
  "git": {
-  "sha": "4bd3ae3ee32b54955bab5316b52e20e2fd41cccf",
+  "sha": "5ccf3a5f0b98c2e5da84441d1eec718813a8b5e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5ccf3a5",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(gitleaks): registra 5 falsos positivos do retrato da branch contexto (#1989)",
+    "files": [
+     ".gitleaksignore"
+    ]
+   },
    {
     "sha": "4bd3ae3",
     "date": "2026-12-29",
@@ -429679,21 +429688,6 @@
     "files": [
      "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
      "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql"
-    ]
-   },
-   {
-    "sha": "c178747",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(validacao): CNPJ passa a ter dígito verificador no front e na edge (#1980)",
-    "files": [
-     "src/lib/__tests__/documentos-paridade.test.ts",
-     "src/lib/__tests__/documentos.test.ts",
-     "src/lib/documentos.ts",
-     "src/schemas/common.ts",
-     "src/schemas/empresa.ts",
-     "supabase/functions/_shared/documentos.ts",
-     "supabase/functions/_shared/schemas/common.ts"
     ]
    }
   ],
