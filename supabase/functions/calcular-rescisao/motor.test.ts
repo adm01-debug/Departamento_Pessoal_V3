@@ -274,3 +274,41 @@ Deno.test('rescisão provisória sai marcada, e o seguro fica a confirmar', () =
     assertEquals(comPolitica(p, () => parcelaSeguroDesemprego(3000, '2027-01-15')), null);
   }
 });
+
+// Caso do conferente, com a conta à mão. Pessoa fictícia; o mesmo está em
+// src/utils/__tests__/rescisaoCalc.test.ts.
+const DEZEMBRO = {
+  salarioBase: 3600,
+  dataAdmissao: '2022-03-01',
+  dataDesligamento: '2026-12-29',
+  tipo: 'sem_justa_causa',
+  avisoTrabalhado: false,
+  feriasVencidas: false,
+  saldoFGTS: 0,
+};
+Deno.test('saída em 29/12 com o 13º já pago: não paga de novo, e conta janeiro pelo aviso', () => {
+  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { valor: 3600, quitado: true } });
+  assertEquals([r.diasAviso, r.avisoIndenizado], [42, 5040]); // 30 + 4 × 3; vai até 09/02/2027
+  assertEquals(r.saldoSalario, 3367.74); // 3.600 ÷ 31 × 29
+  assertEquals([r.feriasProporcionais, r.tercoFerias], [3300, 1100]); // 11/12
+  assertEquals([r.meses13, r.meses13AnoSeguinte, r.decimoTerceiroAnoSeguinte, r.decimoTerceiro], [12, 1, 300, 300]);
+  assertEquals(r.totalProventos, 13107.74);
+  // Tabela de 2026, a do mês da saída. Saldo: 121,57 + 115,36 + 55,78 = 292,71. 13º: 300 × 7,5% = 22,50.
+  assertEquals([r.inss, r.irrf], [315.21, 0]);
+  assertEquals('tabelasProvisorias' in r, false);
+  assertEquals(r.totalLiquido, 12792.53);
+  assertEquals(r.fgtsRescisao, 696.61); // 8% de 3.367,74 + 5.040 + 300
+});
+
+Deno.test('saída em 29/12 só com a 1ª parcela paga: desconta os 1.800 e calcula o INSS sobre o 13º cheio', () => {
+  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { valor: 1800, quitado: false } });
+  assertEquals([r.decimoTerceiro, r.adiantamentoDecimoTerceiro], [3900, 1800]);
+  // 13º: 121,57 + 115,36 + (3.900 − 2.902,84) × 12% = 119,65 → 356,58. Com o saldo: 649,29.
+  assertEquals(r.inss, 649.29);
+  assertEquals(r.totalLiquido, 14258.45); // 16.707,74 − 649,29 − 1.800
+  assertEquals(r.fgtsRescisao, 840.61); // 8% de 3.367,74 + 5.040 + 3.900 − 1.800
+});
+
+Deno.test('sem a resposta sobre o 13º pago, o resultado diz que ninguém informou', () => {
+  assertEquals(calcularRescisaoMotor(DEZEMBRO).decimoTerceiroPago, null);
+});

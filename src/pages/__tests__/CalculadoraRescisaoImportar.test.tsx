@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import CalculadoraRescisaoPage from '@/pages/CalculadoraRescisaoPage';
 import { createQueryBuilder, type ChainableQuery } from '@/test/supabaseMock';
@@ -27,6 +28,9 @@ vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'user-1' } }) 
 vi.mock('@/hooks/useDataAccessLog', () => ({ useDataAccessLog: () => undefined }));
 vi.mock('@/services/piiAccessLogService', () => ({ registrarAcessoPII: vi.fn(async () => undefined) }));
 vi.mock('@/services/edgeFunctionsService', () => ({ edgeFunctionsService: { calcularRescisao: vi.fn() } }));
+/** 13º que a folha registrou para a pessoa importada; nulo = sem registro. */
+let pagoNaFolha: { valor: number; quitado: boolean; origem: string[] } | null = null;
+vi.mock('@/services/decimoTerceiroPagoService', () => ({ lerDecimoTerceiroPago: async () => pagoNaFolha }));
 vi.mock('@/utils/rescisaoPDF', () => ({
   gerarPDFRescisao: vi.fn(),
   formatarMomentoCalculo: () => 'não registrado',
@@ -111,6 +115,7 @@ beforeEach(() => {
   buildersDesligamentos.length = 0;
   colaboradorImportado = null;
   erroNoImport = false;
+  pagoNaFolha = { valor: 500, quitado: false, origem: ['1ª parcela'] };
 });
 
 beforeAll(() => {
@@ -180,6 +185,7 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
     // Sem data de desligamento o cálculo nem roda (guarda em handleCalc) e o
     // fluxo não grava em `desligamentos`.
     selecionarData('Data Desligamento', '2026-03-10');
+    await screen.findByText(/Lido da folha/);
 
     await userEvent.click(await screen.findByRole('button', { name: /Calcular Local/i }));
     await userEvent.click(await screen.findByRole('button', { name: /^Salvar simulação$/i }));
@@ -190,6 +196,28 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
       expect(JSON.stringify(insert!.args[0])).toContain('"colaborador_id":"c2"');
       expect(JSON.stringify(insert!.args[0])).not.toContain('"colaborador_id":"c1"');
     });
+  });
+
+  it('sem 13º registrado na folha, não calcula antes de o RH responder', async () => {
+    pagoNaFolha = null;
+    renderPagina();
+    await userEvent.click((await screen.findByText(/selecione para preencher/i)).closest('button')!);
+    colaboradorImportado = {
+      id: 'c1',
+      nome_completo: 'José Silva',
+      cpf: '00000000000',
+      cargo: 'Analista',
+      salario_base: 3000,
+      data_admissao: '2024-01-10',
+    };
+    await userEvent.click(await screen.findByText('1001'));
+    await waitFor(() => expect(screen.getByPlaceholderText('Nome completo')).toHaveValue('José Silva'));
+    selecionarData('Data Desligamento', '2026-12-29');
+    await screen.findByText(/Não há 13º de 2026 pago registrado/);
+
+    await userEvent.click(await screen.findByRole('button', { name: /Calcular Local/i }));
+    expect(toast.error).toHaveBeenCalledWith('Informe quanto do 13º de 2026 já foi pago');
+    expect(screen.queryByRole('button', { name: /^Salvar simulação$/i })).not.toBeInTheDocument();
   });
 
   it('import que falha não troca a pessoa do desligamento', async () => {
@@ -219,6 +247,7 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
     erroNoImport = false;
 
     selecionarData('Data Desligamento', '2026-03-10');
+    await screen.findByText(/Lido da folha/);
     await userEvent.click(await screen.findByRole('button', { name: /Calcular Local/i }));
     await userEvent.click(await screen.findByRole('button', { name: /^Salvar simulação$/i }));
 

@@ -14,6 +14,7 @@
  * ============================================================================
  */
 import type { RescisaoResult } from '@/utils/rescisaoCalc';
+import { referencia13 } from '@/utils/rescisaoVerbas';
 
 /** Estado do formulário da calculadora (string em tudo: é o que os inputs devolvem). */
 export interface RescisaoFormState {
@@ -121,7 +122,7 @@ export function montarDemonstrativo(result: RescisaoResult): SecaoDemonstrativo[
           valor: result.feriasProporcionais,
         },
         { descricao: '1/3 Constitucional', referencia: '-', valor: result.tercoFerias },
-        { descricao: '13º Proporcional', referencia: `${result.meses13}/12`, valor: result.decimoTerceiro },
+        { descricao: '13º Proporcional', referencia: referencia13(result), valor: result.decimoTerceiro },
       ],
     },
     {
@@ -131,6 +132,9 @@ export function montarDemonstrativo(result: RescisaoResult): SecaoDemonstrativo[
       linhas: [
         { descricao: 'INSS', referencia: '-', valor: result.inss },
         { descricao: 'IRRF', referencia: '-', valor: result.irrf },
+        ...((result.adiantamentoDecimoTerceiro ?? 0) > 0
+          ? [{ descricao: '1ª parcela do 13º já paga', referencia: '-', valor: result.adiantamentoDecimoTerceiro! }]
+          : []),
       ],
     },
     {
@@ -199,7 +203,7 @@ export function montarResumo(result: RescisaoResult, tipo: string, mecanismo: Me
       { rotulo: 'Modo de cálculo', valor: mecanismo === 'servidor' ? 'Servidor' : 'Local' },
       { rotulo: 'Dias trabalhados no mês', valor: `${result.diasTrabalhados} dias` },
       { rotulo: 'Avos de férias', valor: `${result.mesesFerias}/12` },
-      { rotulo: 'Avos de 13º salário', valor: `${result.meses13}/12` },
+      { rotulo: 'Avos de 13º salário', valor: referencia13(result) },
       { rotulo: 'Dias de aviso prévio', valor: `${result.diasAviso} dias` },
     ],
   };
@@ -221,7 +225,13 @@ export interface LinhaBaseCalculo {
  */
 export function montarBaseCalculo(result: RescisaoResult, saldoFGTS: number): LinhaBaseCalculo[] {
   const base13 = Math.round((result.saldoSalario + result.decimoTerceiro) * 100) / 100;
-  const baseFGTS = Math.round((result.saldoSalario + result.avisoIndenizado + result.decimoTerceiro) * 100) / 100;
+  const baseFGTS =
+    Math.round(
+      Math.max(
+        0,
+        result.saldoSalario + result.avisoIndenizado + result.decimoTerceiro - (result.adiantamentoDecimoTerceiro ?? 0)
+      ) * 100
+    ) / 100;
 
   return [
     { descricao: 'INSS (saldo + 13º)', base: base13, encargo: result.inss },

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { aliquotaEfetiva, calcularRescisao, fmt } from '../rescisaoCalc';
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
+import { itemizarVerbasRescisorias, referencia13, somarVerbas } from '../rescisaoVerbas';
 
 const calcINSS = (valor: number) => calcularINSS(valor, 2026);
 const calcIRRF = (valor: number, dependentes = 0, deducoes = 0) =>
@@ -971,5 +972,59 @@ describe('rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa ca
     // Acima de R$ 3.703,99 vale o teto de 2026, e não o de 2024 (R$ 2.313,74).
     expect(r.seguroDesemprego).toMatchObject({ elegivel: true, parcelas: 5, valorParcela: 2518.65 });
     expect(r.tabelasProvisorias).toBeUndefined();
+  });
+});
+
+// Mesmos casos de supabase/functions/calcular-rescisao/motor.test.ts, com as contas lá.
+describe('13º já pago e avo do ano seguinte', () => {
+  const dezembro = {
+    salario: 3600,
+    dataAdmissao: '2022-03-01',
+    dataDesligamento: '2026-12-29',
+    tipo: 'sem_justa_causa',
+    avisoTrabalhado: false,
+    feriasVencidas: false,
+    saldoFGTS: 0,
+  };
+
+  it('13º quitado: não paga de novo, e conta janeiro pelo aviso', async () => {
+    const r = await calcularRescisao({ ...dezembro, decimoTerceiroPago: { valor: 3600, quitado: true } });
+    expect(r).toMatchObject({
+      diasAviso: 42,
+      meses13: 12,
+      meses13AnoSeguinte: 1,
+      decimoTerceiro: 300,
+      totalProventos: 13107.74,
+      inss: 315.21,
+      irrf: 0,
+      totalLiquido: 12792.53,
+      fgtsRescisao: 696.61,
+    });
+    expect(r.tabelasProvisorias).toBeUndefined();
+  });
+
+  it('só a 1ª parcela: desconta o que foi pago, e o itemizado fecha com os totais', async () => {
+    const r = await calcularRescisao({ ...dezembro, decimoTerceiroPago: { valor: 1800, quitado: false } });
+    expect(r).toMatchObject({
+      decimoTerceiro: 3900,
+      adiantamentoDecimoTerceiro: 1800,
+      inss: 649.29,
+      totalLiquido: 14258.45,
+      fgtsRescisao: 840.61,
+    });
+    const linhas = itemizarVerbasRescisorias(r);
+    expect(somarVerbas(linhas, 'provento')).toBe(Math.round(r.totalProventos * 100));
+    expect(somarVerbas(linhas, 'desconto')).toBe(Math.round(r.totalDescontos * 100));
+    expect(linhas.find((l) => l.codigo === 'ADIANTAMENTO_13')?.valor).toBe(1800);
+  });
+
+  it('a referência do 13º diz de que ano são os avos', () => {
+    expect(referencia13({ meses13: 12, meses13AnoSeguinte: 1, decimoTerceiroPago: null })).toBe(
+      '12/12 + 1/12 do ano seguinte'
+    );
+    expect(
+      referencia13({ meses13: 12, meses13AnoSeguinte: 1, decimoTerceiroPago: { valor: 3600, quitado: true } })
+    ).toBe('1/12 do ano seguinte');
+    expect(referencia13({ meses13: 5 })).toBe('5/12');
   });
 });

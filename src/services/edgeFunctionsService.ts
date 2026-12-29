@@ -646,6 +646,8 @@ export const edgeFunctionsService = {
     data_pagamento?: string;
     /** Art. 480 CLT: perdas reais apuradas do empregador (teto = art. 479). */
     indenizacao_art_480_prejuizo?: number;
+    /** 13º do ano já pago; obrigatório para não pagar de novo. */
+    decimo_terceiro_pago: { valor: number; quitado: boolean };
   }) => handleInvoke<{ resultado?: RescisaoResult }>('calcular-rescisao', { body: params }),
 
   /**
