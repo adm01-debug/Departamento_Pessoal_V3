@@ -211,11 +211,7 @@
        campo; `badge` = selo compacto. Nenhuma delas inventa tamanho novo. */
     --text-control: 0.875rem;
     --text-label: 0.75rem;
-<<<<<<< HEAD
     --text-badge: 0.625rem;
-=======
-    --text-badge: 0.75rem;
->>>>>>> origin/main
     --chart-1: 68 100% 29%;
     --chart-2: 142 71% 38%;
     --chart-3: 38 92% 40%;
@@ -328,8 +324,6 @@
     --aqua: 174 70% 46%;
     --success: 142 76% 40%;
     --success-foreground: 240 20% 6%;
-<<<<<<< HEAD
-=======
     /* E043 — no tema escuro quase todas as cores já passam AA sobre o card,
        então o texto herda a cor base. Só duas precisam clarear. */
     --primary-text: var(--primary);
@@ -340,7 +334,6 @@
     --streak-text: var(--streak);
     --destructive-text: 0 84% 63%;
     --xp-text: 262 83% 69%;
->>>>>>> origin/main
     --warning: 38 92% 52%;
     --warning-foreground: 240 20% 6%;
     --info: 199 89% 50%;
@@ -400,11 +393,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-interface);
-<<<<<<< HEAD
-=======
     font-size: var(--text-body);
     line-height: 1.5;
->>>>>>> origin/main
     font-variant-numeric: tabular-nums;
   }
 
@@ -418,7 +408,6 @@
     letter-spacing: -0.025em;
   }
 
-<<<<<<< HEAD
   /* Typography hierarchy */
   .text-display-xl {
     font-size: var(--text-display-xl);
@@ -560,8 +549,6 @@
     font-feature-settings: 'tnum' 1;
   }
 
-=======
->>>>>>> origin/main
   /* Focus ring - accessible.
      `ring-inset` (sem ring-offset): o anel de foco desenha DENTRO da própria
      caixa do elemento, então nunca é cortado por um ancestral com
@@ -1357,10 +1344,6 @@
     scale: none;
   }
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 /* ─────────────────────────────────────────────────────────────────────────
    ESCALA DE TEXTO — `@utility` no nível raiz (etapa E044)
 
@@ -1378,10 +1361,6 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 @utility text-h1 {
   font-size: var(--text-h1);
   line-height: 1.3;
@@ -1389,10 +1368,6 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 @utility text-h3 {
   font-size: var(--text-h3);
   line-height: 1.4;
@@ -1400,10 +1375,6 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 @utility text-heading {
   font-size: var(--text-heading);
   line-height: 1.3;
@@ -1411,29 +1382,17 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 @utility text-body {
   font-size: var(--text-body);
   line-height: 1.5;
   font-family: var(--font-interface);
   font-weight: 400;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 @utility text-caption {
   font-size: var(--text-caption);
   line-height: 1.4;
   font-family: var(--font-interface);
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 /* VALOR NUMERICO EM DESTAQUE (KPI) — 24px, peso 600, entrelinha 1.1. */
 @utility text-data {
   font-size: var(--text-data);
@@ -1444,10 +1403,6 @@
   color: hsl(var(--data-foreground));
   font-variant-numeric: tabular-nums;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 /* NUMERO DA INTERFACE (dinheiro, horas, percentuais, contagens): família
    oficial do sistema, alinhamento por `tabular-nums`. */
 @utility text-numeric {
@@ -1455,10 +1410,6 @@
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 @utility text-overline {
   font-size: var(--text-overline);
   line-height: 1.4;
@@ -1467,10 +1418,6 @@
   letter-spacing: 0.1em;
   font-weight: 500;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 /** Controles (Button, Input, Select, Textarea) — 14 px, peso 500. */
 @utility text-control {
   font-size: var(--text-control);
@@ -1478,10 +1425,6 @@
   font-family: var(--font-interface);
   font-weight: 500;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 /** Rótulo de campo/controle — 12 px, peso 500. */
 @utility text-label {
   font-size: var(--text-label);
@@ -1489,10 +1432,6 @@
   font-family: var(--font-interface);
   font-weight: 500;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 /** Selo/badge compacto — 12 px, peso 500. */
 @utility text-badge {
   font-size: var(--text-badge);

@@ -182,7 +182,6 @@ export default function DesignSystemPage() {
       {/* ═══ TYPOGRAPHY ═══ */}
       <Section title="Tipografia" icon={Type} delay={0.25}>
         <Card variant="elevated">
-<<<<<<< HEAD
           <CardContent className="p-6 space-y-6">
             <div className="space-y-3">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
@@ -196,12 +195,6 @@ export default function DesignSystemPage() {
             <div className="border-t border-border pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Texto — Plus Jakarta Sans (font-body / font-sans)
-=======
-          <CardContent className="p-6 space-y-4">
-            <div className="space-y-1">
-              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-                Titulos: Outfit (font-display)
->>>>>>> origin/main
               </p>
               <p className="text-xs text-muted-foreground font-body">
                 Texto: Plus Jakarta Sans (font-body / font-sans)

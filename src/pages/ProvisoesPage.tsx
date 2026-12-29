@@ -268,13 +268,8 @@ export default function ProvisoesPage() {
                             <kpi.icon className="h-3 w-3 text-primary-foreground" />
                           </div>
                         </div>
-<<<<<<< HEAD
-                        <p className="text-xl font-display font-bold">
-                          <AnimatedNumber value={kpi.value} format={formatCurrency} />
-=======
                         <p className="text-data">
                           <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
->>>>>>> origin/main
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
                       </CardContent>

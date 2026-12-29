@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { format, eachMonthOfInterval, subMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -65,19 +66,8 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
-<<<<<<< HEAD
-              <XAxis
-                dataKey="name"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-                tick={{ fill: 'currentColor', opacity: 0.6 }}
-              />
-              <YAxis fontSize={11} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', opacity: 0.6 }} />
-=======
               <XAxis dataKey="name" tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
->>>>>>> origin/main
               <TooltipGrafico
                 contentStyle={{
                   borderRadius: '16px',

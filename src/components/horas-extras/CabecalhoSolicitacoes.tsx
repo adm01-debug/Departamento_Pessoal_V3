@@ -65,11 +65,7 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
             <h1 className="text-h1">Solicitações de Hora Extra</h1>
-<<<<<<< HEAD
-            <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
-=======
             <p className="mt-[2px] text-body leading-snug text-muted-foreground">
->>>>>>> origin/main
               Gerencie as solicitações de horas extras, aprove ou rejeite e acompanhe o histórico.
             </p>
           </div>

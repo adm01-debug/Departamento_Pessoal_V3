@@ -190,25 +190,6 @@ function RechartsFallback({
                 dot={{ r: 4 }}
                 name="Líquido"
               />
-<<<<<<< HEAD
-=======
-              <Line
-                type="monotone"
-                dataKey="bruto"
-                stroke="hsl(var(--chart-1))"
-                strokeWidth={2}
-                dot={{ r: 4 }}
-                name="Bruto"
-              />
-              <Line
-                type="monotone"
-                dataKey="liquido"
-                stroke="hsl(var(--chart-2))"
-                strokeWidth={2}
-                dot={{ r: 4 }}
-                name="Líquido"
-              />
->>>>>>> origin/main
             </LineChart>
           </ResponsiveContainer>
         );

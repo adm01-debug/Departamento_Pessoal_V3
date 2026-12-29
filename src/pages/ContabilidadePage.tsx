@@ -224,13 +224,8 @@ export default function ContabilidadePage() {
                   <Zap className="h-6 w-6" />
                 </div>
                 <div>
-<<<<<<< HEAD
-                  <p className="text-xs text-muted-foreground font-body">Status SPED</p>
-                  <p className="text-xl font-display font-bold">Pronto para Envio</p>
-=======
                   <p className="text-xs text-muted-foreground font-body">SPED</p>
                   <p className="text-heading tabular-nums">{statusSped}</p>
->>>>>>> origin/main
                 </div>
               </CardContent>
             </Card>
