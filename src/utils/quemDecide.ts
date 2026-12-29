@@ -20,10 +20,10 @@ export async function motivoDeNaoDecidir(texto: string): Promise<string> {
     const conta = sessao.session?.user.id;
     if (!conta) return texto;
     const [papeis, cadastros] = await Promise.all([
-      supabase.from('user_roles').select('role').eq('user_id', conta),
+      supabase.rpc('get_user_roles', { _user_id: conta }),
       supabase.from('colaboradores').select('id').eq('user_id', conta).limit(1),
     ]);
-    if (papeis.error || cadastros.error || papeis.data.some((p) => p.role === 'admin')) return texto;
+    if (papeis.error || cadastros.error || (papeis.data ?? []).includes('admin')) return texto;
     return cadastros.data.length === 0 ? CONTA_SEM_CADASTRO : texto;
   } catch {
     return texto;
