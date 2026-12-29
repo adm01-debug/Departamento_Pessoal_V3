@@ -477,6 +477,54 @@ export function divisorSemDia(
   return Math.min(...divisoresDoMes(competencia, jornadaDoCadastro, parametros).map((d) => d.horas));
 }
 
+/**
+ * CHAVE: tirar a dobra das férias vencidas (CLT, art. 137) da base de INSS e FGTS.
+ * DESLIGADA: hoje a dobra entra, como sempre entrou. A Lei 8.212/1991, art. 28, §9º,
+ * "d", e a Lei 8.036/1990, art. 15, §6º, a excluem; espera o contador confirmar
+ * (27/12/2026). Ligar = trocar para `true`; recibo e folha mudam juntos.
+ */
+export const DOBRA_FORA_DO_INSS: boolean = false;
+let dobraFora = DOBRA_FORA_DO_INSS;
+export const dobraForaDoInss = (): boolean => dobraFora;
+/** Só para teste; sem argumento, volta à do código. */
+export function definirDobraParaTeste(fora: boolean = DOBRA_FORA_DO_INSS): void {
+  dobraFora = fora;
+}
+
+/**
+ * Jornada semanal da empresa, por data: o que o modelo de contrato e uma jornada nova
+ * trazem escrito. O horário de cada pessoa no ponto vem da escala e do departamento,
+ * não daqui. Manda `parametros_fiscais` (tipo 'jornada_semanal'); sem linha, 44 horas.
+ *
+ * A EC 141/2026 fala em 42 horas desde 16/12/2026: muda por data, na tela de Jornadas,
+ * quando o contador responder (27/12/2026).
+ */
+export interface JornadaPorData {
+  /** Primeiro dia de validade, 'AAAA-MM-DD'. */
+  de: string;
+  horas: number;
+}
+export const JORNADA_PADRAO: JornadaPorData = { de: '1988-10-05', horas: 44 };
+
+/** Linhas de `parametros_fiscais` → uma regra por data. Valor fora de 1 a 44 é erro. */
+export function lerJornadas(
+  linhas: Array<{ vigencia_inicio: string; valor_fixo: number | string | null }> | null
+): JornadaPorData[] {
+  const regras = (linhas ?? []).map((l) => {
+    const horas = Number(l.valor_fixo);
+    if (!(horas > 0 && horas <= JORNADA_PADRAO.horas)) {
+      throw new Error(`Jornada semanal inválida a partir de ${l.vigencia_inicio}: ${l.valor_fixo}`);
+    }
+    return { de: l.vigencia_inicio.slice(0, 10), horas };
+  });
+  return [JORNADA_PADRAO, ...regras.filter((r) => r.de > JORNADA_PADRAO.de)].sort((a, b) => a.de.localeCompare(b.de));
+}
+
+export function jornadaPadrao(referencia: Referencia, regras: JornadaPorData[] = [JORNADA_PADRAO]): JornadaPorData {
+  const data = dataDaReferencia(referencia);
+  return regras.filter((r) => r.de <= data).at(-1) ?? JORNADA_PADRAO;
+}
+
 const POR_NOME = {
   'salário mínimo': SALARIO_MINIMO as Vigencia<unknown>[],
   INSS: INSS as Vigencia<unknown>[],

@@ -5,6 +5,7 @@ import { auditLogger } from '@/utils/auditLogger';
 import { toast } from 'sonner';
 import type { Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { safeErrorMessage } from '@/utils/safeError';
+import { gravarReciboFerias } from '@/services/reciboFeriasService';
 
 export function useFerias(params?: { page?: number; limit?: number; search?: string; status?: string }) {
   const { empresaAtual } = useEmpresas();
@@ -22,9 +23,16 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
 
   const createMutation = useMutation({
     mutationFn: async (data: Insertable<'ferias'>) => {
-      return await feriasService.criar({ ...data, empresa_id: empresaId });
+      const ferias = await feriasService.criar({ ...data, empresa_id: empresaId });
+      // Pedido feito por gestor fica com o valor do salário: ele não pode calcular. O
+      // recibo é refeito na aprovação do RH (feriasService.aprovarRH).
+      const calculado = await gravarReciboFerias(ferias.id, data).then(
+        () => true,
+        () => false
+      );
+      return { ferias, calculado };
     },
-    onSuccess: (data) => {
+    onSuccess: ({ ferias: data, calculado }) => {
       qc.invalidateQueries({ queryKey: ['ferias', empresaId] });
       qc.invalidateQueries({ queryKey: ['ferias-resumo-colaborador'] });
       qc.invalidateQueries({ queryKey: ['periodos-aquisitivos'] });
@@ -35,7 +43,11 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
         empresa_id: empresaId,
         dados_novos: data,
       });
-      toast.success('Solicitação de férias criada com sucesso');
+      if (calculado) toast.success('Solicitação de férias criada com sucesso');
+      else
+        toast.warning(
+          'Férias criadas com o valor do salário-base. A média de horas extras e os dependentes entram na aprovação do RH.'
+        );
     },
     onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao criar solicitação de férias.')),
   });
