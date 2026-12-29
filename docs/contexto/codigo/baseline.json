@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9635954f38669168a5718177c15c144af1072fd9",
+  "commit": "ba22eb9be985aad8d170ff0a0ae27783fd463409",
   "branch": "main",
-  "data_commit": "2026-12-29T06:38:44Z",
+  "data_commit": "2026-12-29T04:02:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ba22eb9",
+    "data": "2026-12-29",
+    "assunto": "chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)"
+   },
    {
     "sha": "9635954",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "3f335f4",
     "data": "2026-12-26",
     "assunto": "feat(observabilidade): Sentry online sem gravação de tela e sem dado de pessoa (#2024)"
-   },
-   {
-    "sha": "0315f3b",
-    "data": "2026-12-26",
-    "assunto": "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)"
    }
   ],
   "arquivos_mudados_7d": 1314,
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 19
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 15
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
