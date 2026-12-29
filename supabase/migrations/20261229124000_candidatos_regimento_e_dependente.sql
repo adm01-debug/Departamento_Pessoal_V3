@@ -208,7 +208,8 @@ DECLARE
   c_de constant text := '(OLD.empresa_id)';
   c_para constant text := 'NULLIF(to_jsonb(OLD) ->> ''empresa_id'', '''')::uuid';
 BEGIN
-  IF strpos(v_def, c_para) > 0 THEN RETURN; END IF;
+  -- ja nao le a coluna direto: esta migration ou a 20261228120000 trocou
+  IF strpos(v_def, 'OLD.empresa_id') = 0 THEN RETURN; END IF;
   IF strpos(v_def, c_de) = 0 THEN RAISE EXCEPTION 'audit_delete_operation mudou: a empresa esperada nao foi encontrada'; END IF;
   EXECUTE replace(v_def, c_de, c_para);
 END

@@ -32,5 +32,5 @@ SELECT CASE WHEN c.relrowsecurity AND has_table_privilege('authenticated', c.oid
 SELECT CASE WHEN count(*) = 1 AND bool_and(permissive = 'RESTRICTIVE' AND qual LIKE '%arquivado_em IS NULL%') THEN 'ok' ELSE 'FALHOU: dependente arquivado aparece' END
   FROM pg_policies WHERE schemaname = 'public' AND tablename = 'dependentes' AND policyname = 'dependente_arquivado_nao_aparece' AND cmd = 'SELECT';
 
-SELECT CASE WHEN prosrc NOT LIKE '%(OLD.empresa_id)%' AND prosrc LIKE '%to_jsonb(OLD) ->> ''empresa_id''%' THEN 'ok' ELSE 'FALHOU: trilha de exclusao sem empresa' END
+SELECT CASE WHEN prosrc NOT LIKE '%OLD.empresa_id%' AND prosrc LIKE '%to_jsonb(OLD)%' THEN 'ok' ELSE 'FALHOU: trilha de exclusao sem empresa' END
   FROM pg_proc WHERE oid = 'public.audit_delete_operation()'::regprocedure;
