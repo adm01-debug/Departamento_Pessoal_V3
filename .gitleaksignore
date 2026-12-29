@@ -184,3 +184,6 @@ fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/migrations/20261014160000_onda
 03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/codigo/banco.json:generic-api-key:207
 03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/regras/context.json:generic-api-key:67025
 03123cb13f51a36ae594d25a3e5ba8bc6c52997c:docs/contexto/regras/context.json:generic-api-key:267923
+# supabase/functions/_shared/sentry-mascara.test.ts: JWT inventado, dentro do
+# teste que prova que o JWT não sai no envio de erro. Não é credencial.
+1f0293f3519ddc4a61f84be90a6df8d7eaf9e228:supabase/functions/_shared/sentry-mascara.test.ts:jwt:8
