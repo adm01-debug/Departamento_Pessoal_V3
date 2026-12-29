@@ -8,7 +8,7 @@ name: Banco pendente
 
 on:
   schedule:
-    - cron: '8,23,38,53 * * * *' # fora da hora cheia e dos minutos dos outros agendados
+    - cron: '23 * * * *' # uma vez por hora, fora da hora cheia e dos minutos dos outros agendados
   workflow_dispatch:
 
 permissions:
