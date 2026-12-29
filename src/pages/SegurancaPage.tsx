@@ -45,11 +45,8 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-<<<<<<< HEAD
-=======
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
->>>>>>> origin/main
 
 export default function SegurancaPage() {
   const qc = useQueryClient();

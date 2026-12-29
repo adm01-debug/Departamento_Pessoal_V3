@@ -7,11 +7,8 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieCha
 import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-<<<<<<< HEAD
-=======
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
->>>>>>> origin/main
 
 const CHART_COLORS = [
   'hsl(var(--success))',
@@ -56,7 +53,6 @@ export function SSTExamesTab({
 
   return (
     <>
-<<<<<<< HEAD
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <Card className="border-border/30 rounded-2xl">
           <CardHeader className="pb-2">
@@ -103,8 +99,6 @@ export function SSTExamesTab({
         </Card>
       </div>
 
-=======
->>>>>>> origin/main
       {isLoading ? (
         <div className="flex justify-center p-8">
           <Spinner size="lg" />

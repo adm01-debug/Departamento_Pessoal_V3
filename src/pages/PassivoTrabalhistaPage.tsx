@@ -47,10 +47,7 @@ import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
-<<<<<<< HEAD
-=======
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
->>>>>>> origin/main
 
 const COLORS = CORES_GRAFICO;
 
@@ -164,11 +161,7 @@ export default function PassivoTrabalhistaPage() {
         if (!sal) continue;
         const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
         const ultFim = ferC.length
-<<<<<<< HEAD
-          ? String(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0))
-=======
           ? new Date(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0)).toISOString()
->>>>>>> origin/main
           : null;
         const { dias, vf, tc, vencimento } = calcFerias(sal, c.data_admissao, ultFim, hoje);
         const v13 = calc13(sal, c.data_admissao, hoje);
