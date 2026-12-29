@@ -1683,7 +1683,13 @@
           "rotulo": "Agendamento de Exames"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 28,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -1991,7 +1997,13 @@
           "rotulo": "Clínicas Parceiras"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 28,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -2095,7 +2107,13 @@
           "rotulo": "Diagnóstico da Migração"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 28,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -2251,6 +2269,132 @@
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
+<<<<<<< HEAD
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "log_frontend_error",
+        "set_own_default_empresa",
+        "sst_extintores_dashboard"
+      ],
+      "tabelas": [
+        "empresas",
+        "sst_extintores",
+        "sst_extintores_inspecoes"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/AdminIdempotenciaPage.tsx",
+      "componente": "AdminIdempotenciaPage",
+      "urls": [
+        "/admin/idempotencia"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Idempotência"
+        }
+      ],
+      "arquivos_lidos": 2,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "get_idempotency_health"
+      ],
+      "tabelas": [],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/AdministracaoPapeisPage.tsx",
+      "componente": "AdministracaoPapeisPage",
+      "urls": [
+        "/administracao-papeis"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Papéis de Acesso"
+        }
+      ],
+      "arquivos_lidos": 31,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+=======
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "log_frontend_error",
+        "set_own_default_empresa",
+        "sst_extintores_dashboard"
+      ],
+      "tabelas": [
+        "empresas",
+        "sst_extintores",
+        "sst_extintores_inspecoes"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/AdminIdempotenciaPage.tsx",
+      "componente": "AdminIdempotenciaPage",
+      "urls": [
+        "/admin/idempotencia"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Idempotência"
+        }
+      ],
+      "arquivos_lidos": 2,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "get_idempotency_health"
+      ],
+      "tabelas": [],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/AdministracaoPapeisPage.tsx",
+      "componente": "AdministracaoPapeisPage",
+      "urls": [
+        "/administracao-papeis"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Papéis de Acesso"
+        }
+      ],
+      "arquivos_lidos": 32,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
         },
@@ -2315,6 +2459,7 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
+<<<<<<< HEAD
         "rateLimit"
       ],
       "rpcs": [
@@ -2538,6 +2683,12 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit"
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+        "rateLimit",
+        "sincronizar-bitrix"
+=======
+        "rateLimit"
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2570,7 +2721,13 @@
           "rotulo": "Manutenção e Observabilidade"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 37,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 35,
+=======
+      "arquivos_lidos": 36,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAcessoBancarioAuditoria",
@@ -3336,7 +3493,13 @@
           "rotulo": "Admissões"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 204,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 201,
+=======
+      "arquivos_lidos": 202,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3700,7 +3863,13 @@
           "rotulo": "Afastamentos"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 56,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 53,
+=======
+      "arquivos_lidos": 54,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3834,7 +4003,13 @@
           "rotulo": "Ambientes e DR"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 29,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 27,
+=======
+      "arquivos_lidos": 28,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -4261,7 +4436,13 @@
           "rotulo": "Assistente IA"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 28,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -4362,7 +4543,13 @@
           "rotulo": "Auditoria"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 35,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 33,
+=======
+      "arquivos_lidos": 34,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -4494,7 +4681,13 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 241,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 239,
+=======
+      "arquivos_lidos": 240,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -4797,7 +4990,13 @@
           "rotulo": "Backup e Exportação"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 31,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 29,
+=======
+      "arquivos_lidos": 30,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -4903,7 +5102,13 @@
           "rotulo": "Banco de Horas"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 199,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 197,
+=======
+      "arquivos_lidos": 198,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -5214,7 +5419,13 @@
         "/beneficios/novo"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 37,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 35,
+=======
+      "arquivos_lidos": 36,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -5325,7 +5536,13 @@
           "rotulo": "Benefícios"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 117,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 114,
+=======
+      "arquivos_lidos": 115,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -5599,7 +5816,13 @@
           "rotulo": "Rescisão"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 43,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 39,
+=======
+      "arquivos_lidos": 40,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -5712,7 +5935,13 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 178,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 175,
+=======
+      "arquivos_lidos": 176,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -6019,7 +6248,13 @@
           "rotulo": "Canal de Ética"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -6363,7 +6598,13 @@
           "rotulo": "Centros de Custo"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -6680,7 +6921,13 @@
         "/colaboradores/:id"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 232,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 228,
+=======
+      "arquivos_lidos": 229,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7351,7 +7598,13 @@
         "/colaboradores/novo"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 185,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 182,
+=======
+      "arquivos_lidos": 183,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7788,7 +8041,13 @@
           "rotulo": "Comunicação Interna"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 176,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8091,7 +8350,13 @@
           "rotulo": "Configurações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 197,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 202,
+=======
+      "arquivos_lidos": 195,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8431,7 +8696,13 @@
           "rotulo": "Contabilidade"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 106,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 103,
+=======
+      "arquivos_lidos": 104,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8960,7 +9231,13 @@
           "rotulo": "Controle de Acesso"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -9259,7 +9536,13 @@
           "rotulo": "Convênios"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 179,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 175,
+=======
+      "arquivos_lidos": 177,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9569,7 +9852,13 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 79,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 74,
+=======
+      "arquivos_lidos": 75,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9749,7 +10038,13 @@
           "rotulo": "Dashboard"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 77,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 68,
+=======
+      "arquivos_lidos": 69,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -9989,7 +10284,13 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 185,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 182,
+=======
+      "arquivos_lidos": 183,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10313,7 +10614,13 @@
           "rotulo": "Desligamentos"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 69,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 64,
+=======
+      "arquivos_lidos": 65,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10445,7 +10752,13 @@
           "rotulo": "Despesas"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 177,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 175,
+=======
+      "arquivos_lidos": 176,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -10744,7 +11057,13 @@
           "rotulo": "Documentos"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 108,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 106,
+=======
+      "arquivos_lidos": 107,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -10977,7 +11296,13 @@
         "/empresas/novo"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 119,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 116,
+=======
+      "arquivos_lidos": 117,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11258,7 +11583,13 @@
           "rotulo": "EPIs"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 181,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 178,
+=======
+      "arquivos_lidos": 179,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11565,7 +11896,13 @@
           "rotulo": "Escalas"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -11865,7 +12202,13 @@
           "rotulo": "eSocial"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 52,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 49,
+=======
+      "arquivos_lidos": 50,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11997,7 +12340,13 @@
           "rotulo": "Exames"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 180,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 178,
+=======
+      "arquivos_lidos": 179,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -12301,7 +12650,13 @@
           "rotulo": "Faltas"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 176,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12604,7 +12959,13 @@
           "rotulo": "Feriados"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 28,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -12710,7 +13071,13 @@
           "rotulo": "Férias"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 148,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 145,
+=======
+      "arquivos_lidos": 146,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -13151,7 +13518,13 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 103,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 101,
+=======
+      "arquivos_lidos": 102,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -13480,7 +13853,13 @@
         "/folha/calcular"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 224,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 222,
+=======
+      "arquivos_lidos": 223,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -13819,7 +14198,13 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 78,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 75,
+=======
+      "arquivos_lidos": 76,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -13975,7 +14360,13 @@
           "rotulo": "Gerador de Documentos"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 31,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 28,
+=======
+      "arquivos_lidos": 29,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14085,7 +14476,13 @@
           "rotulo": "Governança de Dados"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 31,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 28,
+=======
+      "arquivos_lidos": 29,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -14205,7 +14602,13 @@
           "rotulo": "Holerites"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 181,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 179,
+=======
+      "arquivos_lidos": 180,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14512,7 +14915,13 @@
           "rotulo": "Horas Extras"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 55,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 52,
+=======
+      "arquivos_lidos": 53,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14632,7 +15041,13 @@
           "rotulo": "Importação"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 39,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 36,
+=======
+      "arquivos_lidos": 37,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14747,7 +15162,13 @@
           "rotulo": "Indicadores de Pessoal"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 28,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14853,7 +15274,13 @@
           "rotulo": "Integrações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 37,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 47,
+=======
+      "arquivos_lidos": 36,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14990,7 +15417,13 @@
           "rotulo": "Jornadas"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 47,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 45,
+=======
+      "arquivos_lidos": 46,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -15138,7 +15571,13 @@
           "rotulo": "LGPD"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 183,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 180,
+=======
+      "arquivos_lidos": 181,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -15529,7 +15968,13 @@
           "rotulo": "Lotações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -15829,7 +16274,13 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 33,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 31,
+=======
+      "arquivos_lidos": 32,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -15941,7 +16392,13 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 194,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 190,
+=======
+      "arquivos_lidos": 191,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16270,7 +16727,13 @@
           "rotulo": "Movimentações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 176,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16630,7 +17093,13 @@
         "/notificacoes"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 29,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 26,
+=======
+      "arquivos_lidos": 27,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16743,7 +17212,13 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 187,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 184,
+=======
+      "arquivos_lidos": 185,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -17052,7 +17527,13 @@
           "rotulo": "Onboarding"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 43,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 40,
+=======
+      "arquivos_lidos": 41,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -17190,7 +17671,13 @@
           "rotulo": "Organograma"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 38,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 36,
+=======
+      "arquivos_lidos": 37,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -17296,7 +17783,13 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 30,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 27,
+=======
+      "arquivos_lidos": 28,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -17401,7 +17894,13 @@
           "rotulo": "Pensões"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 178,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 175,
+=======
+      "arquivos_lidos": 176,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -17700,7 +18199,13 @@
         "/perfil"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 33,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 31,
+=======
+      "arquivos_lidos": 32,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -17810,7 +18315,13 @@
           "rotulo": "Pesquisas de Clima"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 185,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 183,
+=======
+      "arquivos_lidos": 184,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -18113,7 +18624,13 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 38,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 35,
+=======
+      "arquivos_lidos": 36,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18252,7 +18769,13 @@
           "rotulo": "Planos de Saúde"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 187,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 183,
+=======
+      "arquivos_lidos": 184,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18638,7 +19161,13 @@
           "rotulo": "Ponto"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 247,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 243,
+=======
+      "arquivos_lidos": 244,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19000,7 +19529,13 @@
           "rotulo": "Meu Portal"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 117,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 114,
+=======
+      "arquivos_lidos": 115,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19248,7 +19783,13 @@
           "rotulo": "Premiações"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 208,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 205,
+=======
+      "arquivos_lidos": 206,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19564,7 +20105,13 @@
           "rotulo": "Promo Brindes"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -19868,7 +20415,13 @@
           "rotulo": "Provisões"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 106,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 103,
+=======
+      "arquivos_lidos": 104,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -20096,7 +20649,13 @@
           "rotulo": "Recrutamento"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 219,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 216,
+=======
+      "arquivos_lidos": 217,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20436,7 +20995,13 @@
           "rotulo": "Relatórios"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 42,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 39,
+=======
+      "arquivos_lidos": 40,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20565,7 +21130,13 @@
           "rotulo": "Rubricas"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -20860,7 +21431,13 @@
         "/seguranca"
       ],
       "menu": [],
+<<<<<<< HEAD
       "arquivos_lidos": 36,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 32,
+=======
+      "arquivos_lidos": 34,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20979,7 +21556,13 @@
           "rotulo": "Seguros de Vida"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 187,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 183,
+=======
+      "arquivos_lidos": 184,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21319,7 +21902,13 @@
           "rotulo": "Sindicatos"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -21623,7 +22212,13 @@
           "rotulo": "SST"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 54,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 51,
+=======
+      "arquivos_lidos": 52,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21765,7 +22360,13 @@
           "rotulo": "Times"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 175,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -22064,7 +22665,13 @@
           "rotulo": "Treinamentos"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 235,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 231,
+=======
+      "arquivos_lidos": 232,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22692,7 +23299,13 @@
           "rotulo": "Usuários"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 29,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 27,
+=======
+      "arquivos_lidos": 28,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -22798,7 +23411,13 @@
           "rotulo": "Vales"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 176,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 173,
+=======
+      "arquivos_lidos": 174,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -23139,7 +23758,13 @@
           "rotulo": "Vínculos Promo"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 27,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 25,
+=======
+      "arquivos_lidos": 26,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAuth",
@@ -23243,7 +23868,13 @@
           "rotulo": "Workflows"
         }
       ],
+<<<<<<< HEAD
       "arquivos_lidos": 180,
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+      "arquivos_lidos": 177,
+=======
+      "arquivos_lidos": 178,
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -25326,6 +25957,7 @@
     "usePermissions": {
       "arquivo": "src/hooks/usePermissions.ts",
       "telas": [
+<<<<<<< HEAD
         "src/pages/AdminAgendamentoExamesPage.tsx",
         "src/pages/AdminAsoWorkflowPage.tsx",
         "src/pages/AdminCatPage.tsx",
@@ -25355,7 +25987,30 @@
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+=======
+        "src/pages/AdminAgendamentoExamesPage.tsx",
+        "src/pages/AdminClinicasPartnersPage.tsx",
+        "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
+        "src/pages/AdmissoesPage.tsx",
+        "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
+        "src/pages/AssistenteIAPage.tsx",
+        "src/pages/AuditoriaPage.tsx",
+        "src/pages/AvaliacaoPage.tsx",
+        "src/pages/BackupPage.tsx",
+        "src/pages/BancoHorasPage.tsx",
+        "src/pages/BeneficioFormPage.tsx",
+        "src/pages/BeneficiosPage.tsx",
+        "src/pages/CalculadoraRescisaoPage.tsx",
+        "src/pages/CanalContabilidadePage.tsx",
+        "src/pages/CanalEticaPage.tsx",
+        "src/pages/CentrosCustoPage.tsx",
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
         "src/pages/ColaboradorDetalhesPage.tsx",
+<<<<<<< HEAD
         "src/pages/ColaboradorFormPage.tsx",
         "src/pages/ComissoesPage.tsx",
         "src/pages/ComunicacaoInternaPage.tsx",
@@ -25425,6 +26080,75 @@
         "src/pages/ValesPage.tsx",
         "src/pages/VinculosPromoPage.tsx",
         "src/pages/WorkflowsPage.tsx"
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+        "src/pages/TurnosPage.tsx"
+=======
+        "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/ComunicacaoInternaPage.tsx",
+        "src/pages/ConfiguracoesPage.tsx",
+        "src/pages/ContabilidadePage.tsx",
+        "src/pages/ControleAcessoPage.tsx",
+        "src/pages/ConveniosPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DescontosPage.tsx",
+        "src/pages/DesligamentosPage.tsx",
+        "src/pages/DespesasPage.tsx",
+        "src/pages/DocumentosPage.tsx",
+        "src/pages/EPIsPage.tsx",
+        "src/pages/ESocialPage.tsx",
+        "src/pages/EmpresaFormPage.tsx",
+        "src/pages/EscalasPage.tsx",
+        "src/pages/ExamesPage.tsx",
+        "src/pages/FaltasPage.tsx",
+        "src/pages/FeriadosPage.tsx",
+        "src/pages/FeriasPage.tsx",
+        "src/pages/FinanceiroBancarioPage.tsx",
+        "src/pages/FolhaCompliancePage.tsx",
+        "src/pages/FolhaPagamentoPage.tsx",
+        "src/pages/FolhaPage.tsx",
+        "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
+        "src/pages/HoleritesPage.tsx",
+        "src/pages/HorasExtrasPage.tsx",
+        "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
+        "src/pages/IntegracoesPage.tsx",
+        "src/pages/JornadasPage.tsx",
+        "src/pages/LGPDPage.tsx",
+        "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
+        "src/pages/MedidasDisciplinaresPage.tsx",
+        "src/pages/MovimentacoesPage.tsx",
+        "src/pages/NotificacoesPage.tsx",
+        "src/pages/ObrigacoesFiscaisPage.tsx",
+        "src/pages/OnboardingPage.tsx",
+        "src/pages/OrganogramaPage.tsx",
+        "src/pages/PassivoTrabalhistaPage.tsx",
+        "src/pages/PensoesPage.tsx",
+        "src/pages/PerfilPage.tsx",
+        "src/pages/PesquisasClimaPage.tsx",
+        "src/pages/PlanoCargosSalariosPage.tsx",
+        "src/pages/PlanosSaudePage.tsx",
+        "src/pages/PontoPage.tsx",
+        "src/pages/PortalPage.tsx",
+        "src/pages/PremiacoesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx",
+        "src/pages/ProvisoesPage.tsx",
+        "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RelatoriosPage.tsx",
+        "src/pages/RubricasPage.tsx",
+        "src/pages/SSTPage.tsx",
+        "src/pages/SegurancaPage.tsx",
+        "src/pages/SegurosVidaPage.tsx",
+        "src/pages/SindicatosPage.tsx",
+        "src/pages/TimesPage.tsx",
+        "src/pages/TreinamentosPage.tsx",
+        "src/pages/TurnosPage.tsx",
+        "src/pages/UsuariosPage.tsx",
+        "src/pages/ValesPage.tsx",
+        "src/pages/VinculosPromoPage.tsx",
+        "src/pages/WorkflowsPage.tsx"
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
       ]
     },
     "usePiiMask": {

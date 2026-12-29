@@ -48,6 +48,7 @@ describe('AppSidebar — config do menu', () => {
     }
   });
 });
+<<<<<<< HEAD
 
 describe('AppSidebar — menu por papel', () => {
   const caminhos = (isAdmin: boolean, permitidas: string[], veComissao = false) =>
@@ -95,3 +96,37 @@ describe('AppSidebar — menu por papel', () => {
     }
   });
 });
+||||||| parent of e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
+=======
+
+describe('AppSidebar — menu por papel', () => {
+  const caminhos = (isAdmin: boolean, permitidas: string[]) =>
+    filtrarMenu(menuGroups, isAdmin, (r, a) => permitidas.includes(`${r}.${a}`)).flatMap((g) =>
+      g.items.map((i) => i.path)
+    );
+
+  it('usuário comum não vê folha, banco, rescisão nem auditoria', () => {
+    const vistos = caminhos(false, []);
+    for (const p of ['/folha', '/financeiro-bancario', '/calculadora-rescisao', '/desligamentos', '/auditoria']) {
+      expect(vistos).not.toContain(p);
+    }
+    expect(vistos).toContain('/dashboard');
+    expect(vistos).toContain('/ponto');
+  });
+
+  it('RH vê folha e auditoria, mas não os itens só de admin', () => {
+    const vistos = caminhos(false, ['auditoria.read', 'desligamentos.read']);
+    expect(vistos).toEqual(expect.arrayContaining(['/folha', '/auditoria', '/desligamentos']));
+    expect(vistos).not.toContain('/usuarios');
+  });
+
+  it('todo item com permissao aponta para rota com a mesma guarda no App.tsx', () => {
+    const app = readFileSync('src/App.tsx', 'utf8');
+    for (const item of todosOsItens.filter((i) => i.permissao)) {
+      const inicio = app.indexOf(`path="${item.path.slice(1)}"`);
+      expect(inicio, item.path).toBeGreaterThan(-1);
+      expect(app.slice(inicio, inicio + 160), item.path).toContain(`permission="${item.permissao}"`);
+    }
+  });
+});
+>>>>>>> e0da7a7acf (fix: telas de folha, banco e rescisao exigem papel e 2FA nao libera em erro)
