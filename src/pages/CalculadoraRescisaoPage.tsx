@@ -34,7 +34,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { DecimoTerceiroPagoField } from '@/components/desligamentos/DecimoTerceiroPagoField';
 import {
   pagoDaResposta,
-  respostaDoPago,
+  respostaDaFolha,
   useDecimoTerceiroRegistrado,
   type Resposta13,
 } from '@/components/desligamentos/decimoTerceiroPago';
@@ -296,7 +296,7 @@ export default function CalculadoraRescisaoPage() {
   const anoSaida = /^\d{4}-/.test(form.dataDesligamento) ? Number(form.dataDesligamento.slice(0, 4)) : undefined;
   const registro13 = useDecimoTerceiroRegistrado(selectedColabId, empresaAtual?.id, anoSaida);
   const pago13 = useMemo(
-    () => pagoDaResposta(resposta13 ?? respostaDoPago(registro13.data)),
+    () => pagoDaResposta(resposta13 ?? respostaDaFolha(registro13.data)),
     [resposta13, registro13.data]
   );
 

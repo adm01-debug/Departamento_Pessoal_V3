@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { lerDecimoTerceiroPago } from '@/services/decimoTerceiroPagoService';
+import { lerDecimoTerceiroPago, type DecimoTerceiroRegistrado } from '@/services/decimoTerceiroPagoService';
 import type { DecimoTerceiroPago } from '../../../supabase/functions/_shared/decimoTerceiroRescisao';
 
 export type Situacao13 = '' | 'nada' | 'primeira' | 'inteiro';
@@ -20,6 +20,11 @@ export function respostaDoPago(p: DecimoTerceiroPago | null | undefined): Respos
   if (!p) return { situacao: '' };
   if (p.valor <= 0) return { situacao: 'nada' };
   return { situacao: p.quitado ? 'inteiro' : 'primeira', valor: p.valor };
+}
+
+/** A folha responde pelo RH só quando o registro fecha sozinho. */
+export function respostaDaFolha(r: DecimoTerceiroRegistrado | null | undefined): Resposta13 {
+  return respostaDoPago(r?.aConferir ? null : r);
 }
 
 /** O que a folha registrou para esta pessoa, no ano da saída. */

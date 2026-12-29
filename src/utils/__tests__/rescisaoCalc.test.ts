@@ -407,7 +407,8 @@ describe('calcularRescisao — 13º por Mês', () => {
         saldoFGTS: 20000,
       });
       expect(r.meses13).toBeGreaterThan(0);
-      expect(r.decimoTerceiro).toBeCloseTo((6000 / 12) * r.meses13, 2);
+      // Em dezembro o aviso indenizado passa de 15/01 e gera um avo do ano seguinte.
+      expect(r.decimoTerceiro).toBeCloseTo((6000 / 12) * (r.meses13 + (r.meses13AnoSeguinte ?? 0)), 2);
     });
   }
 });
