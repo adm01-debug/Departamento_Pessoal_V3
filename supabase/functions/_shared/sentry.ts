@@ -3,6 +3,7 @@
 // Avoids heavy Deno SDK cold-start; sends via native fetch to Sentry envelope endpoint.
 
 import { safeFetch } from './safe-fetch.ts';
+import { limparEvento } from './sentry-mascara.ts';
 
 export interface SentryContext {
   /** Canonical Edge Function name. */
@@ -90,7 +91,7 @@ export async function captureException(
   const envelope =
     JSON.stringify(header) + '\n' +
     JSON.stringify(itemHeader) + '\n' +
-    JSON.stringify(event);
+    JSON.stringify(limparEvento(event));
 
   // QA-214: sem AbortController, uma Sentry lenta segurava a função até o
   // limite da plataforma — mesmo depois da resposta ao usuário. Timeout de 3s e
