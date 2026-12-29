@@ -49,8 +49,6 @@ jobs:
           # Estabilidade confirmada nos smokes dos merges b09d76e8 e 50a87a9d
           # (login HTTP 200) — REQUIRE_LOGIN=1 torna falha de Auth fatal.
           REQUIRE_LOGIN: "1"
-          # 'sim' enquanto o site estiver pausado de propósito (ver scripts/healthcheck.sh).
-          SITE_PAUSADO: ${{ vars.SITE_PAUSADO }}
           E2E_NON_ADMIN_EMAIL: ${{ secrets.E2E_NON_ADMIN_EMAIL }}
           E2E_NON_ADMIN_PASSWORD: ${{ secrets.E2E_NON_ADMIN_PASSWORD }}
         run: |
