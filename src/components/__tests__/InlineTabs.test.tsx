@@ -248,62 +248,11 @@ describe('PontoConfigTab', () => {
     expect(screen.getByText('Ponto Offline')).toBeInTheDocument();
   });
 
-  it('renders Exigir PIN no quiosque switch reading exigir_pin_quiosque=false', () => {
+  it('avisa que o quiosque sempre pede o PIN, sem opção de desligar', () => {
     render(<PontoConfigTab />);
-    expect(screen.getByText('Exigir PIN no quiosque')).toBeInTheDocument();
-    const switches = screen.getAllByRole('switch');
-    // 4 switches nesta aba: Geolocalização, Facial, Offline, e o PIN por último.
-    expect(switches[switches.length - 1]).toHaveAttribute('aria-checked', 'false');
-  });
-
-  it('chamar o switch Exigir PIN no quiosque dispara mutate com o valor invertido', () => {
-    mutateMock.mockClear();
-    render(<PontoConfigTab />);
-    const switches = screen.getAllByRole('switch');
-    fireEvent.click(switches[switches.length - 1]);
-    expect(mutateMock).toHaveBeenCalledWith(true);
-  });
-});
-
-describe('PontoConfigTab — mutação exigir_pin_quiosque', () => {
-  it('mutationFn persiste em empresas com eq(id) e sucesso invalida + avisa', async () => {
-    const chain = makeChain({ data: null, error: null });
-    fromMock.mockReturnValue(chain);
-    render(<PontoConfigTab />);
-    const switches = screen.getAllByRole('switch');
-    fireEvent.click(switches[switches.length - 1]);
-
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('PIN do quiosque agora é obrigatório.'));
-    expect(fromMock).toHaveBeenCalledWith('empresas');
-    expect(chain.update).toHaveBeenCalledWith({ exigir_pin_quiosque: true });
-    expect(chain.eq).toHaveBeenCalledWith('id', 'empresa-1');
-    expect(captured.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['todas-empresas'] });
-  });
-
-  it('desativar PIN mostra mensagem de desativação', async () => {
-    captured.empresaAtual = { id: 'empresa-1', exigir_pin_quiosque: true };
-    fromMock.mockReturnValue(makeChain({ data: null, error: null }));
-    render(<PontoConfigTab />);
-    const switches = screen.getAllByRole('switch');
-    fireEvent.click(switches[switches.length - 1]);
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('PIN do quiosque desativado.'));
-  });
-
-  it('erro do PostgREST propaga para onError com toast.error', async () => {
-    fromMock.mockReturnValue(makeChain({ data: null, error: { message: 'rls' } }));
-    render(<PontoConfigTab />);
-    const switches = screen.getAllByRole('switch');
-    fireEvent.click(switches[switches.length - 1]);
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao atualizar configuração.'));
-  });
-
-  it('sem empresa selecionada a mutationFn rejeita e avisa', async () => {
-    captured.empresaAtual = null;
-    render(<PontoConfigTab />);
-    const mutation = captured.mutations[0];
-    await expect(mutation.mutationFn(true as never)).rejects.toThrow('Nenhuma empresa selecionada');
-    mutation.onError?.(new Error('Nenhuma empresa selecionada'), true, undefined);
-    expect(toast.error).toHaveBeenCalled();
+    expect(screen.getByText('PIN no quiosque')).toBeInTheDocument();
+    // Geolocalização, Facial e Offline
+    expect(screen.getAllByRole('switch')).toHaveLength(3);
   });
 });
 

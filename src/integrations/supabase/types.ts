@@ -23602,6 +23602,16 @@ export type Database = {
       }
     }
     Views: {
+      ausencias_da_equipe: {
+        Row: {
+          colaborador_id: string | null
+          data_fim: string | null
+          data_inicio: string | null
+          empresa_id: string | null
+          nome_completo: string | null
+        }
+        Relationships: []
+      }
       cargos_publicos: {
         Row: {
           ativo: boolean | null
@@ -24895,6 +24905,7 @@ export type Database = {
         Row: {
           afastados: number | null
           ativos: number | null
+          ausentes: number | null
           empresa_id: string | null
           total_colaboradores: number | null
         }
@@ -25606,9 +25617,28 @@ export type Database = {
         }
       }
       cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      decidir_ferias_da_equipe: {
+        Args: { p_aprovar: boolean; p_ferias_id: string; p_motivo?: string }
+        Returns: undefined
+      }
+      decidir_pedido_da_equipe: {
+        Args: { p_aprovar: boolean; p_id: string; p_motivo?: string; p_tipo: string }
+        Returns: undefined
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
+      }
+      ferias_para_o_gestor_decidir: {
+        Args: never
+        Returns: {
+          data_fim: string
+          data_inicio: string
+          dias: number
+          ferias_id: string
+          nome_completo: string
+          saldo_basta: boolean
+        }[]
       }
       fn_arquivar_people_hub: {
         Args: {
@@ -25627,6 +25657,16 @@ export type Database = {
           p_pessoas: Json
         }
         Returns: Json
+      }
+      pedidos_da_equipe: {
+        Args: never
+        Returns: {
+          data: string
+          detalhe: string
+          nome_completo: string
+          pedido_id: string
+          tipo: string
+        }[]
       }
       salvar_comissao_regra: {
         Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
@@ -25848,6 +25888,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      sou_gestor_direto: { Args: { _colaborador_id: string }; Returns: boolean }
       whatsapp_config_chave: { Args: { _empresa_id: string }; Returns: string | null }
       whatsapp_config_publica: {
         Args: never
@@ -25998,6 +26039,36 @@ export type Database = {
       calculate_lockout_duration: {
         Args: { attempts: number }
         Returns: string
+      }
+      cancelar_despesa_propria: {
+        Args: { _despesa_id: string }
+        Returns: {
+          aprovado_em: string | null
+          aprovado_por: string | null
+          categoria: string
+          colaborador_id: string
+          comprovante_url: string | null
+          created_at: string | null
+          data_despesa: string
+          descricao: string
+          empresa_id: string | null
+          folha_id: string | null
+          id: string
+          integrado_folha_em: string | null
+          observacoes: string | null
+          observacoes_aprovador: string | null
+          rejeitado_motivo: string | null
+          status: string | null
+          tipo: string
+          updated_at: string | null
+          valor: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "despesas"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       candidatura_na_minha_empresa: {
         Args: { _candidatura_id: string }
@@ -27584,6 +27655,7 @@ export type Database = {
         | "afastado"
         | "desligado"
         | "pendente"
+        | "ausente"
       status_folha: "aberta" | "calculada" | "fechada" | "paga"
       tipo_afastamento:
         | "doenca"
@@ -27796,6 +27868,7 @@ export const Constants = {
         "afastado",
         "desligado",
         "pendente",
+        "ausente",
       ],
       status_folha: ["aberta", "calculada", "fechada", "paga"],
       tipo_afastamento: [

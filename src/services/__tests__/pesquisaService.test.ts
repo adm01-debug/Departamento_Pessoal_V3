@@ -241,23 +241,25 @@ describe('pesquisaService.excluirPergunta', () => {
 
 // ─── enviarResposta ───────────────────────────────────────────────────────────
 
-describe('pesquisaService.enviarResposta', () => {
+describe('pesquisaService.enviarResposta e enviarRespostas', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('inserts and returns new resposta', async () => {
-    const created = { id: 'r-new' };
-    const { insertFn } = setupInsertChain(created);
-    const payload = { pesquisa_id: 'p1', pergunta_id: 'q1', valor_numerico: 8 };
-    const result = await pesquisaService.enviarResposta(payload);
-    expect(insertFn).toHaveBeenCalledWith(payload);
-    expect(result).toEqual(created);
+  // Só `insert`, sem `select`: ler de volta uma resposta sem nome é do RH, e o envio seria recusado.
+  it('gravam sem ler de volta', async () => {
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    mockFrom.mockReturnValue({ insert });
+    const resposta = { pesquisa_id: 'p1', pergunta_id: 'q1', valor_numerico: 8 };
+    await expect(pesquisaService.enviarResposta(resposta)).resolves.toBeUndefined();
+    await expect(pesquisaService.enviarRespostas([resposta])).resolves.toBeUndefined();
+    expect(insert.mock.calls).toEqual([[resposta], [[resposta]]]);
   });
 
-  it('throws when data is null', async () => {
-    setupInsertChain(null);
-    await expect(pesquisaService.enviarResposta({} as Insertable<'pesquisas_respostas'>)).rejects.toThrow();
+  it('recusa do banco chega a quem enviou, e lista vazia não vai ao banco', async () => {
+    mockFrom.mockReturnValue({ insert: vi.fn().mockResolvedValue({ error: { message: 'rls' } }) });
+    await expect(pesquisaService.enviarResposta({} as Insertable<'pesquisas_respostas'>)).rejects.toBeDefined();
+    await expect(pesquisaService.enviarRespostas([])).rejects.toThrow('Nenhuma resposta para enviar.');
   });
 });
 

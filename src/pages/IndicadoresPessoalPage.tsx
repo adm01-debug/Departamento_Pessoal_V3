@@ -83,16 +83,19 @@ export default function IndicadoresPessoalPage() {
   const totalAfastamentos = afastamentos.reduce((soma, item) => soma + item.total, 0);
   const diasAfastamento = afastamentos.reduce((soma, item) => soma + (item.dias_totais ?? 0), 0);
 
-  const afastamentosPorTipo = useMemo(() => {
-    const mapa = new Map<string, { tipo: string; total: number; dias: number }>();
+  // O banco só manda o tipo ao RH. Sem tipo, o número soma férias e afastamentos, e o gráfico é por mês.
+  const semTipo = afastamentos.some((item) => item.tipo == null);
+  const afastamentosAgrupados = useMemo(() => {
+    const mapa = new Map<string, { grupo: string; total: number }>();
     (data?.absenteismo ?? []).forEach((item) => {
-      const atual = mapa.get(item.tipo) ?? { tipo: item.tipo, total: 0, dias: 0 };
+      const grupo = item.tipo ?? item.mes.split('-').reverse().join('/');
+      const atual = mapa.get(grupo) ?? { grupo, total: 0 };
       atual.total += item.total;
-      atual.dias += item.dias_totais ?? 0;
-      mapa.set(item.tipo, atual);
+      mapa.set(grupo, atual);
     });
-    return Array.from(mapa.values()).sort((a, b) => b.total - a.total);
-  }, [data?.absenteismo]);
+    const grupos = Array.from(mapa.values());
+    return semTipo ? grupos : grupos.sort((a, b) => b.total - a.total);
+  }, [data?.absenteismo, semTipo]);
 
   const maiorDepartamento = departamentos.reduce((maior, item) => Math.max(maior, item.total), 0);
   const ultimaAtualizacao = formatarDataHora(data?.atualizacao?.ultima_execucao);
@@ -134,7 +137,7 @@ export default function IndicadoresPessoalPage() {
       alert: (ferias?.acima_30_dias ?? 0) > 0,
     },
     {
-      label: 'Afastamentos (12 meses)',
+      label: semTipo ? 'Ausências (12 meses)' : 'Afastamentos (12 meses)',
       value: String(totalAfastamentos),
       detalhe: `${diasAfastamento.toLocaleString('pt-BR')} dias corridos`,
       icon: Clock,
@@ -321,23 +324,30 @@ export default function IndicadoresPessoalPage() {
 
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-heading font-display">Afastamentos por tipo (12 meses)</CardTitle>
+              <CardTitle className="text-heading font-display">
+                {semTipo ? "Ausências por mês (12 meses)" : "Afastamentos por tipo (12 meses)"}
+              </CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
                 <ChartSkeleton />
-              ) : afastamentosPorTipo.length === 0 ? (
+              ) : afastamentosAgrupados.length === 0 ? (
                 <p className="text-xs text-muted-foreground py-12 text-center">
                   Nenhum afastamento registrado nos últimos 12 meses.
                 </p>
               ) : (
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={afastamentosPorTipo} layout="vertical" margin={{ left: 8, right: 16 }}>
+                  <BarChart data={afastamentosAgrupados} layout="vertical" margin={{ left: 8, right: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
-                    <YAxis type="category" dataKey="tipo" width={120} tick={{ fontSize: 12 }} />
+                    <YAxis type="category" dataKey="grupo" width={120} tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Bar dataKey="total" name="Afastamentos" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
+                    <Bar
+                      dataKey="total"
+                      name={semTipo ? 'Ausências' : 'Afastamentos'}
+                      fill="hsl(var(--info))"
+                      radius={[0, 4, 4, 0]}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -375,12 +385,17 @@ export default function IndicadoresPessoalPage() {
                         <Badge variant="secondary" className="text-badge px-1.5">
                           {item.ativos} ativos
                         </Badge>
-                        {item.em_ferias > 0 && (
+                        {(item.ausentes ?? 0) > 0 && (
+                          <Badge variant="outline" className="text-badge px-1.5">
+                            {item.ausentes} ausentes
+                          </Badge>
+                        )}
+                        {(item.em_ferias ?? 0) > 0 && (
                           <Badge variant="outline" className="text-badge px-1.5">
                             {item.em_ferias} férias
                           </Badge>
                         )}
-                        {item.afastados > 0 && (
+                        {(item.afastados ?? 0) > 0 && (
                           <Badge variant="outline" className="text-badge px-1.5">
                             {item.afastados} afastados
                           </Badge>
@@ -416,8 +431,8 @@ export default function IndicadoresPessoalPage() {
                       <div className="min-w-0">
                         <p className="text-xs font-body truncate">{colaborador.nome}</p>
                         <p className="text-caption text-muted-foreground truncate">
-                          {colaborador.departamento} · {Number(colaborador.anos_trabalhados)} ano(s) de casa ·{' '}
-                          {colaborador.gozos_12m} gozo(s) em 12 meses
+                          {colaborador.departamento} · {Number(colaborador.anos_trabalhados)} ano(s) de casa
+                          {colaborador.gozos_12m != null && ` · ${colaborador.gozos_12m} gozo(s) em 12 meses`}
                         </p>
                       </div>
                       <Badge

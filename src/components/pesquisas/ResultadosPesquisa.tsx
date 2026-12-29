@@ -2,6 +2,9 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Spinner } from '@/components/ui/spinner';
 import { pesquisaService } from '@/services';
+import { useAuth } from '@/hooks/useAuth';
+
+const TEXTO_MUDO = 'text-[11px] text-muted-foreground';
 
 interface ResultadosPesquisaProps {
   pesquisaId?: string;
@@ -30,15 +33,17 @@ interface Resumo {
  * nenhum.
  */
 export function ResultadosPesquisa({ pesquisaId, anonima }: ResultadosPesquisaProps) {
+  const { hasRole } = useAuth();
+  const doRh = hasRole('admin') || hasRole('rh');
   const { data: perguntas = [], isLoading: carregandoPerguntas } = useQuery({
     queryKey: ['pesquisa-perguntas-resultado', pesquisaId],
-    enabled: !!pesquisaId,
+    enabled: !!pesquisaId && doRh,
     queryFn: () => pesquisaService.listarPerguntas(pesquisaId!),
   });
 
   const { data: respostas = [], isLoading: carregandoRespostas } = useQuery({
     queryKey: ['pesquisa-respostas', pesquisaId],
-    enabled: !!pesquisaId,
+    enabled: !!pesquisaId && doRh,
     queryFn: () => pesquisaService.listarRespostas(pesquisaId!),
   });
 
@@ -77,6 +82,10 @@ export function ResultadosPesquisa({ pesquisaId, anonima }: ResultadosPesquisaPr
     [respostas]
   );
 
+  if (!doRh) {
+    return <p className="text-[11px] leading-snug text-muted-foreground">As respostas são lidas só pelo RH.</p>;
+  }
+
   if (carregandoPerguntas || carregandoRespostas) {
     return (
       <div className="flex justify-center py-4">
@@ -102,22 +111,22 @@ export function ResultadosPesquisa({ pesquisaId, anonima }: ResultadosPesquisaPr
         <div key={r.id} className="rounded-[10px] border border-border px-2.5 py-2">
           <p className="text-[11px] font-medium leading-snug text-foreground">{r.texto}</p>
           {r.total === 0 ? (
-            <p className="text-[10px] text-muted-foreground">Sem resposta.</p>
+            <p className={TEXTO_MUDO}>Sem resposta.</p>
           ) : r.media !== null ? (
-            <p className="text-[10px] text-muted-foreground">
+            <p className={TEXTO_MUDO}>
               Média <span className="font-semibold tabular-nums text-foreground">{r.media.toFixed(1)}</span> de 10 ·{' '}
               {r.total} resposta(s)
             </p>
           ) : r.percentualSim !== null ? (
-            <p className="text-[10px] text-muted-foreground">
+            <p className={TEXTO_MUDO}>
               <span className="font-semibold tabular-nums text-foreground">{r.percentualSim}%</span> responderam Sim ·{' '}
               {r.total} resposta(s)
             </p>
           ) : (
             <div className="space-y-0.5">
-              <p className="text-[10px] text-muted-foreground">{r.total} resposta(s) de texto</p>
+              <p className={TEXTO_MUDO}>{r.total} resposta(s) de texto</p>
               {r.textos.map((t, i) => (
-                <p key={i} className="text-[10px] italic leading-snug text-muted-foreground">
+                <p key={i} className={`${TEXTO_MUDO} italic leading-snug`}>
                   “{t}”
                 </p>
               ))}

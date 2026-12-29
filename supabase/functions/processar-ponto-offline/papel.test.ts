@@ -57,8 +57,10 @@ Deno.test("ponto offline: colega não registra e a batida continua na fila do ap
   assertEquals(r.json.details.map((d: { id: string; code: string }) => [d.id, d.code]), [["b1", "FORBIDDEN"]]);
 });
 
-Deno.test("ponto offline: RH, gestor e administrador registram pela pessoa", async () => {
-  for (const papel of ["rh", "gestor", "admin"] as const) {
+Deno.test("ponto offline: RH e administrador registram pela pessoa; o gestor não", async () => {
+  const gestor = await bater("gestor", null);
+  assertEquals([gestor.json.success_count, gestor.gravou, gestor.json.details[0].code], [0, false, "FORBIDDEN"]);
+  for (const papel of ["rh", "admin"] as const) {
     const r = await bater(papel, null);
     assertEquals([papel, r.json.error_count, r.gravou], [papel, 0, true]);
   }

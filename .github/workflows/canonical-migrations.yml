@@ -723,6 +723,14 @@ jobs:
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql
+          20261227181000_decisao_so_por_outra_pessoa.sql
+          20261229120000_ausencias_da_equipe.sql \
+          20261227181000_decisao_so_por_outra_pessoa.sql \
+          20261227182000_decisao_exige_login_ligado.sql \
+          20261229120000_ausencias_da_equipe.sql \
+          20261229121000_gestor_decide_ferias_da_equipe.sql \
+          20261229122000_gestor_so_pela_porta_da_equipe.sql \
+          20261229123000_criterio_unico_do_gestor.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
