@@ -72,7 +72,7 @@ export function ImportarAFDTDialog() {
       toast.success(
         `Reconciliação concluída: ${row?.ok ?? 0} OK, ${(row?.sem_colaborador ?? 0) + (row?.sem_batida ?? 0)} divergências.`
       );
-      // Dispara notificações agregadas aos membros da empresa (idempotente).
+      // Dispara notificações agregadas ao RH e ao administrador (idempotente).
       const divergenciasTotais = (row?.sem_colaborador ?? 0) + (row?.sem_batida ?? 0);
       if (divergenciasTotais > 0) {
         const { data: notif, error: notifErr } = await supabase.rpc('notificar_divergencias_afdt', {
@@ -81,7 +81,7 @@ export function ImportarAFDTDialog() {
         if (!notifErr && notif) {
           const n = (Array.isArray(notif) ? notif[0] : notif) as { notificacoes_criadas?: number } | null;
           if ((n?.notificacoes_criadas ?? 0) > 0) {
-            toast.info(`${n?.notificacoes_criadas ?? 0} notificação(ões) enviada(s) à equipe.`);
+            toast.info(`${n?.notificacoes_criadas ?? 0} notificação(ões) enviada(s) ao RH.`);
           }
         }
       }

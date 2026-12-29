@@ -57,6 +57,8 @@ jobs:
           E2E_NON_ADMIN_EMAIL: ${{ secrets.E2E_NON_ADMIN_EMAIL }}
           E2E_NON_ADMIN_PASSWORD: ${{ secrets.E2E_NON_ADMIN_PASSWORD }}
           REQUIRE_LOGIN: '1'
+          # 'sim' enquanto o site estiver pausado de propósito (ver scripts/healthcheck.sh).
+          SITE_PAUSADO: ${{ vars.SITE_PAUSADO }}
         run: bash scripts/healthcheck.sh
 
       - name: Alarme de canario pos-deploy em silencio (E-272)
@@ -114,7 +116,8 @@ jobs:
 
       - name: Fechar issue ao recuperar
         # E80: ambiente voltou ao verde — encerra a issue aberta com evidência.
-        if: success()
+        # Com o site pausado ele não foi conferido: a issue espera o site voltar.
+        if: success() && steps.hc.outputs.site_pausado != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
