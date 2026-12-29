@@ -40,6 +40,7 @@ import {
 import { avosDesdeInicio } from '../../supabase/functions/_shared/avos';
 import {
   decimoTerceiroNaRescisao,
+  encargoDo13,
   type DecimoTerceiroPago,
 } from '../../supabase/functions/_shared/decimoTerceiroRescisao';
 import { conferirTabelas } from '@/calculators/tabelas';
@@ -370,14 +371,14 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   // Tabela vigente na data do desligamento, nunca a de hoje.
   const tabelasProvisorias = conferirTabelas(dataDesligamento, ['INSS', 'IRRF']);
   const inssSaldo = calcularINSS(saldoSalario, dataDesligamento);
-  const inss13 = calcularINSS(decimoTerceiro, dataDesligamento);
+  const inss13 = encargoDo13((base) => calcularINSS(base, dataDesligamento), decimo);
   // Etapa 117: soma em centavos inteiros pelo helper (antes era um Math.round
   // solto em cada parcela deste ponto do arquivo).
   const inss = somaCents([inssSaldo, inss13]);
 
   const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, dataDesligamento);
   // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
-  const irrf13 = calcularIRRF(decimoTerceiro, dependentes, 0, false, dataDesligamento);
+  const irrf13 = encargoDo13((base) => calcularIRRF(base, dependentes, 0, false, dataDesligamento), decimo);
   const irrf = somaCents([irrfSaldo, irrf13]);
 
   // Memória de cálculo: cada parcela com a base que ela realmente usou acima.

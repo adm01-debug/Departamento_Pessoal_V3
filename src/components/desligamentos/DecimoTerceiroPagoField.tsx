@@ -4,7 +4,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   pagoDaResposta,
-  respostaDoPago,
+  respostaDaFolha,
   useDecimoTerceiroRegistrado,
   type Resposta13,
   type Situacao13,
@@ -26,10 +26,25 @@ interface Props {
 export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, resposta, onResposta }: Props) {
   const id = useId();
   const registro = useDecimoTerceiroRegistrado(colaboradorId, empresaId, ano);
-  const atual = resposta ?? respostaDoPago(registro.data);
+  const atual = resposta ?? respostaDaFolha(registro.data);
   const pago = pagoDaResposta(atual);
   const diferente =
-    registro.data && pago && (pago.valor !== registro.data.valor || pago.quitado !== registro.data.quitado);
+    registro.data &&
+    !registro.data.aConferir &&
+    pago &&
+    (pago.valor !== registro.data.valor || pago.quitado !== registro.data.quitado);
+
+  const ajuda = () => {
+    if (registro.isError) return 'Não foi possível ler a folha de 13º. Confira o valor e informe aqui.';
+    if (registro.isFetching && !registro.data) return 'Procurando o 13º pago na folha…';
+    if (!registro.data) {
+      return `Não há 13º de ${ano} pago registrado no sistema. Sem esta resposta, a rescisão não é calculada.`;
+    }
+    const { origem, aConferir } = registro.data;
+    if (aConferir) return `${[...origem, aConferir].join('; ')} Confira e informe aqui.`;
+    if (diferente) return `Diferente do que a folha registrou: ${origem.join('; ')}. Confira antes de calcular.`;
+    return `Lido da folha: ${origem.join('; ')}. Corrija se estiver diferente.`;
+  };
 
   return (
     <div className="space-y-2">
@@ -62,15 +77,7 @@ export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, respost
         </div>
       )}
       <p id={`${id}-ajuda`} className={diferente ? 'text-xs text-warning' : 'text-xs text-muted-foreground'}>
-        {registro.isError
-          ? 'Não foi possível ler a folha de 13º. Confira o valor e informe aqui.'
-          : registro.data
-            ? diferente
-              ? `Diferente do que a folha registrou: ${registro.data.origem.join('; ')}. Confira antes de calcular.`
-              : `Lido da folha: ${registro.data.origem.join('; ')}. Corrija se estiver diferente.`
-            : registro.isFetching
-              ? 'Procurando o 13º pago na folha…'
-              : `Não há 13º de ${ano} pago registrado no sistema. Sem esta resposta, a rescisão não é calculada.`}
+        {ajuda()}
       </p>
     </div>
   );

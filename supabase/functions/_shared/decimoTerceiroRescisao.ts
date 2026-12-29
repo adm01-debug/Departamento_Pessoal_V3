@@ -9,9 +9,11 @@
 //    passou do devido, compensa com o resto da rescisão, até um salário (Decreto nº
 //    10.854/2021, art. 82, parágrafo único; CLT, art. 477, §5º).
 //  - 13º já quitado (as duas parcelas): entra só a diferença, se houver, e o avo novo.
-//  - INSS e IRRF: calculados sobre o que a rescisão informa, pela tabela do mês da
-//    saída, e não pela do ano do avo (Manual do eSocial S-1.3, item 10.3.4; IN RFB
-//    nº 1.500/2014, art. 13, I e §1º). O INSS incide sem abater o adiantamento.
+//  - INSS e IRRF: tabela do mês da saída, e não a do ano do avo (Manual do eSocial
+//    S-1.3, item 10.3.4; IN RFB nº 1.500/2014, art. 13, I e §1º). O INSS incide sem
+//    abater o adiantamento (IN RFB nº 2.110/2022, art. 66, §2º).
+//  - Com o 13º já quitado, a faixa é a do 13º total, menos o que já foi retido (IN RFB
+//    nº 2.110/2022, art. 68, parágrafo único; IN RFB nº 1.500/2014, art. 13, IV e §3º).
 //  - FGTS: o da 1ª parcela já foi depositado, então sai da base.
 import { avosMesCivil } from './avos.ts';
 import { roundCents } from './money.ts';
@@ -34,6 +36,14 @@ export interface DecimoTerceiroRescisao {
   provento: number;
   /** 1ª parcela descontada. Zero quando o 13º já estava quitado. */
   adiantamento: number;
+  /** 13º que já teve INSS e IRRF retidos. */
+  jaTributado: number;
+}
+
+/** INSS ou IRRF do 13º da rescisão: imposto do total, menos o do que já foi tributado. */
+export function encargoDo13(imposto: (base: number) => number, d: DecimoTerceiroRescisao): number {
+  if (d.jaTributado <= 0) return imposto(d.provento);
+  return Math.max(0, roundCents(imposto(roundCents(d.jaTributado + d.provento)) - imposto(d.jaTributado)));
 }
 
 export function decimoTerceiroNaRescisao(e: {
@@ -58,9 +68,9 @@ export function decimoTerceiroNaRescisao(e: {
 
   if (e.pago?.quitado) {
     const diferenca = Math.max(0, roundCents(devidoAno - pago));
-    return { avosAno, avosAnoSeguinte, devidoAno, valorAnoSeguinte, provento: roundCents(diferenca + valorAnoSeguinte), adiantamento: 0 };
+    return { avosAno, avosAnoSeguinte, devidoAno, valorAnoSeguinte, provento: roundCents(diferenca + valorAnoSeguinte), adiantamento: 0, jaTributado: pago };
   }
   const provento = roundCents(devidoAno + valorAnoSeguinte);
   const excedente = Math.min(Math.max(0, pago - provento), e.salario);
-  return { avosAno, avosAnoSeguinte, devidoAno, valorAnoSeguinte, provento, adiantamento: roundCents(Math.min(pago, provento) + excedente) };
+  return { avosAno, avosAnoSeguinte, devidoAno, valorAnoSeguinte, provento, adiantamento: roundCents(Math.min(pago, provento) + excedente), jaTributado: 0 };
 }

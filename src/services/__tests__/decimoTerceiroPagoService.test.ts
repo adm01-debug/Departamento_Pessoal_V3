@@ -38,7 +38,7 @@ describe('lerDecimoTerceiroPago', () => {
     expect(await ler()).toBeNull();
   });
 
-  it('soma as duas parcelas pelo bruto: líquido mais INSS e IRRF', async () => {
+  it('2ª parcela só com o que faltava: soma as duas pelo bruto, mesmo com pensão descontada', async () => {
     h.tabelas.folhas_pagamento = {
       data: [
         { id: 'f1', tipo: '13_primeira', competencia: '2026-11' },
@@ -48,8 +48,8 @@ describe('lerDecimoTerceiroPago', () => {
     };
     h.tabelas.holerites = {
       data: [
-        { folha_id: 'f1', liquido: 1800, valor_inss: 0, valor_irrf: 0 },
-        { folha_id: 'f2', liquido: 1479.42, valor_inss: 320.58, valor_irrf: 0 },
+        { folha_id: 'f1', total_proventos: 1800, liquido: 1800, valor_inss: 0, valor_irrf: 0 },
+        { folha_id: 'f2', total_proventos: 1800, liquido: 939.42, valor_inss: 320.58, valor_irrf: 0 },
       ],
       error: null,
     };
@@ -61,17 +61,54 @@ describe('lerDecimoTerceiroPago', () => {
     ]);
   });
 
-  it('adiantamento pago com as férias é 1ª parcela; sem pagamento confirmado ou cancelada, não conta', async () => {
+  it('adiantamento pago com as férias é 1ª parcela; o de férias canceladas não conta', async () => {
     const ferias = { data_inicio: '2026-07-01', valor_adiantamento_13: 1500, cancelado: false };
     h.tabelas.ferias = {
       data: [
         { ...ferias, pagamento_confirmado_em: '2026-06-29' },
-        { ...ferias, pagamento_confirmado_em: null },
         { ...ferias, pagamento_confirmado_em: '2026-06-29', cancelado: true },
       ],
       error: null,
     };
-    expect(await ler()).toMatchObject({ valor: 1500, quitado: false });
+    const r = await ler();
+    expect(r).toMatchObject({ valor: 1500, quitado: false });
+    expect(r?.aConferir).toBeUndefined();
+  });
+
+  it('adiantamento sem pagamento confirmado não entra na conta e pede conferência', async () => {
+    h.tabelas.ferias = {
+      data: [
+        { data_inicio: '2026-07-01', valor_adiantamento_13: 1500, cancelado: false, pagamento_confirmado_em: null },
+      ],
+      error: null,
+    };
+    expect(await ler()).toMatchObject({ valor: 0, aConferir: expect.stringMatching(/férias de 07\/2026/) });
+  });
+
+  it('2ª parcela com o 13º cheio e a 1ª em desconto: vale o cheio, sem somar duas vezes', async () => {
+    h.tabelas.folhas_pagamento = { data: [{ id: 'f2', tipo: '13_segunda', competencia: '2026-12' }], error: null };
+    h.tabelas.holerites = {
+      data: [{ folha_id: 'f2', total_proventos: 3600, liquido: 1479.42, valor_inss: 320.58, valor_irrf: 0 }],
+      error: null,
+    };
+    h.tabelas.ferias = {
+      data: [
+        {
+          data_inicio: '2026-07-01',
+          valor_adiantamento_13: 1800,
+          cancelado: false,
+          pagamento_confirmado_em: '2026-06-29',
+        },
+      ],
+      error: null,
+    };
+    const r = await ler();
+    expect(r).toMatchObject({ valor: 3600, quitado: true });
+    expect(r?.aConferir).toBeUndefined();
+
+    // Sem a 1ª registrada, não dá para saber se falta metade.
+    h.tabelas.ferias = { data: [], error: null };
+    expect((await ler())?.aConferir).toMatch(/não tem a 1ª/);
   });
 
   it('erro de leitura não vira "nada pago"', async () => {

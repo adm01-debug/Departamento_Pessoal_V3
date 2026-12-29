@@ -50,7 +50,13 @@ import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
 import { AssinaturaRescisao } from './AssinaturaRescisao';
 import { DecimoTerceiroPagoField } from './DecimoTerceiroPagoField';
-import { pagoDaResposta, respostaDoPago, useDecimoTerceiroRegistrado, type Resposta13 } from './decimoTerceiroPago';
+import {
+  pagoDaResposta,
+  respostaDaFolha,
+  respostaDoPago,
+  useDecimoTerceiroRegistrado,
+  type Resposta13,
+} from './decimoTerceiroPago';
 
 /**
  * ============================================================================
@@ -341,7 +347,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       toast.error('Salário base e data de desligamento são obrigatórios para o cálculo');
       return;
     }
-    const decimo13 = pagoDaResposta(resposta13 ?? respostaDoPago(registro13.data));
+    const decimo13 = pagoDaResposta(resposta13 ?? respostaDaFolha(registro13.data));
     if (!decimo13) {
       toast.error(`Informe quanto do 13º de ${anoSaida} já foi pago antes de calcular`);
       return;

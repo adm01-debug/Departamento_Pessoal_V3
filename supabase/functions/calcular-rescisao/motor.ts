@@ -6,7 +6,7 @@ import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { avosDesdeInicio } from '../_shared/avos.ts';
-import { type DecimoTerceiroPago, decimoTerceiroNaRescisao } from '../_shared/decimoTerceiroRescisao.ts';
+import { type DecimoTerceiroPago, decimoTerceiroNaRescisao, encargoDo13 } from '../_shared/decimoTerceiroRescisao.ts';
 import { conferirTabelas } from '../_shared/tabelasLegais.ts';
 import { OBSERVACAO_SEGURO, parcelaSeguroDesemprego, SEGURO_SEM_TABELA } from '../_shared/seguroDesemprego.ts';
 
@@ -199,11 +199,11 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   );
   const tabelasProvisorias = conferirTabelas(referencia, ['INSS', 'IRRF']);
   const inssA = calcularINSS(saldoSalario, referencia);
-  const inssB = calcularINSS(decimoTerceiro, referencia);
+  const inssB = encargoDo13((base) => calcularINSS(base, referencia), decimo);
   const inss = somaCents([inssA, inssB]);
   const irrfA = calcIRRF(saldoSalario, p.dependentes ?? 0, referencia);
   // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
-  const irrfB = calcIRRF(decimoTerceiro, p.dependentes ?? 0, referencia);
+  const irrfB = encargoDo13((base) => calcIRRF(base, p.dependentes ?? 0, referencia), decimo);
   const irrf = somaCents([irrfA, irrfB]);
   const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480, decimo.adiantamento]));
   // Descontos > proventos → saldo devedor do empregado (art. 480), não

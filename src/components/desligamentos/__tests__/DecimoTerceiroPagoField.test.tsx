@@ -26,7 +26,14 @@ describe('13º já pago', () => {
     ler.mockResolvedValue({ valor: 3600, quitado: true, origem: ['2ª parcela, folha de 12/2026: R$ 3.600,00'] });
     montar();
     expect(await screen.findByText(/Lido da folha: 2ª parcela, folha de 12\/2026/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Valor bruto pago/)).toHaveValue('R$ 3.600,00');
+    expect(screen.getByLabelText(/Valor bruto pago/)).toHaveDisplayValue(/3\.600,00/);
+  });
+
+  it('registro que não fecha sozinho não responde pelo RH', async () => {
+    ler.mockResolvedValue({ valor: 1800, quitado: true, origem: ['2ª parcela'], aConferir: 'Não tem a 1ª.' });
+    montar();
+    expect(await screen.findByText(/Não tem a 1ª\. Confira e informe aqui/)).toBeInTheDocument();
+    expect(screen.getByText('Escolha antes de calcular')).toBeInTheDocument();
   });
 
   it('erro de leitura aparece, e não vira "nada pago"', async () => {
