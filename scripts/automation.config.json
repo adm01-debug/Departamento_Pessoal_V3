@@ -3635,9 +3635,17 @@
     {
       "id": "legacy-healthcheck-pausado",
       "kind": "legacy",
-      "files": ["scripts/tests/healthcheck-pausado.test.mjs"],
-      "manual": ["node", "--test", "scripts/tests/healthcheck-pausado.test.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/healthcheck-pausado.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/healthcheck-pausado.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Roda scripts/healthcheck.sh contra um site de mentira e trava a regra do site pausado: só a pausa avisada é aceita; executado pelo CI ao lado do teste de papel."
     },
     {
