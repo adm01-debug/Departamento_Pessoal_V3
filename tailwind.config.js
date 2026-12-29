@@ -5,6 +5,9 @@ export default {
   theme: {
     container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
     extend: {
+      // E049: camadas de sobreposicao com nome. Sem isso cada tela inventa
+      // o proprio numero e um aviso pode ficar atras de uma janela aberta.
+      zIndex: { sticky: '10', nav: '40', modal: '50', toast: '100', tour: '200' },
       padding: { page: 'var(--space-page)' },
       // Escala de texto colorido (etapa E043): `text-primary` pinta com a cor
       // legivel sobre fundo claro/escuro, sem mexer no `bg-primary` do botao.
