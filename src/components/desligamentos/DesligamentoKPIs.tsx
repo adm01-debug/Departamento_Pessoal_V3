@@ -75,11 +75,11 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
       {kpis.map((kpi, i) => (
         <motion.div
           key={kpi.label}
+          className={kpi.span}
           initial={{ opacity: 0, y: 16, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: i * 0.06, type: 'spring', stiffness: 300, damping: 24 }}
           whileHover={{ y: -2, transition: { duration: 0.2 } }}
-          className={kpi.span}
         >
           <Card className="border-border rounded-2xl hover:shadow-elevated transition-all duration-base">
             <CardContent className="p-4 flex items-center gap-3">
@@ -91,7 +91,12 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
               </motion.div>
               <div className="min-w-0">
                 <p className="text-caption text-muted-foreground font-body truncate">{kpi.label}</p>
-                <p className="text-lg font-display font-bold truncate">{kpi.value}</p>{' '}
+                <p
+                  className="text-lg font-display font-bold truncate whitespace-nowrap tabular-nums"
+                  title={String(kpi.value)}
+                >
+                  {kpi.value}
+                </p>{' '}
               </div>
             </CardContent>
           </Card>

@@ -95,6 +95,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     /* ─── LIGHT MODE (Bombon Lime — Clean & Modern) ─── */
     --background: 240 10% 96%;
     --foreground: 240 20% 10%;

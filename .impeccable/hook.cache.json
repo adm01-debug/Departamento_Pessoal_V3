@@ -1,1 +1,29 @@
-{"version":1,"sessions":{"b0a9484a-c298-4d59-8326-d3e15a28d449":{"updatedAt":1798510050831,"files":{"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\ProvisoesPage.tsx":{"editCount":1,"findings":[],"cleanAcked":true},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\PontoPage.tsx":{"editCount":2,"findings":["bounce-easing:605:animate-bounce"]},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\FinanceiroBancarioPage.tsx":{"editCount":3,"findings":[],"cleanAcked":true},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\PassivoTrabalhistaPage.tsx":{"editCount":1,"findings":[],"cleanAcked":true},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\FolhaPage.tsx":{"editCount":3,"findings":[],"cleanAcked":true},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\e2e\\authenticated\\colaborador-trabalho-timeline.spec.ts":{"editCount":3,"findings":[]},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\vite.config.ts":{"editCount":6,"findings":[]},"\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\components\\layout\\MainLayout.tsx":{"editCount":3,"findings":[],"cleanAcked":true}}}}}
+{
+  "version": 1,
+  "sessions": {
+    "b0a9484a-c298-4d59-8326-d3e15a28d449": {
+      "updatedAt": 1798502302649,
+      "files": {
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\ProvisoesPage.tsx": {
+          "editCount": 1,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\PontoPage.tsx": {
+          "editCount": 2,
+          "findings": ["bounce-easing:605:animate-bounce"]
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\FinanceiroBancarioPage.tsx": {
+          "editCount": 3,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\merge-e083\\src\\pages\\PassivoTrabalhistaPage.tsx": {
+          "editCount": 1,
+          "findings": [],
+          "cleanAcked": true
+        }
+      }
+    }
+  }
+}
