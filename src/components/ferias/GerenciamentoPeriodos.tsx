@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { dataLocal } from '@/utils/dateLocal';
 interface GerenciamentoPeriodosProps {
   colaboradorId?: string;
 }
@@ -252,15 +253,15 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                       <div className="flex flex-col">
                         <span className="text-sm font-bold">#{p.numero_periodo}</span>
                         <span className="text-[10px] text-muted-foreground">
-                          {differenceInDays(new Date(p.data_fim), new Date(p.data_inicio)) + 1} dias corridos
+                          {differenceInDays(dataLocal(p.data_fim), dataLocal(p.data_inicio)) + 1} dias corridos
                         </span>
                       </div>
                     </TableCell>
                     <TableCell className="font-body text-sm">
-                      {format(new Date(p.data_inicio), 'dd/MM/yyyy', { locale: ptBR })}
+                      {format(dataLocal(p.data_inicio), 'dd/MM/yyyy', { locale: ptBR })}
                     </TableCell>
                     <TableCell className="font-body text-sm">
-                      {format(new Date(p.data_fim), 'dd/MM/yyyy', { locale: ptBR })}
+                      {format(dataLocal(p.data_fim), 'dd/MM/yyyy', { locale: ptBR })}
                     </TableCell>
                     <TableCell className="font-body">
                       <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-bold">

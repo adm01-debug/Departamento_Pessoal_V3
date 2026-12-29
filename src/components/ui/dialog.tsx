@@ -26,7 +26,13 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-[460px] max-h-[90dvh] translate-x-[-50%] translate-y-[-50%] overflow-y-auto gap-4 border bg-background [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)] shadow-elevated rounded-2xl',
+        // A janela é centrada com translate -50%, então conteúdo mais alto que a
+        // viewport vazava pelos DOIS lados: sumiam o título em cima e o rodapé
+        // (Salvar/Cancelar) embaixo, sem scroll para alcançá-los. O teto e o
+        // scroll interno ficam no primitivo para valer nas 254 telas; o `cn`
+        // usa tailwind-merge, então quem já passa `max-h` próprio continua
+        // mandando (48 arquivos faziam esse contorno à mão).
+        'fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100vh-2rem)] w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 overflow-y-auto border bg-background p-5 shadow-lg sm:rounded-lg',
         className
       )}
       {...props}

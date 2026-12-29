@@ -353,6 +353,8 @@ export function MetabaseEmbed({
         body: JSON.stringify({ empresaId, dashboardId, params: filters }),
       });
 
+      // Link do painel é do RH; os demais veem os gráficos nativos, sem erro na tela.
+      if (res.status === 403) return { metabaseOk: false };
       if (!res.ok) {
         const body = await res.text().catch(() => '');
         throw new Error(`HTTP ${res.status}: ${body}`);

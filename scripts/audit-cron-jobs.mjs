@@ -19,12 +19,26 @@
  * - view presente e 0 jobs -> exit 1. Com a view no ar, zero job significa
  *   leitura cega de novo, nunca "banco sem rotina";
  * - job desativado -> exit 1. Rotina noturna que parou de rodar e incidente,
- *   nao configuracao.
+ *   nao configuracao;
+ * - as rotinas de EXPURGO_PAUSADO sao o inverso: pausadas por decisao do dono
+ *   (guardar tudo; 20261226210000_pausa_rotinas_de_expurgo). Ativa -> exit 1.
  *
  * Sem credencial o script encerra em 0 e explica: um gate que nao rodou nao
  * pode se declarar aprovado nem derrubar o build.
  */
 import { conferirUrl, consultarViaPsql } from './inventario/gerar-banco.mjs';
+
+/** Pausadas de proposito. Religar so com ordem do dono, tirando o nome daqui na mesma PR. */
+export const EXPURGO_PAUSADO = [
+  'cleanup-logs-sistema-daily',
+  'dp-retention-anonymize-90d',
+  'dp-retention-delete-730d',
+  'lgpd-fila-drenagem-daily',
+  'purgar_ferias_reconciliacao_logs_diario',
+  'purge-lock-conflicts-daily',
+  'purge-security-data-daily',
+  'sec-policy-regressions-purge',
+];
 
 export const SECOES = [
   {
@@ -37,6 +51,7 @@ export const SECOES = [
     nome: 'jobs',
     sql: `SELECT jsonb_build_object(
             'total', count(*)::int,
+            'ativos', coalesce(jsonb_agg(jobname ORDER BY jobname) FILTER (WHERE active), '[]'::jsonb),
             'inativos', coalesce(jsonb_agg(jobname ORDER BY jobname) FILTER (WHERE NOT active), '[]'::jsonb)
           ) AS j
             FROM auditoria_ci.cron_jobs`,
@@ -75,14 +90,23 @@ export function avaliar(respostas, falhas = {}) {
       ],
     };
   }
-  const inativos = jobs.inativos ?? [];
+  const inativos = (jobs.inativos ?? []).filter((nome) => !EXPURGO_PAUSADO.includes(nome));
+  const religadas = (jobs.ativos ?? []).filter((nome) => EXPURGO_PAUSADO.includes(nome));
+  const mensagens = [];
   if (inativos.length) {
-    return {
-      codigo: 1,
-      mensagens: [`::error::${inativos.length} rotina(s) agendada(s) desativada(s): ${inativos.join(', ')}`],
-    };
+    mensagens.push(`::error::${inativos.length} rotina(s) agendada(s) desativada(s): ${inativos.join(', ')}`);
   }
-  return { codigo: 0, mensagens: [`ok: ${jobs.total} rotinas agendadas, todas ativas`] };
+  if (religadas.length) {
+    mensagens.push(`::error::${religadas.length} rotina(s) de expurgo voltou(aram) a rodar: ${religadas.join(', ')}`);
+  }
+  if (mensagens.length) return { codigo: 1, mensagens };
+  const pausadas = (jobs.inativos ?? []).length;
+  return {
+    codigo: 0,
+    mensagens: [
+      `ok: ${jobs.total} rotinas agendadas, ${jobs.total - pausadas} ativas e ${pausadas} de expurgo pausadas`,
+    ],
+  };
 }
 
 function main() {

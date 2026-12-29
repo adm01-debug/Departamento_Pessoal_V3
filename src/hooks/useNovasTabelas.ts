@@ -2,7 +2,7 @@ import type { MedidaDisciplinarInsert } from '@/types/medidasDisciplinares';
 import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEmpresas } from './useEmpresas';
-import { batidasPontoService } from '@/services/batidasPontoService';
+import { batidasPontoService, type LancamentoDeBatida } from '@/services/batidasPontoService';
 import { faltasService } from '@/services/faltasService';
 import { medidasDisciplinaresService } from '@/services/medidasDisciplinaresService';
 import { episService, episEntregasService } from '@/services/episService';
@@ -38,7 +38,7 @@ export function useBatidasPontoDia(data: string) {
 export function useRegistrarBatida() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (d: TablesInsert<'batidas_ponto'>) => batidasPontoService.registrar(d),
+    mutationFn: (d: LancamentoDeBatida) => batidasPontoService.registrar(d),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['batidas-ponto'] });
       toast.success('Batida registrada');

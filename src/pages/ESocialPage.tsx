@@ -299,7 +299,13 @@ export default function ESocialPage() {
                   <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                     <CardContent className="pt-6">
-                      {isLoading ? <Skeleton className="h-8 w-16" /> : <div className="text-data">{value}</div>}
+                      {isLoading ? (
+                        <Skeleton className="h-8 w-16" />
+                      ) : (
+                        <div className="text-data" data-testid={`esocial-${label.toLowerCase().replace(/ /g, '-')}`}>
+                          {value}
+                        </div>
+                      )}
                       <p className="text-xs text-muted-foreground font-body mt-1">{label}</p>
                     </CardContent>
                   </Card>
@@ -571,7 +577,8 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
+                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',
+                                e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
                               <div className="flex items-center gap-4">
