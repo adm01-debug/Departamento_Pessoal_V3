@@ -1472,7 +1472,7 @@
     },
     {
       "grupo": "Documentos & Compliance",
-      "rotulo": "Registros Excluídos",
+      "rotulo": "Registros excluídos",
       "caminho": "/registros-excluidos"
     },
     {
@@ -20447,7 +20447,7 @@
       "menu": [
         {
           "grupo": "Documentos & Compliance",
-          "rotulo": "Registros Excluídos"
+          "rotulo": "Registros excluídos"
         }
       ],
       "arquivos_lidos": 28,

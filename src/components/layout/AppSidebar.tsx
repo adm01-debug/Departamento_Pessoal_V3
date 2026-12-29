@@ -297,7 +297,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
       {
         icon: ArchiveRestore,
-        label: 'Registros Excluídos',
+        label: 'Registros excluídos',
         path: '/registros-excluidos',
         color: 'text-primary',
         permissao: 'auditoria.read',
