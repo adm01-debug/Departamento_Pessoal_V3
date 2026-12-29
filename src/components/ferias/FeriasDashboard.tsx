@@ -7,7 +7,7 @@ import { User, Calendar, AlertCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface FeriasDashboardProps {
   data: Ferias[];
@@ -100,7 +100,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
               <TooltipGrafico
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
-              <Legend verticalAlign="bottom" height={36} />
+              <Legend verticalAlign="bottom" height={36} wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>

@@ -47,7 +47,7 @@ import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 const COLORS = CORES_GRAFICO;
 
@@ -541,7 +541,7 @@ export default function PassivoTrabalhistaPage() {
                       ))}
                     </Pie>
                     <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
-                    <Legend verticalAlign="bottom" height={36} />
+                    <Legend verticalAlign="bottom" height={36} wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
                   </RePieChart>
                 </ResponsiveContainer>
               </div>

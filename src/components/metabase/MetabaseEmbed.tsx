@@ -17,6 +17,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { useQuery } from '@tanstack/react-query';
 import {
   BarChart,
@@ -153,7 +154,7 @@ function RechartsFallback({
               <XAxis dataKey={Object.keys(config.data[0] as object)[0]} tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} width={50} />
               <TooltipGrafico contentStyle={{ borderRadius: 8, border: '1px solid hsl(var(--border))' }} />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
               <Bar
                 dataKey="value"
                 fill="hsl(var(--chart-1))"
@@ -173,7 +174,7 @@ function RechartsFallback({
               <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} width={60} />
               <TooltipGrafico contentStyle={{ borderRadius: 8 }} />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
               <Line
                 type="monotone"
                 dataKey="bruto"
@@ -218,7 +219,7 @@ function RechartsFallback({
               <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} width={60} />
               <TooltipGrafico contentStyle={{ borderRadius: 8 }} />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
               <Area
                 type="monotone"
                 dataKey="ferias"
@@ -268,7 +269,7 @@ function RechartsFallback({
                 ))}
               </Pie>
               <TooltipGrafico />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
             </PieChart>
           </ResponsiveContainer>
         );

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -267,7 +268,7 @@ export default function IndicadoresPessoalPage() {
                     <YAxis yAxisId="pessoas" tick={{ fontSize: 12 }} />
                     <YAxis yAxisId="fluxo" orientation="right" tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend />
+                    <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(v) => <span className="text-muted-foreground">{v}</span>} />
                     <Bar
                       yAxisId="fluxo"
                       dataKey="admissoes"
