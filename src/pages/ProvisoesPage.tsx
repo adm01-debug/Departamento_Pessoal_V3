@@ -42,7 +42,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
@@ -213,7 +212,7 @@ export default function ProvisoesPage() {
                       <AlertCircle className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-foreground">Inconsistências Detectadas</p>
+                      <p className="text-sm font-bold text-warning-foreground">Inconsistências Detectadas</p>
                       <p className="text-xs text-muted-foreground">
                         {inconsistencias.length} colaboradores ativos estão sem salário base definido. As provisões para
                         estes colaboradores serão zero.
@@ -223,7 +222,7 @@ export default function ProvisoesPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-foreground"
+                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-warning-foreground"
                     onClick={() => (window.location.href = '/colaboradores')}
                   >
                     Corrigir
@@ -261,7 +260,7 @@ export default function ProvisoesPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    <Card className="border rounded-2xl overflow-hidden">
+                    <Card className="border border-border/30 rounded-2xl overflow-hidden">
                       <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2 mb-1">
@@ -269,8 +268,13 @@ export default function ProvisoesPage() {
                             <kpi.icon className="h-3 w-3 text-primary-foreground" />
                           </div>
                         </div>
+<<<<<<< HEAD
                         <p className="text-data">
                           <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
+=======
+                        <p className="text-xl font-display font-bold">
+                          <AnimatedNumber value={kpi.value} format={formatCurrency} />
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
                       </CardContent>
@@ -280,7 +284,7 @@ export default function ProvisoesPage() {
               </div>
             )}
 
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/20 p-4 rounded-2xl border border-border">
+            <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/20 p-4 rounded-2xl border border-border/30">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-body font-medium text-muted-foreground whitespace-nowrap">
                   Referência:
@@ -289,20 +293,30 @@ export default function ProvisoesPage() {
                   type="month"
                   value={competencia}
                   onChange={(e) => setCompetencia(e.target.value)}
-                  className="bg-background border border-border rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-primary/20 outline-hidden transition-all"
+                  className="bg-background border border-border/40 rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-primary/20 outline-hidden transition-all"
                 />
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('csv')}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 gap-1.5 rounded-xl"
+                  onClick={() => handleExport('csv')}
+                >
                   <FileSpreadsheet className="h-4 w-4" /> CSV
                 </Button>
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('pdf')}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 gap-1.5 rounded-xl"
+                  onClick={() => handleExport('pdf')}
+                >
                   <FileText className="h-4 w-4" /> PDF
                 </Button>
                 <TooltipProvider>
                   <TooltipUI>
                     <TooltipTrigger asChild>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border/30">
                         <Info className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Base 1/12</span>
                       </div>
@@ -316,7 +330,7 @@ export default function ProvisoesPage() {
             </div>
 
             {trendData && trendData.length > 1 && (
-              <Card className="border rounded-2xl overflow-hidden shadow-xs bg-muted/10">
+              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs bg-muted/10">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                     <BarChart3 className="h-3.5 w-3.5" /> Tendência de Provisões (Últimos Meses)
@@ -327,8 +341,12 @@ export default function ProvisoesPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
-                        <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
+                        <XAxis dataKey="competencia" fontSize={10} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                        <YAxis
+                          fontSize={10}
+                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
+                          tickFormatter={(v) => `R$${v / 1000}k`}
+                        />
                         <TooltipGrafico
                           formatter={(v) => formatCurrency(Number(v))}
                           contentStyle={{
@@ -371,7 +389,7 @@ export default function ProvisoesPage() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="rounded-2xl border border-border overflow-hidden shadow-elevated bg-card"
+                className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated bg-card"
               >
                 <Table>
                   <TableHeader>
@@ -419,7 +437,7 @@ export default function ProvisoesPage() {
           </TabsContent>
 
           <TabsContent value="auditoria" className="space-y-6">
-            <Card className="border rounded-2xl overflow-hidden shadow-xs">
+            <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
                 <CardTitle className="text-heading font-display flex items-center gap-2">
                   <History className="h-4 w-4 text-primary" /> Histórico de Execuções (Edge Function)
@@ -501,10 +519,10 @@ export default function ProvisoesPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-card border border-border w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden"
+              className="bg-card border border-border/40 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="bg-muted/30 p-4 border-b border-border flex items-center justify-between">
+              <div className="bg-muted/30 p-4 border-b border-border/40 flex items-center justify-between">
                 <h3 className="font-display font-bold flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-primary" /> Detalhes da Auditoria
                 </h3>
@@ -520,7 +538,7 @@ export default function ProvisoesPage() {
               </div>
               <div className="p-6 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-3 bg-muted/20 rounded-xl border border-border">
+                  <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</p>
                     <Badge
                       variant={selectedLog.status === 'CONCLUIDO' ? 'success' : 'destructive'}
@@ -529,7 +547,7 @@ export default function ProvisoesPage() {
                       {selectedLog.status}
                     </Badge>
                   </div>
-                  <div className="p-3 bg-muted/20 rounded-xl border border-border">
+                  <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Duração</p>
                     <p className="text-sm font-mono">{selectedLog.duracao_ms || 0}ms</p>
                   </div>

@@ -66,7 +66,7 @@ export default function ContabilidadePage() {
       const [lan, pla, fls] = await Promise.all([
         contabilidadeService.listLancamentos(empresaId!),
         contabilidadeService.listPlanoContas(empresaId!),
-        folhaService.list(undefined, empresaId!),
+        folhaService.list(),
       ]);
       return {
         lancamentos: (lan ?? []) as Lancamento[],
@@ -203,7 +203,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Contas Ativas</p>
-                  <p className="text-data">{planoContas.length}</p>
+                  <p className="text-xl font-display font-bold">{planoContas.length}</p>
                 </div>
               </CardContent>
             </Card>
@@ -214,7 +214,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Total Lançamentos</p>
-                  <p className="text-data">{lancamentos.length}</p>
+                  <p className="text-xl font-display font-bold">{lancamentos.length}</p>
                 </div>
               </CardContent>
             </Card>
@@ -224,8 +224,13 @@ export default function ContabilidadePage() {
                   <Zap className="h-6 w-6" />
                 </div>
                 <div>
+<<<<<<< HEAD
                   <p className="text-xs text-muted-foreground font-body">SPED</p>
                   <p className="text-heading tabular-nums">{statusSped}</p>
+=======
+                  <p className="text-xs text-muted-foreground font-body">Status SPED</p>
+                  <p className="text-xl font-display font-bold">Pronto para Envio</p>
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
                 </div>
               </CardContent>
             </Card>

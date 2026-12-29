@@ -160,6 +160,14 @@
     --input: 240 8% 57%;
     --ring: 68 100% 48%;
     --radius: 0.75rem;
+    /* ─── TIPOGRAFIA (E046) ───
+       Fonte unica das familias. `font-display`/`.text-h*`/`.text-data` usam a
+       de titulo (Outfit) e o restante da interface usa a de texto (Plus Jakarta
+       Sans). As classes do Tailwind leem estes mesmos tokens — trocar familia
+       aqui troca em todo o sistema. */
+    --font-titulo: 'Outfit', system-ui, sans-serif;
+    --font-interface: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-codigo: 'JetBrains Mono', ui-monospace, monospace;
 
     /* ─── TIPOGRAFIA (E046) ───
        Fonte unica das familias. `font-display`/`.text-h*`/`.text-data` usam a
@@ -203,7 +211,11 @@
        campo; `badge` = selo compacto. Nenhuma delas inventa tamanho novo. */
     --text-control: 0.875rem;
     --text-label: 0.75rem;
+<<<<<<< HEAD
     --text-badge: 0.75rem;
+=======
+    --text-badge: 0.625rem;
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
     --chart-1: 68 100% 29%;
     --chart-2: 142 71% 38%;
     --chart-3: 38 92% 40%;
@@ -316,6 +328,7 @@
     --aqua: 174 70% 46%;
     --success: 142 76% 40%;
     --success-foreground: 240 20% 6%;
+<<<<<<< HEAD
     /* E043 — no tema escuro quase todas as cores já passam AA sobre o card,
        então o texto herda a cor base. Só duas precisam clarear. */
     --primary-text: var(--primary);
@@ -326,6 +339,8 @@
     --streak-text: var(--streak);
     --destructive-text: 0 84% 63%;
     --xp-text: 262 83% 69%;
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
     --warning: 38 92% 52%;
     --warning-foreground: 240 20% 6%;
     --info: 199 89% 50%;
@@ -385,8 +400,11 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-interface);
+<<<<<<< HEAD
     font-size: var(--text-body);
     line-height: 1.5;
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
     font-variant-numeric: tabular-nums;
   }
 
@@ -400,6 +418,150 @@
     letter-spacing: -0.025em;
   }
 
+<<<<<<< HEAD
+=======
+  /* Typography hierarchy */
+  .text-display-xl {
+    font-size: var(--text-display-xl);
+    line-height: 1.1;
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .text-display {
+    font-size: var(--text-display);
+    line-height: 1.2;
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .text-h1 {
+    font-size: var(--text-h1);
+    line-height: 1.3;
+    font-family: var(--font-titulo);
+    font-weight: 600;
+  }
+  .text-h2 {
+    font-size: var(--text-h2);
+    line-height: 1.35;
+    font-family: var(--font-titulo);
+    font-weight: 600;
+  }
+  .text-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.4;
+    font-family: var(--font-titulo);
+    font-weight: 500;
+  }
+  .text-body {
+    font-size: var(--text-body);
+    line-height: 1.5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+  }
+  .text-caption {
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  /* VALOR NUMERICO EM DESTAQUE (KPI). Estava DOCUMENTADO em
+     docs/DESIGN-SYSTEM-TIPOGRAFIA.md e USADO na main (DonutChart.tsx), mas nunca
+     foi definido: a classe saia no HTML sem pintar nada. A definicao vem da
+     branch muri junto do MetricCard que a consome. */
+  .text-data {
+    font-size: var(--text-data);
+    line-height: 1;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: hsl(var(--data-foreground));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* NUMERO DA INTERFACE (dinheiro, horas, percentuais, contagens): familia
+     oficial do sistema, alinhamento por `tabular-nums` em vez de monoespacada.
+     Mesmo caso do `.text-data` — a main ja usa em 7 arquivos / 18 ocorrencias
+     (avaliacao, premiacoes) e a classe nao existia. */
+  .text-numeric {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .text-overline {
+    font-size: var(--text-overline);
+    line-height: 1.4;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .text-heading {
+    font-size: var(--text-heading);
+    line-height: 1.3;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+  }
+  .text-data {
+    font-size: 1.5rem;
+    line-height: 1;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: hsl(var(--data-foreground));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ─── ESCALA SEMÂNTICA COMPLEMENTAR ──────────────────────────────────────
+     Ver `docs/DESIGN-SYSTEM-TIPOGRAFIA.md`. Todas as classes abaixo mantêm a
+     FAMÍLIA OFICIAL (Plus Jakarta Sans, a mesma do corpo) e não mudam os
+     tamanhos já aprovados — servem para eliminar `text-[13px]`/`text-[12px]`
+     soltos e para dar nome ao texto numérico. */
+
+  /** Controles (Button, Input, Select, Textarea) — 13 px, 1.5 de entrelinha. */
+  .text-control {
+    font-size: var(--text-control);
+    line-height: 1.5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /** Texto secundário — 13 px. */
+  .text-body-sm {
+    font-size: var(--text-body-sm);
+    line-height: 1.45;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /** Rótulo de campo/controle — 12 px, peso 500. */
+  .text-label {
+    font-size: var(--text-label);
+    line-height: 1.4;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  /** Selo/badge compacto — 10 px (mesma entrelinha herdada de antes). */
+  .text-badge {
+    font-size: var(--text-badge);
+    line-height: 1.5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /**
+   * VALOR NUMÉRICO DA INTERFACE (dinheiro, horas, percentuais, contagens).
+   *
+   * A família é a OFICIAL do sistema; o alinhamento vem de `tabular-nums`, não
+   * de uma família monoespaçada. Use esta classe no lugar de `font-mono` em
+   * qualquer número exibido ao usuário. `font-mono` fica reservado a conteúdo
+   * técnico (hash, código, JSON, log, protocolo, atalho de teclado).
+   */
+  .text-numeric {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
   /* Focus ring - accessible.
      `ring-inset` (sem ring-offset): o anel de foco desenha DENTRO da própria
      caixa do elemento, então nunca é cortado por um ancestral com
@@ -1195,7 +1357,10 @@
     scale: none;
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 /* ─────────────────────────────────────────────────────────────────────────
    ESCALA DE TEXTO — `@utility` no nível raiz (etapa E044)
 
@@ -1213,7 +1378,10 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 @utility text-h1 {
   font-size: var(--text-h1);
   line-height: 1.3;
@@ -1221,7 +1389,10 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 @utility text-h3 {
   font-size: var(--text-h3);
   line-height: 1.4;
@@ -1229,7 +1400,10 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 @utility text-heading {
   font-size: var(--text-heading);
   line-height: 1.3;
@@ -1237,20 +1411,29 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 @utility text-body {
   font-size: var(--text-body);
   line-height: 1.5;
   font-family: var(--font-interface);
   font-weight: 400;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 @utility text-caption {
   font-size: var(--text-caption);
   line-height: 1.4;
   font-family: var(--font-interface);
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 /* VALOR NUMERICO EM DESTAQUE (KPI) — 24px, peso 600, entrelinha 1.1. */
 @utility text-data {
   font-size: var(--text-data);
@@ -1261,7 +1444,10 @@
   color: hsl(var(--data-foreground));
   font-variant-numeric: tabular-nums;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 /* NUMERO DA INTERFACE (dinheiro, horas, percentuais, contagens): família
    oficial do sistema, alinhamento por `tabular-nums`. */
 @utility text-numeric {
@@ -1269,7 +1455,10 @@
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 @utility text-overline {
   font-size: var(--text-overline);
   line-height: 1.4;
@@ -1278,7 +1467,10 @@
   letter-spacing: 0.1em;
   font-weight: 500;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 /** Controles (Button, Input, Select, Textarea) — 14 px, peso 500. */
 @utility text-control {
   font-size: var(--text-control);
@@ -1286,7 +1478,10 @@
   font-family: var(--font-interface);
   font-weight: 500;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 /** Rótulo de campo/controle — 12 px, peso 500. */
 @utility text-label {
   font-size: var(--text-label);
@@ -1294,7 +1489,10 @@
   font-family: var(--font-interface);
   font-weight: 500;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 /** Selo/badge compacto — 12 px, peso 500. */
 @utility text-badge {
   font-size: var(--text-badge);

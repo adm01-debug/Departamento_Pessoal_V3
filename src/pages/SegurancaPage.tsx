@@ -45,8 +45,11 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+<<<<<<< HEAD
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
@@ -208,7 +211,7 @@ export default function SegurancaPage() {
                     </div>
                     <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                   </div>
-                  <div className="text-data">{stat.value}</div>
+                  <div className="text-3xl font-bold font-display">{stat.value}</div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -381,11 +384,7 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend
-                          wrapperStyle={LEGENDA_GRAFICO}
-                          iconSize={8}
-                          formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                        />
+                        <Legend />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"

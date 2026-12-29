@@ -7,8 +7,6 @@ import { User, Calendar, AlertCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
-import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 interface FeriasDashboardProps {
   data: Ferias[];
@@ -26,7 +24,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
   const barData = last6Months.map((month) => {
     const monthStr = format(month, 'MMM', { locale: ptBR });
     const count = data.filter((f) => {
-      const d = dataLocal(f.data_inicio);
+      const d = new Date(f.data_inicio);
       return d.getMonth() === month.getMonth() && d.getFullYear() === month.getFullYear();
     }).length;
     return { name: monthStr, total: count };
@@ -45,13 +43,13 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
   // Próximos em gozo
   const proximos = [...data]
-    .filter((f) => f.data_inicio >= todayLocalISO() && f.status === 'aprovada')
-    .sort((a, b) => dataLocal(a.data_inicio).getTime() - dataLocal(b.data_inicio).getTime())
+    .filter((f) => new Date(f.data_inicio) >= new Date() && f.status === 'aprovada')
+    .sort((a, b) => new Date(a.data_inicio).getTime() - new Date(b.data_inicio).getTime())
     .slice(0, 5);
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
           <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <Calendar className="h-4 w-4 text-primary" /> Férias nos Últimos 6 Meses
@@ -67,8 +65,19 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
+<<<<<<< HEAD
               <XAxis dataKey="name" tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
+=======
+              <XAxis
+                dataKey="name"
+                fontSize={11}
+                tickLine={false}
+                axisLine={false}
+                tick={{ fill: 'currentColor', opacity: 0.6 }}
+              />
+              <YAxis fontSize={11} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', opacity: 0.6 }} />
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
               <TooltipGrafico
                 contentStyle={{
                   borderRadius: '16px',
@@ -84,7 +93,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
         </CardContent>
       </Card>
 
-      <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
           <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <AlertCircle className="h-4 w-4 text-primary" /> Distribuição por Status
@@ -101,19 +110,13 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
               <TooltipGrafico
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
-              <Legend
-                verticalAlign="bottom"
-                height={36}
-                wrapperStyle={LEGENDA_GRAFICO}
-                iconSize={8}
-                formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-              />
+              <Legend verticalAlign="bottom" height={36} />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>
       </Card>
 
-      <Card className="shadow-xs rounded-2xl md:col-span-2">
+      <Card className="border-border/40 shadow-xs rounded-2xl md:col-span-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
           <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <User className="h-4 w-4 text-primary" /> Próximos Colaboradores em Gozo
@@ -122,14 +125,14 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {!proximos.length ? (
-              <p className="text-center py-12 text-muted-foreground font-body col-span-full border-2 border-dashed border-border rounded-2xl">
+              <p className="text-center py-12 text-muted-foreground font-body col-span-full border-2 border-dashed border-border/20 rounded-2xl">
                 Nenhuma férias aprovada para o futuro próximo.
               </p>
             ) : (
               proximos.map((f) => (
                 <div
                   key={f.id}
-                  className="flex items-center justify-between p-4 rounded-2xl border border-border bg-background hover:border-primary/30 hover:shadow-md transition-all group"
+                  className="flex items-center justify-between p-4 rounded-2xl border border-border/30 bg-background hover:border-primary/30 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-2xl bg-primary/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
@@ -140,7 +143,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                         {f.colaborador?.nome_completo}
                       </p>
                       <p className="text-[11px] text-muted-foreground font-body">
-                        {format(dataLocal(f.data_inicio), 'dd/MM/yyyy')} — {format(dataLocal(f.data_fim), 'dd/MM/yyyy')}
+                        {format(new Date(f.data_inicio), 'dd/MM/yyyy')} — {format(new Date(f.data_fim), 'dd/MM/yyyy')}
                       </p>
                     </div>
                   </div>

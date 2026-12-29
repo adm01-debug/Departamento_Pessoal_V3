@@ -182,10 +182,26 @@ export default function DesignSystemPage() {
       {/* ═══ TYPOGRAPHY ═══ */}
       <Section title="Tipografia" icon={Type} delay={0.25}>
         <Card variant="elevated">
+<<<<<<< HEAD
           <CardContent className="p-6 space-y-4">
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Titulos: Outfit (font-display)
+=======
+          <CardContent className="p-6 space-y-6">
+            <div className="space-y-3">
+              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
+                Titulos — Outfit (font-display)
+              </p>
+              <h1 className="text-4xl font-display font-bold tracking-tight">Heading 1 — Display Bold</h1>
+              <h2 className="text-3xl font-display font-semibold">Heading 2 — Display Semibold</h2>
+              <h3 className="text-2xl font-display font-medium">Heading 3 — Display Medium</h3>
+              <h4 className="text-xl font-display font-medium">Heading 4 — Display Medium</h4>
+            </div>
+            <div className="border-t border-border pt-4 space-y-2">
+              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
+                Texto — Plus Jakarta Sans (font-body / font-sans)
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
               </p>
               <p className="text-xs text-muted-foreground font-body">
                 Texto: Plus Jakarta Sans (font-body / font-sans)

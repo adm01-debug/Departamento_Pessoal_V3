@@ -47,7 +47,10 @@ import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+<<<<<<< HEAD
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+=======
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
 
 const COLORS = CORES_GRAFICO;
 
@@ -161,7 +164,11 @@ export default function PassivoTrabalhistaPage() {
         if (!sal) continue;
         const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
         const ultFim = ferC.length
+<<<<<<< HEAD
           ? new Date(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0)).toISOString()
+=======
+          ? String(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0))
+>>>>>>> 2eed6b0e1d (feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019))
           : null;
         const { dias, vf, tc, vencimento } = calcFerias(sal, c.data_admissao, ultFim, hoje);
         const v13 = calc13(sal, c.data_admissao, hoje);
@@ -247,8 +254,8 @@ export default function PassivoTrabalhistaPage() {
     <PageLayout
       title="Passivo Trabalhista"
       description="Análise estratégica de obrigações e riscos financeiros de pessoal"
-      icon={<Scale className="h-5 w-5 text-destructive-foreground" />}
-      gradient="from-destructive to-destructive/70"
+      icon={<Scale className="h-5 w-5 text-primary-foreground" />}
+      gradient="from-destructive to-destructive-glow"
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs font-mono">
@@ -370,7 +377,7 @@ export default function PassivoTrabalhistaPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
               >
-                <Card className="border rounded-2xl overflow-hidden shadow-xs h-full">
+                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs h-full">
                   <div className={cn('h-1 bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-3">
@@ -448,7 +455,7 @@ export default function PassivoTrabalhistaPage() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <Card className="lg:col-span-2 border rounded-2xl shadow-xs">
+        <Card className="lg:col-span-2 border border-border/30 rounded-2xl shadow-xs">
           <CardHeader>
             <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-destructive" />
@@ -496,7 +503,7 @@ export default function PassivoTrabalhistaPage() {
                 </ResponsiveContainer>
               </div>
             )}
-            <div className="mt-4 p-3 bg-muted/30 rounded-xl border border-border">
+            <div className="mt-4 p-3 bg-muted/30 rounded-xl border border-border/20">
               <p className="text-xs text-muted-foreground flex items-center gap-2">
                 <Info className="h-4 w-4 text-info" />A projeção considera o crescimento natural do passivo (férias e
                 13º) e uma estimativa de 2% de reajustes ou novas admissões mensais.
@@ -505,7 +512,7 @@ export default function PassivoTrabalhistaPage() {
           </CardContent>
         </Card>
 
-        <Card className="border rounded-2xl shadow-xs">
+        <Card className="border border-border/30 rounded-2xl shadow-xs">
           <CardHeader>
             <CardTitle className="text-heading font-display flex items-center gap-2">
               <PieChart className="h-5 w-5 text-primary" />
@@ -541,13 +548,7 @@ export default function PassivoTrabalhistaPage() {
                       ))}
                     </Pie>
                     <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
-                    <Legend
-                      verticalAlign="bottom"
-                      height={36}
-                      wrapperStyle={LEGENDA_GRAFICO}
-                      iconSize={8}
-                      formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                    />
+                    <Legend verticalAlign="bottom" height={36} />
                   </RePieChart>
                 </ResponsiveContainer>
               </div>
@@ -569,8 +570,8 @@ export default function PassivoTrabalhistaPage() {
         </Card>
       </div>
 
-      <Card className="border rounded-2xl shadow-xs overflow-hidden">
-        <CardHeader className="bg-muted/30 border-b border-border">
+      <Card className="border border-border/30 rounded-2xl shadow-xs overflow-hidden">
+        <CardHeader className="bg-muted/30 border-b border-border/30">
           <CardTitle className="text-base font-display flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-warning" />
             Radar de Risco: Férias Próximas ao Dobro
@@ -591,7 +592,7 @@ export default function PassivoTrabalhistaPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-muted/20 text-muted-foreground font-medium border-b border-border">
+                  <tr className="bg-muted/20 text-muted-foreground font-medium border-b border-border/20">
                     <th className="px-4 py-3 text-left">Colaborador</th>
                     <th className="px-4 py-3 text-center">Dias sem Férias</th>
                     <th className="px-4 py-3 text-right">Passivo Estimado</th>
@@ -602,7 +603,7 @@ export default function PassivoTrabalhistaPage() {
                 </thead>
                 <tbody>
                   {data?.riskEmployees.map((emp: RiskEmp) => (
-                    <tr key={emp.id} className="border-b border-border hover:bg-muted/10 transition-colors group">
+                    <tr key={emp.id} className="border-b border-border/10 hover:bg-muted/10 transition-colors group">
                       <td className="px-4 py-3 font-medium">{emp.nome}</td>
                       <td className="px-4 py-2 text-xs text-muted-foreground">{emp.periodoAquisitivo}</td>
                       <td className="px-4 py-3 text-center">
