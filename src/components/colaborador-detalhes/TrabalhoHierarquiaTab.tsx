@@ -141,7 +141,7 @@ function CabecalhoCard({
       <Button
         variant="outline"
         size="sm"
-        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
         onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
