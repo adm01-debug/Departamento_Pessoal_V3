@@ -268,9 +268,9 @@ export default function FinanceiroBancarioPage() {
 
   return (
     <>
-      <PageTitle title="Gestão Bancária" description="Gestão de pagamentos bancários (CNAB/Pix)" />
+      <PageTitle title="Bancário (CNAB/Pix)" description="Gestão de pagamentos bancários (CNAB/Pix)" />
       <PageLayout
-        title="Gestão Bancária"
+        title="Bancário (CNAB/Pix)"
         description="Geração de remessas e pagamentos em lote"
         icon={<Landmark className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
