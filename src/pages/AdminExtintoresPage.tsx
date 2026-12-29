@@ -328,7 +328,7 @@ export default function AdminExtintoresPage() {
 
   return (
     <PageLayout
-      title="Gestão de Extintores (NR-23)"
+      title="Extintores (NR-23)"
       description="Inventário, inspeções periódicas e vencimentos."
       icon={<Flame className="h-5 w-5 text-primary-foreground" />}
       backTo="/sst"
