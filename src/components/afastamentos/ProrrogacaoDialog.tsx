@@ -55,7 +55,7 @@ export function ProrrogacaoDialog({ open, onOpenChange, afastamento }: Prorrogac
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Prorrogar Afastamento</DialogTitle>
           <div className="text-sm text-muted-foreground">

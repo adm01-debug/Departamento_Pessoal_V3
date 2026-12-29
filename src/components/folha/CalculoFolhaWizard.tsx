@@ -55,12 +55,7 @@ function Step({ isActive, isCompleted, label, icon: Icon }: StepProps) {
       >
         {isCompleted ? <CheckCircle2 className="h-6 w-6" /> : <Icon className="h-5 w-5" />}
       </div>
-      <span
-        className={cn(
-          'text-[10px] font-bold uppercase tracking-widest text-center',
-          isActive ? 'text-foreground' : 'text-muted-foreground'
-        )}
-      >
+      <span className={cn('text-overline st text-center', isActive ? 'text-foreground' : 'text-muted-foreground')}>
         {label}
       </span>
     </div>
@@ -188,15 +183,12 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          size="sm"
-          className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body"
-        >
+        <Button size="sm" className="rounded-xl gap-1.5 hover:opacity-90 shadow-lg font-body">
           <Calculator className="h-4 w-4" />
           Assistente de Cálculo
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-xl overflow-hidden p-0 gap-0">
+      <DialogContent size="md" className="overflow-hidden p-0 gap-0">
         <div className="bg-gradient-to-r from-primary to-primary-glow p-6 text-primary-foreground">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs">
@@ -297,7 +289,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                       <p className="text-lg font-display font-bold text-success">Automático</p>
                     </div>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-caption text-muted-foreground">
                     O sistema integra automaticamente horas extras aprovadas no ponto e calcula o DSR proporcional.
                   </p>
                 </div>
@@ -412,7 +404,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     }}
                   >
                     <Download className="h-4 w-4" />
-                    <span className="text-[10px]">Holerites (PDF)</span>
+                    <span className="text-caption">Holerites (PDF)</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -444,7 +436,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     }}
                   >
                     <Landmark className="h-4 w-4 text-primary" />
-                    <span className="text-[10px]">Arquivo CNAB</span>
+                    <span className="text-caption">Arquivo CNAB</span>
                   </Button>
                 </div>
 

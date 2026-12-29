@@ -69,12 +69,14 @@ describe('EpiCatalogoTable', () => {
     expect(screen.getByText('Nenhum EPI cadastrado')).toBeInTheDocument();
   });
 
-  it('calls onExcluir when delete button clicked', async () => {
+  it('pede confirmacao antes de chamar onExcluir', async () => {
     const user = userEvent.setup();
     const onExcluir = vi.fn();
     render(<EpiCatalogoTable data={DATA} onExcluir={onExcluir} />);
-    const deleteButtons = screen.getAllByRole('button');
-    await user.click(deleteButtons[0]);
+    await user.click(screen.getAllByRole('button', { name: 'Excluir' })[0]);
+    expect(onExcluir).not.toHaveBeenCalled();
+    const botoes = await screen.findAllByRole('button', { name: 'Excluir' });
+    await user.click(botoes[botoes.length - 1]);
     expect(onExcluir).toHaveBeenCalledWith('1');
   });
 

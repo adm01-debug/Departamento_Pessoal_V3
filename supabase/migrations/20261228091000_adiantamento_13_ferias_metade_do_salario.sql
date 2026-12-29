@@ -10,9 +10,11 @@
 -- 3) FGTS. A 1ª parcela não tem INSS nem IRRF, mas tem FGTS no mês do pagamento
 --    (Lei 8.036/1990, art. 15). A rubrica 1056 estava fora da base.
 --
--- 4) Quem pede: RH ou administrador da empresa, ou a própria pessoa. E só vale para
---    férias que ainda vão acontecer e que não foram enviadas para a contabilidade:
---    depois do envio as linhas da folha já nasceram, e a parcela ficaria de fora.
+-- 4) Quem pede: a própria pessoa, ou quem gere pessoas na empresa (administrador, RH,
+--    gestor). O valor só volta na resposta para a própria pessoa. E só vale para
+--    férias que ainda não começaram, não foram pagas nem enviadas para a
+--    contabilidade: depois disso a folha descontaria uma parcela que ninguém recebeu.
+-- 5) Rubricas 5018 e 5019: o que o recibo de férias já pagou, descontado na folha do mês.
 --
 -- Não recalcula férias já pedidas nem folha já calculada (0 férias com
 -- adiantamento em 27/12/2026). O resto da função é o texto vivo no banco,
@@ -33,12 +35,13 @@ DECLARE
   v_valor NUMERIC;
   v_ja_existe BOOLEAN;
   v_uid UUID := auth.uid();
+  v_propria BOOLEAN;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '42501';
   END IF;
 
-  SELECT f.*, c.salario_base AS c_salario, c.data_admissao AS c_admissao
+  SELECT f.*, c.salario_base AS c_salario, c.data_admissao AS c_admissao, c.user_id AS c_user_id
     INTO v_ferias
   FROM public.ferias f
   JOIN public.colaboradores c ON c.id = f.colaborador_id
@@ -49,11 +52,9 @@ BEGIN
     RAISE EXCEPTION 'Férias não encontrada' USING ERRCODE = 'P0002';
   END IF;
 
-  -- Autorização: RH/admin da empresa OU o próprio colaborador
-  IF NOT (
-    public.pode_gerir_rh(v_ferias.empresa_id)
-    OR EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = v_ferias.colaborador_id AND c.user_id = v_uid)
-  ) THEN
+  -- Autorização: a própria pessoa ou quem gere pessoas na empresa
+  v_propria := v_ferias.c_user_id IS NOT NULL AND v_ferias.c_user_id = v_uid;
+  IF NOT (v_propria OR public.pode_gerir_pessoas(v_ferias.empresa_id)) THEN
     RAISE EXCEPTION 'Sem permissão' USING ERRCODE = '42501';
   END IF;
 
@@ -61,6 +62,14 @@ BEGIN
        NOT IN ('solicitada', 'em_analise', 'pendente_aprovacao', 'aprovada', 'agendada') THEN
     RAISE EXCEPTION 'A 1ª parcela do 13º só pode ser pedida para férias que ainda vão acontecer (situação: %)',
       CASE WHEN v_ferias.cancelado THEN 'cancelada' ELSE v_ferias.status::text END USING ERRCODE = 'P0001';
+  END IF;
+  IF v_ferias.pagamento_confirmado_em IS NOT NULL THEN
+    RAISE EXCEPTION 'O recibo destas férias já foi pago: a 1ª parcela do 13º tem de ser pedida antes do pagamento'
+      USING ERRCODE = 'P0001';
+  END IF;
+  IF v_ferias.data_inicio <= (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN
+    RAISE EXCEPTION 'Estas férias já começaram: a 1ª parcela do 13º tem de ser pedida antes do início'
+      USING ERRCODE = 'P0001';
   END IF;
   IF v_ferias.enviado_contabilidade IS TRUE THEN
     RAISE EXCEPTION 'Férias já enviadas para a contabilidade: a 1ª parcela do 13º tem de ser pedida antes do envio'
@@ -124,9 +133,17 @@ BEGIN
     jsonb_build_object('ano', v_ano, 'valor', v_valor, 'meses_avos', v_meses)
   );
 
-  RETURN jsonb_build_object('ok', true, 'ano', v_ano, 'valor', v_valor, 'meses_avos', v_meses);
+  RETURN jsonb_build_object('ok', true, 'ano', v_ano, 'meses_avos', v_meses,
+    'valor', CASE WHEN v_propria THEN v_valor END);
 END;
 $function$;
+
+INSERT INTO public.rubricas_folha
+  (codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts, automatico, ativo, empresa_id)
+VALUES
+  ('5018', 'Férias já pagas no recibo', 'desconto', false, false, false, true, true, NULL),
+  ('5019', '1ª parcela do 13º já paga com as férias', 'desconto', false, false, false, true, true, NULL)
+ON CONFLICT (codigo) WHERE empresa_id IS NULL DO UPDATE SET ativo = true;
 
 UPDATE public.rubricas_folha
    SET incide_fgts = true, updated_at = now()

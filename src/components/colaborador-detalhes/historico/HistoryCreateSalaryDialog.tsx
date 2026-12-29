@@ -72,7 +72,7 @@ export function HistoryCreateSalaryDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[440px]">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Registrar Alteração Salarial</DialogTitle>
         </DialogHeader>

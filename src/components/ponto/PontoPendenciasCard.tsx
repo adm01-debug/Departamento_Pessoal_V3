@@ -32,8 +32,8 @@ interface PontoPendenciasCardProps {
   ajustesPendentes?: number;
   /** Colaboradores ativos sem nenhuma batida hoje. */
   colaboradoresSemRegistro?: number;
-  /** Leva o usuário para a aba de gestão (onde as pendências são tratadas). */
-  onRevisar?: () => void;
+  /** Leva o usuário à aba de gestão que trata a pendência clicada. */
+  onRevisar?: (destino: 'ajustes' | 'registros') => void;
 }
 
 export function PontoPendenciasCard({
@@ -50,18 +50,21 @@ export function PontoPendenciasCard({
       descricao: 'entradas ou saídas sem correspondência',
       valor: jornadasAbertas,
       circulo: 'bg-warning/15 text-warning',
+      destino: 'registros' as const,
     },
     {
       rotulo: 'Solicitações de ajuste',
       descricao: 'aguardando análise do RH',
       valor: ajustesPendentes,
       circulo: `${VERMELHO_FUNDO} ${VERMELHO_TEXTO}`,
+      destino: 'ajustes' as const,
     },
     {
       rotulo: 'Sem batida hoje',
       descricao: 'colaboradores ativos sem registro',
       valor: colaboradoresSemRegistro,
       circulo: 'bg-info/15 text-info',
+      destino: 'registros' as const,
     },
   ];
 
@@ -89,29 +92,29 @@ export function PontoPendenciasCard({
           {total === 0 ? (
             <div className="flex flex-1 items-center gap-2 rounded-lg border border-success/20 bg-success/5 px-2.5 py-2">
               <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />
-              <p className="text-[11px] font-body text-muted-foreground">Nenhuma pendência aberta na competência.</p>
+              <p className="text-caption font-body text-muted-foreground">Nenhuma pendência aberta na competência.</p>
             </div>
           ) : (
             <div className="flex flex-1 flex-col justify-center gap-1">
-              {itens.map(({ rotulo, descricao, valor, circulo }) => (
+              {itens.map(({ rotulo, descricao, valor, circulo, destino }) => (
                 <button
                   key={rotulo}
                   type="button"
-                  onClick={onRevisar}
+                  onClick={() => onRevisar?.(destino)}
                   disabled={!onRevisar}
                   className="group flex w-full min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-2 py-1.5 text-left transition-colors hover:bg-accent/40 disabled:cursor-default disabled:hover:bg-background/50"
                 >
                   <span
                     className={cn(
-                      'grid h-6 w-6 shrink-0 place-items-center rounded-full font-display text-[11px] font-semibold tabular-nums',
+                      'grid h-6 w-6 shrink-0 place-items-center rounded-full text-body text-numeric font-semibold tabular-nums',
                       circulo
                     )}
                   >
                     {valor}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[11px] font-body font-medium leading-tight">{rotulo}</span>
-                    <span className="block truncate text-[9px] leading-tight text-muted-foreground">{descricao}</span>
+                    <span className="block truncate text-caption font-body font-medium leading-tight">{rotulo}</span>
+                    <span className="block truncate text-caption leading-tight text-muted-foreground">{descricao}</span>
                   </span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                 </button>
@@ -123,8 +126,8 @@ export function PontoPendenciasCard({
             <Button
               size="sm"
               variant="outline"
-              className="w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
-              onClick={onRevisar}
+              className="w-full h-8 rounded-lg gap-1.5 font-body text-caption"
+              onClick={() => onRevisar?.(ajustesPendentes > 0 ? 'ajustes' : 'registros')}
             >
               Revisar pendências
               <ArrowRight className="h-3.5 w-3.5" />

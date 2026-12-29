@@ -1,14 +1,16 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useState, useId } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { PageLayout } from '@/components/layout/PageLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Plus, Fingerprint, Trash2, Loader2 } from 'lucide-react';
+import { Fingerprint, HardHat, Loader2, Plus, Trash2 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
@@ -18,6 +20,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { useAuth } from '@/contexts/AuthContext';
 import { colaboradorService } from '@/services/colaboradorService';
 import { episService } from '@/services/episService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const TIPOS_MOVIMENTO = [
   { value: 'entrega', label: 'Entrega' },
@@ -175,7 +178,12 @@ export default function AdminEpisFichasPage() {
     }
   };
 
-  const { data: fichas = [], isLoading } = useQuery({
+  const {
+    data: fichas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['epis-fichas', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -241,12 +249,11 @@ export default function AdminEpisFichasPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <PageHeader
-        title="Fichas de EPI (NR-6)"
-        description="Controle digital de entregas com evidência e assinatura eletrônica"
-      />
-
+    <PageLayout
+      title="Fichas de EPI (NR-6)"
+      description="Controle digital de entregas com evidência e assinatura eletrônica"
+      backTo={false}
+    >
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
           { label: 'Total', v: kpis.total, cls: '' },
@@ -257,7 +264,7 @@ export default function AdminEpisFichasPage() {
           <Card key={k.label}>
             <CardContent className="p-4">
               <div className="text-xs text-muted-foreground">{k.label}</div>
-              <div className={`text-data ${k.cls}`}>{k.v}</div>
+              <div className={`text-2xl font-bold ${k.cls}`}>{k.v}</div>
             </CardContent>
           </Card>
         ))}
@@ -388,9 +395,22 @@ export default function AdminEpisFichasPage() {
           </Dialog>
         </CardHeader>
         <CardContent>
-          {isLoading && <div className="py-10 text-center text-muted-foreground">Carregando…</div>}
-          {!isLoading && fichas.length === 0 && (
-            <div className="py-10 text-center text-muted-foreground">Nenhuma ficha registrada ainda.</div>
+          {isLoading && (
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
+          )}
+          {!isLoading && isError && (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar as fichas de EPI"
+              onTentarNovamente={() => void refetch()}
+            />
+          )}
+          {!isLoading && !isError && fichas.length === 0 && (
+            <EmptyState className="py-12" icon={HardHat} title="Nenhuma ficha registrada ainda" />
           )}
           <div className="space-y-3">
             {fichas.map((f) => (
@@ -404,13 +424,7 @@ export default function AdminEpisFichasPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge
-                      variant={
-                        f.status === 'assinada' ? 'default' : f.status === 'pendente' ? 'secondary' : 'destructive'
-                      }
-                    >
-                      {f.status}
-                    </Badge>
+                    <StatusBadge status={f.status} tom={f.status === 'pendente' ? 'warning' : undefined} />
                     {f.status === 'pendente' && (
                       <Dialog open={signOpen === f.id} onOpenChange={(o) => setSignOpen(o ? f.id : null)}>
                         <DialogTrigger asChild>
@@ -447,6 +461,6 @@ export default function AdminEpisFichasPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageLayout>
   );
 }

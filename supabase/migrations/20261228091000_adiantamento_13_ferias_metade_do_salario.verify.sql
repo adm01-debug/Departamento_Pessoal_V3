@@ -9,4 +9,8 @@ THEN 'ok' ELSE 'FALHOU: adiantamento do 13o nas ferias' END
 UNION ALL
 SELECT CASE WHEN NOT EXISTS (
   SELECT 1 FROM public.rubricas_folha WHERE codigo = '1056' AND incide_fgts IS DISTINCT FROM true
-) THEN 'ok' ELSE 'FALHOU: rubrica 1056 fora do FGTS' END;
+) THEN 'ok' ELSE 'FALHOU: rubrica 1056 fora do FGTS' END
+UNION ALL
+SELECT CASE WHEN (SELECT count(*) FROM public.rubricas_folha
+      WHERE codigo IN ('5018', '5019') AND empresa_id IS NULL AND tipo = 'desconto' AND ativo) = 2
+THEN 'ok' ELSE 'FALHOU: rubricas do que o recibo de férias já pagou' END;

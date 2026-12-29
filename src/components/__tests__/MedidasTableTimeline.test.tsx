@@ -54,12 +54,16 @@ describe('MedidasTable', () => {
     expect(screen.getByText('Status')).toBeInTheDocument();
   });
 
-  it('calls onExcluir when delete button clicked', async () => {
+  it('pede confirmacao antes de chamar onExcluir', async () => {
     const user = userEvent.setup();
     const onExcluir = vi.fn();
     render(<MedidasTable data={MEDIDAS} onMarcarCiencia={vi.fn()} onExcluir={onExcluir} />);
     const deleteButtons = screen.getAllByRole('button', { name: 'Excluir' });
     await user.click(deleteButtons[0]);
+    expect(onExcluir).not.toHaveBeenCalled();
+    expect(await screen.findByText(/O registro sai da lista/)).toBeInTheDocument();
+    const confirmar = screen.getAllByRole('button', { name: 'Excluir' }).at(-1)!;
+    await user.click(confirmar);
     expect(onExcluir).toHaveBeenCalledWith('1');
   });
 });

@@ -8,6 +8,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
+import { contamNoDia } from '../_shared/batidaQueConta.ts';
 
 const TZ = "America/Sao_Paulo";
 const CRLF = "\r\n";
@@ -203,7 +204,7 @@ Deno.serve(async (req) => {
       while (true) {
         const { data: batch, error } = await admin
           .from("batidas_ponto")
-          .select("colaborador_id,data,hora")
+          .select("*")
           .eq("empresa_id", empresa_id)
           .in("colaborador_id", colabIds)
           .gte("data", periodo_inicio)
@@ -218,7 +219,7 @@ Deno.serve(async (req) => {
         if (error) throw error;
         if (!batch || batch.length === 0) break;
 
-        for (const b of batch) {
+        for (const b of contamNoDia(batch)) {
           const c = colabById.get((b as any).colaborador_id);
           if (!c) continue;
           diasComBatida.add(`${(b as any).colaborador_id}|${(b as any).data}`);

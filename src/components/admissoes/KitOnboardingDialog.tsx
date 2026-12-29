@@ -119,7 +119,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   (max-w, borda, fundo, sombra, grid/gap) e o conteúdo seguem
                   IDÊNTICOS aos de antes. */}
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 w-full max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-lg sm:rounded-lg"
+                className="fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-[520px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-elevated"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -138,11 +138,11 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                     variants={cascadeItemVariants}
                     className="flex flex-col space-y-1 text-center sm:text-left"
                   >
-                    <DialogPrimitive.Title className="flex items-center gap-2 text-[17px] font-semibold leading-snug tracking-tight">
+                    <DialogPrimitive.Title className="flex items-center gap-2">
                       <Package className="h-5 w-5 text-primary" />
                       {kit ? `Editar ${kit.nome}` : 'Novo perfil de kit'}
                     </DialogPrimitive.Title>
-                    <DialogPrimitive.Description className="text-[13px] text-muted-foreground">
+                    <DialogPrimitive.Description className="text-body text-muted-foreground">
                       {kit
                         ? 'Ajuste os equipamentos vinculados a este perfil.'
                         : 'Defina os equipamentos e acessos do perfil.'}
@@ -171,7 +171,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                         placeholder={'Notebook\nHeadset\nCrachá'}
                         aria-label="Itens do kit"
                       />
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-caption text-muted-foreground">
                         {lista.length} item{lista.length === 1 ? '' : 's'} no perfil.
                       </p>
                     </div>
@@ -179,7 +179,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                     <div className="flex items-center justify-between rounded-xl border border-border p-3">
                       <div>
                         <p className="text-[13px] font-medium">Perfil ativo</p>
-                        <p className="text-[11px] text-muted-foreground">Perfis inativos saem da grade da jornada.</p>
+                        <p className="text-caption text-muted-foreground">Perfis inativos saem da grade da jornada.</p>
                       </div>
                       <Switch checked={ativo} onCheckedChange={setAtivo} aria-label="Perfil ativo" />
                     </div>
@@ -188,7 +188,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   {/* RODAPÉ — 3º bloco da cascata (mesmos botões/estilos). */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 mt-1"
+                    className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-1"
                   >
                     <Button variant="outline" size="sm" className="rounded-xl" onClick={() => onOpenChange(false)}>
                       Cancelar
