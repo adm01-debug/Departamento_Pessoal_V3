@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `796d70b7dfb902242acc57019497299900a43eba` (2026-12-29T17:03:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2ac1af5989abf62e3935ae3786dad5aa986e5768` (2026-12-29T17:51:52Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5683 |
 | arquivos_codigo | 3160 |
-| linhas_codigo | 605445 |
+| linhas_codigo | 605443 |
 | rotas | 126 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -436,19 +436,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40031 nós · 89169 arestas · 3635 comunidades · grafo do commit `796d70b7`
-- comunidades maiores: cn (707), card.tsx (629), @tanstack/react-query (532), lucide-react (527), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (479), ref_node_fs (376), createErrorResponse (339), vitest (330), react (242), DashboardExecutivoPage.tsx (189)
+- 40023 nós · 89161 arestas · 3695 comunidades · grafo do commit `2ac1af59`
+- comunidades maiores: @tanstack/react-query (786), lucide-react (621), button.tsx (558), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (467), ref_node_fs (394), vitest (349), App.tsx (275), format.ts (241), createErrorResponse (210), ref_node_child_process (204)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (55)
+- .github/workflows/canonical-migrations.yml (54)
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (20)
 - package-lock.json (17)
 - scripts/automation.config.json (16)
 - .github/workflows/ci.yml (15)
-- docs/auditoria-design/PLANO-150.md (13)
+- docs/auditoria-design/PLANO-150.md (14)
 - src/integrations/supabase/types.ts (13)
 - inventario/estado/rotas.json (12)
 - src/schemas/tableColumns.ts (11)
@@ -722,6 +722,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-29 `2ac1af5` fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)
 - 2026-12-29 `796d70b` fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)
 - 2026-12-29 `ef62908` feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)
 - 2026-12-29 `05cc2f6` docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)
@@ -736,7 +737,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `5ccf3a5` chore(gitleaks): registra 5 falsos positivos do retrato da branch contexto (#1989)
 - 2026-12-29 `4bd3ae3` fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)
 - 2026-12-29 `962d8e7` feat(design): conclui os 150 eixos da auditoria de design, com os 57 PRs e o trabalho remoto integrados (#2033)
-- 2026-12-28 `8b73a5d` fix(feriados): editar feriado volta a gravar (#2114)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

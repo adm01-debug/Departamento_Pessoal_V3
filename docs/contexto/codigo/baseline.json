@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "796d70b7dfb902242acc57019497299900a43eba",
+  "commit": "2ac1af5989abf62e3935ae3786dad5aa986e5768",
   "branch": "main",
-  "data_commit": "2026-12-29T17:03:38Z",
+  "data_commit": "2026-12-29T17:51:52Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2ac1af5",
+    "data": "2026-12-29",
+    "assunto": "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)"
+   },
    {
     "sha": "796d70b",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "8f84dae",
     "data": "2026-12-27",
     "assunto": "chore(deps): bump the docker-base group with 2 updates (#1865)"
-   },
-   {
-    "sha": "6012f20",
-    "data": "2026-12-27",
-    "assunto": "fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)"
    }
   ],
-  "arquivos_mudados_7d": 1374,
+  "arquivos_mudados_7d": 1371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 197
+    "mudancas": 198
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ferias",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/turnos",
-    "mudancas": 71
+    "mudancas": 72
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -266,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/ColaboradorFormPage.tsx",
     "mudancas": 8
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5683,
   "arquivos_codigo": 3160,
-  "linhas_codigo": 605445,
+  "linhas_codigo": 605443,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 196,
-   "linhas": 67769
+   "linhas": 67767
   },
   "src/providers": {
    "arquivos": 6,
