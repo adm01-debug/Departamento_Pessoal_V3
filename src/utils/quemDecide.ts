@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
  * Vale para ajuste de ponto, banco de horas, hora extra e despesa.
  */
 export const QUEM_DECIDE =
-  'é a sua, ou o seu login ainda não está ligado ao seu cadastro. Nesses casos quem decide é outra pessoa do RH ou o administrador.';
+  'é a sua, é de quem não responde a você, ou o seu login ainda não está ligado ao seu cadastro. Nesses casos quem decide é outra pessoa do RH ou o administrador.';
 
 export const CONTA_SEM_CADASTRO =
   'Sua conta ainda não está ligada ao seu cadastro. Peça ao administrador para ligar. Até lá, quem decide é ele.';
