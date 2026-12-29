@@ -111,6 +111,7 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     error: query.error,
+    isError: query.isError,
     refetch: query.refetch,
     create: createMutation.mutateAsync,
     update: updateMutation.mutateAsync,

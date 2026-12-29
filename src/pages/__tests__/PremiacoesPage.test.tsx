@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import PremiacoesPage from '@/pages/PremiacoesPage';
 import { premiacoesService } from '@/services/premiacoesService';
@@ -44,7 +45,9 @@ function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <PremiacoesPage />
+      <MemoryRouter>
+        <PremiacoesPage />
+      </MemoryRouter>
     </QueryClientProvider>
   );
 }

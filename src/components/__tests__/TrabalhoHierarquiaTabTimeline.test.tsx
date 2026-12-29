@@ -178,7 +178,7 @@ describe('TrabalhoHierarquiaTab — linha do tempo ligada a ui/timelineReveal', 
   it('monta as 4 etapas da linha, na ordem da esquerda para a direita', async () => {
     const { container } = await renderTimeline();
 
-    const rotulos = [...container.querySelectorAll('p.text-\\[11px\\]')].map((el) => el.textContent);
+    const rotulos = [...container.querySelectorAll('p.text-caption')].map((el) => el.textContent);
     for (const etapa of ['Admissão inicial', 'Passagem atual', 'Local de trabalho', 'Situação atual']) {
       expect(rotulos).toContain(etapa);
     }

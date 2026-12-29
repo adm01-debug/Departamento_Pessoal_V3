@@ -95,6 +95,6 @@ describe('DocumentosPessoaisTab', () => {
   it('renders data_emissao', () => {
     vi.mocked(useDocumentosPessoais).mockReturnValue({ data: MOCK_DOCS, isLoading: false } as never);
     render(<DocumentosPessoaisTab colaboradorId="col-1" />);
-    expect(screen.getByText('2010-05-20')).toBeInTheDocument();
+    expect(screen.getByText('20/05/2010')).toBeInTheDocument();
   });
 });

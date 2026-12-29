@@ -110,6 +110,10 @@ export function useFeriasAprovacao() {
     enviarContabilidade: enviarContabilidade.mutateAsync,
     rejeitar: rejeitar.mutateAsync,
     cancelar: cancelar.mutateAsync,
+    // Pendentes separados: o `isLoading` soma também as aprovações e não diz
+    // se a rejeição ou o cancelamento está no ar (E117).
+    rejeitando: rejeitar.isPending,
+    cancelando: cancelar.isPending,
     isLoading:
       aprovarGestor.isPending ||
       aprovarRH.isPending ||

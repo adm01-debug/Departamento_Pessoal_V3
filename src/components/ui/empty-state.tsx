@@ -4,14 +4,39 @@ import { Inbox, Search, FileX, Plus, ArrowRight } from 'lucide-react';
 import { Button } from './button';
 import { motion } from 'framer-motion';
 
+/**
+ * `icon: null` esconde o ícone. O padrão continua Plus no `action` e ArrowRight
+ * no `secondaryAction` — "Limpar busca"/"Limpar filtro" passam `null` porque a
+ * seta não os representa.
+ */
+export interface EmptyAction {
+  label: string;
+  onClick: () => void;
+  icon?: LucideIcon | null;
+}
+
 interface EmptyStateProps {
   icon?: LucideIcon;
   title: string;
   description?: string;
-  action?: { label: string; onClick: () => void };
-  secondaryAction?: { label: string; onClick: () => void };
+  action?: EmptyAction;
+  secondaryAction?: EmptyAction;
   gradient?: string;
   className?: string;
+}
+
+function EmptyActionButton({ acao, variante }: { acao: EmptyAction; variante?: 'default' | 'outline' }) {
+  const Icone = acao.icon === undefined ? (variante === 'outline' ? ArrowRight : Plus) : acao.icon;
+  return (
+    <Button
+      variant={variante}
+      onClick={acao.onClick}
+      className={cn('gap-2 rounded-xl', variante === 'outline' ? 'flex-row-reverse' : 'shadow-glow')}
+    >
+      {Icone ? <Icone className="h-4 w-4" /> : null}
+      {acao.label}
+    </Button>
+  );
 }
 
 export function EmptyState({
@@ -41,18 +66,8 @@ export function EmptyState({
       <h3 className="text-lg font-display font-semibold text-foreground mb-1">{title}</h3>
       {description && <p className="text-sm text-muted-foreground font-body mb-5 max-w-sm">{description}</p>}
       <div className="flex items-center gap-3">
-        {action && (
-          <Button onClick={action.onClick} className="gap-2 rounded-xl shadow-glow">
-            <Plus className="h-4 w-4" />
-            {action.label}
-          </Button>
-        )}
-        {secondaryAction && (
-          <Button variant="outline" onClick={secondaryAction.onClick} className="gap-2 rounded-xl">
-            {secondaryAction.label}
-            <ArrowRight className="h-4 w-4" />
-          </Button>
-        )}
+        {action && <EmptyActionButton acao={action} />}
+        {secondaryAction && <EmptyActionButton acao={secondaryAction} variante="outline" />}
       </div>
     </motion.div>
   );
@@ -73,7 +88,7 @@ export function EmptySearch({
       icon={Search}
       title="Nenhum resultado encontrado"
       description={search ? `Não encontramos resultados para "${search}"` : 'Tente ajustar seus filtros'}
-      action={onClear ? { label: 'Limpar busca', onClick: onClear } : undefined}
+      action={onClear ? { label: 'Limpar busca', onClick: onClear, icon: null } : undefined}
       className={className}
     />
   );
@@ -84,7 +99,11 @@ export function EmptyList({ entityName = 'registros', onCreate }: { entityName?:
     <EmptyState
       icon={FileX}
       title={`Nenhum ${entityName} encontrado`}
-      description={`Não há ${entityName} cadastrados ainda. Comece criando o primeiro!`}
+      description={
+        onCreate
+          ? `Não há ${entityName} cadastrados ainda. Comece criando o primeiro!`
+          : 'Quando houver registros, eles aparecem aqui.'
+      }
       action={onCreate ? { label: `Criar ${entityName}`, onClick: onCreate } : undefined}
       gradient={onCreate ? 'from-primary/20 to-primary-glow/10' : undefined}
     />

@@ -1,6 +1,8 @@
+import { competenciaTexto } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { PageLayout } from '@/components/layout';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,7 +42,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
@@ -51,7 +52,11 @@ export default function ProvisoesPage() {
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
 
-  const { data: provisoes, isLoading } = useQuery({
+  const {
+    data: provisoes,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ['provisoes', empresaAtual?.id, competencia],
     queryFn: () => provisaoService.list(empresaAtual!.id, `${competencia}-01`),
     enabled: !!empresaAtual?.id,
@@ -171,9 +176,9 @@ export default function ProvisoesPage() {
 
   return (
     <>
-      <PageTitle title="Provisões Mensais" description="Gestão de provisões de férias e 13º salário" />
+      <PageTitle title="Provisões" description="Gestão de provisões de férias e 13º salário" />
       <PageLayout
-        title="Provisões Mensais"
+        title="Provisões"
         description="Acompanhamento de provisões de férias, 13º e encargos"
         icon={<Wallet className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
@@ -181,7 +186,7 @@ export default function ProvisoesPage() {
           <Button
             onClick={handleCalcular}
             disabled={mutation.isPending}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body gap-1.5"
+            className="rounded-xl hover:opacity-90 shadow-lg font-body gap-1.5"
           >
             {mutation.isPending ? (
               <Spinner size="sm" className="text-primary-foreground" />
@@ -193,13 +198,9 @@ export default function ProvisoesPage() {
         }
       >
         <Tabs defaultValue="relatorio" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="relatorio" className="rounded-lg">
-              Relatório Consolidado
-            </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg">
-              Logs e Auditoria
-            </TabsTrigger>
+          <TabsList className="p-1">
+            <TabsTrigger value="relatorio">Relatório Consolidado</TabsTrigger>
+            <TabsTrigger value="auditoria">Logs e Auditoria</TabsTrigger>
           </TabsList>
 
           <TabsContent value="relatorio" className="space-y-6">
@@ -211,7 +212,7 @@ export default function ProvisoesPage() {
                       <AlertCircle className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-foreground">Inconsistências Detectadas</p>
+                      <p className="text-sm font-bold text-warning-foreground">Inconsistências Detectadas</p>
                       <p className="text-xs text-muted-foreground">
                         {inconsistencias.length} colaboradores ativos estão sem salário base definido. As provisões para
                         estes colaboradores serão zero.
@@ -221,7 +222,7 @@ export default function ProvisoesPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-foreground"
+                    className="h-8 text-xs rounded-xl border-warning/20 hover:bg-warning/10 text-warning-foreground"
                     onClick={() => (window.location.href = '/colaboradores')}
                   >
                     Corrigir
@@ -259,7 +260,7 @@ export default function ProvisoesPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    <Card className="border rounded-2xl overflow-hidden">
+                    <Card className="border border-border/30 rounded-2xl overflow-hidden">
                       <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2 mb-1">
@@ -268,7 +269,7 @@ export default function ProvisoesPage() {
                           </div>
                         </div>
                         <p className="text-data">
-                          <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                          <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{kpi.label}</p>
                       </CardContent>
@@ -278,7 +279,7 @@ export default function ProvisoesPage() {
               </div>
             )}
 
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/20 p-4 rounded-2xl border border-border">
+            <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/20 p-4 rounded-2xl border border-border/30">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-body font-medium text-muted-foreground whitespace-nowrap">
                   Referência:
@@ -287,20 +288,30 @@ export default function ProvisoesPage() {
                   type="month"
                   value={competencia}
                   onChange={(e) => setCompetencia(e.target.value)}
-                  className="bg-background border border-border rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-primary/20 outline-hidden transition-all"
+                  className="bg-background border border-border/40 rounded-lg px-3 py-1.5 text-sm font-body focus:ring-2 focus:ring-primary/20 outline-hidden transition-all"
                 />
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('csv')}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 gap-1.5 rounded-xl"
+                  onClick={() => handleExport('csv')}
+                >
                   <FileSpreadsheet className="h-4 w-4" /> CSV
                 </Button>
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('pdf')}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 gap-1.5 rounded-xl"
+                  onClick={() => handleExport('pdf')}
+                >
                   <FileText className="h-4 w-4" /> PDF
                 </Button>
                 <TooltipProvider>
                   <TooltipUI>
                     <TooltipTrigger asChild>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border/30">
                         <Info className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Base 1/12</span>
                       </div>
@@ -314,9 +325,9 @@ export default function ProvisoesPage() {
             </div>
 
             {trendData && trendData.length > 1 && (
-              <Card className="border rounded-2xl overflow-hidden shadow-xs bg-muted/10">
+              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs bg-muted/10">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-xs font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+                  <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                     <BarChart3 className="h-3.5 w-3.5" /> Tendência de Provisões (Últimos Meses)
                   </CardTitle>
                 </CardHeader>
@@ -325,8 +336,12 @@ export default function ProvisoesPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
-                        <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
+                        <XAxis dataKey="competencia" fontSize={10} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                        <YAxis
+                          fontSize={10}
+                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
+                          tickFormatter={(v) => `R$${v / 1000}k`}
+                        />
                         <TooltipGrafico
                           formatter={(v) => formatCurrency(Number(v))}
                           contentStyle={{
@@ -337,7 +352,7 @@ export default function ProvisoesPage() {
                         />
                         <Bar
                           dataKey="valor_total_provisionado"
-                          fill="hsl(var(--primary))"
+                          fill="hsl(var(--chart-1))"
                           radius={[4, 4, 0, 0]}
                           barSize={40}
                         >
@@ -356,6 +371,8 @@ export default function ProvisoesPage() {
               <div className="flex justify-center p-12">
                 <Spinner size="lg" />
               </div>
+            ) : isError ? (
+              <EstadoErroConsulta titulo="Não foi possível carregar as provisões" />
             ) : !provisoes?.length ? (
               <EmptyState
                 icon={Wallet}
@@ -367,7 +384,7 @@ export default function ProvisoesPage() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="rounded-2xl border border-border overflow-hidden shadow-elevated bg-card"
+                className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated bg-card"
               >
                 <Table>
                   <TableHeader>
@@ -386,7 +403,7 @@ export default function ProvisoesPage() {
                         <TableCell>
                           <div className="flex flex-col">
                             <span className="font-body font-semibold">{p.colaborador?.nome_completo || 'N/A'}</span>
-                            <span className="text-[10px] text-muted-foreground uppercase">
+                            <span className="text-overline text-muted-foreground ">
                               Salário: {formatCurrency(p.colaborador?.salario_base || 0)}
                             </span>
                           </div>
@@ -397,10 +414,10 @@ export default function ProvisoesPage() {
                         <TableCell className="text-right font-body tabular-nums text-xs">
                           {formatCurrency(p.valor_principal)}
                         </TableCell>
-                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-[10px]">
+                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body text-numeric">
                           {formatCurrency(p.encargos_inss)}
                         </TableCell>
-                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-[10px]">
+                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body text-numeric">
                           {formatCurrency(p.encargos_fgts)}
                         </TableCell>
                         <TableCell className="text-right font-display font-bold tabular-nums text-primary">
@@ -415,9 +432,9 @@ export default function ProvisoesPage() {
           </TabsContent>
 
           <TabsContent value="auditoria" className="space-y-6">
-            <Card className="border rounded-2xl overflow-hidden shadow-xs">
+            <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
-                <CardTitle className="text-sm font-display flex items-center gap-2">
+                <CardTitle className="text-heading font-display flex items-center gap-2">
                   <History className="h-4 w-4 text-primary" /> Histórico de Execuções (Edge Function)
                 </CardTitle>
               </CardHeader>
@@ -450,7 +467,7 @@ export default function ProvisoesPage() {
                           <TableCell className="font-medium">
                             {log.created_at ? new Date(log.created_at).toLocaleString('pt-BR') : '-'}
                           </TableCell>
-                          <TableCell>{log.competencia}</TableCell>
+                          <TableCell>{competenciaTexto(log.competencia)}</TableCell>
                           <TableCell>
                             <Badge
                               variant={
@@ -460,7 +477,7 @@ export default function ProvisoesPage() {
                                     ? 'destructive'
                                     : 'secondary'
                               }
-                              className="text-[10px] px-1.5 h-5"
+                              className="text-badge px-1.5"
                             >
                               {log.status === 'CONCLUIDO' ? (
                                 <ShieldCheck className="h-3 w-3 mr-1" />
@@ -497,10 +514,10 @@ export default function ProvisoesPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-card border border-border w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden"
+              className="bg-card border border-border/40 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="bg-muted/30 p-4 border-b border-border flex items-center justify-between">
+              <div className="bg-muted/30 p-4 border-b border-border/40 flex items-center justify-between">
                 <h3 className="font-display font-bold flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-primary" /> Detalhes da Auditoria
                 </h3>
@@ -516,31 +533,29 @@ export default function ProvisoesPage() {
               </div>
               <div className="p-6 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-3 bg-muted/20 rounded-xl border border-border">
+                  <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</p>
                     <Badge
                       variant={selectedLog.status === 'CONCLUIDO' ? 'success' : 'destructive'}
-                      className="text-[10px]"
+                      className="text-caption"
                     >
                       {selectedLog.status}
                     </Badge>
                   </div>
-                  <div className="p-3 bg-muted/20 rounded-xl border border-border">
+                  <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
                     <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Duração</p>
                     <p className="text-sm font-mono">{selectedLog.duracao_ms || 0}ms</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-[10px] text-muted-foreground uppercase font-bold">
-                    Rastreabilidade Técnica (JSON)
-                  </p>
-                  <pre className="p-4 bg-slate-950 text-slate-400 rounded-xl text-[10px] overflow-auto max-h-48 font-mono">
+                  <p className="text-overline text-muted-foreground ">Rastreabilidade Técnica (JSON)</p>
+                  <pre className="p-4 bg-slate-950 text-slate-400 rounded-xl text-caption overflow-auto max-h-48 font-mono">
                     {JSON.stringify(selectedLog.metadados, null, 2)}
                   </pre>
                 </div>
 
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground bg-info/5 p-3 rounded-xl border border-info/10">
+                <div className="flex items-center gap-2 text-caption text-muted-foreground bg-info/5 p-3 rounded-xl border border-info/10">
                   <Info className="h-3.5 w-3.5 text-info" />
                   <span>Este registro é imutável e serve como prova de execução para auditorias de conformidade.</span>
                 </div>
