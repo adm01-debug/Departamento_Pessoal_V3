@@ -6917,7 +6917,7 @@
     "PontoWeekSummary"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 92,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],

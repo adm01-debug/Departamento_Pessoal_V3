@@ -5867,7 +5867,7 @@
    "modulo": "components/ponto",
    "arquivos": 64,
    "testes": 6,
-   "linhas": 15480,
+   "linhas": 15485,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

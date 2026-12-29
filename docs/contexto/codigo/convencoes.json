@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)",
    "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)",
    "fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)",
    "fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)",
-   "fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)",
-   "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)"
+   "fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

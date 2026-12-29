@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7e2ae0b22c5162b4759c61cec73f35f1a0a7e36` (2026-12-29T18:39:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e7cd874e98fd40d055b91f98103c2ef434e533c3` (2026-12-29T22:11:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5701 |
 | arquivos_codigo | 3170 |
-| linhas_codigo | 606889 |
+| linhas_codigo | 606894 |
 | rotas | 127 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -437,27 +437,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40135 nós · 89480 arestas · 3629 comunidades · grafo do commit `c7e2ae0b`
+- 40135 nós · 89480 arestas · 3629 comunidades · grafo do commit `e7cd874e`
 - comunidades maiores: vitest (812), cn (654), card.tsx (594), client.ts (503), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (456), ref_node_fs (396), App.tsx (358), createErrorResponse (344), RewardsSimulator.tsx (289), deepChain.ts (243)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (50)
+- .github/workflows/canonical-migrations.yml (49)
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (20)
 - package-lock.json (17)
 - scripts/automation.config.json (16)
 - .github/workflows/ci.yml (15)
-- docs/auditoria-design/PLANO-150.md (14)
+- docs/auditoria-design/PLANO-150.md (15)
 - src/integrations/supabase/types.ts (14)
 - inventario/estado/rotas.json (13)
 - src/schemas/tableColumns.ts (12)
 - supabase/functions/external-db-bridge/validation.test.ts (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
+- src/components/ponto/PontoClockRegister.tsx (10)
 - src/components/admissoes/AdmissoesDashboard.tsx (9)
 - src/components/horas-extras/CabecalhoSolicitacoes.tsx (9)
-- src/components/metabase/MetabaseEmbed.tsx (9)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -723,6 +723,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-29 `e7cd874` fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)
 - 2026-12-29 `c7e2ae0` feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)
 - 2026-12-29 `6ec85c9` fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)
 - 2026-12-29 `33cca2e` fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)
@@ -737,7 +738,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `f206094` feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)
 - 2026-12-29 `b504789` feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)
 - 2026-12-29 `e009ca2` chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)
-- 2026-12-29 `f6a8a94` chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

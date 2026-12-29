@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c7e2ae0b22c5162b4759c61cec73f35f1a0a7e36",
+  "commit": "e7cd874e98fd40d055b91f98103c2ef434e533c3",
   "branch": "main",
-  "data_commit": "2026-12-29T18:39:52-03:00",
+  "data_commit": "2026-12-29T22:11:44Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e7cd874",
+    "data": "2026-12-29",
+    "assunto": "fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)"
+   },
    {
     "sha": "c7e2ae0",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "16770fb",
     "data": "2026-12-28",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#2089)"
-   },
-   {
-    "sha": "6f809ec",
-    "data": "2026-12-27",
-    "assunto": "fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)"
    }
   ],
   "arquivos_mudados_7d": 1386,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 207
+    "mudancas": 210
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,6 +246,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 9
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
     "mudancas": 9
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5701,
   "arquivos_codigo": 3170,
-  "linhas_codigo": 606889,
+  "linhas_codigo": 606894,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1352,
-   "linhas": 260399
+   "linhas": 260404
   },
   "src/constants": {
    "arquivos": 13,
