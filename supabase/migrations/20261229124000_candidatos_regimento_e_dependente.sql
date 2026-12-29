@@ -95,14 +95,21 @@ REVOKE ALL ON FUNCTION public.fn_candidatura_quem_inscreve() FROM PUBLIC, anon, 
 DROP TRIGGER IF EXISTS trg_candidatura_quem_inscreve ON public.candidaturas;
 CREATE TRIGGER trg_candidatura_quem_inscreve BEFORE INSERT OR UPDATE ON public.candidaturas FOR EACH ROW EXECUTE FUNCTION public.fn_candidatura_quem_inscreve();
 
--- a tabela de candidatos continua so do RH. O gestor recebe nome e curriculo, e nada de CPF, telefone, e-mail ou endereco
+-- a tabela de candidatos continua so do RH. O gestor recebe o nome e o resumo que o RH escreve; o curriculo so o RH e o administrador abrem
+ALTER TABLE public.candidatos ADD COLUMN IF NOT EXISTS resumo_para_gestor text;
+COMMENT ON COLUMN public.candidatos.resumo_para_gestor IS 'Escrito pelo RH para o gestor da vaga ler. Sem CPF, telefone nem e-mail.';
+ALTER TABLE public.candidatos DROP CONSTRAINT IF EXISTS candidatos_resumo_sem_contato;
+ALTER TABLE public.candidatos ADD CONSTRAINT candidatos_resumo_sem_contato CHECK (
+  resumo_para_gestor IS NULL OR (length(resumo_para_gestor) <= 2000 AND resumo_para_gestor !~ '@'
+    AND resumo_para_gestor !~ '\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}'
+    AND resumo_para_gestor !~ '\(?\d{2}\)?[\s.-]*9?\d{4}[\s.-]?\d{4}'));
 CREATE OR REPLACE FUNCTION public.candidatos_das_minhas_vagas(_empresa_id uuid)
-RETURNS TABLE (candidato_id uuid, nome text, curriculo_url text)
+RETURNS TABLE (candidato_id uuid, nome text, resumo text)
 LANGUAGE sql
 STABLE SECURITY DEFINER
 SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $$
-  SELECT DISTINCT c.id, c.nome, c.curriculo_url
+  SELECT DISTINCT c.id, c.nome, c.resumo_para_gestor
     FROM public.vagas v
     JOIN public.candidaturas k ON k.vaga_id = v.id
     JOIN public.candidatos c ON c.id = k.candidato_id

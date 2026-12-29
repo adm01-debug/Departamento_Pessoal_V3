@@ -42,6 +42,7 @@ export const candidatoSchema = z.object({
   pretensao_salarial: z.number().min(0).nullable().optional(),
   origem: z.string().max(100).nullable().optional(),
   observacoes: z.string().max(5000).nullable().optional(),
+  resumo_para_gestor: z.string().max(2000).nullable().optional(),
 });
 
 export const candidaturaSchema = z.object({

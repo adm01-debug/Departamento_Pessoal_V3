@@ -651,6 +651,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'observacoes',
     'origem',
     'pretensao_salarial',
+    'resumo_para_gestor',
     'telefone',
     'updated_at',
   ],

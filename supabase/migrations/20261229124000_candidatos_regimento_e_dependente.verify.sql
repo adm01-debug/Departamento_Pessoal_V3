@@ -19,7 +19,8 @@ SELECT CASE WHEN count(*) = 6 AND bool_and(tgenabled = 'O') THEN 'ok' ELSE 'FALH
     ('public.candidaturas'::regclass, 'trg_candidatura_quem_inscreve'), ('public.sst_regimento_papel'::regclass, 'trg_regimento_papel_registra'));
 
 SELECT CASE WHEN prosecdef AND has_function_privilege('authenticated', oid, 'EXECUTE') AND NOT has_function_privilege('anon', oid, 'EXECUTE')
-             AND pg_get_function_result(oid) = 'TABLE(candidato_id uuid, nome text, curriculo_url text)' THEN 'ok' ELSE 'FALHOU: o que o gestor ve do candidato' END
+             AND pg_get_function_result(oid) = 'TABLE(candidato_id uuid, nome text, resumo text)'
+             AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'public.candidatos'::regclass AND conname = 'candidatos_resumo_sem_contato') THEN 'ok' ELSE 'FALHOU: o que o gestor ve do candidato' END
   FROM pg_proc WHERE oid = 'public.candidatos_das_minhas_vagas(uuid)'::regprocedure;
 
 SELECT CASE WHEN c.relrowsecurity AND has_table_privilege('authenticated', c.oid, 'SELECT') AND has_table_privilege('authenticated', c.oid, 'INSERT')

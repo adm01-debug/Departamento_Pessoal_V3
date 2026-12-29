@@ -87,7 +87,7 @@ export const ESQUEMA_TABELAS: Record<string, string> = {
   canal_etica:
     'anonimo:booleano,categoria:texto,created_at:data,descricao:texto,empresa_id:id,id:id,prioridade:texto,protocolo:texto,resposta:texto,status:texto,updated_at:data',
   candidatos:
-    'cpf:texto,created_at:data,curriculo_url:texto,email:texto,empresa_id:id,experiencia_anos:numero,formacao:texto,id:id,linkedin:texto,nome:texto,observacoes:texto,origem:texto,pretensao_salarial:numero,telefone:texto,updated_at:data',
+    'cpf:texto,created_at:data,curriculo_url:texto,email:texto,empresa_id:id,experiencia_anos:numero,formacao:texto,id:id,linkedin:texto,nome:texto,observacoes:texto,origem:texto,pretensao_salarial:numero,resumo_para_gestor:texto,telefone:texto,updated_at:data',
   candidaturas:
     'candidato_id:id,created_at:data,data_entrevista:data,data_proxima_etapa:data,empresa_id:id,entrevistador:texto,etapa:texto,feedback:texto,feedback_ia:texto,historico_etapas:json,id:id,motivo_rejeicao:texto,nota_geral:numero,status:texto,updated_at:data,vaga_id:id',
   cargo_faixas_salariais:

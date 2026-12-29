@@ -1,4 +1,4 @@
--- Desfaz a 20261229124000. Ficam as colunas novas (quem pediu a vaga, dependente arquivado) e a tabela sst_regimento_papel,
+-- Desfaz a 20261229124000. Ficam as colunas novas (quem pediu a vaga, resumo para o gestor, dependente arquivado) e a tabela sst_regimento_papel,
 -- com as regras dela: guardam trabalho ja feito.
 -- Dependente arquivado volta a aparecer nas telas depois desta volta: confira a coluna arquivado_em antes de rodar.
 DO $$

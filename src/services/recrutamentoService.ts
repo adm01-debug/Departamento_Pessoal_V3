@@ -6,10 +6,11 @@ import { vagaSchema, candidatoSchema, candidaturaSchema } from '@/schemas/recrut
 
 type Tables = Database['public']['Tables'];
 
-/** O gestor não lê o cadastro do candidato: o banco devolve a ele só nome e currículo. */
-const CADASTRO_RESTRITO: Omit<CandidatoRow, 'id' | 'nome' | 'curriculo_url' | 'empresa_id'> = {
+/** O gestor não lê o cadastro do candidato: o banco devolve a ele só o nome e o resumo escrito pelo RH. */
+const CADASTRO_RESTRITO: Omit<CandidatoRow, 'id' | 'nome' | 'resumo_para_gestor' | 'empresa_id'> = {
   cpf: null,
   created_at: '',
+  curriculo_url: null,
   email: null,
   experiencia_anos: null,
   formacao: null,
@@ -136,7 +137,7 @@ export const recrutamentoService = {
         ...CADASTRO_RESTRITO,
         id: c.candidato_id,
         nome: c.nome,
-        curriculo_url: c.curriculo_url,
+        resumo_para_gestor: c.resumo,
         empresa_id: empresaId,
       };
       return { ...linha, candidato };

@@ -2801,6 +2801,7 @@ export type Database = {
           observacoes: string | null
           origem: string | null
           pretensao_salarial: number | null
+          resumo_para_gestor: string | null
           telefone: string | null
           updated_at: string
         }
@@ -2818,6 +2819,7 @@ export type Database = {
           observacoes?: string | null
           origem?: string | null
           pretensao_salarial?: number | null
+          resumo_para_gestor?: string | null
           telefone?: string | null
           updated_at?: string
         }
@@ -2835,6 +2837,7 @@ export type Database = {
           observacoes?: string | null
           origem?: string | null
           pretensao_salarial?: number | null
+          resumo_para_gestor?: string | null
           telefone?: string | null
           updated_at?: string
         }
@@ -25446,8 +25449,8 @@ export type Database = {
         Args: { _empresa_id: string }
         Returns: {
           candidato_id: string
-          curriculo_url: string
           nome: string
+          resumo: string
         }[]
       }
       colaborador_conferencia_resolver: {

@@ -231,20 +231,21 @@ describe('recrutamentoService.listarCandidaturas', () => {
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
-  it('gestor recebe nome e currículo, sem CPF, telefone nem e-mail', async () => {
+  it('gestor recebe nome e resumo do RH, sem currículo, CPF, telefone nem e-mail', async () => {
     setupListChain([
       { id: 'cu1', candidato_id: 'c1', candidato: null },
       { id: 'cu2', candidato_id: 'c2', candidato: null },
     ]);
     mockRpc.mockResolvedValue({
-      data: [{ candidato_id: 'c1', nome: 'Ana', curriculo_url: 'https://exemplo.test/cv.pdf' }],
+      data: [{ candidato_id: 'c1', nome: 'Ana', resumo: 'Dez anos em compras' }],
       error: null,
     });
     const [ana, outro] = await recrutamentoService.listarCandidaturas(EMPRESA_ID);
     expect(mockRpc).toHaveBeenCalledWith('candidatos_das_minhas_vagas', { _empresa_id: EMPRESA_ID });
     expect(ana.candidato).toMatchObject({
       nome: 'Ana',
-      curriculo_url: 'https://exemplo.test/cv.pdf',
+      resumo_para_gestor: 'Dez anos em compras',
+      curriculo_url: null,
       cpf: null,
       telefone: null,
       email: null,
