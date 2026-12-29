@@ -24,6 +24,7 @@ vi.mock('@/hooks/useNotificacoes', () => ({
     marcarComoLida,
     marcarTodasComoLidas,
     excluirNotificacao,
+    limparAntigas: vi.fn(),
     gerarNotificacoesAutomaticas: vi.fn(),
     criarNotificacao: vi.fn(),
     isGerando: false,

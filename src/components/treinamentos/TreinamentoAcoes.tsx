@@ -77,7 +77,7 @@ export function TreinamentoAcoes({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir treinamento?</AlertDialogTitle>
             <AlertDialogDescription>
-              O treinamento “{nome}” será removido. O RH pode restaurar em Registros excluídos.
+              O treinamento “{nome}” será removido permanentemente. Esta ação não pode ser desfeita.
             </AlertDialogDescription>
           </AlertDialogHeader>
         </TreinamentosCascadeItem>

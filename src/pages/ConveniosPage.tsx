@@ -525,8 +525,8 @@ export default function ConveniosPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir convênio?</AlertDialogTitle>
               <AlertDialogDescription>
-                O convênio "{excluirAlvo?.nome}" será excluído junto com todos os vínculos de colaboradores. O RH pode
-                restaurar em Registros excluídos. Para apenas suspender, use Editar e desmarque "Ativo".
+                O convênio "{excluirAlvo?.nome}" será excluído junto com todos os vínculos de colaboradores. Esta ação
+                não pode ser desfeita. Para apenas suspender, use Editar e desmarque "Ativo".
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

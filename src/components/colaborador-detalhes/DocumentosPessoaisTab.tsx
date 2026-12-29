@@ -157,9 +157,11 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
     }
   };
 
-  const handleExcluir = async (doc: { id: string }) => {
+  const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
     try {
-      // Exclusão lógica: o arquivo permanece no cofre e volta com a restauração.
+      // Arquivo primeiro: se o Storage recusar, a linha fica no banco e o
+      // documento segue visivel, em vez de virar objeto orfao com PII.
+      if (doc.storage_path) await removeDocumentFile(BUCKET, doc.storage_path);
       await excluir.mutateAsync(doc.id);
     } catch (e) {
       toast.error(safeErrorMessage(e, 'Erro ao excluir documento.'));

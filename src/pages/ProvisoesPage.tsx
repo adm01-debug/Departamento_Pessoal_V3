@@ -17,8 +17,6 @@ import {
   Landmark,
   PieChart,
   Info,
-  FileText,
-  FileSpreadsheet,
   History,
   BarChart3,
   ShieldCheck,
@@ -35,8 +33,6 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Tooltip as TooltipUI, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
@@ -105,43 +101,6 @@ export default function ProvisoesPage() {
     }),
     { principal: 0, inss: 0, fgts: 0, total: 0 }
   );
-
-  const handleExport = (format: 'csv' | 'pdf') => {
-    if (!provisoes || provisoes.length === 0) {
-      toast.error('Não há dados para exportar.');
-      return;
-    }
-
-    void registrarAcessoPII('provisoes_mensais', 'export', {
-      empresaId: empresaAtual?.id,
-      registroCount: provisoes.length,
-    });
-
-    const dataToExport = provisoes.map((p) => ({
-      colaborador: p.colaborador?.nome_completo || 'N/A',
-      tipo: p.tipo === 'ferias' ? 'Férias + 1/3' : '13º Salário',
-      valor_principal: p.valor_principal,
-      encargos_inss: p.encargos_inss,
-      encargos_fgts: p.encargos_fgts,
-      total: p.total,
-    }));
-
-    if (format === 'csv') {
-      exportPontoCSV(dataToExport, `provisoes-${competencia}.csv`);
-    } else {
-      exportPontoPDF(
-        dataToExport,
-        `Relatório de Provisões - ${competencia}`,
-        ['colaborador', 'tipo', 'valor_principal', 'encargos_inss', 'encargos_fgts', 'total'],
-        {
-          seloSistema: 'DEPARTAMENTO PESSOAL v2.0',
-          statusGeral: 'EXPORTADO',
-          notaRodape: 'Documento gerado automaticamente — sem valor fiscal',
-        }
-      );
-    }
-    toast.success('Relatório exportado com sucesso!');
-  };
 
   const { data: auditLogs } = useQuery({
     queryKey: ['provisao-logs', empresaAtual?.id],
@@ -292,6 +251,7 @@ export default function ProvisoesPage() {
                 />
               </div>
               <div className="flex items-center gap-2">
+<<<<<<< HEAD
                 <Button
                   variant="outline"
                   size="sm"
@@ -308,6 +268,15 @@ export default function ProvisoesPage() {
                 >
                   <FileText className="h-4 w-4" /> PDF
                 </Button>
+||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('csv')}>
+                  <FileSpreadsheet className="h-4 w-4" /> CSV
+                </Button>
+                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('pdf')}>
+                  <FileText className="h-4 w-4" /> PDF
+                </Button>
+=======
+>>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
                 <TooltipProvider>
                   <TooltipUI>
                     <TooltipTrigger asChild>

@@ -1,16 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AlertCircle, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { toast } from 'sonner';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresa } from '@/contexts';
-import { exportPontoCSV } from '@/services/exportService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { formatDateLocalISO } from '@/utils/dateLocal';
 
 export function SSTIncidentesTab() {
   const { empresaAtual } = useEmpresa();
@@ -40,28 +35,6 @@ export function SSTIncidentesTab() {
       return rows;
     },
   });
-
-  const exportarOcorrencias = () => {
-    if (!incidentes.length) {
-      toast.info('Nenhuma ocorrência para exportar');
-      return;
-    }
-    const linhas = incidentes.map((i) => ({
-      data: formatDateLocalISO(new Date(i.data_hora)),
-      tipo: i.tipo,
-      local: i.local,
-      descricao: i.descricao,
-      gravidade: i.gravidade ?? '',
-      status: i.status ?? '',
-      medidas_tomadas: i.medidas_tomadas ?? '',
-    }));
-    exportPontoCSV(linhas, `sst-ocorrencias-${formatDateLocalISO(hoje)}.csv`);
-    void registrarAcessoPII('sst_incidentes', 'export', {
-      empresaId: empresaAtual?.id,
-      registroCount: linhas.length,
-    });
-    toast.success(`${linhas.length} ocorrência(s) exportada(s)`);
-  };
 
   const hoje = new Date();
   const acidentes = incidentes.filter((i) => i.tipo === 'acidente_leve' || i.tipo === 'acidente_grave');
@@ -159,10 +132,19 @@ export function SSTIncidentesTab() {
 
       <Card className="rounded-2xl overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
+<<<<<<< HEAD
           <CardTitle className="text-heading font-display">Histórico de Ocorrências</CardTitle>
           <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
             Exportar CSV
           </Button>
+||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
+          <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
+            Exportar CSV
+          </Button>
+=======
+          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
+>>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         </CardHeader>
         <Table>
           <TableHeader>

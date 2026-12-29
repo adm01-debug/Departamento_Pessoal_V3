@@ -12,25 +12,20 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { contratoTemplateService, type ContratoGerado } from '@/services/contratoTemplateService';
 import { toast } from 'sonner';
-import {
-  Copy,
-  Download,
-  ExternalLink,
-  FileText,
-  ShieldCheck,
-  Search,
-  RefreshCw,
-  FileSpreadsheet,
-  Send,
-  History,
-} from 'lucide-react';
+import { Copy, Download, ExternalLink, FileText, ShieldCheck, Search, RefreshCw, Send, History } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+<<<<<<< HEAD
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { csvEscapeCell } from '@/utils/csv';
 import { PageLayout } from '@/components/layout';
+||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { csvEscapeCell } from '@/utils/csv';
+=======
+>>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
 
 type EventoContrato = {
   id: string;
@@ -210,45 +205,6 @@ export default function ContratosGeradosPage() {
     }
   };
 
-  const exportarCsv = () => {
-    if (!filtrados.length) {
-      toast.error('Nenhum contrato para exportar');
-      return;
-    }
-    const headers = ['Colaborador', 'CPF', 'Status', 'Gerado em', 'Assinado em', 'Hash SHA-256', 'Link Público'];
-    const escape = (v: string) => csvEscapeCell(v, ';');
-    const linhas = filtrados.map((c) => {
-      const col = c.colaborador_id ? colaboradores[c.colaborador_id] : undefined;
-      const linkPublico =
-        c.sha256 && c.status === 'assinado' ? `${window.location.origin}/verificar-contrato/${c.sha256}` : '';
-      return [
-        col?.nome_completo ?? '',
-        col?.cpf_proj ?? '',
-        STATUS_META[c.status].label,
-        format(new Date(c.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR }),
-        c.assinado_em ? format(new Date(c.assinado_em), 'dd/MM/yyyy HH:mm', { locale: ptBR }) : '',
-        c.sha256 ?? '',
-        linkPublico,
-      ]
-        .map(escape)
-        .join(';');
-    });
-    const csv = '\uFEFF' + [headers.map(escape).join(';'), ...linhas].join('\r\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `contratos-${format(new Date(), 'yyyy-MM-dd-HHmm')}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    // Trilha LGPD — o CSV carrega nomes e dados de contrato dos colaboradores.
-    void registrarAcessoPII('contratos', 'export', {
-      empresaId,
-      registroCount: filtrados.length || 1,
-    });
-    toast.success(`${filtrados.length} contrato(s) exportado(s)`);
-  };
-
   return (
     <PageLayout
       title="Contratos Gerados"
@@ -256,9 +212,6 @@ export default function ContratosGeradosPage() {
       icon={<FileText className="h-5 w-5 text-primary-foreground" />}
       actions={
         <div className="flex gap-2">
-          <Button variant="outline" onClick={exportarCsv} disabled={loading || !filtrados.length}>
-            <FileSpreadsheet className="h-4 w-4 mr-2" /> Exportar CSV
-          </Button>
           <Button variant="outline" onClick={() => void carregar()} disabled={loading}>
             <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} /> Atualizar
           </Button>

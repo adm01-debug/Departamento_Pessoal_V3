@@ -230,6 +230,18 @@ describe('useNotificacoes', () => {
       expect(chain.delete).toHaveBeenCalled();
       expect(chain.eq).toHaveBeenCalledWith('id', 'n9');
     });
+
+    it('limparAntigas deleta registros anteriores a ~30 dias', async () => {
+      const chain = buildSelectChain();
+      const { result } = renderHook(() => useNotificacoes(), { wrapper });
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      await act(async () => {
+        await result.current.limparAntigas();
+      });
+      expect(chain.delete).toHaveBeenCalled();
+      expect(chain.lt).toHaveBeenCalledWith('created_at', expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/));
+      expect(chain.eq).toHaveBeenCalledWith('lida', true);
+    });
   });
 
   describe('gerarNotificacoesAutomaticas', () => {

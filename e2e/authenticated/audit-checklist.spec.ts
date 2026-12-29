@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Checklist Operacional e Auditoria de Rotas', () => {
-  const ROTAS_ADMIN = ['/usuarios', '/configuracoes', '/auditoria', '/seguranca', '/backup'];
+  const ROTAS_ADMIN = ['/usuarios', '/configuracoes', '/auditoria', '/seguranca'];
 
   for (const rota of ROTAS_ADMIN) {
     test(`Acesso administrativo e integridade: ${rota}`, async ({ page }) => {

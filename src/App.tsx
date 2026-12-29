@@ -51,8 +51,6 @@ const UsuariosPage = lazy(() => import('@/pages/UsuariosPage'));
 const PerfilPage = lazy(() => import('@/pages/PerfilPage'));
 const NotificacoesPage = lazy(() => import('@/pages/NotificacoesPage'));
 const IntegracoesPage = lazy(() => import('@/pages/IntegracoesPage'));
-const RegistrosExcluidosPage = lazy(() => import('@/pages/RegistrosExcluidosPage'));
-const BackupPage = lazy(() => import('@/pages/BackupPage'));
 const OrganogramaPage = lazy(() => import('@/pages/OrganogramaPage'));
 const PortalPage = lazy(() => import('@/pages/PortalPage'));
 const AvaliacaoPage = lazy(() => import('@/pages/AvaliacaoPage'));
@@ -475,15 +473,6 @@ export default function App() {
             </PermissionRoute>
           }
         />
-        {/* A RPC decide no banco: só RH/administrador da empresa lê e restaura. */}
-        <Route
-          path="registros-excluidos"
-          element={
-            <PermissionRoute permission="auditoria.read">
-              <LazyPage Component={RegistrosExcluidosPage} />
-            </PermissionRoute>
-          }
-        />
         <Route path="canal-etica" element={<LazyPage Component={CanalEticaPage} />} />
         <Route
           path="lgpd"
@@ -510,6 +499,7 @@ export default function App() {
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
+<<<<<<< HEAD
         <Route
           path="calculadora-rescisao"
           element={
@@ -534,6 +524,21 @@ export default function App() {
             </AdminRoute>
           }
         />
+||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
+        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
+        <Route
+          path="backup"
+          element={
+            <AdminRoute>
+              <LazyPage Component={BackupPage} />
+            </AdminRoute>
+          }
+        />
+=======
+        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
+        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
+>>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         <Route path="notificacoes" element={<LazyPage Component={NotificacoesPage} />} />
         <Route
           path="usuarios"

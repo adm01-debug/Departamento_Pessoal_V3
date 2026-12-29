@@ -399,7 +399,7 @@ export function TodosCiclosTable({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir ciclo</AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja excluir "{paraExcluir?.nome}"? O RH pode restaurar em Registros excluídos.
+              Tem certeza que deseja excluir "{paraExcluir?.nome}"? Esta ação não pode ser desfeita.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -153,7 +153,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // SECURITY DEFINER: quem limita as linhas é a policy tenant de backup_logs
   // (backup_logs_tenant_all) aplicada ao chamador autenticado.
   "alert_stale_backup",
-  "get_audit_trail", "listar_auditoria", "listar_registros_excluidos", "restaurar_registro_excluido", "registrar_auditoria", "search_audit_unified",
+  "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
   // Trilha de auditoria recortada por usuario (aba "Por usuario" de
   // /auditoria). SECURITY DEFINER, EXECUTE so para authenticated, mesma
   // familia de get_audit_trail ja admitida; a autorizacao fina fica no

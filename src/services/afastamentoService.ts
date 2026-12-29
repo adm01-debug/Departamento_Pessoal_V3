@@ -19,7 +19,6 @@ import type {
 
 import { validateTablePayload } from '@/schemas/validate';
 import { afastamentoSchema } from '@/schemas/afastamento';
-import { csvEscapeCell } from '@/utils/csv';
 /** Evita que o supabase-js parseie a select string no nível de tipo. */
 const sel = (s: string): string => s;
 
@@ -305,52 +304,6 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
     if (maxEmpresa === 0) return { empresa: diasTotais, inss: 0 };
     if (diasTotais <= maxEmpresa) return { empresa: diasTotais, inss: 0 };
     return { empresa: maxEmpresa, inss: diasTotais - maxEmpresa };
-  }
-
-  async exportarRelatorio(empresaId: string, filtros?: AfastamentoFiltros): Promise<AfastamentoComColaborador[]> {
-    try {
-      const { data } = await this.listar({ filters: { ...filtros, empresa_id: empresaId } });
-      const headers = [
-        'ID',
-        'Colaborador',
-        'Tipo',
-        'CID',
-        'Início',
-        'Fim Previsto',
-        'Dias Totais',
-        'Empresa',
-        'INSS',
-        'Status',
-      ];
-      const rows = data.map((af) => [
-        af.id.split('-')[0],
-        af.colaborador?.nome_completo || '-',
-        af.tipo,
-        af.cid || '-',
-        af.data_inicio,
-        af.data_fim_prevista,
-        af.dias_total,
-        af.dias_empresa,
-        af.dias_inss,
-        af.status,
-      ]);
-
-      const csvContent = [headers, ...rows]
-        .map((linha) => linha.map((celula) => csvEscapeCell(celula)).join(','))
-        .join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', `afastamentos_${new Date().getTime()}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      return data;
-    } catch (e) {
-      throw new Error('Falha ao exportar relatório', { cause: e });
-    }
   }
 }
 

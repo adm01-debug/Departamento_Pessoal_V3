@@ -98,7 +98,6 @@ export function useNotificacoes() {
     onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
-<<<<<<< HEAD
   const limparAntigas = useMutation({
     mutationFn: async () => {
       const dataLimite = addDays(new Date(), -30).toISOString();
@@ -117,23 +116,6 @@ export function useNotificacoes() {
     onError: () => toast.error('Não foi possível apagar as notificações antigas'),
   });
 
-||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
-  const limparAntigas = useMutation({
-    mutationFn: async () => {
-      const dataLimite = addDays(new Date(), -30).toISOString();
-      const { error } = await supabase
-        .from('notificacoes')
-        .delete()
-        .lt('created_at', dataLimite)
-        .eq('lida', true)
-        .eq('empresa_id', empresaAtualId!);
-      if (error) throw error;
-    },
-    onSuccess: () => invalidarNotificacoes(queryClient),
-  });
-
-=======
->>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
   const criarNotificacao = useMutation({
     mutationFn: async (data: {
       tipo: string;
@@ -371,13 +353,8 @@ export function useNotificacoes() {
     marcarComoLida: marcarComoLida.mutate,
     marcarTodasComoLidas: marcarTodasComoLidas.mutate,
     excluirNotificacao: excluirNotificacao.mutate,
-<<<<<<< HEAD
     limparAntigas: limparAntigas.mutateAsync,
     limpandoAntigas: limparAntigas.isPending,
-||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
-    limparAntigas: limparAntigas.mutate,
-=======
->>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
     gerarNotificacoesAutomaticas: gerarNotificacoesAutomaticas.mutate,
     criarNotificacao: criarNotificacao.mutateAsync,
     isGerando: gerarNotificacoesAutomaticas.isPending,
