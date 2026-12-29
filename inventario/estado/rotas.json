@@ -3336,7 +3336,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 205,
+      "arquivos_lidos": 204,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3468,7 +3468,6 @@
         "admissao_anexar_documento_rh",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -3487,7 +3486,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -3983,7 +3981,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 123,
+      "arquivos_lidos": 122,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -4066,7 +4064,6 @@
         "admissao_anexar_documento_rh",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "complete_admission_esocial_event",
         "contrato_estender_expiracao",
@@ -4083,7 +4080,6 @@
         "get_audit_trail",
         "get_empresa_admin_ids",
         "get_my_user_empresas",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -4498,7 +4494,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 242,
+      "arquivos_lidos": 241,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4606,7 +4602,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -4622,7 +4617,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -4909,7 +4903,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 200,
+      "arquivos_lidos": 199,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5029,7 +5023,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -5045,7 +5038,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -5333,7 +5325,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 118,
+      "arquivos_lidos": 117,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -5422,7 +5414,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -5435,7 +5426,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -5722,7 +5712,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -5831,7 +5821,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -5847,7 +5836,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -6031,7 +6019,7 @@
           "rotulo": "Canal de Ética"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6135,7 +6123,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -6151,7 +6138,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -6377,7 +6363,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6481,7 +6467,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -6497,7 +6482,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -6696,7 +6680,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 233,
+      "arquivos_lidos": 232,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7096,7 +7080,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -7112,7 +7095,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -7369,7 +7351,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 186,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7494,7 +7476,6 @@
         "admin_definir_pin_quiosque",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -7510,7 +7491,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -7808,7 +7788,7 @@
           "rotulo": "Comunicação Interna"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7916,7 +7896,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -7932,7 +7911,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -8113,7 +8091,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 198,
+      "arquivos_lidos": 197,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8245,7 +8223,6 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "autorizar_comissao_percentual",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ajustar",
         "comissao_pode_ver",
@@ -8262,7 +8239,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -8455,7 +8431,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 107,
+      "arquivos_lidos": 106,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8544,7 +8520,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -8557,7 +8532,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -8986,7 +8960,7 @@
           "rotulo": "Controle de Acesso"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9090,7 +9064,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -9106,7 +9079,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -9287,7 +9259,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9399,7 +9371,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -9415,7 +9386,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -9599,7 +9569,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 80,
+      "arquivos_lidos": 79,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9739,7 +9709,6 @@
         "get_my_user_empresas",
         "get_personnel_cost_projection",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "log_frontend_error",
         "record_pii_access",
@@ -9748,7 +9717,6 @@
       ],
       "tabelas": [
         "afastamentos",
-        "colaboradores",
         "conformidade_ponto_logs",
         "desligamentos",
         "empresas",
@@ -9781,7 +9749,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 78,
+      "arquivos_lidos": 77,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -9887,7 +9855,6 @@
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
         "get_personnel_cost_projection",
-        "get_user_roles",
         "log_frontend_error",
         "record_pii_access",
         "registrar_auditoria",
@@ -9902,7 +9869,6 @@
         "beneficiarios_plano",
         "beneficiarios_seguro",
         "colaborador_beneficios",
-        "colaboradores",
         "config_afastamentos",
         "desligamentos",
         "documento_templates",
@@ -10023,7 +9989,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 186,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10135,7 +10101,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -10151,7 +10116,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -10481,19 +10445,15 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
+          "arquivo": "src/hooks/useAuth.ts"
         },
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useColaboradorVinculo",
-          "arquivo": "src/hooks/useColaboradorVinculo.ts"
         },
         {
           "nome": "useEmpresa",
@@ -10589,7 +10549,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -10605,7 +10564,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -10629,7 +10587,6 @@
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao",
-        "vincular_colaborador_ao_usuario",
         "whatsapp_config_publica"
       ],
       "tabelas": [
@@ -10787,7 +10744,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 109,
+      "arquivos_lidos": 108,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10881,7 +10838,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -10894,7 +10850,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -11022,7 +10977,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 120,
+      "arquivos_lidos": 119,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11123,7 +11078,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -11136,7 +11090,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -11305,7 +11258,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11417,7 +11370,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -11433,7 +11385,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -11614,7 +11565,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11718,7 +11669,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -11734,7 +11684,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -12048,7 +11997,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12156,7 +12105,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -12172,7 +12120,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -12354,7 +12301,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12462,7 +12409,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -12478,7 +12424,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -12765,7 +12710,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 149,
+      "arquivos_lidos": 148,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12929,7 +12874,6 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_aviso_ferias",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -12942,7 +12886,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -13208,7 +13151,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 104,
+      "arquivos_lidos": 103,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13293,7 +13236,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -13306,7 +13248,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -13539,7 +13480,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 225,
+      "arquivos_lidos": 224,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13670,7 +13611,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -13686,7 +13626,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -14266,7 +14205,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14375,7 +14314,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -14574,7 +14512,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14668,14 +14606,12 @@
         "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "log_frontend_error",
         "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "permissions",
         "solicitacoes_hora_extra",
@@ -15054,7 +14990,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 48,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15152,7 +15088,6 @@
         "enfileirar_esocial_medida_disciplinar",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "log_frontend_error",
         "medida_aprovar",
         "medida_arquivar",
@@ -15203,7 +15138,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -15322,7 +15257,6 @@
         "admin_list_profiles",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -15338,7 +15272,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -15596,7 +15529,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15700,7 +15633,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -15716,7 +15648,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -16010,7 +15941,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 195,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16142,7 +16073,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -16340,7 +16270,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16448,7 +16378,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -16464,7 +16393,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -16815,7 +16743,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16923,7 +16851,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -16939,7 +16866,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -17475,7 +17401,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17583,7 +17509,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -17599,7 +17524,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -17886,7 +17810,7 @@
           "rotulo": "Pesquisas de Clima"
         }
       ],
-      "arquivos_lidos": 186,
+      "arquivos_lidos": 185,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17994,7 +17918,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -18010,7 +17933,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -18330,7 +18252,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18442,7 +18364,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -18458,7 +18379,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -18718,7 +18638,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 248,
+      "arquivos_lidos": 247,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18871,7 +18791,6 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_espelho_ponto",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "colaborador_usa_relogio",
         "comissao_pode_ver",
@@ -18888,7 +18807,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19082,7 +19000,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 118,
+      "arquivos_lidos": 117,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19180,7 +19098,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -19193,7 +19110,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19332,7 +19248,7 @@
           "rotulo": "Premiações"
         }
       ],
-      "arquivos_lidos": 209,
+      "arquivos_lidos": 208,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19448,7 +19364,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -19464,7 +19379,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19650,7 +19564,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19758,7 +19672,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -19774,7 +19687,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19956,7 +19868,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 107,
+      "arquivos_lidos": 106,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20041,7 +19953,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -20054,7 +19965,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -20186,7 +20096,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 220,
+      "arquivos_lidos": 219,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20310,7 +20220,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -20326,7 +20235,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -20657,7 +20565,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20761,7 +20669,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -20777,7 +20684,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -21073,7 +20979,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21185,7 +21091,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -21201,7 +21106,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -21415,7 +21319,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21519,7 +21423,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -21535,7 +21438,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -21863,7 +21765,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21967,7 +21869,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -21983,7 +21884,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -22164,7 +22064,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 236,
+      "arquivos_lidos": 235,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22280,7 +22180,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -22296,7 +22195,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -22479,7 +22377,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 195,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAuth",
@@ -22599,7 +22497,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -22615,7 +22512,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -22902,7 +22798,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -23010,7 +22906,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -23026,7 +22921,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -23349,7 +23243,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -23461,7 +23355,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -23477,7 +23370,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -24112,7 +24004,6 @@
     "useColaboradorVinculo": {
       "arquivo": "src/hooks/useColaboradorVinculo.ts",
       "telas": [
-        "src/pages/DespesasPage.tsx",
         "src/pages/PortalPage.tsx"
       ]
     },
