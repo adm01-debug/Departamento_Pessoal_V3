@@ -627,7 +627,7 @@ export default function RecrutamentoPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+          <div className="flex flex-col 2xl:flex-row justify-between items-start 2xl:items-center mb-6 gap-4">
             {/* Tablist PADRONIZADA com a de Admissões — é o mesmo par de
                 componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
                 de container (`bg-muted/50 rounded-xl p-1 border border-border`),
