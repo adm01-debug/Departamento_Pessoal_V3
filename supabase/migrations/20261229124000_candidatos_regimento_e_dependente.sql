@@ -4,6 +4,9 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'folha_auditoria' AND policyname = 'porta_da_equipe_le') THEN
     RAISE EXCEPTION 'aplique antes a 20261229123000';
   END IF;
+  IF to_regprocedure('public.quem_substitui(uuid,date)') IS NULL THEN
+    RAISE EXCEPTION 'aplique antes a 20261228100000';
+  END IF;
 END
 $antes$;
 
@@ -225,3 +228,16 @@ BEGIN
   EXECUTE replace(v_def, c_de, c_para);
 END
 $trilha$;
+
+-- 4. SUBSTITUTO DO CARGO: diz quem esta de ferias ou afastado, entao segue a mesma regra. O resto do corpo fica igual ---------------
+DO $substituto$
+DECLARE
+  v_def text := pg_get_functiondef('public.quem_substitui(uuid,date)'::regprocedure);
+  c_de constant text := 'NOT COALESCE(public.pode_gerir_pessoas(v_pessoa.empresa_id), false)';
+  c_para constant text := 'NOT (COALESCE(public.pode_gerir_rh(v_pessoa.empresa_id), false) OR COALESCE(public.sou_gestor_direto(v_pessoa.id), false))';
+BEGIN
+  IF strpos(v_def, c_para) > 0 THEN RETURN; END IF;
+  IF strpos(v_def, c_de) = 0 THEN RAISE EXCEPTION 'quem_substitui mudou: a permissao esperada nao foi encontrada'; END IF;
+  EXECUTE replace(v_def, c_de, c_para);
+END
+$substituto$;

@@ -8,6 +8,7 @@ import { usePiiMask } from '@/hooks/usePiiMask';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
+import { SyncErrorState } from '@/components/ui/sync-error-state';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
@@ -112,7 +113,9 @@ const AdminRegimentoInternoPage = () => {
       return {
         documentos: (docsRes.data ?? []) as Documento[],
         dash: dashRes.data as unknown as Dashboard,
-        pendentes: (pendRes.error ? [] : (pendRes.data ?? [])) as Pendente[],
+        pendentes: (pendRes.data ?? []) as Pendente[],
+        // Falha na lista não é "todos assinaram": a tela diz que não conseguiu carregar.
+        erroPendentes: pendRes.error,
       };
     },
   });
@@ -401,7 +404,8 @@ const AdminRegimentoInternoPage = () => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
-            <UserX className="h-4 w-4 text-destructive" /> Colaboradores Pendentes ({pendentes.length})
+            <UserX className="h-4 w-4 text-destructive" /> Colaboradores Pendentes
+            {regimentoQuery.data?.erroPendentes ? '' : ` (${pendentes.length})`}
           </CardTitle>
           <Button
             size="sm"
@@ -444,6 +448,12 @@ const AdminRegimentoInternoPage = () => {
         <CardContent>
           {!dash?.documento ? (
             <div className="text-sm text-muted-foreground">Publique um documento para acompanhar as pendências.</div>
+          ) : regimentoQuery.data?.erroPendentes ? (
+            <SyncErrorState
+              error={regimentoQuery.data.erroPendentes}
+              onRetry={() => void regimentoQuery.refetch()}
+              entityName="colaboradores pendentes"
+            />
           ) : pendentes.length === 0 ? (
             <div className="text-sm text-muted-foreground">🎉 Todos os colaboradores ativos já assinaram.</div>
           ) : (

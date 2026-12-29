@@ -6,13 +6,8 @@
 // `useMargemConsignavel` + `MARGEM_CONSIGNAVEL_TELA` (NewLoanDialog).
 // Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
 // importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
-import {
-  SALARIO_MINIMO_2026,
-  salarioMinimo,
-  SALARIO_FAMILIA_TETO,
-  SALARIO_FAMILIA_VALOR,
-  VA_VR_MAX_DESCONTO_PAT,
-} from './tabelas';
+import { dobraForaDoInss, salarioMinimo, VA_VR_MAX_DESCONTO_PAT, type Referencia } from './tabelas';
+import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
 import { calcularINSS, calcularIRRF } from './impostos';
 import { roundCents, somaCents } from '@/lib/money';
 import { calcularDSR as calcularDSRBase } from './trabalhista-base';
@@ -23,8 +18,12 @@ export interface ParamsDecimo13 {
   mediasVariaveis?: number;
   parcela: 1 | 2;
   dependentes?: number;
-  /** Exercício da competência — seleciona a tabela de INSS/IRRF. */
-  ano: number;
+  /** O que já foi pago de 1ª parcela. Omitido: metade do valor de hoje. */
+  primeiraParcelaPaga?: number;
+  /** Pensão sobre o 13º: abate também da base do IRRF. */
+  pensao?: number;
+  /** Competência ('AAAA-MM') — seleciona a tabela de INSS/IRRF. */
+  competencia: Referencia;
 }
 
 export function calcularDecimo13(params: ParamsDecimo13): {
@@ -35,32 +34,24 @@ export function calcularDecimo13(params: ParamsDecimo13): {
   liquido: number;
   mensagem?: string;
 } {
-  const { salarioBase, mesesTrabalhados, mediasVariaveis = 0, parcela, dependentes = 0, ano } = params;
+  const { salarioBase, mesesTrabalhados, mediasVariaveis = 0, parcela, dependentes = 0, competencia } = params;
   const meses = Math.min(12, Math.max(0, mesesTrabalhados));
 
   if (meses < 1) {
     return { bruto: 0, inss: 0, irrf: 0, fgts: 0, liquido: 0, mensagem: 'Mínimo de 15 dias trabalhados no ano.' };
   }
 
-  const valorIntegral = salarioBase + mediasVariaveis;
-  const valorProporcional = (valorIntegral / 12) * meses;
-
-  if (parcela === 1) {
-    const bruto = Math.round((valorProporcional / 2) * 100) / 100;
-    const fgts = Math.trunc(bruto * 0.08 * 100) / 100;
-    return { bruto, inss: 0, irrf: 0, fgts, liquido: bruto };
-  }
-  const brutoTotal = Math.round(valorProporcional * 100) / 100;
-  const primeiraParcelaJaPaga = Math.round((brutoTotal / 2) * 100) / 100;
-
-  const inss = calcularINSS(brutoTotal, ano);
-  const irrf = calcularIRRF(brutoTotal, dependentes, 0, false, ano);
-  const fgts = Math.trunc((brutoTotal - primeiraParcelaJaPaga) * 0.08 * 100) / 100;
-
-  const brutoSegunda = Math.round((brutoTotal - primeiraParcelaJaPaga) * 100) / 100;
-  const liquido = Math.round((brutoTotal - inss - irrf - primeiraParcelaJaPaga) * 100) / 100;
-
-  return { bruto: brutoSegunda, inss, irrf, fgts, liquido };
+  const r = calcular13({
+    salarioBase,
+    mediaVariaveis: mediasVariaveis,
+    avos: meses,
+    parcela: parcela === 1 ? '1' : '2',
+    primeiraParcelaPaga: params.primeiraParcelaPaga,
+    dependentes,
+    pensao: params.pensao,
+    competencia,
+  });
+  return { bruto: r.valorParcela, inss: r.inss, irrf: r.irrf, fgts: r.fgts, liquido: r.liquido };
 }
 
 // Etapa 115 do QA: mesma ordem e mesmo arredondamento da edge
@@ -77,7 +68,7 @@ export function calcularFerias(
   diasAbono = 0,
   dependentes = 0,
   emDobra = false,
-  ano: number
+  competencia: Referencia
 ) {
   const valorDiario = salarioBase / 30;
   const valorFerias = roundCents(valorDiario * diasFerias);
@@ -90,8 +81,9 @@ export function calcularFerias(
 
   // Férias têm tributação separada (exclusiva na fonte); o abono não incide
   const baseTributavel = somaCents([valorFerias, tercoConstitucional, dobraFerias, dobraTerco]);
-  const inss = calcularINSS(baseTributavel, ano);
-  const irrf = calcularIRRF(baseTributavel, dependentes, 0, false, ano);
+  const semDobra = dobraForaDoInss() && emDobra;
+  const inss = calcularINSS(semDobra ? somaCents([valorFerias, tercoConstitucional]) : baseTributavel, competencia);
+  const irrf = calcularIRRF(baseTributavel, dependentes, 0, false, competencia, semDobra ? inss : undefined);
 
   const liquido = roundCents(bruto - inss - irrf);
 
@@ -122,7 +114,7 @@ export function calcularHorasExtrasComDsr(
   salarioBase: number,
   horasExtras50 = 0,
   horasExtras100 = 0,
-  jornadaMensal = 220,
+  jornadaMensal: number,
   diasUteis = 26,
   domingosEFeriados = 4
 ) {
@@ -145,7 +137,7 @@ export function calcularDSR(totalVariaveis: number, diasUteis: number, domingosE
 export function calcularAdicionalNoturno(
   salarioBase: number,
   horasNoturnas: number,
-  jornadaMensal = 220,
+  jornadaMensal: number,
   percentual = 20
 ): number {
   const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0;
@@ -163,10 +155,10 @@ export function calcularPericulosidade(salarioBase: number): number {
 
 export type GrauInsalubridade = 'minimo' | 'medio' | 'maximo';
 
-/** CLT art. 192: incide sobre o salário mínimo do exercício, não sobre o contratual. */
-export function calcularInsalubridade(grau: GrauInsalubridade, ano: number): number {
+/** CLT art. 192: incide sobre o salário mínimo da competência, não sobre o contratual. */
+export function calcularInsalubridade(grau: GrauInsalubridade, competencia: Referencia): number {
   const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 };
-  return Math.round(salarioMinimo(ano) * percentuais[grau] * 100) / 100;
+  return Math.round(salarioMinimo(competencia) * percentuais[grau] * 100) / 100;
 }
 
 export function calcularValeAlimentacao(
@@ -199,18 +191,18 @@ export function calcularSalarioMaternidade(salarioBase: number, diasLicenca = 12
   return Math.round((salarioBase / 30) * diasLicenca * 100) / 100;
 }
 
-export function calcularAuxilioDoenca(mediaSalarial: number): number {
+export function calcularAuxilioDoenca(mediaSalarial: number, competencia: Referencia): number {
   const beneficio = mediaSalarial * 0.91;
-  return Math.round(Math.max(SALARIO_MINIMO_2026, beneficio) * 100) / 100;
+  return Math.round(Math.max(salarioMinimo(competencia), beneficio) * 100) / 100;
 }
 
-export function calcularSobreaviso(salarioBase: number, horas: number, jornadaMensal = 220): number {
+export function calcularSobreaviso(salarioBase: number, horas: number, jornadaMensal: number): number {
   if (jornadaMensal <= 0 || horas <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
   return Math.round(valorHora * (1 / 3) * horas * 100) / 100;
 }
 
-export function calcularProntidao(salarioBase: number, horas: number, jornadaMensal = 220): number {
+export function calcularProntidao(salarioBase: number, horas: number, jornadaMensal: number): number {
   if (jornadaMensal <= 0 || horas <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
   return Math.round(valorHora * (2 / 3) * horas * 100) / 100;

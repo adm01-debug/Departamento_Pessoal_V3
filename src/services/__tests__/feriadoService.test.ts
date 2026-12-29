@@ -47,30 +47,31 @@ describe('feriadoService', () => {
     expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it('listarNoPeriodo devolve datas únicas e nacionais sem empresa (DSR)', async () => {
+  it('listarNoPeriodo devolve o lugar de cada feriado e só os nacionais sem empresa', async () => {
     mockFrom.mockReturnValueOnce(
       chain({
         data: [
-          { data: '2026-01-01', empresa_id: null },
-          { data: '2026-01-01', empresa_id: 'emp-1' },
-          { data: '2026-01-20', empresa_id: 'emp-1' },
+          { data: '2026-01-01', uf: null, cidade: null, empresa_id: null },
+          { data: '2026-01-20', uf: 'GO', cidade: 'Rio Verde', empresa_id: 'emp-1' },
           { data: '2026-01-25', empresa_id: 'emp-2' },
         ],
       })
     );
     expect(await feriadoService.listarNoPeriodo('emp-1', '2026-01-01', '2026-01-31')).toEqual([
-      '2026-01-01',
-      '2026-01-20',
+      { data: '2026-01-01', uf: null, cidade: null },
+      { data: '2026-01-20', uf: 'GO', cidade: 'Rio Verde' },
     ]);
     mockFrom.mockReturnValueOnce(
       chain({
         data: [
-          { data: '2026-01-01', empresa_id: null },
-          { data: '2026-01-20', empresa_id: 'emp-1' },
+          { data: '2026-01-01', uf: null, cidade: null, empresa_id: null },
+          { data: '2026-01-20', uf: 'GO', cidade: 'Rio Verde', empresa_id: 'emp-1' },
         ],
       })
     );
-    expect(await feriadoService.listarNoPeriodo(null, '2026-01-01', '2026-01-31')).toEqual(['2026-01-01']);
+    expect(await feriadoService.listarNoPeriodo(null, '2026-01-01', '2026-01-31')).toEqual([
+      { data: '2026-01-01', uf: null, cidade: null },
+    ]);
   });
 
   it('excluir e atualizar sempre filtram pela empresa do usuário', async () => {

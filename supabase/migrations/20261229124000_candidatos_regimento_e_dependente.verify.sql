@@ -35,3 +35,6 @@ SELECT CASE WHEN count(*) = 1 AND bool_and(permissive = 'RESTRICTIVE' AND qual L
 
 SELECT CASE WHEN prosrc NOT LIKE '%OLD.empresa_id%' AND prosrc LIKE '%to_jsonb(OLD)%' THEN 'ok' ELSE 'FALHOU: trilha de exclusao sem empresa' END
   FROM pg_proc WHERE oid = 'public.audit_delete_operation()'::regprocedure;
+
+SELECT CASE WHEN prosrc LIKE '%sou_gestor_direto(v_pessoa.id)%' AND prosrc NOT LIKE '%pode_gerir_pessoas(%' THEN 'ok' ELSE 'FALHOU: quem ve o substituto do cargo' END
+  FROM pg_proc WHERE oid = 'public.quem_substitui(uuid,date)'::regprocedure;

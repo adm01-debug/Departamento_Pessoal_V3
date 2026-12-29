@@ -18,6 +18,7 @@ import {
 } from '@/components/ferias';
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
+import { HorasSemPontoDialog } from '@/components/ferias/HorasSemPontoDialog';
 import { useFerias } from '@/hooks/useFerias';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery } from '@tanstack/react-query';
@@ -58,6 +59,7 @@ import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView, type CalculoFeriasResult } from '@/utils/calculoFerias';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { UiRecord } from '@/types/uiRecord';
 import type { Ferias } from '@/types/entities';
 import { format } from 'date-fns';
@@ -113,8 +115,18 @@ export default function FeriasPage() {
     colaboradores.map((c) => [c.id, c.nome_completo ?? 'Colaborador sem nome'])
   );
 
-  const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar, rejeitando, cancelando } =
-    useFeriasAprovacao();
+  const {
+    aprovarGestor,
+    aprovarRH,
+    enviarContabilidade,
+    rejeitar,
+    cancelar,
+    rejeitando,
+    cancelando,
+    pontoIncompleto,
+    cancelarPontoIncompleto,
+    aprovandoRH,
+  } = useFeriasAprovacao();
   /** Solicitação escolhida para rejeitar/cancelar: o diálogo só abre com clique explícito. */
   const [rejeitarAlvo, setRejeitarAlvo] = useState<Ferias | null>(null);
   const [cancelarAlvo, setCancelarAlvo] = useState<Ferias | null>(null);
@@ -150,7 +162,7 @@ export default function FeriasPage() {
         salarioBase: parseFloat(calcForm.salario) || 0,
         diasFerias: parseInt(calcForm.diasFerias) || 30,
         diasAbono: parseInt(calcForm.diasAbono) || 0,
-        ano: new Date().getFullYear(),
+        competencia: currentCompetenciaLocal(),
       });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Não foi possível calcular as férias');
@@ -549,6 +561,16 @@ export default function FeriasPage() {
         </Tabs>
 
         <FeriasInsights stats={stats} />
+
+        {pontoIncompleto && (
+          <HorasSemPontoDialog
+            key={pontoIncompleto.id}
+            mensagem={pontoIncompleto.mensagem}
+            isPending={aprovandoRH}
+            onCancelar={cancelarPontoIncompleto}
+            onConfirmar={(horas) => aprovarRH(pontoIncompleto.id, horas)}
+          />
+        )}
       </PageLayout>
 
       <ConfirmDialog

@@ -24,3 +24,7 @@ DROP FUNCTION IF EXISTS public.fn_dependente_arquiva();
 DO $$ BEGIN
   EXECUTE replace(pg_get_functiondef('public.audit_delete_operation()'::regprocedure), 'NULLIF(to_jsonb(OLD) ->> ''empresa_id'', '''')::uuid', '(OLD.empresa_id)');
 END $$;
+DO $$ BEGIN
+  EXECUTE replace(pg_get_functiondef('public.quem_substitui(uuid,date)'::regprocedure),
+    'NOT (COALESCE(public.pode_gerir_rh(v_pessoa.empresa_id), false) OR COALESCE(public.sou_gestor_direto(v_pessoa.id), false))', 'NOT COALESCE(public.pode_gerir_pessoas(v_pessoa.empresa_id), false)');
+END $$;

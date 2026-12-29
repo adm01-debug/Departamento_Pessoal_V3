@@ -9,7 +9,13 @@
 // caminho de saída na própria tela (recalcular a folha).
 
 export type CodigoFechamento =
-  'FOLHA_EMPTY' | 'ITENS_MISSING' | 'INTEGRITY_MISMATCH_HEADER' | 'INTEGRITY_MISMATCH_CROSS' | 'PAYROLL_ITEM_PAID';
+  | 'FOLHA_EMPTY'
+  | 'ITENS_MISSING'
+  | 'INTEGRITY_MISMATCH_HEADER'
+  | 'INTEGRITY_MISMATCH_CROSS'
+  | 'PAYROLL_ITEM_PAID'
+  | 'FOLHA_PROVISORIA'
+  | 'FOLHA_LIQUIDO_NEGATIVO';
 
 interface OrientacaoFechamento {
   mensagem: string;
@@ -38,6 +44,16 @@ const ORIENTACOES: Record<CodigoFechamento, OrientacaoFechamento> = {
   PAYROLL_ITEM_PAID: {
     mensagem: 'Há itens já pagos nesta competência: reabra a folha antes de recalcular.',
     // Recalcular não resolve — o caminho é reabrir, que a tela já expõe.
+    recalcular: false,
+  },
+  FOLHA_PROVISORIA: {
+    mensagem:
+      'Esta folha é provisória: foi calculada antes de sair a tabela oficial. Recalcule com a tabela publicada e feche de novo.',
+    recalcular: true,
+  },
+  FOLHA_LIQUIDO_NEGATIVO: {
+    mensagem:
+      'Há pessoas com líquido negativo sem decisão. Veja a lista na tela da folha, registre o que foi decidido e feche de novo.',
     recalcular: false,
   },
 };

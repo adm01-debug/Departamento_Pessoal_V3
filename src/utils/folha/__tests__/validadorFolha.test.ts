@@ -3,10 +3,13 @@ import { validadorFolha } from '../validadorFolha';
 
 // ─── shared mock setup ────────────────────────────────────────────────────────
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRpc } = vi.hoisted(() => ({
+  mockFrom: vi.fn(),
+  mockRpc: vi.fn().mockResolvedValue({ data: [], error: null }),
+}));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: mockFrom },
+  supabase: { from: mockFrom, rpc: mockRpc },
 }));
 
 // Helper: build a minimal folha item
@@ -62,10 +65,15 @@ describe('validadorFolha.validarFolha', () => {
     expect(result).toEqual([]);
   });
 
-  it('returns empty array on DB error', async () => {
+  it('folha sem nenhum item não consulta rubricas', async () => {
+    setupMocks([]);
+    expect(await validadorFolha.validarFolha('folha-1')).toEqual([]);
+    expect(mockFrom).not.toHaveBeenCalledWith('rubricas_folha');
+  });
+
+  it('falha de leitura não vira folha sem alerta', async () => {
     setupMocks(null as never, [], { message: 'error' });
-    const result = await validadorFolha.validarFolha('folha-1');
-    expect(result).toEqual([]);
+    await expect(validadorFolha.validarFolha('folha-1')).rejects.toMatchObject({ message: 'error' });
   });
 
   it('returns no alerts for a healthy payroll item', async () => {
@@ -79,6 +87,20 @@ describe('validadorFolha.validarFolha', () => {
     const result = await validadorFolha.validarFolha('folha-1');
     const tipos = result.map((a) => a.tipo);
     expect(tipos).toContain('liquido_negativo');
+  });
+
+  it('líquido negativo com a decisão do RH para aquele valor não trava; sem ler a decisão, trava', async () => {
+    const tipos = async () => (await validadorFolha.validarFolha('folha-1')).map((x) => x.tipo);
+    setupMocks([makeItem({ total_liquido: -812 })]);
+    mockRpc.mockResolvedValueOnce({
+      data: [{ colaborador_id: 'colab-1', decisao: 'Tratar com a pessoa' }],
+      error: null,
+    });
+    expect(await tipos()).not.toContain('liquido_negativo');
+    mockRpc.mockResolvedValueOnce({ data: [{ colaborador_id: 'colab-1', decisao: null }], error: null });
+    expect(await tipos()).toContain('liquido_negativo');
+    mockRpc.mockResolvedValueOnce({ data: null, error: new Error('fora do ar') });
+    expect(await tipos()).toContain('liquido_negativo');
   });
 
   it('raises liquido_negativo for negative liquido', async () => {

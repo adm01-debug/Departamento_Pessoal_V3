@@ -16,6 +16,9 @@ describe('calcINSS — Tabela Progressiva 2026', () => {
   const FAIXA3_TETO = 4354.27;
   const FAIXA4_TETO = 8475.55;
 
+  // O eSocial corta os centavos em cada faixa (Manual S-1.3, S-5001, item 2.13).
+  const c = (v: number) => Math.floor(Math.round(v * 1e6) / 1e4) / 100;
+
   describe('edge cases', () => {
     it('salary = 0 → INSS = 0', () => expect(calcINSS(0)).toBe(0));
     it('salary = -100 → INSS = 0', () => expect(calcINSS(-100)).toBe(0));
@@ -41,18 +44,19 @@ describe('calcINSS — Tabela Progressiva 2026', () => {
       expect(calcINSS(2000)).toBeCloseTo(expected, 2);
     });
     it('R$ 2.793,88 (teto)', () => {
-      const expected = FAIXA1_TETO * 0.075 + (FAIXA2_TETO - FAIXA1_TETO) * 0.09;
+      const expected = c(FAIXA1_TETO * 0.075) + c((FAIXA2_TETO - FAIXA1_TETO) * 0.09);
       expect(calcINSS(FAIXA2_TETO)).toBeCloseTo(expected, 2);
     });
   });
 
   describe('faixa 3 — 12% de R$ 2.902,85 a R$ 4.354,27', () => {
     it('R$ 3.500', () => {
-      // IN RFB 2110/2022 trunca centavos: 308.5998… → 308.59
-      expect(calcINSS(3500)).toBe(308.59);
+      // 121,57 + 115,36 + 597,16 × 12% = 71,6592 → 71,65
+      expect(calcINSS(3500)).toBe(308.58);
     });
     it('R$ 4.190,83 (teto)', () => {
-      const expected = FAIXA1_TETO * 0.075 + (FAIXA2_TETO - FAIXA1_TETO) * 0.09 + (FAIXA3_TETO - FAIXA2_TETO) * 0.12;
+      const expected =
+        c(FAIXA1_TETO * 0.075) + c((FAIXA2_TETO - FAIXA1_TETO) * 0.09) + c((FAIXA3_TETO - FAIXA2_TETO) * 0.12);
       expect(calcINSS(FAIXA3_TETO)).toBeCloseTo(expected, 2);
     });
   });
@@ -60,19 +64,19 @@ describe('calcINSS — Tabela Progressiva 2026', () => {
   describe('faixa 4 — 14% de R$ 4.354,28 a R$ 8.475,55', () => {
     it('R$ 5.000', () => {
       const expected =
-        FAIXA1_TETO * 0.075 +
-        (FAIXA2_TETO - FAIXA1_TETO) * 0.09 +
-        (FAIXA3_TETO - FAIXA2_TETO) * 0.12 +
-        (5000 - FAIXA3_TETO) * 0.14;
+        c(FAIXA1_TETO * 0.075) +
+        c((FAIXA2_TETO - FAIXA1_TETO) * 0.09) +
+        c((FAIXA3_TETO - FAIXA2_TETO) * 0.12) +
+        c((5000 - FAIXA3_TETO) * 0.14);
       expect(calcINSS(5000)).toBeCloseTo(expected, 2);
     });
     it('R$ 8.157,41 (teto)', () => {
       const r = calcINSS(FAIXA4_TETO);
       const expected =
-        FAIXA1_TETO * 0.075 +
-        (FAIXA2_TETO - FAIXA1_TETO) * 0.09 +
-        (FAIXA3_TETO - FAIXA2_TETO) * 0.12 +
-        (FAIXA4_TETO - FAIXA3_TETO) * 0.14;
+        c(FAIXA1_TETO * 0.075) +
+        c((FAIXA2_TETO - FAIXA1_TETO) * 0.09) +
+        c((FAIXA3_TETO - FAIXA2_TETO) * 0.12) +
+        c((FAIXA4_TETO - FAIXA3_TETO) * 0.14);
       expect(r).toBeCloseTo(expected, 2);
     });
   });
@@ -933,5 +937,39 @@ describe('calcularRescisao — basesCalculo', () => {
     expect(multa.encargo).toBe(0);
     expect(aliquotaEfetiva(multa)).toBe(0);
     expect(aliquotaEfetiva({ descricao: 'x', base: 0, encargo: 0 })).toBe(0);
+  });
+});
+
+// Mesmo caso de supabase/functions/calcular-rescisao/motor.test.ts, com as contas lá:
+// tela e servidor dão o mesmo valor. Pessoa fictícia.
+describe('rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa causa', () => {
+  it('bate com a conta à mão, com o seguro-desemprego de 2026', async () => {
+    const r = await calcularRescisao({
+      salario: 4500,
+      dataAdmissao: '2023-02-06',
+      dataDesligamento: '2026-08-20',
+      tipo: 'sem_justa_causa',
+      avisoTrabalhado: false,
+      feriasVencidas: false,
+      saldoFGTS: 14000,
+      dependentes: 1,
+    });
+    expect(r).toMatchObject({
+      saldoSalario: 2903.23,
+      diasAviso: 39,
+      avisoIndenizado: 5850,
+      feriasProporcionais: 3000,
+      tercoFerias: 1000,
+      decimoTerceiro: 3375,
+      totalProventos: 16128.23,
+      inss: 530.55,
+      irrf: 0,
+      totalLiquido: 15597.68,
+      fgtsRescisao: 970.25,
+      multaFGTS: 5988.1,
+    });
+    // Acima de R$ 3.703,99 vale o teto de 2026, e não o de 2024 (R$ 2.313,74).
+    expect(r.seguroDesemprego).toMatchObject({ elegivel: true, parcelas: 5, valorParcela: 2518.65 });
+    expect(r.tabelasProvisorias).toBeUndefined();
   });
 });

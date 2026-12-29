@@ -36,6 +36,10 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
+import { FeriasSemAprovacaoAviso } from '@/components/folha/FeriasSemAprovacaoAviso';
+import { LiquidoNegativoCard } from '@/components/folha/LiquidoNegativoCard';
+import { ForaDaFolhaAviso } from '@/components/folha/ForaDaFolhaAviso';
+import { DivisorHoraCard } from '@/components/settings/DivisorHoraCard';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   FolhaKPIs,
@@ -52,6 +56,7 @@ import {
   FolhaAuditTimeline,
   FolhaDashboard,
   FolhaESocialSync,
+  RecalculoProvisorioCard,
 } from '@/components/folha';
 import {
   buildFolhaResumo,
@@ -105,7 +110,8 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
             total_descontos,
             inss_mes,
             irrf_mes,
-            fgts_mes
+            fgts_mes,
+            detalhes
           )
         `
         )
@@ -173,6 +179,7 @@ export default function FolhaPagamentoPage() {
 
   const { key: idemKey, reset: idemReset } = useIdempotencyKey();
   const stepUp = useStepUpMfa();
+  const provisoria = (resumo?.tabelasProvisorias.length ?? 0) > 0;
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
 
@@ -294,14 +301,14 @@ export default function FolhaPagamentoPage() {
           </Button>
           <RubricasDialog />
           <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-          <Simulador13Dialog />
+          <Simulador13Dialog empresaId={empresaAtual?.id} />
           <SimuladorWhatIf />
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button
                 size="sm"
                 variant="outline"
-                disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
+                disabled={encerrarFolha.isPending || provisoria || !podeEncerrarFolha(resumo?.status?.fechamento)}
                 className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
               >
                 {encerrarFolha.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
@@ -325,8 +332,9 @@ export default function FolhaPagamentoPage() {
           {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
             <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
           )}
-          {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
-          {resumo?.id && <CNABDialog folhaId={resumo.id} />}
+          {/* Folha provisória não fecha nem vai para o banco: precisa ser recalculada antes. */}
+          {resumo?.id && !provisoria && <PagamentoBancarioWizard folhaId={resumo.id} />}
+          {resumo?.id && !provisoria && <CNABDialog folhaId={resumo.id} />}
           {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
         </div>
 
@@ -343,6 +351,11 @@ export default function FolhaPagamentoPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
+
+            <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
+            <LiquidoNegativoCard folhaId={resumo?.id} quantos={resumo?.liquidosNegativos ?? 0} />
+            <FeriasSemAprovacaoAviso empresaId={empresaAtual?.id} competencia={competenciaDB} />
+            <ForaDaFolhaAviso empresaId={empresaAtual?.id} />
 
             {!isLoading && resumo && (
               <FolhaValidationAlerts
@@ -366,6 +379,7 @@ export default function FolhaPagamentoPage() {
           </div>
 
           <div className="space-y-6">
+            {!isLoading && <DivisorHoraCard competencia={competenciaDB} usados={resumo?.divisorHora} />}
             <FolhaESocialSync competencia={competencia} />
             <FolhaAuditTimeline competencia={competencia} empresaId={empresaAtual?.id} />
             <Card className="border rounded-2xl bg-primary/5">

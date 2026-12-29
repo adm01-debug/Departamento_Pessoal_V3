@@ -200,7 +200,25 @@ export const RUBRICAS_PADRAO: RubricaPadrao[] = [
     incide_fgts: false,
   },
 
-  // Ferias: emitidas por gerar_rubricas_ferias (1050 a 1056).
+  // O recibo de férias já pagou: sai na folha para não pagar duas vezes (natureza 9221 no eSocial).
+  {
+    codigo: '5018',
+    descricao: 'Férias já pagas no recibo',
+    tipo: 'desconto',
+    incide_inss: false,
+    incide_irrf: false,
+    incide_fgts: false,
+  },
+  {
+    codigo: '5019',
+    descricao: '1ª parcela do 13º já paga com as férias',
+    tipo: 'desconto',
+    incide_inss: false,
+    incide_irrf: false,
+    incide_fgts: false,
+  },
+
+  // Ferias: na folha pelo recibo (_shared/feriasNaFolha.ts) e em gerar_rubricas_ferias (1050 a 1056).
   { codigo: '1050', descricao: 'Férias', tipo: 'provento', incide_inss: true, incide_irrf: true, incide_fgts: true },
   {
     codigo: '1051',
@@ -248,6 +266,16 @@ export const RUBRICAS_PADRAO: RubricaPadrao[] = [
     tipo: 'provento',
     incide_inss: false,
     incide_irrf: false,
+    // A 1ª parcela não tem INSS nem IRRF, mas tem FGTS (Lei 8.036/90, art. 15).
+    incide_fgts: true,
+  },
+  {
+    // Só aparece com a chave DOBRA_FORA_DO_INSS ligada (_shared/tabelasLegais.ts).
+    codigo: '1057',
+    descricao: 'Dobra das férias vencidas',
+    tipo: 'provento',
+    incide_inss: false,
+    incide_irrf: true,
     incide_fgts: false,
   },
 

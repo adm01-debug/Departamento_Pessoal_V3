@@ -718,9 +718,19 @@ jobs:
           20261228090000_folha_provisoria_nao_fecha.sql \
           20261228091000_adiantamento_13_ferias_metade_do_salario.sql \
           20261228092000_divisor_da_hora_por_data.sql \
+          20261228093000_rubricas_de_ferias.sql \
+          20261228100000_estrutura_por_cargo.sql \
+          20261228110000_relogio_com_lancamento_no_dia.sql \
+          20261228120000_funcoes_que_falhavam_ao_ler.sql \
+          20261228125000_contrato_limite_de_tentativas.sql \
+          20261228130000_calendario_por_unidade.sql \
           20261228140000_jornada_padrao_por_data.sql \
           20261228150000_aviso_ferias_sem_aprovacao.sql \
           20261228160000_folha_liquido_negativo_com_decisao.sql \
+          20261228170000_aviso_pagamento_ferias_sem_repetir.sql \
+          20261228172000_usa_sistema_e_email_corporativo.sql \
+          20261228175000_desligamento_repetido_avisa.sql \
+          20261228180000_colaborador_de_teste.sql \
           20261229100000_regra_da_empresa_pelo_registro_pai.sql \
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
@@ -729,7 +739,8 @@ jobs:
           20261229121000_gestor_decide_ferias_da_equipe.sql \
           20261229122000_gestor_so_pela_porta_da_equipe.sql \
           20261229123000_criterio_unico_do_gestor.sql \
-          20261229124000_candidatos_regimento_e_dependente.sql
+          20261229124000_candidatos_regimento_e_dependente.sql \
+          20261229130000_situacao_de_acesso.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

@@ -31,6 +31,8 @@ export interface JornadaDia {
   intervaloMin: number;
   toleranciaMin: number;
   folga?: boolean; // grade marca o dia como não trabalhado → tudo é HE 100%
+  /** Ninguém disse ainda o horário desta pessoa: conta o trabalhado, sem hora extra, falta nem atraso. */
+  aConfirmar?: boolean;
 }
 
 export interface BatidaDia {
@@ -130,6 +132,10 @@ export const apurarDia = (
 
   const totalMin = pares.reduce((acc, [e, s]) => acc + (s - e), 0);
   const noturnoMin = pares.reduce((acc, [e, s]) => acc + minutosNoturnos(e, s), 0);
+
+  if (jornada.aConfirmar) {
+    return { totalMin, extra50Min: 0, extra100Min: 0, noturnoMin, faltaMin: 0, atrasoMin: 0, incompleto, slots };
+  }
 
   let atrasoMin = 0;
   if (jornada.entradaEsperada !== null && pares.length > 0) {

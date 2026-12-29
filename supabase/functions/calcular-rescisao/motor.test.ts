@@ -1,5 +1,7 @@
 import { assertEquals, assertAlmostEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { calcularRescisaoMotor, normalizarTipoRescisao, salarioMinimoDe, trunc2 } from './motor.ts';
+import { calcularRescisaoMotor, normalizarTipoRescisao, trunc2 } from './motor.ts';
+import { parcelaSeguroDesemprego } from '../_shared/seguroDesemprego.ts';
+import { comPolitica, TabelaLegalAusenteError } from '../_shared/tabelasLegais.ts';
 
 // Espelho dos cenários novos de src/utils/__tests__/rescisaoCalc.test.ts —
 // mesma entrada nos dois motores deve produzir a mesma saída (motor único).
@@ -210,14 +212,65 @@ Deno.test('seguro-desemprego: piso do salário mínimo é o do ano do desligamen
   assertEquals(r2026.seguroDesemprego.valorParcela, 1621.00);
 });
 
-Deno.test('seguro-desemprego: exercício sem salário mínimo homologado falha fechado', () => {
-  assertThrows(
-    () => salarioMinimoDe('2028-03-22'),
-    Error,
-    'Salário mínimo não homologado para a referência 2028-03-22',
-  );
-  assertEquals(salarioMinimoDe('2024-12-31'), 1412.00);
-  assertEquals(salarioMinimoDe('2025-01-01'), 1518.00);
-  assertEquals(salarioMinimoDe('2026-05-10'), 1621.00);
-  assertEquals(salarioMinimoDe('2027-01-04'), 1743.00);
+// Tabela de 2026 (MTE, vale de 11/01/2026 a 10/01/2027). Antes o motor usava a
+// tabela de 2024 com o rótulo de 2026.
+Deno.test('seguro-desemprego 2026: valores à mão nas três faixas', () => {
+  const parcela = (salarioBase: number, dataDesligamento = '2026-06-30') =>
+    calcularRescisaoMotor({ ...BASE, salarioBase, dataDesligamento, dataAdmissao: '2019-01-01' }).seguroDesemprego.valorParcela;
+  assertEquals(parcela(2222.17), 1777.74); // 2.222,17 × 0,8 = 1.777,736
+  assertEquals(parcela(3000), 2166.66); // 1.777,74 + (3.000 − 2.222,17) × 0,5 = 2.166,655
+  assertEquals(parcela(3703.99), 2518.65); // 1.777,74 + 1.481,82 × 0,5 = 2.518,65
+  assertEquals(parcela(9000), 2518.65); // teto
+  assertEquals(parcela(9000, '2026-01-10'), 2424.11); // até 10/01/2026 vale a de 2025
+});
+
+// Rescisão de exemplo, pessoa fictícia, toda conferida à mão. O mesmo caso está
+// em src/utils/__tests__/rescisaoCalc.test.ts: tela e servidor dão o mesmo valor.
+Deno.test('rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa causa', () => {
+  const r = calcularRescisaoMotor({
+    salarioBase: 4500,
+    dataAdmissao: '2023-02-06',
+    dataDesligamento: '2026-08-20',
+    tipo: 'sem_justa_causa',
+    avisoTrabalhado: false,
+    feriasVencidas: false,
+    saldoFGTS: 14000,
+    dependentes: 1,
+  });
+  assertEquals(r.saldoSalario, 2903.23); // 4.500 ÷ 31 × 20
+  assertEquals(r.diasAviso, 39); // 30 + 3 anos completos × 3
+  assertEquals(r.avisoIndenizado, 5850); // 4.500 ÷ 30 × 39; projeta até 28/09/2026
+  assertEquals(r.feriasProporcionais, 3000); // 8/12: 06/02 a 28/09
+  assertEquals(r.tercoFerias, 1000);
+  assertEquals(r.decimoTerceiro, 3375); // 9/12: setembro conta, com 28 dias
+  assertEquals(r.totalProventos, 16128.23);
+  // Saldo: 121,57 + 115,36 + 0,04. 13º, em separado: 121,57 + 115,36 + 56,65.
+  assertEquals(r.inss, 530.55);
+  assertEquals(r.irrf, 0); // os dois rendimentos ficam abaixo de R$ 5.000 (Lei 15.270/2025)
+  assertEquals(r.totalLiquido, 15597.68);
+  assertEquals(r.fgtsRescisao, 970.25); // 8% de 2.903,23 + 5.850 + 3.375
+  assertEquals(r.multaFGTS, 5988.1); // 40% de 14.970,25, fora do líquido
+  // Acima de R$ 3.703,99 vale o teto de 2026, e não o de 2024 (R$ 2.313,74).
+  assertEquals(r.seguroDesemprego.valorParcela, 2518.65);
+  assertEquals(r.seguroDesemprego.parcelas, 5);
+  assertEquals('tabelasProvisorias' in r, false);
+});
+
+Deno.test('na opção de recusar, rescisão sem tabela de INSS publicada não é calculada', () => {
+  comPolitica('recusar', () =>
+    assertThrows(
+      () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }),
+      TabelaLegalAusenteError,
+      'falta a tabela oficial de INSS para 01/2027',
+    ));
+});
+
+Deno.test('rescisão provisória sai marcada, e o seguro fica a confirmar', () => {
+  const r = comPolitica('provisoria', () => calcularRescisaoMotor({ ...BASE, dataDesligamento: '2027-01-15' }));
+  assertEquals(r.tabelasProvisorias, ['INSS']);
+  assertEquals(comPolitica('provisoria', () => calcularRescisaoMotor(BASE)).tabelasProvisorias, undefined);
+  // O seguro é informativo: sem tabela fica 'a confirmar' nas duas opções da chave.
+  for (const p of ['recusar', 'provisoria'] as const) {
+    assertEquals(comPolitica(p, () => parcelaSeguroDesemprego(3000, '2027-01-15')), null);
+  }
 });
