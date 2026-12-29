@@ -25267,9 +25267,6 @@ export type Database = {
           bairro: string | null
           banco_codigo: string | null
           banco_nome: string | null
-          bitrix_id: string | null
-          bitrix_sync_status: string | null
-          bitrix_ultima_sync: string | null
           cadastro_incompleto: boolean
           cargo: string
           cargo_confianca: boolean | null
