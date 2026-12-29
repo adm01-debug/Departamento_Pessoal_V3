@@ -2,9 +2,9 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 126,
-    "telas": 119,
-    "itens_de_menu": 99,
+    "urls": 127,
+    "telas": 120,
+    "itens_de_menu": 100,
     "urls_admin": 25,
     "urls_publicas": 10,
     "hooks_distintos": 214,
@@ -1473,8 +1473,7 @@
     {
       "grupo": "Documentos & Compliance",
       "rotulo": "Registros Excluídos",
-      "caminho": "/registros-excluidos",
-      "so_admin": true
+      "caminho": "/registros-excluidos"
     },
     {
       "grupo": "Documentos & Compliance",
@@ -20451,7 +20450,7 @@
           "rotulo": "Registros Excluídos"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20474,12 +20473,20 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useVeComissao",
+          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -20518,6 +20525,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_registros_excluidos",
@@ -20527,6 +20535,7 @@
       ],
       "tabelas": [
         "empresas",
+        "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -25526,6 +25535,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -26086,6 +26096,7 @@
         "src/pages/PromoBrindesPage.tsx",
         "src/pages/ProvisoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
+        "src/pages/RegistrosExcluidosPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
