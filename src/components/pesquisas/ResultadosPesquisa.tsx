@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Spinner } from '@/components/ui/spinner';
 import { pesquisaService } from '@/services';
+import { useAuth } from '@/hooks/useAuth';
 
 interface ResultadosPesquisaProps {
   pesquisaId?: string;
@@ -30,15 +31,17 @@ interface Resumo {
  * nenhum.
  */
 export function ResultadosPesquisa({ pesquisaId, anonima }: ResultadosPesquisaProps) {
+  const { hasRole } = useAuth();
+  const doRh = hasRole('admin') || hasRole('rh');
   const { data: perguntas = [], isLoading: carregandoPerguntas } = useQuery({
     queryKey: ['pesquisa-perguntas-resultado', pesquisaId],
-    enabled: !!pesquisaId,
+    enabled: !!pesquisaId && doRh,
     queryFn: () => pesquisaService.listarPerguntas(pesquisaId!),
   });
 
   const { data: respostas = [], isLoading: carregandoRespostas } = useQuery({
     queryKey: ['pesquisa-respostas', pesquisaId],
-    enabled: !!pesquisaId,
+    enabled: !!pesquisaId && doRh,
     queryFn: () => pesquisaService.listarRespostas(pesquisaId!),
   });
 
@@ -76,6 +79,10 @@ export function ResultadosPesquisa({ pesquisaId, anonima }: ResultadosPesquisaPr
     () => new Set(respostas.map((r) => r.colaborador_id).filter((c): c is string => !!c)).size,
     [respostas]
   );
+
+  if (!doRh) {
+    return <p className="text-[11px] leading-snug text-muted-foreground">As respostas são lidas só pelo RH.</p>;
+  }
 
   if (carregandoPerguntas || carregandoRespostas) {
     return (

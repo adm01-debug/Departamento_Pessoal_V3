@@ -84,15 +84,12 @@ export const pesquisaService = {
     if (error) throw error;
   },
 
-  async enviarResposta(d: Insertable<'pesquisas_respostas'>): Promise<Tables<'pesquisas_respostas'>> {
-    const { data, error } = await supabase
+  // Sem ler de volta: a resposta sem nome só o RH lê, e pedir a linha gravada recusaria o envio.
+  async enviarResposta(d: Insertable<'pesquisas_respostas'>): Promise<void> {
+    const { error } = await supabase
       .from('pesquisas_respostas')
-      .insert(validateTablePayload('pesquisas_respostas', d, 'pesquisaService:pesquisas_respostas'))
-      .select()
-      .maybeSingle();
+      .insert(validateTablePayload('pesquisas_respostas', d, 'pesquisaService:pesquisas_respostas'));
     if (error) throw error;
-    if (!data) throw new Error('Nenhum registro de resposta foi retornado.');
-    return data;
   },
 
   /**
@@ -103,14 +100,12 @@ export const pesquisaService = {
    * meio respondida se a rede caísse no meio, e a média por pergunta passaria
    * a contar gente que não terminou.
    */
-  async enviarRespostas(d: Insertable<'pesquisas_respostas'>[]): Promise<Tables<'pesquisas_respostas'>[]> {
+  async enviarRespostas(d: Insertable<'pesquisas_respostas'>[]): Promise<void> {
     if (!d.length) throw new Error('Nenhuma resposta para enviar.');
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('pesquisas_respostas')
-      .insert(validateTablePayload('pesquisas_respostas', d, 'pesquisaService:enviarRespostas'))
-      .select();
+      .insert(validateTablePayload('pesquisas_respostas', d, 'pesquisaService:enviarRespostas'));
     if (error) throw error;
-    return data || [];
   },
 
   async listarRespostas(pesquisaId: string): Promise<Tables<'pesquisas_respostas'>[]> {

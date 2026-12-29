@@ -54,8 +54,8 @@ export default function PontoKioskPage() {
   const [selectedColab, setSelectedColab] = useState<UiRecord | null>(null);
   const [offlineQueueSize, setOfflineQueueSize] = useState(0);
   const [isSyncing, setIsSyncing] = useState(false);
-  // E50-33: segundo fator (PIN pessoal) — só exigido quando a empresa ativa
-  // habilitou `exigir_pin_quiosque`. Matrícula sozinha nunca mais autentica.
+  // E50-33: segundo fator (PIN pessoal), sempre: o banco só aceita a batida de outra
+  // pessoa com o PIN dela conferido há menos de 2 minutos por esta conta.
   const [pinSeguranca, setPinSeguranca] = useState('');
 
   const handleSync = useCallback(async () => {
@@ -137,16 +137,11 @@ export default function PontoKioskPage() {
         speak(`Olá ${firstName}. Seu ponto é registrado no relógio da unidade.`);
         return;
       }
-      if (empresaAtual.exigir_pin_quiosque) {
-        // E50-33: matrícula é pública dentro da empresa — sozinha nunca
-        // autoriza a ação, só identifica quem tenta. Fail-closed: se o
-        // colaborador ainda não tem PIN cadastrado, o RPC abaixo recusa.
-        setStep('segundo_fator');
-        speak(`Olá ${firstName}. Digite seu PIN.`);
-      } else {
-        setStep('action');
-        speak(`Olá ${firstName}. Selecione o tipo de registro.`);
-      }
+      // E50-33: matrícula é pública dentro da empresa — sozinha nunca
+      // autoriza a ação, só identifica quem tenta. Fail-closed: se o
+      // colaborador ainda não tem PIN cadastrado, o RPC abaixo recusa.
+      setStep('segundo_fator');
+      speak(`Olá ${firstName}. Digite seu PIN.`);
     } catch (e: unknown) {
       // E-035: falha de identificação também é auditada (tentativa inválida)
       loggerService.log('warn', 'KIOSK_PIN_INVALIDO', {

@@ -1,4 +1,6 @@
 -- O gestor nao le direto nenhuma tabela que diga motivo, tipo ou etapa de ferias, afastamento, acidente, atestado ou ponto.
+-- Criterio unico: cada linha de pessoa e dela, do gestor direto dela (so despesa, aqui), do RH e do administrador. Ser gestor na
+-- empresa nao basta. Medida disciplinar: so RH e administrador decidem. Ponto: so a propria pessoa bate, ou o quiosque com o PIN dela.
 --
 -- Ele le a propria equipe por tres leituras prontas e decide por funcoes, sempre com sou_gestor_direto:
 --   ausencias_da_equipe            nome e datas de quem esta fora
@@ -22,35 +24,40 @@ DECLARE
   r record;
   c_rh constant text := '(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), ''rh''::public.app_role), false))';
   c_eu constant text := 'public.sou_o_colaborador(colaborador_id)';
+  v_gestor text;
 BEGIN
   FOR r IN
     SELECT * FROM (VALUES
-      ('ferias_programacao',        'false',                                       'false'),
-      ('ferias_solicitacoes',       'status::text = ''pendente''',                 'false'),
-      ('periodos_aquisitivos',      'false',                                       'false'),
-      ('sst_incidentes',            'false',                                       'false'),
-      ('anotacoes_colaborador',     'false',                                       'false'),
-      ('documentos_assinatura',     'true',                                        'false'),
-      ('escalas_trabalho',          'false',                                       'false'),
-      ('registros_ponto',           'false',                                       'false'),
-      ('batidas_ponto',             'false',                                       'false'),
-      ('banco_horas',               'false',                                       'false'),
-      ('controle_acesso',           'false',                                       'false'),
-      ('ajustes_ponto',             'status::text = ''pendente'' AND aprovado_por IS NULL AND aprovado_em IS NULL', 'false'),
-      ('solicitacoes_ajuste_ponto', 'status::text = ''pendente''',                 'status::text IN (''pendente'', ''cancelada'')'),
-      ('solicitacoes_hora_extra',   'status::text = ''pendente''',                 'false')
-    ) t(tabela, propria_inclui, propria_altera)
+      ('ferias_programacao',        'false',                                       'false', false),
+      ('ferias_solicitacoes',       'status::text = ''pendente''',                 'false', false),
+      ('periodos_aquisitivos',      'false',                                       'false', false),
+      ('sst_incidentes',            'false',                                       'false', false),
+      ('anotacoes_colaborador',     'false',                                       'false', false),
+      ('documentos_assinatura',     'true',                                        'false', false),
+      ('escalas_trabalho',          'false',                                       'false', false),
+      ('registros_ponto',           'false',                                       'false', false),
+      ('batidas_ponto',             'false',                                       'false', false),
+      ('banco_horas',               'false',                                       'false', false),
+      ('controle_acesso',           'false',                                       'false', false),
+      ('ajustes_ponto',             'status::text = ''pendente'' AND aprovado_por IS NULL AND aprovado_em IS NULL', 'false', false),
+      ('solicitacoes_ajuste_ponto', 'status::text = ''pendente''',                 'status::text IN (''pendente'', ''cancelada'')', false),
+      ('solicitacoes_hora_extra',   'status::text = ''pendente''',                 'false', false),
+      ('epis_entregas',             'false',                                       'false', false),
+      ('epis_fichas',               'false',                                       'false', false),
+      ('despesas',                  'status = ''pendente''',                       'status = ''pendente''', true)
+    ) t(tabela, propria_inclui, propria_altera, gestor_direto)
   LOOP
+    v_gestor := CASE WHEN r.gestor_direto THEN ' OR public.sou_gestor_direto(colaborador_id)' ELSE '' END;
     -- audit-migration-style: allow-silent-drop policies criadas por esta propria migration, para reaplicar
     EXECUTE format('DROP POLICY IF EXISTS porta_da_equipe_le ON public.%I', r.tabela);
     EXECUTE format('DROP POLICY IF EXISTS porta_da_equipe_inclui ON public.%I', r.tabela);
     EXECUTE format('DROP POLICY IF EXISTS porta_da_equipe_altera ON public.%I', r.tabela);
     EXECUTE format('DROP POLICY IF EXISTS porta_da_equipe_exclui ON public.%I', r.tabela);
-    EXECUTE format('CREATE POLICY porta_da_equipe_le ON public.%I AS RESTRICTIVE FOR SELECT TO authenticated USING (%s OR %s)', r.tabela, c_rh, c_eu);
-    EXECUTE format('CREATE POLICY porta_da_equipe_inclui ON public.%I AS RESTRICTIVE FOR INSERT TO authenticated WITH CHECK (%s OR (%s AND %s))',
-                   r.tabela, c_rh, c_eu, r.propria_inclui);
-    EXECUTE format('CREATE POLICY porta_da_equipe_altera ON public.%I AS RESTRICTIVE FOR UPDATE TO authenticated USING (%s OR (%s AND %s)) WITH CHECK (%s OR (%s AND %s))',
-                   r.tabela, c_rh, c_eu, r.propria_altera, c_rh, c_eu, r.propria_altera);
+    EXECUTE format('CREATE POLICY porta_da_equipe_le ON public.%I AS RESTRICTIVE FOR SELECT TO authenticated USING (%s OR %s%s)', r.tabela, c_rh, c_eu, v_gestor);
+    EXECUTE format('CREATE POLICY porta_da_equipe_inclui ON public.%I AS RESTRICTIVE FOR INSERT TO authenticated WITH CHECK (%s OR (%s AND %s)%s)',
+                   r.tabela, c_rh, c_eu, r.propria_inclui, v_gestor);
+    EXECUTE format('CREATE POLICY porta_da_equipe_altera ON public.%I AS RESTRICTIVE FOR UPDATE TO authenticated USING (%s OR (%s AND %s)%s) WITH CHECK (%s OR (%s AND %s)%s)',
+                   r.tabela, c_rh, c_eu, r.propria_altera, v_gestor, c_rh, c_eu, r.propria_altera, v_gestor);
     EXECUTE format('CREATE POLICY porta_da_equipe_exclui ON public.%I AS RESTRICTIVE FOR DELETE TO authenticated USING (%s OR (%s AND %s))',
                    r.tabela, c_rh, c_eu, r.propria_altera);
   END LOOP;
@@ -74,6 +81,28 @@ CREATE POLICY porta_da_equipe_le ON public.workflows_execucoes AS RESTRICTIVE FO
 DROP POLICY IF EXISTS porta_da_equipe_le ON public.fila_processamento;
 CREATE POLICY porta_da_equipe_le ON public.fila_processamento AS RESTRICTIVE FOR SELECT TO authenticated
   USING ((SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR usuario_id = auth.uid());
+
+-- o historico da despesa segue quem le a despesa, e so o gatilho escreve nele
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS porta_da_equipe_le ON public.despesas_aprovacoes_log;
+CREATE POLICY porta_da_equipe_le ON public.despesas_aprovacoes_log AS RESTRICTIVE FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.despesas d WHERE d.id = despesa_id));
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS porta_da_equipe_inclui ON public.despesas_aprovacoes_log;
+CREATE POLICY porta_da_equipe_inclui ON public.despesas_aprovacoes_log AS RESTRICTIVE FOR INSERT TO authenticated WITH CHECK (false);
+-- despesa paga ou na folha nao se exclui
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS despesa_paga_fica ON public.despesas;
+CREATE POLICY despesa_paga_fica ON public.despesas AS RESTRICTIVE FOR DELETE TO authenticated USING (status NOT IN ('pago', 'integrado_folha'));
+-- ninguem muda nem exclui a medida aplicada a si mesmo
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS medida_por_outra_pessoa_altera ON public.medidas_disciplinares;
+CREATE POLICY medida_por_outra_pessoa_altera ON public.medidas_disciplinares AS RESTRICTIVE FOR UPDATE TO authenticated
+  USING ((SELECT public.is_admin(auth.uid())) OR NOT public.sou_esta_pessoa(colaborador_id)) WITH CHECK ((SELECT public.is_admin(auth.uid())) OR NOT public.sou_esta_pessoa(colaborador_id));
+-- audit-migration-style: allow-silent-drop policy criada nesta migration; o drop so permite reaplicar
+DROP POLICY IF EXISTS medida_por_outra_pessoa_exclui ON public.medidas_disciplinares;
+CREATE POLICY medida_por_outra_pessoa_exclui ON public.medidas_disciplinares AS RESTRICTIVE FOR DELETE TO authenticated
+  USING ((SELECT public.is_admin(auth.uid())) OR NOT public.sou_esta_pessoa(colaborador_id));
 
 -- 3. LISTA DE PESSOAS E QUEM ESTA FORA: o gestor, so de quem responde a ele ---------------------------------
 -- As regras das outras tabelas que listam a equipe por colaboradores_publicos acompanham.
@@ -121,6 +150,47 @@ $$;
 COMMENT ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) IS
   'Decisao sobre ponto, banco de horas, hora extra e despesa de uma pessoa: administrador; RH da empresa e gestor direto, com login ligado a um cadastro, nunca pela propria pessoa.';
 
+-- O ajuste do dia: quem decidiu e quando sao do banco, e ninguem decide o proprio
+CREATE OR REPLACE FUNCTION public.fn_ajuste_do_dia_decisao()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+BEGIN
+  IF current_user <> 'authenticated'
+     OR (TG_OP = 'INSERT' AND NEW.status = 'pendente' AND NEW.aprovado_por IS NULL AND NEW.aprovado_em IS NULL)
+     OR (TG_OP = 'UPDATE' AND (NEW.status, NEW.aprovado_por, NEW.aprovado_em) IS NOT DISTINCT FROM (OLD.status, OLD.aprovado_por, OLD.aprovado_em)) THEN
+    RETURN NEW;
+  END IF;
+  IF NOT COALESCE(public.pode_decidir_ajuste_ponto((SELECT c.empresa_id FROM public.colaboradores c WHERE c.id = NEW.colaborador_id), NEW.colaborador_id), false) THEN
+    RAISE EXCEPTION 'O ajuste é decidido por outra pessoa do RH ou pelo administrador.' USING ERRCODE = '42501';
+  END IF;
+  NEW.aprovado_por := CASE WHEN NEW.status = 'pendente' THEN NULL ELSE auth.uid() END;
+  NEW.aprovado_em := CASE WHEN NEW.status = 'pendente' THEN NULL ELSE now() END;
+  RETURN NEW;
+END
+$$;
+REVOKE ALL ON FUNCTION public.fn_ajuste_do_dia_decisao() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_ajuste_do_dia_decisao ON public.ajustes_ponto;
+CREATE TRIGGER trg_ajuste_do_dia_decisao BEFORE INSERT OR UPDATE ON public.ajustes_ponto
+  FOR EACH ROW EXECUTE FUNCTION public.fn_ajuste_do_dia_decisao();
+
+-- O quiosque bate por outra pessoa so com o PIN dela, conferido ha menos de 2 minutos pela mesma conta. Cada PIN vale uma batida.
+ALTER TABLE public.colaboradores_pin ADD COLUMN IF NOT EXISTS conferido_por uuid, ADD COLUMN IF NOT EXISTS conferido_em timestamptz;
+CREATE OR REPLACE FUNCTION public.usar_pin_conferido(_colaborador_id uuid)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+BEGIN
+  UPDATE public.colaboradores_pin SET conferido_por = NULL, conferido_em = NULL
+   WHERE colaborador_id = _colaborador_id AND conferido_por = auth.uid() AND conferido_em > now() - interval '2 minutes';
+  RETURN FOUND;
+END
+$$;
+REVOKE ALL ON FUNCTION public.usar_pin_conferido(uuid) FROM PUBLIC, anon, authenticated;
+
 -- 5. FUNCOES QUE VALIAM PARA QUALQUER GESTOR: troca so a condicao de acesso, o resto do corpo fica igual -----------
 -- Na programacao, o gestor age enquanto a etapa e dele; depois disso ela e do RH e a resposta e a mesma de quem nao tem acesso.
 DO $funcoes$
@@ -137,7 +207,23 @@ BEGIN
       ('public.programacao_ferias_rejeitar(uuid,text)', 'public.has_role(auth.uid(),''gestor'')',
        '(COALESCE(public.sou_gestor_direto(r.colaborador_id), false) AND r.status::text IN (''rascunho'', ''sugerido_gestor''))'),
       ('public.get_colaborador_banco_horas(uuid)', 'public.pode_gerir_pessoas(v_empresa_id)', 'COALESCE(public.sou_gestor_direto(p_colaborador_id), false)'),
-      ('public.colaboradores_visiveis()', 'public.pode_gerir_pessoas(c.empresa_id)', 'public.sou_gestor_direto(c.id)')
+      ('public.colaboradores_visiveis()', 'public.pode_gerir_pessoas(c.empresa_id)', 'public.sou_gestor_direto(c.id)'),
+      ('public.colaborador_usa_relogio_por_id(uuid)', 'public.pode_gerir_pessoas(v_empresa_id)', 'public.sou_gestor_direto(_colaborador_id)'),
+      ('public.fn_despesa_propria_so_comprovante()', 'COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false)',
+       '(COALESCE(public.pode_gerir_rh(OLD.empresa_id), false) OR COALESCE(public.sou_gestor_direto(OLD.colaborador_id), false))'),
+      ('public.pode_ver_arquivo_de_pessoa(text,text)', 'COALESCE(public.pode_gerir_pessoas(public.storage_path_empresa_id(_nome)), false)',
+       'EXISTS (SELECT 1 FROM public.despesas g WHERE g.id::text = split_part(_nome, ''/'', 2) AND public.sou_gestor_direto(g.colaborador_id))'),
+      ('public.medida_aprovar(uuid,text)', '(COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = ''aguardando_gestor'' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))',
+       '(COALESCE(public.is_admin(v_uid), false) OR (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) AND NOT public.sou_esta_pessoa(v_medida.colaborador_id)))'),
+      ('public.medida_rejeitar(uuid,text)', '(COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = ''aguardando_gestor'' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false)))',
+       '(COALESCE(public.is_admin(v_uid), false) OR (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) AND NOT public.sou_esta_pessoa(v_medida.colaborador_id)))'),
+      ('public.corrigir_batida_ponto(uuid,text,time without time zone,text)', 'NOT public.pode_decidir_ajuste_ponto(v.empresa_id, v.colaborador_id)',
+       'NOT (COALESCE(public.pode_gerir_rh(v.empresa_id), false) AND public.pode_decidir_ajuste_ponto(v.empresa_id, v.colaborador_id))'),
+      ('public.verificar_pin_quiosque(uuid,text)', E'SET failed_attempts = 0, locked_until = NULL\n',
+       E'SET failed_attempts = 0, locked_until = NULL, conferido_por = v_uid, conferido_em = now()\n'),
+      ('public.registrar_batida_ponto(uuid,uuid,date,time without time zone,text,text,numeric,numeric,integer,text,boolean,text,text,text,jsonb)',
+       E'          OR public.pode_gerir_rh(p_empresa_id)\n          OR public.pode_gerir_pessoas(p_empresa_id)) THEN\n    RAISE EXCEPTION ''Sem permissao para registrar ponto deste colaborador'';',
+       E'          OR (v_motivo IS NULL AND public.usar_pin_conferido(p_colaborador_id))\n          OR (v_motivo IS NOT NULL AND COALESCE(public.pode_gerir_rh(p_empresa_id), false))) THEN\n    RAISE EXCEPTION ''Só a própria pessoa bate o ponto. No quiosque, com o PIN dela.'' USING ERRCODE = ''42501'';')
     ) t(funcao, de, para)
   LOOP
     v_def := pg_get_functiondef(f.funcao::regprocedure);
