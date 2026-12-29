@@ -262,6 +262,7 @@ export default function ExamesPage() {
                   setResultadoFilter('');
                   setPage(1);
                 }}
+                className="mb-0 w-full sm:flex-1"
               />
               <ExameFormDialog
                 colaboradores={colaboradores}

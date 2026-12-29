@@ -562,7 +562,8 @@ describe('GestaoCandidatos', () => {
 
     // Busca: ÚNICO item elástico da linha (`flex-1` = basis 0 + grow 1) e com
     // piso de `min-w-[180px]` — é sempre o maior elemento da faixa.
-    expect(moldura).toHaveClass('relative', 'min-w-[180px]', 'flex-1');
+    // `basis-full` abaixo de md: no celular a busca ocupa a própria linha.
+    expect(moldura).toHaveClass('relative', 'min-w-[180px]', 'flex-1', 'basis-full', 'md:basis-0');
     // Mesma altura dos filtros (`h-10`) e padding que livra o ícone de busca.
     expect(busca).toHaveClass('h-10', 'pl-9');
 
@@ -571,7 +572,7 @@ describe('GestaoCandidatos', () => {
     // coluna aperta (aí sim o valor corta com "…", nunca quebra em 2 linhas).
     const filtros = within(faixa).getAllByRole('combobox');
     filtros.forEach((filtro) => {
-      expect(filtro).toHaveClass('h-10', 'w-[136px]', 'min-w-[100px]');
+      expect(filtro).toHaveClass('h-10', 'w-[136px]', 'min-w-[100px]', 'max-w-full');
     });
 
     // O valor é o ÚLTIMO span do wrapper (o 1º é o rótulo) e o Radix descarta

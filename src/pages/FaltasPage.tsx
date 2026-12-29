@@ -27,6 +27,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { dataLocal } from '@/utils/dateLocal';
+import { formatDate } from '@/utils/format';
 
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
