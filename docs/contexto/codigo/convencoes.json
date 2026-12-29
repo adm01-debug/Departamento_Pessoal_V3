@@ -18,12 +18,12 @@
   ],
   "servicos_logica": [
    "src/services (119)",
-   "src/utils (47)",
+   "src/utils (48)",
    "src/lib (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (1001)",
-   "co-localizado (*.test) (183)",
+   "co-localizado (__tests__) (1003)",
+   "co-localizado (*.test) (186)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -31,7 +31,7 @@
   "scripts": [
    "scripts/simulacao (13)",
    "scripts/training-images-local (13)",
-   "scripts/ci (11)"
+   "scripts/ci (12)"
   ],
   "docs": [
    "docs (111)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)",
    "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)",
    "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)",
    "feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)",
-   "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)",
-   "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)"
+   "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

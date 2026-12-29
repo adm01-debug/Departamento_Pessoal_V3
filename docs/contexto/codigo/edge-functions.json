@@ -601,8 +601,8 @@
   {
    "nome": "auth-login",
    "entrada": "supabase/functions/auth-login/index.ts",
-   "arquivos": 2,
-   "linhas": 237,
+   "arquivos": 3,
+   "linhas": 273,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -636,7 +636,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "backup",
@@ -2140,7 +2140,7 @@
    "nome": "importacao",
    "entrada": "supabase/functions/importacao/index.ts",
    "arquivos": 2,
-   "linhas": 430,
+   "linhas": 463,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

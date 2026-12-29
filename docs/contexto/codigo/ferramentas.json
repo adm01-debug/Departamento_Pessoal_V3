@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2822)",
-   "SQL (1781)",
+   "TypeScript (2827)",
+   "SQL (1788)",
    "Markdown (471)",
-   "JavaScript (321)",
-   "Shell (76)",
+   "JavaScript (324)",
+   "Shell (77)",
    "JSON (64)",
-   "YAML (58)",
+   "YAML (59)",
    "Python (9)"
   ],
   "linguagem_principal": "TypeScript",
@@ -249,6 +249,35 @@
    ],
    "npm_scripts": [],
    "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/banco-pendente.yml",
+   "nome": "Banco pendente",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "8,23,38,53 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "conferir"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/banco-pendente.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL_READONLY"
+   ],
    "actions": [
     "actions/checkout",
     "actions/setup-node"
@@ -2523,12 +2552,12 @@
     "ocorrencias": 49
    },
    {
-    "papel": "alert",
+    "papel": "tablist",
     "ocorrencias": 36
    },
    {
-    "papel": "tablist",
-    "ocorrencias": 36
+    "papel": "alert",
+    "ocorrencias": 35
    },
    {
     "papel": "admin",

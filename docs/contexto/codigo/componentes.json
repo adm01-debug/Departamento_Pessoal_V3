@@ -11339,9 +11339,10 @@
     "DespesasPage"
    ],
    "export_default": "DespesasPage",
-   "linhas": 560,
+   "linhas": 593,
    "dominio": "pages",
    "hooks_locais": [
+    "useColaboradorVinculo",
     "useEmpresas"
    ],
    "tabelas": [],
@@ -11807,7 +11808,7 @@
     "LoginPage"
    ],
    "export_default": "LoginPage",
-   "linhas": 647,
+   "linhas": 658,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05cc2f67a2612b42fef528a8d8c5f320e4eff0d8",
+  "commit": "ef62908b29b9e37c438f25ffb6dc7fa927e641f4",
   "branch": "main",
-  "data_commit": "2026-12-29T14:40:25Z",
+  "data_commit": "2026-12-29T16:29:01Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ef62908",
+    "data": "2026-12-29",
+    "assunto": "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)"
+   },
    {
     "sha": "05cc2f6",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "9b80d9c",
     "data": "2026-12-27",
     "assunto": "fix: contrato e medida disciplinar saem com a data certa (#2086)"
-   },
-   {
-    "sha": "28b20ef",
-    "data": "2026-12-27",
-    "assunto": "fix: importação de AFDT aceita arquivos de até 3 MB (#2087)"
    }
   ],
-  "arquivos_mudados_7d": 1350,
+  "arquivos_mudados_7d": 1374,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 196
+    "mudancas": 197
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 146
+    "mudancas": 150
    },
    {
     "pasta": "src/components/treinamentos",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 107
+    "mudancas": 109
    },
    {
     "pasta": "src/components/dashboard",
@@ -215,22 +215,22 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 13
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 12
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 12
    },
    {
@@ -239,6 +239,10 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 10
    },
    {
@@ -250,8 +254,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
-    "mudancas": 9
+    "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -270,11 +274,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "arquivo": ".github/workflows/healthcheck.yml",
     "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/decisoes-e-gaps.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/healthcheck.sh",
     "mudancas": 7
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/components/afastamentos/AfastamentoTable.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5665,
-  "arquivos_codigo": 3151,
-  "linhas_codigo": 604619,
+  "arquivos_total": 5682,
+  "arquivos_codigo": 3159,
+  "linhas_codigo": 605358,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,11 +326,11 @@
   "hooks": 161,
   "edge_functions": 80,
   "tabelas": 462,
-  "migrations": 1678,
+  "migrations": 1682,
   "cron_jobs": 46,
-  "testes": 1252,
-  "workflows": 23,
-  "scripts": 308,
+  "testes": 1257,
+  "workflows": 24,
+  "scripts": 310,
   "docs_md": 471
  },
  "por_pasta": {
@@ -376,7 +376,7 @@
   },
   "e2e/public": {
    "arquivos": 6,
-   "linhas": 342
+   "linhas": 351
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -1139,8 +1139,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 20,
-   "linhas": 3745
+   "arquivos": 21,
+   "linhas": 3861
   },
   "scripts/db": {
    "arquivos": 2,
@@ -1287,8 +1287,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 31,
-   "linhas": 3657
+   "arquivos": 33,
+   "linhas": 3809
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1347,
-   "linhas": 259873
+   "linhas": 259875
   },
   "src/constants": {
    "arquivos": 13,
@@ -1352,11 +1352,11 @@
   },
   "src/hooks": {
    "arquivos": 274,
-   "linhas": 33844
+   "linhas": 33849
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29334
+   "linhas": 29364
   },
   "src/lib": {
    "arquivos": 54,
@@ -1371,8 +1371,8 @@
    "linhas": 10297
   },
   "src/pages": {
-   "arquivos": 195,
-   "linhas": 67623
+   "arquivos": 196,
+   "linhas": 67769
   },
   "src/providers": {
    "arquivos": 6,
@@ -1384,7 +1384,7 @@
   },
   "src/services": {
    "arquivos": 251,
-   "linhas": 52583
+   "linhas": 52662
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,16 +1403,16 @@
    "linhas": 1102
   },
   "src/utils": {
-   "arquivos": 95,
-   "linhas": 12115
+   "arquivos": 97,
+   "linhas": 12189
   },
   "stylelint.config.js": {
    "arquivos": 1,
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 387,
-   "linhas": 49047
+   "arquivos": 389,
+   "linhas": 49173
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1446,7 +1446,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 27836
+   "linhas": 27866
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
@@ -1547,7 +1547,7 @@
  ],
  "qualidade": {
   "any": 285,
-  "console_log": 727,
+  "console_log": 728,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,

@@ -59,6 +59,9 @@
    "scripts/autofix/any-codemod.mjs",
    "scripts/autofix/lib.mjs"
   ],
+  "scripts/ci/banco-pendente.mjs": [
+   "scripts/audit-migrations-ledger.mjs"
+  ],
   "scripts/ci/notifica-falha.mjs": [
    "scripts/ci/issue-rotativa.mjs"
   ],
@@ -4532,7 +4535,8 @@
   ],
   "src/components/ponto/decisaoAjuste.ts": [
    "src/integrations/supabase/client.ts",
-   "src/schemas/validate.ts"
+   "src/schemas/validate.ts",
+   "src/utils/quemDecide.ts"
   ],
   "src/components/ponto/indicadoresPonto.ts": [
    "src/components/dashboard/MetricCard.tsx",
@@ -6991,6 +6995,7 @@
    "src/schemas/validate.ts",
    "src/services/notificacoesService.ts",
    "src/utils/hashSeguro.ts",
+   "src/utils/quemDecide.ts",
    "src/utils/safeError.ts"
   ],
   "src/hooks/usePontoOffline.ts": [
@@ -8312,6 +8317,7 @@
    "src/components/ui/textarea.tsx",
    "src/constants/rotulos.ts",
    "src/hooks/index.ts",
+   "src/hooks/useColaboradorVinculo.ts",
    "src/services/despesaService.ts",
    "src/services/index.ts",
    "src/utils/format.ts",
@@ -9976,7 +9982,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
-   "src/utils/pgInterval.ts"
+   "src/utils/pgInterval.ts",
+   "src/utils/quemDecide.ts"
   ],
   "src/services/baseService.ts": [
    "src/integrations/supabase/client.ts",
@@ -9988,7 +9995,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/schemas/validate.ts",
-   "src/services/pontoAuditService.ts"
+   "src/services/pontoAuditService.ts",
+   "src/utils/quemDecide.ts"
   ],
   "src/services/beneficioService.ts": [
    "src/integrations/supabase/client.ts",
@@ -10114,6 +10122,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
+   "src/utils/quemDecide.ts",
    "src/utils/uploadValidation.ts"
   ],
   "src/services/documentUploadService.ts": [
@@ -10236,7 +10245,8 @@
   "src/services/horaExtraService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
-   "src/schemas/validate.ts"
+   "src/schemas/validate.ts",
+   "src/utils/quemDecide.ts"
   ],
   "src/services/index.ts": [
    "src/services/admissaoService.ts",
@@ -10690,6 +10700,9 @@
   "src/utils/pontoGeofencing.ts": [
    "src/utils/dateLocal.ts"
   ],
+  "src/utils/quemDecide.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/utils/rescisaoCalc.ts": [
    "src/calculators/auditHelper.ts",
    "src/calculators/impostos.ts",
@@ -10953,6 +10966,7 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/auth-login/falhaDoAuth.ts",
    "supabase/functions/auth-login/lockoutContract.ts"
   ],
   "supabase/functions/backup-automatico/backupParts.ts": [

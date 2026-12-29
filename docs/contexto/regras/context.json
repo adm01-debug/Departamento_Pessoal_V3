@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05cc2f67a2612b42fef528a8d8c5f320e4eff0d8",
+  "sha": "ef62908b29b9e37c438f25ffb6dc7fa927e641f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 15:24 UTC",
-  "files_total": 5684,
-  "code_files": 4930,
-  "code_lines": 728616
+  "generated_at": "2026-12-29 16:32 UTC",
+  "files_total": 5701,
+  "code_files": 4945,
+  "code_lines": 730176
  },
  "version": "1.3.2",
- "facts_hash": "14016740168c6023",
+ "facts_hash": "2d5de11e7e9ab550",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -244,6 +244,14 @@
     ]
    },
    {
+    "file": ".github/workflows/banco-pendente.yml",
+    "name": "Banco pendente",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/branch-hygiene-audit.yml",
     "name": "Branch Hygiene Audit",
     "triggers": [
@@ -413,10 +421,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1781,
-   ".ts": 1482,
-   ".tsx": 1340,
-   ".mjs": 294,
+   ".sql": 1788,
+   ".ts": 1486,
+   ".tsx": 1341,
+   ".mjs": 297,
    ".js": 15,
    ".cjs": 12,
    ".py": 9
@@ -69939,17 +69947,18 @@
    },
    "vincular_colaborador_ao_usuario": {
     "args": "",
-    "returns": "TABLE(\"colaborador_id\" \"uuid\", \"empresa_id\" \"uuid\")",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "returns": "TABLE(colaborador_id uuid, empresa_id uuid)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Autenticação obrigatória' USING ERRCODE = '28000'; END IF; SELECT lower(trim(u.email)) INTO v_email FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL OR v_email = '' THEN RETURN; END IF; RETURN QUERY UPDATE public.colaboradores c SET user_id = v_uid WHERE c.user_id IS NULL AND ( lower(trim(c.email)) = v_email OR lower(trim(c.email_corporativo)) = v_email OR lower(trim(c.email_pessoal)) = v_email ) RETURNING c.id, c.empresa_id; END;",
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; v_confirmed boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Autenticação obrigatória' USING ERRCODE = '28000'; END IF; SELECT lower(trim(u.email)), (u.email_confirmed_at IS NOT NULL) INTO v_email, v_confirmed FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL OR v_email = '' OR NOT v_confirmed THEN RETURN; END IF; RETURN QUERY WITH cand AS ( SELECT c.id, c.empresa_id AS emp, count(*) OVER (PARTITION BY c.empresa_id) AS n FROM public.colaboradores c WHERE ( lower(trim(c.email)) = v_email OR lower(trim(c.email_corporativo)) = v_email OR lower(trim(c.email_pessoal)) = v_email) ) UPDATE public.colaboradores c SET user_id = v_uid FROM ca …",
     "raises": [
      "Autenticação obrigatória"
     ],
     "tables": [
      "auth",
+     "cand",
      "colaboradores",
      "v_email"
     ]
@@ -73057,7 +73066,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false) AND to_jsonb(NEW) - ARRAY['comprovante_url', 'updated_at'] IS DISTINCT FROM to_jsonb(OLD) - ARRAY['comprovante_url', 'updated_at'] THEN RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
@@ -73369,7 +73378,7 @@
     "args": "_empresa_id uuid, _colaborador_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT COALESCE(public.pode_gerir_rh(_empresa_id), false) OR (COALESCE(public.pode_gerir_pessoas(_empresa_id), false) AND NOT COALESCE(public.sou_o_colaborador(_colaborador_id), false) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c JOIN auth.users u ON u.id = auth.uid() WHERE c.id = _colaborador_id AND lower(btrim(u.email)) IN (lower(btrim(c.email)), lower(btrim(c.email_corporativo)))));",
@@ -74877,6 +74886,17 @@
     "tables": [
      "_asserts"
     ]
+   },
+   "cancelar_despesa_propria": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
    },
    "complete_admission_esocial_event": {
     "args": "",
@@ -84879,6 +84899,10 @@
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
    "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
    "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
+   "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+   "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.verify.sql",
+   "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+   "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
    "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql",
    "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.verify.sql",
    "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
@@ -84920,6 +84944,8 @@
    "supabase/rollback/20261026090000_ciclos_exclusao_autorizada_rollback.sql",
    "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql",
    "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql",
+   "supabase/rollback/20261227181000_decisao_so_por_outra_pessoa_rollback.sql",
+   "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
    "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
    "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
    "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
@@ -101140,6 +101166,118 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "quem_pediu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "identidade_e_minha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sou_esta_pessoa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quem_pediu",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "identidade_e_minha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sou_esta_pessoa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "audit_log",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cancelar_despesa_propria",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancelar_despesa_propria",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_colaborador_vinculo_protegido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_ponto_aprovacao_vale_o_aprovado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_despesa_decisao_protegida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_hora_extra_decisao_protegida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_banco_horas_pessoa_da_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "folha_provisoria_nao_fecha",
     "objkind": "function",
@@ -103300,6 +103438,14 @@
    },
    {
     "kind": "grant",
+    "privs": "insert",
+    "object": "audit_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "auth._set_uid",
     "objkind": "function",
@@ -104637,11 +104783,6 @@
     "src": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql"
    },
    {
-    "function": "fn_despesa_propria_so_comprovante",
-    "msg": "na propria despesa so o comprovante muda",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql"
-   },
-   {
     "function": "run_lgpd_purge",
     "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
     "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
@@ -104865,6 +105006,91 @@
     "function": "fn_ajuste_aprovado_vira_batida",
     "msg": "A batida deste ajuste foi corrigida depois. Desfaça primeiro a correção mais nova.",
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "A despesa não troca de pessoa nem de empresa. Cancele esta e lance outra.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Despesa paga ou já na folha não volta atrás. Para corrigir, lance outra.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Quem lançou a despesa não aprova. Decide outra pessoa do RH ou o administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "A despesa começa pendente e sem aprovação.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "A despesa só é aprovada ou rejeitada pelos botões Aprovar e Rejeitar.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "O valor e a data de uma despesa cancelada, paga ou já na folha não mudam.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Só o RH integra despesa à folha, e só depois de aprovada.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Só despesa aprovada pode ser marcada como paga.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "A hora extra não troca de pessoa nem de empresa. Exclua esta e faça outra.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "Quem lançou a hora extra não aprova. Decide outra pessoa do RH ou o administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "A hora extra começa pendente e sem aprovação.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "Quem aprovou a hora extra só muda com uma nova decisão.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_banco_horas_pessoa_da_empresa",
+    "msg": "Esta pessoa não é da empresa do lançamento.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_colaborador_vinculo_protegido",
+    "msg": "A conta é ligada ao cadastro pelo administrador, ou sozinha quando a pessoa abre o portal.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_colaborador_vinculo_protegido",
+    "msg": "O CPF e o e-mail do próprio cadastro, ou de um cadastro já ligado a uma conta, só mudam pelo administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_colaborador_vinculo_protegido",
+    "msg": "O cadastro com o seu próprio CPF ou e-mail é feito pelo administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "cancelar_despesa_propria",
+    "msg": "Só dá para cancelar a própria despesa, e só enquanto ela está pendente.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
    },
    {
     "function": "folha_provisoria_nao_fecha",
@@ -106482,11 +106708,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "vincular_colaborador_ao_usuario",
-    "msg": "Autenticação obrigatória",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "next_cnab_sequencial",
     "msg": "Sem permissão para gerar sequência CNAB desta empresa",
     "src": "supabase/rebaseline/20260831_security_remediation.sql"
@@ -106780,6 +107001,16 @@
     "function": "finalizar_feedback",
     "msg": "potencial_obrigatorio_para_gestor",
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
+   },
+   {
+    "function": "fn_despesa_propria_so_comprovante",
+    "msg": "na propria despesa so o comprovante muda",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
+   },
+   {
+    "function": "vincular_colaborador_ao_usuario",
+    "msg": "Autenticação obrigatória",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
    },
    {
     "function": "solicitar_adiantamento_13_ferias",
@@ -107878,6 +108109,7 @@
      "admissao_anexar_documento_rh",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -107921,7 +108153,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 289
+    "deps_count": 290
    },
    {
     "path": "",
@@ -108165,6 +108397,7 @@
      "admissao_anexar_documento_rh",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -108208,7 +108441,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 165
+    "deps_count": 166
    },
    {
     "path": "",
@@ -108433,6 +108666,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -108473,7 +108707,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 345
+    "deps_count": 346
    },
    {
     "path": "",
@@ -108663,6 +108897,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -108703,7 +108938,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 267
+    "deps_count": 268
    },
    {
     "path": "",
@@ -108887,6 +109122,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -108924,7 +109160,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 198
+    "deps_count": 199
    },
    {
     "path": "",
@@ -109119,6 +109355,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -109159,7 +109396,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 235
+    "deps_count": 236
    },
    {
     "path": "",
@@ -109316,6 +109553,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -109356,7 +109594,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -109543,6 +109781,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -109583,7 +109822,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -109747,6 +109986,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -109787,7 +110027,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 358
+    "deps_count": 359
    },
    {
     "path": "",
@@ -109947,6 +110187,7 @@
      "admin_definir_pin_quiosque",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -109987,7 +110228,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 257
+    "deps_count": 258
    },
    {
     "path": "",
@@ -110219,6 +110460,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -110259,7 +110501,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "",
@@ -110549,6 +110791,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -110586,7 +110829,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 180
+    "deps_count": 181
    },
    {
     "path": "",
@@ -110856,6 +111099,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -110896,7 +111140,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 242
+    "deps_count": 243
    },
    {
     "path": "",
@@ -111054,6 +111298,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -111094,7 +111339,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 245
+    "deps_count": 246
    },
    {
     "path": "",
@@ -111102,6 +111347,7 @@
     "component": "DashboardExecutivoPage",
     "tables_transitive": [
      "afastamentos",
+     "colaboradores",
      "conformidade_ponto_logs",
      "desligamentos",
      "empresas",
@@ -111140,7 +111386,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 164
+    "deps_count": 165
    },
    {
     "path": "",
@@ -111148,6 +111394,7 @@
     "component": "DashboardPage",
     "tables_transitive": [
      "batidas_ponto",
+     "colaboradores",
      "empresas",
      "esocial_eventos",
      "exames",
@@ -111174,7 +111421,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -111362,6 +111609,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -111402,7 +111650,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "",
@@ -111610,6 +111858,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -111648,9 +111897,10 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa",
      "sugerir_proxima_medida",
-     "validar_potencial_avaliacao"
+     "validar_potencial_avaliacao",
+     "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 247
+    "deps_count": 249
    },
    {
     "path": "",
@@ -111759,6 +112009,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -111796,7 +112047,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "",
@@ -111954,6 +112205,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -111994,7 +112246,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 247
+    "deps_count": 248
    },
    {
     "path": "",
@@ -112150,6 +112402,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -112187,7 +112440,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -112375,6 +112628,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -112415,7 +112669,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -112573,6 +112827,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -112613,7 +112868,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 251
+    "deps_count": 252
    },
    {
     "path": "",
@@ -112771,6 +113026,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -112811,7 +113067,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 246
+    "deps_count": 247
    },
    {
     "path": "",
@@ -112959,6 +113215,7 @@
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
      "assinar_aviso_ferias",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -112999,7 +113256,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 241
+    "deps_count": 242
    },
    {
     "path": "",
@@ -113146,6 +113403,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -113183,7 +113441,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 177
+    "deps_count": 178
    },
    {
     "path": "",
@@ -113594,6 +113852,7 @@
     "file": "src/pages/HorasExtrasPage.tsx",
     "component": "HorasExtrasPage",
     "tables_transitive": [
+     "colaboradores",
      "empresas",
      "ferias",
      "notificacoes",
@@ -113621,7 +113880,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 133
+    "deps_count": 134
    },
    {
     "path": "",
@@ -113797,7 +114056,7 @@
      "set_own_default_empresa",
      "sugerir_proxima_medida"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -113959,6 +114218,7 @@
      "admin_list_profiles",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -113999,7 +114259,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 259
+    "deps_count": 260
    },
    {
     "path": "",
@@ -114185,6 +114445,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -114225,7 +114486,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 230
+    "deps_count": 231
    },
    {
     "path": "",
@@ -114417,6 +114678,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -114458,7 +114720,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 272
+    "deps_count": 273
    },
    {
     "path": "",
@@ -114614,6 +114876,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -114654,7 +114917,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 246
+    "deps_count": 247
    },
    {
     "path": "",
@@ -114886,6 +115149,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -114926,7 +115190,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "",
@@ -115182,6 +115446,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -115222,7 +115487,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "",
@@ -115411,6 +115676,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -115451,7 +115717,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 251
+    "deps_count": 252
    },
    {
     "path": "",
@@ -115680,6 +115946,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -115720,7 +115987,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 247
+    "deps_count": 248
    },
    {
     "path": "",
@@ -115912,6 +116179,7 @@
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
      "assinar_espelho_ponto",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -115957,7 +116225,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 351
+    "deps_count": 352
    },
    {
     "path": "",
@@ -116064,6 +116332,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -116103,7 +116372,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 197
+    "deps_count": 198
    },
    {
     "path": "",
@@ -116266,6 +116535,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -116306,7 +116576,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 288
+    "deps_count": 289
    },
    {
     "path": "",
@@ -116464,6 +116734,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -116504,7 +116775,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "",
@@ -116611,6 +116882,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
      "criar_feedback_seguro",
@@ -116648,7 +116920,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 177
+    "deps_count": 178
    },
    {
     "path": "",
@@ -116812,6 +117084,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -116852,7 +117125,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 309
+    "deps_count": 310
    },
    {
     "path": "",
@@ -117045,6 +117318,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -117085,7 +117359,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "",
@@ -117354,6 +117628,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -117394,7 +117669,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "",
@@ -117552,6 +117827,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -117592,7 +117868,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -117755,6 +118031,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -117796,7 +118073,7 @@
      "validar_potencial_avaliacao",
      "whatsapp_config_publica"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "",
@@ -117954,6 +118231,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -117994,7 +118272,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 318
+    "deps_count": 319
    },
    {
     "path": "",
@@ -118346,6 +118624,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -118386,7 +118665,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 235
+    "deps_count": 236
    },
    {
     "path": "",
@@ -118584,6 +118863,7 @@
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
      "aprovar_despesa",
+     "cancelar_despesa_propria",
      "claim_admission_esocial_event",
      "comissao_pode_ver",
      "complete_admission_esocial_event",
@@ -118624,7 +118904,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "/auth/callback",
@@ -122088,6 +122368,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "8,23,38,53 * * * *",
+    "file": ".github/workflows/banco-pendente.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "56 7 * * 1",
     "file": ".github/workflows/branch-hygiene-audit.yml"
    },
@@ -123680,7 +123965,7 @@
   {
    "module": "e2e",
    "files": 38,
-   "lines": 3464,
+   "lines": 3473,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -123746,8 +124031,8 @@
   },
   {
    "module": "scripts",
-   "files": 353,
-   "lines": 61269,
+   "files": 357,
+   "lines": 61746,
    "tables": [
     "a",
     "anexos",
@@ -123820,6 +124105,7 @@
     "motores.mjs: carregarMotores",
     "referencia.mjs: TABELAS, refINSS, refIRRFTabela, refIRRF, refFGTS, refDiasAviso",
     "actions-kpi.mjs: textoSeguro, duracaoMinutos, runsNaJanela, agregar, paginaTemMais, maisLentos",
+    "banco-pendente.mjs: LIMITE_MINUTOS_PADRAO, arquivosDaLista, pendentes",
     "branch-podaveis.mjs: DIAS_MINIMOS, SEMPRE_FORA, motivoNomeInseguro, nomeVisivel, selecionarPodaveis, relatorio",
     "canario-silencio.mjs: LIMITE_HORAS_PADRAO, deveAlertar",
     "github-settings-guard.mjs: assinaturaDe",
@@ -123831,8 +124117,7 @@
     "derive-pending-migrations.mjs: DEFAULT_MAX_PENDING, derivePendingMigrations",
     "gerar-banco.mjs: PROJETO_CANONICO, SECOES_OBRIGATORIAS, LIMIARES, PARECE_CREDENCIAL, lerSecoes, limparErro",
     "gerar-rotas.mjs: resolverImport, extrairImports, extrairChamadas, semComentarios, PASTAS_LIVRES, MAX_SALTOS_FEATURE",
-    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
-    "validar-funcionalidades.mjs: validar"
+    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou"
    ],
    "docs": [
     "_medir-cards.mjs: TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de Desempenho. Uso: node scripts/_medir-cards.mjs",
@@ -124096,7 +124381,7 @@
   {
    "module": "src/components",
    "files": 1347,
-   "lines": 259873,
+   "lines": 259875,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -124455,7 +124740,7 @@
   {
    "module": "src/hooks",
    "files": 274,
-   "lines": 33844,
+   "lines": 33849,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -124913,8 +125198,8 @@
   },
   {
    "module": "src/pages",
-   "files": 195,
-   "lines": 67623,
+   "files": 196,
+   "lines": 67769,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -125311,7 +125596,7 @@
   {
    "module": "src/services",
    "files": 251,
-   "lines": 52583,
+   "lines": 52662,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -125823,8 +126108,8 @@
   },
   {
    "module": "src/utils",
-   "files": 95,
-   "lines": 12115,
+   "files": 97,
+   "lines": 12189,
    "tables": [
     "asos",
     "colaboradores",
@@ -125862,6 +126147,7 @@
     "pontoEquipe.ts: BatidaEquipe, ResumoEquipeDia, resumirEquipeDoDia, temSaidaPendente",
     "pontoGeofencing.ts: PeriodoGeo, IntervaloGeo, PERIODOS_GEO, UnidadeGeografica, PontoGeografico, FaixaDistancia",
     "postgrestSearch.ts: LIMITE_TERMO_BUSCA, sanitizeOrTerm, orIlike",
+    "quemDecide.ts: QUEM_DECIDE, CONTA_SEM_CADASTRO, motivoDeNaoDecidir",
     "regrasSolicitacaoFerias.ts: DIAS_AVISO_FERIAS, FeriasLancada, UsoPeriodo, USO_VAZIO, resumirUsoPorPeriodo, validarSaldoFerias",
     "rescisaoCalc.ts: calcularAvos, normalizarTipoRescisao, SeguroDesempregoInfo, RescisaoResult, LinhaBaseCalculo, aliquotaEfetiva",
     "rescisaoPDF.ts: AuditoriaPdf, OrigemCalculoRescisao, LABEL_ORIGEM_CALCULO, formatarMomentoCalculo, mapearResultadoDeDesligamento, gerarPDFRescisao",
@@ -125872,8 +126158,7 @@
     "secureJson.ts: secureJsonParse",
     "toError.ts: toError, toErrorMessage",
     "uploadValidation.ts: validateUploadFile, sanitizeFileName",
-    "mensagensFechamento.ts: CodigoFechamento, mensagemFechamento, codigoDoErro",
-    "pontoIntegracaoUtils.ts: pontoIntegracaoUtils"
+    "mensagensFechamento.ts: CodigoFechamento, mensagemFechamento, codigoDoErro"
    ],
    "docs": [
     "cofreLocal.ts: Criptografia AES da fila local de ponto, sem `crypto-js`. O formato é byte a byte o mesmo do `CryptoJS.AES.encrypt(texto, senha)`, então filas já gravadas no navegador continuam legíveis e nada precisa ser migrado: `OpenSSL` + `Salted__` + 8 bytes de sal + corpo `AES-256-CBC`. A chave sai de EVP_Byt …",
@@ -125936,6 +126221,7 @@
     "src/utils/pontoEquipe.ts",
     "src/utils/pontoGeofencing.ts",
     "src/utils/postgrestSearch.ts",
+    "src/utils/quemDecide.ts",
     "src/utils/regrasSolicitacaoFerias.ts",
     "src/utils/rescisaoCalc.ts",
     "src/utils/rescisaoPDF.ts",
@@ -125976,6 +126262,7 @@
     "src/utils/__tests__/pontoEquipe.test.ts",
     "src/utils/__tests__/pontoGeofencing.test.ts",
     "src/utils/__tests__/postgrestSearch.test.ts",
+    "src/utils/__tests__/quemDecide.test.ts",
     "src/utils/__tests__/regrasSolicitacaoFerias.test.ts",
     "src/utils/__tests__/rescisaoCalc.test.ts",
     "src/utils/__tests__/rescisaoPDF.test.ts",
@@ -125985,9 +126272,7 @@
     "src/utils/__tests__/sanitizeHtml.test.ts",
     "src/utils/__tests__/secureJson.test.ts",
     "src/utils/__tests__/toError.test.ts",
-    "src/utils/__tests__/uploadValidation.test.ts",
-    "src/utils/folha/mensagensFechamento.ts",
-    "src/utils/folha/pontoIntegracaoUtils.ts"
+    "src/utils/__tests__/uploadValidation.test.ts"
    ]
   },
   {
@@ -126027,8 +126312,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 387,
-   "lines": 49047,
+   "files": 389,
+   "lines": 49173,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126293,8 +126578,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1678,
-   "lines": 131376,
+   "files": 1682,
+   "lines": 131902,
    "tables": [
     "colaboradores",
     "documentos",
@@ -126428,8 +126713,8 @@
   },
   {
    "module": "supabase/rollback",
-   "files": 17,
-   "lines": 1796,
+   "files": 19,
+   "lines": 1912,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -126447,6 +126732,8 @@
     "supabase/rollback/20261026090000_ciclos_exclusao_autorizada_rollback.sql",
     "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql",
     "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql",
+    "supabase/rollback/20261227181000_decisao_so_por_outra_pessoa_rollback.sql",
+    "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
     "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
     "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
@@ -127179,6 +127466,7 @@
      "src/services/onboardingJornadaService.ts",
      "src/services/pontoService.ts",
      "src/utils/esocialEventosSST.ts",
+     "src/utils/quemDecide.ts",
      "supabase/functions/adiantamento-salarial/index.ts",
      "supabase/functions/alertas-dp/index.ts",
      "supabase/functions/alertas-preditivos/index.ts",
@@ -132327,6 +132615,7 @@
     "scripts/audit-schema-drift.mjs",
     "scripts/audit-secdef-authz.mjs",
     "scripts/autofix/regras/dados.mjs",
+    "scripts/ci/banco-pendente.mjs",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/smoke-hash-triggers.mjs"
    ],
@@ -132606,6 +132895,7 @@
    ],
    "GITHUB_STEP_SUMMARY": [
     "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/banco-pendente.mjs",
     "scripts/ci/bump-toolchain.mjs",
     "scripts/ci/resumo-testes.mjs"
    ],
@@ -132657,6 +132947,9 @@
    ],
    "LIMITE_HORAS": [
     "scripts/ci/canario-silencio.mjs"
+   ],
+   "LIMITE_MINUTOS": [
+    "scripts/ci/banco-pendente.mjs"
    ],
    "MAILOSAUR_API_KEY": [
     "e2e/public/reset-password-callback.spec.ts"
@@ -132714,6 +133007,7 @@
     "scripts/tests/contexto-publicacao.test.mjs",
     "scripts/tests/healthcheck-papel.test.mjs",
     "scripts/tests/healthcheck-pausado.test.mjs",
+    "scripts/tests/psql-lote.test.mjs",
     "scripts/tests/run-sql-diag-guard.test.mjs"
    ],
    "PERIMETER_SNAPSHOT_PATH": [
@@ -132787,6 +133081,7 @@
     "scripts/ai-context/cenarios.mjs"
    ],
    "REPO": [
+    "scripts/ci/banco-pendente.mjs",
     "scripts/ci/canario-silencio.mjs",
     "scripts/ci/notifica-falha.mjs"
    ],
@@ -133462,6 +133757,9 @@
    "calendario_somar_horas_uteis": [
     "supabase/functions/calendario-api/index.ts"
    ],
+   "cancelar_despesa_propria": [
+    "src/services/despesaService.ts"
+   ],
    "check_account_lockout": [
     "src/tests/rpc-permissions.test.ts",
     "supabase/functions/auth-login/index.ts"
@@ -133690,7 +133988,8 @@
    "get_user_roles": [
     "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
     "src/contexts/AuthContext.tsx",
-    "src/pages/MedidasDisciplinaresPage.tsx"
+    "src/pages/MedidasDisciplinaresPage.tsx",
+    "src/utils/quemDecide.ts"
    ],
    "get_user_scope_empresas": [
     "src/tests/rpc-permissions.test.ts",
@@ -139346,6 +139645,30 @@
     "msg": "${metodo} ${caminho} -> ${r.status}"
    },
    {
+    "file": "scripts/ci/banco-pendente.mjs",
+    "msg": "DATABASE_URL ausente: o banco não foi conferido"
+   },
+   {
+    "file": "scripts/ci/banco-pendente.mjs",
+    "msg": "a lista oficial está vazia"
+   },
+   {
+    "file": "scripts/ci/banco-pendente.mjs",
+    "msg": "bloco "
+   },
+   {
+    "file": "scripts/ci/banco-pendente.mjs",
+    "msg": "não achei quando ${arquivo} entrou na main"
+   },
+   {
+    "file": "scripts/ci/banco-pendente.mjs",
+    "msg": "não consegui ler o registro de migrations do banco"
+   },
+   {
+    "file": "scripts/ci/banco-pendente.mjs",
+    "msg": "o registro de migrations veio vazio"
+   },
+   {
     "file": "scripts/ci/branch-hygiene-runtime.unit.mjs",
     "msg": "network disabled in fixture"
    },
@@ -142524,10 +142847,6 @@
    {
     "file": "src/services/horaExtraService.ts",
     "msg": "Nenhum registro de solicitação de hora extra foi retornado."
-   },
-   {
-    "file": "src/services/horaExtraService.ts",
-    "msg": "Nenhum registro de solicitação foi retornado."
    },
    {
     "file": "src/services/horaExtraService.ts",
@@ -192120,6 +192439,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/DespesasPage.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/ESocialPage.tsx",
     "field": "status",
     "value": "processando",
@@ -199490,6 +199815,12 @@
     "body": "token: string; url: string; expira_em: string"
    },
    {
+    "file": "src/services/despesaService.ts",
+    "name": "cancelarPropria",
+    "params": "id: string",
+    "body": "const { data, error } = await supabase.rpc('cancelar_despesa_propria', { _despesa_id: id }); if (error) throw new Error(error.message || 'Falha ao cancelar a despesa'); return data as CancelarDespesaResult;"
+   },
+   {
     "file": "src/services/dominioService.ts",
     "name": "invalidateDomainCache",
     "params": "type?: DomainType",
@@ -204170,6 +204501,34 @@
     "name": "ci.yml só ativa --warn-only em pull_request"
    },
    {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "banco em dia: nada pendente"
+   },
+   {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "só vence depois do prazo"
+   },
+   {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "sem saber quando entrou, não se declara em dia"
+   },
+   {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "lista: ignora comentário, para no "
+   },
+   {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "a lista oficial de hoje é lida"
+   },
+   {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "ponta a ponta: em dia aprova; falta antiga reprova; falta recente espera"
+   },
+   {
+    "file": "scripts/tests/banco-pendente.test.mjs",
+    "name": "sem ler o banco, reprova e não mostra a conexão"
+   },
+   {
     "file": "scripts/tests/contexto-indice-data.test.mjs",
     "name": "banco com data de coleta ${label} fica não verificável"
    },
@@ -204391,23 +204750,19 @@
    },
    {
     "file": "scripts/tests/healthcheck-pausado.test.mjs",
-    "name": "pausa avisada: diz "
+    "name": "site pausado: avisa, confere o resto e aprova"
    },
    {
     "file": "scripts/tests/healthcheck-pausado.test.mjs",
-    "name": "pausa avisada não esconde falha do banco ou das funções"
+    "name": "site pausado não esconde falha do banco ou das funções"
    },
    {
     "file": "scripts/tests/healthcheck-pausado.test.mjs",
-    "name": "pausa sem aviso reprova e diz que é pausa"
+    "name": "só a pausa é aceita, não outra falha: ${caso}"
    },
    {
     "file": "scripts/tests/healthcheck-pausado.test.mjs",
-    "name": "aviso de pausa ligado não aceita outra falha: ${caso}"
-   },
-   {
-    "file": "scripts/tests/healthcheck-pausado.test.mjs",
-    "name": "site de volta com o aviso esquecido: confere normalmente e lembra de tirar"
+    "name": "site de volta: confere normalmente"
    },
    {
     "file": "scripts/tests/inventario-banco.test.mjs",
@@ -204576,6 +204931,34 @@
    {
     "file": "scripts/tests/inventario-tipografia.test.mjs",
     "name": "E149: ${rotulo} novo reprova o verificador"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "sem trava roda uma vez, com os mesmos argumentos e o mesmo SQL"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "deadlock e espera de trava: repete a transação inteira"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "desiste na quinta e devolve o erro do psql"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "outro erro sai na hora"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "lote com COMMIT próprio no meio não se repete: parte dele pode ter ficado gravada"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "END de função não é COMMIT"
+   },
+   {
+    "file": "scripts/tests/psql-lote.test.mjs",
+    "name": "simular e aplicar usam a repetição, com limite de espera por trava"
    },
    {
     "file": "scripts/tests/run-sql-diag-guard.test.mjs",
@@ -237498,6 +237881,18 @@
     "name": "avisa quando não há folha aberta na empresa"
    },
    {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "Cancelar a própria despesa pendente"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "cancela depois de confirmar"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "não oferece para %s"
+   },
+   {
     "file": "src/pages/__tests__/ESocialPageBotaoSST.test.tsx",
     "name": "ESocialPage — botão de eventos de SST"
    },
@@ -237668,6 +238063,18 @@
    {
     "file": "src/pages/__tests__/IndicadoresPessoalPage.test.tsx",
     "name": "recarrega ao clicar em atualizar"
+   },
+   {
+    "file": "src/pages/__tests__/LoginPage.erros.test.tsx",
+    "name": "LoginPage — o que cada recusa mostra"
+   },
+   {
+    "file": "src/pages/__tests__/LoginPage.erros.test.tsx",
+    "name": "credencial recusada conta como falha"
+   },
+   {
+    "file": "src/pages/__tests__/LoginPage.erros.test.tsx",
+    "name": "conta bloqueada pelo servidor bloqueia a tela"
    },
    {
     "file": "src/pages/__tests__/LoginPage.google.test.tsx",
@@ -241399,6 +241806,10 @@
    },
    {
     "file": "src/services/__tests__/bancoHorasService.test.ts",
+    "name": "quando o banco recusa, explica quem lança"
+   },
+   {
+    "file": "src/services/__tests__/bancoHorasService.test.ts",
     "name": "bancoHorasConfigService"
    },
    {
@@ -241576,6 +241987,10 @@
    {
     "file": "src/services/__tests__/batidasPontoService.test.ts",
     "name": "erro do banco chega a quem chamou"
+   },
+   {
+    "file": "src/services/__tests__/batidasPontoService.test.ts",
+    "name": "quando o banco não deixa corrigir, explica quem decide"
    },
    {
     "file": "src/services/__tests__/batidasPontoService.test.ts",
@@ -243879,6 +244294,10 @@
    },
    {
     "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "cancelarPropria chama a função do banco e repassa o motivo da recusa"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
     "name": "criar: aplica defaults de status/tipo e retorna o registro"
    },
    {
@@ -245631,7 +246050,7 @@
    },
    {
     "file": "src/services/__tests__/horaExtraService.test.ts",
-    "name": "throws when data is null (record not found)"
+    "name": "quando o banco não muda a linha, explica quem decide"
    },
    {
     "file": "src/services/__tests__/horaExtraService.test.ts",
@@ -245668,6 +246087,10 @@
    {
     "file": "src/services/__tests__/horaExtraService.test.ts",
     "name": "throws on DB error"
+   },
+   {
+    "file": "src/services/__tests__/horaExtraService.test.ts",
+    "name": "não diz que excluiu quando nenhuma linha saiu"
    },
    {
     "file": "src/services/__tests__/horasExtrasFolha.test.ts",
@@ -252322,6 +252745,14 @@
     "name": "respeita o teto por coluna sem estourar o termo"
    },
    {
+    "file": "src/utils/__tests__/quemDecide.test.ts",
+    "name": "motivoDeNaoDecidir"
+   },
+   {
+    "file": "src/utils/__tests__/quemDecide.test.ts",
+    "name": "conta sem cadastro: diz isso e a quem pedir"
+   },
+   {
     "file": "src/utils/__tests__/regrasSolicitacaoFerias.test.ts",
     "name": "resumirUsoPorPeriodo"
    },
@@ -255382,6 +255813,14 @@
     "name": "QA-045: aud em lista contendo o client_id e aceito"
    },
    {
+    "file": "supabase/functions/auth-login/falhaDoAuth.test.ts",
+    "name": "recusa da credencial conta como tentativa"
+   },
+   {
+    "file": "supabase/functions/auth-login/falhaDoAuth.test.ts",
+    "name": "falha do servico nao conta como tentativa"
+   },
+   {
     "file": "supabase/functions/auth-login/lockoutContract.test.ts",
     "name": "lockout contract aceita somente o resultado completo e único da RPC"
    },
@@ -256216,6 +256655,14 @@
    {
     "file": "supabase/functions/importacao/papel.test.ts",
     "name": "importacao: responsável e gestor também têm de ser da empresa"
+   },
+   {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao: pessoa entra com a conta de quem importa; o resto, com a de serviço dizendo quem pediu"
+   },
+   {
+    "file": "supabase/functions/importacao/papel.test.ts",
+    "name": "importacao: a planilha não liga conta a cadastro nem traz o cadastro de quem importa"
    },
    {
     "file": "supabase/functions/importacao/parserTeto.test.ts",
@@ -281007,17 +281454,18 @@
    },
    "vincular_colaborador_ao_usuario": {
     "args": "",
-    "returns": "TABLE(\"colaborador_id\" \"uuid\", \"empresa_id\" \"uuid\")",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "returns": "TABLE(colaborador_id uuid, empresa_id uuid)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Autenticação obrigatória' USING ERRCODE = '28000'; END IF; SELECT lower(trim(u.email)) INTO v_email FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL OR v_email = '' THEN RETURN; END IF; RETURN QUERY UPDATE public.colaboradores c SET user_id = v_uid WHERE c.user_id IS NULL AND ( lower(trim(c.email)) = v_email OR lower(trim(c.email_corporativo)) = v_email OR lower(trim(c.email_pessoal)) = v_email ) RETURNING c.id, c.empresa_id; END;",
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; v_confirmed boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Autenticação obrigatória' USING ERRCODE = '28000'; END IF; SELECT lower(trim(u.email)), (u.email_confirmed_at IS NOT NULL) INTO v_email, v_confirmed FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL OR v_email = '' OR NOT v_confirmed THEN RETURN; END IF; RETURN QUERY WITH cand AS ( SELECT c.id, c.empresa_id AS emp, count(*) OVER (PARTITION BY c.empresa_id) AS n FROM public.colaboradores c WHERE ( lower(trim(c.email)) = v_email OR lower(trim(c.email_corporativo)) = v_email OR lower(trim(c.email_pessoal)) = v_email) ) UPDATE public.colaboradores c SET user_id = v_uid FROM ca …",
     "raises": [
      "Autenticação obrigatória"
     ],
     "tables": [
      "auth",
+     "cand",
      "colaboradores",
      "v_email"
     ]
@@ -284125,7 +284573,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false) AND to_jsonb(NEW) - ARRAY['comprovante_url', 'updated_at'] IS DISTINCT FROM to_jsonb(OLD) - ARRAY['comprovante_url', 'updated_at'] THEN RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
@@ -284437,7 +284885,7 @@
     "args": "_empresa_id uuid, _colaborador_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT COALESCE(public.pode_gerir_rh(_empresa_id), false) OR (COALESCE(public.pode_gerir_pessoas(_empresa_id), false) AND NOT COALESCE(public.sou_o_colaborador(_colaborador_id), false) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c JOIN auth.users u ON u.id = auth.uid() WHERE c.id = _colaborador_id AND lower(btrim(u.email)) IN (lower(btrim(c.email)), lower(btrim(c.email_corporativo)))));",
@@ -285946,6 +286394,17 @@
      "_asserts"
     ]
    },
+   "cancelar_despesa_propria": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "complete_admission_esocial_event": {
     "args": "",
     "returns": "?",
@@ -287440,11 +287899,6 @@
     "src": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql"
    },
    {
-    "function": "fn_despesa_propria_so_comprovante",
-    "msg": "na propria despesa so o comprovante muda",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql"
-   },
-   {
     "function": "run_lgpd_purge",
     "msg": "Expurgo desligado: os registros do sistema são guardados para sempre.",
     "src": "supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql"
@@ -287668,6 +288122,91 @@
     "function": "fn_ajuste_aprovado_vira_batida",
     "msg": "A batida deste ajuste foi corrigida depois. Desfaça primeiro a correção mais nova.",
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "A despesa não troca de pessoa nem de empresa. Cancele esta e lance outra.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Despesa paga ou já na folha não volta atrás. Para corrigir, lance outra.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Quem lançou a despesa não aprova. Decide outra pessoa do RH ou o administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "A despesa começa pendente e sem aprovação.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "A despesa só é aprovada ou rejeitada pelos botões Aprovar e Rejeitar.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "O valor e a data de uma despesa cancelada, paga ou já na folha não mudam.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Só o RH integra despesa à folha, e só depois de aprovada.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_despesa_decisao_protegida",
+    "msg": "Só despesa aprovada pode ser marcada como paga.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "A hora extra não troca de pessoa nem de empresa. Exclua esta e faça outra.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "Quem lançou a hora extra não aprova. Decide outra pessoa do RH ou o administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "A hora extra começa pendente e sem aprovação.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_hora_extra_decisao_protegida",
+    "msg": "Quem aprovou a hora extra só muda com uma nova decisão.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_banco_horas_pessoa_da_empresa",
+    "msg": "Esta pessoa não é da empresa do lançamento.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_colaborador_vinculo_protegido",
+    "msg": "A conta é ligada ao cadastro pelo administrador, ou sozinha quando a pessoa abre o portal.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_colaborador_vinculo_protegido",
+    "msg": "O CPF e o e-mail do próprio cadastro, ou de um cadastro já ligado a uma conta, só mudam pelo administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "fn_colaborador_vinculo_protegido",
+    "msg": "O cadastro com o seu próprio CPF ou e-mail é feito pelo administrador.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "function": "cancelar_despesa_propria",
+    "msg": "Só dá para cancelar a própria despesa, e só enquanto ela está pendente.",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
    },
    {
     "function": "folha_provisoria_nao_fecha",
@@ -289285,11 +289824,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "vincular_colaborador_ao_usuario",
-    "msg": "Autenticação obrigatória",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "next_cnab_sequencial",
     "msg": "Sem permissão para gerar sequência CNAB desta empresa",
     "src": "supabase/rebaseline/20260831_security_remediation.sql"
@@ -289583,6 +290117,16 @@
     "function": "finalizar_feedback",
     "msg": "potencial_obrigatorio_para_gestor",
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
+   },
+   {
+    "function": "fn_despesa_propria_so_comprovante",
+    "msg": "na propria despesa so o comprovante muda",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
+   },
+   {
+    "function": "vincular_colaborador_ao_usuario",
+    "msg": "Autenticação obrigatória",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
    },
    {
     "function": "solicitar_adiantamento_13_ferias",
@@ -290294,6 +290838,10 @@
    },
    {
     "file": "src/services/tabelas/rhService.ts",
+    "limit": "1"
+   },
+   {
+    "file": "src/utils/quemDecide.ts",
     "limit": "1"
    },
    {
@@ -303062,6 +303610,7 @@
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/tests/asserts-acesso-gestor.sql",
    "scripts/tests/asserts-base-carga-unica.sql",
+   "scripts/tests/asserts-decisao-por-outra-pessoa.sql",
    "scripts/tests/asserts-gravacoes.sql",
    "scripts/tests/asserts-regras-por-empresa.sql",
    "scripts/tests/asserts-relogio-duas-sedes.sql",
@@ -303561,6 +304110,8 @@
    "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
+   "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+   "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
@@ -319762,6 +320313,118 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "quem_pediu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "identidade_e_minha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sou_esta_pessoa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quem_pediu",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "identidade_e_minha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sou_esta_pessoa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "audit_log",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cancelar_despesa_propria",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancelar_despesa_propria",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_colaborador_vinculo_protegido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_ponto_aprovacao_vale_o_aprovado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_despesa_decisao_protegida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_hora_extra_decisao_protegida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_banco_horas_pessoa_da_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "folha_provisoria_nao_fecha",
     "objkind": "function",
@@ -321919,6 +322582,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "audit_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
    },
    {
     "kind": "grant",
@@ -328253,13 +328924,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `vincular_colaborador_ao_usuario` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `get_my_permissions` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/tests/plano100/00_setup_stubs.sql"
@@ -329437,13 +330101,10 @@
   },
   "e2e/public/login.spec.ts": {
    "path": "e2e/public/login.spec.ts",
-   "lines": 31,
+   "lines": 40,
    "is_test": true,
-   "errors": [
-    "], [data-sonner-toast], .text-destructive"
-   ],
    "temporal": [
-    "await expect(erro).toBeVisible({ timeout: 20_000 });",
+    "await expect(page.getByText('Email ou senha inválidos.').first()).toBeVisible({ timeout: 20_000 });",
     "await page.waitForURL(/\\/login/, { timeout: 10_000 });"
    ],
    "tests": [
@@ -333697,6 +334358,43 @@
    "path": "scripts/ci/actions-kpi.unit.mjs",
    "lines": 221
   },
+  "scripts/ci/banco-pendente.mjs": {
+   "path": "scripts/ci/banco-pendente.mjs",
+   "lines": 116,
+   "exports": [
+    "const LIMITE_MINUTOS_PADRAO",
+    "function arquivosDaLista",
+    "function pendentes"
+   ],
+   "env": [
+    "DATABASE_URL",
+    "GITHUB_STEP_SUMMARY",
+    "LIMITE_MINUTOS",
+    "REPO"
+   ],
+   "errors": [
+    "DATABASE_URL ausente: o banco não foi conferido",
+    "a lista oficial está vazia",
+    "bloco ",
+    "não achei quando ${arquivo} entrou na main",
+    "não consegui ler o registro de migrations do banco",
+    "o registro de migrations veio vazio"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_MINUTOS_PADRAO",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "lista oficial está na main há mais tempo que o prazo e o banco ainda não a tem.",
+    "* Prazo entre a migration entrar na main e estar no banco. */"
+   ],
+   "doc": "!/usr/bin/env node Migration que está na main e ainda não está no banco. Tela e função são publicadas assim que o commit entra na main; o banco só muda quando alguém dispara `canonical-migrations.yml`. Este script reprova quando uma migration da lista oficial está na main há mais tempo que o prazo e …",
+   "temporal": [
+    "env: { ...process.env, PGOPTIONS: '-c default_transaction_read_only=on -c statement_timeout=30s', PGCONNECT_TIMEOUT: '15' },"
+   ]
+  },
   "scripts/ci/branch-hygiene-runtime.unit.mjs": {
    "path": "scripts/ci/branch-hygiene-runtime.unit.mjs",
    "lines": 266,
@@ -335477,7 +336175,7 @@
   },
   "scripts/tests/asserts-acesso-gestor.sql": {
    "path": "scripts/tests/asserts-acesso-gestor.sql",
-   "lines": 123,
+   "lines": 125,
    "is_test": true,
    "rule_comments": [
     ")=1 FROM comissao_percentual_vigente('00000000-0000-4000-8000-0000000000a1','padrao')), 'le o padrao de comissao');",
@@ -335539,6 +336237,12 @@
     "VALUES (:e,'padrao',NULL,3,now()-interval '10 days'),(:e,'padrao',3,2,now()-interval '3 days'); SELECT pg_temp.fecha();"
    ]
   },
+  "scripts/tests/asserts-decisao-por-outra-pessoa.sql": {
+   "path": "scripts/tests/asserts-decisao-por-outra-pessoa.sql",
+   "lines": 202,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "scripts/tests/asserts-editar-feriado.sql": {
    "path": "scripts/tests/asserts-editar-feriado.sql",
    "lines": 22,
@@ -335546,7 +336250,7 @@
   },
   "scripts/tests/asserts-gravacoes.sql": {
    "path": "scripts/tests/asserts-gravacoes.sql",
-   "lines": 287,
+   "lines": 292,
    "is_test": true,
    "temporal": [
     "('00000000-0000-4000-8000-0000000000b4','00000000-0000-4000-8000-0000000000b2','00000000-0000-4000-8000-0000000000a1','h1',now()+interval '10 days',now()-interv …",
@@ -335778,6 +336482,20 @@
     "ci.yml só ativa --warn-only em pull_request"
    ]
   },
+  "scripts/tests/banco-pendente.test.mjs": {
+   "path": "scripts/tests/banco-pendente.test.mjs",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "banco em dia: nada pendente",
+    "só vence depois do prazo",
+    "sem saber quando entrou, não se declara em dia",
+    "lista: ignora comentário, para no ",
+    "a lista oficial de hoje é lida",
+    "ponta a ponta: em dia aprova; falta antiga reprova; falta recente espera",
+    "sem ler o banco, reprova e não mostra a conexão"
+   ]
+  },
   "scripts/tests/contexto-ai-context.test.mjs": {
    "path": "scripts/tests/contexto-ai-context.test.mjs",
    "lines": 3,
@@ -335975,17 +336693,16 @@
   },
   "scripts/tests/healthcheck-pausado.test.mjs": {
    "path": "scripts/tests/healthcheck-pausado.test.mjs",
-   "lines": 89,
+   "lines": 81,
    "is_test": true,
    "env": [
     "PATH"
    ],
    "tests": [
-    "pausa avisada: diz ",
-    "pausa avisada não esconde falha do banco ou das funções",
-    "pausa sem aviso reprova e diz que é pausa",
-    "aviso de pausa ligado não aceita outra falha: ${caso}",
-    "site de volta com o aviso esquecido: confere normalmente e lembra de tirar"
+    "site pausado: avisa, confere o resto e aprova",
+    "site pausado não esconde falha do banco ou das funções",
+    "só a pausa é aceita, não outra falha: ${caso}",
+    "site de volta: confere normalmente"
    ]
   },
   "scripts/tests/inventario-banco.test.mjs": {
@@ -336175,6 +336892,37 @@
     "nenhuma divergencia de tipografia (familia oficial, text-numeric em valor)",
     "E148: text-[10px] novo reprova o verificador",
     "E149: ${rotulo} novo reprova o verificador"
+   ]
+  },
+  "scripts/tests/psql-lote.test.mjs": {
+   "path": "scripts/tests/psql-lote.test.mjs",
+   "lines": 79,
+   "is_test": true,
+   "env": [
+    "PATH"
+   ],
+   "params": [
+    {
+     "name": "TRAVA",
+     "value": "'psql:lote.sql:7: ERROR:  deadlock detected'"
+    },
+    {
+     "name": "ESPERA",
+     "value": "'ERROR:  canceling statement due to lock timeout'"
+    },
+    {
+     "name": "LOTE",
+     "value": "'BEGIN;\\nSELECT 1;\\nCOMMIT;\\n'"
+    }
+   ],
+   "tests": [
+    "sem trava roda uma vez, com os mesmos argumentos e o mesmo SQL",
+    "deadlock e espera de trava: repete a transação inteira",
+    "desiste na quinta e devolve o erro do psql",
+    "outro erro sai na hora",
+    "lote com COMMIT próprio no meio não se repete: parte dele pode ter ficado gravada",
+    "END de função não é COMMIT",
+    "simular e aplicar usam a repetição, com limite de espera por trava"
    ]
   },
   "scripts/tests/rebaseline-artifact.test.mjs": {
@@ -361807,7 +362555,7 @@
   },
   "src/components/ponto/decisaoAjuste.ts": {
    "path": "src/components/ponto/decisaoAjuste.ts",
-   "lines": 74,
+   "lines": 76,
    "exports": [
     "class AjusteJaDecididoError",
     "function decidirSolicitacaoAjuste"
@@ -374515,7 +375263,7 @@
   },
   "src/hooks/usePontoMelhorado.ts": {
    "path": "src/hooks/usePontoMelhorado.ts",
-   "lines": 166,
+   "lines": 171,
    "exports": [
     "interface SolicitacaoAjuste",
     "function usePontoMelhorado"
@@ -385530,7 +386278,7 @@
   },
   "src/pages/DespesasPage.tsx": {
    "path": "src/pages/DespesasPage.tsx",
-   "lines": 560,
+   "lines": 593,
    "exports": [
     "function DespesasPage"
    ],
@@ -385566,6 +386314,11 @@
     {
      "field": "status",
      "value": "aprovado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
      "kind": "compara"
     }
    ],
@@ -386451,7 +387204,7 @@
   },
   "src/pages/LoginPage.tsx": {
    "path": "src/pages/LoginPage.tsx",
-   "lines": 647,
+   "lines": 658,
    "exports": [
     "function LoginPage"
    ],
@@ -389455,7 +390208,7 @@
   },
   "src/pages/__tests__/DespesasEnviarFolha.test.tsx": {
    "path": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
-   "lines": 170,
+   "lines": 203,
    "is_test": true,
    "rule_comments": [
     "O botão de confirmação do diálogo tem nome parecido: o que não pode"
@@ -389467,7 +390220,10 @@
     "mostra a competência da folha na despesa já integrada",
     "grava na folha escolhida",
     "não lista folha fechada e bloqueia o envio sem escolha",
-    "avisa quando não há folha aberta na empresa"
+    "avisa quando não há folha aberta na empresa",
+    "Cancelar a própria despesa pendente",
+    "cancela depois de confirmar",
+    "não oferece para %s"
    ]
   },
   "src/pages/__tests__/ESocialPageBotaoSST.test.tsx": {
@@ -389553,6 +390309,16 @@
     "mostra estado vazio quando não há dados no período",
     "mostra erro e permite tentar novamente",
     "recarrega ao clicar em atualizar"
+   ]
+  },
+  "src/pages/__tests__/LoginPage.erros.test.tsx": {
+   "path": "src/pages/__tests__/LoginPage.erros.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "LoginPage — o que cada recusa mostra",
+    "credencial recusada conta como falha",
+    "conta bloqueada pelo servidor bloqueia a tela"
    ]
   },
   "src/pages/__tests__/LoginPage.google.test.tsx": {
@@ -392835,7 +393601,7 @@
   },
   "src/services/bancoHorasService.ts": {
    "path": "src/services/bancoHorasService.ts",
-   "lines": 137,
+   "lines": 140,
    "exports": [
     "type RegistroBancoHorasDaEmpresa",
     "const esquemaLancamentoBancoHoras",
@@ -392924,7 +393690,7 @@
   },
   "src/services/batidasPontoService.ts": {
    "path": "src/services/batidasPontoService.ts",
-   "lines": 135,
+   "lines": 141,
    "exports": [
     "type LancamentoDeBatida",
     "const batidasPontoService"
@@ -394989,7 +395755,7 @@
   },
   "src/services/despesaService.ts": {
    "path": "src/services/despesaService.ts",
-   "lines": 199,
+   "lines": 213,
    "exports": [
     "type DespesaStatus",
     "type DespesaTipo",
@@ -395056,6 +395822,7 @@
    },
    "rpc": [
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "rejeitar_despesa"
    ],
    "storage": [
@@ -395111,6 +395878,13 @@
    "rule_comments": [
     "* Status de folha que ainda aceitam lançamento de reembolso. */",
     "Folha fechada ou paga não pode receber reembolso novo: o valor entraria"
+   ],
+   "calc_fns": [
+    {
+     "name": "cancelarPropria",
+     "params": "id: string",
+     "body": "const { data, error } = await supabase.rpc('cancelar_despesa_propria', { _despesa_id: id }); if (error) throw new Error(error.message || 'Falha ao cancelar a despesa'); return data as CancelarDespesaResult;"
+    }
    ]
   },
   "src/services/documentUploadService.ts": {
@@ -396041,7 +396815,7 @@
   },
   "src/services/horaExtraService.ts": {
    "path": "src/services/horaExtraService.ts",
-   "lines": 100,
+   "lines": 109,
    "exports": [
     "const horaExtraService"
    ],
@@ -396075,7 +396849,6 @@
    },
    "errors": [
     "Nenhum registro de solicitação de hora extra foi retornado.",
-    "Nenhum registro de solicitação foi retornado.",
     "empresa_id obrigatório para isolamento de tenant"
    ],
    "status_values": [
@@ -399048,7 +399821,7 @@
   },
   "src/services/__tests__/bancoHorasService.test.ts": {
    "path": "src/services/__tests__/bancoHorasService.test.ts",
-   "lines": 350,
+   "lines": 363,
    "is_test": true,
    "tests": [
     "bancoHorasService",
@@ -399079,6 +399852,7 @@
     "calls insert and returns data",
     "rejeita lançamento com %s antes de tocar no banco",
     "throws on DB error",
+    "quando o banco recusa, explica quem lança",
     "bancoHorasConfigService",
     "buscar",
     "queries banco_horas_config by empresa_id",
@@ -399116,7 +399890,7 @@
   },
   "src/services/__tests__/batidasPontoService.test.ts": {
    "path": "src/services/__tests__/batidasPontoService.test.ts",
-   "lines": 235,
+   "lines": 241,
    "is_test": true,
    "tests": [
     "batidasPontoService.listar",
@@ -399138,6 +399912,7 @@
     "registrar manda data, hora e motivo",
     "ajustar e excluir pedem a correção com o motivo, sem gravar na tabela",
     "erro do banco chega a quem chamou",
+    "quando o banco não deixa corrigir, explica quem decide",
     "a batida corrigida não entra na lista do dia",
     "batidasPontoService.fecharPeriodo",
     "inserts a fechado period and returns the record",
@@ -399968,7 +400743,7 @@
   },
   "src/services/__tests__/despesaService.test.ts": {
    "path": "src/services/__tests__/despesaService.test.ts",
-   "lines": 306,
+   "lines": 328,
    "is_test": true,
    "rule_comments": [
     "reembolso) e depois exige que o UPDATE case com uma despesa aprovada.",
@@ -399977,6 +400752,7 @@
    "doc": "Testes de regressão multi-tenant para despesaService. Regras críticas cobertas: 1. empresaId é OBRIGATÓRIO — chamadas sem ele lançam antes de qualquer query. 2. Toda listagem filtra por empresa_id (defesa em profundidade sobre a RLS). 3. Paginação é aplicada por padrão em .range(0, 499) — nenhuma li …",
    "tests": [
     "despesaService — escritas e storage",
+    "cancelarPropria chama a função do banco e repassa o motivo da recusa",
     "criar: aplica defaults de status/tipo e retorna o registro",
     "criar: lança quando insert não retorna registro",
     "aprovar: exige empresaId",
@@ -400574,7 +401350,7 @@
   },
   "src/services/__tests__/horaExtraService.test.ts": {
    "path": "src/services/__tests__/horaExtraService.test.ts",
-   "lines": 227,
+   "lines": 233,
    "is_test": true,
    "tests": [
     "horaExtraService.listar",
@@ -400592,7 +401368,7 @@
     "horaExtraService.aprovar",
     "updates status to aprovada with aprovado_por",
     "includes observacoes_aprovador when obs is provided",
-    "throws when data is null (record not found)",
+    "quando o banco não muda a linha, explica quem decide",
     "throws on DB error",
     "horaExtraService.rejeitar",
     "updates status to rejeitada",
@@ -400601,7 +401377,8 @@
     "throws on DB error",
     "horaExtraService.excluir",
     "calls delete with the given id",
-    "throws on DB error"
+    "throws on DB error",
+    "não diz que excluiu quando nenhuma linha saiu"
    ]
   },
   "src/services/__tests__/horasExtrasFolha.test.ts": {
@@ -405499,6 +406276,33 @@
    ],
    "doc": "Sanitiza um termo digitado pelo usuário antes de interpolá-lo num filtro `.or()` do PostgREST. Os caracteres `% _ . , ( )` têm significado na gramática do filtro (curinga de LIKE e separadores da cláusula), então um termo livre poderia ampliar a consulta e trazer dado fora do escopo do usuário."
   },
+  "src/utils/quemDecide.ts": {
+   "path": "src/utils/quemDecide.ts",
+   "lines": 32,
+   "exports": [
+    "const QUEM_DECIDE",
+    "const CONTA_SEM_CADASTRO",
+    "function motivoDeNaoDecidir"
+   ],
+   "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "colaboradores": [
+     "id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "get_user_roles"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/utils/regrasSolicitacaoFerias.ts": {
    "path": "src/utils/regrasSolicitacaoFerias.ts",
    "lines": 84,
@@ -406558,6 +407362,15 @@
     "devolve vazio quando o termo so tem caracteres especiais — evita trazer a base inteira",
     "não deixa passar injeção de condição",
     "respeita o teto por coluna sem estourar o termo"
+   ]
+  },
+  "src/utils/__tests__/quemDecide.test.ts": {
+   "path": "src/utils/__tests__/quemDecide.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "motivoDeNaoDecidir",
+    "conta sem cadastro: diz isso e a quem pedir"
    ]
   },
   "src/utils/__tests__/regrasSolicitacaoFerias.test.ts": {
@@ -412207,9 +413020,26 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/auth-login/falhaDoAuth.test.ts": {
+   "path": "supabase/functions/auth-login/falhaDoAuth.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "recusa da credencial conta como tentativa",
+    "falha do servico nao conta como tentativa"
+   ]
+  },
+  "supabase/functions/auth-login/falhaDoAuth.ts": {
+   "path": "supabase/functions/auth-login/falhaDoAuth.ts",
+   "lines": 19,
+   "exports": [
+    "function ehRecusaDeCredencial"
+   ],
+   "doc": "Separa credencial recusada de falha do serviço de login. Só a primeira é gravada como tentativa; a segunda responde 503."
+  },
   "supabase/functions/auth-login/index.ts": {
    "path": "supabase/functions/auth-login/index.ts",
-   "lines": 211,
+   "lines": 228,
    "rpc": [
     "check_account_lockout",
     "record_login_attempt"
@@ -415759,7 +416589,7 @@
   },
   "supabase/functions/external-db-bridge/validation.test.ts": {
    "path": "supabase/functions/external-db-bridge/validation.test.ts",
-   "lines": 500,
+   "lines": 501,
    "is_test": true,
    "errors": [
     "FALHOU: ",
@@ -417313,12 +418143,16 @@
   },
   "supabase/functions/importacao/index.ts": {
    "path": "supabase/functions/importacao/index.ts",
-   "lines": 359,
+   "lines": 392,
    "exports": [
     "function parseCSVStrict",
     "function handler"
    ],
    "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
     {
      "table": "colaboradores",
      "op": "select"
@@ -417330,8 +418164,13 @@
    ],
    "table_cols": {
     "colaboradores": [
+     "cpf",
+     "email",
+     "email_corporativo",
+     "email_pessoal",
      "empresa_id",
-     "id"
+     "id",
+     "user_id"
     ]
    },
    "dyn_from": 1,
@@ -417380,7 +418219,7 @@
   },
   "supabase/functions/importacao/papel.test.ts": {
    "path": "supabase/functions/importacao/papel.test.ts",
-   "lines": 70,
+   "lines": 101,
    "is_test": true,
    "params": [
     {
@@ -417393,7 +418232,9 @@
     "importacao ${tabela}: RH grava para pessoa da empresa e não para a de fora",
     "importacao: dependente sem a pessoa informada é recusado",
     "importacao: pessoa vazia não derruba; identificador inválido é recusado com o motivo",
-    "importacao: responsável e gestor também têm de ser da empresa"
+    "importacao: responsável e gestor também têm de ser da empresa",
+    "importacao: pessoa entra com a conta de quem importa; o resto, com a de serviço dizendo quem pediu",
+    "importacao: a planilha não liga conta a cadastro nem traz o cadastro de quem importa"
    ]
   },
   "supabase/functions/importacao/parserTeto.test.ts": {
@@ -429265,6 +430106,24 @@
    "path": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
    "lines": 8
   },
+  "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql": {
+   "path": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+   "lines": 67
+  },
+  "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.verify.sql": {
+   "path": "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.verify.sql",
+   "lines": 9
+  },
+  "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql": {
+   "path": "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+   "lines": 409,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql": {
+   "path": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+   "lines": 41,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql": {
    "path": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql",
    "lines": 41
@@ -429488,6 +430347,14 @@
   "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql": {
    "path": "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql",
    "lines": 30
+  },
+  "supabase/rollback/20261227181000_decisao_so_por_outra_pessoa_rollback.sql": {
+   "path": "supabase/rollback/20261227181000_decisao_so_por_outra_pessoa_rollback.sql",
+   "lines": 16
+  },
+  "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql": {
+   "path": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
+   "lines": 100
   },
   "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql": {
    "path": "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
@@ -429846,10 +430713,67 @@
   }
  },
  "git": {
-  "sha": "05cc2f67a2612b42fef528a8d8c5f320e4eff0d8",
+  "sha": "ef62908b29b9e37c438f25ffb6dc7fa927e641f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ef62908",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)",
+    "files": [
+     ".github/workflows/banco-pendente.yml",
+     ".github/workflows/canonical-migrations.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/healthcheck.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     ".github/workflows/post-deploy-smoke.yml",
+     "e2e/public/login.spec.ts",
+     "scripts/automation.config.json",
+     "scripts/ci/banco-pendente.mjs",
+     "scripts/db/psql-lote.sh",
+     "scripts/healthcheck.sh",
+     "scripts/tests/asserts-acesso-gestor.sql",
+     "scripts/tests/asserts-decisao-por-outra-pessoa.sql",
+     "scripts/tests/asserts-gravacoes.sql",
+     "scripts/tests/banco-pendente.test.mjs",
+     "scripts/tests/healthcheck-pausado.test.mjs",
+     "scripts/tests/psql-lote.test.mjs",
+     "src/components/ponto/decisaoAjuste.ts",
+     "src/contexts/AuthContext.tsx",
+     "src/hooks/usePontoMelhorado.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/DespesasPage.tsx",
+     "src/pages/LoginPage.tsx",
+     "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+     "src/pages/__tests__/LoginPage.erros.test.tsx",
+     "src/services/__tests__/bancoHorasService.test.ts",
+     "src/services/__tests__/batidasPontoService.test.ts",
+     "src/services/__tests__/despesaService.test.ts",
+     "src/services/__tests__/horaExtraService.test.ts",
+     "src/services/bancoHorasService.ts",
+     "src/services/batidasPontoService.ts",
+     "src/services/despesaService.ts",
+     "src/services/horaExtraService.ts",
+     "src/utils/__tests__/quemDecide.test.ts",
+     "src/utils/quemDecide.ts",
+     "supabase/functions/_shared/supabaseFalso.ts",
+     "supabase/functions/auth-login/falhaDoAuth.test.ts",
+     "supabase/functions/auth-login/falhaDoAuth.ts",
+     "supabase/functions/auth-login/index.ts",
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/functions/external-db-bridge/validation.ts",
+     "supabase/functions/importacao/index.ts",
+     "supabase/functions/importacao/papel.test.ts",
+     "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
+     "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.verify.sql",
+     "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
+     "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+     "supabase/rollback/20261227181000_decisao_so_por_outra_pessoa_rollback.sql",
+     "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
+    ]
+   },
    {
     "sha": "05cc2f6",
     "date": "2026-12-29",
@@ -431143,21 +432067,15 @@
      "supabase/functions/external-db-bridge/validation.ts",
      "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql"
     ]
-   },
-   {
-    "sha": "b63648b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(banco): aviso de exame a vencer deixa de reprovar o lote de migrations (#2067)",
-    "files": [
-     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
-     "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
+    7
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     6
    ],
    [
@@ -431165,7 +432083,11 @@
     6
    ],
    [
-    "src/integrations/supabase/types.ts",
+    ".github/workflows/ci.yml",
+    5
+   ],
+   [
+    "scripts/automation.config.json",
     5
    ],
    [
@@ -431173,15 +432095,19 @@
     5
    ],
    [
-    ".github/workflows/ci.yml",
+    "scripts/healthcheck.sh",
+    4
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.test.ts",
+    4
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
     4
    ],
    [
     ".gitleaksignore",
-    4
-   ],
-   [
-    "scripts/automation.config.json",
     4
    ],
    [
@@ -431197,7 +432123,19 @@
     4
    ],
    [
-    "scripts/healthcheck.sh",
+    "src/pages/LoginPage.tsx",
+    3
+   ],
+   [
+    "supabase/functions/_shared/supabaseFalso.ts",
+    3
+   ],
+   [
+    "supabase/functions/importacao/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/importacao/papel.test.ts",
     3
    ],
    [
@@ -431210,30 +432148,6 @@
    ],
    [
     "src/components/layout/MobileQuickActions.tsx",
-    3
-   ],
-   [
-    "src/components/metabase/MetabaseEmbed.tsx",
-    3
-   ],
-   [
-    "src/components/ponto/GestaoRegistrosPonto.tsx",
-    3
-   ],
-   [
-    "src/components/settings/SystemHealthTab.tsx",
-    3
-   ],
-   [
-    "src/index.css",
-    3
-   ],
-   [
-    "src/pages/AdminEpisFichasPage.tsx",
-    3
-   ],
-   [
-    "tailwind.config.js",
     3
    ]
   ]

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 308,
+ "total": 310,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -1953,6 +1953,22 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci/banco-pendente.mjs",
+   "descricao": "Migration que está na main e ainda não está no banco. Tela e função são publicadas assim que o commit entra na main; o banco só muda quando",
+   "linhas": 116,
+   "env": [
+    "DATABASE_URL",
+    "GITHUB_STEP_SUMMARY",
+    "LIMITE_MINUTOS",
+    "REPO"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "banco-pendente.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/ci/branch-podaveis.mjs",
    "descricao": "W98 — comando pronto de poda de branches (usado pelo branch-hygiene-audit.yml). O plano oferecia duas saídas: apagar sozinho ou só gerar o comando. Apagar é",
    "linhas": 193,
@@ -2091,6 +2107,15 @@
    "arquivo": "scripts/db/derive-pending-migrations.mjs",
    "descricao": "* W67 — deriva, sem hardcode, os arquivos de `supabase/migrations/*.sql`",
    "linhas": 140,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/psql-lote.sh",
+   "descricao": "Roda no psql um lote de SQL, lido da entrada, que é UMA transação (BEGIN ... COMMIT ou ROLLBACK). Se o banco responder \"deadlock detected\" ou estourar o lock_timeout, espera e repete a transação intei",
+   "linhas": 39,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -2258,7 +2283,7 @@
   {
    "arquivo": "scripts/healthcheck.sh",
    "descricao": "============================================================================ E-095 · Healthcheck de ambiente — Departamento Pessoal",
-   "linhas": 377,
+   "linhas": 370,
    "env": [],
    "npm_scripts": [],
    "workflows": [

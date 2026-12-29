@@ -3314,6 +3314,7 @@
     "admissao_anexar_documento_rh",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -3422,7 +3423,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 312
+   "arquivos_puxados": 313
   },
   {
    "protegida": true,
@@ -3842,6 +3843,7 @@
     "admissao_anexar_documento_rh",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -3942,7 +3944,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 197
   },
   {
    "protegida": true,
@@ -4787,6 +4789,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -4896,7 +4899,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 365
+   "arquivos_puxados": 366
   },
   {
    "protegida": true,
@@ -5625,6 +5628,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -5731,7 +5735,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 295
+   "arquivos_puxados": 296
   },
   {
    "protegida": true,
@@ -5945,6 +5949,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -6039,7 +6044,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 211
+   "arquivos_puxados": 212
   },
   {
    "protegida": true,
@@ -7006,6 +7011,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -7110,7 +7116,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 262
   },
   {
    "protegida": true,
@@ -7935,6 +7941,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -8039,7 +8046,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 262
   },
   {
    "protegida": false,
@@ -8822,6 +8829,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -8928,7 +8936,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 407
+   "arquivos_puxados": 408
   },
   {
    "protegida": true,
@@ -9436,6 +9444,7 @@
     "admin_definir_pin_quiosque",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -9541,7 +9550,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 275
+   "arquivos_puxados": 276
   },
   {
    "protegida": true,
@@ -10049,6 +10058,7 @@
     "admin_definir_pin_quiosque",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -10154,7 +10164,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 275
+   "arquivos_puxados": 276
   },
   {
    "protegida": true,
@@ -10820,6 +10830,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -10925,7 +10936,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 266
+   "arquivos_puxados": 267
   },
   {
    "protegida": true,
@@ -11448,6 +11459,7 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "autorizar_comissao_percentual",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ajustar",
     "comissao_pode_ver",
@@ -11557,7 +11569,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 290
   },
   {
    "protegida": true,
@@ -11897,6 +11909,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -11991,7 +12004,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 194
+   "arquivos_puxados": 195
   },
   {
    "protegida": true,
@@ -12498,6 +12511,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -12602,7 +12616,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 265
   },
   {
    "protegida": false,
@@ -13333,6 +13347,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -13437,7 +13452,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 262
   },
   {
    "protegida": true,
@@ -13946,6 +13961,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -14050,7 +14066,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 270
   },
   {
    "protegida": true,
@@ -14130,6 +14146,7 @@
     "beneficiarios_plano",
     "beneficiarios_seguro",
     "colaborador_beneficios",
+    "colaboradores",
     "config_afastamentos",
     "desligamentos",
     "documento_templates",
@@ -14245,7 +14262,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "protegida": true,
@@ -14355,6 +14372,7 @@
     "beneficiarios_plano",
     "beneficiarios_seguro",
     "colaborador_beneficios",
+    "colaboradores",
     "config_afastamentos",
     "conformidade_ponto_logs",
     "desligamentos",
@@ -14487,7 +14505,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 189
+   "arquivos_puxados": 190
   },
   {
    "protegida": true,
@@ -15144,6 +15162,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -15248,7 +15267,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 274
+   "arquivos_puxados": 275
   },
   {
    "protegida": true,
@@ -15492,6 +15511,7 @@
     "useCatColaborador",
     "useCentrosCusto",
     "useCertificadosColaborador",
+    "useColaboradorVinculo",
     "useColaboradores",
     "useCompetenciasColaborador",
     "useConfiguracoesIntervalo",
@@ -15667,6 +15687,7 @@
     "useCatColaborador",
     "useCentrosCusto",
     "useCertificadosColaborador",
+    "useColaboradorVinculo",
     "useColaboradores",
     "useCompetenciasColaborador",
     "useConfiguracoesIntervalo",
@@ -15944,6 +15965,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -15983,6 +16005,7 @@
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao",
+    "vincular_colaborador_ao_usuario",
     "whatsapp_config_publica"
    ],
    "edges": [
@@ -16048,7 +16071,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 265
+   "arquivos_puxados": 267
   },
   {
    "protegida": true,
@@ -16221,6 +16244,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -16315,7 +16339,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 197
   },
   {
    "protegida": true,
@@ -16644,6 +16668,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -16740,7 +16765,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 220
+   "arquivos_puxados": 221
   },
   {
    "protegida": true,
@@ -16918,6 +16943,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -17014,7 +17040,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 220
+   "arquivos_puxados": 221
   },
   {
    "protegida": true,
@@ -17517,6 +17543,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -17621,7 +17648,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 271
+   "arquivos_puxados": 272
   },
   {
    "protegida": true,
@@ -18123,6 +18150,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -18227,7 +18255,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 262
+   "arquivos_puxados": 263
   },
   {
    "protegida": true,
@@ -18899,6 +18927,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -19003,7 +19032,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 270
   },
   {
    "protegida": true,
@@ -19506,6 +19535,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -19609,7 +19639,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 265
   },
   {
    "protegida": true,
@@ -19970,6 +20000,7 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "assinar_aviso_ferias",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -20067,7 +20098,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 249
+   "arquivos_puxados": 250
   },
   {
    "protegida": true,
@@ -20402,6 +20433,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -20495,7 +20527,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 190
+   "arquivos_puxados": 191
   },
   {
    "protegida": true,
@@ -21210,6 +21242,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -21317,7 +21350,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 320
+   "arquivos_puxados": 321
   },
   {
    "protegida": true,
@@ -22276,6 +22309,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -22382,7 +22416,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 265
+   "arquivos_puxados": 266
   },
   {
    "protegida": true,
@@ -22461,6 +22495,7 @@
     "useVeComissao"
    ],
    "tabelas": [
+    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
@@ -22537,7 +22572,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 151
+   "arquivos_puxados": 152
   },
   {
    "protegida": true,
@@ -23245,7 +23280,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 134
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,
@@ -23756,6 +23791,7 @@
     "admin_list_profiles",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -23860,7 +23896,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 273
+   "arquivos_puxados": 274
   },
   {
    "protegida": true,
@@ -24563,6 +24599,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -24667,7 +24704,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 260
+   "arquivos_puxados": 261
   },
   {
    "protegida": true,
@@ -25182,6 +25219,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -25287,7 +25325,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 290
   },
   {
    "protegida": true,
@@ -25949,6 +25987,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -26053,7 +26092,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -26714,6 +26753,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -26818,7 +26858,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 274
+   "arquivos_puxados": 275
   },
   {
    "protegida": true,
@@ -27791,6 +27831,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -27895,7 +27936,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 265
   },
   {
    "protegida": true,
@@ -28547,6 +28588,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -28651,7 +28693,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 276
+   "arquivos_puxados": 277
   },
   {
    "protegida": true,
@@ -29187,6 +29229,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -29291,7 +29334,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 275
+   "arquivos_puxados": 276
   },
   {
    "protegida": true,
@@ -29823,6 +29866,7 @@
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "assinar_espelho_ponto",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "colaborador_usa_relogio",
     "comissao_pode_ver",
@@ -29942,7 +29986,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 363
+   "arquivos_puxados": 364
   },
   {
    "protegida": true,
@@ -30196,6 +30240,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -30292,7 +30337,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 212
+   "arquivos_puxados": 213
   },
   {
    "protegida": true,
@@ -30812,6 +30857,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -30921,7 +30967,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 316
+   "arquivos_puxados": 317
   },
   {
    "protegida": true,
@@ -31421,6 +31467,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -31525,7 +31572,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -31846,6 +31893,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "comissao_pode_ver",
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
@@ -31940,7 +31988,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 190
+   "arquivos_puxados": 191
   },
   {
    "protegida": true,
@@ -32467,6 +32515,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -32575,7 +32624,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 337
+   "arquivos_puxados": 338
   },
   {
    "protegida": false,
@@ -33272,6 +33321,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -33376,7 +33426,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -34073,6 +34123,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -34177,7 +34228,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 276
+   "arquivos_puxados": 277
   },
   {
    "protegida": true,
@@ -34679,6 +34730,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -34783,7 +34835,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 260
+   "arquivos_puxados": 261
   },
   {
    "protegida": true,
@@ -35454,6 +35506,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -35558,7 +35611,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 262
+   "arquivos_puxados": 263
   },
   {
    "protegida": true,
@@ -36068,6 +36121,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -36179,7 +36233,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 336
+   "arquivos_puxados": 337
   },
   {
    "protegida": true,
@@ -36689,6 +36743,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -36796,7 +36851,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 299
+   "arquivos_puxados": 300
   },
   {
    "protegida": true,
@@ -37450,6 +37505,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -37554,7 +37610,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 265
   },
   {
    "protegida": false,
@@ -38198,6 +38254,7 @@
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "claim_admission_esocial_event",
     "comissao_pode_ver",
     "complete_admission_esocial_event",
@@ -38304,7 +38361,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 273
+   "arquivos_puxados": 274
   }
  ],
  "rotas_http_backend": [

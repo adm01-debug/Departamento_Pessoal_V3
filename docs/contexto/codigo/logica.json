@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 241,
+ "total": 242,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -10,7 +10,7 @@
   "python": 5,
   "schemas": 30,
   "services": 119,
-  "utils": 47
+  "utils": 48
  },
  "arquivos": [
   {
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 304,
+   "usado_por": 305,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -514,7 +514,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 27836,
+   "linhas": 27866,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2849,7 +2849,7 @@
     "esquemaLancamentoBancoHoras"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 140,
    "tabelas": [
     "banco_horas"
    ],
@@ -2906,7 +2906,7 @@
     "batidasPontoService"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 141,
    "tabelas": [
     "batidas_ponto",
     "periodos_ponto"
@@ -3629,7 +3629,7 @@
     "despesaService"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 213,
    "tabelas": [
     "despesas",
     "despesas_aprovacoes_log",
@@ -3637,6 +3637,7 @@
    ],
    "rpcs": [
     "aprovar_despesa",
+    "cancelar_despesa_propria",
     "rejeitar_despesa"
    ],
    "edges": [],
@@ -4370,7 +4371,7 @@
     "horaExtraService"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 109,
    "tabelas": [
     "solicitacoes_hora_extra"
    ],
@@ -7677,6 +7678,37 @@
    "usado_por": 4,
    "usado_por_modulos": [
     "components/ui",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/quemDecide.ts",
+   "camada": "utils",
+   "exports": [
+    "CONTA_SEM_CADASTRO",
+    "QUEM_DECIDE",
+    "motivoDeNaoDecidir"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [
+    "colaboradores"
+   ],
+   "rpcs": [
+    "get_user_roles"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks",
     "services"
    ],
    "coberto_por_testes": 1,

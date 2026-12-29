@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1252,
+ "total": 1257,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1202
+  "unit": 1207
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1001
+   "arquivos": 1003
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 183
+   "arquivos": 186
   },
   {
    "padrao": "e2e/",
@@ -265,7 +265,7 @@
   {
    "arquivo": "e2e/public/login.spec.ts",
    "tipo": "e2e",
-   "linhas": 31,
+   "linhas": 40,
    "testa": [],
    "casos": 3
   },
@@ -582,6 +582,15 @@
    "casos": 4
   },
   {
+   "arquivo": "scripts/tests/banco-pendente.test.mjs",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "scripts/ci/banco-pendente.mjs"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "scripts/tests/contexto-ai-context.test.mjs",
    "tipo": "unit",
    "linhas": 3,
@@ -654,9 +663,9 @@
   {
    "arquivo": "scripts/tests/healthcheck-pausado.test.mjs",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 81,
    "testa": [],
-   "casos": 5
+   "casos": 4
   },
   {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",
@@ -705,6 +714,13 @@
    "linhas": 98,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "scripts/tests/psql-lote.test.mjs",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "scripts/tests/rebaseline-artifact.test.mjs",
@@ -8070,11 +8086,11 @@
   {
    "arquivo": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 203,
    "testa": [
     "src/pages/DespesasPage.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/pages/__tests__/EmpresaFormPage.test.tsx",
@@ -8158,6 +8174,15 @@
     "src/pages/IndicadoresPessoalPage.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/pages/__tests__/LoginPage.erros.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/pages/LoginPage.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/pages/__tests__/LoginPage.google.test.tsx",
@@ -8733,12 +8758,12 @@
   {
    "arquivo": "src/services/__tests__/bancoHorasService.test.ts",
    "tipo": "unit",
-   "linhas": 350,
+   "linhas": 363,
    "testa": [
     "src/services/bancoHorasConfigService.ts",
     "src/services/bancoHorasService.ts"
    ],
-   "casos": 28
+   "casos": 29
   },
   {
    "arquivo": "src/services/__tests__/baseService.test.ts",
@@ -8752,11 +8777,11 @@
   {
    "arquivo": "src/services/__tests__/batidasPontoService.test.ts",
    "tipo": "unit",
-   "linhas": 235,
+   "linhas": 241,
    "testa": [
     "src/services/batidasPontoService.ts"
    ],
-   "casos": 20
+   "casos": 21
   },
   {
    "arquivo": "src/services/__tests__/beneficioService.test.ts",
@@ -8999,12 +9024,12 @@
   {
    "arquivo": "src/services/__tests__/despesaService.test.ts",
    "tipo": "unit",
-   "linhas": 306,
+   "linhas": 328,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/despesaService.ts"
    ],
-   "casos": 33
+   "casos": 35
   },
   {
    "arquivo": "src/services/__tests__/documentoService.test.ts",
@@ -9188,11 +9213,11 @@
   {
    "arquivo": "src/services/__tests__/horaExtraService.test.ts",
    "tipo": "unit",
-   "linhas": 227,
+   "linhas": 233,
    "testa": [
     "src/services/horaExtraService.ts"
    ],
-   "casos": 20
+   "casos": 21
   },
   {
    "arquivo": "src/services/__tests__/horasExtrasFolha.test.ts",
@@ -10204,6 +10229,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/utils/__tests__/quemDecide.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/utils/quemDecide.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/utils/__tests__/regrasSolicitacaoFerias.test.ts",
    "tipo": "unit",
    "linhas": 87,
@@ -10838,6 +10872,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/auth-login/falhaDoAuth.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "supabase/functions/auth-login/falhaDoAuth.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/auth-login/lockoutContract.test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -11107,7 +11150,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
    "tipo": "unit",
-   "linhas": 500,
+   "linhas": 501,
    "testa": [
     "supabase/functions/external-db-bridge/access.ts",
     "supabase/functions/external-db-bridge/request-schema.ts",
@@ -11197,12 +11240,12 @@
   {
    "arquivo": "supabase/functions/importacao/papel.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 101,
    "testa": [
     "supabase/functions/_shared/supabaseFalso.ts",
     "supabase/functions/importacao/index.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/importacao/parserTeto.test.ts",
@@ -11660,6 +11703,7 @@
   "scripts/autofix/regras/dados.mjs": 1,
   "scripts/automation.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
+  "scripts/ci/banco-pendente.mjs": 1,
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/canario-silencio.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
@@ -12442,7 +12486,7 @@
   "src/pages/HoleritesPage.tsx": 1,
   "src/pages/ImportacaoPage.tsx": 1,
   "src/pages/IndicadoresPessoalPage.tsx": 1,
-  "src/pages/LoginPage.tsx": 2,
+  "src/pages/LoginPage.tsx": 3,
   "src/pages/MedidasAnalyticsPage.tsx": 1,
   "src/pages/MedidasDisciplinaresPage.tsx": 1,
   "src/pages/NineBoxPreviewPage.tsx": 1,
@@ -12635,6 +12679,7 @@
   "src/utils/pontoEquipe.ts": 1,
   "src/utils/pontoGeofencing.ts": 3,
   "src/utils/postgrestSearch.ts": 1,
+  "src/utils/quemDecide.ts": 1,
   "src/utils/regrasSolicitacaoFerias.ts": 1,
   "src/utils/rescisaoCalc.ts": 5,
   "src/utils/rescisaoPDF.ts": 1,
@@ -12708,6 +12753,7 @@
   "supabase/functions/assistente-ia/schema.ts": 1,
   "supabase/functions/auth-gov-br/govbrIdentity.ts": 1,
   "supabase/functions/auth-gov-br/idToken.ts": 1,
+  "supabase/functions/auth-login/falhaDoAuth.ts": 1,
   "supabase/functions/auth-login/lockoutContract.ts": 1,
   "supabase/functions/backup-automatico/backupAudit.ts": 1,
   "supabase/functions/backup-automatico/backupParts.ts": 1,

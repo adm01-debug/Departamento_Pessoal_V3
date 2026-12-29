@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05cc2f67a2` · branch `main` · 2026-12-29 15:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef62908b29` · branch `main` · 2026-12-29 16:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1185,7 +1185,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `vincular_funcionario_relogio` | Sem permissao para vincular este funcionario do relogio | `supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql` |
 | `vincular_funcionario_relogio` | Colaborador nao pertence a empresa deste relogio | `supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql` |
 | `vincular_funcionario_relogio` | Colaborador ja vinculado a outro funcionario deste relogio | `supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql` |
-| `fn_despesa_propria_so_comprovante` | na propria despesa so o comprovante muda | `supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql` |
 | `run_lgpd_purge` | Expurgo desligado: os registros do sistema são guardados para sempre. | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
 | `purge_old_records` | Expurgo desligado: os registros do sistema são guardados para sempre. | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
 | `dp_telemetria_purgar` | Expurgo desligado: os registros do sistema são guardados para sempre. | `supabase/migrations/20261227130000_guardar_tudo_expurgos_recusam.sql` |
@@ -1229,7 +1228,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `corrigir_batida_ponto` | Esta batida já foi corrigida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `corrigir_batida_ponto` | A correção é igual à batida atual. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `fn_ajuste_ponto_decisao` | O pedido de ajuste nao muda de pessoa nem de empresa | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| … +390 linhas — lista completa em `context.json` | | |
+| `fn_ajuste_ponto_decisao` | So a pessoa muda o proprio pedido, e enquanto ele esta pendente | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
+| … +407 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4474,6 +4474,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   token: string; url: string; expira_em: string
   ```
+- **cancelarPropria(id: string)** — `src/services/despesaService.ts`
+  ```
+  const { data, error } = await supabase.rpc('cancelar_despesa_propria', { _despesa_id: id }); if (error) throw new Error(error.message || 'Falha ao cancelar a despesa'); return data as CancelarDespesaResult;
+  ```
 - **invalidateDomainCache(type?: DomainType)** — `src/services/dominioService.ts`
   ```
   if (type) { // Limpa também as chaves por exercício (`inss:2026`): invalidar o tipo // tem que valer para todas as faixas dele, não só para a entrada sem ano. for (const chave of Array.from(localCache.keys())) { if (chave === type || chave.startsWith(`${type}:`)) localCache.delete(chave); } } else { localCache.clear(); }
@@ -5938,6 +5942,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `src/services/workflowService.ts` |
 | 100 | `src/services/tabelas/adminService.ts` |
 | 1 | `src/services/tabelas/rhService.ts` |
+| 1 | `src/utils/quemDecide.ts` |
 | 1 | `supabase/functions/adiantamento-salarial/index.ts` |
 | 100 | `supabase/functions/admin-usuarios/index.ts` |
 | 100 | `supabase/functions/alertas-dp/index.ts` |
@@ -6056,6 +6061,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | outra execução do autofix está ativa (${LOCK}) | `scripts/autofix/run.mjs` |
 | tsc quebrou na linha de base:\n${baseTsc.raw.slice(0, 1500)} | `scripts/autofix/run.mjs` |
 | ${metodo} ${caminho} -> ${r.status} | `scripts/ci/actions-kpi.mjs` |
+| DATABASE_URL ausente: o banco não foi conferido | `scripts/ci/banco-pendente.mjs` |
+| a lista oficial está vazia | `scripts/ci/banco-pendente.mjs` |
+| bloco  | `scripts/ci/banco-pendente.mjs` |
+| não achei quando ${arquivo} entrou na main | `scripts/ci/banco-pendente.mjs` |
+| não consegui ler o registro de migrations do banco | `scripts/ci/banco-pendente.mjs` |
+| o registro de migrations veio vazio | `scripts/ci/banco-pendente.mjs` |
 | network disabled in fixture | `scripts/ci/branch-hygiene-runtime.unit.mjs` |
 | PR sem headRefName | `scripts/ci/branch-podaveis.mjs` |
 | a lista de PRs abertas não é um array | `scripts/ci/branch-podaveis.mjs` |
@@ -6267,13 +6278,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Selecione uma empresa | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | Nada a exportar — gere a matriz salarial primeiro. | `src/components/pcs/PcsEquidadeTab.tsx` |
 | Esta pesquisa é identificada e o seu login não está ligado a um colaborador. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
-| Nenhuma pesquisa selecionada. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
-| Responda pelo menos uma pergunta. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
-| ; import { Badge } from  | `src/components/ponto/AssinarEspelhoDialog.tsx` |
-| Divergência detectada: hash não bate | `src/components/ponto/AssinarEspelhoDialog.tsx` |
-| ; import { pontoOfflineService, type OfflineRegistro } from  | `src/components/ponto/BatidasRecusadas.tsx` |
-| O navegador bloqueou a cópia. Selecione o texto manualmente. | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
-| … +943 linhas — lista completa em `context.json` | |
+| … +948 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6366,7 +6371,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13437 testes em 1201 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13466 testes em 1206 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6411,14 +6416,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/trainingImages/__tests__/trainingImages.test.ts` | 39 | caminhos do bucket training-images · monta o caminho canônico por tipos de conteúdo · recusa identificadores que quebrariam o escopo do tenant · valida o caminho contra a empresa (isolamento multiempresa) … |
 | `src/hooks/__tests__/useMedidaIntegracoes.test.ts` | 38 | teto do Art. 474 da CLT · recusa suspensão acima de 30 dias citando o artigo · aceita exatamente o teto e recusa dias ausentes ou não inteiros · não interfere em tipo que não é suspensão … |
 | `src/lib/__tests__/organogramaTree.test.ts` | 37 | normalizeText · lowercases and strips accents · countTree · counts departamentos and colaboradores recursively … |
+| `src/services/__tests__/bancoHorasService.test.ts` | 37 | bancoHorasService · listarPorColaborador · queries banco_horas for the given colaboradorId · returns data from supabase … |
 | `src/services/__tests__/lgpdService.test.ts` | 37 | lgpdService.listarConsentimentos · returns consentimentos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
-| `src/services/__tests__/bancoHorasService.test.ts` | 36 | bancoHorasService · listarPorColaborador · queries banco_horas for the given colaboradorId · returns data from supabase … |
+| `src/services/__tests__/despesaService.test.ts` | 36 | despesaService — escritas e storage · cancelarPropria chama a função do banco e repassa o motivo da recusa · criar: aplica defaults de status/tipo e retorna o registro · criar: lança quando insert não retorna registro … |
 | `src/components/__tests__/AprovacaoLocal.test.ts` | 35 | chaveLocal / estado vazio · normaliza ids nulos e monta a chave colaborador x ciclo · estadoLocalVazio nao traz decisao nem historico · ler/gravar/limpar … |
 | `src/components/__tests__/Motor360.test.tsx` | 35 | 360 · pesos aprovados · são exatamente Gestor 60 · Pares 25 · Auto 10 · Subordinados 5 · somam 100% e estão centralizados (nenhum número solto no motor) · 360 · cálculo ponderado … |
 | `src/components/turnos/__tests__/turnosMetricas.test.ts` | 35 | turnosMetricas · horários · converte HH:MM em minutos e rejeita valor inválido · faz o turno virar o dia quando a saída é menor que a entrada · desconta o intervalo da duração líquida … |
 | `src/services/__tests__/beneficioService.test.ts` | 35 | beneficioService.listar · returns data and total without filters · returns empty data when null · applies empresa_id filter when provided in filters … |
 | `src/services/__tests__/canalContabilidadeService.test.ts` | 35 | canalContabilidadeService.listContatos · returns contacts ordered by nome · returns empty array when data is null · throws on DB error … |
-| `src/services/__tests__/despesaService.test.ts` | 35 | despesaService — escritas e storage · criar: aplica defaults de status/tipo e retorna o registro · criar: lança quando insert não retorna registro · aprovar: exige empresaId … |
 | `src/components/__tests__/PremiacoesComum.test.ts` | 33 | métricas por campanha · soma orçamento comprometido pelo aprovado e cai no calculado quando falta · conta participantes distintos e ignora repetição do mesmo colaborador · devolve percentuais nulos (sem divisão inválida) quando não há orçamento nem cálculo … |
 | `src/components/__tests__/StatusFeedback.test.tsx` | 33 | status — estados e leitura · reconhece os três estados e isola qualquer outro valor · a coluna é texto livre: o código não assume o valor do banco · status — transições permitidas e proibidas … |
 | `src/services/__tests__/integracaoService.test.ts` | 33 | cnabService.getConfig · returns config when found · returns null when no config exists · queries cnab_configuracoes with limit 1 … |
@@ -6461,21 +6466,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/MetasOKRsDerivacoes.test.tsx` | 26 | metasComum — situação derivada (nunca uma coluna do banco) · status encerrado → concluída · prazo vencido e não concluída → atrasada (mesma regra do módulo) · progresso abaixo do ritmo decorrido → em risco … |
 | `src/components/__tests__/NineBox360.test.tsx` | 26 | fase E · consolidação 360 dos feedbacks persistidos · agrupa por categoria e aplica os pesos aprovados (4,26) · mapeia os tipos para as quatro categorias (inclui variações) · sem gestor não classifica, mesmo com as demais categorias presentes … |
 | `src/components/__tests__/NineBoxDerivacoes.test.tsx` | 26 | nineBoxComum — classificação (regra original preservada) · mantém os limiares do componente anterior · a tolerância a valor vazio saiu daqui: quem valida é  · nomeia os nove quadrantes com a leitura de posição … |
+| `src/services/__tests__/horaExtraService.test.ts` | 26 | horaExtraService.listar · returns records without empresa filter · returns empty array when data is null · applies empresa_id filter when provided … |
 | `src/services/__tests__/pontoService.test.ts` | 26 | pontoService.getSettings · returns settings for empresa · returns null when no settings found · throws on DB error … |
 | `src/utils/__tests__/safeError.test.ts` | 26 | safeErrorMessage · returns fallback for null/undefined error · returns custom fallback when specified · returns user-friendly message for duplicate key error … |
 | `src/components/__tests__/CNABDialog.test.tsx` | 25 | CNABDialog · renders Exportar Bancário trigger button · renders Pagamento de Salários dialog title · renders Código do Banco label … |
 | `src/components/__tests__/CriacaoFeedbackIntegracao.test.ts` | 25 | textoOuNulo · apara e converte vazio em nulo · assinaturaFeedback (identifica a TENTATIVA) · é estável e ignora a ordem das chaves … |
 | `src/components/__tests__/PontoDashboardCards.test.tsx` | 25 | PontoEquipeStatusCard · conta jornada pela última batida do colaborador · avisa quando não há colaborador ativo vinculado · PontoBancoHorasCard … |
 | `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 25 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
+| `src/services/__tests__/batidasPontoService.test.ts` | 25 | batidasPontoService.listar · returns batidas for colaborador · returns empty array when data is null · filters by colaborador_id … |
 | `src/services/__tests__/contratoService.test.ts` | 25 | contratoService.listar · returns all contratos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
-| `src/services/__tests__/horaExtraService.test.ts` | 25 | horaExtraService.listar · returns records without empresa filter · returns empty array when data is null · applies empresa_id filter when provided … |
 | `supabase/functions/_shared/promo-tarefas/envelope.test.ts` | 25 | lerChaves: vazio nao devolve chave nenhuma (fail-closed) · lerChaves: formato v1 (texto e virgula) continua valendo · lerChaves: JSON com nomes · lerChaves: JSON por sistema vira sistema.nome … |
 | `src/calculators/__tests__/calculatorExtra.test.ts` | 24 | calcularProRata · full month (30 days) equals salarioBase · half month (15 days) = salarioBase / 2 · single day = salarioBase / 30 … |
 | `src/components/__tests__/PortalDocumentosTab.test.tsx` | 24 | PortalDocumentosTab · renders Gestão de Documentos title · renders Enviar Novo button · shows loading spinner when loading … |
 | `src/components/treinamentos/__tests__/trilhasDerivacoes.test.ts` | 24 | título, nível e status · lê titulo ou nome (as duas colunas existentes) · traduz os três níveis reais e nunca inventa · distingue ativo=false de ativo ausente … |
 | `src/hooks/__tests__/validators.test.ts` | 24 | required · rejeita null, undefined e string vazia · aceita valores presentes, incluindo 0 e false · isValidEmail … |
 | `src/services/__tests__/avaliacaoCriacaoSegura.test.ts` | 24 | flag do Nine-Box desligada NÃO bloqueia a escrita de UUID real · criarFeedbackSeguro chama a RPC com IDs reais · finalizarFeedback chama a RPC com feedback real · finalizarFeedback sem auditoria NÃO é aceito como persistência confirmada … |
-| `src/services/__tests__/batidasPontoService.test.ts` | 24 | batidasPontoService.listar · returns batidas for colaborador · returns empty array when data is null · filters by colaborador_id … |
 | `src/services/__tests__/vinculoService.test.ts` | 24 | vinculoService.contarPassagensPorColaboradores · retorna objeto vazio sem chamar o supabase quando não há ids · faz UMA única query .in() para N colaboradores (sem N+1) · 1 vínculo => quantidadePassagens 1, quantidadeRecontratacoes 0 … |
 | `src/utils/__tests__/esocialXmlGenerator.test.ts` | 24 | gerarXmlESocial · returns valid XML declaration · wraps output in eSocial root element · uses testing environment by default (tpAmb=2) … |
 | `src/components/__tests__/AdmissoesDashboard.test.tsx` | 23 | AdmissoesDashboard · renders Total Iniciadas KPI · renders Em Andamento KPI · renders Finalizadas KPI … |
@@ -6670,7 +6675,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
-| … +901 linhas — lista completa em `context.json` | | |
+| … +906 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1678,
+ "migrations": 1682,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "272 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "274 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -296,6 +296,7 @@
   "calendario_horas_uteis_entre",
   "calendario_somar_horas_uteis",
   "calendario_versao_lista",
+  "cancelar_despesa_propria",
   "candidatura_na_minha_empresa",
   "carga_valor_aceito",
   "cargos_leitura",
@@ -463,6 +464,7 @@
   "fn_atualizar_status_ferias_diario",
   "fn_audit_biometric_failure",
   "fn_auto_generate_training_certificate",
+  "fn_banco_horas_pessoa_da_empresa",
   "fn_batida_de_correcao",
   "fn_batida_desconsiderar",
   "fn_calculate_periodo_aquisitivo",
@@ -474,6 +476,7 @@
   "fn_colaborador_conclui_cadastro",
   "fn_colaborador_liga_cargo",
   "fn_colaborador_sync_cargo_texto",
+  "fn_colaborador_vinculo_protegido",
   "fn_colaboradores_conferencia_protege",
   "fn_comissao_cargo_publicar",
   "fn_comissao_colaborador_publicar",
@@ -484,6 +487,7 @@
   "fn_consolidar_batidas",
   "fn_create_default_onboarding_tasks",
   "fn_departamento_mesma_empresa",
+  "fn_despesa_decisao_protegida",
   "fn_despesa_propria_so_comprovante",
   "fn_devolver_vinculos_empresa",
   "fn_documentos_afastamento_validacao",
@@ -493,11 +497,13 @@
   "fn_fila_dlq_check",
   "fn_folha_itens_bloquear_pos_pagamento",
   "fn_folha_optimistic_lock",
+  "fn_hora_extra_decisao_protegida",
   "fn_importar_colaboradores_bitrix",
   "fn_importar_pessoas_carga_unica",
   "fn_legado_people_hub_protege",
   "fn_link_gov_br_account",
   "fn_pensoes_set_empresa",
+  "fn_ponto_aprovacao_vale_o_aprovado",
   "fn_ponto_rep_funcionario_cpf_last4",
   "fn_processar_workflow_admissao",
   "fn_promocao_corrige_historico",
@@ -557,6 +563,7 @@
   "handle_new_user_role",
   "has_role",
   "hash_pii",
+  "identidade_e_minha",
   "impedir_alteracao_afastamento_encerrado",
   "impedir_alteracao_aso_emitido",
   "impedir_alteracao_batida_em_periodo_fechado",
@@ -693,6 +700,7 @@
   "qa198_folha_consolidar",
   "qa198_folha_esta_completa",
   "qa198_folha_itens",
+  "quem_pediu",
   "recibos_ferias_validar",
   "reconcile_training_image",
   "reconciliar_afdt",
@@ -745,6 +753,7 @@
   "sincronizar_consolidacao_avaliacao",
   "situacao_aprovacao",
   "solicitar_adiantamento_13_ferias",
+  "sou_esta_pessoa",
   "sou_o_colaborador",
   "sou_ocupante_do_cargo",
   "sst_cat_dashboard",
@@ -995,6 +1004,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "audit_ajustes_ponto",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "ajustes_ponto",
+   "funcao": "log_audit_change"
+  },
+  {
+   "nome": "trg_zz_ponto_aprovacao_vale_o_aprovado",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "ajustes_ponto",
+   "funcao": "fn_ponto_aprovacao_vale_o_aprovado"
+  },
+  {
    "nome": "tr_asos_auto_marcar_agendamento",
    "quando": "after",
    "evento": "update of status",
@@ -1175,6 +1198,20 @@
    "evento": "insert",
    "tabela": "auth.users",
    "funcao": "handle_new_user_role"
+  },
+  {
+   "nome": "audit_banco_horas",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "banco_horas",
+   "funcao": "log_audit_change"
+  },
+  {
+   "nome": "trg_banco_horas_pessoa_da_empresa",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "banco_horas",
+   "funcao": "fn_banco_horas_pessoa_da_empresa"
   },
   {
    "nome": "tr_audit_biometric_failure",
@@ -1791,6 +1828,20 @@
    "evento": "update",
    "tabela": "desligamentos",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "audit_despesas",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "despesas",
+   "funcao": "log_audit_change"
+  },
+  {
+   "nome": "trg_despesa_decisao_protegida",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "despesas",
+   "funcao": "fn_despesa_decisao_protegida"
   },
   {
    "nome": "trg_despesa_propria_so_comprovante",
@@ -3046,6 +3097,13 @@
    "funcao": "increment_version"
   },
   {
+   "nome": "trg_zz_ponto_aprovacao_vale_o_aprovado",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "registros_ponto",
+   "funcao": "fn_ponto_aprovacao_vale_o_aprovado"
+  },
+  {
    "nome": "update_registros_ponto_updated_at",
    "quando": "before",
    "evento": "update",
@@ -3128,6 +3186,20 @@
    "evento": "update",
    "tabela": "solicitacoes_ajuste_ponto",
    "funcao": "fn_ajuste_ponto_decisao"
+  },
+  {
+   "nome": "audit_solicitacoes_hora_extra",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "solicitacoes_hora_extra",
+   "funcao": "log_audit_change"
+  },
+  {
+   "nome": "trg_hora_extra_decisao_protegida",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "solicitacoes_hora_extra",
+   "funcao": "fn_hora_extra_decisao_protegida"
   },
   {
    "nome": "update_solicitacoes_hora_extra_updated_at",
@@ -6009,7 +6081,10 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "audit_ajustes_ponto",
+    "trg_zz_ponto_aprovacao_vale_o_aprovado"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -8939,6 +9014,24 @@
      "tipo": "permissive"
     },
     {
+     "nome": "decide_por_outro_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "decide_por_outro_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "decide_por_outro_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "empresa_banco_horas",
      "comando": "all",
      "para": "authenticated",
@@ -8986,7 +9079,10 @@
    "usada_em_edges": [
     "processar-ponto"
    ],
-   "triggers": [],
+   "triggers": [
+    "audit_banco_horas",
+    "trg_banco_horas_pessoa_da_empresa"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16556,7 +16652,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 10,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "adiantamento-salarial",
     "alertas-dp",
@@ -23538,6 +23634,24 @@
    "rls": true,
    "policies": [
     {
+     "nome": "decide_por_outro_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "decide_por_outro_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "decide_por_outro_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "despesas_tenant",
      "comando": "all",
      "para": "authenticated",
@@ -23596,6 +23710,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "audit_despesas",
+    "trg_despesa_decisao_protegida",
     "trg_despesa_propria_so_comprovante",
     "trg_despesas_log"
    ],
@@ -56066,6 +56182,7 @@
     "tr_bloquear_aprovacao_ponto_sem_rh",
     "tr_gerar_hash_ponto",
     "tr_increment_version_ponto",
+    "trg_zz_ponto_aprovacao_vale_o_aprovado",
     "update_registros_ponto_updated_at"
    ],
    "sem_rls": false,
@@ -58657,6 +58774,24 @@
    "rls": true,
    "policies": [
     {
+     "nome": "decide_por_outro_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "decide_por_outro_exclui",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "decide_por_outro_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "tenant_solicitacoes_hora_extra",
      "comando": "all",
      "para": "authenticated",
@@ -58691,6 +58826,8 @@
    "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
+    "audit_solicitacoes_hora_extra",
+    "trg_hora_extra_decisao_protegida",
     "update_solicitacoes_hora_extra_updated_at"
    ],
    "sem_rls": false,
@@ -68867,6 +69004,11 @@
    "usada_em": 1
   },
   {
+   "nome": "cancelar_despesa_propria",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "check_account_lockout",
    "definida": true,
    "usada_em": 1
@@ -69189,7 +69331,7 @@
   {
    "nome": "get_user_roles",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "get_user_scope_empresas",

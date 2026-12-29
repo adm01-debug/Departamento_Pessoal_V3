@@ -1634,9 +1634,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/portal/PortalRegimentoCard.tsx",
+    "src/pages/DespesasPage.tsx",
     "src/pages/PortalPage.tsx"
    ],
    "coberto_por_testes": 1
@@ -3490,7 +3491,7 @@
    "hooks_exportados": [
     "usePontoMelhorado"
    ],
-   "linhas": 166,
+   "linhas": 171,
    "dominio": "hooks",
    "tabelas": [
     "solicitacoes_ajuste_ponto"
