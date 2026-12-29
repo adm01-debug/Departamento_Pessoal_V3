@@ -693,6 +693,7 @@ jobs:
                       20261219140100_consignado_margem_rpc.sql \
           20261219150000_rpc_substituir_folha_transacional.sql \
           20261219170000_encerramento_empresa_lgpd.sql \
+          20261226230000_exclusao_logica_com_trilha.sql \
           20261220170000_fix_chave_evento_colaborador_atualizado.sql \
           20261220180000_fix_ferias_evento_sem_coluna_tipo.sql \
           20261221110000_secdef_rpc_prova_autorizacao.sql \
@@ -713,7 +714,6 @@ jobs:
           20261227150000_avisos_exame_backup_ip_e_cargos.sql \
           20261227160000_gravacoes_que_falhavam.sql \
           20261227170000_editar_feriado_volta_a_gravar.sql
-          20261225110000_comissao_regras_cargo_pessoa.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

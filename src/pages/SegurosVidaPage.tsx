@@ -893,9 +893,8 @@ export default function SegurosVidaPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir seguro de vida?</AlertDialogTitle>
             <AlertDialogDescription>
-              A apólice {excluirAlvo?.seguradora ? `"${excluirAlvo.seguradora}"` : ''} será excluída permanentemente,
-              junto com todos os sinistros, beneficiários e colaboradores vinculados a ela. Esta ação não pode ser
-              desfeita.
+              A apólice {excluirAlvo?.seguradora ? `"${excluirAlvo.seguradora}"` : ''} será excluída, junto com todos os
+              sinistros, beneficiários e colaboradores vinculados a ela. O RH pode restaurar em Registros excluídos.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

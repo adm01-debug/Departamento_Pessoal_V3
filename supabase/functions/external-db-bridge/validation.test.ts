@@ -355,8 +355,8 @@ Deno.test("listas: sanidade e disjunção", () => {
   // qa154_encerrar_empresa (etapa 154 — encerra/arquiva a empresa numa
   // transacao: carimba data e motivo, desativa, revoga os vinculos em
   // user_empresas e grava a auditoria; SECURITY DEFINER com guarda is_admin()
-  // por dentro). Chamada so pela tela /empresas. Subir este numero exige
 <<<<<<< HEAD
+  // por dentro). Chamada so pela tela /empresas. Subir este numero exige
   // justificar a RPC nova. 143 -> 148: comissao por cargo e pessoa
   // (20261225110000: listar por colaborador e regras, salvar, encerrar e
   // arquivar; todas checam comissao_pode_ajustar() por dentro). 148 -> 149: reativar empresa
@@ -364,15 +364,17 @@ Deno.test("listas: sanidade e disjunção", () => {
   // e comissao_pode_ver (20261227140000), que so responde sim ou nao. 151 -> 152:
   // corrigir_batida_ponto (20261227160000), RH e gestor, sempre com motivo. As quatro conferem por dentro.
   ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 152, "rpc allowlist com tamanho esperado");
-||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
+  // por dentro). Chamada so pela tela /empresas. Subir este numero exige
   // justificar a RPC nova.
   ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 143, "rpc allowlist com tamanho esperado");
 =======
-  // justificar a RPC nova. 143 -> 148: comissao por cargo e pessoa
-  // (20261225110000: listar por colaborador e regras, salvar, encerrar e
-  // arquivar; todas checam comissao_pode_ajustar() por dentro).
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 148, "rpc allowlist com tamanho esperado");
->>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
+  // por dentro). Chamada so pela tela /empresas. 143 -> 145:
+  // listar_registros_excluidos e restaurar_registro_excluido (trilha de
+  // exclusoes, tela /registros-excluidos; pode_gerir_rh/is_admin por dentro e a
+  // tabela sem acesso direto). Subir este numero exige justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 145, "rpc allowlist com tamanho esperado");
+>>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

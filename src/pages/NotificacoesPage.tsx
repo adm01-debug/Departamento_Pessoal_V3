@@ -83,6 +83,7 @@ export default function NotificacoesPage() {
   const [filtroTipo, setFiltroTipo] = useState('todos');
   const [filtroStatus, setFiltroStatus] = useState('todas');
   const [busca, setBusca] = useState('');
+<<<<<<< HEAD
   const {
     notificacoes: notificacoesHook,
     naoLidas,
@@ -91,6 +92,17 @@ export default function NotificacoesPage() {
     limparAntigas,
     limpandoAntigas,
   } = useNotificacoes();
+||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
+  const {
+    notificacoes: notificacoesHook,
+    naoLidas,
+    gerarNotificacoesAutomaticas,
+    isGerando,
+    limparAntigas,
+  } = useNotificacoes();
+=======
+  const { notificacoes: notificacoesHook, naoLidas, gerarNotificacoesAutomaticas, isGerando } = useNotificacoes();
+>>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
 
   // Realtime subscription for instant notifications
   useEffect(() => {
@@ -225,6 +237,7 @@ export default function NotificacoesPage() {
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
             </Button>
+<<<<<<< HEAD
             <ConfirmDialog
               trigger={
                 <Button variant="outline" size="sm" className="rounded-xl font-body">
@@ -244,6 +257,13 @@ export default function NotificacoesPage() {
               }}
               pendente={limpandoAntigas}
             />
+||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
+            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">
+              <Trash2 className="h-4 w-4 mr-1" />
+              Limpar Antigas
+            </Button>
+=======
+>>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
             {naoLidas > 0 && (
               <MutationButton
                 mutation={marcarTodasLidas}

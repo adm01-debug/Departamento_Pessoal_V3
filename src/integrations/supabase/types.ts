@@ -25327,7 +25327,6 @@ export type Database = {
       }
     }
     Functions: {
-<<<<<<< HEAD
       arquivar_comissao_regra: {
         Args: { _regra_id: string }
         Returns: undefined
@@ -25597,33 +25596,6 @@ export type Database = {
         Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
         Returns: string
       }
-||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
-=======
-      arquivar_comissao_regra: {
-        Args: { _regra_id: string }
-        Returns: undefined
-      }
-      comissao_percentual_efetivo: {
-        Args: { _empresa_id: string; _colaborador_id: string; _data?: string | null }
-        Returns: Json
-      }
-      comissao_por_colaborador: {
-        Args: { _empresa_id: string }
-        Returns: Json
-      }
-      comissao_regras_listar: {
-        Args: { _empresa_id: string }
-        Returns: Json
-      }
-      encerrar_comissao_regra: {
-        Args: { _regra_id: string; _fim: string }
-        Returns: undefined
-      }
-      salvar_comissao_regra: {
-        Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
-        Returns: string
-      }
->>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       dp_telemetria_listar: {
         Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
         Returns: {
@@ -26457,6 +26429,26 @@ export type Database = {
         }[]
       }
       limpar_govbr_states_expirados: { Args: never; Returns: undefined }
+      listar_registros_excluidos: {
+        Args: {
+          p_antes_de?: number
+          p_empresa_id: string
+          p_limite?: number
+          p_tabela?: string
+        }
+        Returns: {
+          em_cascata: boolean
+          excluido_em: string
+          excluido_por_nome: string
+          id: number
+          registro_id: string
+          restaurado_em: string
+          restauravel: boolean
+          rotulo: string
+          tabela: string
+        }[]
+      }
+      restaurar_registro_excluido: { Args: { p_id: number }; Returns: number }
       listar_auditoria: {
         Args: {
           p_acao?: string

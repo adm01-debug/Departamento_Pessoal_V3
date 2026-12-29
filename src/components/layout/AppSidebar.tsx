@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  ArchiveRestore,
   Database,
   Repeat,
   ServerCog,
@@ -86,18 +87,12 @@ interface MenuItem {
   color: string;
   /** Rota sob AdminRoute: item some do menu para quem não é admin. */
   adminOnly?: boolean;
-<<<<<<< HEAD
   /** Item `adminOnly` que o RH também vê (quem tem leitura da folha). */
   tambemRh?: boolean;
   /** Também para quem o administrador autorizou a ajustar comissão. */
   tambemComissao?: boolean;
   /** Permissão exigida pela rota (`PermissionRoute`): sem ela o item some do menu. */
   permissao?: string;
-||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
-=======
-  /** Item `adminOnly` que o papel RH tambem ve. */
-  tambemRh?: boolean;
->>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
 }
 interface MenuGroup {
   id: string;
@@ -217,7 +212,6 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: Wallet, label: 'Folha de Pagamento', path: '/folha', color: 'text-success', permissao: 'folha.read' },
       { icon: Gift, label: 'Benefícios', path: '/beneficios', color: 'text-warning' },
-<<<<<<< HEAD
       {
         icon: Percent,
         label: 'Comissões',
@@ -227,10 +221,6 @@ export const menuGroups: MenuGroup[] = [
         tambemRh: true,
         tambemComissao: true,
       },
-||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
-=======
-      { icon: Percent, label: 'Comissões', path: '/comissoes', color: 'text-success', adminOnly: true, tambemRh: true },
->>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
       { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
       { icon: Receipt, label: 'Despesas', path: '/despesas', color: 'text-destructive' },
       {
@@ -303,8 +293,23 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
       { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
+<<<<<<< HEAD
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
+||||||| parent of 506117aa4e (feat: exclusão lógica com trilha e restauração)
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
+      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
+=======
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
+      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
+      {
+        icon: ArchiveRestore,
+        label: 'Registros Excluídos',
+        path: '/registros-excluidos',
+        color: 'text-primary',
+        adminOnly: true,
+      },
+>>>>>>> 506117aa4e (feat: exclusão lógica com trilha e restauração)
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
@@ -761,32 +766,9 @@ export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed 
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut, isAdmin } = useAuth();
-<<<<<<< HEAD
   const { pode } = usePermissions();
   const veComissao = useVeComissao(!!user && !isAdmin && !pode('folha', 'read'));
   const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode, veComissao), [isAdmin, pode, veComissao]);
-||||||| parent of 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
-  const visibleGroups = useMemo(
-    () =>
-      isAdmin
-        ? menuGroups
-        : menuGroups
-            .map((group) => ({ ...group, items: group.items.filter((item) => !item.adminOnly) }))
-            .filter((group) => group.items.length > 0),
-    [isAdmin]
-  );
-=======
-  const ehRh = user?.roles?.includes('rh') ?? false;
-  const visibleGroups = useMemo(
-    () =>
-      isAdmin
-        ? menuGroups
-        : menuGroups
-            .map((group) => ({ ...group, items: group.items.filter((i) => !i.adminOnly || (i.tambemRh && ehRh)) }))
-            .filter((group) => group.items.length > 0),
-    [isAdmin, ehRh]
-  );
->>>>>>> 3a03288376 (feat(comissao): percentual por cargo e por pessoa, com vigencia e tela propria)
   const { isInstallable, installApp } = usePWA();
 
   const handleLogout = async () => {
