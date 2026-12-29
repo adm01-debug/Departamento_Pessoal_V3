@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f206094b0f937c34d92e52581dc6b900a98ab8e1` (2026-12-29T11:27:27Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5eb96d89ad75a1ea50a7c076b3a42dc7268f857f` (2026-12-29T12:36:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2821), SQL (1763), Markdown (471), JavaScript (320), Shell (76), JSON (64), YAML (58), Python (9)
+- linguagens: TypeScript (2822), SQL (1781), Markdown (471), JavaScript (321), Shell (76), JSON (64), YAML (58), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5645 |
-| arquivos_codigo | 3149 |
-| linhas_codigo | 604335 |
+| arquivos_total | 5665 |
+| arquivos_codigo | 3151 |
+| linhas_codigo | 604619 |
 | rotas | 126 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 770 |
 | hooks | 161 |
 | edge_functions | 80 |
-| tabelas | 461 |
-| migrations | 1666 |
-| cron_jobs | 45 |
-| testes | 1250 |
+| tabelas | 462 |
+| migrations | 1678 |
+| cron_jobs | 46 |
+| testes | 1252 |
 | workflows | 23 |
 | scripts | 308 |
 | docs_md | 471 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (643), src/pages (119), src/contexts (3)
 - hooks: src/hooks (139), src/components (11), src/contexts (4)
 - servicos_logica: src/services (119), src/utils (47), src/lib (31)
-- testes: co-localizado (__tests__) (1000), co-localizado (*.test) (182), e2e/ (38)
+- testes: co-localizado (__tests__) (1001), co-localizado (*.test) (183), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -388,6 +388,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `lovable-purge-lock-conflicts` 15 3 * * * (20260712222151_51c839c6-b3da-4861-afdc-3000fbbfcd7e.sql)
 - `lovable-purge-security-data` 0 * * * * (20260712222151_51c839c6-b3da-4861-afdc-3000fbbfcd7e.sql)
 - `notificar-ferias-pagamento-d5` 0 11 * * 1-5 (20260723121100_ab96c1dd-5f9e-48e3-8540-f31915b8a419.sql)
+- `notificar-ferias-sem-aprovacao` 0 11 * * 1-5 (20261228150000_aviso_ferias_sem_aprovacao.sql)
 - `pii-access-anomaly-daily` 15 6 * * * (20261013130000_fix_broken_cron_jobs.sql)
 - `purge_expired_idempotency_keys_daily` 15 3 * * * (20260712202243_a08e07a3-e8ff-4ca2-90c9-a2119f0b21b1.sql)
 - `purge-idempotency-daily` 0 3 * * * (20260712215808_8c16ff4b-eb80-4fbb-a8c6-c15c62ed93c7.sql)
@@ -425,7 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 13 — ex.: cbo, cnae, curriculos_arquivos
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 84 — ex.: admissao_tokens, admissoes, afastamentos
+- tabelas_com_drift_migration_vs_types: 85 — ex.: admissao_tokens, admissoes, afastamentos
 - rpcs_sem_definicao: 6 — ex.: complete_admission_esocial_event, drenar_fila_limpeza_lgpd, fail_admission_esocial_event
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 20 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
@@ -435,8 +436,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39853 nós · 88920 arestas · 3615 comunidades · grafo do commit `f206094b`
-- comunidades maiores: react (605), card.tsx (595), @tanstack/react-query (580), useEmpresas (529), cn (521), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (388), vitest (375), createErrorResponse (349), react-router-dom (242), framer-motion (209)
+- 39927 nós · 88989 arestas · 3730 comunidades · grafo do commit `5eb96d89`
+- comunidades maiores: useEmpresas (772), lucide-react (656), @tanstack/react-query (559), react (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (479), vitest (407), ref_node_fs (377), createErrorResponse (302), ref_node_path (246), supabase/types.ts (225)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -445,13 +446,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (20)
 - package-lock.json (17)
-- scripts/automation.config.json (14)
-- .github/workflows/ci.yml (13)
+- scripts/automation.config.json (15)
+- .github/workflows/ci.yml (14)
 - docs/auditoria-design/PLANO-150.md (13)
 - inventario/estado/rotas.json (12)
-- src/integrations/supabase/types.ts (11)
-- supabase/functions/external-db-bridge/validation.ts (11)
-- src/schemas/tableColumns.ts (10)
+- src/integrations/supabase/types.ts (12)
+- src/schemas/tableColumns.ts (11)
+- supabase/functions/external-db-bridge/validation.ts (10)
 - src/components/ponto/PontoClockRegister.tsx (9)
 - src/services/edgeFunctionsService.ts (9)
 - supabase/functions/external-db-bridge/validation.test.ts (9)
@@ -720,6 +721,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-29 `5eb96d8` feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)
 - 2026-12-29 `f206094` feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)
 - 2026-12-29 `b504789` feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)
 - 2026-12-29 `e009ca2` chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)
@@ -734,7 +736,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `9128fb5` chore: inventario do estado real [auto] (#2130)
 - 2026-12-28 `16770fb` chore: atualiza o grafo do Graphify [auto] (#2089)
 - 2026-12-27 `6f809ec` fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)
-- 2026-12-27 `b3fea17` fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

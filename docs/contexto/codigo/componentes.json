@@ -11028,7 +11028,7 @@
     "ColaboradorFormPage"
    ],
    "export_default": "ColaboradorFormPage",
-   "linhas": 578,
+   "linhas": 584,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",

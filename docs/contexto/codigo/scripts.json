@@ -2008,7 +2008,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 562,
+   "linhas": 547,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_REPOSITORY",
@@ -2258,7 +2258,7 @@
   {
    "arquivo": "scripts/healthcheck.sh",
    "descricao": "============================================================================ E-095 · Healthcheck de ambiente — Departamento Pessoal",
-   "linhas": 355,
+   "linhas": 377,
    "env": [],
    "npm_scripts": [],
    "workflows": [

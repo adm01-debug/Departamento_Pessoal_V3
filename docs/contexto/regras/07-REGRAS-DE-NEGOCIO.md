@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f206094b0f` · branch `main` · 2026-12-29 11:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5eb96d89ad` · branch `main` · 2026-12-29 12:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4824 linhas — lista completa em `context.json` | | |
+| … +4833 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1229,7 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `corrigir_batida_ponto` | Esta batida já foi corrigida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `corrigir_batida_ponto` | A correção é igual à batida atual. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `fn_ajuste_ponto_decisao` | O pedido de ajuste nao muda de pessoa nem de empresa | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| … +377 linhas — lista completa em `context.json` | | |
+| … +390 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5836,6 +5836,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `OR (t.reminders_enviados = 1 AND t.created_at <= now() - interval '5 days')` | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `OR cg.alerta_vencimento_enviado_em < now() - interval '3 days')` | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
+| `WHERE LEAST((m + interval '1 month')::date, v_ferias.data_inicio)` | `supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql` |
+| `interval '1 month') AS m` | `supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql` |
+| `v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;` | `supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -6361,8 +6364,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
+| `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13429 testes em 1199 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13437 testes em 1201 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6666,7 +6670,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
-| … +899 linhas — lista completa em `context.json` | | |
+| … +901 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

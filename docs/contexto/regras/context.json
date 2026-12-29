@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f206094b0f937c34d92e52581dc6b900a98ab8e1",
+  "sha": "5eb96d89ad75a1ea50a7c076b3a42dc7268f857f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 11:36 UTC",
-  "files_total": 5664,
-  "code_files": 4910,
-  "code_lines": 727573
+  "generated_at": "2026-12-29 12:43 UTC",
+  "files_total": 5684,
+  "code_files": 4930,
+  "code_lines": 728616
  },
  "version": "1.3.2",
- "facts_hash": "cb227d4378a96f3a",
+ "facts_hash": "14016740168c6023",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -413,10 +413,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1763,
-   ".ts": 1481,
+   ".sql": 1781,
+   ".ts": 1482,
    ".tsx": 1340,
-   ".mjs": 293,
+   ".mjs": 294,
    ".js": 15,
    ".cjs": 12,
    ".py": 9
@@ -19480,11 +19480,11 @@
     ],
     "constraints": [
      "CONSTRAINT \"chk_folhas_pagamento_tipo\" CHECK (((\"tipo\" IS NULL) OR (\"tipo\" = ANY (ARRAY['mensal'::\"text\", '13_primeira'::\"text\", '13_segunda'::\"text\", 'ferias'::\"text\", 'rescisao'::\"text\", 'adiantamento'::\"text\", 'complementar'::\"text\", 'pro_labore'::\"text\"]))))",
-     "constraint chk_folhas_totais_nao_negativos CHECK (((COALESCE(\"total_proventos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"total_descontos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"total_liquido\", (0)::numeric) >= (0)::numeric))) NOT VALID",
      "constraint folhas_pagamento_empresa_comp_tipo_unique UNIQUE (\"empresa_id\", \"competencia\", \"tipo\")",
      "constraint folhas_pagamento_pkey PRIMARY KEY (\"id\")",
      "constraint folhas_pagamento_created_by_fkey FOREIGN KEY (\"created_by\") REFERENCES \"auth\".\"users\"(\"id\") ON DELETE SET NULL",
-     "constraint folhas_pagamento_empresa_id_fkey FOREIGN KEY (\"empresa_id\") REFERENCES \"public\".\"empresas\"(\"id\")"
+     "constraint folhas_pagamento_empresa_id_fkey FOREIGN KEY (\"empresa_id\") REFERENCES \"public\".\"empresas\"(\"id\")",
+     "constraint chk_folhas_totais_nao_negativos CHECK ( COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0 AND COALESCE(total_liquido, 0) >= 0 ) NOT VALID"
     ],
     "src": "supabase/rebaseline/20260831_corrected_public.sql",
     "comment": "",
@@ -21038,11 +21038,11 @@
      }
     ],
     "constraints": [
-     "constraint chk_holerites_valores_nao_negativos CHECK (((COALESCE(\"total_proventos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"total_descontos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"liquido\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"valor_inss\", (0)::numeric) >= (0)::numeric) AND (C …",
      "constraint holerites_folha_id_colaborador_id_key UNIQUE (\"folha_id\", \"colaborador_id\")",
      "constraint holerites_pkey PRIMARY KEY (\"id\")",
      "constraint holerites_colaborador_id_fkey FOREIGN KEY (\"colaborador_id\") REFERENCES \"public\".\"colaboradores\"(\"id\") ON DELETE CASCADE",
-     "constraint holerites_folha_id_fkey FOREIGN KEY (\"folha_id\") REFERENCES \"public\".\"folhas_pagamento\"(\"id\") ON DELETE CASCADE"
+     "constraint holerites_folha_id_fkey FOREIGN KEY (\"folha_id\") REFERENCES \"public\".\"folhas_pagamento\"(\"id\") ON DELETE CASCADE",
+     "constraint chk_holerites_valores_nao_negativos CHECK ( COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0 AND COALESCE(liquido, 0) >= 0 AND COALESCE(valor_inss, 0) >= 0 AND COALESCE(valor_irrf, 0) >= 0 AND COALESCE(valor_fgts, 0) >= 0 ) NOT VALID"
     ],
     "src": "supabase/rebaseline/20260831_corrected_public.sql",
     "comment": "[P0-001] RLS tenant-scoped. Acesso direto só authenticated da empresa.",
@@ -43766,6 +43766,77 @@
     "constraints": [],
     "src": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
     "comment": "Cargo de cada pessoa e desde quando vale. So entra linha. Numa data, vale a ultima registrada entre as que ja tinham comecado: ela substitui o que foi registrado antes para dali em diante.",
+    "origin": "migration"
+   },
+   "folha_liquido_negativo": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "folha_id",
+      "type": "uuid NOT NULL REFERENCES public.folhas_pagamento(id)",
+      "fk": "folhas_pagamento.id",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "colaborador_id",
+      "type": "uuid NOT NULL REFERENCES public.colaboradores(id)",
+      "fk": "colaboradores.id",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id)",
+      "fk": "empresas.id",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "valor_liquido",
+      "type": "numeric(14,2) NOT NULL CHECK (valor_liquido < 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "causas",
+      "type": "jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "decisao",
+      "type": "text NOT NULL CHECK (length(btrim(decisao)) >= 10)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "decidido_por",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     },
+     {
+      "name": "decidido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+    "comment": "Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -67607,12 +67678,12 @@
     "tables": []
    },
    "solicitar_adiantamento_13_ferias": {
-    "args": "\"p_ferias_id\" \"uuid\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_ferias_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_ferias RECORD; v_ano INT; v_salario NUMERIC; v_meses NUMERIC; v_valor NUMERIC; v_ja_existe BOOLEAN; v_uid UUID := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '42501'; END IF; SELECT f.*, c.salario_base AS c_salario, c.data_admissao AS c_admissao INTO v_ferias FROM public.ferias f JOIN public.colaboradores c ON c.id = f.colaborador_id WHERE f.id = p_ferias_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Férias não encontrada' USING ERRCODE = 'P0002'; END IF; IF NOT ( public.has_role(v_uid, 'admin'::app_role) OR EXISTS (SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_ferias.empresa_id) OR EXISTS (SEL …",
     "raises": [
      "Não autenticado",
@@ -82053,6 +82124,30 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
+    "name": "parametros_fiscais_divisor_hora_data_uk",
+    "table": "parametros_fiscais",
+    "columns": "vigencia_inicio",
+    "unique": true,
+    "where": "WHERE tipo = 'divisor_hora'",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "name": "parametros_fiscais_jornada_data_uk",
+    "table": "parametros_fiscais",
+    "columns": "vigencia_inicio",
+    "unique": true,
+    "where": "WHERE tipo = 'jornada_semanal'",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "name": "folha_liquido_negativo_folha_ix",
+    "table": "folha_liquido_negativo",
+    "columns": "folha_id, colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -82741,6 +82836,12 @@
     "schedule": "40 5 * * *",
     "body": "SELECT public.refresh_passivo_trabalhista()",
     "src": "supabase/migrations/20261217045000_passivo_trabalhista_sem_fanout.sql"
+   },
+   {
+    "job": "notificar-ferias-sem-aprovacao",
+    "schedule": "0 11 * * 1-5",
+    "body": "SELECT public.notificar_ferias_sem_aprovacao();",
+    "src": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql"
    },
    {
     "job": "promo-tarefas-varrer-atrasos",
@@ -84778,6 +84879,18 @@
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
    "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
    "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
+   "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql",
+   "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.verify.sql",
+   "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
+   "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.verify.sql",
+   "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
+   "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
+   "supabase/migrations/20261228140000_jornada_padrao_por_data.sql",
+   "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql",
+   "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
+   "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.verify.sql",
+   "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+   "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql",
    "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
@@ -84807,6 +84920,12 @@
    "supabase/rollback/20261026090000_ciclos_exclusao_autorizada_rollback.sql",
    "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql",
    "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql",
+   "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
+   "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
+   "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
+   "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
+   "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
+   "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
    "supabase/seeds/bancos_seed.sql",
    "supabase/seeds/cargos_seed.sql",
    "supabase/seeds/cbos_seed.sql",
@@ -85301,6 +85420,7 @@
    "colaboradores_conferencia": "forced",
    "user_empresas_arquivo": "enabled",
    "colaborador_cargos_historico": "forced",
+   "folha_liquido_negativo": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -101020,6 +101140,110 @@
    },
    {
     "kind": "revoke",
+    "privs": "execute",
+    "object": "folha_provisoria_nao_fecha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "definir_divisor_hora",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "definir_divisor_hora",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "definir_jornada_padrao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "definir_jornada_padrao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_ferias_sem_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_liquido_negativo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "folha_liquido_negativo",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_liquidos_negativos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_liquido_negativo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "folha_liquidos_negativos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_liquido_negativo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_negativa_nao_fecha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
@@ -104643,6 +104867,71 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
+    "function": "folha_provisoria_nao_fecha",
+    "msg": "Folha provisória: recalcule com a tabela oficial antes de fechar.",
+    "src": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql"
+   },
+   {
+    "function": "definir_divisor_hora",
+    "msg": "Só administrador ou RH de todas as empresas muda o divisor da hora.",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "function": "definir_divisor_hora",
+    "msg": "Informe a data de início e um divisor entre 150 e 220.",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "function": "definir_divisor_hora",
+    "msg": "Escreva o motivo da mudança (pelo menos 10 letras).",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "function": "definir_jornada_padrao",
+    "msg": "Só administrador ou RH de todas as empresas muda a jornada padrão.",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "function": "definir_jornada_padrao",
+    "msg": "Informe a data de início e de 20 a 44 horas por semana.",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "function": "definir_jornada_padrao",
+    "msg": "Escreva o motivo da mudança (pelo menos 10 letras).",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "function": "folha_liquidos_negativos",
+    "msg": "Sem permissão para esta folha.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Sem permissão para esta folha.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Esta folha já foi encerrada.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Escreva o que foi decidido (pelo menos 10 letras).",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Esta pessoa não está com líquido negativo nesta folha.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "folha_negativa_nao_fecha",
+    "msg": "Folha não encerrada: % pessoa(s) com líquido negativo sem decisão do RH.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -106043,31 +106332,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Férias não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Sem permissão",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Prazo legal expirado (Lei 4.749/65 Art. 2º §2º: solicitar até 31/jan de %)",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Colaborador já recebeu adiantamento do 13º em %",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "sst_cat_dashboard",
     "msg": "Acesso negado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -106516,6 +106780,31 @@
     "function": "finalizar_feedback",
     "msg": "potencial_obrigatorio_para_gestor",
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Não autenticado",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Férias não encontrada",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Sem permissão",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Prazo legal expirado (Lei 4.749/65 Art. 2º §2º: solicitar até 31/jan de %)",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Colaborador já recebeu adiantamento do 13º em %",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
    }
   ],
   "seed": [
@@ -106885,6 +107174,7 @@
    "column:batidas_ponto.desconsiderada_em": "Correcao: a batida continua guardada e deixa de contar no dia.",
    "column:batidas_ponto.desconsiderada_por": "Conta de quem corrigiu.",
    "column:batidas_ponto.substituida_por": "Batida que vale no lugar desta.",
+   "table:folha_liquido_negativo": "Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -123390,7 +123680,7 @@
   {
    "module": "e2e",
    "files": 38,
-   "lines": 3463,
+   "lines": 3464,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -123456,8 +123746,8 @@
   },
   {
    "module": "scripts",
-   "files": 352,
-   "lines": 61120,
+   "files": 353,
+   "lines": 61269,
    "tables": [
     "a",
     "anexos",
@@ -124164,8 +124454,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 273,
-   "lines": 33763,
+   "files": 274,
+   "lines": 33844,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -124286,6 +124576,7 @@
     "react-hook-form",
     "react-router-dom",
     "sonner",
+    "typescript",
     "vitest",
     "zustand"
    ],
@@ -124623,7 +124914,7 @@
   {
    "module": "src/pages",
    "files": 195,
-   "lines": 67617,
+   "lines": 67623,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -124916,7 +125207,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10763,
+   "lines": 10774,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -126002,8 +126293,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1666,
-   "lines": 130728,
+   "files": 1678,
+   "lines": 131376,
    "tables": [
     "colaboradores",
     "documentos",
@@ -126137,8 +126428,8 @@
   },
   {
    "module": "supabase/rollback",
-   "files": 11,
-   "lines": 1649,
+   "files": 17,
+   "lines": 1796,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -126155,7 +126446,13 @@
     "supabase/rollback/20261025090000_ninebox_aprovacao_autoria_rollback.sql",
     "supabase/rollback/20261026090000_ciclos_exclusao_autorizada_rollback.sql",
     "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql",
-    "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql"
+    "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql",
+    "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
+    "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
+    "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
+    "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
+    "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
+    "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql"
    ]
   },
   {
@@ -132416,6 +132713,7 @@
     "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
     "scripts/tests/contexto-publicacao.test.mjs",
     "scripts/tests/healthcheck-papel.test.mjs",
+    "scripts/tests/healthcheck-pausado.test.mjs",
     "scripts/tests/run-sql-diag-guard.test.mjs"
    ],
    "PERIMETER_SNAPSHOT_PATH": [
@@ -134702,6 +135000,7 @@
    "folha_calculos",
    "folha_competencias",
    "folha_eventos_auditoria",
+   "folha_liquido_negativo",
    "folha_pagamento",
    "folha_rubricas",
    "folhas",
@@ -144027,6 +144326,10 @@
    {
     "file": "supabase/rebaseline/20260831_storage_remediation.sql",
     "value": "rh"
+   },
+   {
+    "file": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
+    "value": "admin"
    }
   ],
   "comments": [
@@ -161965,11 +162268,6 @@
    {
     "table": "folhas_pagamento",
     "column": "(tabela)",
-    "rule": "constraint chk_folhas_totais_nao_negativos CHECK (((COALESCE(\"total_proventos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"total_descontos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"total_liquido\", (0)::numeric) >= (0)::numeric))) NOT VALID"
-   },
-   {
-    "table": "folhas_pagamento",
-    "column": "(tabela)",
     "rule": "constraint folhas_pagamento_empresa_comp_tipo_unique UNIQUE (\"empresa_id\", \"competencia\", \"tipo\")"
    },
    {
@@ -161986,6 +162284,11 @@
     "table": "folhas_pagamento",
     "column": "(tabela)",
     "rule": "constraint folhas_pagamento_empresa_id_fkey FOREIGN KEY (\"empresa_id\") REFERENCES \"public\".\"empresas\"(\"id\")"
+   },
+   {
+    "table": "folhas_pagamento",
+    "column": "(tabela)",
+    "rule": "constraint chk_folhas_totais_nao_negativos CHECK ( COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0 AND COALESCE(total_liquido, 0) >= 0 ) NOT VALID"
    },
    {
     "table": "formacoes_academicas",
@@ -162860,11 +163163,6 @@
    {
     "table": "holerites",
     "column": "(tabela)",
-    "rule": "constraint chk_holerites_valores_nao_negativos CHECK (((COALESCE(\"total_proventos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"total_descontos\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"liquido\", (0)::numeric) >= (0)::numeric) AND (COALESCE(\"valor_inss\", (0)::numeric) >= (0)::numeric) AND (C …"
-   },
-   {
-    "table": "holerites",
-    "column": "(tabela)",
     "rule": "constraint holerites_folha_id_colaborador_id_key UNIQUE (\"folha_id\", \"colaborador_id\")"
    },
    {
@@ -162881,6 +163179,11 @@
     "table": "holerites",
     "column": "(tabela)",
     "rule": "constraint holerites_folha_id_fkey FOREIGN KEY (\"folha_id\") REFERENCES \"public\".\"folhas_pagamento\"(\"id\") ON DELETE CASCADE"
+   },
+   {
+    "table": "holerites",
+    "column": "(tabela)",
+    "rule": "constraint chk_holerites_valores_nao_negativos CHECK ( COALESCE(total_proventos, 0) >= 0 AND COALESCE(total_descontos, 0) >= 0 AND COALESCE(liquido, 0) >= 0 AND COALESCE(valor_inss, 0) >= 0 AND COALESCE(valor_irrf, 0) >= 0 AND COALESCE(valor_fgts, 0) >= 0 ) NOT VALID"
    },
    {
     "table": "homologacoes_rescisao",
@@ -176121,6 +176424,51 @@
     "table": "colaborador_cargos_historico",
     "column": "registrado_em",
     "rule": "default clock_timestamp()"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "folha_id",
+    "rule": "obrigatório; FK → folhas_pagamento.id"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "colaborador_id",
+    "rule": "obrigatório; FK → colaboradores.id"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "valor_liquido",
+    "rule": "obrigatório; CHECK valor_liquido < 0"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "causas",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "decisao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "decidido_por",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "folha_liquido_negativo",
+    "column": "decidido_em",
+    "rule": "default now()"
    },
    {
     "table": "chave_mestra_registro",
@@ -200946,6 +201294,18 @@
     "line": "v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;"
    },
    {
+    "file": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
+    "line": "WHERE LEAST((m + interval '1 month')::date, v_ferias.data_inicio)"
+   },
+   {
+    "file": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
+    "line": "interval '1 month') AS m"
+   },
+   {
+    "file": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
+    "line": "v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -204028,6 +204388,26 @@
    {
     "file": "scripts/tests/healthcheck-papel.test.mjs",
     "name": "função ainda na versão anterior logo após o merge: espera e aprova quando a nova chega"
+   },
+   {
+    "file": "scripts/tests/healthcheck-pausado.test.mjs",
+    "name": "pausa avisada: diz "
+   },
+   {
+    "file": "scripts/tests/healthcheck-pausado.test.mjs",
+    "name": "pausa avisada não esconde falha do banco ou das funções"
+   },
+   {
+    "file": "scripts/tests/healthcheck-pausado.test.mjs",
+    "name": "pausa sem aviso reprova e diz que é pausa"
+   },
+   {
+    "file": "scripts/tests/healthcheck-pausado.test.mjs",
+    "name": "aviso de pausa ligado não aceita outra falha: ${caso}"
+   },
+   {
+    "file": "scripts/tests/healthcheck-pausado.test.mjs",
+    "name": "site de volta com o aviso esquecido: confere normalmente e lembra de tirar"
    },
    {
     "file": "scripts/tests/inventario-banco.test.mjs",
@@ -229064,6 +229444,18 @@
    {
     "file": "src/contexts/__tests__/NotificationContext.test.tsx",
     "name": "info calls toast.info"
+   },
+   {
+    "file": "src/hooks/__tests__/abasDaUrl.contrato.test.ts",
+    "name": "abas guardadas no endereço"
+   },
+   {
+    "file": "src/hooks/__tests__/abasDaUrl.contrato.test.ts",
+    "name": "toda aba da tela está na lista de quem a comanda"
+   },
+   {
+    "file": "src/hooks/__tests__/abasDaUrl.contrato.test.ts",
+    "name": "a conferência enxerga as telas, e acusa a aba esquecida"
    },
    {
     "file": "src/hooks/__tests__/calculo13Payload.test.ts",
@@ -278354,12 +278746,12 @@
     "tables": []
    },
    "solicitar_adiantamento_13_ferias": {
-    "args": "\"p_ferias_id\" \"uuid\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_ferias_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_ferias RECORD; v_ano INT; v_salario NUMERIC; v_meses NUMERIC; v_valor NUMERIC; v_ja_existe BOOLEAN; v_uid UUID := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '42501'; END IF; SELECT f.*, c.salario_base AS c_salario, c.data_admissao AS c_admissao INTO v_ferias FROM public.ferias f JOIN public.colaboradores c ON c.id = f.colaborador_id WHERE f.id = p_ferias_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Férias não encontrada' USING ERRCODE = 'P0002'; END IF; IF NOT ( public.has_role(v_uid, 'admin'::app_role) OR EXISTS (SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_ferias.empresa_id) OR EXISTS (SEL …",
     "raises": [
      "Não autenticado",
@@ -287278,6 +287670,71 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
+    "function": "folha_provisoria_nao_fecha",
+    "msg": "Folha provisória: recalcule com a tabela oficial antes de fechar.",
+    "src": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql"
+   },
+   {
+    "function": "definir_divisor_hora",
+    "msg": "Só administrador ou RH de todas as empresas muda o divisor da hora.",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "function": "definir_divisor_hora",
+    "msg": "Informe a data de início e um divisor entre 150 e 220.",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "function": "definir_divisor_hora",
+    "msg": "Escreva o motivo da mudança (pelo menos 10 letras).",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "function": "definir_jornada_padrao",
+    "msg": "Só administrador ou RH de todas as empresas muda a jornada padrão.",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "function": "definir_jornada_padrao",
+    "msg": "Informe a data de início e de 20 a 44 horas por semana.",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "function": "definir_jornada_padrao",
+    "msg": "Escreva o motivo da mudança (pelo menos 10 letras).",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "function": "folha_liquidos_negativos",
+    "msg": "Sem permissão para esta folha.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Sem permissão para esta folha.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Esta folha já foi encerrada.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Escreva o que foi decidido (pelo menos 10 letras).",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "registrar_liquido_negativo",
+    "msg": "Esta pessoa não está com líquido negativo nesta folha.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "function": "folha_negativa_nao_fecha",
+    "msg": "Folha não encerrada: % pessoa(s) com líquido negativo sem decisão do RH.",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -288678,31 +289135,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Férias não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Sem permissão",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Prazo legal expirado (Lei 4.749/65 Art. 2º §2º: solicitar até 31/jan de %)",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "solicitar_adiantamento_13_ferias",
-    "msg": "Colaborador já recebeu adiantamento do 13º em %",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "sst_cat_dashboard",
     "msg": "Acesso negado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -289151,6 +289583,31 @@
     "function": "finalizar_feedback",
     "msg": "potencial_obrigatorio_para_gestor",
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Não autenticado",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Férias não encontrada",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Sem permissão",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Prazo legal expirado (Lei 4.749/65 Art. 2º §2º: solicitar até 31/jan de %)",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "solicitar_adiantamento_13_ferias",
+    "msg": "Colaborador já recebeu adiantamento do 13º em %",
+    "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
    }
   ],
   "db_generated": [
@@ -298126,6 +298583,13 @@
      "authenticated: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_itens.folha_id AND public.pode_gerir_rh(f.empresa_id) )"
     ]
    },
+   "folha_liquido_negativo": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "folha_lock_conflicts": {
     "rls": "enabled",
     "SELECT": [
@@ -303097,6 +303561,8 @@
    "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
+   "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+   "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -319296,6 +319762,110 @@
    },
    {
     "kind": "revoke",
+    "privs": "execute",
+    "object": "folha_provisoria_nao_fecha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "definir_divisor_hora",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "definir_divisor_hora",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "definir_jornada_padrao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "definir_jornada_padrao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_ferias_sem_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_liquido_negativo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "folha_liquido_negativo",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_liquidos_negativos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_liquido_negativo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "folha_liquidos_negativos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_liquido_negativo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_negativa_nao_fecha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
@@ -322063,6 +322633,7 @@
    "colaboradores_conferencia",
    "user_empresas_arquivo",
    "colaborador_cargos_historico",
+   "folha_liquido_negativo",
    "feedbacks_360_aprovacoes_gestor",
    "feedbacks_360_consolidacoes"
   ],
@@ -324038,6 +324609,7 @@
    "colaboradores_conferencia": [],
    "user_empresas_arquivo": [],
    "colaborador_cargos_historico": [],
+   "folha_liquido_negativo": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -325377,6 +325949,11 @@
     "colaboradores_conferencia",
     "valor_escolhido",
     "text"
+   ],
+   [
+    "folha_liquido_negativo",
+    "valor_liquido",
+    "numeric(14,2)"
    ],
    [
     "tarefa_config",
@@ -327368,13 +327945,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `solicitar_adiantamento_13_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `sst_cat_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -327880,7 +328450,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "433/522 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "433/523 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
   ]
  },
  "manual": [],
@@ -328253,7 +328823,7 @@
   },
   "e2e/authenticated/admin-operacao.spec.ts": {
    "path": "e2e/authenticated/admin-operacao.spec.ts",
-   "lines": 59,
+   "lines": 60,
    "is_test": true,
    "rule_comments": [
     "As RPCs são admin-only; o setup autenticado deve estar logado como admin."
@@ -333269,7 +333839,7 @@
   },
   "scripts/ci/github-settings-guard.mjs": {
    "path": "scripts/ci/github-settings-guard.mjs",
-   "lines": 562,
+   "lines": 547,
    "exports": [
     "function assinaturaDe"
    ],
@@ -333312,7 +333882,10 @@
    ],
    "rule_comments": [
     "W04: o GET /repos so devolve os campos de merge para quem tem permissao push/admin.",
-    ")`, 200, 'resposta sem os campos de merge: o token nao tem permissao push/admin para le-los');"
+    ")`, 200, 'resposta sem os campos de merge: o token nao tem permissao push/admin para le-los');",
+    "Cada regra pelo nome, se esta ligada, em que ramo e o que exige: contar so a quantidade nao",
+    "acusaria alguem desligar a regra sem apaga-la. A guarda so compara; nunca escreve em regra.",
+    "O GitHub so mostra quem pode pular a regra a quem pode edita-la. Sem o campo, e ponto cego."
    ],
    "doc": "!/usr/bin/env node",
    "temporal": [
@@ -333322,7 +333895,7 @@
   },
   "scripts/ci/github-settings-guard.unit.mjs": {
    "path": "scripts/ci/github-settings-guard.unit.mjs",
-   "lines": 353,
+   "lines": 407,
    "params": [
     {
      "name": "TITULO",
@@ -333360,6 +333933,9 @@
      "name": "GUARD",
      "value": "'github-actions[bot]'"
     }
+   ],
+   "rule_comments": [
+    "* Uma regra do baseline como a API devolve no detalhe. */"
    ]
   },
   "scripts/ci/issue-rotativa.mjs": {
@@ -335397,6 +335973,21 @@
     "função ainda na versão anterior logo após o merge: espera e aprova quando a nova chega"
    ]
   },
+  "scripts/tests/healthcheck-pausado.test.mjs": {
+   "path": "scripts/tests/healthcheck-pausado.test.mjs",
+   "lines": 89,
+   "is_test": true,
+   "env": [
+    "PATH"
+   ],
+   "tests": [
+    "pausa avisada: diz ",
+    "pausa avisada não esconde falha do banco ou das funções",
+    "pausa sem aviso reprova e diz que é pausa",
+    "aviso de pausa ligado não aceita outra falha: ${caso}",
+    "site de volta com o aviso esquecido: confere normalmente e lembra de tirar"
+   ]
+  },
   "scripts/tests/inventario-banco.test.mjs": {
    "path": "scripts/tests/inventario-banco.test.mjs",
    "lines": 394,
@@ -335652,7 +336243,7 @@
   },
   "scripts/tests/workflows-contract.test.mjs": {
    "path": "scripts/tests/workflows-contract.test.mjs",
-   "lines": 270,
+   "lines": 291,
    "is_test": true,
    "rule_comments": [
     "W97c: carrega required checks do baseline para detectar jobs que podem ficar skipped",
@@ -374941,6 +375532,23 @@
    ],
    "doc": "Validators para useActionStateHelper Funções utilitárias para validação de formulários"
   },
+  "src/hooks/__tests__/abasDaUrl.contrato.test.ts": {
+   "path": "src/hooks/__tests__/abasDaUrl.contrato.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "no: ts.JsxOpeningLikeElement",
+     "body": "const atributo = no.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText() === 'value'); const inicial = atributo && ts.isJsxAttribute(atributo) ? atributo.initializer : undefined; if (!inicial) return undefined; return ts.isStringLiteral(inicial) ? inicial.text : inicial.getText().replace(/^\\{|\\}$/g, '');"
+    }
+   ],
+   "tests": [
+    "abas guardadas no endereço",
+    "toda aba da tela está na lista de quem a comanda",
+    "a conferência enxerga as telas, e acusa a aba esquecida"
+   ]
+  },
   "src/hooks/__tests__/calculo13Payload.test.ts": {
    "path": "src/hooks/__tests__/calculo13Payload.test.ts",
    "lines": 48,
@@ -384001,7 +384609,7 @@
   },
   "src/pages/ColaboradorFormPage.tsx": {
    "path": "src/pages/ColaboradorFormPage.tsx",
-   "lines": 578,
+   "lines": 584,
    "exports": [
     "function ColaboradorFormPage"
    ],
@@ -390651,7 +391259,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4568,
+   "lines": 4579,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -428657,6 +429265,63 @@
    "path": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
    "lines": 8
   },
+  "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql": {
+   "path": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql",
+   "lines": 41
+  },
+  "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.verify.sql": {
+   "path": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.verify.sql",
+   "lines": 10
+  },
+  "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql": {
+   "path": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
+   "lines": 151,
+   "temporal": [
+    "WHERE LEAST((m + interval '1 month')::date, v_ferias.data_inicio)",
+    "interval '1 month') AS m"
+   ]
+  },
+  "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.verify.sql": {
+   "path": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.verify.sql",
+   "lines": 17
+  },
+  "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql": {
+   "path": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
+   "lines": 84
+  },
+  "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql": {
+   "path": "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
+   "lines": 18
+  },
+  "supabase/migrations/20261228140000_jornada_padrao_por_data.sql": {
+   "path": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql",
+   "lines": 65
+  },
+  "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql": {
+   "path": "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql",
+   "lines": 9
+  },
+  "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql": {
+   "path": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
+   "lines": 54,
+   "temporal": [
+    "v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;"
+   ]
+  },
+  "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.verify.sql": {
+   "path": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.verify.sql",
+   "lines": 7
+  },
+  "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql": {
+   "path": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+   "lines": 169,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql": {
+   "path": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
+   "lines": 23,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql": {
    "path": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
    "lines": 43,
@@ -428823,6 +429488,33 @@
   "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql": {
    "path": "supabase/rollback/20261028090000_ninebox_justificativa_historico_rollback.sql",
    "lines": 30
+  },
+  "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql": {
+   "path": "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
+   "lines": 5
+  },
+  "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql": {
+   "path": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
+   "lines": 107,
+   "role_checks": [
+    "admin"
+   ]
+  },
+  "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql": {
+   "path": "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
+   "lines": 8
+  },
+  "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql": {
+   "path": "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
+   "lines": 6
+  },
+  "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql": {
+   "path": "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
+   "lines": 4
+  },
+  "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql": {
+   "path": "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
+   "lines": 17
   },
   "supabase/seeds/bancos_seed.sql": {
    "path": "supabase/seeds/bancos_seed.sql",
@@ -429154,10 +429846,58 @@
   }
  },
  "git": {
-  "sha": "f206094b0f937c34d92e52581dc6b900a98ab8e1",
+  "sha": "5eb96d89ad75a1ea50a7c076b3a42dc7268f857f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5eb96d8",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/healthcheck.yml",
+     ".github/workflows/post-deploy-smoke.yml",
+     ".gitleaksignore",
+     "docs/auditoria/atualizacao-2026-12-14/orfaos.md",
+     "docs/auditoria/estado/WORKFLOWS_STATUS.md",
+     "e2e/authenticated/admin-operacao.spec.ts",
+     "scripts/automation.config.json",
+     "scripts/ci/github-settings-baseline.json",
+     "scripts/ci/github-settings-guard.mjs",
+     "scripts/ci/github-settings-guard.unit.mjs",
+     "scripts/healthcheck.sh",
+     "scripts/tests/healthcheck-pausado.test.mjs",
+     "scripts/tests/workflows-contract.test.mjs",
+     "src/hooks/__tests__/abasDaUrl.contrato.test.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/ColaboradorFormPage.tsx",
+     "src/pages/ESocialPage.tsx",
+     "src/pages/EmpresaFormPage.tsx",
+     "src/schemas/tableColumns.ts",
+     "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql",
+     "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.verify.sql",
+     "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
+     "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.verify.sql",
+     "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
+     "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
+     "supabase/migrations/20261228140000_jornada_padrao_por_data.sql",
+     "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql",
+     "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
+     "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.verify.sql",
+     "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+     "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
+     "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
+     "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
+     "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
+     "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
+     "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
+     "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql"
+    ]
+   },
    {
     "sha": "f206094",
     "date": "2026-12-29",
@@ -430420,30 +431160,6 @@
      "src/main.tsx",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "0315f3b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "scripts/automation.config.json",
-     "scripts/tests/asserts-cadastro-bitrix.sql",
-     "scripts/tests/fixtures-cadastro-bitrix.sql",
-     "scripts/tests/migrations-cadastro-bitrix.sh",
-     "scripts/tests/migrations-p0-zz-comissao-regras.sh",
-     "src/integrations/supabase/types.ts",
-     "src/schemas/tableColumns.ts",
-     "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql",
-     "supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.verify.sql",
-     "supabase/migrations/20261225120000_folha_ponto_restritos_rh.sql",
-     "supabase/migrations/20261225120000_folha_ponto_restritos_rh.verify.sql",
-     "supabase/migrations/20261225130000_carga_colaboradores_bitrix.sql",
-     "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
-     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
-     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -430456,15 +431172,19 @@
     6
    ],
    [
-    "package.json",
-    5
-   ],
-   [
     "src/integrations/supabase/types.ts",
     5
    ],
    [
-    "package-lock.json",
+    "package.json",
+    5
+   ],
+   [
+    ".github/workflows/ci.yml",
+    4
+   ],
+   [
+    ".gitleaksignore",
     4
    ],
    [
@@ -430472,12 +431192,20 @@
     4
    ],
    [
+    "src/schemas/tableColumns.ts",
+    4
+   ],
+   [
+    "package-lock.json",
+    4
+   ],
+   [
     "src/components/ponto/PontoClockRegister.tsx",
     4
    ],
    [
-    "src/schemas/tableColumns.ts",
-    4
+    "scripts/healthcheck.sh",
+    3
    ],
    [
     "src/components/ponto/ImportarAFDTDialog.tsx",
@@ -430513,18 +431241,6 @@
    ],
    [
     "tailwind.config.js",
-    3
-   ],
-   [
-    ".gitleaksignore",
-    3
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
-    3
-   ],
-   [
-    "src/pages/PontoKioskPage.tsx",
     3
    ]
   ]

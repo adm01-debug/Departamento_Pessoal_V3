@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1250,
+ "total": 1252,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1200
+  "unit": 1202
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1000
+   "arquivos": 1001
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 182
+   "arquivos": 183
   },
   {
    "padrao": "e2e/",
@@ -62,7 +62,7 @@
   {
    "arquivo": "e2e/authenticated/admin-operacao.spec.ts",
    "tipo": "e2e",
-   "linhas": 59,
+   "linhas": 60,
    "testa": [],
    "casos": 2
   },
@@ -392,11 +392,11 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "unit",
-   "linhas": 353,
+   "linhas": 407,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],
-   "casos": 22
+   "casos": 24
   },
   {
    "arquivo": "scripts/ci/issue-rotativa.unit.mjs",
@@ -652,6 +652,13 @@
    "casos": 5
   },
   {
+   "arquivo": "scripts/tests/healthcheck-pausado.test.mjs",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",
    "tipo": "unit",
    "linhas": 394,
@@ -732,9 +739,9 @@
   {
    "arquivo": "scripts/tests/workflows-contract.test.mjs",
    "tipo": "contrato",
-   "linhas": 270,
+   "linhas": 291,
    "testa": [],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/calculators/__tests__/adicionalNoturno.test.ts",
@@ -6252,6 +6259,13 @@
     "src/contexts/NotificationContext.tsx"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/hooks/__tests__/abasDaUrl.contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/calculo13Payload.test.ts",

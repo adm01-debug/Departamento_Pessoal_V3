@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1666,
+ "migrations": 1678,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -360,6 +360,8 @@
   "decrypt_dados_bancarios",
   "decrypt_dados_bancarios_tenant",
   "decrypt_pii",
+  "definir_divisor_hora",
+  "definir_jornada_padrao",
   "definir_tipo_dia_justificativa_relogio",
   "departamentos_leitura",
   "desvincular_funcionario_relogio",
@@ -513,6 +515,9 @@
   "fn_workflow_admissao_auto",
   "folha_conflict_stats",
   "folha_do_colaborador",
+  "folha_liquidos_negativos",
+  "folha_negativa_nao_fecha",
+  "folha_provisoria_nao_fecha",
   "fprog_touch_updated_at",
   "fwd_to_audit_unified",
   "garantir_rubrica_suspensao",
@@ -600,6 +605,7 @@
   "notificar_divergencias_afdt",
   "notificar_ferias_pagamento_d5",
   "notificar_ferias_reconciliacao_sla_baixo",
+  "notificar_ferias_sem_aprovacao",
   "onboarding_log_audit_change",
   "pagar_desligamento",
   "pcs_enquadramento",
@@ -705,6 +711,7 @@
   "registrar_auditoria_sst",
   "registrar_batida_ponto",
   "registrar_comunicado_ferias_coletivas",
+  "registrar_liquido_negativo",
   "registrar_pagamento_ferias",
   "rejeitar_despesa",
   "replace_monthly_provisions",
@@ -2360,11 +2367,25 @@
    "funcao": "enforce_folha_pagamento_hash"
   },
   {
+   "nome": "trg_folha_negativa_nao_fecha",
+   "quando": "before",
+   "evento": "insert or update of status",
+   "tabela": "folhas_pagamento",
+   "funcao": "folha_negativa_nao_fecha"
+  },
+  {
    "nome": "trg_folha_optimistic_lock",
    "quando": "before",
    "evento": "update",
    "tabela": "folhas_pagamento",
    "funcao": "fn_folha_optimistic_lock"
+  },
+  {
+   "nome": "trg_folha_provisoria_nao_fecha",
+   "quando": "before",
+   "evento": "insert or update of status",
+   "tabela": "folhas_pagamento",
+   "funcao": "folha_provisoria_nao_fecha"
   },
   {
    "nome": "trg_folhas_pagamento_status_transition",
@@ -2666,6 +2687,13 @@
    "evento": "insert or update or delete",
    "tabela": "onboarding_tarefas",
    "funcao": "onboarding_log_audit_change"
+  },
+  {
+   "nome": "audit_parametros_fiscais",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "parametros_fiscais",
+   "funcao": "log_audit_change"
   },
   {
    "nome": "tr_updated_at_parametros_sistema",
@@ -3520,6 +3548,11 @@
    "nome": "notificar-ferias-pagamento-d5",
    "agenda": "0 11 * * 1-5",
    "migration": "20260723121100_ab96c1dd-5f9e-48e3-8540-f31915b8a419.sql"
+  },
+  {
+   "nome": "notificar-ferias-sem-aprovacao",
+   "agenda": "0 11 * * 1-5",
+   "migration": "20261228150000_aviso_ferias_sem_aprovacao.sql"
   },
   {
    "nome": "pii-access-anomaly-daily",
@@ -34109,6 +34142,115 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "folha_liquido_negativo": {
+   "colunas": {
+    "causas": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "colaboradores"
+    },
+    "decidido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "decidido_por": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "decisao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "folha_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "folhas_pagamento"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "valor_liquido": {
+     "tipo": "numeric(14,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "folha_liquido_negativo_rh_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "folha_liquido_negativo_folha_ix",
+     "colunas": "folha_id, colaborador_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "colaborador_id->colaboradores",
+    "empresa_id->empresas",
+    "folha_id->folhas_pagamento"
+   ],
+   "criada_em": "20261228160000_folha_liquido_negativo_com_decisao.sql",
+   "colunas_types": {
+    "causas": "Json",
+    "colaborador_id": "string",
+    "decidido_em": "string",
+    "decidido_por": "string",
+    "decisao": "string",
+    "empresa_id": "string",
+    "folha_id": "string",
+    "id": "string",
+    "valor_liquido": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "folha_lock_conflicts": {
    "colunas": {
     "competencia": {
@@ -34940,7 +35082,9 @@
     "tr_updated_at_folhas",
     "trg_audit_folha",
     "trg_enforce_folha_pagamento_hash",
+    "trg_folha_negativa_nao_fecha",
     "trg_folha_optimistic_lock",
+    "trg_folha_provisoria_nao_fecha",
     "trg_folhas_pagamento_status_transition",
     "trg_impedir_alteracao_folha_fechada",
     "trg_proibir_delete_folha_fechada",
@@ -44819,6 +44963,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tipo": {
      "tipo": "text",
      "nn": true,
@@ -44871,7 +45022,18 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "parametros_fiscais_divisor_hora_data_uk",
+     "colunas": "vigencia_inicio",
+     "unico": true
+    },
+    {
+     "nome": "parametros_fiscais_jornada_data_uk",
+     "colunas": "vigencia_inicio",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20251216165741_dedf6534-1b03-46eb-83f9-c17869c12ab6.sql",
    "colunas_types": {
@@ -44889,12 +45051,16 @@
     "vigencia_inicio": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "motivo"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "audit_parametros_fiscais"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

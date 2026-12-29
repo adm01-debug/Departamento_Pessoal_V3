@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f206094b0f` · branch `main` · 2026-12-29 11:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5eb96d89ad` · branch `main` · 2026-12-29 12:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -238,6 +238,7 @@
 | `folha_competencias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `folha_eventos_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `folha_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `folha_liquido_negativo` | Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo. | 9 colunas | migration |
 | `folha_lock_conflicts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `folha_pagamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `folha_rubricas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -306,8 +307,7 @@
 | `migration_naming_audit` | [P1-023] Auditoria do padrão de naming YYYYMMDDHHMMSS_description. | 4 colunas | migration |
 | `motivos_afastamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `mv_refresh_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `nacionalidades` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| … +561 linhas — lista completa em `context.json` | | | |
+| … +562 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -625,7 +625,6 @@
 | segurança | função `rls_auto_enable` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `search_audit_unified` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sec_audit_policies` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `solicitar_adiantamento_13_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_cat_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_dashboard_sla` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_extintores_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -647,7 +646,8 @@
 | segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +35 linhas — lista completa em `context.json` | | |
+| segurança | função `validate_ponto_compliance` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +34 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -764,7 +764,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 433/522 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 433/523 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 

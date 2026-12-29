@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f206094b0f937c34d92e52581dc6b900a98ab8e1",
+  "commit": "5eb96d89ad75a1ea50a7c076b3a42dc7268f857f",
   "branch": "main",
-  "data_commit": "2026-12-29T11:27:27Z",
+  "data_commit": "2026-12-29T12:36:14Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5eb96d8",
+    "data": "2026-12-29",
+    "assunto": "feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)"
+   },
    {
     "sha": "f206094",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "22b0645",
     "data": "2026-12-27",
     "assunto": "feat(scripts): teste pós-publicação confere o usuário comum (#2079)"
-   },
-   {
-    "sha": "75d9db0",
-    "data": "2026-12-27",
-    "assunto": "fix(relatorio): relatório confere o papel de quem pede (#2077)"
    }
   ],
-  "arquivos_mudados_7d": 1321,
+  "arquivos_mudados_7d": 1350,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 162
+    "mudancas": 163
    },
    {
     "pasta": "src/components/avaliacao",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
@@ -231,14 +231,14 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
    {
@@ -262,12 +262,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/ColaboradorFormPage.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/SegurancaPage.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 8
+    "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/decisoes-e-gaps.md",
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5645,
-  "arquivos_codigo": 3149,
-  "linhas_codigo": 604335,
+  "arquivos_total": 5665,
+  "arquivos_codigo": 3151,
+  "linhas_codigo": 604619,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 770,
   "hooks": 161,
   "edge_functions": 80,
-  "tabelas": 461,
-  "migrations": 1666,
-  "cron_jobs": 45,
-  "testes": 1250,
+  "tabelas": 462,
+  "migrations": 1678,
+  "cron_jobs": 46,
+  "testes": 1252,
   "workflows": 23,
   "scripts": 308,
   "docs_md": 471
@@ -356,7 +356,7 @@
   },
   "e2e/authenticated": {
    "arquivos": 25,
-   "linhas": 2565
+   "linhas": 2566
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
@@ -1140,7 +1140,7 @@
   },
   "scripts/ci": {
    "arquivos": 20,
-   "linhas": 3706
+   "linhas": 3745
   },
   "scripts/db": {
    "arquivos": 2,
@@ -1287,8 +1287,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 30,
-   "linhas": 3547
+   "arquivos": 31,
+   "linhas": 3657
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1351,12 +1351,12 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 273,
-   "linhas": 33763
+   "arquivos": 274,
+   "linhas": 33844
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29298
+   "linhas": 29334
   },
   "src/lib": {
    "arquivos": 54,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 195,
-   "linhas": 67617
+   "linhas": 67623
   },
   "src/providers": {
    "arquivos": 6,
@@ -1380,7 +1380,7 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10763
+   "linhas": 10774
   },
   "src/services": {
    "arquivos": 251,
@@ -1446,11 +1446,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 27800
+   "linhas": 27836
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4568
+   "linhas": 4579
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1850,6 +1850,7 @@
    "notificacoes",
    "notificacoes_admissao",
    "onboarding_tarefas",
+   "parametros_fiscais",
    "pdi_plano_desenvolvimento",
    "pensoes",
    "periodos_aquisitivos",
