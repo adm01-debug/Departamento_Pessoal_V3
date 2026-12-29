@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1682,
+ "migrations": 1686,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -338,7 +338,9 @@
   "comissao_resolver",
   "consumir_pendencias_medida_no_holerite",
   "contrato_assinar_por_token",
+  "contrato_conferir_cpf",
   "contrato_consultar_por_token",
+  "contrato_endereco_de_quem_chama",
   "contrato_estender_expiracao",
   "contrato_gerar_token_assinatura",
   "contrato_lembretes_pendentes",
@@ -19984,6 +19986,13 @@
      "default": null,
      "ref": "empresas"
     },
+    "erros_cpf": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "expira_em": {
      "tipo": "timestamptz",
      "nn": true,
@@ -20139,6 +20148,7 @@
     "created_by": "string | null",
     "email_destinatario": "string | null",
     "empresa_id": "string",
+    "erros_cpf": "number",
     "expira_em": "string",
     "id": "string",
     "reminders_enviados": "number",

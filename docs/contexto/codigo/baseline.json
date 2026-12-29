@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33cca2e501812013e27c0daccd33ccacf35a92f5",
+  "commit": "6ec85c95c962ba32b996c4c15fcb21c4aabf6669",
   "branch": "main",
-  "data_commit": "2026-12-29T20:06:48Z",
+  "data_commit": "2026-12-29T17:49:47-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6ec85c9",
+    "data": "2026-12-29",
+    "assunto": "fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)"
+   },
    {
     "sha": "33cca2e",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "b3fea17",
     "data": "2026-12-27",
     "assunto": "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)"
-   },
-   {
-    "sha": "25ac9dc",
-    "data": "2026-12-27",
-    "assunto": "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)"
    }
   ],
-  "arquivos_mudados_7d": 1367,
+  "arquivos_mudados_7d": 1376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 109
+    "mudancas": 111
    },
    {
     "pasta": "src/components/dashboard",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -235,15 +235,15 @@
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5683,
-  "arquivos_codigo": 3160,
-  "linhas_codigo": 605439,
+  "arquivos_total": 5691,
+  "arquivos_codigo": 3161,
+  "linhas_codigo": 605645,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 161,
   "edge_functions": 80,
   "tabelas": 462,
-  "migrations": 1682,
+  "migrations": 1686,
   "cron_jobs": 46,
-  "testes": 1257,
+  "testes": 1258,
   "workflows": 24,
   "scripts": 310,
   "docs_md": 471
@@ -1356,7 +1356,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29384
+   "linhas": 29387
   },
   "src/lib": {
    "arquivos": 55,
@@ -1371,8 +1371,8 @@
    "linhas": 10297
   },
   "src/pages": {
-   "arquivos": 196,
-   "linhas": 67764
+   "arquivos": 197,
+   "linhas": 67911
   },
   "src/providers": {
    "arquivos": 6,
@@ -1380,7 +1380,7 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10774
+   "linhas": 10775
   },
   "src/services": {
    "arquivos": 251,
@@ -1412,7 +1412,7 @@
   },
   "supabase/functions": {
    "arquivos": 389,
-   "linhas": 49173
+   "linhas": 49228
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1446,11 +1446,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 27866
+   "linhas": 27869
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4579
+   "linhas": 4580
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

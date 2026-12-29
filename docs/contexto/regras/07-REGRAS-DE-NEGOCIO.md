@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33cca2e501` · branch `main` · 2026-12-29 20:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ec85c95c9` · branch `main` · 2026-12-29 20:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4833 linhas — lista completa em `context.json` | | |
+| … +4834 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1229,7 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `corrigir_batida_ponto` | A correção é igual à batida atual. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `fn_ajuste_ponto_decisao` | O pedido de ajuste nao muda de pessoa nem de empresa | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `fn_ajuste_ponto_decisao` | So a pessoa muda o proprio pedido, e enquanto ele esta pendente | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| … +407 linhas — lista completa em `context.json` | | |
+| … +409 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5842,6 +5842,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `WHERE LEAST((m + interval '1 month')::date, v_ferias.data_inicio)` | `supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql` |
 | `interval '1 month') AS m` | `supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql` |
+| `(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;` | `supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql` |
+| `(data_adm + (anos_completos * interval '1 year'))::DATE,` | `supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql` |
+| `AND n.created_at > now() - interval '7 days'` | `supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql` |
+| `WHERE l.ip_address = v_ip AND l.rpc_name = 'contrato_cpf_errado' AND l.created_at > now() - interval '1 hour') >= 20 THEN` | `supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql` |
 | `v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;` | `supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
@@ -5855,6 +5859,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_resta := p_horas * interval '1 hour';` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/rebaseline/20260902_secdef_authz_remediation.sql` |
+| `'expira_em', (now() + interval '10 minutes')` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
+| `(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
+| `(data_adm + (anos_completos * interval '1 year'))::DATE,` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
+| `AND n.created_at > now() - interval '7 days'` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
 
 ### H.3 Limites de paginação
 
@@ -6371,7 +6379,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13469 testes em 1206 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13478 testes em 1207 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6435,6 +6443,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/recrutamento/__tests__/novaVagaRascunho.test.ts` | 32 | validarEtapa · aceita um rascunho completo na etapa 1 · exige título, departamento, contratação, senioridade e modalidade · cobra o mínimo de 3 caracteres no título … |
 | `src/pages/__tests__/OnboardingParidade.test.tsx` | 32 | PARIDADE — progresso, conclusão e contadores (mesma fixture) · percentual: a regra nova é idêntica à antiga em TODOS os registros · contadores do topo batem com o cálculo antigo da aba de Admissões · a divisão das abas (em andamento) bate com a régua antiga da Jornada … |
 | `src/services/__tests__/whatsappService.test.ts` | 32 | whatsappService · getConfig · returns config data when found, sem a api_key · chave_configurada e false quando a empresa ainda nao tem chave … |
+| `supabase/functions/external-db-bridge/validation.test.ts` | 32 | tabela: injeção rejeitada · tabela: nomes legítimos aceitos · denylist: tabelas sensíveis presentes · colunas: injeção/subquery rejeitada … |
 | `src/components/__tests__/AuditoriaAdmissoesContent.test.tsx` | 31 | AuditoriaAdmissoesContent · renderiza os 4 KPI Cards no MESMO padrão do Dashboard de Admissões · coloca o tom semântico no ÍCONE e mantém o valor principal neutro · renderiza os 8 chips rápidos com a contagem real … |
 | `src/components/__tests__/FeedbacksDerivacoes.test.tsx` | 31 | feedbacksComum — tipo do feedback (texto livre) · normaliza os quatro tipos reais, aceitando caixa e rótulo por extenso · cai em gestor sem valor utilizável (nunca inventa categoria) · agrupa subordinado no chip de Gestor … |
 | `src/components/__tests__/centralAjustes.test.ts` | 31 | statusAjuste · traduz os nomes gravados no banco para os três estados da tela · trata valores sem decisão como pendente · riscoDoAjuste … |
@@ -6448,7 +6457,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/comunicacaoService.test.ts` | 30 | comunicacaoService.listarComunicados · returns all comunicados without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/utils/__tests__/folhaCalc.test.ts` | 30 | Motor de Cálculo de Folha (folhaCalc) · deve processar uma folha simples corretamente · deve incluir horas extras e DSR no cálculo · deve calcular 13º salário quando solicitado … |
 | `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
-| `supabase/functions/external-db-bridge/validation.test.ts` | 30 | tabela: injeção rejeitada · tabela: nomes legítimos aceitos · denylist: tabelas sensíveis presentes · colunas: injeção/subquery rejeitada … |
 | `src/components/__tests__/GestaoCandidatos.test.tsx` | 29 | GestaoCandidatos · renderiza os quatro KPIs sem mini gráfico lateral · abre na visão de TABELA (padrão) com o cabeçalho completo · lista os candidatos com nome, cargo e o selo de etapa … |
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pushNotificationService.test.ts` | 29 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
@@ -6675,7 +6683,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
-| … +906 linhas — lista completa em `context.json` | | |
+| … +907 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

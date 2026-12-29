@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33cca2e501812013e27c0daccd33ccacf35a92f5",
+  "sha": "6ec85c95c962ba32b996c4c15fcb21c4aabf6669",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 20:10 UTC",
-  "files_total": 5702,
-  "code_files": 4946,
-  "code_lines": 730257
+  "generated_at": "2026-12-29 20:51 UTC",
+  "files_total": 5710,
+  "code_files": 4954,
+  "code_lines": 732222
  },
  "version": "1.3.2",
- "facts_hash": "73658a45f9f40869",
+ "facts_hash": "ade8f93e24c5c60f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -421,9 +421,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1788,
+   ".sql": 1795,
    ".ts": 1487,
-   ".tsx": 1341,
+   ".tsx": 1342,
    ".mjs": 297,
    ".js": 15,
    ".cjs": 12,
@@ -12544,6 +12544,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/rebaseline/20260831_corrected_public.sql"
+     },
+     {
+      "name": "erros_cpf",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -64737,12 +64744,12 @@
     ]
    },
    "contrato_consultar_por_token": {
-    "args": "\"p_token\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_token text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_hash TEXT; v_tok RECORD; v_c RECORD; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; v_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_hash; IF v_tok IS NULL THEN RAISE EXCEPTION 'Token não encontrado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Token já utilizado'; END IF; IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF; IF v_tok.tentativas > 20 THEN RAISE EXCEPTION 'Muitas tentativas'; END IF; UPDATE public.contrato_assinatura_tokens SET tentativas = tentativas + 1 WHERE id = v_tok.id; SELECT id, empresa_id, st …",
     "raises": [
      "Token inválido",
@@ -64759,12 +64766,12 @@
     ]
    },
    "contrato_estender_expiracao": {
-    "args": "\"p_token_id\" \"uuid\", \"p_dias\" integer DEFAULT 7",
-    "returns": "TABLE(\"id\" \"uuid\", \"expira_em\" timestamp with time zone)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_token_id uuid, p_dias integer DEFAULT 7",
+    "returns": "TABLE(id uuid, expira_em timestamp with time zone)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_user uuid := auth.uid(); v_empresa uuid; v_role text; v_current timestamptz; v_new timestamptz; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; IF p_dias IS NULL OR p_dias < 1 OR p_dias > 30 THEN RAISE EXCEPTION 'extensão deve estar entre 1 e 30 dias' USING ERRCODE = '22023'; END IF; SELECT t.empresa_id, t.expira_em INTO v_empresa, v_current FROM public.contrato_assinatura_tokens t WHERE t.id = p_token_id AND t.revogado_em IS NULL AND t.usado_em IS NULL FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'token inexistente, revogado ou já utilizado' USING ERRCODE = '02000'; END IF; SELECT ur.role::text INTO v_role FROM public.user_roles ur …",
     "raises": [
      "não autenticado",
@@ -64840,30 +64847,6 @@
      "departamentos",
      "empresas",
      "v"
-    ]
-   },
-   "contrato_preview_url_por_token": {
-    "args": "\"p_token\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
-    "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_token_hash text; v_tok record; v_contrato record; v_signed jsonb; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; v_token_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_token_hash LIMIT 1; IF NOT FOUND THEN RAISE EXCEPTION 'Token não encontrado ou inválido'; END IF; IF v_tok.revogado_em IS NOT NULL THEN RAISE EXCEPTION 'Token revogado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Contrato já assinado'; END IF; IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF; SELECT id, storage_path INTO v_contrato FROM public.con …",
-    "raises": [
-     "Token inválido",
-     "Token não encontrado ou inválido",
-     "Token revogado",
-     "Contrato já assinado",
-     "Token expirado",
-     "Documento indisponível"
-    ],
-    "tables": [
-     "contrato_assinatura_tokens",
-     "contratos_gerados",
-     "v_contrato",
-     "v_signed",
-     "v_tok"
     ]
    },
    "contrato_resolver_template": {
@@ -65613,12 +65596,12 @@
     ]
    },
    "fn_calculate_periodo_aquisitivo": {
-    "args": "\"_colaborador_id\" \"uuid\"",
-    "returns": "TABLE(\"inicio\" \"date\", \"fim\" \"date\")",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_colaborador_id uuid",
+    "returns": "TABLE(inicio date, fim date)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": false,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE data_adm DATE; anos_completos INTEGER; BEGIN SELECT data_admissao INTO data_adm FROM public.colaboradores WHERE id = _colaborador_id; anos_completos := floor(EXTRACT(DAY FROM (CURRENT_DATE - data_adm)) / 365.25); RETURN QUERY SELECT (data_adm + (anos_completos * interval '1 year'))::DATE, (data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE; END;",
     "raises": [],
     "tables": [
@@ -65875,15 +65858,19 @@
    },
    "fwd_to_audit_unified": {
     "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_empresa UUID; v_user UUID; v_action TEXT; v_entity TEXT; v_entity_id TEXT; v_ip INET; v_ua TEXT; v_occurred TIMESTAMPTZ; v_payload JSONB; v_row JSONB; BEGIN v_row := to_jsonb(NEW); BEGIN v_empresa := (v_row->>'empresa_id')::UUID; EXCEPTION WHEN OTHERS THEN v_empresa := NULL; END; BEGIN v_user := COALESCE((v_row->>'user_id')::UUID, (v_row->>'usuario_id')::UUID, (v_row->>'created_by')::UUID); EXCEPTION WHEN OTHERS THEN v_user := NULL; END; v_action := COALESCE(v_row->>'action', v_row->>'acao', v_row->>'operation', v_row->>'operacao', v_row->>'event_type', v_row->>'tipo'); v_entity := COALESCE(v_row->>'entity', v_row->>'entidade', v_row->>'table_name', v_row->>'tabela', v_row->>'resou …",
+    "search_path": true,
+    "body": "DECLARE v_empresa uuid; v_user uuid; v_action text; v_entity text; v_entity_id text; v_ip inet; v_ua text; v_occurred timestamptz; v_payload jsonb; v_row jsonb := to_jsonb(NEW); v_raw_empresa text; BEGIN v_raw_empresa := COALESCE( NULLIF(v_row ->> 'empresa_id', ''), NULLIF(v_row #>> '{dados_novos,empresa_id}', ''), NULLIF(v_row #>> '{dados_anteriores,empresa_id}', ''), NULLIF(v_row #>> '{dados,empresa_id}', ''), NULLIF(v_row ->> 'company_id', ''), NULLIF(v_row ->> 'tenant_id', '') ); BEGIN v_empresa := v_raw_empresa::uuid; EXCEPTION WHEN OTHERS THEN v_empresa := NULL; END; IF v_empresa IS NULL AND v_raw_empresa IS NOT NULL THEN SELECT p.empresa_id INTO v_empresa FROM public.profiles p WHERE …",
     "raises": [],
     "tables": [
-     "audit_log_unified"
+     "SET",
+     "audit_log_unified",
+     "audit_log_unified_falhas",
+     "profiles",
+     "v_empresa"
     ]
    },
    "garantir_rubrica_suspensao": {
@@ -66564,12 +66551,12 @@
     ]
    },
    "maintenance_archive_old_audit": {
-    "args": "\"_days\" integer DEFAULT 180, \"_batch\" integer DEFAULT 5000",
-    "returns": "TABLE(\"archived\" bigint, \"purged\" bigint)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_days integer DEFAULT 180, _batch integer DEFAULT 5000",
+    "returns": "TABLE(archived bigint, purged bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_cutoff TIMESTAMPTZ := now() - make_interval(days => _days); v_archived BIGINT := 0; v_purged BIGINT := 0; v_ids UUID[]; BEGIN LOOP SELECT array_agg(id) INTO v_ids FROM ( SELECT id FROM public.audit_log_unified WHERE occurred_at < v_cutoff ORDER BY occurred_at ASC LIMIT _batch ) s; EXIT WHEN v_ids IS NULL OR array_length(v_ids, 1) = 0; WITH moved AS ( INSERT INTO public.audit_log_unified_archive SELECT * FROM public.audit_log_unified WHERE id = ANY(v_ids) ON CONFLICT (id) DO NOTHING RETURNING 1 ) SELECT count(*) INTO v_archived FROM moved; PERFORM set_config('session_replication_role', 'replica', true); DELETE FROM public.audit_log_unified WHERE id = ANY(v_ids); GET DIAGNOSTICS v_pu …",
     "raises": [],
     "tables": [
@@ -67824,12 +67811,12 @@
     ]
    },
    "sst_regimento_notificar_pendentes": {
-    "args": "\"p_empresa_id\" \"uuid\"",
-    "returns": "TABLE(\"notificados\" integer, \"ja_assinados\" integer, \"sem_user\" integer)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_empresa_id uuid",
+    "returns": "TABLE(notificados integer, ja_assinados integer, sem_user integer)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_doc RECORD; v_notif int := 0; v_assin int := 0; v_sem_user int := 0; BEGIN IF NOT ( public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'super_admin'::app_role) OR public.has_role(auth.uid(), 'rh'::app_role) ) THEN RAISE EXCEPTION 'Acesso negado: requer papel administrativo'; END IF; SELECT id, titulo, versao INTO v_doc FROM public.sst_regimento_documentos WHERE empresa_id = p_empresa_id AND status = 'PUBLICADO' ORDER BY versao DESC LIMIT 1; IF v_doc.id IS NULL THEN RETURN QUERY SELECT 0, 0, 0; RETURN; END IF; SELECT count(*) INTO v_assin FROM public.sst_regimento_assinaturas a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.documento_id = v …",
     "raises": [
      "Acesso negado: requer papel administrativo"
@@ -67848,12 +67835,12 @@
     ]
    },
    "sst_regimento_pendentes_lista": {
-    "args": "\"p_empresa_id\" \"uuid\"",
-    "returns": "TABLE(\"colaborador_id\" \"uuid\", \"nome\" \"text\", \"email\" \"text\", \"cargo\" \"text\", \"departamento\" \"text\", \"tem_usuario\" boolean, \"ultima_notificacao\" timestamp with time zone)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_empresa_id uuid",
+    "returns": "TABLE(colaborador_id uuid, nome text, email text, cargo text, departamento text, tem_usuario boolean, ultima_notificacao timestamp with time zone)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_doc_id uuid; v_versao integer; BEGIN IF NOT ( public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'super_admin') OR public.has_role(auth.uid(), 'rh') ) THEN RAISE EXCEPTION 'Acesso negado' USING ERRCODE = '42501'; END IF; SELECT d.id, d.versao INTO v_doc_id, v_versao FROM public.sst_regimento_documentos d WHERE d.empresa_id = p_empresa_id AND d.status = 'PUBLICADO' ORDER BY d.versao DESC LIMIT 1; IF v_doc_id IS NULL THEN RETURN; END IF; RETURN QUERY SELECT c.id, COALESCE(c.nome_completo, c.nome, 'Sem nome')::text, c.email::text, c.cargo::text, c.departamento::text, (c.user_id IS NOT NULL) AS tem_usuario, ( SELECT MAX(n.created_at) FROM public.notificacoes n WHERE n. …",
     "raises": [
      "Acesso negado"
@@ -69348,7 +69335,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260719190000_audit_delete_trigger.sql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN INSERT INTO public.audit_log ( user_id, acao, tabela, registro_id, empresa_id, dados_anteriores ) VALUES ( COALESCE(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid), 'DELETE', TG_TABLE_NAME, OLD.id, CASE WHEN TG_TABLE_NAME IN ('empresas') THEN OLD.id ELSE (OLD.empresa_id) END, to_jsonb(OLD) ); RETURN OLD; END;",
@@ -70463,18 +70450,19 @@
     ]
    },
    "contrato_assinar_por_token": {
-    "args": "\"p_token\" \"text\", \"p_cpf\" \"text\", \"p_nome_completo\" \"text\", \"p_ip\" \"inet\" DEFAULT NULL::\"inet\", \"p_user_agent\" \"text\" DEFAULT NULL::\"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_token text, p_cpf text, p_nome_completo text, p_ip inet DEFAULT NULL::inet, p_user_agent text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_hash TEXT; v_tok RECORD; v_assinatura_hash TEXT; v_cpf_limpo TEXT; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; IF p_nome_completo IS NULL OR length(trim(p_nome_completo)) < 5 THEN RAISE EXCEPTION 'Nome completo obrigatório'; END IF; v_cpf_limpo := regexp_replace(COALESCE(p_cpf,''), '\\D', '', 'g'); IF length(v_cpf_limpo) <> 11 THEN RAISE EXCEPTION 'CPF inválido'; END IF; v_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_hash FOR UPDATE; IF v_tok IS NULL THEN RAISE EXCEPTION 'Token não encontrado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEP …",
+    "search_path": true,
+    "body": "DECLARE v_hash TEXT; v_tok RECORD; v_assinatura_hash TEXT; v_cpf_limpo TEXT; v_ip INET; v_xff TEXT; v_jwt_role TEXT; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; IF p_nome_completo IS NULL OR length(trim(p_nome_completo)) < 5 THEN RAISE EXCEPTION 'Nome completo obrigatório'; END IF; v_cpf_limpo := regexp_replace(COALESCE(p_cpf,''), '\\D', '', 'g'); IF length(v_cpf_limpo) <> 11 THEN RAISE EXCEPTION 'CPF inválido'; END IF; BEGIN v_jwt_role := current_setting('request.jwt.claims', true)::jsonb ->> 'role'; EXCEPTION WHEN OTHERS THEN v_jwt_role := NULL; END; IF current_user = 'service_role' OR v_jwt_role = 'service_role' THEN v_ip := p_ip; ELSE BE …",
     "raises": [
      "Token inválido",
      "Nome completo obrigatório",
      "CPF inválido",
      "Token não encontrado",
+     "Token revogado",
      "Token já utilizado",
      "Token expirado",
      "CPF não confere com o destinatário"
@@ -74859,6 +74847,30 @@
      "v_auditoria_id",
      "v_linha",
      "v_revisao"
+    ]
+   },
+   "contrato_preview_url_por_token": {
+    "args": "p_token text, p_cpf text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_token_hash text; v_tok record; v_contrato record; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; v_token_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_token_hash LIMIT 1; IF NOT FOUND THEN RAISE EXCEPTION 'Token não encontrado ou inválido'; END IF; IF v_tok.revogado_em IS NOT NULL THEN RAISE EXCEPTION 'Token revogado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Contrato já assinado'; END IF; IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF; IF v_tok.tentativas > 20 THEN RAISE EXCEPTION 'Muitas tentativas'; END …",
+    "raises": [
+     "Token inválido",
+     "Token não encontrado ou inválido",
+     "Token revogado",
+     "Contrato já assinado",
+     "Token expirado",
+     "Muitas tentativas",
+     "Documento indisponível"
+    ],
+    "tables": [
+     "contrato_assinatura_tokens",
+     "contratos_gerados",
+     "v_contrato",
+     "v_tok"
     ]
    },
    "_set_uid": {
@@ -84909,6 +84921,10 @@
    "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.verify.sql",
    "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
    "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
+   "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+   "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+   "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
+   "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
    "supabase/migrations/20261228140000_jornada_padrao_por_data.sql",
    "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql",
    "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
@@ -84949,6 +84965,8 @@
    "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
    "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
    "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
+   "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+   "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
    "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
    "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
    "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
@@ -101303,6 +101321,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contrato_endereco_de_quem_chama",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_endereco_de_quem_chama",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contrato_conferir_cpf",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_conferir_cpf",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "definir_jornada_padrao",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -103443,6 +103509,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
    },
    {
     "kind": "grant",
@@ -105603,91 +105685,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Nome completo obrigatório",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "CPF inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token não encontrado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token já utilizado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token expirado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "CPF não confere com o destinatário",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token não encontrado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token já utilizado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token expirado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Muitas tentativas",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "extensão deve estar entre 1 e 30 dias",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "token inexistente, revogado ou já utilizado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "perfil sem permissão para estender token",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "sem acesso à empresa do token",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "contrato_gerar_token_assinatura",
     "msg": "Contrato não encontrado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -105715,36 +105712,6 @@
    {
     "function": "contrato_montar_variaveis",
     "msg": "Sem acesso a esta admissão",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token não encontrado ou inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token revogado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Contrato já assinado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token expirado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Documento indisponível",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
@@ -106583,16 +106550,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "sst_regimento_notificar_pendentes",
-    "msg": "Acesso negado: requer papel administrativo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "sst_regimento_pendentes_lista",
-    "msg": "Acesso negado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "sst_regimento_publicar",
     "msg": "Documento não encontrado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -107036,6 +106993,141 @@
     "function": "solicitar_adiantamento_13_ferias",
     "msg": "Colaborador já recebeu adiantamento do 13º em %",
     "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token inválido",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token não encontrado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token já utilizado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token expirado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Muitas tentativas",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "não autenticado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "extensão deve estar entre 1 e 30 dias",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "token inexistente, revogado ou já utilizado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "perfil sem permissão para estender token",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "sem acesso à empresa do token",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "sst_regimento_notificar_pendentes",
+    "msg": "Acesso negado: requer papel administrativo",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "sst_regimento_pendentes_lista",
+    "msg": "Acesso negado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Nome completo obrigatório",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "CPF inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token não encontrado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token revogado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token já utilizado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token expirado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "CPF não confere com o destinatário",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token não encontrado ou inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token revogado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Contrato já assinado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token expirado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Muitas tentativas",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Documento indisponível",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
    }
   ],
   "seed": [
@@ -107405,6 +107497,7 @@
    "column:batidas_ponto.desconsiderada_em": "Correcao: a batida continua guardada e deixa de contar no dia.",
    "column:batidas_ponto.desconsiderada_por": "Conta de quem corrigiu.",
    "column:batidas_ponto.substituida_por": "Batida que vale no lugar desta.",
+   "column:contrato_assinatura_tokens.erros_cpf": "CPFs errados neste link, na leitura e na assinatura. Com 5, o link para e o RH gera outro.",
    "table:folha_liquido_negativo": "Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
@@ -107786,7 +107879,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -108228,17 +108321,6 @@
      "set_own_default_empresa"
     ],
     "deps_count": 101
-   },
-   {
-    "path": "",
-    "file": "src/pages/AssinarContratoPage.tsx",
-    "component": "AssinarContratoPage",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [
-     "log_frontend_error"
-    ],
-    "deps_count": 30
    },
    {
     "path": "",
@@ -118907,6 +118989,17 @@
     "deps_count": 251
    },
    {
+    "path": "/assinar-contrato/:token",
+    "file": "src/pages/AssinarContratoPage.tsx",
+    "component": "AssinarContratoPage",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "log_frontend_error"
+    ],
+    "deps_count": 33
+   },
+   {
     "path": "/auth/callback",
     "file": "src/pages/AuthCallbackPage.tsx",
     "component": "AuthCallbackPage",
@@ -121281,6 +121374,13 @@
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/assinar-contrato/:token",
+    "component": "AssinarContratoPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx"
    },
    {
     "path": "/auth/callback",
@@ -124031,8 +124131,8 @@
   },
   {
    "module": "scripts",
-   "files": 357,
-   "lines": 61767,
+   "files": 358,
+   "lines": 61890,
    "tables": [
     "a",
     "anexos",
@@ -125200,8 +125300,8 @@
   },
   {
    "module": "src/pages",
-   "files": 196,
-   "lines": 67764,
+   "files": 197,
+   "lines": 67911,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -125494,7 +125594,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10774,
+   "lines": 10775,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -126315,7 +126415,7 @@
   {
    "module": "supabase/functions",
    "files": 389,
-   "lines": 49173,
+   "lines": 49228,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126580,8 +126680,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1682,
-   "lines": 131902,
+   "files": 1686,
+   "lines": 132758,
    "tables": [
     "colaboradores",
     "documentos",
@@ -126715,8 +126815,8 @@
   },
   {
    "module": "supabase/rollback",
-   "files": 19,
-   "lines": 1912,
+   "files": 21,
+   "lines": 2695,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -126739,6 +126839,8 @@
     "supabase/rollback/20261228090000_folha_provisoria_nao_fecha_rollback.sql",
     "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql",
     "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
+    "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+    "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
     "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
     "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
     "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql"
@@ -141445,7 +141547,7 @@
    },
    {
     "file": "src/pages/AssinarContratoPage.tsx",
-    "msg": ";\nimport { Skeleton } from "
+    "msg": ";\nimport { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "
    },
    {
     "file": "src/pages/AssinarContratoPage.tsx",
@@ -141453,7 +141555,7 @@
    },
    {
     "file": "src/pages/AssinarContratoPage.tsx",
-    "msg": "URL não disponível."
+    "msg": "O texto do contrato não está disponível. Fale com o RH."
    },
    {
     "file": "src/pages/AssinaturasPage.tsx",
@@ -158496,6 +158598,11 @@
     "table": "contrato_assinatura_tokens",
     "column": "revogado_por",
     "rule": "FK → users.id"
+   },
+   {
+    "table": "contrato_assinatura_tokens",
+    "column": "erros_cpf",
+    "rule": "obrigatório"
    },
    {
     "table": "contrato_assinatura_tokens",
@@ -201636,6 +201743,22 @@
     "line": "interval '1 month') AS m"
    },
    {
+    "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+    "line": "(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;"
+   },
+   {
+    "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+    "line": "(data_adm + (anos_completos * interval '1 year'))::DATE,"
+   },
+   {
+    "file": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+    "line": "AND n.created_at > now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
+    "line": "WHERE l.ip_address = v_ip AND l.rpc_name = 'contrato_cpf_errado' AND l.created_at > now() - interval '1 hour') >= 20 THEN"
+   },
+   {
     "file": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
     "line": "v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;"
    },
@@ -201686,6 +201809,22 @@
    {
     "file": "supabase/rebaseline/20260902_secdef_authz_remediation.sql",
     "line": "v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;"
+   },
+   {
+    "file": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+    "line": "'expira_em', (now() + interval '10 minutes')"
+   },
+   {
+    "file": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+    "line": "(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;"
+   },
+   {
+    "file": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+    "line": "(data_adm + (anos_completos * interval '1 year'))::DATE,"
+   },
+   {
+    "file": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+    "line": "AND n.created_at > now() - interval '7 days'"
    }
   ],
   "percents": [
@@ -237337,6 +237476,10 @@
    },
    {
     "file": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
+    "name": "lista que falhou não vira "
+   },
+   {
+    "file": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
     "name": "salva a edição do rascunho restrita a status RASCUNHO da empresa"
    },
    {
@@ -237486,6 +237629,30 @@
    {
     "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
     "name": "marcar um passo destrutivo não executa o comando: só grava a auditoria"
+   },
+   {
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+    "name": "AssinarContratoPage"
+   },
+   {
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+    "name": "mostra o contrato na própria página, isolado, sem abrir endereço de arquivo"
+   },
+   {
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+    "name": "sem texto, avisa em vez de abrir vazio"
+   },
+   {
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+    "name": "com CPF informado pelo RH, só lê depois de digitar o CPF"
+   },
+   {
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+    "name": "recusa na assinatura mostra o motivo e não dá o contrato por assinado: %s"
+   },
+   {
+    "file": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+    "name": "link cancelado pelo RH explica o que fazer"
    },
    {
     "file": "src/pages/__tests__/BackupPage.test.tsx",
@@ -256442,6 +256609,14 @@
    {
     "file": "supabase/functions/external-db-bridge/validation.test.ts",
     "name": "bridge auth: apenas RPCs públicas por token dispensam sessão"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/validation.test.ts",
+    "name": "contrato por link: só leitura e assinatura informam o endereço, e só no próprio projeto"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/validation.test.ts",
+    "name": "contrato por link: o endereço que a página manda é descartado"
    },
    {
     "file": "supabase/functions/external-db-bridge/validation.test.ts",
@@ -276259,12 +276434,12 @@
     ]
    },
    "contrato_consultar_por_token": {
-    "args": "\"p_token\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_token text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_hash TEXT; v_tok RECORD; v_c RECORD; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; v_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_hash; IF v_tok IS NULL THEN RAISE EXCEPTION 'Token não encontrado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Token já utilizado'; END IF; IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF; IF v_tok.tentativas > 20 THEN RAISE EXCEPTION 'Muitas tentativas'; END IF; UPDATE public.contrato_assinatura_tokens SET tentativas = tentativas + 1 WHERE id = v_tok.id; SELECT id, empresa_id, st …",
     "raises": [
      "Token inválido",
@@ -276281,12 +276456,12 @@
     ]
    },
    "contrato_estender_expiracao": {
-    "args": "\"p_token_id\" \"uuid\", \"p_dias\" integer DEFAULT 7",
-    "returns": "TABLE(\"id\" \"uuid\", \"expira_em\" timestamp with time zone)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_token_id uuid, p_dias integer DEFAULT 7",
+    "returns": "TABLE(id uuid, expira_em timestamp with time zone)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_user uuid := auth.uid(); v_empresa uuid; v_role text; v_current timestamptz; v_new timestamptz; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; IF p_dias IS NULL OR p_dias < 1 OR p_dias > 30 THEN RAISE EXCEPTION 'extensão deve estar entre 1 e 30 dias' USING ERRCODE = '22023'; END IF; SELECT t.empresa_id, t.expira_em INTO v_empresa, v_current FROM public.contrato_assinatura_tokens t WHERE t.id = p_token_id AND t.revogado_em IS NULL AND t.usado_em IS NULL FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'token inexistente, revogado ou já utilizado' USING ERRCODE = '02000'; END IF; SELECT ur.role::text INTO v_role FROM public.user_roles ur …",
     "raises": [
      "não autenticado",
@@ -276362,30 +276537,6 @@
      "departamentos",
      "empresas",
      "v"
-    ]
-   },
-   "contrato_preview_url_por_token": {
-    "args": "\"p_token\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
-    "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_token_hash text; v_tok record; v_contrato record; v_signed jsonb; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; v_token_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_token_hash LIMIT 1; IF NOT FOUND THEN RAISE EXCEPTION 'Token não encontrado ou inválido'; END IF; IF v_tok.revogado_em IS NOT NULL THEN RAISE EXCEPTION 'Token revogado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Contrato já assinado'; END IF; IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF; SELECT id, storage_path INTO v_contrato FROM public.con …",
-    "raises": [
-     "Token inválido",
-     "Token não encontrado ou inválido",
-     "Token revogado",
-     "Contrato já assinado",
-     "Token expirado",
-     "Documento indisponível"
-    ],
-    "tables": [
-     "contrato_assinatura_tokens",
-     "contratos_gerados",
-     "v_contrato",
-     "v_signed",
-     "v_tok"
     ]
    },
    "contrato_resolver_template": {
@@ -277135,12 +277286,12 @@
     ]
    },
    "fn_calculate_periodo_aquisitivo": {
-    "args": "\"_colaborador_id\" \"uuid\"",
-    "returns": "TABLE(\"inicio\" \"date\", \"fim\" \"date\")",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_colaborador_id uuid",
+    "returns": "TABLE(inicio date, fim date)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": false,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE data_adm DATE; anos_completos INTEGER; BEGIN SELECT data_admissao INTO data_adm FROM public.colaboradores WHERE id = _colaborador_id; anos_completos := floor(EXTRACT(DAY FROM (CURRENT_DATE - data_adm)) / 365.25); RETURN QUERY SELECT (data_adm + (anos_completos * interval '1 year'))::DATE, (data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE; END;",
     "raises": [],
     "tables": [
@@ -277397,15 +277548,19 @@
    },
    "fwd_to_audit_unified": {
     "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_empresa UUID; v_user UUID; v_action TEXT; v_entity TEXT; v_entity_id TEXT; v_ip INET; v_ua TEXT; v_occurred TIMESTAMPTZ; v_payload JSONB; v_row JSONB; BEGIN v_row := to_jsonb(NEW); BEGIN v_empresa := (v_row->>'empresa_id')::UUID; EXCEPTION WHEN OTHERS THEN v_empresa := NULL; END; BEGIN v_user := COALESCE((v_row->>'user_id')::UUID, (v_row->>'usuario_id')::UUID, (v_row->>'created_by')::UUID); EXCEPTION WHEN OTHERS THEN v_user := NULL; END; v_action := COALESCE(v_row->>'action', v_row->>'acao', v_row->>'operation', v_row->>'operacao', v_row->>'event_type', v_row->>'tipo'); v_entity := COALESCE(v_row->>'entity', v_row->>'entidade', v_row->>'table_name', v_row->>'tabela', v_row->>'resou …",
+    "search_path": true,
+    "body": "DECLARE v_empresa uuid; v_user uuid; v_action text; v_entity text; v_entity_id text; v_ip inet; v_ua text; v_occurred timestamptz; v_payload jsonb; v_row jsonb := to_jsonb(NEW); v_raw_empresa text; BEGIN v_raw_empresa := COALESCE( NULLIF(v_row ->> 'empresa_id', ''), NULLIF(v_row #>> '{dados_novos,empresa_id}', ''), NULLIF(v_row #>> '{dados_anteriores,empresa_id}', ''), NULLIF(v_row #>> '{dados,empresa_id}', ''), NULLIF(v_row ->> 'company_id', ''), NULLIF(v_row ->> 'tenant_id', '') ); BEGIN v_empresa := v_raw_empresa::uuid; EXCEPTION WHEN OTHERS THEN v_empresa := NULL; END; IF v_empresa IS NULL AND v_raw_empresa IS NOT NULL THEN SELECT p.empresa_id INTO v_empresa FROM public.profiles p WHERE …",
     "raises": [],
     "tables": [
-     "audit_log_unified"
+     "SET",
+     "audit_log_unified",
+     "audit_log_unified_falhas",
+     "profiles",
+     "v_empresa"
     ]
    },
    "garantir_rubrica_suspensao": {
@@ -278086,12 +278241,12 @@
     ]
    },
    "maintenance_archive_old_audit": {
-    "args": "\"_days\" integer DEFAULT 180, \"_batch\" integer DEFAULT 5000",
-    "returns": "TABLE(\"archived\" bigint, \"purged\" bigint)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_days integer DEFAULT 180, _batch integer DEFAULT 5000",
+    "returns": "TABLE(archived bigint, purged bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_cutoff TIMESTAMPTZ := now() - make_interval(days => _days); v_archived BIGINT := 0; v_purged BIGINT := 0; v_ids UUID[]; BEGIN LOOP SELECT array_agg(id) INTO v_ids FROM ( SELECT id FROM public.audit_log_unified WHERE occurred_at < v_cutoff ORDER BY occurred_at ASC LIMIT _batch ) s; EXIT WHEN v_ids IS NULL OR array_length(v_ids, 1) = 0; WITH moved AS ( INSERT INTO public.audit_log_unified_archive SELECT * FROM public.audit_log_unified WHERE id = ANY(v_ids) ON CONFLICT (id) DO NOTHING RETURNING 1 ) SELECT count(*) INTO v_archived FROM moved; PERFORM set_config('session_replication_role', 'replica', true); DELETE FROM public.audit_log_unified WHERE id = ANY(v_ids); GET DIAGNOSTICS v_pu …",
     "raises": [],
     "tables": [
@@ -279346,12 +279501,12 @@
     ]
    },
    "sst_regimento_notificar_pendentes": {
-    "args": "\"p_empresa_id\" \"uuid\"",
-    "returns": "TABLE(\"notificados\" integer, \"ja_assinados\" integer, \"sem_user\" integer)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_empresa_id uuid",
+    "returns": "TABLE(notificados integer, ja_assinados integer, sem_user integer)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_doc RECORD; v_notif int := 0; v_assin int := 0; v_sem_user int := 0; BEGIN IF NOT ( public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'super_admin'::app_role) OR public.has_role(auth.uid(), 'rh'::app_role) ) THEN RAISE EXCEPTION 'Acesso negado: requer papel administrativo'; END IF; SELECT id, titulo, versao INTO v_doc FROM public.sst_regimento_documentos WHERE empresa_id = p_empresa_id AND status = 'PUBLICADO' ORDER BY versao DESC LIMIT 1; IF v_doc.id IS NULL THEN RETURN QUERY SELECT 0, 0, 0; RETURN; END IF; SELECT count(*) INTO v_assin FROM public.sst_regimento_assinaturas a JOIN public.colaboradores c ON c.id = a.colaborador_id WHERE a.documento_id = v …",
     "raises": [
      "Acesso negado: requer papel administrativo"
@@ -279370,12 +279525,12 @@
     ]
    },
    "sst_regimento_pendentes_lista": {
-    "args": "\"p_empresa_id\" \"uuid\"",
-    "returns": "TABLE(\"colaborador_id\" \"uuid\", \"nome\" \"text\", \"email\" \"text\", \"cargo\" \"text\", \"departamento\" \"text\", \"tem_usuario\" boolean, \"ultima_notificacao\" timestamp with time zone)",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_empresa_id uuid",
+    "returns": "TABLE(colaborador_id uuid, nome text, email text, cargo text, departamento text, tem_usuario boolean, ultima_notificacao timestamp with time zone)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_doc_id uuid; v_versao integer; BEGIN IF NOT ( public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'super_admin') OR public.has_role(auth.uid(), 'rh') ) THEN RAISE EXCEPTION 'Acesso negado' USING ERRCODE = '42501'; END IF; SELECT d.id, d.versao INTO v_doc_id, v_versao FROM public.sst_regimento_documentos d WHERE d.empresa_id = p_empresa_id AND d.status = 'PUBLICADO' ORDER BY d.versao DESC LIMIT 1; IF v_doc_id IS NULL THEN RETURN; END IF; RETURN QUERY SELECT c.id, COALESCE(c.nome_completo, c.nome, 'Sem nome')::text, c.email::text, c.cargo::text, c.departamento::text, (c.user_id IS NOT NULL) AS tem_usuario, ( SELECT MAX(n.created_at) FROM public.notificacoes n WHERE n. …",
     "raises": [
      "Acesso negado"
@@ -280870,7 +281025,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260719190000_audit_delete_trigger.sql",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN INSERT INTO public.audit_log ( user_id, acao, tabela, registro_id, empresa_id, dados_anteriores ) VALUES ( COALESCE(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid), 'DELETE', TG_TABLE_NAME, OLD.id, CASE WHEN TG_TABLE_NAME IN ('empresas') THEN OLD.id ELSE (OLD.empresa_id) END, to_jsonb(OLD) ); RETURN OLD; END;",
@@ -281985,18 +282140,19 @@
     ]
    },
    "contrato_assinar_por_token": {
-    "args": "\"p_token\" \"text\", \"p_cpf\" \"text\", \"p_nome_completo\" \"text\", \"p_ip\" \"inet\" DEFAULT NULL::\"inet\", \"p_user_agent\" \"text\" DEFAULT NULL::\"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "p_token text, p_cpf text, p_nome_completo text, p_ip inet DEFAULT NULL::inet, p_user_agent text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_hash TEXT; v_tok RECORD; v_assinatura_hash TEXT; v_cpf_limpo TEXT; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; IF p_nome_completo IS NULL OR length(trim(p_nome_completo)) < 5 THEN RAISE EXCEPTION 'Nome completo obrigatório'; END IF; v_cpf_limpo := regexp_replace(COALESCE(p_cpf,''), '\\D', '', 'g'); IF length(v_cpf_limpo) <> 11 THEN RAISE EXCEPTION 'CPF inválido'; END IF; v_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_hash FOR UPDATE; IF v_tok IS NULL THEN RAISE EXCEPTION 'Token não encontrado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEP …",
+    "search_path": true,
+    "body": "DECLARE v_hash TEXT; v_tok RECORD; v_assinatura_hash TEXT; v_cpf_limpo TEXT; v_ip INET; v_xff TEXT; v_jwt_role TEXT; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; IF p_nome_completo IS NULL OR length(trim(p_nome_completo)) < 5 THEN RAISE EXCEPTION 'Nome completo obrigatório'; END IF; v_cpf_limpo := regexp_replace(COALESCE(p_cpf,''), '\\D', '', 'g'); IF length(v_cpf_limpo) <> 11 THEN RAISE EXCEPTION 'CPF inválido'; END IF; BEGIN v_jwt_role := current_setting('request.jwt.claims', true)::jsonb ->> 'role'; EXCEPTION WHEN OTHERS THEN v_jwt_role := NULL; END; IF current_user = 'service_role' OR v_jwt_role = 'service_role' THEN v_ip := p_ip; ELSE BE …",
     "raises": [
      "Token inválido",
      "Nome completo obrigatório",
      "CPF inválido",
      "Token não encontrado",
+     "Token revogado",
      "Token já utilizado",
      "Token expirado",
      "CPF não confere com o destinatário"
@@ -286383,6 +286539,30 @@
      "v_revisao"
     ]
    },
+   "contrato_preview_url_por_token": {
+    "args": "p_token text, p_cpf text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_token_hash text; v_tok record; v_contrato record; BEGIN IF p_token IS NULL OR length(p_token) < 16 THEN RAISE EXCEPTION 'Token inválido'; END IF; v_token_hash := encode(digest(p_token, 'sha256'), 'hex'); SELECT * INTO v_tok FROM public.contrato_assinatura_tokens WHERE token_hash = v_token_hash LIMIT 1; IF NOT FOUND THEN RAISE EXCEPTION 'Token não encontrado ou inválido'; END IF; IF v_tok.revogado_em IS NOT NULL THEN RAISE EXCEPTION 'Token revogado'; END IF; IF v_tok.usado_em IS NOT NULL THEN RAISE EXCEPTION 'Contrato já assinado'; END IF; IF v_tok.expira_em < now() THEN RAISE EXCEPTION 'Token expirado'; END IF; IF v_tok.tentativas > 20 THEN RAISE EXCEPTION 'Muitas tentativas'; END …",
+    "raises": [
+     "Token inválido",
+     "Token não encontrado ou inválido",
+     "Token revogado",
+     "Contrato já assinado",
+     "Token expirado",
+     "Muitas tentativas",
+     "Documento indisponível"
+    ],
+    "tables": [
+     "contrato_assinatura_tokens",
+     "contratos_gerados",
+     "v_contrato",
+     "v_tok"
+    ]
+   },
    "_set_uid": {
     "args": "u uuid",
     "returns": "void",
@@ -288734,91 +288914,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Nome completo obrigatório",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "CPF inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token não encontrado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token já utilizado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "Token expirado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_assinar_por_token",
-    "msg": "CPF não confere com o destinatário",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token não encontrado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token já utilizado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Token expirado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_consultar_por_token",
-    "msg": "Muitas tentativas",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "extensão deve estar entre 1 e 30 dias",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "token inexistente, revogado ou já utilizado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "perfil sem permissão para estender token",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_estender_expiracao",
-    "msg": "sem acesso à empresa do token",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "contrato_gerar_token_assinatura",
     "msg": "Contrato não encontrado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -288846,36 +288941,6 @@
    {
     "function": "contrato_montar_variaveis",
     "msg": "Sem acesso a esta admissão",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token não encontrado ou inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token revogado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Contrato já assinado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Token expirado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "contrato_preview_url_por_token",
-    "msg": "Documento indisponível",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
@@ -289714,16 +289779,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "sst_regimento_notificar_pendentes",
-    "msg": "Acesso negado: requer papel administrativo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "sst_regimento_pendentes_lista",
-    "msg": "Acesso negado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "sst_regimento_publicar",
     "msg": "Documento não encontrado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -290167,6 +290222,141 @@
     "function": "solicitar_adiantamento_13_ferias",
     "msg": "Colaborador já recebeu adiantamento do 13º em %",
     "src": "supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token inválido",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token não encontrado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token já utilizado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Token expirado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_consultar_por_token",
+    "msg": "Muitas tentativas",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "não autenticado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "extensão deve estar entre 1 e 30 dias",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "token inexistente, revogado ou já utilizado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "perfil sem permissão para estender token",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_estender_expiracao",
+    "msg": "sem acesso à empresa do token",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "sst_regimento_notificar_pendentes",
+    "msg": "Acesso negado: requer papel administrativo",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "sst_regimento_pendentes_lista",
+    "msg": "Acesso negado",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Nome completo obrigatório",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "CPF inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token não encontrado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token revogado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token já utilizado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "Token expirado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_assinar_por_token",
+    "msg": "CPF não confere com o destinatário",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token não encontrado ou inválido",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token revogado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Contrato já assinado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Token expirado",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Muitas tentativas",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+   },
+   {
+    "function": "contrato_preview_url_por_token",
+    "msg": "Documento indisponível",
+    "src": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
    }
   ],
   "db_generated": [
@@ -303626,6 +303816,7 @@
    "scripts/tests/asserts-acesso-gestor.sql",
    "scripts/tests/asserts-base-carga-unica.sql",
    "scripts/tests/asserts-decisao-por-outra-pessoa.sql",
+   "scripts/tests/asserts-funcoes-que-leem.sql",
    "scripts/tests/asserts-gravacoes.sql",
    "scripts/tests/asserts-regras-por-empresa.sql",
    "scripts/tests/asserts-relogio-duas-sedes.sql",
@@ -304127,6 +304318,8 @@
    "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
    "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
    "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
+   "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+   "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
@@ -304140,6 +304333,8 @@
    "supabase/rebaseline/20260902_view_security_invoker_remediation.sql",
    "supabase/rollback/20261015090000_ninebox_finalizacao_e_potencial.rollback-seguranca.sql",
    "supabase/rollback/20261022090000_ninebox_conclusao_feedback_autorizada_rollback.sql",
+   "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+   "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
    "supabase/tests/ferias_embed.test.ts",
    "supabase/tests/migration_consistency.test.ts",
    "supabase/tests/plano100/00_setup_stubs.sql",
@@ -320465,6 +320660,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contrato_endereco_de_quem_chama",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_endereco_de_quem_chama",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contrato_conferir_cpf",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_conferir_cpf",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "definir_jornada_padrao",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -322605,6 +322848,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contrato_preview_url_por_token",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
    },
    {
     "kind": "grant",
@@ -327693,20 +327952,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `contrato_consultar_por_token` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `contrato_estender_expiracao` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `contrato_gerar_token_assinatura` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -327722,13 +327967,6 @@
    {
     "kind": "segurança",
     "msg": "função `contrato_montar_variaveis` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `contrato_preview_url_por_token` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -328113,13 +328351,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `fwd_to_audit_unified` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `gerar_alertas_preditivos_ia` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -328289,13 +328520,6 @@
    {
     "kind": "segurança",
     "msg": "função `log_frontend_error` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `maintenance_archive_old_audit` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -328659,20 +328883,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `sst_regimento_notificar_pendentes` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `sst_regimento_pendentes_lista` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `sst_regimento_publicar` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -328947,13 +329157,6 @@
    {
     "kind": "segurança",
     "msg": "função `get_user_tenants` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `contrato_assinar_por_token` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -336262,6 +336465,17 @@
    "path": "scripts/tests/asserts-editar-feriado.sql",
    "lines": 22,
    "is_test": true
+  },
+  "scripts/tests/asserts-funcoes-que-leem.sql": {
+   "path": "scripts/tests/asserts-funcoes-que-leem.sql",
+   "lines": 123,
+   "is_test": true,
+   "temporal": [
+    "CASE WHEN n=3 THEN now()-interval '1 day' ELSE now()+interval '2 days' END, CASE WHEN n=2 THEN now() END, CASE WHEN n=5 THEN now() END FROM generate_series(1,5) …",
+    "SELECT pg_temp.confere('periodo aquisitivo: o ano em curso', inicio <= current_date AND fim >= current_date AND fim = (inicio + interval '1 year' - interval '1 …",
+    "UPDATE public.ciencia_rate_limits SET created_at = now() - interval '61 minutes' WHERE rpc_name = 'contrato_cpf_errado';"
+   ],
+   "uses_service_role": true
   },
   "scripts/tests/asserts-gravacoes.sql": {
    "path": "scripts/tests/asserts-gravacoes.sql",
@@ -384477,7 +384691,7 @@
   },
   "src/pages/AdminRegimentoInternoPage.tsx": {
    "path": "src/pages/AdminRegimentoInternoPage.tsx",
-   "lines": 608,
+   "lines": 618,
    "exports": [
     "default AdminRegimentoInternoPage"
    ],
@@ -384720,7 +384934,7 @@
   },
   "src/pages/AssinarContratoPage.tsx": {
    "path": "src/pages/AssinarContratoPage.tsx",
-   "lines": 395,
+   "lines": 422,
    "exports": [
     "function AssinarContratoPage"
    ],
@@ -384730,9 +384944,9 @@
     "contrato_preview_url_por_token"
    ],
    "errors": [
-    ";\nimport { Skeleton } from ",
+    ";\nimport { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from ",
     "Falha ao gerar recibo",
-    "URL não disponível."
+    "O texto do contrato não está disponível. Fale com o RH."
    ],
    "rule_comments": [
     "O token vai no caminho da URL: não pode vazar no Referer nem ser indexado.",
@@ -389910,11 +390124,12 @@
   },
   "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx": {
    "path": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
-   "lines": 113,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "AdminRegimentoInternoPage — editar rascunho e arquivar publicado",
     "mostra Editar só no rascunho e Arquivar só no publicado",
+    "lista que falhou não vira ",
     "salva a edição do rascunho restrita a status RASCUNHO da empresa",
     "arquiva o publicado após confirmação"
    ]
@@ -389998,6 +390213,27 @@
     "admin edita o passo do runbook",
     "AmbientesDrPage — a tela registra, não executa",
     "marcar um passo destrutivo não executa o comando: só grava a auditoria"
+   ]
+  },
+  "src/pages/__tests__/AssinarContratoPage.test.tsx": {
+   "path": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/assinar-contrato/:token",
+     "component": "AssinarContratoPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "AssinarContratoPage",
+    "mostra o contrato na própria página, isolado, sem abrir endereço de arquivo",
+    "sem texto, avisa em vez de abrir vazio",
+    "com CPF informado pelo RH, só lê depois de digitar o CPF",
+    "recusa na assinatura mostra o motivo e não dá o contrato por assinado: %s",
+    "link cancelado pelo RH explica o que fazer"
    ]
   },
   "src/pages/__tests__/BackupPage.test.tsx": {
@@ -392069,7 +392305,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4579,
+   "lines": 4580,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -416385,11 +416621,14 @@
   },
   "supabase/functions/external-db-bridge/access.ts": {
    "path": "supabase/functions/external-db-bridge/access.ts",
-   "lines": 91,
+   "lines": 115,
    "exports": [
     "const PUBLIC_RPCS",
     "function requiresAuthenticatedBridgeSession",
     "function requiresCallerScopedExternalClient",
+    "const RPCS_COM_ENDERECO",
+    "function informaEndereco",
+    "function semEnderecoDaPagina",
     "function isPrivilegedSupabaseKey",
     "interface ExternalPublicKeyInput",
     "function resolveExternalPublicKey"
@@ -416424,7 +416663,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 826,
+   "lines": 830,
    "tables": [
     {
      "table": "query_telemetry",
@@ -416633,7 +416872,7 @@
   },
   "supabase/functions/external-db-bridge/validation.test.ts": {
    "path": "supabase/functions/external-db-bridge/validation.test.ts",
-   "lines": 501,
+   "lines": 528,
    "is_test": true,
    "errors": [
     "FALHOU: ",
@@ -416673,6 +416912,8 @@
     "operadores: allowlist",
     "rpc allowlist",
     "bridge auth: apenas RPCs públicas por token dispensam sessão",
+    "contrato por link: só leitura e assinatura informam o endereço, e só no próprio projeto",
+    "contrato por link: o endereço que a página manda é descartado",
     "bridge data client: operações genéricas nunca usam credencial privilegiada",
     "bridge public key: nunca usa service_role em RPC anônima",
     "fuzz: payloads combinatórios de injeção sempre rejeitados",
@@ -430196,6 +430437,32 @@
    "path": "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
    "lines": 18
   },
+  "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql": {
+   "path": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+   "lines": 612,
+   "temporal": [
+    "(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;",
+    "(data_adm + (anos_completos * interval '1 year'))::DATE,",
+    "AND n.created_at > now() - interval '7 days'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql": {
+   "path": "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+   "lines": 33
+  },
+  "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql": {
+   "path": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
+   "lines": 195,
+   "temporal": [
+    "WHERE l.ip_address = v_ip AND l.rpc_name = 'contrato_cpf_errado' AND l.created_at > now() - interval '1 hour') >= 20 THEN"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql": {
+   "path": "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
+   "lines": 16
+  },
   "supabase/migrations/20261228140000_jornada_padrao_por_data.sql": {
    "path": "supabase/migrations/20261228140000_jornada_padrao_por_data.sql",
    "lines": 65
@@ -430414,6 +430681,22 @@
   "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql": {
    "path": "supabase/rollback/20261228092000_divisor_da_hora_por_data_rollback.sql",
    "lines": 8
+  },
+  "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql": {
+   "path": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+   "lines": 619,
+   "temporal": [
+    "'expira_em', (now() + interval '10 minutes')",
+    "(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;",
+    "(data_adm + (anos_completos * interval '1 year'))::DATE,",
+    "AND n.created_at > now() - interval '7 days'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql": {
+   "path": "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
+   "lines": 164,
+   "uses_service_role": true
   },
   "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql": {
    "path": "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
@@ -430757,10 +431040,35 @@
   }
  },
  "git": {
-  "sha": "33cca2e501812013e27c0daccd33ccacf35a92f5",
+  "sha": "6ec85c95c962ba32b996c4c15fcb21c4aabf6669",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "6ec85c9",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/tests/asserts-funcoes-que-leem.sql",
+     "src/integrations/supabase/types.ts",
+     "src/pages/AdminRegimentoInternoPage.tsx",
+     "src/pages/AssinarContratoPage.tsx",
+     "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
+     "src/pages/__tests__/AssinarContratoPage.test.tsx",
+     "src/schemas/tableColumns.ts",
+     "supabase/functions/external-db-bridge/access.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql",
+     "supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.verify.sql",
+     "supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql",
+     "supabase/migrations/20261228125000_contrato_limite_de_tentativas.verify.sql",
+     "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
+     "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql"
+    ]
+   },
    {
     "sha": "33cca2e",
     "date": "2026-12-29",
@@ -432089,24 +432397,16 @@
      "src/pages/LoginPage.tsx",
      "tailwind.config.js"
     ]
-   },
-   {
-    "sha": "9b80d9c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: contrato e medida disciplinar saem com a data certa (#2086)",
-    "files": [
-     "supabase/functions/_shared/dataBr.test.ts",
-     "supabase/functions/_shared/dataBr.ts",
-     "supabase/functions/gerar-contrato-pdf/index.ts",
-     "supabase/functions/gerar-medida-disciplinar-pdf/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    6
+    7
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    5
    ],
    [
     "src/components/turnos/CabecalhoTurnos.tsx",
@@ -432115,6 +432415,14 @@
    [
     "package.json",
     5
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    4
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.test.ts",
+    4
    ],
    [
     "src/components/layout/MobileQuickActions.tsx",
@@ -432170,18 +432478,6 @@
    ],
    [
     "scripts/automation.config.json",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "package-lock.json",
-    4
-   ],
-   [
-    "inventario/estado/rotas.json",
     4
    ]
   ]

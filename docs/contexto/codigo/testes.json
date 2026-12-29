@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1257,
+ "total": 1258,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1207
+  "unit": 1208
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1003
+   "arquivos": 1004
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7867,11 +7867,11 @@
   {
    "arquivo": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 124,
    "testa": [
     "src/pages/AdminRegimentoInternoPage.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
@@ -7899,6 +7899,15 @@
     "src/pages/AmbientesDrPage.tsx"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/pages/__tests__/AssinarContratoPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/pages/AssinarContratoPage.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/BackupPage.test.tsx",
@@ -11152,13 +11161,13 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
    "tipo": "unit",
-   "linhas": 501,
+   "linhas": 528,
    "testa": [
     "supabase/functions/external-db-bridge/access.ts",
     "supabase/functions/external-db-bridge/request-schema.ts",
     "supabase/functions/external-db-bridge/validation.ts"
    ],
-   "casos": 32
+   "casos": 34
   },
   {
    "arquivo": "supabase/functions/fechar-folha/compensacao.test.ts",
@@ -12463,6 +12472,7 @@
   "src/pages/AdministracaoPapeisPage.tsx": 1,
   "src/pages/AdmissoesPage.tsx": 1,
   "src/pages/AmbientesDrPage.tsx": 1,
+  "src/pages/AssinarContratoPage.tsx": 1,
   "src/pages/AuditoriaPage.tsx": 1,
   "src/pages/BackupPage.tsx": 1,
   "src/pages/BancoHorasPage.tsx": 1,
@@ -12845,7 +12855,6 @@
    "src/pages/AdminSecurityPage.tsx",
    "src/pages/AdminSstDashboardPage.tsx",
    "src/pages/AfastamentosPage.tsx",
-   "src/pages/AssinarContratoPage.tsx",
    "src/pages/AssinaturasPage.tsx",
    "src/pages/AssistenteIAPage.tsx",
    "src/pages/AuthCallbackPage.tsx",

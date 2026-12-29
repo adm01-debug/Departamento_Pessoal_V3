@@ -9554,7 +9554,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 190,
+   "usado_por": 191,
    "orfao": false
   },
   {
@@ -10070,7 +10070,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -10583,7 +10583,7 @@
     "AdminRegimentoInternoPage"
    ],
    "export_default": "AdminRegimentoInternoPage",
-   "linhas": 608,
+   "linhas": 618,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -10706,7 +10706,7 @@
     "AssinarContratoPage"
    ],
    "export_default": "AssinarContratoPage",
-   "linhas": 395,
+   "linhas": 422,
    "dominio": "pages",
    "hooks_locais": [
     "useNoReferrer"
