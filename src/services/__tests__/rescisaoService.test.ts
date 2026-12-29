@@ -88,6 +88,16 @@ describe('rescisaoService', () => {
   });
 
   describe('calcularESalvar', () => {
+    it('recusa o cálculo sem saber o que já foi pago de 13º', async () => {
+      await expect(
+        rescisaoService.calcularESalvar(
+          'd1',
+          { salario_base: 3000, data_desligamento: '2026-12-29', tipo: 'sem_justa_causa' },
+          'empresa-uuid-1'
+        )
+      ).rejects.toThrow(/13º/);
+    });
+
     // Acompanha as colunas que só existem em runtime, não em `any`:
     // `colaboradores.nome` (é `nome_completo`), `colaboradores.dependentes_irrf`
     // (aposentada, virou `dependentes.para_irrf`) e `desligamentos.detalhes_calculo`
@@ -152,7 +162,12 @@ describe('rescisaoService', () => {
 
       const result = await rescisaoService.calcularESalvar(
         'd1',
-        { salario_base: 3000, data_desligamento: '2026-06-01', tipo: 'sem_justa_causa' },
+        {
+          salario_base: 3000,
+          data_desligamento: '2026-06-01',
+          tipo: 'sem_justa_causa',
+          decimo_terceiro_pago: { valor: 1000, quitado: false },
+        },
         'empresa-uuid-1'
       );
 
@@ -163,6 +178,11 @@ describe('rescisaoService', () => {
       expect(payload).toHaveProperty('detalhes_calculo');
       expect(payload).toHaveProperty('saldo_salario');
       expect(payload).toHaveProperty('status', 'calculado');
+      // A resposta fica gravada com o ano, para o recálculo.
+      expect(payload.detalhes_calculo).toMatchObject({
+        adiantamentoDecimoTerceiro: 1000,
+        _parametros: { decimo_terceiro_pago: { valor: 1000, quitado: false, ano: 2026 } },
+      });
       // O embed de colaborador não pode voltar a pedir `nome` (é
       // `nome_completo`) nem `dependentes_irrf` (é `dependentes.para_irrf`).
       const selectString = selectAnteriorFn.mock.calls[0][0] as string;

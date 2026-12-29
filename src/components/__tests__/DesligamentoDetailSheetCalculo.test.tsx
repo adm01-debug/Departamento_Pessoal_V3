@@ -58,7 +58,10 @@ vi.mock('framer-motion', () => ({
 
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
-  useQuery: () => ({ data: [], isLoading: false }),
+  useQuery: ({ queryKey }: { queryKey: unknown[] }) => ({
+    data: queryKey[0] === 'decimo-terceiro-pago' ? null : [],
+    isLoading: false,
+  }),
 }));
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }));
@@ -102,7 +105,13 @@ vi.mock('@/components/ui/tabs', () => ({
 
 vi.mock('@/utils/safeError', () => ({ safeErrorMessage: vi.fn((_e: unknown, d: string) => d) }));
 
+import { toast } from 'sonner';
 import { DesligamentoDetailSheet } from '../desligamentos/DesligamentoDetailSheet';
+
+// Resposta já dada sobre o 13º do ano, sem a qual a tela não calcula.
+const RESPONDIDO = {
+  detalhes_calculo: { _parametros: { decimo_terceiro_pago: { valor: 0, quitado: false, ano: 2026 } } },
+};
 
 type Registro = Parameters<typeof DesligamentoDetailSheet>[0]['desligamento'];
 
@@ -149,7 +158,7 @@ describe('DesligamentoDetailSheet — parâmetros do cálculo da rescisão', () 
 
   it('manda ao motor os parâmetros escolhidos na tela, não defaults fixos', async () => {
     const user = userEvent.setup();
-    render(<DesligamentoDetailSheet desligamento={registro()} open onClose={vi.fn()} />);
+    render(<DesligamentoDetailSheet desligamento={registro(RESPONDIDO)} open onClose={vi.fn()} />);
 
     await user.click(screen.getByLabelText(/Aviso prévio trabalhado/i));
     await user.click(screen.getByLabelText(/Férias vencidas em dobro/i));
@@ -165,11 +174,23 @@ describe('DesligamentoDetailSheet — parâmetros do cálculo da rescisão', () 
     expect(payload.saldo_fgts).toBe(1500);
     // A admissão vem do colaborador (não existe `data_admissao` em desligamentos).
     expect(payload.data_admissao).toBe('2022-01-03');
+    expect(payload.decimo_terceiro_pago).toEqual({ valor: 0, quitado: false });
+  });
+
+  it.each([
+    ['ninguém respondeu', {}],
+    ['a resposta é de outro ano', { ...RESPONDIDO, data_desligamento: '2027-01-08' }],
+  ])('não calcula quando %s sobre o 13º já pago', async (_caso, extra) => {
+    const user = userEvent.setup();
+    render(<DesligamentoDetailSheet desligamento={registro(extra)} open onClose={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: /Calcular|Recalcular/i }));
+    expect(mockCalcularESalvar).not.toHaveBeenCalled();
+    expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/quanto do 13º de 202\d já foi pago/));
   });
 
   it('o payload carrega TODOS os campos do motor, inclusive os das modalidades', async () => {
     const user = userEvent.setup();
-    render(<DesligamentoDetailSheet desligamento={registro()} open onClose={vi.fn()} />);
+    render(<DesligamentoDetailSheet desligamento={registro(RESPONDIDO)} open onClose={vi.fn()} />);
 
     await user.click(screen.getByRole('button', { name: /Calcular|Recalcular/i }));
     await waitFor(() => expect(mockCalcularESalvar).toHaveBeenCalledTimes(1));
