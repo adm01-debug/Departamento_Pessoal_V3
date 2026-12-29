@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 vi.mock('framer-motion', () => ({
   motion: {
@@ -18,12 +18,13 @@ vi.mock('@tanstack/react-query', () => ({
   useQueryClient: vi.fn(() => ({ invalidateQueries: vi.fn() })),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({
+const upsert = vi.hoisted(() => vi.fn().mockResolvedValue({ error: null }));
+vi.mock('@/integrations/supabase/client.base', () => ({
   supabase: {
     from: vi.fn(() => ({
       select: vi.fn().mockReturnThis(),
       order: vi.fn().mockReturnThis(),
-      insert: vi.fn().mockReturnThis(),
+      upsert,
       delete: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
     })),
@@ -48,7 +49,7 @@ vi.mock('@/components/ui/switch', () => ({
   ),
 }));
 
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { IPBlockingTab } from '../settings/IPBlockingTab';
 
 const MOCK_IPS = [
@@ -101,5 +102,22 @@ describe('IPBlockingTab', () => {
     render(<IPBlockingTab />);
     expect(screen.getByText('Permanente')).toBeInTheDocument();
     expect(screen.getByText('Temporário')).toBeInTheDocument();
+  });
+
+  it('bloquear de novo renova o mesmo IP em vez de duplicar', async () => {
+    const opcoes: { mutationFn: () => Promise<void> }[] = [];
+    vi.mocked(useMutation).mockImplementation(((o: (typeof opcoes)[number]) => {
+      opcoes.push(o);
+      return { mutate: vi.fn(), isPending: false };
+    }) as never);
+    vi.mocked(useQuery).mockReturnValue({ data: [], isLoading: false } as never);
+    render(<IPBlockingTab />);
+    fireEvent.change(screen.getAllByRole('textbox')[0], { target: { value: '203.0.113.7' } });
+    // Bloquear é a penúltima mutação da última renderização; desbloquear é a última.
+    await opcoes[opcoes.length - 2].mutationFn();
+    expect(upsert).toHaveBeenCalledWith(
+      expect.objectContaining({ ip_address: '203.0.113.7', permanent: true, expires_at: null }),
+      { onConflict: 'ip_address' }
+    );
   });
 });

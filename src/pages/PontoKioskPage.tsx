@@ -9,6 +9,7 @@ import { pontoService } from '@/services/pontoService';
 import {
   avisoRecusaRelogioQuiosque,
   avisoBatidaForaDaJanelaQuiosque,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativaQuiosque,
   pontoOfflineService,
 } from '@/services/pontoOfflineService';
@@ -70,6 +71,9 @@ export default function PontoKioskPage() {
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanelaQuiosque(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativaQuiosque(result.retroativas));
