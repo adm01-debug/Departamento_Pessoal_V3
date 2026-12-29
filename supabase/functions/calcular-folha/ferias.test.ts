@@ -73,7 +73,7 @@ Deno.test('calcular-folha: férias sem recibo calculado responde 422 e não grav
   assertEquals(acessos.filter((a) => a.tabela.includes('qa198')), []);
 });
 
-// A 20261228093000 passa a gravar estas linhas para a contabilidade. A folha já lê as
+// A 20261228093000 vai gravar estas linhas para a contabilidade, em entrega posterior. A folha já lê as
 // férias pelo recibo: se somasse as linhas também, a pessoa receberia as férias em dobro.
 Deno.test('calcular-folha: quem está de férias recebe uma vez só, com ou sem as linhas da contabilidade', async () => {
   const linha = (codigo: string, valor: number, tipo = 'provento', origem_ferias_id: string | null = 'x') => ({
