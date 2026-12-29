@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ccf3a5f0b98c2e5da84441d1eec718813a8b5e2",
+  "commit": "9635954f38669168a5718177c15c144af1072fd9",
   "branch": "main",
-  "data_commit": "2026-12-29T05:14:49Z",
+  "data_commit": "2026-12-29T06:38:44Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9635954",
+    "data": "2026-12-29",
+    "assunto": "fix(sentry): mascara dado pessoal no envio de erro das funções (#2111)"
+   },
    {
     "sha": "5ccf3a5",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "0315f3b",
     "data": "2026-12-26",
     "assunto": "chore(banco): lote de comissão, cadastro de colaboradores e pausa dos expurgos (só banco) (#2027)"
-   },
-   {
-    "sha": "510839b",
-    "data": "2026-12-26",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1951)"
    }
   ],
-  "arquivos_mudados_7d": 1310,
+  "arquivos_mudados_7d": 1314,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 148
+    "mudancas": 151
    },
    {
     "pasta": "src/services/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5634,
-  "arquivos_codigo": 3147,
-  "linhas_codigo": 604157,
+  "arquivos_total": 5636,
+  "arquivos_codigo": 3149,
+  "linhas_codigo": 604292,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 461,
   "migrations": 1658,
   "cron_jobs": 45,
-  "testes": 1249,
+  "testes": 1250,
   "workflows": 23,
   "scripts": 308,
   "docs_md": 471
@@ -1100,7 +1100,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 360
+   "linhas": 361
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1411,8 +1411,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 385,
-   "linhas": 48913
+   "arquivos": 387,
+   "linhas": 49047
   },
   "supabase/tests": {
    "arquivos": 3,

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1249,
+ "total": 1250,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1199
+  "unit": 1200
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 181
+   "arquivos": 182
   },
   {
    "padrao": "e2e/",
@@ -10731,6 +10731,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/sentry-mascara.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "supabase/functions/_shared/sentry.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/ssrf-guard.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -12666,6 +12675,7 @@
   "supabase/functions/_shared/registroIa.ts": 1,
   "supabase/functions/_shared/resendDelivery.ts": 1,
   "supabase/functions/_shared/sanitize.ts": 1,
+  "supabase/functions/_shared/sentry.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
   "supabase/functions/_shared/supabaseFalso.ts": 11,
   "supabase/functions/_shared/timestamp.ts": 1,

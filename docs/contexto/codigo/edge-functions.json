@@ -112,6 +112,8 @@
   "supabase/functions/_shared/sanitize.ts",
   "supabase/functions/_shared/schemas/colaborador.ts",
   "supabase/functions/_shared/schemas/common.ts",
+  "supabase/functions/_shared/sentry-mascara.test.ts",
+  "supabase/functions/_shared/sentry-mascara.ts",
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/ssrf-guard.test.ts",
   "supabase/functions/_shared/ssrf-guard.ts",

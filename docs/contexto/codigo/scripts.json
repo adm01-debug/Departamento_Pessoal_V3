@@ -1706,7 +1706,7 @@
   {
    "arquivo": "scripts/audit-security-config.mjs",
    "descricao": "* E-077 · Gate estático de configuração de segurança (sem acesso a banco).",
-   "linhas": 360,
+   "linhas": 361,
    "env": [
     "DEV",
     "EXTRA_ALLOWED_LOCAL_PORTS",

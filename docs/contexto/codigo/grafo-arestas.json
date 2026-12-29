@@ -10824,7 +10824,8 @@
    "supabase/functions/_shared/documentos.ts"
   ],
   "supabase/functions/_shared/sentry.ts": [
-   "supabase/functions/_shared/safe-fetch.ts"
+   "supabase/functions/_shared/safe-fetch.ts",
+   "supabase/functions/_shared/sentry-mascara.ts"
   ],
   "supabase/functions/_shared/trainingImages/allowlist.ts": [
    "supabase/functions/_shared/trainingImages/uuid.ts"
