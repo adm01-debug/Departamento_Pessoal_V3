@@ -289,7 +289,7 @@ const DEZEMBRO = {
   saldoFGTS: 0,
 };
 Deno.test('saída em 29/12 com o 13º já pago: não paga de novo, e conta janeiro pelo aviso', () => {
-  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { valor: 3600, quitado: true } });
+  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { primeira: 1800, segunda: 1800 } });
   assertEquals([r.diasAviso, r.avisoIndenizado], [42, 5040]); // 30 + 4 × 3; vai até 09/02/2027
   assertEquals(r.saldoSalario, 3367.74); // 3.600 ÷ 31 × 29
   assertEquals([r.feriasProporcionais, r.tercoFerias], [3300, 1100]); // 11/12
@@ -300,11 +300,12 @@ Deno.test('saída em 29/12 com o 13º já pago: não paga de novo, e conta janei
   assertEquals([r.inss, r.irrf], [328.71, 0]);
   assertEquals('tabelasProvisorias' in r, false);
   assertEquals(r.totalLiquido, 12779.03);
-  assertEquals(r.fgtsRescisao, 696.61); // 8% de 3.367,74 + 5.040 + 300
+  // 8% de 3.367,74 + 5.040 + 300 + 1.800: o FGTS da 2ª parcela venceria em 20/01 e a rescisão antecipa.
+  assertEquals([r.fgtsRescisao, r.multaFGTS], [840.61, 336.24]);
 });
 
 Deno.test('saída em 29/12 só com a 1ª parcela paga: desconta os 1.800 e calcula o INSS sobre o 13º cheio', () => {
-  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { valor: 1800, quitado: false } });
+  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { primeira: 1800, segunda: 0 } });
   assertEquals([r.decimoTerceiro, r.adiantamentoDecimoTerceiro], [3900, 1800]);
   // 13º: 121,57 + 115,36 + (3.900 − 2.902,84) × 12% = 119,65 → 356,58. Com o saldo: 649,29.
   assertEquals(r.inss, 649.29);
@@ -315,19 +316,23 @@ Deno.test('saída em 29/12 só com a 1ª parcela paga: desconta os 1.800 e calcu
 Deno.test('receber a 2ª parcela antes ou na rescisão dá o mesmo INSS e o mesmo IRRF no total', () => {
   // R$ 10.000, para passar do teto do INSS e pegar a última faixa do IRRF.
   const base = { ...DEZEMBRO, salarioBase: 10000 };
-  const inteiro = calcularRescisaoMotor({ ...base, decimoTerceiroPago: { valor: 0, quitado: false } });
-  const quitado = calcularRescisaoMotor({ ...base, decimoTerceiroPago: { valor: 10000, quitado: true } });
+  const inteiro = calcularRescisaoMotor({ ...base, decimoTerceiroPago: { primeira: 0, segunda: 0 } });
+  const quitado = calcularRescisaoMotor({ ...base, decimoTerceiroPago: { primeira: 5000, segunda: 5000 } });
   assertEquals(quitado.decimoTerceiro, 833.33);
   assertEquals(round2(inteiro.inss - quitado.inss), calcularINSS(10000, '2026-12-29')); // o teto já foi atingido
   assertEquals(round2(inteiro.irrf - quitado.irrf), calcIRRF(10000, 0, '2026-12-29'));
 });
 
 Deno.test('somando o que já foi pago, a pessoa recebe o mesmo nas três situações', () => {
-  const liquido = (valor: number, quitado: boolean) =>
-    calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { valor, quitado } }).totalLiquido;
-  assertEquals(liquido(0, false), 16058.45);
-  assertEquals(round2(liquido(1800, false) + 1800), 16058.45);
-  assertEquals(round2(liquido(3600, true) + 3600 - calcularINSS(3600, '2026-12-29')), 16058.45);
+  const caso = (primeira: number, segunda: number) =>
+    calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { primeira, segunda } });
+  const liquido = (primeira: number, segunda: number) => caso(primeira, segunda).totalLiquido;
+  assertEquals(liquido(0, 0), 16058.45);
+  assertEquals(round2(liquido(1800, 0) + 1800), 16058.45);
+  assertEquals(round2(liquido(1800, 1800) + 3600 - calcularINSS(3600, '2026-12-29')), 16058.45);
+  // O FGTS também fecha: só o da 1ª parcela (144) já estava depositado.
+  assertEquals(caso(1800, 1800).fgtsRescisao, caso(1800, 0).fgtsRescisao);
+  assertEquals(round2(caso(1800, 0).fgtsRescisao + 144), caso(0, 0).fgtsRescisao);
 });
 
 Deno.test('sem a resposta sobre o 13º pago, o resultado diz que ninguém informou', () => {

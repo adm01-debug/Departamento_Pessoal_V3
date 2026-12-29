@@ -23,14 +23,15 @@ describe('13º já pago', () => {
   });
 
   it('com registro, já vem respondido e diz de onde leu', async () => {
-    ler.mockResolvedValue({ valor: 3600, quitado: true, origem: ['2ª parcela, folha de 12/2026: R$ 3.600,00'] });
+    ler.mockResolvedValue({ primeira: 1800, segunda: 1800, origem: ['2ª parcela, folha de 12/2026: R$ 3.600,00'] });
     montar();
     expect(await screen.findByText(/Lido da folha: 2ª parcela, folha de 12\/2026/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Valor bruto pago/)).toHaveDisplayValue(/3\.600,00/);
+    expect(screen.getByLabelText(/Pago até novembro/)).toHaveDisplayValue(/1\.800,00/);
+    expect(screen.getByLabelText(/Pago em dezembro/)).toHaveDisplayValue(/1\.800,00/);
   });
 
   it('registro que não fecha sozinho não responde pelo RH', async () => {
-    ler.mockResolvedValue({ valor: 1800, quitado: true, origem: ['2ª parcela'], aConferir: 'Não tem a 1ª.' });
+    ler.mockResolvedValue({ primeira: 0, segunda: 1800, origem: ['2ª parcela'], aConferir: 'Não tem a 1ª.' });
     montar();
     expect(await screen.findByText(/Não tem a 1ª\. Confira e informe aqui/)).toBeInTheDocument();
     expect(screen.getByText('Escolha antes de calcular')).toBeInTheDocument();
@@ -44,7 +45,7 @@ describe('13º já pago', () => {
   });
 
   it('resposta diferente da folha avisa, em vez de ficar calada', async () => {
-    ler.mockResolvedValue({ valor: 3600, quitado: true, origem: ['2ª parcela, folha de 12/2026: R$ 3.600,00'] });
+    ler.mockResolvedValue({ primeira: 1800, segunda: 1800, origem: ['2ª parcela, folha de 12/2026: R$ 3.600,00'] });
     montar({ situacao: 'nada' });
     expect(await screen.findByText(/Diferente do que a folha registrou: 2ª parcela/)).toBeInTheDocument();
   });
@@ -52,9 +53,14 @@ describe('13º já pago', () => {
   it('só resposta completa vai para o cálculo', () => {
     expect(pagoDaResposta({ situacao: '' })).toBeUndefined();
     expect(pagoDaResposta({ situacao: 'primeira' })).toBeUndefined();
-    expect(pagoDaResposta({ situacao: 'nada', valor: 500 })).toEqual({ valor: 0, quitado: false });
-    expect(pagoDaResposta({ situacao: 'inteiro', valor: 3600 })).toEqual({ valor: 3600, quitado: true });
-    expect(respostaDoPago({ valor: 0, quitado: false })).toEqual({ situacao: 'nada' });
+    expect(pagoDaResposta({ situacao: 'nada', primeira: 500 })).toEqual({ primeira: 0, segunda: 0 });
+    expect(pagoDaResposta({ situacao: 'duas', segunda: 1800 })).toBeUndefined();
+    expect(pagoDaResposta({ situacao: 'duas', primeira: 0, segunda: 3600 })).toEqual({ primeira: 0, segunda: 3600 });
+    expect(pagoDaResposta({ situacao: 'duas', primeira: 1800, segunda: 1800 })).toEqual({
+      primeira: 1800,
+      segunda: 1800,
+    });
+    expect(respostaDoPago({ primeira: 0, segunda: 0 })).toEqual({ situacao: 'nada' });
     expect(respostaDoPago(null)).toEqual({ situacao: '' });
   });
 });

@@ -110,6 +110,8 @@ export interface RescisaoResult {
   decimoTerceiroAnoSeguinte?: number;
   /** 1ª parcela do 13º descontada na rescisão. */
   adiantamentoDecimoTerceiro?: number;
+  /** 13º pago acima do devido e não descontado. A tela avisa e o RH decide. */
+  decimoTerceiroPagoAMais?: number;
   indenizacaoArt479: number;
   indenizacaoArt480: number;
   multa477: number;
@@ -328,8 +330,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
 
   // 6. FGTS e Multa (Art. 18 Lei 8.036/90). A multa é depósito na conta
   // vinculada (GRRF) — NÃO é verba do TRCT e fica fora do total líquido.
-  // A 1ª parcela do 13º já teve o depósito quando foi paga.
-  const baseFgtsRescisao = Math.max(0, saldoSalario + avisoIndenizado + decimoTerceiro - decimo.adiantamento);
+  const baseFgtsRescisao = Math.max(0, saldoSalario + avisoIndenizado + decimo.baseFgts);
   const fgtsRescisao = trunc2(baseFgtsRescisao * 0.08);
   let multaFGTS = 0;
   // A multa de 40% só existe quando há dispensa sem justa causa: o término
@@ -440,6 +441,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     decimoTerceiro,
     decimoTerceiroAnoSeguinte: decimo.valorAnoSeguinte,
     adiantamentoDecimoTerceiro: decimo.adiantamento,
+    decimoTerceiroPagoAMais: decimo.pagoAMais,
     indenizacaoArt479,
     indenizacaoArt480,
     multa477,

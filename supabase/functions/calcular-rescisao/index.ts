@@ -41,8 +41,8 @@ const BodySchema = z.object({
   indenizacao_art_480_prejuizo: z.number().nonnegative().max(10_000_000).optional(),
   // Obrigatório: sem saber o que já foi pago, a rescisão pagaria o 13º de novo.
   decimo_terceiro_pago: z.object({
-    valor: z.number().nonnegative().max(1_000_000),
-    quitado: z.boolean(),
+    primeira: z.number().nonnegative().max(1_000_000),
+    segunda: z.number().nonnegative().max(1_000_000),
   }),
   colaborador_id: z.string().uuid().optional(),
   empresa_id: z.string().uuid().optional(),

@@ -67,7 +67,8 @@ export async function lerDecimoTerceiroPago(
       const bruto = Number(h.total_proventos ?? 0);
       if (!folha || bruto <= 0) continue;
       const texto = `folha de ${mesAno(folha.competencia)}: ${reais(bruto)}`;
-      if (folha.tipo === '13_segunda') {
+      // Paga até novembro é adiantamento, ainda que a folha se chame 2ª parcela.
+      if (folha.tipo === '13_segunda' && folha.competencia.endsWith('-12')) {
         const recebido = Number(h.liquido ?? 0) + Number(h.valor_inss ?? 0) + Number(h.valor_irrf ?? 0);
         segunda = { bruto, descontado: bruto - recebido };
         origem.push(`2ª parcela, ${texto}`);
@@ -81,10 +82,10 @@ export async function lerDecimoTerceiroPago(
   if (segunda && primeira === 0) aConferir ??= 'A folha tem a 2ª parcela, mas não tem a 1ª.';
   // A 2ª parcela pode vir só com o que faltava ou com o 13º cheio e a 1ª em desconto.
   const cheia = segunda && primeira > 0 && segunda.descontado >= primeira - 0.05;
-  const valor = cheia ? segunda!.bruto : primeira + (segunda?.bruto ?? 0);
+  const centavos = (v: number) => Math.round(v * 100) / 100;
   return {
-    valor: Math.round(valor * 100) / 100,
-    quitado: Boolean(segunda),
+    primeira: centavos(primeira),
+    segunda: centavos((segunda?.bruto ?? 0) - (cheia ? primeira : 0)),
     origem,
     ...(aConferir ? { aConferir } : {}),
   };

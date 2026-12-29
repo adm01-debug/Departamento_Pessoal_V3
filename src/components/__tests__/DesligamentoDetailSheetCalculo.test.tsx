@@ -110,7 +110,7 @@ import { DesligamentoDetailSheet } from '../desligamentos/DesligamentoDetailShee
 
 // Resposta já dada sobre o 13º do ano, sem a qual a tela não calcula.
 const RESPONDIDO = {
-  detalhes_calculo: { _parametros: { decimo_terceiro_pago: { valor: 0, quitado: false, ano: 2026 } } },
+  detalhes_calculo: { _parametros: { decimo_terceiro_pago: { primeira: 0, segunda: 0, ano: 2026 } } },
 };
 
 type Registro = Parameters<typeof DesligamentoDetailSheet>[0]['desligamento'];
@@ -174,7 +174,7 @@ describe('DesligamentoDetailSheet — parâmetros do cálculo da rescisão', () 
     expect(payload.saldo_fgts).toBe(1500);
     // A admissão vem do colaborador (não existe `data_admissao` em desligamentos).
     expect(payload.data_admissao).toBe('2022-01-03');
-    expect(payload.decimo_terceiro_pago).toEqual({ valor: 0, quitado: false });
+    expect(payload.decimo_terceiro_pago).toEqual({ primeira: 0, segunda: 0 });
   });
 
   it.each([

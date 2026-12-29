@@ -141,7 +141,7 @@ export const CONTRATOS: Record<string, Contrato> = {
   'calcular-rescisao': schema(
     {
       salario_base: 3000, data_admissao: '2024-01-10', data_desligamento: '2026-05-10',
-      decimo_terceiro_pago: { valor: 0, quitado: false },
+      decimo_terceiro_pago: { primeira: 0, segunda: 0 },
     },
     ['salario_base', 'data_admissao', 'data_desligamento', 'decimo_terceiro_pago'],
     {
@@ -149,7 +149,7 @@ export const CONTRATOS: Record<string, Contrato> = {
         'desligamento antes da admissão',
         {
           salario_base: 3000, data_admissao: '2026-05-10', data_desligamento: '2024-01-10',
-          decimo_terceiro_pago: { valor: 0, quitado: false },
+          decimo_terceiro_pago: { primeira: 0, segunda: 0 },
         },
         'data_desligamento',
       ]],

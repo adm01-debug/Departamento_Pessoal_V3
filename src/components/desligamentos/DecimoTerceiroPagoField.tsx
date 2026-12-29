@@ -32,7 +32,7 @@ export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, respost
     registro.data &&
     !registro.data.aConferir &&
     pago &&
-    (pago.valor !== registro.data.valor || pago.quitado !== registro.data.quitado);
+    (pago.primeira !== registro.data.primeira || pago.segunda !== registro.data.segunda);
 
   const ajuda = () => {
     if (registro.isError) return 'Não foi possível ler a folha de 13º. Confira o valor e informe aqui.';
@@ -53,26 +53,38 @@ export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, respost
       </Label>
       <Select
         value={atual.situacao}
-        onValueChange={(situacao) => onResposta({ situacao: situacao as Situacao13, valor: atual.valor })}
+        onValueChange={(situacao) => onResposta({ ...atual, situacao: situacao as Situacao13 })}
       >
         <SelectTrigger id={`${id}-situacao`} aria-describedby={`${id}-ajuda`}>
           <SelectValue placeholder="Escolha antes de calcular" />
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="nada">Nada foi pago ainda</SelectItem>
-          <SelectItem value="primeira">Só a 1ª parcela</SelectItem>
-          <SelectItem value="inteiro">O 13º inteiro (1ª e 2ª parcelas)</SelectItem>
+          <SelectItem value="primeira">Só o que saiu até novembro (1ª parcela)</SelectItem>
+          <SelectItem value="duas">As duas parcelas</SelectItem>
         </SelectContent>
       </Select>
-      {(atual.situacao === 'primeira' || atual.situacao === 'inteiro') && (
+      {(atual.situacao === 'primeira' || atual.situacao === 'duas') && (
         <div>
-          <Label htmlFor={`${id}-valor`} className="text-xs">
-            Valor bruto pago, antes de INSS e IRRF (R$)
+          <Label htmlFor={`${id}-primeira`} className="text-xs">
+            Pago até novembro (R$)
           </Label>
           <CurrencyInput
-            id={`${id}-valor`}
-            value={atual.valor}
-            onChange={(valor) => onResposta({ situacao: atual.situacao, valor: valor || undefined })}
+            id={`${id}-primeira`}
+            value={atual.primeira}
+            onChange={(primeira) => onResposta({ ...atual, primeira })}
+          />
+        </div>
+      )}
+      {atual.situacao === 'duas' && (
+        <div>
+          <Label htmlFor={`${id}-segunda`} className="text-xs">
+            Pago em dezembro, antes de INSS e IRRF (R$)
+          </Label>
+          <CurrencyInput
+            id={`${id}-segunda`}
+            value={atual.segunda}
+            onChange={(segunda) => onResposta({ ...atual, segunda })}
           />
         </div>
       )}

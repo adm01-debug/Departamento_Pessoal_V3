@@ -91,6 +91,7 @@ export function mapearResultadoDeDesligamento(d: {
     decimoTerceiro: n(dc?.decimoTerceiro ?? d.decimo_terceiro),
     decimoTerceiroAnoSeguinte: dc?.decimoTerceiroAnoSeguinte,
     adiantamentoDecimoTerceiro: dc?.adiantamentoDecimoTerceiro,
+    decimoTerceiroPagoAMais: dc?.decimoTerceiroPagoAMais,
     indenizacaoArt479: n(dc?.indenizacaoArt479),
     indenizacaoArt480: n(dc?.indenizacaoArt480),
     multa477: n(dc?.multa477),
@@ -203,7 +204,7 @@ export async function gerarPDFRescisao(
       ['Férias Proporcionais', `${result.mesesFerias}/12 avos`, fmt(result.feriasProporcionais)],
       ['1/3 Constitucional', '', fmt(result.tercoFerias)],
       [
-        result.decimoTerceiroPago?.quitado ? '13º (o do ano já foi pago)' : '13º Proporcional',
+        (result.decimoTerceiroPago?.segunda ?? 0) > 0 ? '13º (o do ano já foi pago)' : '13º Proporcional',
         referencia13(result),
         fmt(result.decimoTerceiro),
       ],
