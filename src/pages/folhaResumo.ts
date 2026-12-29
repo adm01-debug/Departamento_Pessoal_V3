@@ -1,5 +1,8 @@
 import { aliquotasPatronais, type EncargosEmpresa } from '@/lib/encargosPatronais';
 import { parseAlertaCalculo, type AlertaCalculoFolha } from '@/components/folha/alertaCalculoFolha';
+import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
+import { divisoresUsados } from '@/utils/folha/divisorHora';
+import type { DivisorPorData } from '@/calculators/tabelas';
 
 export interface FolhaItemResumo {
   folha_id: string;
@@ -8,6 +11,7 @@ export interface FolhaItemResumo {
   inss_mes: number | null;
   fgts_mes: number | null;
   irrf_mes: number | null;
+  detalhes?: unknown;
 }
 
 export interface FolhaCabecalhoResumo {
@@ -30,7 +34,19 @@ export interface FolhaResumo {
   custoTotalEmpresa: number;
   status: Record<string, string>;
   alertaCalculo: AlertaCalculoFolha | null;
+  /** Tabelas que faltavam no cálculo: enquanto houver alguma, a folha não fecha. */
+  tabelasProvisorias: string[];
+  /** Divisor da hora gravado no cálculo, com o início de cada um. Vazio: folha antiga, sem o registro. */
+  divisorHora: DivisorPorData[];
+  /** Pessoas com férias pedidas no mês e não aprovadas, e com recibo sem pagamento registrado. */
+  feriasSemAprovacao: number;
+  feriasSemPagamento: number;
+  /** Pessoas cujos descontos passaram do que têm a receber. */
+  liquidosNegativos: number;
 }
+
+const feriasDe = (detalhes: unknown) =>
+  (detalhes as { ferias?: { semAprovacao?: boolean; semPagamento?: boolean } } | null)?.ferias;
 
 const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
   items.reduce((total, item) => {
@@ -74,6 +90,11 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
       fechamento: folha?.status ?? 'aberto',
     },
     alertaCalculo: parseAlertaCalculo(folha?.alerta_calculo),
+    tabelasProvisorias: [...new Set(items.flatMap((i) => tabelasProvisoriasDe(i.detalhes)))],
+    divisorHora: divisoresUsados(items.map((i) => i.detalhes)),
+    feriasSemAprovacao: items.filter((i) => feriasDe(i.detalhes)?.semAprovacao).length,
+    feriasSemPagamento: items.filter((i) => feriasDe(i.detalhes)?.semPagamento).length,
+    liquidosNegativos: items.filter((i) => Number(i.total_proventos) < Number(i.total_descontos)).length,
   };
 }
 
