@@ -781,7 +781,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--muted-foreground: 240 10% 44%' src/index.css = 1 (hoje nenhuma). Em /colaboradores a 1366x768, tema claro, um texto secundário sobre fundo muted mede 4,5:1 ou mais. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E053 — Usar texto escuro sobre verde, azul e laranja de premiação
 
@@ -882,7 +882,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-(3xl|5xl)' src/pages/Admin{SstDashboard,AgendamentoExames,ClinicasPartners,AsoWorkflow,EpisFichas,RegimentoInterno,Operacao,Security}Page.tsx src/pages/{Seguranca,ContratosGerados,ESocial}Page.tsx src/components/settings/SystemHealthTab.tsx src/components/esocial/ESocialComplianceScore.tsx src/components/esocial/ESocialAuditDialog.tsx src/components/folha/SimuladorWhatIf.tsx | rg -v '<h1' = 0 (hoje 34). rg -n 'text-2xl font-bold' src/pages/Admin{Extintores,Cat,PontoDivergencias}Page.tsx = 0 (hoje 3). Em /admin/sst/dashboard e /esocial a 1366x768, nenhum número passa de 24px e a cor de alerta continua. Vitest de SystemHealthTab passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E058
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E061 — Unificar em 24 px os números de indicador com tamanho solto
 
@@ -896,7 +896,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-\[(19|2[0-9])(\.5)?px\]' src --glob '!**/avaliacao/**' --glob '!**/**tests**/**' | rg -v ':\s*\*' = 0 (hoje 13). rg -n 'text-xl font-(display|bold|semibold)' src/components/turnos/TurnosKpiCards.tsx src/components/pcs/PcsEquidadeTab.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/relatorios/RelatoriosAnalyticsTab.tsx src/components/obrigacoes/DarfTab.tsx src/components/ponto/PontoStreakCard.tsx src/components/ponto/PontoGeoAnalytics.tsx src/components/auditoria/AtividadeUsuarioPanel.tsx src/pages/{DashboardExecutivo,Provisoes,ComunicacaoInterna,IndicadoresPessoal,Contabilidade,AdminIdempotencia}Page.tsx = 0 (hoje 19). rg -n 'text-3xl' src/components/ponto/PontoGeoAnalytics.tsx = 0 (hoje 1). Em 1366x768, os números dos cartões de /horas-extras, /banco-horas e /turnos medem 24px. Em 375, valor em R$ aparece inteiro. Em /ponto a 1366 e 375, o saldo de horas não encosta na borda e continua verde ou vermelho. Vitest de MetricCard, PontoDashboardCards e PontoGeoAnalytics passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E062 — Subir os itens do menu lateral de 13 para 14 px
 
@@ -1300,7 +1300,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -o '(border|divide)-border/[0-9]+' src -g '*.tsx' -g '*.ts' -g '!*.test.*' -g '!**/__tests__/**' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' | wc -l` dá 0 (hoje 1561). `rg -c 'border-border/' src/index.css` não acha nada (hoje 2). Em 1366x768, nos temas claro e escuro, os cards de /faltas e os campos de /documentos têm contorno visível e contínuo. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** G · **Risco:** M
 - **Depende de:** E044, E050
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 
