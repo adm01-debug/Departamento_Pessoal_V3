@@ -2,7 +2,57 @@
 --
 -- Vale para RH e gestor. O administrador decide por todos. Sem ligacao, o banco nao sabe qual e a propria linha:
 -- ate la decide outra pessoa do RH ou o administrador. A leitura nao muda.
--- A ligacao do proprio login e o proprio CPF mudam por outra pessoa, e a despesa pendente pode ser cancelada por quem a lancou.
+-- A conta e ligada ao cadastro pelo administrador, ou sozinha ao abrir o portal. A aprovacao vale para o que foi aprovado: mudou o
+-- valor, as horas ou a data, volta a esperar decisao. A despesa pendente pode ser cancelada por quem a lancou.
+
+-- 0. QUEM PEDE E QUEM E A PESSOA -------------------------------------------------------------------
+-- A conta de servico pode dizer em nome de quem grava, no cabecalho x-solicitante; de outra conta o cabecalho nao vale.
+CREATE OR REPLACE FUNCTION public.quem_pediu()
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+  SELECT COALESCE(auth.uid(), CASE WHEN auth.role() = 'service_role'
+    THEN NULLIF(NULLIF(current_setting('request.headers', true), '')::json ->> 'x-solicitante', '')::uuid END)
+$$;
+COMMENT ON FUNCTION public.quem_pediu() IS 'A pessoa por tras do comando: quem esta logado ou, na conta de servico, quem a funcao informou em x-solicitante.';
+
+-- A mesma pessoa pode ter cadastro em mais de uma empresa, nem todo ligado a conta: reconhece pela ligacao, pelo CPF
+-- e pelos tres e-mails, comparados com o do login e com os dos cadastros ja ligados.
+CREATE OR REPLACE FUNCTION public.identidade_e_minha(_conta uuid, _cpf text, _emails text[])
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+  WITH eu AS (SELECT c.cpf, c.email, c.email_corporativo, c.email_pessoal FROM public.colaboradores c WHERE c.user_id = public.quem_pediu()),
+       meus AS (SELECT lower(btrim(x.e)) AS e
+                  FROM (SELECT u.email::text AS e FROM auth.users u WHERE u.id = public.quem_pediu()
+                        UNION ALL SELECT unnest(ARRAY[eu.email, eu.email_corporativo, eu.email_pessoal]::text[]) FROM eu) x
+                 WHERE btrim(x.e) <> '')
+  SELECT public.quem_pediu() IS NOT NULL
+     AND (COALESCE(_conta = public.quem_pediu(), false)
+          OR EXISTS (SELECT 1 FROM eu WHERE regexp_replace(eu.cpf, '\D', '', 'g') = NULLIF(regexp_replace(_cpf, '\D', '', 'g'), ''))
+          OR EXISTS (SELECT 1 FROM unnest(_emails) d JOIN meus ON meus.e = lower(btrim(d))))
+$$;
+CREATE OR REPLACE FUNCTION public.sou_esta_pessoa(_colaborador_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+  SELECT EXISTS (SELECT 1 FROM public.colaboradores p
+                  WHERE p.id = _colaborador_id
+                    AND public.identidade_e_minha(p.user_id, p.cpf, ARRAY[p.email, p.email_corporativo, p.email_pessoal]::text[]))
+$$;
+COMMENT ON FUNCTION public.sou_esta_pessoa(uuid) IS 'Este cadastro e de quem consulta: pela ligacao da conta, pelo CPF ou pelo e-mail, em qualquer empresa.';
+REVOKE ALL ON FUNCTION public.quem_pediu() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.identidade_e_minha(uuid, text, text[]) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.sou_esta_pessoa(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.quem_pediu() TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.identidade_e_minha(uuid, text, text[]) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.sou_esta_pessoa(uuid) TO authenticated, service_role;
 
 -- 1. QUEM DECIDE POR QUEM --------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.pode_decidir_ajuste_ponto(_empresa_id uuid, _colaborador_id uuid)
@@ -14,12 +64,7 @@ AS $$
   SELECT COALESCE(public.is_admin(auth.uid()), false)
       OR ((COALESCE(public.pode_gerir_rh(_empresa_id), false) OR COALESCE(public.pode_gerir_pessoas(_empresa_id), false))
           AND EXISTS (SELECT 1 FROM public.colaboradores eu WHERE eu.user_id = auth.uid() AND eu.status::text <> 'desligado')
-          -- a mesma pessoa pode ter cadastro em mais de uma empresa: compara tambem o CPF
-          AND NOT EXISTS (
-            SELECT 1 FROM public.colaboradores eu JOIN public.colaboradores p ON p.id = _colaborador_id
-             WHERE eu.user_id = auth.uid()
-               AND (p.id = eu.id OR p.user_id = eu.user_id
-                    OR NULLIF(regexp_replace(p.cpf, '\D', '', 'g'), '') = NULLIF(regexp_replace(eu.cpf, '\D', '', 'g'), ''))));
+          AND NOT public.sou_esta_pessoa(_colaborador_id));
 $$;
 COMMENT ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) IS
   'Decisao sobre ponto, banco de horas, hora extra e despesa de uma pessoa: administrador; RH e gestor da empresa com login ligado a um cadastro, nunca pela propria pessoa.';
@@ -33,6 +78,14 @@ AS $$
 BEGIN
   IF TG_OP = 'UPDATE' AND (NEW.colaborador_id IS DISTINCT FROM OLD.colaborador_id OR NEW.empresa_id IS DISTINCT FROM OLD.empresa_id) THEN
     RAISE EXCEPTION 'A despesa não troca de pessoa nem de empresa. Cancele esta e lance outra.' USING ERRCODE = '22023';
+  END IF;
+  -- a decisao vale para o valor e a data que foram decididos, e a que volta a esperar perde a assinatura; a anterior fica na trilha
+  IF TG_OP = 'UPDATE' AND OLD.status IN ('aprovado', 'rejeitado')
+     AND ((NEW.valor, NEW.data_despesa) IS DISTINCT FROM (OLD.valor, OLD.data_despesa) OR NEW.status IN ('rascunho', 'pendente')) THEN
+    NEW.status := 'pendente';
+    NEW.aprovado_por := NULL;
+    NEW.aprovado_em := NULL;
+    RETURN NEW;
   END IF;
   -- as funcoes de decisao rodam com o dono, e as rotinas com a conta de servico
   IF current_user <> 'authenticated' THEN RETURN NEW; END IF;
@@ -49,8 +102,8 @@ BEGIN
      OR (NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('aprovado', 'rejeitado')) THEN
     RAISE EXCEPTION 'A despesa só é aprovada ou rejeitada pelos botões Aprovar e Rejeitar.' USING ERRCODE = '22023';
   END IF;
-  IF OLD.status NOT IN ('rascunho', 'pendente') AND NEW.valor IS DISTINCT FROM OLD.valor THEN
-    RAISE EXCEPTION 'O valor de uma despesa já decidida não muda.' USING ERRCODE = '22023';
+  IF OLD.status NOT IN ('rascunho', 'pendente') AND (NEW.valor, NEW.data_despesa) IS DISTINCT FROM (OLD.valor, OLD.data_despesa) THEN
+    RAISE EXCEPTION 'O valor e a data de uma despesa cancelada, paga ou já na folha não mudam.' USING ERRCODE = '22023';
   END IF;
   IF NEW.folha_id IS DISTINCT FROM OLD.folha_id OR NEW.integrado_folha_em IS DISTINCT FROM OLD.integrado_folha_em
      OR (NEW.status IS DISTINCT FROM OLD.status AND NEW.status = 'integrado_folha') THEN
@@ -78,6 +131,20 @@ BEGIN
   IF TG_OP = 'UPDATE' AND (NEW.colaborador_id IS DISTINCT FROM OLD.colaborador_id OR NEW.empresa_id IS DISTINCT FROM OLD.empresa_id) THEN
     RAISE EXCEPTION 'A hora extra não troca de pessoa nem de empresa. Exclua esta e faça outra.' USING ERRCODE = '22023';
   END IF;
+  IF auth.uid() IS NOT NULL THEN
+    NEW.created_by := CASE WHEN TG_OP = 'INSERT' THEN auth.uid() ELSE OLD.created_by END;
+  END IF;
+  IF TG_OP = 'UPDATE' AND OLD.status <> 'pendente' AND (NEW.horas_solicitadas, NEW.data) IS DISTINCT FROM (OLD.horas_solicitadas, OLD.data) THEN
+    -- a decisao vale para as horas e o dia que foram decididos; a anterior fica na trilha
+    NEW.status := 'pendente';
+    NEW.aprovado_por := NULL;
+    NEW.aprovado_em := NULL;
+    RETURN NEW;
+  END IF;
+  IF TG_OP = 'UPDATE' AND NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('aprovada', 'aprovado')
+     AND OLD.created_by = auth.uid() AND NOT COALESCE(public.is_admin(auth.uid()), false) THEN
+    RAISE EXCEPTION 'Quem lançou a hora extra não aprova. Decide outra pessoa do RH ou o administrador.' USING ERRCODE = '42501';
+  END IF;
   IF current_user <> 'authenticated' THEN RETURN NEW; END IF;
 
   IF TG_OP = 'INSERT' THEN
@@ -97,7 +164,7 @@ DROP TRIGGER IF EXISTS trg_hora_extra_decisao_protegida ON public.solicitacoes_h
 CREATE TRIGGER trg_hora_extra_decisao_protegida BEFORE INSERT OR UPDATE ON public.solicitacoes_hora_extra
   FOR EACH ROW EXECUTE FUNCTION public.fn_hora_extra_decisao_protegida();
 
--- 4. BANCO DE HORAS: a pessoa tem de ser da empresa do lancamento ----------------------------------------
+-- 4. BANCO DE HORAS: a pessoa tem de ser da empresa do lancamento, e quem lancou e quem esta logado ------------------
 CREATE OR REPLACE FUNCTION public.fn_banco_horas_pessoa_da_empresa()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -112,45 +179,107 @@ BEGIN
   IF NEW.empresa_id IS DISTINCT FROM v_empresa THEN
     RAISE EXCEPTION 'Esta pessoa não é da empresa do lançamento.' USING ERRCODE = '22023';
   END IF;
+  -- mudou as horas, o dia ou o sentido: o lancamento passa a ser de quem mudou, e o anterior fica na trilha
+  IF auth.uid() IS NOT NULL THEN
+    NEW.created_by := CASE WHEN TG_OP = 'INSERT' OR (NEW.horas, NEW.data, NEW.tipo, NEW.percentual_adicional, NEW.colaborador_id)
+                                IS DISTINCT FROM (OLD.horas, OLD.data, OLD.tipo, OLD.percentual_adicional, OLD.colaborador_id)
+                           THEN auth.uid() ELSE OLD.created_by END;
+  END IF;
   RETURN NEW;
 END
 $$;
 DROP TRIGGER IF EXISTS trg_banco_horas_pessoa_da_empresa ON public.banco_horas;
-CREATE TRIGGER trg_banco_horas_pessoa_da_empresa BEFORE INSERT OR UPDATE OF empresa_id, colaborador_id ON public.banco_horas
+CREATE TRIGGER trg_banco_horas_pessoa_da_empresa BEFORE INSERT OR UPDATE ON public.banco_horas
   FOR EACH ROW EXECUTE FUNCTION public.fn_banco_horas_pessoa_da_empresa();
 
--- 5. A LIGACAO DO LOGIN AO CADASTRO e feita por outra pessoa ------------------------------------------------
--- Vale para quem nao e administrador. Rotina e conta de servico nao tem pessoa logada e seguem iguais.
-CREATE OR REPLACE FUNCTION public.fn_colaborador_login_proprio_protegido()
+-- PONTO: o dia aprovado e o ajuste aprovado tambem voltam a esperar quando as horas ou a data mudam ---------------------
+CREATE OR REPLACE FUNCTION public.fn_ponto_aprovacao_vale_o_aprovado()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path TO 'pg_catalog', 'public', 'pg_temp'
 AS $$
 DECLARE
-  v_uid uuid := auth.uid();
+  c_horas constant text[] := ARRAY['colaborador_id', 'data', 'entrada_1', 'saida_1', 'entrada_2', 'saida_2', 'entrada_3', 'saida_3', 'entrada_4', 'saida_4',
+    'entrada_5', 'saida_5', 'entrada_6', 'saida_6', 'horas_trabalhadas', 'horas_extras', 'horas_extras_50', 'horas_extras_100', 'horas_noturnas', 'horas_falta',
+    'registro_ponto_id', 'campo_alterado', 'valor_anterior', 'valor_novo'];
+  v_mudou boolean;
 BEGIN
-  IF v_uid IS NULL OR COALESCE(public.is_admin(v_uid), false) THEN RETURN NEW; END IF;
-
-  -- a ligacao automatica pelo e-mail confirmado roda com o dono e tem a propria regra, logo abaixo
-  IF current_user = 'authenticated'
-     AND ((TG_OP = 'INSERT' AND NEW.user_id = v_uid)
-          OR (TG_OP = 'UPDATE' AND NEW.user_id IS DISTINCT FROM OLD.user_id AND (NEW.user_id = v_uid OR OLD.user_id = v_uid))) THEN
-    RAISE EXCEPTION 'O próprio login é ligado ao cadastro por outra pessoa do RH ou pelo administrador.' USING ERRCODE = '42501';
-  END IF;
-
-  -- o CPF reconhece a mesma pessoa em mais de uma empresa: vale tambem para o cadastro ainda sem login
-  IF TG_OP = 'UPDATE' AND NEW.cpf IS DISTINCT FROM OLD.cpf
-     AND (NEW.user_id = v_uid OR OLD.user_id = v_uid
-          OR EXISTS (SELECT 1 FROM public.colaboradores eu WHERE eu.user_id = v_uid
-                      AND regexp_replace(eu.cpf, '\D', '', 'g') = NULLIF(regexp_replace(OLD.cpf, '\D', '', 'g'), ''))) THEN
-    RAISE EXCEPTION 'O próprio CPF é corrigido por outra pessoa do RH ou pelo administrador.' USING ERRCODE = '42501';
+  SELECT bool_or(to_jsonb(NEW) -> c IS DISTINCT FROM to_jsonb(OLD) -> c) INTO v_mudou FROM unnest(c_horas) c;
+  IF NOT v_mudou THEN RETURN NEW; END IF;
+  IF TG_TABLE_NAME = 'registros_ponto' THEN
+    IF COALESCE(OLD.aprovado, false) THEN
+      NEW := jsonb_populate_record(NEW, '{"aprovado": false, "aprovado_por": null, "aprovado_em": null}'::jsonb);
+    END IF;
+  ELSIF OLD.status IS DISTINCT FROM 'pendente' THEN
+    NEW := jsonb_populate_record(NEW, '{"status": "pendente", "aprovado_por": null, "aprovado_em": null}'::jsonb);
   END IF;
   RETURN NEW;
 END
 $$;
-DROP TRIGGER IF EXISTS trg_colaborador_login_proprio_protegido ON public.colaboradores;
-CREATE TRIGGER trg_colaborador_login_proprio_protegido BEFORE INSERT OR UPDATE OF user_id, cpf ON public.colaboradores
-  FOR EACH ROW EXECUTE FUNCTION public.fn_colaborador_login_proprio_protegido();
+DROP TRIGGER IF EXISTS trg_zz_ponto_aprovacao_vale_o_aprovado ON public.registros_ponto;
+CREATE TRIGGER trg_zz_ponto_aprovacao_vale_o_aprovado BEFORE UPDATE ON public.registros_ponto
+  FOR EACH ROW EXECUTE FUNCTION public.fn_ponto_aprovacao_vale_o_aprovado();
+DROP TRIGGER IF EXISTS trg_zz_ponto_aprovacao_vale_o_aprovado ON public.ajustes_ponto;
+CREATE TRIGGER trg_zz_ponto_aprovacao_vale_o_aprovado BEFORE UPDATE ON public.ajustes_ponto
+  FOR EACH ROW EXECUTE FUNCTION public.fn_ponto_aprovacao_vale_o_aprovado();
+
+-- A trilha guarda a versao anterior, com quem tinha aprovado. registros_ponto ja a tem.
+DROP TRIGGER IF EXISTS audit_solicitacoes_hora_extra ON public.solicitacoes_hora_extra;
+CREATE TRIGGER audit_solicitacoes_hora_extra AFTER INSERT OR UPDATE OR DELETE ON public.solicitacoes_hora_extra FOR EACH ROW EXECUTE FUNCTION public.log_audit_change();
+DROP TRIGGER IF EXISTS audit_despesas ON public.despesas;
+CREATE TRIGGER audit_despesas AFTER INSERT OR UPDATE OR DELETE ON public.despesas FOR EACH ROW EXECUTE FUNCTION public.log_audit_change();
+DROP TRIGGER IF EXISTS audit_banco_horas ON public.banco_horas;
+CREATE TRIGGER audit_banco_horas AFTER INSERT OR UPDATE OR DELETE ON public.banco_horas FOR EACH ROW EXECUTE FUNCTION public.log_audit_change();
+DROP TRIGGER IF EXISTS audit_ajustes_ponto ON public.ajustes_ponto;
+CREATE TRIGGER audit_ajustes_ponto AFTER INSERT OR UPDATE OR DELETE ON public.ajustes_ponto FOR EACH ROW EXECUTE FUNCTION public.log_audit_change();
+
+-- 5. A LIGACAO DA CONTA AO CADASTRO: so o administrador, ou a automatica do portal ---------------------------------
+-- Vale tambem para a conta de servico quando ela diz em nome de quem grava. Carga e rotina, sem pessoa, seguem iguais.
+CREATE OR REPLACE FUNCTION public.fn_colaborador_vinculo_protegido()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $$
+DECLARE
+  v_quem uuid := public.quem_pediu();
+  v_mudou boolean := TG_OP = 'INSERT';
+BEGIN
+  IF v_quem IS NULL OR COALESCE(public.is_admin(v_quem), false) THEN RETURN NEW; END IF;
+
+  -- a ligacao automatica pelo e-mail confirmado roda com o dono e tem a propria regra, logo abaixo
+  IF current_user IN ('authenticated', 'service_role')
+     AND ((TG_OP = 'INSERT' AND NEW.user_id IS NOT NULL) OR (TG_OP = 'UPDATE' AND NEW.user_id IS DISTINCT FROM OLD.user_id)) THEN
+    RAISE EXCEPTION 'A conta é ligada ao cadastro pelo administrador, ou sozinha quando a pessoa abre o portal.' USING ERRCODE = '42501';
+  END IF;
+
+  IF TG_OP = 'UPDATE' THEN
+    v_mudou := (NEW.cpf, NEW.email, NEW.email_corporativo, NEW.email_pessoal) IS DISTINCT FROM (OLD.cpf, OLD.email, OLD.email_corporativo, OLD.email_pessoal);
+    IF v_mudou AND (OLD.user_id IS NOT NULL OR public.sou_esta_pessoa(OLD.id)) THEN
+      RAISE EXCEPTION 'O CPF e o e-mail do próprio cadastro, ou de um cadastro já ligado a uma conta, só mudam pelo administrador.' USING ERRCODE = '42501';
+    END IF;
+  END IF;
+  IF v_mudou AND public.identidade_e_minha(NULL, NEW.cpf, ARRAY[NEW.email, NEW.email_corporativo, NEW.email_pessoal]::text[]) THEN
+    RAISE EXCEPTION 'O cadastro com o seu próprio CPF ou e-mail é feito pelo administrador.' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END
+$$;
+DROP TRIGGER IF EXISTS trg_colaborador_vinculo_protegido ON public.colaboradores;
+CREATE TRIGGER trg_colaborador_vinculo_protegido BEFORE INSERT OR UPDATE OF user_id, cpf, email, email_corporativo, email_pessoal ON public.colaboradores
+  FOR EACH ROW EXECUTE FUNCTION public.fn_colaborador_vinculo_protegido();
+
+-- A trilha guarda tambem a pessoa que a conta de servico informou. O resto do corpo fica igual.
+DO $trilha$
+DECLARE
+  v_def text := pg_get_functiondef('public.log_audit_change()'::regprocedure);
+  c_de constant text := 'current_user_id := auth.uid();';
+  c_para constant text := 'current_user_id := public.quem_pediu();';
+BEGIN
+  IF strpos(v_def, c_para) > 0 THEN RETURN; END IF;
+  IF strpos(v_def, c_de) = 0 THEN RAISE EXCEPTION 'log_audit_change mudou: o autor esperado nao foi encontrado'; END IF;
+  EXECUTE replace(v_def, c_de, c_para);
+END
+$trilha$;
 
 -- A ligacao automatica pelo e-mail nao vale quando foi a propria conta que escreveu esse e-mail no cadastro.
 CREATE OR REPLACE FUNCTION public.vincular_colaborador_ao_usuario()
@@ -254,7 +383,8 @@ COMMENT ON FUNCTION public.cancelar_despesa_propria(uuid) IS 'A pessoa cancela a
 REVOKE ALL ON FUNCTION public.cancelar_despesa_propria(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.cancelar_despesa_propria(uuid) TO authenticated, service_role;
 
-REVOKE ALL ON FUNCTION public.fn_colaborador_login_proprio_protegido() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.fn_colaborador_vinculo_protegido() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.fn_ponto_aprovacao_vale_o_aprovado() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.fn_despesa_decisao_protegida() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.fn_hora_extra_decisao_protegida() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.fn_banco_horas_pessoa_da_empresa() FROM PUBLIC, anon, authenticated;

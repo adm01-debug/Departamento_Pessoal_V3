@@ -144,9 +144,15 @@ SELECT pg_temp.pede('4','a4','c4','17:00','saida') IS NOT NULL;
 SELECT pg_temp.confere('ajuste: '||t, r ~ e AND pg_temp.batidas_de('a4')=0 AND (SELECT status='pendente' AND hora_sugerida='17:00' AND right(colaborador_id::text,2)='c4' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a4'), r) FROM (VALUES
   ('gestor nao troca a pessoa do pedido pela dele','UPDATE public.solicitacoes_ajuste_ponto SET colaborador_id=''00000000-0000-4000-8000-0000000000c3'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','row-level|nao muda de pessoa|^feito$'),
   ('gestor nao muda a hora pedida ao aprovar','UPDATE public.solicitacoes_ajuste_ponto SET hora_sugerida=''06:00'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','So a pessoa muda|^feito$')) x(t,c,e), LATERAL (SELECT pg_temp.tenta('3',c) r) y;
+SELECT pg_temp.confere('ajuste: '||t, r ~ e AND pg_temp.batidas_de('a4')=0, r) FROM (VALUES
+  ('gestor nao troca a pessoa do pedido pela dele','UPDATE public.solicitacoes_ajuste_ponto SET colaborador_id=''00000000-0000-4000-8000-0000000000c3'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','row-level|nao muda de pessoa'),
+  ('gestor nao muda a hora pedida ao aprovar','UPDATE public.solicitacoes_ajuste_ponto SET hora_sugerida=''06:00'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','So a pessoa muda')) x(t,c,e), LATERAL (SELECT pg_temp.tenta('3',c) r) y;
+SELECT set_config('request.jwt.claims','',true) IS NULL; -- preparo sem pessoa logada: a ligacao da conta e do administrador
 UPDATE public.colaboradores SET user_id=NULL, email='gestor@teste.invalid' WHERE id='00000000-0000-4000-8000-0000000000c3';
 INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_sugerida,tipo_ponto,motivo,status) VALUES ('00000000-0000-4000-8000-0000000000a3','00000000-0000-4000-8000-0000000000c3','00000000-0000-4000-8000-0000000000a1','2026-12-15','18:00','saida','x','pendente');
 SELECT pg_temp.confere('ajuste: gestor sem cadastro ligado ao login tambem nao decide o proprio', r ~ 'não espera a sua decisão', r) FROM (SELECT pg_temp.decide('3','a3','aprovada') r) t;
+SELECT pg_temp.confere('ajuste: gestor sem cadastro ligado ao login tambem nao decide o proprio', r='0 linha', r) FROM (SELECT pg_temp.decide('3','a3','aprovada') r) t;
+SELECT set_config('request.jwt.claims','',true) IS NULL;
 UPDATE public.colaboradores SET user_id='00000000-0000-4000-8000-000000000003' WHERE id='00000000-0000-4000-8000-0000000000c3';
 SELECT pg_temp.confere('ajuste: a pessoa nao se carimba como aprovada', r='feito' AND (SELECT aprovado_por IS NULL AND status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a4'), r) FROM (SELECT pg_temp.tenta('4','UPDATE public.solicitacoes_ajuste_ponto SET aprovado_por=auth.uid(), hora_sugerida=''17:05'' WHERE id=''00000000-0000-4000-8000-0000000000a4''') r) t;
 
@@ -282,6 +288,7 @@ INSERT INTO tentativa VALUES ('203.0.113.9'),('203.0.113.9');
 SELECT pg_temp.confere('login: tentativas do mesmo endereco somam', failed_attempts=2, failed_attempts::text) FROM public.login_rate_limits WHERE identifier='203.0.113.9' AND identifier_type='ip';
 
 -- diretorio para o Promo Gifts
+SELECT set_config('request.jwt.claims','',true) IS NULL;
 UPDATE public.colaboradores SET nome_social='Nome Social', supervisor_id='00000000-0000-4000-8000-0000000000c3', email='comum@pessoal.invalid', email_corporativo='comum@promobrindes.com.br' WHERE id='00000000-0000-4000-8000-0000000000c4';
 UPDATE public.colaboradores SET status='desligado', data_desligamento=current_date WHERE id='00000000-0000-4000-8000-0000000000c9';
 SELECT pg_temp.confere('diretorio: '||n||' nao le', r LIKE 'permission denied%', r) FROM (SELECT n, pg_temp.tenta(n,'SELECT * FROM public.promo_colaboradores_publicos()') r FROM unnest(ARRAY['4','3','2','1']) n) t;
