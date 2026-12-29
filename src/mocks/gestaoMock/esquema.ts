@@ -181,7 +181,7 @@ export const ESQUEMA_TABELAS: Record<string, string> = {
   departamentos:
     'ativo:booleano,codigo_centro_custo:texto,created_at:data,departamento_pai_id:id,empresa_id:id,gestor_id:id,id:id,nome:texto,responsavel_id:id,updated_at:data',
   dependentes:
-    'colaborador_id:id,cpf:texto,created_at:data,data_inicio_vigencia:data,data_nascimento:data,deficiente:booleano,escolaridade:texto,estrangeiro:booleano,genero_documento_id:numero,grau_parentesco:texto,id:id,incapacidade_fisica_mental:booleano,ir:booleano,nome:texto,para_irrf:booleano,para_plano_saude:booleano,para_salario_familia:booleano,parentesco:texto,relacionamento_id:numero,salario_familia:booleano',
+    'arquivado_em:data,arquivado_por:texto,colaborador_id:id,cpf:texto,created_at:data,data_inicio_vigencia:data,data_nascimento:data,deficiente:booleano,escolaridade:texto,estrangeiro:booleano,genero_documento_id:numero,grau_parentesco:texto,id:id,incapacidade_fisica_mental:booleano,ir:booleano,nome:texto,para_irrf:booleano,para_plano_saude:booleano,para_salario_familia:booleano,parentesco:texto,relacionamento_id:numero,salario_familia:booleano',
   dependentes_beneficios:
     'ativo:booleano,beneficio_id:id,created_at:data,dependente_id:id,id:id,valor_dependente:numero,valor_empresa:numero',
   descricoes_logradouro: 'created_at:data,id:numero,nome:texto',
@@ -560,6 +560,8 @@ export const ESQUEMA_TABELAS: Record<string, string> = {
     'conteudo_html:texto,created_at:data,created_by:texto,empresa_id:id,hash_sha256:texto,id:id,observacoes:texto,publicado_em:data,publicado_por:texto,status:texto,titulo:texto,updated_at:data,versao:numero',
   sst_regimento_interno:
     'artigo_clt_base:texto,created_at:data,empresa_id:id,id:id,infracao_tipo:texto,pontos_gravidade:numero,puniciao_sugerida:texto',
+  sst_regimento_papel:
+    'anexo:texto,assinado_em:data,colaborador_id:id,documento_id:id,empresa_id:id,id:id,registrado_em:data,registrado_por:texto',
   sst_riscos_ambientais:
     'agente:texto,categoria:texto,created_at:data,empresa_id:id,id:id,intensidade_concentracao:texto,limite_tolerancia:texto,local_id:id,tecnica_utilizada:texto',
   tarefas_onboarding:
@@ -610,7 +612,7 @@ export const ESQUEMA_TABELAS: Record<string, string> = {
     'candidatura_id:id,created_at:data,data_hora:data,empresa_id:id,etapa_id:id,feedback:texto,id:id,updated_at:data',
   vaga_etapas: 'created_at:data,empresa_id:id,id:id,nome:texto,ordem:numero,updated_at:data,vaga_id:id',
   vagas:
-    'beneficios_oferecidos:texto,cargo:texto,created_at:data,data_abertura:data,data_encerramento:data,departamento:texto,descricao:texto,empresa_id:id,faixa_salarial_max:numero,faixa_salarial_min:numero,id:id,modalidade:texto,quantidade:numero,requisitos:texto,responsavel_id:id,status:texto,tipo_contrato:texto,titulo:texto,updated_at:data',
+    'beneficios_oferecidos:texto,cargo:texto,created_at:data,data_abertura:data,data_encerramento:data,departamento:texto,descricao:texto,empresa_id:id,faixa_salarial_max:numero,faixa_salarial_min:numero,id:id,modalidade:texto,quantidade:numero,requisitos:texto,responsavel_id:id,solicitada_por:texto,status:texto,tipo_contrato:texto,titulo:texto,updated_at:data',
   vales_alimentacao:
     'ativo:booleano,colaborador_id:id,created_at:data,data_fim:data,data_inicio:data,dias_uteis:numero,empresa_id:id,id:id,tipo:texto,updated_at:data,valor_mensal:numero,valor_por_dia:numero',
   vales_transporte:

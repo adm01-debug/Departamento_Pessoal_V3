@@ -6814,6 +6814,8 @@ export type Database = {
       }
       dependentes: {
         Row: {
+          arquivado_em: string | null
+          arquivado_por: string | null
           colaborador_id: string
           cpf: string | null
           created_at: string
@@ -6836,6 +6838,8 @@ export type Database = {
           salario_familia: boolean | null
         }
         Insert: {
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           colaborador_id: string
           cpf?: string | null
           created_at?: string
@@ -6858,6 +6862,8 @@ export type Database = {
           salario_familia?: boolean | null
         }
         Update: {
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           colaborador_id?: string
           cpf?: string | null
           created_at?: string
@@ -20924,6 +20930,61 @@ export type Database = {
         }
         Relationships: []
       }
+      sst_regimento_papel: {
+        Row: {
+          anexo: string
+          assinado_em: string
+          colaborador_id: string
+          documento_id: string
+          empresa_id: string
+          id: string
+          registrado_em: string
+          registrado_por: string
+        }
+        Insert: {
+          anexo: string
+          assinado_em: string
+          colaborador_id: string
+          documento_id: string
+          empresa_id: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string
+        }
+        Update: {
+          anexo?: string
+          assinado_em?: string
+          colaborador_id?: string
+          documento_id?: string
+          empresa_id?: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_documento_id_fkey"
+            columns: ["documento_id"]
+            isOneToOne: false
+            referencedRelation: "sst_regimento_documentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sst_riscos_ambientais: {
         Row: {
           agente: string
@@ -22427,6 +22488,7 @@ export type Database = {
           quantidade: number | null
           requisitos: string | null
           responsavel_id: string | null
+          solicitada_por: string | null
           status: string | null
           tipo_contrato: string | null
           titulo: string
@@ -22448,6 +22510,7 @@ export type Database = {
           quantidade?: number | null
           requisitos?: string | null
           responsavel_id?: string | null
+          solicitada_por?: string | null
           status?: string | null
           tipo_contrato?: string | null
           titulo: string
@@ -22469,6 +22532,7 @@ export type Database = {
           quantidade?: number | null
           requisitos?: string | null
           responsavel_id?: string | null
+          solicitada_por?: string | null
           status?: string | null
           tipo_contrato?: string | null
           titulo?: string
@@ -25341,6 +25405,14 @@ export type Database = {
       arquivar_comissao_regra: {
         Args: { _regra_id: string }
         Returns: undefined
+      }
+      candidatos_das_minhas_vagas: {
+        Args: { _empresa_id: string }
+        Returns: {
+          candidato_id: string
+          curriculo_url: string
+          nome: string
+        }[]
       }
       colaborador_conferencia_resolver: {
         Args: {

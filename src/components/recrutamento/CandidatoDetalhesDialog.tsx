@@ -1,6 +1,6 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion } from 'framer-motion';
-import { ArrowRight, Building2, Mail, Phone, PhoneCall, Star } from 'lucide-react';
+import { ArrowRight, Building2, FileText, Mail, Phone, PhoneCall, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { cascadeItemVariants } from '@/components/ui/cascade-motion';
@@ -77,7 +77,11 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
   const telefone = limpar(pii.phone(exibida?.candidato?.telefone));
   const cargo = limpar(exibida?.vaga?.titulo);
   const departamento = limpar(exibida?.vaga?.departamento);
-  const temContato = Boolean(email || telefone);
+  // Só link https: o campo é texto livre no cadastro.
+  const curriculo = /^https:\/\//i.test(exibida?.candidato?.curriculo_url ?? '')
+    ? exibida!.candidato!.curriculo_url
+    : null;
+  const temContato = Boolean(email || telefone || curriculo);
   // Ligar sai pela central do Hello (fila, gravação e histórico), não pelo
   // celular de quem está na tela. O número vai cru para o link — o mascarado
   // da exibição não disca —, por isso o botão só existe para quem já pode ver
@@ -189,6 +193,17 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                     </Button>
                   )}
                 </span>
+              )}
+              {curriculo && (
+                <a
+                  href={curriculo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-foreground/85 underline-offset-4 hover:underline"
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  Currículo
+                </a>
               )}
             </motion.div>
           )}

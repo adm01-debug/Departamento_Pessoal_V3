@@ -95,7 +95,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "solicitacoes_hora_extra", "sst_cat", "sst_cat_anexos", "sst_cat_testemunhas",
   "sst_exposicao_riscos", "sst_extintores", "sst_extintores_inspecoes", "sst_incidentes",
   "sst_ltcat_laudos", "sst_ordens_servico", "sst_programas", "sst_regimento_assinaturas",
-  "sst_regimento_documentos", "sst_regimento_interno", "sst_riscos_ambientais",
+  "sst_regimento_documentos", "sst_regimento_interno", "sst_regimento_papel", "sst_riscos_ambientais",
   "tarefas_onboarding", "taxas_cambio", "tempos_residencia", "times", "times_brindes",
   "tipos_admissao", "tipos_aviso_previo", "tipos_beneficio", "tipos_deficiencia",
   "tipos_desligamento", "tipos_estabilidade", "tipos_pagamento", "tipos_salario", "tipos_visto",

@@ -1418,6 +1418,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'updated_at',
   ],
   dependentes: [
+    'arquivado_em',
+    'arquivado_por',
     'colaborador_id',
     'cpf',
     'created_at',
@@ -4142,6 +4144,16 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'pontos_gravidade',
     'puniciao_sugerida',
   ],
+  sst_regimento_papel: [
+    'anexo',
+    'assinado_em',
+    'colaborador_id',
+    'documento_id',
+    'empresa_id',
+    'id',
+    'registrado_em',
+    'registrado_por',
+  ],
   sst_riscos_ambientais: [
     'agente',
     'categoria',
@@ -4365,6 +4377,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'quantidade',
     'requisitos',
     'responsavel_id',
+    'solicitada_por',
     'status',
     'tipo_contrato',
     'titulo',

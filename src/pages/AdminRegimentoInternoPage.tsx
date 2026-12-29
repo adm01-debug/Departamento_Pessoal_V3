@@ -46,6 +46,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { PageLayout } from '@/components/layout';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { RegimentoEmPapel, useRegimentoEmPapel } from '@/components/sst/RegimentoEmPapel';
 
 type Documento = {
   id: string;
@@ -130,6 +131,7 @@ const AdminRegimentoInternoPage = () => {
   const dash = regimentoQuery.data?.dash ?? null;
   const pendentes = regimentoQuery.data?.pendentes ?? EMPTY_PEND;
   const loading = regimentoQuery.isPending && !!empresaId;
+  const emPapel = useRegimentoEmPapel(empresaId, dash?.documento?.id);
 
   const carregar = () => {
     void regimentoQuery.refetch();
@@ -454,6 +456,7 @@ const AdminRegimentoInternoPage = () => {
                     <TableHead>Departamento</TableHead>
                     <TableHead>Usuário</TableHead>
                     <TableHead>Última Notificação</TableHead>
+                    <TableHead>Assinado em papel</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -476,6 +479,16 @@ const AdminRegimentoInternoPage = () => {
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">
                         {p.ultima_notificacao ? new Date(p.ultima_notificacao).toLocaleString('pt-BR') : '—'}
+                      </TableCell>
+                      <TableCell>
+                        <RegimentoEmPapel
+                          empresaId={empresaId!}
+                          documentoId={dash.documento!.id}
+                          colaboradorId={p.colaborador_id}
+                          nome={p.nome}
+                          registro={emPapel.data?.get(p.colaborador_id)}
+                          falhou={emPapel.isError}
+                        />
                       </TableCell>
                     </TableRow>
                   ))}

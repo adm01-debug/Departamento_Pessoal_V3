@@ -353,7 +353,9 @@ export async function handler(req: Request): Promise<Response> {
       const { data: depsRows, error: depsErr } = await admin
         .from('dependentes')
         .select('colaborador_id, para_irrf, para_salario_familia')
-        .in('colaborador_id', colabIds);
+        .in('colaborador_id', colabIds)
+        // a conta de servico tambem ve os arquivados, e eles nao contam
+        .is('arquivado_em', null);
       if (depsErr) throw depsErr;
       const dependentesPorColaborador = new Map<string, number>();
       const salFamiliaDepsPorColaborador = new Map<string, number>();

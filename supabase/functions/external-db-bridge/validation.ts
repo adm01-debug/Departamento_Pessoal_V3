@@ -260,6 +260,8 @@ export const RPC_ALLOWLIST = new Set<string>([
   "sst_extintores_dashboard", "sst_regimento_assinar",
   "sst_regimento_dashboard", "sst_regimento_notificar_pendentes",
   "sst_regimento_pendentes_lista", "sst_regimento_publicar",
+  // recrutamento: o gestor recebe so nome e curriculo, das vagas dele
+  "candidatos_das_minhas_vagas",
   // demais jornadas autenticadas
   "gerar_alertas_preditivos_ia", "vincular_colaborador_ao_usuario",
   // rescisão — bloqueio de pagamento sem homologação/assinatura (achado
