@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `962d8e744b2a704e99f74375ce8fa02d0a41a8e0` (2026-12-29T01:38:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4bd3ae3ee32b54955bab5316b52e20e2fd41cccf` (2026-12-29T04:52:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5634 |
 | arquivos_codigo | 3147 |
-| linhas_codigo | 604138 |
+| linhas_codigo | 604157 |
 | rotas | 126 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -435,8 +435,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 39824 nós · 88935 arestas · 3633 comunidades · grafo do commit `962d8e74`
-- comunidades maiores: @tanstack/react-query (731), cn (563), card.tsx (524), canonical_schema.sql (502), 20260831_corrected_public.sql (492), button.tsx (432), ref_node_fs (411), createErrorResponse (339), vitest (334), ref_node_path (257), DashboardExecutivoPage.tsx (250), ColaboradorDetalhesPage.tsx (243)
+- 39826 nós · 88937 arestas · 3576 comunidades · grafo do commit `4bd3ae3e`
+- comunidades maiores: vitest (829), cn (765), @tanstack/react-query (598), ref_node_fs (513), canonical_schema.sql (502), 20260831_corrected_public.sql (492), validateTablePayload (425), useEmpresas (421), lucide-react (281), supabase/types.ts (276), createErrorResponse (232), App.tsx (223)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -720,6 +720,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-29 `4bd3ae3` fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)
 - 2026-12-29 `962d8e7` feat(design): conclui os 150 eixos da auditoria de design, com os 57 PRs e o trabalho remoto integrados (#2033)
 - 2026-12-28 `8b73a5d` fix(feriados): editar feriado volta a gravar (#2114)
 - 2026-12-28 `b00c491` chore(deps): bump the radix-ui group with 19 updates (#2131)
@@ -734,7 +735,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `6012f20` fix: topo cabe no celular e no notebook e textos coloridos ficam legíveis (#2091)
 - 2026-12-27 `9b80d9c` fix: contrato e medida disciplinar saem com a data certa (#2086)
 - 2026-12-27 `28b20ef` fix: importação de AFDT aceita arquivos de até 3 MB (#2087)
-- 2026-12-27 `1830b46` fix(edge): funções conferem o papel de quem pede e nada apaga histórico (#2078)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

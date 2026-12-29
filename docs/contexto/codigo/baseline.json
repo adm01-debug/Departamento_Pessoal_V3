@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "962d8e744b2a704e99f74375ce8fa02d0a41a8e0",
+  "commit": "4bd3ae3ee32b54955bab5316b52e20e2fd41cccf",
   "branch": "main",
-  "data_commit": "2026-12-29T01:38:21-03:00",
+  "data_commit": "2026-12-29T04:52:58Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4bd3ae3",
+    "data": "2026-12-29",
+    "assunto": "fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)"
+   },
    {
     "sha": "962d8e7",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "2fc9e8e",
     "data": "2026-12-26",
     "assunto": "fix: 422 volta a destacar o campo recusado e truncCents para de derrubar centavo (#2046)"
-   },
-   {
-    "sha": "a159bac",
-    "data": "2026-12-26",
-    "assunto": "feat: integra as PRs 2035, 2037, 2039, 2040 e 2041 numa base validada (#2043)"
    }
   ],
-  "arquivos_mudados_7d": 1302,
+  "arquivos_mudados_7d": 1310,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -160,12 +160,12 @@
     "mudancas": 153
    },
    {
-    "pasta": "src/services/__tests__",
-    "mudancas": 145
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 148
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 144
+    "pasta": "src/services/__tests__",
+    "mudancas": 146
    },
    {
     "pasta": "src/components/treinamentos",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5634,
   "arquivos_codigo": 3147,
-  "linhas_codigo": 604138,
+  "linhas_codigo": 604157,
   "rotas": 126,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1332,7 +1332,7 @@
   },
   "src/calculators": {
    "arquivos": 33,
-   "linhas": 3377
+   "linhas": 3379
   },
   "src/components": {
    "arquivos": 1347,
@@ -1412,7 +1412,7 @@
   },
   "supabase/functions": {
    "arquivos": 385,
-   "linhas": 48896
+   "linhas": 48913
   },
   "supabase/tests": {
    "arquivos": 3,

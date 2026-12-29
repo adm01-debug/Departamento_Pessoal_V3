@@ -797,7 +797,7 @@
   {
    "arquivo": "src/calculators/__tests__/exercicio-2027.test.ts",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 74,
    "testa": [
     "src/calculators/beneficios.ts",
     "src/calculators/impostos.ts",
@@ -10542,11 +10542,11 @@
   {
    "arquivo": "supabase/functions/_shared/irrf.test.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 79,
    "testa": [
     "supabase/functions/_shared/irrf.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/janelaPontoOffline.test.ts",
@@ -10913,7 +10913,7 @@
   {
    "arquivo": "supabase/functions/calcular-rescisao/motor.test.ts",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 224,
    "testa": [
     "supabase/functions/calcular-rescisao/motor.ts"
    ],
@@ -11156,11 +11156,11 @@
   {
    "arquivo": "supabase/functions/gerar-holerite/inss.test.ts",
    "tipo": "unit",
-   "linhas": 23,
+   "linhas": 27,
    "testa": [
     "supabase/functions/gerar-holerite/inss.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/gerar-holerite/montar.test.ts",

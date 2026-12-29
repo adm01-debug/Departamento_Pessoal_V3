@@ -932,7 +932,7 @@
    "nome": "calcular-rescisao",
    "entrada": "supabase/functions/calcular-rescisao/index.ts",
    "arquivos": 3,
-   "linhas": 529,
+   "linhas": 530,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

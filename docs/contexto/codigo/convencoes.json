@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)",
    "feat(design): conclui os 150 eixos da auditoria de design, com os 57 PRs e o trabalho remoto integrados (#2033)",
    "fix(feriados): editar feriado volta a gravar (#2114)",
    "chore(deps): bump the radix-ui group with 19 updates (#2131)",
-   "chore: inventario do estado real [auto] (#2130)",
-   "chore: atualiza o grafo do Graphify [auto] (#2089)"
+   "chore: inventario do estado real [auto] (#2130)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
