@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e765afcd0a866ec16d937e21159ce626e54b5ca3",
+  "sha": "04d3897378fd3247ff5542e72c676c8c8b59a58e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 23:14 UTC",
+  "generated_at": "2026-12-29 23:39 UTC",
   "files_total": 5719,
   "code_files": 4963,
   "code_lines": 733523
@@ -431643,10 +431643,26 @@
   }
  },
  "git": {
-  "sha": "e765afcd0a866ec16d937e21159ce626e54b5ca3",
+  "sha": "04d3897378fd3247ff5542e72c676c8c8b59a58e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "04d3897",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)",
+    "files": [
+     "src/components/beneficios/BeneficiosDashboard.tsx",
+     "src/components/ferias/FeriasDashboard.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/components/ponto/GestaoPontoAnalytics.tsx",
+     "src/pages/DashboardExecutivoPage.tsx",
+     "src/pages/IndicadoresPessoalPage.tsx",
+     "src/pages/PassivoTrabalhistaPage.tsx",
+     "src/pages/ProvisoesPage.tsx"
+    ]
+   },
    {
     "sha": "e765afc",
     "date": "2026-12-29",
@@ -432989,37 +433005,43 @@
      "src/components/ui/__tests__/dialog.test.tsx",
      "src/components/ui/dialog.tsx"
     ]
-   },
-   {
-    "sha": "25ac9dc",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(admissões): papel de admin vem do login, não fixo na janela (#2099)",
-    "files": [
-     "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
-     "src/components/admissoes/DetalhesAdmissaoDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/beneficios/BeneficiosDashboard.tsx",
+    6
+   ],
+   [
+    "src/components/metabase/MetabaseEmbed.tsx",
+    6
+   ],
+   [
+    "src/pages/PassivoTrabalhistaPage.tsx",
+    6
+   ],
+   [
+    "src/pages/ProvisoesPage.tsx",
+    6
+   ],
    [
     ".github/workflows/canonical-migrations.yml",
     6
    ],
    [
-    "src/components/beneficios/BeneficiosDashboard.tsx",
+    "src/components/ferias/FeriasDashboard.tsx",
     5
    ],
    [
-    "src/components/metabase/MetabaseEmbed.tsx",
+    "src/components/ponto/GestaoPontoAnalytics.tsx",
     5
    ],
    [
-    "src/pages/PassivoTrabalhistaPage.tsx",
+    "src/pages/DashboardExecutivoPage.tsx",
     5
    ],
    [
-    "src/pages/ProvisoesPage.tsx",
+    "src/pages/IndicadoresPessoalPage.tsx",
     5
    ],
    [
@@ -433033,22 +433055,6 @@
    [
     "package.json",
     5
-   ],
-   [
-    "src/components/ferias/FeriasDashboard.tsx",
-    4
-   ],
-   [
-    "src/components/ponto/GestaoPontoAnalytics.tsx",
-    4
-   ],
-   [
-    "src/pages/DashboardExecutivoPage.tsx",
-    4
-   ],
-   [
-    "src/pages/IndicadoresPessoalPage.tsx",
-    4
    ],
    [
     "tailwind.config.js",

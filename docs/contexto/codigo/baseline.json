@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e765afcd0a866ec16d937e21159ce626e54b5ca3",
+  "commit": "04d3897378fd3247ff5542e72c676c8c8b59a58e",
   "branch": "main",
-  "data_commit": "2026-12-29T20:06:58-03:00",
+  "data_commit": "2026-12-29T20:38:24-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "04d3897",
+    "data": "2026-12-29",
+    "assunto": "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)"
+   },
    {
     "sha": "e765afc",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "8b73a5d",
     "data": "2026-12-28",
     "assunto": "fix(feriados): editar feriado volta a gravar (#2114)"
-   },
-   {
-    "sha": "b00c491",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#2131)"
    }
   ],
-  "arquivos_mudados_7d": 1386,
+  "arquivos_mudados_7d": 1385,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 212
+    "mudancas": 213
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "src/components/treinamentos",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/turnos",
@@ -238,6 +238,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 11
    },
@@ -246,7 +250,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
+    "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
     "mudancas": 10
    },
    {
@@ -254,15 +258,23 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/PassivoTrabalhistaPage.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+    "arquivo": "src/components/beneficios/BeneficiosDashboard.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/ponto/GestaoPontoAnalytics.tsx",
+    "arquivo": "src/components/ferias/FeriasDashboard.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
     "mudancas": 9
    },
    {
@@ -274,28 +286,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/PassivoTrabalhistaPage.tsx",
+    "arquivo": "src/pages/DashboardExecutivoPage.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/SegurancaPage.tsx",
+    "arquivo": "src/pages/IndicadoresPessoalPage.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
+    "arquivo": "src/pages/ProvisoesPage.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/post-deploy-smoke.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/security.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
