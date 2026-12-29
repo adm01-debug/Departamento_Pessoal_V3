@@ -7,6 +7,7 @@ export const CAMPO_AMOSTRA = 'amostra';
 const CAMPOS: Record<string, string> = {
   amostra: 'Conferir o cadastro inteiro',
   bairro: 'Bairro',
+  bitrix_id: 'Código do Bitrix',
   cargo: 'Cargo',
   cargo_id: 'Cargo',
   celular: 'Celular',
@@ -29,6 +30,7 @@ const CAMPOS: Record<string, string> = {
   estado_civil: 'Estado civil',
   jornada_id: 'Jornada',
   jornada_semanal: 'Horas por semana',
+  local_trabalho_id: 'Local de trabalho',
   logradouro: 'Endereço',
   matricula: 'Matrícula',
   nome_completo: 'Nome completo',
@@ -79,9 +81,12 @@ export const nomeDoCampo = (campo: string) => {
 };
 export const nomeDaOrigem = (origem: string) => ORIGENS[origem] ?? nomeDoCampo(origem);
 
-export const ehData = (campo: string) => campo.startsWith('data_') || campo.endsWith('_validade');
-/** Campo que guarda um código: outro valor se escolhe na ficha da pessoa, e não digitando. */
-export const ehCodigo = (campo: string) => campo.endsWith('_id');
+export const ehData = (campo: string) =>
+  /(^|_)data_/.test(campo) || campo.endsWith('_validade') || /_fim_\d$/.test(campo);
+/** Digitado como texto, "1.100" entraria no banco como 1,1. */
+export const ehNumero = (campo: string) => ['codigo_firebird', 'intervalo_minutos', 'jornada_semanal'].includes(campo);
+/** Campo que guarda um código: outro valor se escolhe na ficha, e não digitando. O do Bitrix é o próprio dado. */
+export const ehCodigo = (campo: string) => campo.endsWith('_id') && campo !== 'bitrix_id';
 
 /** Valor como a pessoa lê: data no formato brasileiro, dinheiro em reais, nome no lugar do código. */
 export function valorLegivel(campo: string, valor: string | null | undefined, nomes: NomesPorId): string {
@@ -90,7 +95,7 @@ export function valorLegivel(campo: string, valor: string | null | undefined, no
   if (campo === 'salario_base' && Number.isFinite(Number(valor))) {
     return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
-  if (ehCodigo(campo)) return nomes[valor] ?? 'Não está nas listas do sistema';
+  if (ehCodigo(campo)) return nomes[`${campo}:${valor}`] ?? nomes[valor] ?? `Código ${valor}, sem nome nas listas`;
   return OPCOES[campo]?.[valor] ?? valor;
 }
 
@@ -116,25 +121,35 @@ export const escolhaCompleta = (e: Escolha | undefined): e is Escolha =>
 const valorEscolhido = (d: Diferenca, e: Escolha) =>
   e.origem === 'outro' ? e.valor?.trim() : origensDe(d).find((o) => o.origem === e.origem)?.valor;
 
-/**
- * A situação virou "desligado": o banco grava a data de saída da mesma origem, na mesma
- * ação. Devolve essa origem, ou nada quando a data segue como escolha à parte.
- */
-export function origemDaSaida(diferencas: Diferenca[], escolhas: Record<string, Escolha | undefined>) {
+/** Como a data de saída acompanha a situação "desligado". */
+export type SaidaJunto =
+  | { tipo: 'nao' }
+  /** O banco grava a data desta mesma origem, na mesma ação. */
+  | { tipo: 'junto'; data: string }
+  /** A origem não informa a data: o banco usaria uma antiga do cadastro, então não vai. */
+  | { tipo: 'sem_data' };
+
+export function saidaJunto(diferencas: Diferenca[], escolhas: Record<string, Escolha | undefined>): SaidaJunto {
   const situacao = diferencas.find((d) => d.campo === 'status');
   const escolha = situacao && escolhas[situacao.id];
-  if (!situacao || !escolha || escolha.origem === 'dp') return undefined;
-  return valorEscolhido(situacao, escolha) === 'desligado' ? escolha.origem : undefined;
+  if (!situacao || !escolha || escolha.origem === 'dp' || valorEscolhido(situacao, escolha) !== 'desligado') {
+    return { tipo: 'nao' };
+  }
+  const saida = diferencas.find((d) => d.campo === 'data_desligamento');
+  const data = saida && origensDe(saida).find((o) => o.origem === escolha.origem)?.valor;
+  return data ? { tipo: 'junto', data } : { tipo: 'sem_data' };
 }
 
 /**
  * Escolhas de uma pessoa na ordem que o banco aceita: a situação antes da data de
- * desligamento. Quando a data já vai com a situação, ela não é enviada de novo.
+ * desligamento. A data que já vai com a situação não é enviada de novo, e "desligado"
+ * sem data de saída não é enviado.
  */
 export function escolhasEmOrdem(diferencas: Diferenca[], escolhas: Record<string, Escolha | undefined>) {
-  const semData = origemDaSaida(diferencas, escolhas) !== undefined;
+  const { tipo } = saidaJunto(diferencas, escolhas);
+  const fora = { nao: [] as string[], junto: ['data_desligamento'], sem_data: ['status', 'data_desligamento'] }[tipo];
   return diferencas
-    .filter((d) => escolhaCompleta(escolhas[d.id]) && !(semData && d.campo === 'data_desligamento'))
+    .filter((d) => escolhaCompleta(escolhas[d.id]) && !fora.includes(d.campo))
     .sort((a, b) => Number(b.campo === 'status') - Number(a.campo === 'status'))
     .map((d) => ({ diferenca: d, escolha: escolhas[d.id] as Escolha }));
 }
