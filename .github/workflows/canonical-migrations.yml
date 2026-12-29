@@ -718,7 +718,6 @@ jobs:
           20261228090000_folha_provisoria_nao_fecha.sql \
           20261228091000_adiantamento_13_ferias_metade_do_salario.sql \
           20261228092000_divisor_da_hora_por_data.sql \
-          20261228093000_rubricas_de_ferias.sql \
           20261228100000_estrutura_por_cargo.sql \
           20261228110000_relogio_com_lancamento_no_dia.sql \
           20261228120000_funcoes_que_falhavam_ao_ler.sql \
