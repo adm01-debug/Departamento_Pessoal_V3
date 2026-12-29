@@ -1,6 +1,7 @@
 import type { ListOptions, ListResponse } from './baseService';
 import { BaseService } from './baseService';
 import { auditLogger } from '@/utils/auditLogger';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import type { Tables, Insertable, Updatable } from '@/integrations/supabase/database.types';
 
 export type DesligamentoComColaborador = Tables<'desligamentos'> & {
@@ -26,18 +27,17 @@ class DesligamentoService extends BaseService<
     const empresaId = filters?.empresa_id as string | undefined;
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
 
-    let query = this.getQuery()
-      .select('*, colaborador:colaboradores(nome_completo, cpf, cargo, departamento, data_admissao)', {
-        count: 'exact',
-      })
-      .order('data_desligamento', { ascending: false })
-      .limit(500);
-
-    query = query.eq('empresa_id', empresaId);
-
-    const { data, count, error } = await query;
-    if (error) throw error;
-    return { data: (data as DesligamentoComColaborador[]) || [], total: count || 0 };
+    const data = await lerTodasAsPaginas(
+      (inicio, fim) =>
+        this.getQuery()
+          .select('*, colaborador:colaboradores(nome_completo, cpf, cargo, departamento, data_admissao)')
+          .eq('empresa_id', empresaId)
+          .order('data_desligamento', { ascending: false })
+          .order('id')
+          .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<DesligamentoComColaborador>>,
+      'desligamentos'
+    );
+    return { data, total: data.length };
   }
 
   async criar(d: Insertable<'desligamentos'>): Promise<Tables<'desligamentos'>> {

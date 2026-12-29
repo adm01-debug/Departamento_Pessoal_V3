@@ -20,10 +20,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import {
   avisoBatidaForaDaJanela,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativa,
   avisoRecusaRelogio,
   pontoOfflineService,
 } from '@/services/pontoOfflineService';
+import { BatidasRecusadas } from '@/components/ponto/BatidasRecusadas';
 import { loggerService } from '@/services/loggerService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -100,6 +102,9 @@ export function PontoClockRegister({
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativa(result.retroativas));
@@ -327,7 +332,8 @@ export function PontoClockRegister({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-data font-display font-bold text-center mb-4 tabular-nums">
+          <BatidasRecusadas />
+          <div className="text-data font-display font-bold text-center mb-8 tabular-nums">
             {time.toLocaleTimeString('pt-BR')}
           </div>
           <p className="text-center text-sm text-muted-foreground font-body mb-4">

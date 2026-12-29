@@ -58,4 +58,11 @@ describe('SystemStatusCard — contratos do useSystemHealth', () => {
     expect(screen.queryByText('NaNms')).not.toBeInTheDocument();
     expect(screen.getAllByText('—').length).toBeGreaterThan(0);
   });
+
+  it('não oferece rotina que apaga registros', () => {
+    saude.valor.metrics = null;
+    render(<SystemStatusCard />);
+    expect(screen.getByRole('button', { name: 'Saúde' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Limpeza' })).not.toBeInTheDocument();
+  });
 });

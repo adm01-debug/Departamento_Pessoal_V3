@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { CheckCircle, Copy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 export type FgtsDigitalLinha = {
   id: string;
@@ -57,7 +58,7 @@ interface FgtsDigitalTableProps {
  * tabela dedicada. `status` inclui `transmitida`, que não existe em `guias_fgts`.
  */
 export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigitalTableProps) {
-  const hoje = new Date();
+  const hoje = todayLocalISO();
 
   return (
     <Card className="rounded-2xl overflow-hidden">
@@ -82,7 +83,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
             </TableRow>
           ) : (
             guias.map((g) => {
-              const vencida = g.status !== 'paga' && g.vencimento && new Date(g.vencimento) < hoje;
+              const vencida = g.status !== 'paga' && g.vencimento && g.vencimento < hoje;
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
                   <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
@@ -92,7 +93,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                   </TableCell>
                   <TableCell className="font-body text-sm">
                     <span className={cn(vencida && 'text-destructive font-semibold')}>
-                      {new Date(g.vencimento).toLocaleDateString('pt-BR')}
+                      {dataLocal(g.vencimento).toLocaleDateString('pt-BR')}
                     </span>
                   </TableCell>
                   <TableCell className="font-body text-xs font-mono">

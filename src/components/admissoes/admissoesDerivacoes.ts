@@ -12,6 +12,7 @@
  * isso funciona igual no dashboard, na listagem e nos modais.
  */
 import { CHECKLIST_ADMISSAO, ETAPA_FLUXO } from './admissoesComum';
+import { dataLocal } from '@/utils/dateLocal';
 
 /** Registro mínimo que as telas do módulo leem (admissão real ou fictícia). */
 export type AdmissaoLike = {
@@ -45,7 +46,7 @@ export const DIA_MS = 24 * 60 * 60 * 1000;
 /** `new Date` tolerante: devolve `null` para vazio ou data inválida. */
 export function dataValida(valor?: string | null): Date | null {
   if (!valor) return null;
-  const data = new Date(valor);
+  const data = dataLocal(valor);
   return Number.isNaN(data.getTime()) ? null : data;
 }
 

@@ -62,7 +62,7 @@ export default function ContabilidadePage() {
       const [lan, pla, fls] = await Promise.all([
         contabilidadeService.listLancamentos(empresaId!),
         contabilidadeService.listPlanoContas(empresaId!),
-        folhaService.list(),
+        folhaService.list(undefined, empresaId!),
       ]);
       return {
         lancamentos: (lan ?? []) as Lancamento[],

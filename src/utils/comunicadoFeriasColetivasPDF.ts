@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf';
 import { format, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { dataLocal } from '@/utils/dateLocal';
 
 /**
  * Comunicado de Férias Coletivas — padrão MTE (CLT arts. 139 a 141)
@@ -54,7 +55,7 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
     .join('');
 }
 
-const fmtDate = (d: string | Date) => format(new Date(d), 'dd/MM/yyyy', { locale: ptBR });
+const fmtDate = (d: string | Date) => format(dataLocal(d), 'dd/MM/yyyy', { locale: ptBR });
 const empresaNome = (e: ComunicadoColetivasInput['empresa']) => e.razao_social || e.nome || '—';
 
 function baseDoc() {
@@ -188,7 +189,7 @@ export async function gerarComunicadoSindicato(input: ComunicadoColetivasInput):
     .setFont('helvetica', 'normal')
     .text('Comunicação de concessão de férias coletivas aos empregados representados', 42, 97);
 
-  const dataLimite = subDays(new Date(coletiva.data_inicio), 15);
+  const dataLimite = subDays(dataLocal(coletiva.data_inicio), 15);
 
   const corpo = [
     `Prezados Senhores,`,

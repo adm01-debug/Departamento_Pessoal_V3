@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { telemetriaService, type LinhaTelemetria } from '@/services/telemetriaService';
-import { Activity, RefreshCw, Trash2, Download, FileText } from 'lucide-react';
+import { Activity, RefreshCw, Download, FileText } from 'lucide-react';
 import { TelemetryCharts } from '@/components/admin/telemetry/TelemetryCharts';
 import { TelemetryStatsCards } from '@/components/admin/telemetry/TelemetryStatsCards';
 import { TelemetryTopOffenders } from '@/components/admin/telemetry/TelemetryTopOffenders';
@@ -81,24 +81,6 @@ export default function AdminTelemetriaPage() {
       '7d': 'Últimos 7 dias',
     };
     return labels[timeFilter] || timeFilter;
-  };
-
-  const handleCleanup = async () => {
-    const threshold = new Date(Date.now() - 604800000).toISOString();
-    try {
-      const removidas = await telemetriaService.purgar(threshold);
-      toast.success(
-        removidas === 0
-          ? 'Nenhum registro com mais de 7 dias para remover'
-          : `${removidas} registro(s) com mais de 7 dias removido(s)`
-      );
-      refetch();
-    } catch (erro) {
-      // A RPC recusa corte mais novo que 24h e quem nao e admin, e devolve o
-      // motivo na mensagem: mostrar o motivo e mais util que "erro ao limpar".
-      const motivo = erro instanceof Error ? erro.message : String(erro);
-      toast.error(`Erro ao limpar dados antigos: ${motivo}`);
-    }
   };
 
   const handleExportCSV = () => {
@@ -244,10 +226,6 @@ export default function AdminTelemetriaPage() {
             <Button variant="outline" size="sm" onClick={handleExportPDF}>
               <FileText className="h-3.5 w-3.5 mr-1.5" />
               PDF
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleCleanup}>
-              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-              Limpar +7d
             </Button>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
               <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
