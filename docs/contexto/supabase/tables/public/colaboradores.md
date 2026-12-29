@@ -269,6 +269,7 @@
 | public.ferias_solicitacoes | ferias_solicitacoes_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.folha_auditoria | folha_auditoria_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.folha_itens | folha_itens_colaborador_id_fkey | colaborador_id | NO ACTION |
+| public.folha_liquido_negativo | folha_liquido_negativo_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.formacoes_academicas | formacoes_academicas_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.grrf | grrf_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.historico_cargo | historico_cargo_colaborador_id_fkey | colaborador_id | CASCADE |

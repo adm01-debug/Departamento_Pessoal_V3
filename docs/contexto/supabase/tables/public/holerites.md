@@ -51,7 +51,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| chk_holerites_valores_nao_negativos | CHECK | `CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric AND COALESCE(liquido, 0::numeric) >= 0::numeric AND COALESCE(valor_inss, 0::numeric) >= 0::numeric AND COALESCE(valor_irrf, 0::numeric) >= 0::numeric AND COALESCE(valor_fgts, 0::numeric) >= 0::numeric) NOT VALID` |  |  | não |
+| chk_holerites_valores_nao_negativos | CHECK | `CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric AND COALESCE(valor_inss, 0::numeric) >= 0::numeric AND COALESCE(valor_irrf, 0::numeric) >= 0::numeric AND COALESCE(valor_fgts, 0::numeric) >= 0::numeric) NOT VALID` |  |  | não |
 | holerites_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | holerites_folha_id_colaborador_id_key | UNIQUE | `UNIQUE (folha_id, colaborador_id)` |  |  | sim |
 | holerites_folha_id_fkey | FOREIGN KEY | `FOREIGN KEY (folha_id) REFERENCES folhas_pagamento(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |

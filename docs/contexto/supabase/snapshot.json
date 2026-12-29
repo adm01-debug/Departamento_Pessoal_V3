@@ -31969,6 +31969,123 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "folha_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_liquido",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "causas",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decisao",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_por",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_em",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "folha_lock_conflicts",
         "type": "uuid"
       },
@@ -43385,6 +43502,19 @@
         "schema": "public",
         "table": "parametros_fiscais",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "parametros_fiscais",
+        "type": "text"
       },
       {
         "comment": null,
@@ -86133,6 +86263,114 @@
       },
       {
         "columns": [
+          "colaborador_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id)",
+        "name": "folha_liquido_negativo_colaborador_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "colaboradores",
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "decisao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(decisao)) >= 10)",
+        "name": "folha_liquido_negativo_decisao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id)",
+        "name": "folha_liquido_negativo_empresa_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "folha_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (folha_id) REFERENCES folhas_pagamento(id)",
+        "name": "folha_liquido_negativo_folha_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "folhas_pagamento",
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "folha_liquido_negativo_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_liquido"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_liquido < 0::numeric)",
+        "name": "folha_liquido_negativo_valor_liquido_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -86168,11 +86406,10 @@
       {
         "columns": [
           "total_proventos",
-          "total_descontos",
-          "total_liquido"
+          "total_descontos"
         ],
         "deferrable": false,
-        "definition": "CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric AND COALESCE(total_liquido, 0::numeric) >= 0::numeric) NOT VALID",
+        "definition": "CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric) NOT VALID",
         "name": "chk_folhas_totais_nao_negativos",
         "on_delete": null,
         "on_update": null,
@@ -87175,13 +87412,12 @@
         "columns": [
           "total_proventos",
           "total_descontos",
-          "liquido",
           "valor_inss",
           "valor_irrf",
           "valor_fgts"
         ],
         "deferrable": false,
-        "definition": "CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric AND COALESCE(liquido, 0::numeric) >= 0::numeric AND COALESCE(valor_inss, 0::numeric) >= 0::numeric AND COALESCE(valor_irrf, 0::numeric) >= 0::numeric AND COALESCE(valor_fgts, 0::numeric) >= 0::numeric) NOT VALID",
+        "definition": "CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric AND COALESCE(valor_inss, 0::numeric) >= 0::numeric AND COALESCE(valor_irrf, 0::numeric) >= 0::numeric AND COALESCE(valor_fgts, 0::numeric) >= 0::numeric) NOT VALID",
         "name": "chk_holerites_valores_nao_negativos",
         "on_delete": null,
         "on_update": null,
@@ -90015,6 +90251,44 @@
         "schema": "public",
         "table": "paises",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo",
+          "valor_fixo",
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo <> 'divisor_hora'::text OR valor_fixo IS NOT NULL AND valor_fixo >= 150::numeric AND valor_fixo <= 220::numeric AND motivo IS NOT NULL AND length(btrim(motivo)) >= 10)",
+        "name": "parametros_fiscais_divisor_hora_ck",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "parametros_fiscais",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo",
+          "valor_fixo",
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo <> 'jornada_semanal'::text OR valor_fixo IS NOT NULL AND valor_fixo >= 20::numeric AND valor_fixo <= 44::numeric AND motivo IS NOT NULL AND length(btrim(motivo)) >= 10)",
+        "name": "parametros_fiscais_jornada_ck",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "parametros_fiscais",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -105304,6 +105578,76 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_a_partir_de date, p_horas numeric, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Muda o divisor da hora a partir de uma data, com motivo. Administrador ou RH de todas as empresas ativas.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "64dd5e7be101bd93",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "definir_divisor_hora",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_a_partir_de date, p_horas numeric, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Muda a jornada semanal da empresa a partir de uma data, com motivo. Administrador ou RH de todas as empresas ativas.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0bf5b2cb5ac8bbec",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "definir_jornada_padrao",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_justificativa_id uuid, _tipo_dia text",
         "callers": {
           "code": [
@@ -111601,6 +111945,125 @@
         "volatility": "stable"
       },
       {
+        "args": "p_folha_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.registrar_liquido_negativo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "018372dcfa0b0d04",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "folha_liquidos_negativos",
+        "owner": "postgres",
+        "returns": "TABLE(colaborador_id uuid, nome text, valor_liquido numeric, causas jsonb, decisao text, decidido_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.folhas_pagamento.trg_folha_negativa_nao_fecha"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "db381afd9fb2a53b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "folha_negativa_nao_fecha",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228090000_folha_provisoria_nao_fecha.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.folhas_pagamento.trg_folha_provisoria_nao_fecha"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "dfb29fef5fdb67ab",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "folha_provisoria_nao_fecha",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -113427,7 +113890,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 100,
+          "code_total_files": 102,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -113437,6 +113900,8 @@
             "public.assinar_aviso_ferias",
             "public.contrato_gerar_token_assinatura",
             "public.contrato_revogar_token",
+            "public.definir_divisor_hora",
+            "public.definir_jornada_padrao",
             "public.definir_tipo_dia_justificativa_relogio",
             "public.desvincular_funcionario_relogio",
             "public.folha_conflict_stats",
@@ -113469,7 +113934,6 @@
             "public.revogar_espelho_ponto",
             "public.search_audit_unified",
             "public.sec_verify_seals_admin",
-            "public.solicitar_adiantamento_13_ferias",
             "public.sst_regimento_notificar_pendentes",
             "public.sst_regimento_pendentes_lista",
             "public.user_can_manage_tenant_storage",
@@ -114210,7 +114674,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 109,
+          "code_total_files": 111,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -114223,6 +114687,8 @@
             "public.autorizar_comissao_percentual",
             "public.comissao_pode_ajustar",
             "public.decrypt_dados_bancarios_tenant",
+            "public.definir_divisor_hora",
+            "public.definir_jornada_padrao",
             "public.dp_telemetria_listar",
             "public.dp_telemetria_purgar",
             "public.get_audit_trail",
@@ -114557,9 +115023,13 @@
             {
               "file": "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [],
           "triggers": [
@@ -114575,6 +115045,7 @@
             "public.ferias.audit_ferias",
             "public.folhas_pagamento.audit_folhas_pagamento",
             "public.holerites.audit_holerites",
+            "public.parametros_fiscais.audit_parametros_fiscais",
             "public.registros_ponto.audit_registros_ponto",
             "public.tarefas_onboarding.audit_tarefas_onboarding"
           ],
@@ -115636,6 +116107,45 @@
         "name": "notificar_ferias_reconciliacao_sla_baixo",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.verify.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "1d5c54a432e84de9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notificar_ferias_sem_aprovacao",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -116852,6 +117362,10 @@
               "hits": 7
             },
             {
+              "file": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
               "hits": 4
             },
@@ -116860,7 +117374,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 28,
+          "code_total_files": 29,
           "cron": [],
           "db": [
             "public.aprovar_despesa",
@@ -116875,7 +117389,8 @@
             "public.pode_decidir_ajuste_ponto",
             "public.pode_ver_arquivo_de_pessoa",
             "public.registrar_batida_ponto",
-            "public.rejeitar_despesa"
+            "public.rejeitar_despesa",
+            "public.solicitar_adiantamento_13_ferias"
           ],
           "triggers": [],
           "views": [
@@ -117084,7 +117599,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 80,
+          "code_total_files": 83,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -117105,10 +117620,13 @@
             "public.contrato_montar_variaveis",
             "public.criar_batida_da_divergencia_afdt",
             "public.decrypt_dados_bancarios_tenant",
+            "public.definir_divisor_hora",
+            "public.definir_jornada_padrao",
             "public.enfileirar_esocial_medida_disciplinar",
             "public.enforce_report_schedule_authorship",
             "public.fail_admission_esocial_event",
             "public.ferias_bloquear_aprovacao_rh_sem_rh",
+            "public.folha_liquidos_negativos",
             "public.garantir_rubrica_suspensao",
             "public.gerar_canonical_espelho_ponto",
             "public.gerar_rubricas_ferias",
@@ -117124,6 +117642,7 @@
             "public.pode_decidir_ajuste_ponto",
             "public.pode_ver_arquivo_de_pessoa",
             "public.registrar_batida_ponto",
+            "public.registrar_liquido_negativo",
             "public.reprocessar_ponto_relogio",
             "public.resolver_divergencia_afdt",
             "public.rpc_colaboradores_rh",
@@ -120698,6 +121217,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_folha_id uuid, p_colaborador_id uuid, p_decisao text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "60c86f95f373d0e8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_liquido_negativo",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_ferias_id uuid, p_valor numeric, p_comprovante_path text",
         "callers": {
           "code": [
@@ -122174,9 +122728,13 @@
             {
               "file": "src/hooks/ferias/useAdiantamento13.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.verify.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -122187,7 +122745,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "74dd83dadf6c3da8",
+        "definition_sha": "1ef3f1c4a2294314",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -130062,6 +130620,24 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "folha_itens"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "folha_liquido_negativo"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "folha_liquido_negativo"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "folha_liquido_negativo"
         },
         {
           "grantee": "authenticated",
@@ -146016,6 +146592,35 @@
       },
       {
         "columns": [
+          "folha_id",
+          "colaborador_id"
+        ],
+        "definition": "CREATE INDEX folha_liquido_negativo_folha_ix ON public.folha_liquido_negativo USING btree (folha_id, colaborador_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "folha_liquido_negativo_folha_ix",
+        "predicate": null,
+        "schema": "public",
+        "table": "folha_liquido_negativo"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX folha_liquido_negativo_pkey ON public.folha_liquido_negativo USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "folha_liquido_negativo_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "folha_liquido_negativo"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX folha_lock_conflicts_pkey ON public.folha_lock_conflicts USING btree (id)",
@@ -149768,6 +150373,34 @@
         "predicate": null,
         "schema": "public",
         "table": "paises"
+      },
+      {
+        "columns": [
+          "vigencia_inicio"
+        ],
+        "definition": "CREATE UNIQUE INDEX parametros_fiscais_divisor_hora_data_uk ON public.parametros_fiscais USING btree (vigencia_inicio) WHERE (tipo = 'divisor_hora'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "parametros_fiscais_divisor_hora_data_uk",
+        "predicate": "(tipo = 'divisor_hora'::text)",
+        "schema": "public",
+        "table": "parametros_fiscais"
+      },
+      {
+        "columns": [
+          "vigencia_inicio"
+        ],
+        "definition": "CREATE UNIQUE INDEX parametros_fiscais_jornada_data_uk ON public.parametros_fiscais USING btree (vigencia_inicio) WHERE (tipo = 'jornada_semanal'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "parametros_fiscais_jornada_data_uk",
+        "predicate": "(tipo = 'jornada_semanal'::text)",
+        "schema": "public",
+        "table": "parametros_fiscais"
       },
       {
         "columns": [
@@ -156952,6 +157585,18 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['encerrada_por_regra_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.comissao_regras.comissao_regras_encerrada_por_regra_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['colaborador_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.folha_liquido_negativo.folha_liquido_negativo_colaborador_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['empresa_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.folha_liquido_negativo.folha_liquido_negativo_empresa_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -171533,6 +172178,42 @@
         "version": "20261227170000"
       },
       {
+        "name": "folha_provisoria_nao_fecha",
+        "statements": 1,
+        "statements_sha": "1f5b6c18c50206d5",
+        "version": "20261228090000"
+      },
+      {
+        "name": "adiantamento_13_ferias_metade_do_salario",
+        "statements": 1,
+        "statements_sha": "4a7f04e31568b30e",
+        "version": "20261228091000"
+      },
+      {
+        "name": "divisor_da_hora_por_data",
+        "statements": 1,
+        "statements_sha": "fc02530ec26ac7b0",
+        "version": "20261228092000"
+      },
+      {
+        "name": "jornada_padrao_por_data",
+        "statements": 1,
+        "statements_sha": "ce10f828451eec86",
+        "version": "20261228140000"
+      },
+      {
+        "name": "aviso_ferias_sem_aprovacao",
+        "statements": 1,
+        "statements_sha": "6299fe0169679465",
+        "version": "20261228150000"
+      },
+      {
+        "name": "folha_liquido_negativo_com_decisao",
+        "statements": 1,
+        "statements_sha": "f42d8f43f9253999",
+        "version": "20261228160000"
+      },
+      {
         "name": "regra_da_empresa_pelo_registro_pai",
         "statements": 1,
         "statements_sha": "466abe7383b2779d",
@@ -179238,6 +179919,18 @@
         "schema": "public",
         "table": "folha_itens",
         "using": "sou_o_colaborador(colaborador_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "folha_liquido_negativo_rh_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "folha_liquido_negativo",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
       },
       {
@@ -193305,6 +193998,21 @@
         "schema": "public"
       },
       {
+        "comment": "Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "folha_liquido_negativo",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -200343,11 +201051,33 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_folha_negativa_nao_fecha BEFORE INSERT OR UPDATE OF status ON folhas_pagamento FOR EACH ROW EXECUTE FUNCTION folha_negativa_nao_fecha()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.folha_negativa_nao_fecha",
+        "level": "ROW",
+        "name": "trg_folha_negativa_nao_fecha",
+        "schema": "public",
+        "status": "enabled",
+        "table": "folhas_pagamento",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_folha_optimistic_lock BEFORE UPDATE ON folhas_pagamento FOR EACH ROW EXECUTE FUNCTION fn_folha_optimistic_lock()",
         "events": "UPDATE",
         "function": "public.fn_folha_optimistic_lock",
         "level": "ROW",
         "name": "trg_folha_optimistic_lock",
+        "schema": "public",
+        "status": "enabled",
+        "table": "folhas_pagamento",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_folha_provisoria_nao_fecha BEFORE INSERT OR UPDATE OF status ON folhas_pagamento FOR EACH ROW EXECUTE FUNCTION folha_provisoria_nao_fecha()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.folha_provisoria_nao_fecha",
+        "level": "ROW",
+        "name": "trg_folha_provisoria_nao_fecha",
         "schema": "public",
         "status": "enabled",
         "table": "folhas_pagamento",
@@ -200979,6 +201709,17 @@
         "status": "enabled",
         "table": "onboarding_templates",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER audit_parametros_fiscais AFTER INSERT OR DELETE OR UPDATE ON parametros_fiscais FOR EACH ROW EXECUTE FUNCTION log_audit_change()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.log_audit_change",
+        "level": "ROW",
+        "name": "audit_parametros_fiscais",
+        "schema": "public",
+        "status": "enabled",
+        "table": "parametros_fiscais",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER tr_updated_at_parametros_sistema BEFORE UPDATE ON parametros_sistema FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

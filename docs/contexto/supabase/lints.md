@@ -38,6 +38,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.comissao_regras.comissao_regras_cargo_id_fkey | FK sem índice nas colunas ['cargo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.comissao_regras.comissao_regras_colaborador_id_fkey | FK sem índice nas colunas ['colaborador_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.comissao_regras.comissao_regras_encerrada_por_regra_id_fkey | FK sem índice nas colunas ['encerrada_por_regra_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.folha_liquido_negativo.folha_liquido_negativo_colaborador_id_fkey | FK sem índice nas colunas ['colaborador_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.folha_liquido_negativo.folha_liquido_negativo_empresa_id_fkey | FK sem índice nas colunas ['empresa_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | policy_auth_fn_not_wrapped | public.admissao_tokens.Tenant scoped admissao_tokens | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.admissao_tokens.acesso_por_papel_delete | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.admissao_tokens.acesso_por_papel_insert | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

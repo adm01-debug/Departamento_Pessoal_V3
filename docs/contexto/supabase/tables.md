@@ -186,6 +186,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.folha_auditoria](tables/public/folha_auditoria.md) | table | sim | 2 | 9 | não |  |
 | [public.folha_eventos_auditoria](tables/public/folha_eventos_auditoria.md) | table | sim | 1 | 6 | não |  |
 | [public.folha_itens](tables/public/folha_itens.md) | table | sim | 2 | 13 | não |  |
+| [public.folha_liquido_negativo](tables/public/folha_liquido_negativo.md) | table | sim | 1 | 9 | não | Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo. |
 | [public.folha_lock_conflicts](tables/public/folha_lock_conflicts.md) | table | sim | 2 | 8 | não |  |
 | [public.folhas_pagamento](tables/public/folhas_pagamento.md) | table | sim | 4 | 27 | sim |  |
 | [public.formacoes_academicas](tables/public/formacoes_academicas.md) | table | sim | 2 | 9 | não |  |
@@ -260,7 +261,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não |  |
 | [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.paises](tables/public/paises.md) | table | sim | 1 | 4 | não |  |
-| [public.parametros_fiscais](tables/public/parametros_fiscais.md) | table | sim | 1 | 12 | não |  |
+| [public.parametros_fiscais](tables/public/parametros_fiscais.md) | table | sim | 1 | 13 | não |  |
 | [public.parametros_sistema](tables/public/parametros_sistema.md) | table | sim | 9 | 7 | não |  |
 | [public.password_history](tables/public/password_history.md) | table | sim | 1 | 4 | não |  |
 | [public.password_policies](tables/public/password_policies.md) | table | sim | 2 | 12 | não |  |

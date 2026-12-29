@@ -28,12 +28,15 @@
 | 10 | `valor_fixo` | `numeric(12,2)` | sim |  |  |  |
 | 11 | `ativo` | `boolean` | sim | `true` |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `motivo` | `text` | sim |  |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| parametros_fiscais_divisor_hora_ck | CHECK | `CHECK (tipo <> 'divisor_hora'::text OR valor_fixo IS NOT NULL AND valor_fixo >= 150::numeric AND valor_fixo <= 220::numeric AND motivo IS NOT NULL AND length(btrim(motivo)) >= 10)` |  |  | sim |
+| parametros_fiscais_jornada_ck | CHECK | `CHECK (tipo <> 'jornada_semanal'::text OR valor_fixo IS NOT NULL AND valor_fixo >= 20::numeric AND valor_fixo <= 44::numeric AND motivo IS NOT NULL AND length(btrim(motivo)) >= 10)` |  |  | sim |
 | parametros_fiscais_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
@@ -41,6 +44,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| parametros_fiscais_divisor_hora_data_uk | btree | vigencia_inicio | sim | sim | `(tipo = 'divisor_hora'::text)` | `CREATE UNIQUE INDEX parametros_fiscais_divisor_hora_data_uk ON public.parametros_fiscais USING btree (vigencia_inicio) WHERE (tipo = 'divisor_hora'::text)` |
+| parametros_fiscais_jornada_data_uk | btree | vigencia_inicio | sim | sim | `(tipo = 'jornada_semanal'::text)` | `CREATE UNIQUE INDEX parametros_fiscais_jornada_data_uk ON public.parametros_fiscais USING btree (vigencia_inicio) WHERE (tipo = 'jornada_semanal'::text)` |
 | parametros_fiscais_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX parametros_fiscais_pkey ON public.parametros_fiscais USING btree (id)` |
 
 
@@ -59,7 +64,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| audit_parametros_fiscais | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 
 
 ## Grants

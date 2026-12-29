@@ -147,6 +147,7 @@
 | public.ferias_programacao | ferias_programacao_empresa_id_fkey | empresa_id | CASCADE |
 | public.ferias_reconciliacao_logs | ferias_reconciliacao_logs_empresa_id_fkey | empresa_id | CASCADE |
 | public.ferias_solicitacoes | ferias_solicitacoes_empresa_id_fkey | empresa_id | NO ACTION |
+| public.folha_liquido_negativo | folha_liquido_negativo_empresa_id_fkey | empresa_id | NO ACTION |
 | public.folhas_pagamento | folhas_pagamento_empresa_id_fkey | empresa_id | NO ACTION |
 | public.grrf | grrf_empresa_id_fkey | empresa_id | CASCADE |
 | public.guias_fgts | guias_fgts_empresa_id_fkey | empresa_id | NO ACTION |

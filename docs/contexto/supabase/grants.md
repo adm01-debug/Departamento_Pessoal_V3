@@ -572,6 +572,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.folha_itens | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.folha_itens | dp_mcp_role | SELECT |
 | public.folha_itens | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.folha_liquido_negativo | authenticated | SELECT |
+| public.folha_liquido_negativo | dp_mcp_role | SELECT |
+| public.folha_liquido_negativo | service_role | SELECT |
 | public.folha_lock_conflicts | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.folha_lock_conflicts | dp_mcp_role | SELECT |
 | public.folha_lock_conflicts | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

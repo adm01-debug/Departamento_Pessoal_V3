@@ -754,6 +754,8 @@ Uso e tamanho em `stats.md`.
 | public.folha_itens | idx_folha_itens_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.folha_itens | idx_folha_itens_folha_colab_covering | btree | folha_id, colaborador_id, total_liquido, total_proventos, total_descontos | não | sim |  |
 | public.folha_itens | idx_folha_itens_folha_id | btree | folha_id | não | sim |  |
+| public.folha_liquido_negativo | folha_liquido_negativo_folha_ix | btree | folha_id, colaborador_id | não | sim |  |
+| public.folha_liquido_negativo | folha_liquido_negativo_pkey | btree | id | sim | sim |  |
 | public.folha_lock_conflicts | folha_lock_conflicts_pkey | btree | id | sim | sim |  |
 | public.folha_lock_conflicts | idx_folha_lock_conflicts_folha | btree | folha_id, created_at | não | sim |  |
 | public.folhas_pagamento | folhas_pagamento_empresa_comp_tipo_unique | btree | empresa_id, competencia, tipo | sim | sim |  |
@@ -1017,6 +1019,8 @@ Uso e tamanho em `stats.md`.
 | public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.paises | paises_nome_key | btree | nome | sim | sim |  |
 | public.paises | paises_pkey | btree | id | sim | sim |  |
+| public.parametros_fiscais | parametros_fiscais_divisor_hora_data_uk | btree | vigencia_inicio | sim | sim | `(tipo = 'divisor_hora'::text)` |
+| public.parametros_fiscais | parametros_fiscais_jornada_data_uk | btree | vigencia_inicio | sim | sim | `(tipo = 'jornada_semanal'::text)` |
 | public.parametros_fiscais | parametros_fiscais_pkey | btree | id | sim | sim |  |
 | public.parametros_sistema | parametros_sistema_empresa_id_nome_key | btree | empresa_id, nome | sim | sim |  |
 | public.parametros_sistema | parametros_sistema_pkey | btree | id | sim | sim |  |

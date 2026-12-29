@@ -51,7 +51,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | chk_folhas_pagamento_tipo | CHECK | `CHECK (tipo IS NULL OR (tipo = ANY (ARRAY['mensal'::text, '13_primeira'::text, '13_segunda'::text, 'ferias'::text, 'rescisao'::text, 'adiantamento'::text, 'complementar'::text, 'pro_labore'::text])))` |  |  | sim |
-| chk_folhas_totais_nao_negativos | CHECK | `CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric AND COALESCE(total_liquido, 0::numeric) >= 0::numeric) NOT VALID` |  |  | não |
+| chk_folhas_totais_nao_negativos | CHECK | `CHECK (COALESCE(total_proventos, 0::numeric) >= 0::numeric AND COALESCE(total_descontos, 0::numeric) >= 0::numeric) NOT VALID` |  |  | não |
 | folhas_pagamento_competencia_fmt | CHECK | `CHECK (competencia ~ '^\d{4}-(0[1-9]\|1[0-2])$'::text) NOT VALID` |  |  | não |
 | folhas_pagamento_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | folhas_pagamento_empresa_comp_tipo_unique | UNIQUE | `UNIQUE (empresa_id, competencia, tipo)` |  |  | sim |
@@ -69,6 +69,7 @@
 | public.folha_auditoria | folha_auditoria_folha_id_fkey | folha_id | CASCADE |
 | public.folha_eventos_auditoria | folha_eventos_auditoria_folha_id_fkey | folha_id | NO ACTION |
 | public.folha_itens | folha_itens_folha_id_fkey | folha_id | CASCADE |
+| public.folha_liquido_negativo | folha_liquido_negativo_folha_id_fkey | folha_id | NO ACTION |
 | public.historico_calculos_folha | historico_calculos_folha_folha_id_fkey | folha_id | CASCADE |
 | public.holerite_distribuicoes | holerite_distribuicoes_folha_id_fkey | folha_id | CASCADE |
 | public.holerites | holerites_folha_id_fkey | folha_id | CASCADE |
@@ -147,7 +148,9 @@
 | trg_audit_delete_folhas_pagamento | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | trg_audit_folha | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | trg_enforce_folha_pagamento_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_folha_pagamento_hash |
+| trg_folha_negativa_nao_fecha | BEFORE | INSERT OR UPDATE | ROW | enabled | public.folha_negativa_nao_fecha |
 | trg_folha_optimistic_lock | BEFORE | UPDATE | ROW | enabled | public.fn_folha_optimistic_lock |
+| trg_folha_provisoria_nao_fecha | BEFORE | INSERT OR UPDATE | ROW | enabled | public.folha_provisoria_nao_fecha |
 | trg_folhas_pagamento_status_transition | BEFORE | UPDATE | ROW | enabled | public.trg_folhas_pagamento_status_transition |
 | trg_impedir_alteracao_folha_fechada | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_folha_fechada |
 | trg_prevent_empty_empresa_folhas_pagamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |

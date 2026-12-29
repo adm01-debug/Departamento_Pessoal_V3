@@ -284,6 +284,9 @@
 | public.folha_eventos_auditoria | usuario_id | auth.users | id | SET NULL | NO ACTION |
 | public.folha_itens | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
 | public.folha_itens | folha_id | public.folhas_pagamento | id | CASCADE | NO ACTION |
+| public.folha_liquido_negativo | colaborador_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.folha_liquido_negativo | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.folha_liquido_negativo | folha_id | public.folhas_pagamento | id | NO ACTION | NO ACTION |
 | public.folhas_pagamento | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.folhas_pagamento | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.formacoes_academicas | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
