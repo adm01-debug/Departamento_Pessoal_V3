@@ -436,7 +436,7 @@ export default function AfastamentosPage() {
                 <div className="h-[120px] w-full mt-2">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                       <XAxis dataKey="name" axisLine={false} tickLine={false} tick={EIXO_GRAFICO} interval={1} />
                       <TooltipGrafico
                         contentStyle={{

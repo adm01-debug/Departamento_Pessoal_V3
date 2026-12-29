@@ -302,7 +302,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-7|lg:grid-cols-6|Array\(6\)|format=\{formatCurrency\}' src/components/folha/FolhaKPIs.tsx` = 0 (hoje 4). Em /folha/calcular com 11 colaboradores, o cartão mostra '11', sem 'R$'. Em 1366x768, 1024, 768 e 375 px, R$ 123.456.789,00 aparece inteiro nos 6 cartões de dinheiro. Nenhuma fileira termina com buraco e os cartões da mesma fileira têm a mesma altura. O esqueleto e o conteúdo usam a mesma grade, com 7 cartões. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E013 — Mostrar o nome da aba ativa na ficha do colaborador
 
@@ -535,7 +535,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "min-w-\[1120px\]|w-\[19\.3%\]" src/components/recrutamento/TabelaCandidatos.tsx` retorna 0 linhas (hoje 3). Em 1366x768, na aba Processos, a tabela não rola na horizontal e 'Ver perfil' e o menu de três pontos aparecem inteiros nas linhas com e sem menu. Em 1920 nada fica cortado. `npx vitest run src/components/recrutamento/__tests__/TabelaCandidatosHover.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
@@ -1367,7 +1367,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'font-bold text-lg|ShieldCheck' src/pages/ColaboradorDetalhesPage.tsx | wc -l` dá 0 (hoje 5). `rg -n 'text-sm whitespace-nowrap' src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx | wc -l` dá 0 (hoje 3). Em 1366x768: 5 campos numa linha, com matrícula e CPF, sem escudo verde. Com pendência, Próximos Eventos fica 24px abaixo de Pendências, na mesma coluna. Na aba Carreira nenhum valor sai do quadro. Em Financeiro e Benefícios os valores alinham à direita. Em 375 os campos ficam em 2 colunas.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E013, E042, E044, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E087 — Deixar as ações da folha visíveis e a linha com até 49px
 
@@ -1413,7 +1413,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'max-w-\[300px\]|className="lg:col-span-2"|bg-info hover|from-success to-primary hover' src/components/folha/FolhaAuditTimeline.tsx src/pages/FolhaPagamentoPage.tsx src/components/folha/FolhaESocialSync.tsx src/components/folha/PagamentoBancarioWizard.tsx | wc -l` dá 0 (hoje 4). Em 1366x768, em /folha/calcular: título em 1 linha, ações em até 2 linhas, 1 só botão preenchido, 24px entre os cards da esquerda e a trilha com dia e hora inteiros. Em 375 os botões quebram linha, sem rolagem lateral.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E011, E042, E072, E077
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E089 — Dar largura total à tabela de Holerites e pôr os filtros em uma linha
 
@@ -1519,7 +1519,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<EmptyState' src/components/horas-extras/AprovacoesPendentes.tsx` = 0 (hoje 1). `rg -n 'h-\[34px\] w-\[34px\]' src/components/horas-extras/CabecalhoSolicitacoes.tsx` = 0 (hoje 1). `rg -n 'order-last' src/pages/HorasExtrasPage.tsx` = 1 (hoje 0). Em 1366x768 sem pendências: ao menos 4 linhas de 48px visíveis, Horas à direita e sem rolagem lateral. Em 375x812 com pendências: o primeiro cartão com Aprovar e Rejeitar aparece sem rolar. Testes de src/components/horas-extras passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E057, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E095 — Compactar a lista de Férias e manter alertas e botões dentro dos cartões
 
@@ -1557,7 +1557,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'orange-|#f0f0f0|#888|#f5f5f5|#ef4444|#fca5a5|text-(green|gray|blue)-600' src/pages/AfastamentosPage.tsx | rg -v 'gradient|from-'` = 0 (hoje 10). `rg -n 'window.location.search|bg-(blue|green|gray|orange|red)-(100|500)' src/components/afastamentos/AfastamentoTable.tsx` = 0 (hoje 8). Em 1366x768: a lista começa acima de y=440 e o cartão de perícias vazio tem até 160px. Em 375, rolando a janela Novo Afastamento, nenhum texto aparece abaixo do botão 'Concluir Registro'. Testes AfastamentoTable, AfastamentoStats e AfastamentoForm passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E043, E044, E055, E063, E073, E077, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E097 — Subir a lista de eventos do eSocial e deixar um só botão principal
 
