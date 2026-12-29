@@ -26,6 +26,7 @@ DROP TRIGGER IF EXISTS trg_zz_ponto_aprovacao_vale_o_aprovado ON public.ajustes_
 DROP FUNCTION IF EXISTS public.fn_ponto_aprovacao_vale_o_aprovado();
 DROP TRIGGER IF EXISTS audit_solicitacoes_hora_extra ON public.solicitacoes_hora_extra;
 DROP TRIGGER IF EXISTS audit_despesas ON public.despesas;
+GRANT INSERT ON public.audit_log TO authenticated;
 DROP TRIGGER IF EXISTS audit_banco_horas ON public.banco_horas;
 DROP TRIGGER IF EXISTS audit_ajustes_ponto ON public.ajustes_ponto;
 DO $$ BEGIN
