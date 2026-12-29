@@ -14,12 +14,13 @@ import {
   CAMPO_AMOSTRA,
   ehCodigo,
   ehData,
+  ehNumero,
   escolhasEmOrdem,
   nomeDaOrigem,
   nomeDoCampo,
   OPCOES,
-  origemDaSaida,
   origensDe,
+  saidaJunto,
   valorLegivel,
   type Escolha,
 } from './camposCadastro';
@@ -37,7 +38,7 @@ interface Props {
 export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, salvando, onConfirmar }: Props) {
   const [escolhas, setEscolhas] = useState<Record<string, Escolha | undefined>>({});
   const prontas = escolhasEmOrdem(diferencas, escolhas);
-  const saida = origemDaSaida(diferencas, escolhas);
+  const saida = saidaJunto(diferencas, escolhas);
   const marcar = (id: string, escolha: Escolha) => setEscolhas((atual) => ({ ...atual, [id]: escolha }));
 
   return (
@@ -57,17 +58,16 @@ export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, sal
       <CardContent className="space-y-4">
         {diferencas.map((d) => {
           const escolha = escolhas[d.id];
-          const vaiJunto = saida !== undefined && d.campo === 'data_desligamento';
-          const dataDaSaida = origensDe(d).find((o) => o.origem === saida)?.valor;
+          const vaiJunto = saida.tipo !== 'nao' && d.campo === 'data_desligamento';
           const amostra = d.campo === CAMPO_AMOSTRA;
           return (
             <fieldset key={d.id} disabled={salvando || vaiJunto} className="rounded-xl border border-border p-3">
               <legend className="px-1 text-sm font-medium">{nomeDoCampo(d.campo)}</legend>
               {vaiJunto ? (
                 <p className="text-sm text-muted-foreground">
-                  {dataDaSaida
-                    ? `A saída em ${valorLegivel(d.campo, dataDaSaida, nomes)} será gravada junto com a situação.`
-                    : 'Esta origem não informa a data de saída. Use a tela de Desligamentos.'}
+                  {saida.tipo === 'junto'
+                    ? `A saída em ${valorLegivel(d.campo, saida.data, nomes)} será gravada junto com a situação.`
+                    : 'Resolva pela situação, acima.'}
                 </p>
               ) : (
                 <RadioGroup
@@ -131,7 +131,7 @@ export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, sal
                           </>
                         ) : (
                           <Input
-                            type={ehData(d.campo) ? 'date' : 'text'}
+                            type={ehData(d.campo) ? 'date' : ehNumero(d.campo) ? 'number' : 'text'}
                             aria-label={`Outro valor de ${nomeDoCampo(d.campo)}`}
                             className="h-8"
                             value={escolha?.origem === 'outro' ? (escolha.valor ?? '') : ''}
@@ -142,6 +142,12 @@ export function DiferencasDaPessoa({ colaboradorId, nome, diferencas, nomes, sal
                     </div>
                   )}
                 </RadioGroup>
+              )}
+              {d.campo === 'status' && saida.tipo === 'sem_data' && (
+                <p role="alert" className="mt-2 text-sm text-warning">
+                  Esta origem não informa a data de saída. Desligue pela tela de Desligamentos e depois volte aqui para
+                  manter o cadastro atual.
+                </p>
               )}
             </fieldset>
           );

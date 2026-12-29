@@ -509,11 +509,12 @@ export default function App() {
             </PermissionRoute>
           }
         />
-        {/* So administrador e RH tem colaboradores.create; o gestor nao abre. */}
+        {/* So administrador e RH tem colaboradores.create; o gestor nao abre.
+            Muda CPF, salario e situacao: pede o segundo fator, como a ficha. */}
         <Route
           path="conferencia-cadastro"
           element={
-            <PermissionRoute permission="colaboradores.create" exigirMfa={false}>
+            <PermissionRoute permission="colaboradores.create">
               <LazyPage Component={ConferenciaCadastroPage} />
             </PermissionRoute>
           }

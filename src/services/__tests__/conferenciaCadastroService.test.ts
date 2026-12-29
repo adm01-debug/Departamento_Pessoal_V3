@@ -54,13 +54,27 @@ describe('conferenciaCadastroService', () => {
 
   it('só consulta as listas que aparecem nas diferenças', async () => {
     h.total = 1;
-    expect(await conferenciaCadastroService.nomesDasListas(['celular', 'cargo_id'], 'e1')).toEqual({ '0': 'x' });
+    expect(await conferenciaCadastroService.nomesDasListas(['celular', 'cargo_id'], 'e1')).toEqual({
+      'cargo_id:0': 'x',
+    });
     expect(h.tabelas).toEqual(['cargos']);
   });
 
+  it('código igual em listas diferentes não se mistura', async () => {
+    h.total = 1;
+    const nomes = await conferenciaCadastroService.nomesDasListas(['tipo_salario_id', 'nacionalidade_id'], 'e1');
+    expect(Object.keys(nomes).sort()).toEqual(['nacionalidade_id:0', 'tipo_salario_id:0']);
+    expect(h.tabelas.sort()).toEqual(['nacionalidades', 'tipos_salario']);
+  });
+
+  it('diz quando a escolha ficou só registrada', async () => {
+    h.rpc.mockResolvedValueOnce({ data: { campo: 'empregador_id', aplicado_no_cadastro: false }, error: null });
+    expect(await conferenciaCadastroService.resolver({ id: 'c1', origem: 'carga' })).toBe(false);
+  });
+
   it('manda a escolha pela função do banco e repassa a recusa', async () => {
-    h.rpc.mockResolvedValueOnce({ error: null });
-    await conferenciaCadastroService.resolver({ id: 'c1', origem: 'outro', valor: '64999990000' });
+    h.rpc.mockResolvedValueOnce({ data: { aplicado_no_cadastro: true }, error: null });
+    expect(await conferenciaCadastroService.resolver({ id: 'c1', origem: 'outro', valor: '64999990000' })).toBe(true);
     expect(h.rpc).toHaveBeenCalledWith('colaborador_conferencia_resolver', {
       _conferencia_id: 'c1',
       _origem: 'outro',

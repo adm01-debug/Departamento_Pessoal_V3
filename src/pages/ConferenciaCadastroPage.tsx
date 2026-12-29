@@ -102,15 +102,18 @@ export default function ConferenciaCadastroPage() {
   const confirmar = async (colaboradorId: string, escolhas: ReturnType<typeof escolhasEmOrdem>) => {
     setSalvando(colaboradorId);
     let gravadas = 0;
+    const soRegistradas: string[] = [];
     try {
       for (const { diferenca, escolha } of escolhas) {
         try {
-          await conferenciaCadastroService.resolver({
+          const aplicada = await conferenciaCadastroService.resolver({
             id: diferenca.id,
             origem: escolha.origem,
             valor: escolha.origem === 'outro' ? escolha.valor?.trim() : undefined,
           });
           gravadas++;
+          // Manter o cadastro atual não muda nada mesmo: só avisa quando a pessoa escolheu outro valor.
+          if (!aplicada && escolha.origem !== 'dp') soRegistradas.push(nomeDoCampo(diferenca.campo));
         } catch (erro) {
           toast.error(
             `${nomeDoCampo(diferenca.campo)} não foi gravado: ${safeErrorMessage(erro, 'tente de novo em instantes.')}`
@@ -118,6 +121,11 @@ export default function ConferenciaCadastroPage() {
         }
       }
       if (gravadas > 0) toast.success(gravadas === 1 ? 'Uma escolha gravada' : `${gravadas} escolhas gravadas`);
+      if (soRegistradas.length > 0) {
+        toast.warning(
+          `${soRegistradas.join(', ')}: a escolha ficou registrada, mas não muda o cadastro sozinha. Acerte também na ficha ou na tela de origem.`
+        );
+      }
       await Promise.all([
         cliente.invalidateQueries({ queryKey: ['conferencia-cadastro'] }),
         gravadas > 0 ? cliente.invalidateQueries({ queryKey: ['colaboradores'] }) : undefined,

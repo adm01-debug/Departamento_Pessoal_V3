@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { ReactNode } from 'react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -18,7 +20,7 @@ const s = vi.hoisted(() => ({
 vi.mock('@/services/conferenciaCadastroService', () => ({ conferenciaCadastroService: s }));
 vi.mock('@/services/piiAccessLogService', () => ({ registrarAcessoPII: s.registrar }));
 vi.mock('@/hooks/useEmpresas', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'e1' } }) }));
-vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 vi.mock('@/components/layout', () => ({
   PageLayout: ({ children }: { children?: ReactNode }) => <main>{children}</main>,
 }));
@@ -60,7 +62,7 @@ const abrir = () =>
 beforeEach(() => {
   vi.clearAllMocks();
   s.nomesDasListas.mockImplementation(async () => ({}));
-  s.resolver.mockResolvedValue(undefined);
+  s.resolver.mockResolvedValue(true);
   s.listarSituacoes.mockResolvedValue([pessoa('p1', 'Ana Exemplo', ['cpf']), pessoa('p2', 'Bia Exemplo')]);
   s.listarDiferencas.mockResolvedValue([
     dif('c1', 'p1', 'celular', { dp: '64 90000-0001', carga: '64 90000-0002' }),
@@ -70,6 +72,13 @@ beforeEach(() => {
 });
 
 describe('Conferência de Cadastro', () => {
+  it('a rota pede a permissão do RH e o segundo fator', () => {
+    const app = readFileSync(resolve(process.cwd(), 'src/App.tsx'), 'utf8');
+    const rota = app.slice(app.indexOf('path="conferencia-cadastro"')).split('</PermissionRoute>')[0];
+    expect(rota).toContain('permission="colaboradores.create"');
+    expect(rota).not.toContain('exigirMfa={false}');
+  });
+
   it('mostra o valor de cada origem, por pessoa, e registra quem abriu', async () => {
     abrir();
     const ana = await screen.findByTestId('pessoa-p1');
@@ -117,8 +126,10 @@ describe('Conferência de Cadastro', () => {
     const ana = await screen.findByTestId('pessoa-p1');
     await usuario.click(within(ana).getByRole('radio', { name: /Bitrix.*Desligado/ }));
     expect(within(ana).getByText(/A saída em 01\/10\/2025 será gravada junto/)).toBeInTheDocument();
+    expect(within(ana).getByRole('button', { name: 'Confirmar 1 escolha' })).toBeEnabled();
     await usuario.click(within(ana).getByRole('radio', { name: /Dado novo da carga.*Desligado/ }));
-    expect(within(ana).getByText(/não informa a data de saída/)).toBeInTheDocument();
+    expect(within(ana).getByRole('alert')).toHaveTextContent(/não informa a data de saída/);
+    expect(within(ana).getByRole('button', { name: 'Marque uma opção' })).toBeDisabled();
   });
 
   it('origem sem valor não pode ser escolhida', async () => {
@@ -138,6 +149,34 @@ describe('Conferência de Cadastro', () => {
       expect(toast.error).toHaveBeenCalledWith('Celular não foi gravado: valor invalido para este campo')
     );
     expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('escolha que não muda o cadastro avisa onde acertar; manter o atual não avisa', async () => {
+    s.resolver.mockResolvedValue(false);
+    s.listarDiferencas.mockResolvedValue([
+      dif('e1', 'p1', 'empregador_id', { dp: 'x', carga: 'y' }),
+      dif('e2', 'p2', 'empregador_id', { dp: 'x', carga: 'y' }),
+    ]);
+    s.nomesDasListas.mockImplementation(async () => ({
+      'empregador_id:x': 'Empresa X',
+      'empregador_id:y': 'Empresa Y',
+    }));
+    const usuario = userEvent.setup();
+    abrir();
+    const bia = await screen.findByTestId('pessoa-p2');
+    await usuario.click(within(bia).getByRole('radio', { name: /Empresa X/ }));
+    await usuario.click(within(bia).getByRole('button', { name: 'Confirmar 1 escolha' }));
+    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    expect(toast.warning).not.toHaveBeenCalled();
+
+    const ana = await screen.findByTestId('pessoa-p1');
+    await usuario.click(within(ana).getByRole('radio', { name: /Empresa Y/ }));
+    await usuario.click(within(ana).getByRole('button', { name: 'Confirmar 1 escolha' }));
+    await waitFor(() =>
+      expect(toast.warning).toHaveBeenCalledWith(
+        expect.stringMatching(/^Empresa que registra \(CNPJ\): a escolha ficou/)
+      )
+    );
   });
 
   it('cadastro sorteado pede só o "está certo"', async () => {

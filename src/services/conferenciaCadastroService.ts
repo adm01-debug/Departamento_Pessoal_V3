@@ -14,7 +14,7 @@ export interface SituacaoCadastro {
   conferencias_pendentes: number;
 }
 
-/** Nome de quem ou do que está por trás de um código guardado no cadastro. */
+/** Nome por trás de um código: pessoa pelo id, item de lista por "campo:id". */
 export type NomesPorId = Record<string, string>;
 
 const PAGINA = 1000; // teto da ponte por consulta
@@ -33,11 +33,20 @@ async function lerTudo<T>(pagina: (de: number, ate: number) => Resposta<T>): Pro
 }
 
 /** Campos do cadastro que guardam um código e a lista onde está o nome. */
-const LISTAS = {
+const DA_EMPRESA = {
   cargo_id: 'cargos',
-  jornada_id: 'jornadas',
   centro_custo_id: 'centros_custo',
+  jornada_id: 'jornadas',
+  local_trabalho_id: 'locais_trabalho',
   time_id: 'times',
+} as const;
+/** Listas gerais, iguais para todas as empresas. */
+const GERAIS = {
+  categoria_trabalhador_id: 'categorias_trabalhador',
+  genero_documento_id: 'generos_documento',
+  nacionalidade_id: 'nacionalidades',
+  tipo_pagamento_id: 'tipos_pagamento',
+  tipo_salario_id: 'tipos_salario',
 } as const;
 
 export const conferenciaCadastroService = {
@@ -66,30 +75,58 @@ export const conferenciaCadastroService = {
   /** Só consulta as listas que aparecem nas diferenças. */
   async nomesDasListas(campos: string[], empresaId: string): Promise<NomesPorId> {
     const nomes: NomesPorId = {};
-    await Promise.all(
-      (Object.keys(LISTAS) as (keyof typeof LISTAS)[])
-        .filter((campo) => campos.includes(campo))
-        .map(async (campo) => {
-          const linhas = await lerTudo<{ id: string; nome: string }>((de, ate) =>
-            supabase.from(LISTAS[campo]).select('id, nome').eq('empresa_id', empresaId).order('id').range(de, ate)
-          );
-          for (const linha of linhas) nomes[linha.id] = linha.nome;
-        })
-    );
+    const guardar = (campo: string, linhas: { id: string | number; nome: string | null }[]) => {
+      for (const linha of linhas) if (linha.nome) nomes[`${campo}:${linha.id}`] = linha.nome;
+    };
+    const presentes = <T extends object>(listas: T) =>
+      (Object.keys(listas) as (keyof T & string)[]).filter((campo) => campos.includes(campo));
+
+    await Promise.all([
+      ...presentes(DA_EMPRESA).map(async (campo) =>
+        guardar(
+          campo,
+          await lerTudo<{ id: string; nome: string }>((de, ate) =>
+            supabase.from(DA_EMPRESA[campo]).select('id, nome').eq('empresa_id', empresaId).order('id').range(de, ate)
+          )
+        )
+      ),
+      ...presentes(GERAIS).map(async (campo) =>
+        guardar(
+          campo,
+          await lerTudo<{ id: number; nome: string }>((de, ate) =>
+            supabase.from(GERAIS[campo]).select('id, nome').order('id').range(de, ate)
+          )
+        )
+      ),
+      ...(campos.includes('empregador_id')
+        ? [
+            lerTudo<{ id: string; razao_social: string; cnpj: string | null }>((de, ate) =>
+              supabase.from('empresas').select('id, razao_social, cnpj').order('id').range(de, ate)
+            ).then((empresas) =>
+              guardar(
+                'empregador_id',
+                empresas.map((e) => ({ id: e.id, nome: [e.razao_social, e.cnpj].filter(Boolean).join(', CNPJ ') }))
+              )
+            ),
+          ]
+        : []),
+    ]);
     return nomes;
   },
 
   /**
    * Registra a escolha do RH. Quem escolheu e quando ficam gravados pelo banco, que
-   * também atualiza o cadastro e recusa quem não é do RH.
+   * também atualiza o cadastro e recusa quem não é do RH. Devolve falso quando a escolha
+   * ficou só registrada, sem mudar o cadastro.
    */
-  async resolver(escolha: { id: string; origem: string; valor?: string; observacao?: string }): Promise<void> {
-    const { error } = await supabase.rpc('colaborador_conferencia_resolver', {
+  async resolver(escolha: { id: string; origem: string; valor?: string; observacao?: string }): Promise<boolean> {
+    const { data, error } = await supabase.rpc('colaborador_conferencia_resolver', {
       _conferencia_id: escolha.id,
       _origem: escolha.origem,
       ...(escolha.valor ? { _valor: escolha.valor } : {}),
       ...(escolha.observacao ? { _observacao: escolha.observacao } : {}),
     });
     if (error) throw error;
+    return (data as { aplicado_no_cadastro?: boolean } | null)?.aplicado_no_cadastro === true;
   },
 };
