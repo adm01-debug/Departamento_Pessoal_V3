@@ -359,8 +359,6 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
-            { name: 'glow-sm', class: 'shadow-glow-sm' },
-            { name: 'glow-lg', class: 'shadow-glow-lg' },
             { name: 'elegant', class: 'shadow-elegant' },
           ].map((s) => (
             <div
