@@ -364,7 +364,7 @@ export default function DesignSystemPage() {
             <div
               key={s.name}
               className={cn(
-                'h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center',
+                'h-24 rounded-2xl bg-card border border-border flex items-center justify-center',
                 s.class
               )}
             >
@@ -389,7 +389,7 @@ export default function DesignSystemPage() {
           ].map((a) => (
             <div
               key={a.name}
-              className="h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center"
+              className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />
               <p className="text-[10px] font-mono text-muted-foreground ml-2">{a.name}</p>
