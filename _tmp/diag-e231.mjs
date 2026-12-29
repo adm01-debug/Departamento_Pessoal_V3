@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch();
+const page = await browser.newPage();
+page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0, 300)));
+page.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 400)));
+page.on('requestfailed', (r) => console.log('FAILED', r.url().slice(0, 150), r.failure()?.errorText));
+await page.goto('http://localhost:4173/conferencia-cadastro', { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(8000);
+console.log('HTML_LEN', (await page.content()).length);
+console.log('BODY_TEXT', (await page.locator('body').innerText()).slice(0, 300));
+await browser.close();

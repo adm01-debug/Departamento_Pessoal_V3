@@ -1,1 +1,146 @@
 Pular para o conteúdo principal
+Passo 1 de 6
+📋
+Sidebar de Navegação
+
+Acesse todos os módulos do sistema: Colaboradores, Folha, Férias, Ponto, Benefícios e mais.
+
+Anterior
+Próximo
+TIME | PROMO BRINDES
+
+Gestão de Pessoas
+
+Sua conta ainda não está vinculada a nenhuma empresa — peça ao administrador do RH para liberar o acesso.
+
+Buscar...
+⌘
+K
+Meu Portal
+PRINCIPAL
+Dashboard
+Dashboard Executivo
+Indicadores de Pessoal
+Passivo Trabalhista
+Colaboradores
+Organograma
+Assistente IA
+GESTÃO DE PESSOAS
+Admissões
+Onboarding
+Desligamentos
+Avaliação & Performance
+Premiações
+Treinamentos
+Recrutamento
+Pesquisas de Clima
+Medidas Disciplinares
+Reincidência (Analytics)
+Movimentações
+Times
+Sindicatos
+Lotações
+TEMPO & AUSÊNCIAS
+Ponto
+Divergências de Ponto
+Horas Extras
+Jornadas
+Escalas
+Banco de Horas
+Turnos & Escalas
+Férias
+Afastamentos
+Faltas
+Feriados
+Controle de Acesso
+REMUNERAÇÃO
+Folha de Pagamento
+Benefícios
+Comissões
+Descontos & Consignados
+Despesas
+Bancário (CNAB/Pix)
+Contabilidade
+Canal Contabilidade
+Holerites
+Rubricas
+Provisões
+Compliance Folha
+Obrigações Fiscais
+Convênios
+Vales
+Planos de Saúde
+Seguros de Vida
+Pensões
+ESTRUTURA
+Empresas
+Cargos
+Cargos & Salários (PCS)
+Departamentos
+Centros de Custo
+Locais de Trabalho
+DOCUMENTOS & COMPLIANCE
+Documentos
+Gerador de Documentos
+Assinaturas
+eSocial
+Auditoria
+LGPD
+Governança de Dados
+Contratos Gerados
+Modelos de Contrato
+Canal de Ética
+SST / SAÚDE OCUPACIONAL
+Dashboard SST
+Visão Geral SST
+Clínicas Parceiras
+Agendamento de Exames
+ASO Digital
+EPIs
+Fichas de EPI
+Extintores (NR-23)
+CAT Eletrônica (S-2210)
+Regimento Interno
+Exames
+ADMINISTRAÇÃO
+Relatórios
+Workflows
+SST
+Rescisão
+Importação
+Conferência de Cadastro
+Comunicação Interna
+Usuários
+Papéis de Acesso
+Configurações
+Promo Brindes
+Vínculos Promo
+Integrações
+Telemetria
+Idempotência
+Operação (Painel)
+Ambientes e DR
+Manutenção e Observabilidade
+Segurança (Alertas)
+Diagnóstico da Migração
+Backup e Exportação
+Dar Feedback
+SISTEMAS ONLINE
+??
+
+rh@exemplo.test
+
+Usuário
+
+Sair do Sistema
+Voltar
+Buscar telas e colaboradores
+⌘K
+DB CONECTADO
+R
+rh@exemplo.test
+rh@exemplo.test
+Pular para conteúdo
+Conferência de Cadastro
+
+Escolha o valor certo quando as origens discordam e complete o que falta em cada pessoa.
