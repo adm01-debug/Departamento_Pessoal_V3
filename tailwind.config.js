@@ -17,13 +17,14 @@ export default {
         coins: { DEFAULT: 'hsl(var(--coins-text))' },
         streak: { DEFAULT: 'hsl(var(--streak-text))' },
         xp: { DEFAULT: 'hsl(var(--xp-text))' },
-      },      fontFamily: {
+      },
+      fontFamily: {
         // E046: `display` e `body` entregavam a familia um do outro. Agora cada
         // classe le o token do src/index.css, entao o nome da classe (usado em
-        destructive: { DEFAULT: 'hsl(var(--destructive-text))' },
-        coins: { DEFAULT: 'hsl(var(--coins-text))' },
-        streak: { DEFAULT: 'hsl(var(--streak-text))' },
-        xp: { DEFAULT: 'hsl(var(--xp-text))' },
+        display: ['var(--font-titulo)'],
+        body: ['var(--font-interface)'],
+        sans: ['var(--font-interface)'],
+        mono: ['var(--font-codigo)'],
       },
       colors: {
         border: 'hsl(var(--border))',
