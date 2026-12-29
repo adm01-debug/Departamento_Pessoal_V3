@@ -113,7 +113,7 @@ export function ExameKPIs({ data }: ExameKPIsProps) {
                   <Card
                     className={`border ${kpi.border} ${kpi.bg} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}
                   >
-                    <CardContent className="pt-4 pb-3 px-4">
+                    <CardContent className="p-4">
                       <div className="flex items-center justify-between mb-2">
                         <Icon className={`h-4 w-4 ${kpi.color}`} />
                         {kpi.alert && <span className="flex h-2 w-2 rounded-full bg-destructive animate-pulse" />}

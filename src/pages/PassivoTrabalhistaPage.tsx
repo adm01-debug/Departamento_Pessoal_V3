@@ -25,6 +25,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { motion } from 'framer-motion';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { cn } from '@/lib/utils';
 import {
   XAxis,
@@ -46,6 +47,10 @@ import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+<<<<<<< HEAD
+=======
+import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+>>>>>>> origin/main
 
 const COLORS = CORES_GRAFICO;
 
@@ -119,7 +124,7 @@ export default function PassivoTrabalhistaPage() {
     ? format(parseISO(folhaAtual.competencia), 'MMM/yyyy', { locale: ptBR })
     : format(new Date(), 'MMM/yyyy', { locale: ptBR });
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['passivo-trabalhista-v2', empresaAtualId, folhaAtual?.competencia],
     enabled: !!empresaAtualId,
     queryFn: async () => {
@@ -159,7 +164,11 @@ export default function PassivoTrabalhistaPage() {
         if (!sal) continue;
         const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
         const ultFim = ferC.length
+<<<<<<< HEAD
           ? String(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0))
+=======
+          ? new Date(ferC.reduce((m: number, f) => Math.max(m, new Date(f.data_fim).getTime()), 0)).toISOString()
+>>>>>>> origin/main
           : null;
         const { dias, vf, tc, vencimento } = calcFerias(sal, c.data_admissao, ultFim, hoje);
         const v13 = calc13(sal, c.data_admissao, hoje);
@@ -248,7 +257,7 @@ export default function PassivoTrabalhistaPage() {
       icon={<Scale className="h-5 w-5 text-primary-foreground" />}
       gradient="from-destructive to-destructive-glow"
       actions={
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs font-mono">
             Competência: {competenciaLabel}
           </Badge>
@@ -258,7 +267,7 @@ export default function PassivoTrabalhistaPage() {
           </Button>
           <Button
             size="sm"
-            className="rounded-xl shadow-lg bg-destructive hover:bg-destructive/90"
+            className="rounded-xl"
             disabled={!data?.riskEmployees?.length}
             onClick={() => {
               const linhas = (data?.riskEmployees ?? []).map((e: RiskEmp) => ({
@@ -305,7 +314,11 @@ export default function PassivoTrabalhistaPage() {
         </div>
       }
     >
-      {data === null && !isLoading && (
+      {isError && (
+        <EstadoErroConsulta titulo="Não foi possível carregar o passivo" onTentarNovamente={() => void refetch()} />
+      )}
+
+      {data === null && !isLoading && !isError && (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center mb-4">
             <FileWarning className="h-8 w-8 text-muted-foreground" />
@@ -390,7 +403,7 @@ export default function PassivoTrabalhistaPage() {
                           : formatCurrency(kpi.value))}
                     </h3>
                     <p className="text-xs font-medium text-foreground/80 mt-1">{kpi.label}</p>
-                    <p className="text-[10px] text-muted-foreground mt-2 flex items-center gap-1">
+                    <p className="text-caption text-muted-foreground mt-2 flex items-center gap-1">
                       <Info className="h-3 w-3" /> {kpi.desc}
                     </p>
                   </CardContent>
@@ -403,7 +416,7 @@ export default function PassivoTrabalhistaPage() {
       {data?.divergencias && data.divergencias.length > 0 && (
         <Card className="mb-6 border border-warning/40 bg-warning/5 rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2 text-warning">
+            <CardTitle className="text-heading font-display flex items-center gap-2 text-warning">
               <AlertTriangle className="h-4 w-4" />
               Divergências de Provisionamento Detectadas ({data.divergencias.length})
             </CardTitle>
@@ -444,7 +457,7 @@ export default function PassivoTrabalhistaPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <Card className="lg:col-span-2 border border-border/30 rounded-2xl shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-destructive" />
               Projeção de Evolução do Passivo (6 Meses)
             </CardTitle>
@@ -501,7 +514,7 @@ export default function PassivoTrabalhistaPage() {
 
         <Card className="border border-border/30 rounded-2xl shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <PieChart className="h-5 w-5 text-primary" />
               Composição do Passivo
             </CardTitle>
@@ -511,7 +524,7 @@ export default function PassivoTrabalhistaPage() {
                 card. A caixa do gráfico usa o DIÂMETRO DO ANEL em px inline (2 ×
                 PASSIVO_DONUT_OUTER_RADIUS): a classe em rem mede mais que o anel quando
                 a base do <html> não é 16px e abre vão morto de um lado só. */}
-            <div className="flex w-full items-center justify-center gap-12">
+            <div className="flex w-full flex-col items-center justify-center gap-6 2xl:flex-row">
               <div
                 className="shrink-0"
                 style={{
@@ -539,14 +552,16 @@ export default function PassivoTrabalhistaPage() {
                   </RePieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex-1 min-w-0 space-y-3">
+              <div className="w-full flex-1 min-w-0 space-y-3">
                 {data?.distribution.map((item, i) => (
-                  <div key={item.name} className="flex items-center justify-between text-sm">
+                  <div key={item.name} className="flex items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                       <span className="text-muted-foreground">{item.name}</span>
                     </div>
-                    <span className="font-bold">{formatCurrency(item.value)}</span>
+                    <span className="shrink-0 whitespace-nowrap text-right font-semibold tabular-nums">
+                      {formatCurrency(item.value)}
+                    </span>
                   </div>
                 ))}
               </div>

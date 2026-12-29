@@ -49,7 +49,11 @@ export function CentralAjustesCabecalho({ index = 0 }: CentralAjustesCabecalhoPr
             empurra KPIs, filtros e tabela para baixo sem informar nada. */}
         <div className="min-w-0">
           <h1 className="text-h1">Central de Ajustes</h1>
+<<<<<<< HEAD
           <p className="mt-[1px] truncate text-[11px] leading-tight text-muted-foreground">
+=======
+          <p className="mt-[1px] truncate text-caption leading-tight text-muted-foreground">
+>>>>>>> origin/main
             Revisão e gerenciamento de solicitações de ajuste de ponto
           </p>
         </div>

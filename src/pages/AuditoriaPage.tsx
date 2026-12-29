@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useMemo, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -239,7 +240,7 @@ export default function AuditoriaPage() {
                       </TableCell>
                       <TableCell>
                         <Badge className={acaoColors[log.acao ?? ''] || 'bg-muted text-muted-foreground border-0'}>
-                          {log.acao}
+                          {rotulo(log.acao)}
                         </Badge>
                       </TableCell>
                       <TableCell className="font-body text-sm">
@@ -252,7 +253,7 @@ export default function AuditoriaPage() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity"
                           aria-label="Ver detalhes"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -278,7 +279,7 @@ export default function AuditoriaPage() {
                   <Shield className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <DialogTitle className="font-display text-xl">Detalhes do Log</DialogTitle>
+                  <DialogTitle>Detalhes do Log</DialogTitle>
                   <DialogDescription className="font-body">
                     Registro de alteração na tabela{' '}
                     <span className="font-semibold text-foreground">{selectedLog?.tabela}</span>

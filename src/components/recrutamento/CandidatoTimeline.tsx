@@ -115,7 +115,7 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
                             item.status === 'realizada' || item.status === 'entregue'
                               ? 'bg-success/10 text-success border-success/20'
                               : item.status === 'agendada' || item.status === 'enviado'
-                                ? 'bg-blue-50 text-blue-500 border-blue-200'
+                                ? 'bg-info/10 text-info border-info/20'
                                 : 'bg-muted text-muted-foreground'
                           )}
                         >

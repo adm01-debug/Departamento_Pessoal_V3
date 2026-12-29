@@ -56,6 +56,8 @@ export function useJornadas() {
     jornadas: query.data ?? [],
     isLoading: query.isLoading,
     error: query.error,
+    isError: query.isError,
+    refetch: query.refetch,
     empresaId,
     criar,
     atualizar,

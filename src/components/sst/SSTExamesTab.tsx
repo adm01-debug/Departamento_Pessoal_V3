@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { rotulo } from '@/constants/rotulos';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
@@ -6,6 +7,11 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieCha
 import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+<<<<<<< HEAD
+=======
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+>>>>>>> origin/main
 
 const CHART_COLORS = [
   'hsl(var(--success))',
@@ -20,6 +26,8 @@ interface SSTExamesTabProps {
   porTipo: { name: string; value: number }[];
   porDepartamento: { name: string; value: number }[];
   isLoading: boolean;
+  isError?: boolean;
+  onTentarNovamente?: () => void;
 }
 
 /**
@@ -34,13 +42,21 @@ function dataLocal(data: string | null | undefined): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTExamesTabProps) {
+export function SSTExamesTab({
+  asos,
+  porTipo,
+  porDepartamento,
+  isLoading,
+  isError = false,
+  onTentarNovamente,
+}: SSTExamesTabProps) {
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
   const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
 
   return (
     <>
+<<<<<<< HEAD
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <Card className="border-border/30 rounded-2xl">
           <CardHeader className="pb-2">
@@ -87,10 +103,14 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
         </Card>
       </div>
 
+=======
+>>>>>>> origin/main
       {isLoading ? (
         <div className="flex justify-center p-8">
           <Spinner size="lg" />
         </div>
+      ) : isError ? (
+        <EstadoErroConsulta titulo="Não foi possível carregar os exames (ASO)" onTentarNovamente={onTentarNovamente} />
       ) : (
         <Card className="rounded-2xl border-border/30 overflow-hidden">
           <Table>
@@ -121,7 +141,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                       <TableCell className="font-body font-medium">{aso.colaborador?.nome_completo || '—'}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className="font-body text-xs">
-                          {aso.tipo}
+                          {rotulo(aso.tipo)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm font-body">
@@ -159,6 +179,51 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
           </Table>
         </Card>
       )}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <Card className="rounded-2xl">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-heading font-display">ASOs por Tipo</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <PieChart>
+                <Pie
+                  data={porTipo}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={70}
+                  label={(p: { name?: string; percent?: number }) =>
+                    `${p.name ?? ''} ${((p.percent ?? 0) * 100).toFixed(0)}%`
+                  }
+                >
+                  {porTipo.map((entry, i) => (
+                    <Cell key={entry.name} fill={CHART_COLORS[i % CHART_COLORS.length]} />
+                  ))}
+                </Pie>
+                <TooltipGrafico />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+        <Card className="rounded-2xl">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-heading font-display">ASOs por Departamento</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
+                <XAxis type="number" allowDecimals={false} tick={EIXO_GRAFICO} />
+                <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
+                <TooltipGrafico />
+                <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
     </>
   );
 }

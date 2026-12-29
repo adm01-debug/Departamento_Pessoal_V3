@@ -119,7 +119,7 @@ export default function AssistenteIAPage() {
     <>
       <PageTitle title="Assistente IA" description="Assistente inteligente do Departamento Pessoal" />
       <PageLayout
-        title="Assistente IA do DP"
+        title="Assistente IA"
         description="Tire dúvidas trabalhistas, calcule valores e consulte a legislação"
         icon={<Bot className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
@@ -188,7 +188,7 @@ export default function AssistenteIAPage() {
                           <p
                             className={cn(
                               'text-[10px] mt-1.5',
-                              msg.role === 'user' ? 'text-primary-foreground/50' : 'text-muted-foreground/50'
+                              msg.role === 'user' ? 'text-primary-foreground/50' : 'text-muted-foreground'
                             )}
                           >
                             {msg.timestamp.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}

@@ -158,7 +158,11 @@ export function CabecalhoBancoHoras({
           </span>
           <div className="min-w-0">
             <h1 className="text-h1">Banco de Horas</h1>
+<<<<<<< HEAD
             <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
+=======
+            <p className="mt-[2px] text-caption leading-snug text-muted-foreground">
+>>>>>>> origin/main
               Acompanhe as movimentações, saldos e históricos de banco de horas da equipe.
             </p>
           </div>

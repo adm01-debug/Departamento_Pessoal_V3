@@ -77,7 +77,7 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
         <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
           <CardHeader>
-            <CardTitle className="font-display flex items-center gap-2 text-base">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-info" /> Tendência Semanal
             </CardTitle>
           </CardHeader>
@@ -113,7 +113,7 @@ export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }
         <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
           <CardHeader>
-            <CardTitle className="font-display flex items-center gap-2 text-base">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Clock className="h-4 w-4 text-streak" /> Horários de Entrada
             </CardTitle>
           </CardHeader>

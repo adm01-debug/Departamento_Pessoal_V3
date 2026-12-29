@@ -63,7 +63,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
         <Card className="border-border/40 shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-primary" /> Tendência de Proventos
             </CardTitle>
           </CardHeader>
@@ -114,7 +114,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <Card className="border-border/40 shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-info" /> Headcount vs Proventos Médios
             </CardTitle>
           </CardHeader>
@@ -172,7 +172,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <Card className="border-border/40 shadow-xs rounded-2xl h-full">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <PieIcon className="h-4 w-4 text-success" /> Composição de Custos
             </CardTitle>
           </CardHeader>
