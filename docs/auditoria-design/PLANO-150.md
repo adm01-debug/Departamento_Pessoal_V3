@@ -474,6 +474,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 [x] [ ]
 
 [x] [ ]
+
 ### E026 — Fazer os totais de FGTS e INSS caberem no cartão
 
 - **Onda:** 1 Quebras de design
@@ -655,6 +656,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
 - **Status:** [x]
+
 ### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
 
 - **Onda:** 2 Fundação
@@ -866,7 +868,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E057
 - **Status:** [x]
-[x] [ ]
+  [x] [ ]
 
 ### E060 — Reduzir para 24 px os números de 30 e 48 px dos indicadores
 
@@ -2223,7 +2225,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E050, E120
 - **Status:** [x]
-[x] [ ]
+  [x] [ ]
 
 [x] [ ]
 
