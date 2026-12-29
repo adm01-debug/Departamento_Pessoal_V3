@@ -102642,9 +102642,13 @@
             {
               "file": "supabase/migrations/20261207130200_calendario_feriado_eventos.verify.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.feriados_publicar_evento"
@@ -108375,9 +108379,13 @@
             {
               "file": "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.colaboradores_publicar_evento",
@@ -108830,9 +108838,13 @@
             {
               "file": "supabase/migrations/20261207130200_calendario_feriado_eventos.verify.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [

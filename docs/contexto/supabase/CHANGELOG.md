@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 00:39 UTC
+
+- **functions** alterado (3): `public.calendario_versao_lista(p_empresa_id uuid)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.feriados_publicar_evento()`
+
 ## 2026-12-28 22:29 UTC
 
 - **colunas** adicionado (54): `public.batidas_ponto.desconsiderada_em`, `public.batidas_ponto.desconsiderada_por`, `public.batidas_ponto.substituida_por`, `public.cargos_publicos.ativo`, `public.cargos_publicos.cbo`, `public.cargos_publicos.departamento_id`, `public.cargos_publicos.empresa_id`, `public.cargos_publicos.id`, `public.cargos_publicos.nivel_hierarquico`, `public.cargos_publicos.nome`, `public.colaborador_cargos_historico.cargo`, `public.colaborador_cargos_historico.cargo_id`, `public.colaborador_cargos_historico.colaborador_id`, `public.colaborador_cargos_historico.desde`, `public.colaborador_cargos_historico.empresa_id`, `public.colaborador_cargos_historico.id`, `public.colaborador_cargos_historico.promocao_id`, `public.colaborador_cargos_historico.registrado_em`, `public.colaborador_cargos_historico.registrado_por`, `public.colaboradores.jornada_id`, `public.colaboradores_conferencia.aberta_em`, `public.colaboradores_conferencia.campo`, `public.colaboradores_conferencia.colaborador_id`, `public.colaboradores_conferencia.empresa_id`, `public.colaboradores_conferencia.escolhido_em`, `public.colaboradores_conferencia.escolhido_por`, `public.colaboradores_conferencia.escolhido_por_email`, `public.colaboradores_conferencia.id`, `public.colaboradores_conferencia.observacao`, `public.colaboradores_conferencia.origem_escolhida`, `public.colaboradores_conferencia.situacao`, `public.colaboradores_conferencia.valor_escolhido`, `public.colaboradores_conferencia.valores`, `public.colaboradores_publicos.foto_url`, `public.colaboradores_publicos.matricula`, `public.comissao_regras.arquivado_por`, `public.comissao_regras.encerrado_por`, `public.legado_people_hub.carregado_em`, `public.legado_people_hub.colaborador_id`, `public.legado_people_hub.copiado_em` … (+14)
