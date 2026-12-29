@@ -287,7 +287,7 @@ export default function FinanceiroBancarioPage() {
                   Competência
                 </Label>
                 <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                  <SelectTrigger id={idFolha} className="w-full rounded-xl border-border sm:w-[250px]">
+                  <SelectTrigger id={idFolha} className="w-full sm:w-[250px] rounded-xl border-border">
                     <SelectValue placeholder="Selecione a competência" />
                   </SelectTrigger>
                   <SelectContent>
